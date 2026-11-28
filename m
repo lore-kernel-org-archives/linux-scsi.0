@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894711;
-	b=Iqb0brwG9iOCeqQP2KY1TZhNJp1ly+KgR8MD5zsfCUDr4IvObPIe2h0N0KRYfm39e4qq
-	 LIotKuz1MwAwIAlqOaotRXpAYpZtKXpFzud0qvHXOymLXaoKjtAw1pbC+HeV8PS+VG6Nf
-	 QfbNWchqmTpqxP+0i8A8O8NSZYzAnz+ct04hE71DoQmG0rz+dKePSgxFcIjBs5IdEkAH/
-	 Y/UOGDavx5NhijHWBvuqJ1M/tW1qHpmAonC65wtClEw2i0yn3iZUMCHbDEnOP7hN0y8Es
-	 qhVumchloKS2o0/hx7L8x6pvEK8o6pwN//l7MSxPqtG6MuodKUKXGNDU5/4ongE7xWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894711;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MbmX4rav3Zz0nhWQrmjLnbbEqu3DaU6Gu3w0Zc4JGqI=;
-	b=yY57100TeIxVM3hMeCYVFKaPGVCiMumrDBYw0tkH/bOD18IrVrsrsSH1ZseKtC91VfYS
-	 C+W0fQ7hmiwUUTUfJEubBRFNqGq3/XReHdvXVOJBDBi/ha6XIcq4zfJN4WxFRIthRLrpk
-	 faK9MjQfZmMYaIKA0JS0qoASnvrRFZB9Oc49ftbTde3lqiy91oKs6P2z8YCVRpPbSq7tI
-	 tIZjAH3FT4SmJyx2kuqTrfFisOpyUvYcVkaCpT8VBarL4P+u1HIw/K5CGIExqbfKTJeaA
-	 GyOOqBzHyCxr4Dc0Fb/w9Yu6NwVJDr823OJzmf7zVpB4quEVtOm22J3UuLNl24fBTig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuskIMSZ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795907136;
+	b=SZVsLXMePh9veATvAp5ygKuiPfRp/np5/kqF/jc/qOtuPK3bUl9OpWntjv3Zs4Zsz2Dg
+	 9cVA0OWR2eJajfVoS8JTqMKkW1SCpXNwZr5GJZ1KDj5ovsBcjffyBODtVdNQvtM3nYVg+
+	 5VTqBq5q+XXJQVBs4fFuY+IykM8JVlOVex3wOKdvae26LhEJFJlTBkeZM62TTtJ1CH/2J
+	 hLJdEwls5qR+pGbBC8CZyRL+vkyEWFACJf5YVkWKytGc30so7ULbkQdJ6GmE+lXGzDJ8h
+	 a/+FFfybI1HJeCH//kUAWBJrnOE/w5tuuKwR75Ck1l7SL5X0C19Bve/pARslKQu8/0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795907136;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ehcibkr1T2DVFVLrDOT6ecPlPBqwfyakkyfQkviuu+E=;
+	b=YrAxOwIXKqBJd5xYAIu8im0Ha6zFBuP0rFCnK+sfmqCd7wudo3zpq7qnK5IKYdaMCmdP
+	 ep8TYYCxJOgRxMV+gjOudyOOCaL/b2cuTXyjeE85o+GirMOc/aA73i59mmbc++bo/JPjA
+	 Ahhbirwc2D2tg63660E+9HehlKj9PFfw04cZLtV+XWR2Ey5nIGNX1zEhyRR5YWk1V3QJf
+	 6EJe32wIGvjxgGERfdG2gSzPDRj4wNXEOKuXbOGszQEVOCM4dGu39/+ZISztoxBLrISCi
+	 wCn/o7z8BXpfLb1WWuz5QDYwgg2er1rtsKKZHCKLLb9iLvcggyzYqRAaycZqn/eBBfg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jC/u+6er";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81469606A31C;
-	Sat, 28 Nov 2026 19:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE30606A31C;
+	Sat, 28 Nov 2026 23:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuskIMSZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37D701F000C1;
-	Sat, 28 Nov 2026 19:38:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC/u+6er
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795907136;
+	b=l4J8bRCQZrWA+qz14cb2TUCMthzqp0UB/Fjb+robu1tx8MSnTyZ4YIhrKJvUUe6dofMc
+	 LBSpHdnm4jOExVsY/jZaNf+edgujFzNT9kUGF19D0PSXBUKxiDs8mpntxIm/j5E6sjh/f
+	 0oYxkX4e1ovFZv2Dce4LUaSUg9wekZu2ha87xgp/AM3n6gWoNL5fwa2wYQMgIuqKWq9hU
+	 2XvqlI6i2aspPgdoQmsrkX2H2NSZwlfa0Ca6PKjmwpNHBGNuQweQyJWBlbj+9Sck62EkT
+	 +R9BY7I6gfaJ5p58y1jN2bvYobiABWNjYnnKdbVpVEe+ChCErZoTJIyJOBwYIFimLdQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795907136;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ehcibkr1T2DVFVLrDOT6ecPlPBqwfyakkyfQkviuu+E=;
+	b=ovvX6e8QJkcsCXkoh0wTY7Y4VUyOyUSLtwkSrabu9/oh7EzWvdzXBhq6R9aJfWDH3HRC
+	 5QW0zS56EB1McZmtvjIffP49oD9/uQ4ekED+9AUuDd5VwUzWfCAPpGJ/e2iGTBEvNte5R
+	 K5TeSynqRtz2OIZqJ6vpafGExgE44FxEnAbSPsLQGT2UVGhTe0+VFXzW65nZWhJ0QkDpw
+	 nOJuBYdR/1mYFsh1IOZMDWWDsmhSGFz6+NXsnYfAbgURDAW4toUMTOlQivYfkVfDPhe43
+	 o1aLu4yq7UmyP0LjkjgTPiLmlaVyMYVVjUlICtt4BKaAH/0f+X7pcpbOUTN/V8DtUYw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 869741F000C1;
+	Sat, 28 Nov 2026 23:05:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795894711;
-	bh=MbmX4rav3Zz0nhWQrmjLnbbEqu3DaU6Gu3w0Zc4JGqI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AuskIMSZ4O/5wFcnhGug95t6R2DjssYJaVsn8V83Vh6AILUFDjpJRmg8ifIPU0UIE
-	 L0UymZKoHWh/tDdHAYcONGqi35FUWJxR2Q80yTRxRLdVY2/RXgIBY1t43Z1YuYNkff
-	 Xih/DaRJWYuMVdQNOqBfRusUzMJASjknfZk2VARn40Us+MfLyHhQR0MOeuoE9khSus
-	 TSh33qaWSVtwOy+1kwJdnqEy9LMET5Hln/B8RzBR5JPEZ9jzLzOtgTnrCc6PxtOsos
-	 pzaQhYzkAfLy3e9iKiRQ/rICNzAzPTsMoG+jR2CQv3HqzSHT92l5w+YwR9ERaDOa5W
-	 9XXCf7ieK8ZEQ==
-Message-ID: <sashiko-outbox-239001@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH scsi-fixes] scsi: target: iscsi: Fix UAF on an immediate
- data digest error
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261128191722.30110-1-bugs@stellman-greene.com>
-References: <20261128191722.30110-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 19:38:30 +0000
+	s=k20260515; t=1795907136;
+	bh=ehcibkr1T2DVFVLrDOT6ecPlPBqwfyakkyfQkviuu+E=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=jC/u+6erf1ZKit7hFCx+yMp+r7tJEEAvLKjebY1e8dOKyB+1dJ3ddzMTybIVUf0lQ
+	 fU49wdLYN8taEe9KXxoISnQjVFHbDIfFy1dLIzG9E5P9n7x9GvrRbLbcxK7vUmRZxr
+	 1Q2PUxb+5w0jEhmMKcOmmZZWIvKggpcq+/ikLAR3pZ7RpHuO3m/Ij/gb1z9Qc9foC/
+	 WzwV02vQNyPu88ZefGBBkFW4XvgEvAwEVActOTIo1JOYIBVCKEu8FLqJXIQEK2yZbC
+	 JsX6HFJlfy41kwkzppz7CyNxXGKnckDas2zW1J+hymNHOm6r6aIAXASO19zxZR+gf4
+	 Az1xBQzmUp6HA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DB6414E2A2;
+	Sat, 28 Nov 2026 23:05:34 +0000 (UTC)
+From: TAKANO Mitsuhiro via B4 Relay <devnull+takano32.gmail.com@kernel.org>
+Date: Sat, 28 Nov 2026 23:05:34 +0000
+Subject: [PATCH] scsi: wd719x: avoid dereferencing list head in
+ wd719x_interrupt()
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,162 +82,77 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-b4-scsi-wd719x-list-head-v1-1-6ff35c5e74ce@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAD1eC2sC/yXMTQ6CMBBA4auQWTMJrcjfVYiLtjPKGAKkA0pCu
+ LtVl9/ivQOUo7BClx0Q+SUq85Rg8gzC4KYHo1Ay2MJWxtgGfYkaVPBNtWl3HEVXHNgRtr5wRLU
+ rr9UFUr5Evsv+W/e3v3XzTw7r9wfn+QFnZsBLfAAAAA==
+X-Change-ID: 20261128-b4-scsi-wd719x-list-head-9b0add7a4563
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ TAKANO Mitsuhiro <takano32@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795907133; l=1857;
+ i=takano32@gmail.com; s=20261128; h=from:subject:message-id;
+ bh=Piz82NwIi82FwYZIUV8NT4tix/RqUYrqH2hl0ourqi4=;
+ b=4IrzDisQplDHiQTyFmS5zr6h7B46iDi+czpdC/uqT5CIbufE5fbBOtSGt4gIYhd0KuNDJDeLB
+ VuwZgysOuaXBrN8DiVfrg5KvwIxvWL1rzd70t6G+sjbPgYy4BMbtAbf
+X-Developer-Key: i=takano32@gmail.com; a=ed25519;
+ pk=TRagOzwhUH617+mf3t6zOBDec87yxkHafrF76srBcI8=
+X-Endpoint-Received: by B4 Relay for takano32@gmail.com/20261128 with
+ auth_id=1682
+X-Original-From: TAKANO Mitsuhiro <takano32@gmail.com>
+Reply-To: takano32@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] scsi: target: iscsi: UAF on teardown of retained WRITE_PENDING
-  reject cmd
-- [High] scsi: target: iscsi: stale ITT on retained reject cmd breaks
-  Data-Out/UAF
---
+From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-commit 8f8dd4e72853eebb81ea598563061a3153ff3d89
-Author: Andrew Stellman <astellman@stellman-greene.com>
+In wd719x_interrupt(), if SCB_out does not match any entry in
+wd->active_scbs, the list_for_each_entry() loop terminates with scb
+pointing to the list head rather than a valid struct wd719x_scb. The
+subsequent check 'if (SCB_out == scb->phys)' then dereferences an
+invalid type-confused pointer.
 
-scsi: target: iscsi: Fix UAF on an immediate data digest error
+Use !list_entry_is_head() to verify that a matching SCB was found before
+calling wd719x_interrupt_SCB().
 
-This commit stops queuing ISTATE_REMOVE on the immediate queue when
-immediate data fails its data digest check at ErrorRecoveryLevel >=3D 1 in
-iscsit_get_immediate_data() and cxgbit_get_immediate_data(), so that the
-command is not freed before the queued Reject PDU is transmitted.
+Fixes: 48a310300663 ("wd719x: Introduce Western Digital WD7193/7197/7296 PCI SCSI card driver")
+Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+---
+Verification: compile-tested on x86_64 with CONFIG_SCSI_WD719X=m
+(make W=1 drivers/scsi/wd719x.o; 0 warnings) and checked with
+scripts/checkpatch.pl --strict. Checked against linux-next (next-20261127)
+and lore.kernel.org for duplicates. Not runtime-tested on WD719x hardware.
 
-> diff --git a/drivers/target/iscsi/cxgbit/cxgbit_target.c b/drivers/target=
-/iscsi/cxgbit/cxgbit_target.c
-> index 3698f2eb097e3..445bf5439964c 100644
-> --- a/drivers/target/iscsi/cxgbit/cxgbit_target.c
-> +++ b/drivers/target/iscsi/cxgbit/cxgbit_target.c
-> @@ -946,8 +946,8 @@ cxgbit_get_immediate_data(struct iscsit_cmd *cmd, str=
-uct iscsi_scsi_req *hdr,
->  	} else if (immed_ret =3D=3D IMMEDIATE_DATA_ERL1_CRC_FAILURE) {
->  		/*
->  		 * Immediate Data failed DataCRC and ERL>=3D1,
-> -		 * silently drop this PDU and let the initiator
-> -		 * plug the CmdSN gap.
-> +		 * reject this PDU and let the initiator plug the CmdSN gap.
-> +		 * The queued Reject retains the command.
->  		 *
->  		 * FIXME: Send Unsolicited NOPIN with reserved
->  		 * TTT here to help the initiator figure out
-> @@ -955,8 +955,6 @@ cxgbit_get_immediate_data(struct iscsit_cmd *cmd, str=
-uct iscsi_scsi_req *hdr,
->  		 * intelligent enough to determine the missing
->  		 * CmdSN and issue a retry to plug the sequence.
->  		 */
-> -		cmd->i_state =3D ISTATE_REMOVE;
-> -		iscsit_add_cmd_to_immediate_queue(cmd, conn, cmd->i_state);
->  	} else /* immed_ret =3D=3D IMMEDIATE_DATA_CANNOT_RECOVER */
->  		return -1;
-> =20
-> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
-scsi_target.c
-> index 2b4956f46c132..8e1dec7e96510 100644
-> --- a/drivers/target/iscsi/iscsi_target.c
-> +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -1358,8 +1358,8 @@ iscsit_get_immediate_data(struct iscsit_cmd *cmd, s=
-truct iscsi_scsi_req *hdr,
->  	} else if (immed_ret =3D=3D IMMEDIATE_DATA_ERL1_CRC_FAILURE) {
->  		/*
->  		 * Immediate Data failed DataCRC and ERL>=3D1,
-> -		 * silently drop this PDU and let the initiator
-> -		 * plug the CmdSN gap.
-> +		 * reject this PDU and let the initiator plug the CmdSN gap.
-> +		 * The queued Reject retains the command.
->  		 *
->  		 * FIXME: Send Unsolicited NOPIN with reserved
->  		 * TTT here to help the initiator figure out
-> @@ -1367,8 +1367,6 @@ iscsit_get_immediate_data(struct iscsit_cmd *cmd, s=
-truct iscsi_scsi_req *hdr,
->  		 * intelligent enough to determine the missing
->  		 * CmdSN and issue a retry to plug the sequence.
->  		 */
-> -		cmd->i_state =3D ISTATE_REMOVE;
-> -		iscsit_add_cmd_to_immediate_queue(cmd, cmd->conn, cmd->i_state);
->  	} else /* immed_ret =3D=3D IMMEDIATE_DATA_CANNOT_RECOVER */
->  		return -1;
+The change and the changelog text were produced with an AI coding
+assistant (Gemini) working from the tree; I reviewed the diff and the
+reasoning, and I am responsible for the submission.
+---
+ drivers/scsi/wd719x.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[Severity: High]
-Can retaining cmd on conn->conn_cmd_list in both iscsit_get_immediate_data()
-and cxgbit_get_immediate_data() cause a refcount underflow and
-use-after-free if the connection closes before ExpStatSN acknowledges the
-Reject?
+diff --git a/drivers/scsi/wd719x.c b/drivers/scsi/wd719x.c
+index 85cf6c9d2..2f9a390d0 100644
+--- a/drivers/scsi/wd719x.c
++++ b/drivers/scsi/wd719x.c
+@@ -689,7 +689,7 @@ static irqreturn_t wd719x_interrupt(int irq, void *dev_id)
+ 			list_for_each_entry(scb, &wd->active_scbs, list)
+ 				if (SCB_out == scb->phys)
+ 					break;
+-			if (SCB_out == scb->phys)
++			if (!list_entry_is_head(scb, &wd->active_scbs, list))
+ 				wd719x_interrupt_SCB(wd, regs, scb);
+ 			else
+ 				dev_err(&wd->pdev->dev, "card returned invalid SCB pointer\n");
 
-Before immediate data is read, iscsit_setup_scsi_cmd() takes a second
-reference via target_get_sess_cmd() (cmd_kref =3D 2), and
-iscsit_process_scsi_cmd() -> transport_generic_new_cmd() adds cmd->se_cmd to
-se_dev->queues[cpuid].state_list and sets cmd->se_cmd.t_state =3D
-TRANSPORT_WRITE_PENDING.  When the immediate data CRC fails,
-iscsit_reject_cmd() -> iscsit_add_reject_from_cmd() calls
-target_put_sess_cmd(), dropping cmd_kref to 1 while leaving t_state as
-TRANSPORT_WRITE_PENDING.
+---
+base-commit: f93eb7cfc4bfa5d46340f360873726e3e77f2365
+change-id: 20261128-b4-scsi-wd719x-list-head-9b0add7a4563
 
-If the connection is torn down before the Reject's StatSN is acknowledged,
-iscsit_release_commands_from_conn() sees t_state =3D=3D TRANSPORT_WRITE_PEN=
-DING
-and calls target_complete_cmd(&cmd->se_cmd, SAM_STAT_TASK_ABORTED), which
-schedules target_complete_ok_work, and then calls iscsit_free_cmd(cmd, true)
-in its second loop:
+Best regards,
+--  
+TAKANO Mitsuhiro <takano32@gmail.com>
 
-iscsit_release_commands_from_conn()   kworker (target_completion_wq)
-  target_complete_cmd(&cmd->se_cmd, ...)
-    schedule_work(&cmd->work)
-                                      target_complete_ok_work()
-                                        lio_queue_status()
-                                          iscsit_add_cmd_to_response_queue()
-                                        transport_cmd_check_stop_to_fabric()
-                                          lio_check_stop_free()
-                                            target_put_sess_cmd()
-                                              /* cmd_kref 1 -> 0, frees cmd=
- */
-  iscsit_free_cmd(cmd, true)
-    transport_generic_free_cmd()
-      target_put_sess_cmd()  <-- refcount underflow / use-after-free
 
-Even if target_wait_free_cmd() sets CMD_T_STOP before
-target_complete_ok_work finishes, target_complete_ok_work still queues a new
-iscsi_queue_req onto conn->response_queue_list via lio_queue_status() after
-the first __iscsit_free_cmd(cmd, true) has flushed the response queue.
-Because cmd_kref was already 1, transport_generic_free_cmd() drops it to 0,
-frees cmd, and returns rc =3D 1, so iscsit_free_cmd() skips the second
-__iscsit_free_cmd(cmd, true) and leaves a dangling qr->cmd on
-conn->response_queue_list that iscsit_free_queue_reqs_for_conn() later
-dereferences.  In addition, because cmd->se_cmd remains on state_list, an
-ABORT_TASK or LUN_RESET TMF can also find and abort it while cmd_kref is 1.
-
-[Severity: High]
-Does leaving the rejected command on conn->conn_cmd_list with its original
-cmd->init_task_tag also allow subsequent Data-Out or SNACK PDUs for that ITT
-to match the rejected command?
-
-When the rejected WRITE command had F=3D0 (cmd->unsolicited_data =3D=3D 1),
-iscsit_get_immediate_data() and cxgbit_get_immediate_data() skip
-iscsit_set_unsolicited_dataout(cmd), leaving cmd->seq_end_offset =3D=3D 0 w=
-hile
-ICF_GOT_LAST_DATAOUT is unset.  If pipelined Unsolicited Data-Out PDUs from
-the same first burst arrive, iscsit_find_cmd_from_itt_or_dump() matches the
-retained cmd instead of dumping their payload:
-
-drivers/target/iscsi/iscsi_target_erl0.c:iscsit_dataout_check_unsolicited_s=
-equence() {
-	if ((be32_to_cpu(hdr->offset) < cmd->seq_start_offset) ||
-	   ((be32_to_cpu(hdr->offset) + payload_length) > cmd->seq_end_offset)) {
-...
-		return DATAOUT_CANNOT_RECOVER;
-	}
-}
-
-Because seq_end_offset is 0, iscsit_check_dataout_hdr() returns -1 without
-draining payload_length bytes from the socket, and iscsit_handle_data_out()
-returns 0, leaving the unconsumed Data-Out payload in the TCP stream to be
-parsed as the next iSCSI PDU header (or dropping the connection in cxgbit).
-
-Furthermore, if a follow-up PDU for that ITT matches the retained cmd and
-triggers iscsit_reject_cmd() (for example, a Data-Out PDU with offset +
-payload_length > cmd->se_cmd.data_length in __iscsit_check_dataout_hdr()),
-iscsit_add_reject_from_cmd() sees cmd->se_cmd.se_tfo !=3D NULL and calls
-target_put_sess_cmd(&cmd->se_cmd) a second time, dropping cmd_kref from 1 to
-0 and freeing cmd while it is still linked on conn->conn_cmd_list and
-conn->response_queue_list.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128191722.3011=
-0-1-bugs@stellman-greene.com?part=3D1
