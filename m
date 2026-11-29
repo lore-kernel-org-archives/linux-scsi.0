@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795944020;
-	b=KCUs4xP/oS/w8Bxy1hdueBt4gI8pving7dwJOQpYMdjxIh8BQkJ9/sHAf2rM7mowe8p2
-	 ockSInClFfwaXNCCnD8cJFgjVHbH92u6VvaA8xkcW3PbLGJseWqajzmmTjk8zrVvWqLG7
-	 itMFWzfdWQersRJmwQoQaZgSWFrXJ2Y3+Y/WqSOAhFTeO2Nr5o6KxH8mhpbhSKOb92YqN
-	 bBuNvZbJ73pTTc38NK9F+LuiMteN80IZEwizTvZSbr5WksGHnMJzYO/dVKYvmrWEk/8BE
-	 RZLDK9uW/UnjkGDQ0gbG9VjlQeml1UtHz2m9cgYn313tze+BaxNzxCpFwgvVKBuaukw==
+	t=1795960386;
+	b=gYm7tEPNcvhWR404JwN1qAO80cvpYpYoOCgZjQ9u7+Hf2XS95mJi6PRyi1vWtsumdgoY
+	 3Fyr0KbSN9kLA/a7LVWU7sN+ka5Z+Wadx/DlFZm7b5XGgUzevQsJpt8nCTOVyEqYrpJvu
+	 TvAUQYafKLCml+ycBRzn57+Amibs9TTVerv3QQD9ovNm4HwbYh3HF2EpBrJCvN/vFsasN
+	 vpybrNnAzgMkFlgd/SkcHrP4FIvgu3dULHnsq15hL/n1TlkfM/tNKMEr1mfnfqkc6POjl
+	 VsR/wZsCZPeTiFCI8Tw8mFNv7C/ln2fz3wgTNy5iEIc8y/lngG0mfvLgSav1uQnozfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944020;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=v1FQ9j7J0W5vFn+DSoLVlvKAn3ACH0S4S+CglZ2IFL8=;
-	b=XDFBiJkw7+L9ZqzZ6bnXU8eEfhQrZnkC5iv4wZysdVuOgs7JUtxPYk/LIygFPqeU2xU/
-	 SsXvPqI4KdLL2afIDNr6I5Pk5OdgojsXN2z/ZIdIFziKA4YK41jExlyZbx91QszZrYC2Z
-	 aRtxiQNJbVLmdO8v9DALN7YFm2bvaOdqfdAdJJQdFt/N1pb/xvRY6bRB0pJOPpqdTGTsH
-	 HcuUCDggugLO9oPsQ+xWQl8IayEi+lohvAbr5cjolGa8JMdpKAWuvgP1un/hF5fcXqFdq
-	 Fz/YLvfiKzsI6whl2ioBPoKwT5V+l1MuYs17FhEY8BagpR+DPwfLefs077Mr8XulZlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NJRLPD/9SPwDP2JofskXMv+2yoKmM7RqATrYJT9iTM4=;
+	b=OHivfavpw/waHBnE3PCp02bgdoczVH3Lr/XW3a7SSMZDt3Q4yOs5cMbLsvwcyAc+qX2U
+	 sE0V4VEmIw02YQPLAHHeS4pv3geCX6V+k4HQzJawPXYUMEzbKwdv0hDrLTnMFuKVltFKp
+	 /XMu//B9zbVBvbHGnzlJPvo+CxzLee8oPtqszYuNUKrwX8YA2wkvLzo0w377fT+C3G4e6
+	 mOkK3ziTL35LSWvftEX0Hq5C+6X0t02lsxJYYNbzrMeMCkuLDwUSZco0qVOhqCQePs+U5
+	 fxJ91e9G/ksqPNB2tJN4GeGpYNvJnMA9KYfBRcZVUCq+X+jUlsGjM1Cv+DiF55jL97g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nYeqvirU;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04E0606A31C
-	for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 09:20:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04E0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c467e19391so12966066b6e.3
-        for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 01:20:19 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5DD606A323
+	for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 13:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5DD606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nYeqvirU
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5364042eecfso117283101cf.2
+        for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 05:53:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795960385; x=1796565185; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NJRLPD/9SPwDP2JofskXMv+2yoKmM7RqATrYJT9iTM4=;
+        b=nYeqvirUyINRhRFOgDoWcFHK5MgwAPqcN2vKUvDjIZRm8zlU1lyqpM3pmVazzjZgO+
+         Rwc3fzvTafZvMdPBJhhHjckUZ3q22hmxD8tjccxqUbd+jJzDshaelDetGryM5BGoGIeD
+         QIf4b6kDAlsGfGDVie/cCticL+4Fi7K2sDFCi1Dea80Zgg9g95DNAw9jCeAATvijr9kT
+         yuLtR2GLmNvbQetUkRsaIrwQVkQ1t+0u4HMXQxCP76hKyOX2MH7ZsVufA09OlTzvkyPS
+         C4i76KN22cRHLJ2/edELthU+go9lD0+IB3z9K94GHVCy4Oa5IlHRW0TX5c6irenll6eW
+         FW6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795944018; x=1796548818;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v1FQ9j7J0W5vFn+DSoLVlvKAn3ACH0S4S+CglZ2IFL8=;
-        b=jEmagC9VWZWdh6dYYifljVgewQZ7egWTL/mYPU+PFxg/KFP/QzfNIWW1CURyOrPz5s
-         rNpeCSJvv0MD41SlJKaGjiPo8rJ5uLrRIOcxEVCx7LpWbH/PLkNgSbijf/SRbSjgoOdD
-         Kfjf/m53n+fbgA5kSVzAA47KT2hsjA5h9IO/oMh3fB1mART/34ujqWsvFrdt+tdaqbdI
-         0Fl/N+zQjMTEo4c5Tr/AbEjvY7kEsug02vrUgZVYfUpwdt8ibEmtsS0ao+IXhwCOSrM3
-         u3yGhZayfIGgGP3YuhTaJEWGhptsu7I8upGc5ct8MFqQ6BVgNSRwlqa8D2RIOgOagqPb
-         F7aQ==
-X-Forwarded-Encrypted: i=1; AL+hErERpu/ocssTvJe9Z3W3WKTOok1a1PmeRz9sX5sxJ0+43USRztxKeHqiV57PkdLxkELOQmN02MLkh0lO@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WeTE1mKshUslzTH/0Xe5+d3/p3lfqbY3ejpmvYA0mIa+ZI1E/
-	MUWZLMJ4BcYUv66oFPcjc3lwLz/lWVJCXtGjAd04SWt+W6YxFApLXjV2BjjuIxc8X+cGkuAxmxo
-	DDdK9YdL+ezcURqNhaQqYIiQEbfs7se5PDyj4GFNA3c6uLALKYsIpoKWOJfQ=
+        d=1e100.net; s=20260707; t=1795960385; x=1796565185;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NJRLPD/9SPwDP2JofskXMv+2yoKmM7RqATrYJT9iTM4=;
+        b=nbHFK9Ox3LGyQNyAOPhPi62ACT+reooYkm24ctPRyioOx3ZNe+XSJiR+x4LJGcUz4m
+         6aVkWtpI6yQwC/gdQpMoVYLlRU3PffrRq/KxbIH6wJwhuf461C721JTdSz6b3In69dU4
+         +/iyu5E7pj/EUA+qisefxxh1D//Qgq//zLZb2WHidvWz3YQuAbFVAuULusJsK+7jDnVy
+         MtKovKWNuIP+RZsREXr4T+Xeo0Y5LMwcZIFjZyQHWseaBcOQVPZvf3qXDw0/d5Y3Ox/Q
+         olD8enh+cHiTmWbWL3/OSPizkWYgeK+XwYfXxiEAo5XU7yaq+8w/2ujGmiV5pCv9f7kS
+         XCJA==
+X-Forwarded-Encrypted: i=1; AL+hErE/Mbk4BG5A5f7fyJUZ1HQKP/SVStWOcXUWBjlfczuWFiAOuHp1LCPGKyQv119SVnKmrvfjIN4HfUgB@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KzzNnjLnQwbOGt51+y/J918ZWIRmXX92VLaO+6UEDTAvtIFqT
+	bloq3epGJOl3U9vb/Au87j/GmDMgmuxmgZ8uISOs/I5v3ChnjPRp4P7jb3lbI6q6OxSM3Vs/IjO
+	UO3hhlwU=
+X-Gm-Gg: AZFdTZcETIwF0iQOxwL2MkSy6M2RY/foN+GBsF0tI6fAgj5Vy/54fNof1o2W19+XnVm
+	ysUjCIbPGZUdgcZyqtZ9XCjT7H/SDXl+2oHYspmZBZMvrUAwe8LNwcE+nItDUsV9+j1Y4RHJ2ye
+	YmnXWWauVRIQYJ0oq5C9kChRbkRcuDa/3n2uPSiCmWIHPm+yhKa+5sTHTxWVwahWkOtrqXr7axw
+	zR7ux6H0qcn2EcFfuR0vGFPVy/izWjddzqG3AzA3QABoZJukc5SgM0HHImKy+a53tDM5TRNSNlJ
+	Y/JZm1Bv4rk79Kdd0f31o4EIGVBrLG2MkjCUx21ggNDZCXtzPA4GluN0afkq0HnQ4NCPXRn7tIC
+	7t0BjX0VoOqp+E7YYpbFMotGpQ5QjQt7lSbab0Y7mweJAC7kdLbgCWLp0biJwv5e2H62IV/mmQ5
+	V+954EDuKpOWlns0TDR5jIlc6ikFZwBND35Dae+f1YfrCCzID8xVyBmg2eXV1qrQar+9GNrRb6m
+	q3s4pv503UsvbLB+vNsJ1U2xudcx546gJ2hxnso6LvIcCvMEOkbomBw3K9BczwzgoMuAx47tHCH
+	Eo4+ReAzotZyeULCTleVGPbFN2P+zFpN7r3RA22yvoI7NjS/uj710e3ZlumETqBXAzaCX/5jQNN
+	txA==
+X-Received: by 2002:a05:622a:5984:b0:54f:863d:92c5 with SMTP id d75a77b69052e-55d76a8a4f0mr584275101cf.68.1795960385270;
+        Sun, 29 Nov 2026 05:53:05 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a15b99sm267880426d6.38.2026.11.29.05.53.04
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 05:53:05 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Mike Christie <michael.christie@oracle.com>,
+	target-devel@vger.kernel.org,
+	linux-scsi@vger.kernel.org
+Subject: [PATCH] scsi: target: iscsi: Free dropped Text commands on DataDigest errors
+Date: Sun, 29 Nov 2026 08:53:03 -0500
+Message-ID: <20261129135303.80812-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -58,148 +97,71 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c168:b0:4b9:e6ab:d07b with SMTP id
- 5614622812f47-57a0a40a176mr30278971b6e.27.1795944018790; Sun, 29 Nov 2026
- 01:20:18 -0800 (PST)
-Date: Sun, 29 Nov 2026 01:20:18 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0bee52.b0baff64.3572de.01bc.GAE@google.com>
-Subject: [syzbot] [scsi?] WARNING in free_percpu
-From: syzbot <syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com>
-To: James.Bottomley@HansenPartnership.com, hare@suse.de, 
-	linux-kernel@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	martin.petersen@oracle.com, ming.lei@redhat.com, mkp@kernel.org, 
-	sumanesh.samanta@broadcom.com, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-syzbot found the following issue on:
+At ErrorRecoveryLevel 1 and above, iscsit_handle_text_cmd() and
+cxgbit_handle_text_cmd() silently drop a Text Request whose DataDigest
+doesn't match. When the request starts a new exchange (TTT 0xffffffff),
+the receive path has already allocated a command and a session tag for
+it, but the drop path returns without linking the command to the
+connection or freeing it, so each such request leaks the command and
+its tag.
 
-HEAD commit:    8d7fe9885c62 Merge tag 'hid-for-linus-2026112301' of git:/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=15809b09580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=1cf189394a856f11
-dashboard link: https://syzkaller.appspot.com/bug?extid=4138704b4276d9a57251
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+Free the command on both drop paths when TTT is 0xffffffff, as the
+NOP-Out DataDigest error path already does. A Text Request that
+continues an existing exchange uses a command that is already on the
+connection list, so it's left alone. The PDU is still dropped silently.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Tested over TCP on mainline in an arm64 QEMU guest with KASAN, ERL 1
+and DataDigest=CRC32C. Before the fix, after 140 Text Requests with a
+bad DataDigest the target logged 136 digest errors and a following
+NOP-Out got no NOP-In within 3 seconds; with the fix it got a NOP-In.
+The cxgbit change was compiled but not run.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/940496b3bc81/disk-8d7fe988.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/2529ca02613a/vmlinux-8d7fe988.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/97cf161a9f0d/bzImage-8d7fe988.xz
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+Claude Opus 5.5, and both were reviewed by me.
 
-The issue was bisected by AI to:
-
-commit c548e62bcf6adc7066ff201e9ecc88e536dd8890
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Fri Jan 22 02:33:08 2021 +0000
-
-    scsi: sbitmap: Move allocation hint into sbitmap
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=9d4aee9e-face-40dc-b232-714c95f1928b
-
-AI-generated root cause summary:
-In `sbitmap_init_node()` (`lib/sbitmap.c`), if `init_alloc_hint()` succeeds in
-allocating `sb->alloc_hint` via `alloc_percpu_gfp()` and the subsequent
-`kvzalloc_node()` for `sb->map` fails, the error path calls
-`free_percpu(sb->alloc_hint)` without resetting `sb->alloc_hint` to `NULL`. When
-`scsi_alloc_sdev()` (`drivers/scsi/scsi_scan.c`) fails in
-`scsi_realloc_sdev_budget_map()`, it tears down the device via
-`__scsi_remove_device()`, which drops the final device reference and invokes
-`scsi_device_dev_release()` -> `sbitmap_free(&sdev->budget_map)`. Because
-`sdev->budget_map.alloc_hint` still holds the dangling pointer to the
-already-freed per-CPU area, `sbitmap_free()` calls `free_percpu()` on it a
-second time, triggering the `WARN_ON_ONCE(1)` in `free_percpu()`
-(`mm/percpu.c`).
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=4138704b4276d9a57251
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: c548e62bcf6a ("scsi: sbitmap: Move allocation hint into sbitmap")
-
-------------[ cut here ]------------
-1
-WARNING: mm/percpu.c:2262 at free_percpu mm/percpu.c:2262 [inline], CPU#1: syz.9.1840/15973
-WARNING: mm/percpu.c:2262 at free_percpu+0x7cd/0x1510 mm/percpu.c:2239, CPU#1: syz.9.1840/15973
-Modules linked in:
-CPU: 1 UID: 0 PID: 15973 Comm: syz.9.1840 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-RIP: 0010:free_percpu mm/percpu.c:2262 [inline]
-RIP: 0010:free_percpu+0x7cd/0x1510 mm/percpu.c:2239
-Code: 49 29 c7 4d 01 ef 4c 39 fd 0f 82 12 fa ff ff e9 00 f9 ff ff e8 34 bf a9 ff 48 8b 34 24 48 c7 c7 40 14 1a 90 e8 34 99 90 09 90 <0f> 0b 90 e9 46 ff ff ff e8 16 bf a9 ff 48 3b 1d 1f fa 2a 0c 0f 84
-RSP: 0018:ffffc9000543f548 EFLAGS: 00010286
-RAX: 8000000000000001 RBX: ffff888023a82400 RCX: 0000000000000000
-RDX: 0000000000000004 RSI: ffffffff8e62d962 RDI: 0000000000000001
-RBP: 0000000000008c98 R08: 0000000000000001 R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000000 R12: 0000607edd7a7c98
-R13: 0000000000000000 R14: ffff888023a82480 R15: 0000000000008c98
-FS:  00007f0d6dfb46c0(0000) GS:ffff888122561000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000200000007000 CR3: 000000005a0c3000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- sbitmap_free include/linux/sbitmap.h:187 [inline]
- scsi_device_dev_release+0x5fc/0x12b0 drivers/scsi/scsi_sysfs.c:482
- device_release+0xd2/0x270 drivers/base/core.c:2640
- kobject_cleanup lib/kobject.c:689 [inline]
- kobject_release lib/kobject.c:720 [inline]
- kref_put include/linux/kref.h:65 [inline]
- kobject_put+0x1f7/0x640 lib/kobject.c:737
- put_device+0x1f/0x30 drivers/base/core.c:3886
- __scsi_remove_device+0x2a3/0x430 drivers/scsi/scsi_sysfs.c:1527
- scsi_alloc_sdev+0xc2a/0xe90 drivers/scsi/scsi_scan.c:384
- scsi_probe_and_add_lun+0x555/0xd30 drivers/scsi/scsi_scan.c:1227
- __scsi_scan_target+0x1a3/0x4b0 drivers/scsi/scsi_scan.c:1803
- scsi_scan_channel+0x1b6/0x1e0 drivers/scsi/scsi_scan.c:1897
- scsi_scan_host_selected+0x307/0x3f0 drivers/scsi/scsi_scan.c:1922
- scsi_scan drivers/scsi/scsi_sysfs.c:151 [inline]
- store_scan+0x435/0x480 drivers/scsi/scsi_sysfs.c:191
- dev_attr_store+0x58/0x80 drivers/base/core.c:2509
- sysfs_kf_write+0xf2/0x150 fs/sysfs/file.c:145
- kernfs_fop_write_iter+0x3e0/0x5f0 fs/kernfs/file.c:345
- new_sync_write fs/read_write.c:575 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:667
- ksys_write+0x12a/0x250 fs/read_write.c:719
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f0d6d1a9a19
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f0d6dfb4028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007f0d6d435fa0 RCX: 00007f0d6d1a9a19
-RDX: 0000000000000005 RSI: 00002000000004c0 RDI: 0000000000000007
-RBP: 00007f0d6d239156 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f0d6d436038 R14: 00007f0d6d435fa0 R15: 00007ffd731f8988
- </TASK>
-
-
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
+Fixes: 9730ffcb8957 ("cxgbit: add files for cxgbit.ko")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+A reproducer is available on request.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+ drivers/target/iscsi/cxgbit/cxgbit_target.c | 2 ++
+ drivers/target/iscsi/iscsi_target.c         | 2 ++
+ 2 files changed, 4 insertions(+)
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+diff --git a/drivers/target/iscsi/cxgbit/cxgbit_target.c b/drivers/target/iscsi/cxgbit/cxgbit_target.c
+index 3698f2eb097e3..b9abc735284ee 100644
+--- a/drivers/target/iscsi/cxgbit/cxgbit_target.c
++++ b/drivers/target/iscsi/cxgbit/cxgbit_target.c
+@@ -1179,6 +1179,8 @@ cxgbit_handle_text_cmd(struct cxgbit_sock *csk, struct iscsit_cmd *cmd)
+ 			pr_info("Dropping Text"
+ 				" Command CmdSN: 0x%08x due to"
+ 				" DataCRC error.\n", hdr->cmdsn);
++			if (hdr->ttt == cpu_to_be32(0xFFFFFFFF))
++				iscsit_free_cmd(cmd, false);
+ 			return 0;
+ 		}
+ 	}
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 2b4956f46c132..9810e3dfcc1ce 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -2300,6 +2300,8 @@ iscsit_handle_text_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 					" DataCRC error.\n", hdr->cmdsn);
+ 					kfree(text_in);
+ 					cmd->text_in_ptr = NULL;
++					if (hdr->ttt == cpu_to_be32(0xFFFFFFFF))
++						iscsit_free_cmd(cmd, false);
+ 					return 0;
+ 				}
+ 			} else {
+-- 
+2.53.0
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
