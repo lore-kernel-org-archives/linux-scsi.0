@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990552;
-	b=S6ymBTkSjl4U/PqDnT8YUhMMVoDpQpQHiIwnfaOiMWlnaLxZTluxWKpmrKOAwkgJ0ZvT
-	 w9366Xg96hAj51qfc9CJST5EMtSl2R7yfrOSFjy2TiUqaRJnJCvdhUVexfXNtRq67/eM+
-	 0BpU9nmYtCxTySUCUGzAgDFmT9pEEGdqFczndwlM3H+RFngyVHYv2Q29hbFGvVNaUfW2e
-	 KkcLMYcM+8A7gvPTzIRSGA6i6ZmLq+vvbPS5rd7w5pJrgWQzz+YdiaLXPdUTwJu/h8dDo
-	 bQHs0oUD8C/x30GDcsQI5VLeyWHRSCFVy+kuBiing85Ex8aKxTdA2vmZP6QSC06geVQ==
+	t=1795993680;
+	b=nEDobbTcFEzF6DEKfZAZaw0NH4kY5z4KF3rMhT2rwYN5RqFQRYOytl04SgleT0aDpk6K
+	 hD1PVGqRNjV9KH6ZRuSS9af19YCG8H9K3lwjYxHTBVMdgel8j1H6KK9HVpu0/8kEJ/oZG
+	 SJHqAj0+vy9trUYjkTYDCxPoa3wvjSnqDRIlaTN8ZGkKUvAIkARfjxwtkzxUxYJuBwg8D
+	 Fuxp1ibGNJSDYvVUEevgpNiqkbZQO70zs/gAN7oCaaF2RBhA2BhqscT0Yk7tPcNM1mSHI
+	 41yHl8w1wpVN2yuz+9z2uvfhSevtP7LogQuaN62x7cD9TXBkk4JEVeurXapRyB848Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990552;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nTlxRVu7b4Td1WC/fbzPL7mYbIhA/pCUjr0zIc8euRw=;
-	b=hQT5vvfYNCOA4jiJZOCwJ4lc2T1wEJ/1HBBxBbGUsvgN7Pn8fnfleyIss8hJU1iuTEeK
-	 LzIaaB7uzioCbjP8IZ4DvqrLwnAjFeJS2X+K6MWsNBwwo1ugARWU96be1XQoOH8v/JoS3
-	 KjXBx1EEtFEjjZm1DqRVdIYAwM1vp/z6cBiytgtmHIqnU5OhxTW9XMbaXeLuUxEjc3pPy
-	 Z77Am24iPUowdhyhq67MIIRPFDtDm2apMJohYd2IiRbY8Kn1qCDn+A+To/06iJ0cQMWD0
-	 tj/jgBxw/M4b+HpltbDsihNAFp3iIR2SKwsOZUekauKThJdmP+00Ez+XGXhjNYviEvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795993680;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=MPh39PHo/p+Il4KyVCh3hMrhKVlgZkPVKT1MTD8NQaM=;
+	b=skfe/YPp8diQgbx0cP1pHv2Wbrehf1HJ2ARh80wXxShxy2U2je00+B2RbMs1aawunx54
+	 lOGiHvt33iX7N0hEdayfVkkMa1p98nB0M+vmsajbl/ivpsKJ1a+JbSy4zkwvSpSde5cUL
+	 xfF1PoMsbQkDviWi3o827L5V39v0Dx6Kryp41l02mJK2T3fwQKts9vpPDl80rfcbDyMfv
+	 MIflXUmEpFR31HSHch4IPRYFfbdB2b5/3Ow/kHWp+bFCwUjubxJnJK6VsygHqYuqFsrMY
+	 n/gH9jpSdvkRBT8rAAiVdX52LbpXOEtyAD7TODRWPdMv/a0BmmgbeYd66GGFG+61phw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QTSPIln/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041AB606A329;
-	Sun, 29 Nov 2026 22:15:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTSPIln/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B8391F000C1;
-	Sun, 29 Nov 2026 22:15:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795990551;
-	bh=nTlxRVu7b4Td1WC/fbzPL7mYbIhA/pCUjr0zIc8euRw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QTSPIln/XdhUJ+ZZR5faQqOK79Fz72R8+sIMR1/KNhM0TIS1MSQkqVHg7BMUjEmft
-	 4DmrFwseN7i7hrZ2ttBM7ilH3coR6wMfcS+T8nr624criLTfc4dUIyUa6lUsRCJwFI
-	 iL71gcLLue07JtVyf0m6bsPicvaG5DdMSOnuzvkRXmCQlkU48+FupBozvQ/AKSt7TN
-	 xBX5q7uMpZkASeq1+/dVUTFFAc13gT2F5UDiGPmF5pRlcWfxd5uC6tEQlqGMzidwOa
-	 gRM+M0WP2WKU2Dm1rdGCtOkqqi707WTMZno6FiH6FyeUc8klkpwvqY7myBQoc0o16a
-	 BEaj3lxH9jbIw==
-Date: Sun, 29 Nov 2026 23:15:48 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Aaron Tomlin <atomlin@atomlin.com>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
-	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
-	eperezma@redhat.com, tom.leiming@gmail.com,
-	ionut.nechita@windriver.com, corbet@lwn.net,
-	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
-	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
-	nick.lange@gmail.com, marco.crivellari@suse.com,
-	rishil1999@outlook.com, linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
-Message-ID: <awykFNkhWy57QU3Y@pavilion.home>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 865E6606A325
+	for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 23:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 865E6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cc89e86e9eso11389722b6e.3
+        for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 15:08:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795993679; x=1796598479;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MPh39PHo/p+Il4KyVCh3hMrhKVlgZkPVKT1MTD8NQaM=;
+        b=nULXUJMujydgdZrhfapeTyy8i04hwze2aMw9SSHdw33QJc2cL6C5xOUOs5nzNnvVIj
+         LIqfWNofde4a+dAhfiC5KCEZePRLnKk3HB5vqDKsgy6d0vLyNwwTQTwevyO7lBgQpcoA
+         1Pycf0L0kFb5qRCNCFcVY1a5PZBBBI+wozPJbSKj+/mwomffRZAophWJdHwJyLfGGH5/
+         uME3KIoeOlPWra2CgoMozJ/5OoYCwoIqPNx/24PWkJ8OYt+f5s51qTVx6ZKonGFi2Ang
+         6g+ygWdKoE+MOyskKdIq7BNLdyTBJmy6yus5qKEqPMe9KtGlwbir0ib4RcXa+5O7pHPv
+         MvIw==
+X-Forwarded-Encrypted: i=1; AL+hErFWCcn2AlrfLChUt9xPyyRQoTLNb7SN6yEF/gjiwNv2YjJCgB+MBu41ElvnB9RNLQVErPqfolciobmu@vger.kernel.org
+X-Gm-Message-State: APuU4Z+i1cIsNkKK1vdcMXFQzQaqd2PiQJBnBXH8Q2od/b2zZMi0RsHO
+	PMdDPkcRWQIokvDW/RWvEtPYYvEURlth1um5OQzXArgWdXCTkzl/ZJgMK1fC+Bibk0+GMIbXAAF
+	e5ecJACUXltdht55yLyPW2xLMmLY4kGmcw8Ep3ApHYJKBUzSoxoKJTCuu+6M=
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -69,87 +58,150 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
+X-Received: by 2002:a05:6808:c12e:b0:572:1c6:6108 with SMTP id
+ 5614622812f47-57a0a20aff8mr33152052b6e.12.1795993679580; Sun, 29 Nov 2026
+ 15:07:59 -0800 (PST)
+Date: Sun, 29 Nov 2026 15:07:59 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0cb04f.8be61036.1c76e2.004f.GAE@google.com>
+Subject: [syzbot] [block?] WARNING in scsi_device_dev_release
+From: syzbot <syzbot+01c4f5314d8c18f22177@syzkaller.appspotmail.com>
+To: James.Bottomley@HansenPartnership.com, hare@suse.de, 
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-scsi@vger.kernel.org, martin.petersen@oracle.com, ming.lei@redhat.com, 
+	mkp@kernel.org, sumanesh.samanta@broadcom.com, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a écrit :
-> Hi Thomas, Jens, Sebastian, Frederic,
-> 
-> This is version 17 of the series enabling multiqueue devices and managed
-> interrupts to adhere to CPU isolation constraints. The series has been
-> rebased on v7.4-rc1-3893-g946d9ed1aa02.
-> 
-> Background and Problem
-> ======================
-> 
-> Modern multiqueue storage controllers (e.g. NVMe devices) typically
-> allocate one hardware queue and interrupt vector per possible CPU. When
-> CPU isolation is requested via "isolcpus=managed_irq", vector spreading in
-> irq_create_affinity_masks() still distributes vectors across all possible
-> CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterwards.
-> However, that filtering only works when a vector's affinity mask contains
-> both housekeeping and isolated CPUs. When per-CPU queues are allocated,
-> isolated CPUs receive dedicated vectors whose masks contain no housekeeping
-> CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, leaving
-> completion interrupts for I/O submitted on isolated CPUs targeted directly
-> at those isolated cores.
-> 
-> Proposed solution and architecture
-> ==================================
-> 
-> Rather than introducing a separate "isolcpus=" sub-parameter as explored in
-> earlier iterations, this series fixes "isolcpus=managed_irq"
-> (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library,
-> generic IRQ affinity allocator, block layer, and virtio-fs:
-> 
->         1.  Bounded topological CPU grouping
-> 
->             lib/group_cpus introduces group_mask_cpus_evenly(), a bounded
->             counterpart to group_cpus_evenly() that confines NUMA and CPU
->             locality grouping strictly to a caller-supplied cpumask while
->             preserving two-stage (present-first, non-present second)
->             spreading for CPU hotplug safety.
-> 
->         2.  Managed and reserved IRQ affinity confinement
-> 
->             The genirq/affinity subsystem queries
->             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and passes
->             it to group_mask_cpus_evenly(), restricting managed interrupt
->             vector calculation and distribution exclusively to housekeeping
->             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or device
->             configuration queues) are also confined to housekeeping CPUs by
->             default via irq_set_reserved_mask(), while remaining unmanaged
->             so user space can adjust their affinity after probe.
-> 
->         3.  Block layer and virtio-fs queue mapping
-> 
->             Both blk-mq and virtio-fs bound their queue counts to the
->             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeeping
->             CPUs to hardware/request queues first. Any remaining possible
->             CPUs (including isolated CPUs) are then distributed evenly
->             across the active housekeeping-backed queues, allowing tasks on
->             isolated CPUs to submit I/O while completion interrupts fire
->             exclusively on housekeeping cores.
-> 
->         4.  CPU hotplug protection
-> 
->             To prevent I/O stalls, the block layer rejects hotplug requests
->             that attempt to offline the last online housekeeping CPU
->             serving a hardware context (hctx) while any isolated CPU mapped
->             to that hctx remains online (with system suspend and
->             hibernation exempted via cpuhp_tasks_frozen).
-> 
-> Please let me know your thoughts.
+Hello,
 
-I don't get all the details but I like the idea. Also I like that
-this is enhancing managed_irq instead of introducing yet another flag.
+syzbot found the following issue on:
 
-Acked-by: Frederic Weisbecker <frederic@kernel.org>
+HEAD commit:    822ba3a89c78 Merge tag 'arm64-fixes' of git://git.kernel.o..
+git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=12310903580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=284ed4d28353a6ff
+dashboard link: https://syzkaller.appspot.com/bug?extid=01c4f5314d8c18f22177
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14622dbd580000
 
-Thanks!
+The issue was bisected by AI to:
 
--- 
-Frederic Weisbecker
-SUSE Labs
+commit c548e62bcf6adc7066ff201e9ecc88e536dd8890
+Author: Ming Lei <ming.lei@redhat.com>
+Date:   Fri Jan 22 02:33:08 2021 +0000
+
+    scsi: sbitmap: Move allocation hint into sbitmap
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=d8329c3a-1a26-41d0-9dab-58428a8b6e0b
+
+AI-generated root cause summary:
+In sbitmap_init_node() (lib/sbitmap.c), when kvzalloc_node() fails to allocate
+sb->map after init_alloc_hint() has already succeeded, the error path calls
+free_percpu(sb->alloc_hint) without resetting sb->alloc_hint to NULL. During
+SCSI device allocation failure cleanup in scsi_alloc_sdev(),
+__scsi_remove_device() drops the device reference and triggers
+scsi_device_dev_release(), which unconditionally calls
+sbitmap_free(&sdev->budget_map). Because sb->alloc_hint still holds the dangling
+per-CPU pointer (and sbitmap_free() in include/linux/sbitmap.h also does not
+clear sb->alloc_hint), free_percpu() is invoked a second time on the
+already-freed per-CPU allocation, triggering the WARN_ON_ONCE(1) in mm/percpu.c.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=01c4f5314d8c18f22177
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+01c4f5314d8c18f22177@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: c548e62bcf6a ("scsi: sbitmap: Move allocation hint into sbitmap")
+
+Node 1 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Node 1 hugepages_total=2 hugepages_free=2 hugepages_surp=0 hugepages_size=2048kB
+46836 total pagecache pages
+0 pages in swap cache
+Free swap  = 124996kB
+Total swap = 124996kB
+2097051 pages RAM
+0 pages HighMem/MovableOnly
+438546 pages reserved
+0 pages cma reserved
+------------[ cut here ]------------
+1
+WARNING: mm/percpu.c:2262 at free_percpu mm/percpu.c:2262 [inline], CPU#1: syz-executor419/6020
+WARNING: mm/percpu.c:2262 at free_percpu+0x7cd/0x1510 mm/percpu.c:2239, CPU#1: syz-executor419/6020
+Modules linked in:
+CPU: 1 UID: 0 PID: 6020 Comm: syz-executor419 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:free_percpu mm/percpu.c:2262 [inline]
+RIP: 0010:free_percpu+0x7cd/0x1510 mm/percpu.c:2239
+Code: 49 29 c7 4d 01 ef 4c 39 fd 0f 82 12 fa ff ff e9 00 f9 ff ff e8 54 b6 a9 ff 48 8b 34 24 48 c7 c7 40 19 1a 90 e8 d4 6d 91 09 90 <0f> 0b 90 e9 46 ff ff ff e8 36 b6 a9 ff 48 3b 1d bf fe 2a 0c 0f 84
+RSP: 0018:ffffc9000398f540 EFLAGS: 00010286
+RAX: 8000000000000001 RBX: ffff888020e85c00 RCX: 0000000000000000
+RDX: 0000000000000004 RSI: ffffffff8e62e6c9 RDI: 0000000000000001
+RBP: 0000000000025cf0 R08: 0000000000000001 R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000000 R12: 0000607edd7c8cf0
+R13: 0000000000000000 R14: ffff888020e85c80 R15: 0000000000025cf0
+FS:  000055557344d400(0000) GS:ffff88812255d000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f2957eab708 CR3: 000000005a68c000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ sbitmap_free include/linux/sbitmap.h:187 [inline]
+ scsi_device_dev_release+0x5fc/0x12b0 drivers/scsi/scsi_sysfs.c:482
+ device_release+0xd2/0x270 drivers/base/core.c:2640
+ kobject_cleanup lib/kobject.c:689 [inline]
+ kobject_release lib/kobject.c:720 [inline]
+ kref_put include/linux/kref.h:65 [inline]
+ kobject_put+0x1f7/0x640 lib/kobject.c:737
+ put_device+0x1f/0x30 drivers/base/core.c:3886
+ __scsi_remove_device+0x2a3/0x430 drivers/scsi/scsi_sysfs.c:1527
+ scsi_alloc_sdev+0xc2a/0xe90 drivers/scsi/scsi_scan.c:384
+ scsi_probe_and_add_lun+0x555/0xd30 drivers/scsi/scsi_scan.c:1227
+ __scsi_scan_target+0x1a3/0x4b0 drivers/scsi/scsi_scan.c:1803
+ scsi_scan_channel+0x1b6/0x1e0 drivers/scsi/scsi_scan.c:1897
+ scsi_scan_host_selected+0x307/0x3f0 drivers/scsi/scsi_scan.c:1922
+ scsi_scan drivers/scsi/scsi_sysfs.c:151 [inline]
+ store_scan+0x435/0x480 drivers/scsi/scsi_sysfs.c:191
+ dev_attr_store+0x58/0x80 drivers/base/core.c:2509
+ sysfs_kf_write+0xf2/0x150 fs/sysfs/file.c:145
+ kernfs_fop_write_iter+0x3e0/0x5f0 fs/kernfs/file.c:345
+ new_sync_write fs/read_write.c:575 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:667
+ ksys_pwrite64+0x113/0x230 fs/read_write.c:774
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fef31abed37
+Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+RSP: 002b:00007ffe60061720 EFLAGS: 00000202 ORIG_RAX: 0000000000000012
+RAX: ffffffffffffffda RBX: 000055557344d400 RCX: 00007fef31abed37
+RDX: 0000000000000005 RSI: 00007fef31af40c8 RDI: 0000000000000006
+RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffe60061820
+R13: 0000000000000002 R14: 0000000000000004 R15: 000055557344d3d8
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
