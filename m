@@ -1,58 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795939129;
-	b=O3Xsjbp4XZ0Su5ai3FlNeDfGmNw6qVuZRtcFobKp5x/kh0UtatVURMUVIHzAzxw93OYN
-	 +8ObNm9bhpZHCQIsqw6avu+hnodfFtwTg5m+wpRHDiSyyUSTSBsY42ptWPyvIK3/OFXuc
-	 gyvP3d2B9Zmm0CSeqTAY8/awk7wVkDe0lUZHQ5iirI6Fuq5VnV+jm/enxrlGL3ZcK8C/s
-	 YO4v5O+0RqjXTUkWeunBy15ONoGsvCLhIDI47Pq2jEQeYA3zjatXjaFj8ptvdykQDydG9
-	 +f7fwriK9aen0fb9dKwpOU8bmP6K7MF2Y57/1saGfvTDhvXjqvEPK5cXFVx678C05ZQ==
+	t=1795942590;
+	b=4dXv5XHcyHPVchOjnnJf9gSG8I7A1OLy3GhZtPIayz+RkrAeYZa3yY1IfBtvgdLIB4es
+	 UwtNqea01RwOGs/6+BHzY8/JVwB/wJasAkIPw7b4KzBU51xGilzUNwShgbtE3c0XRodLX
+	 sg7ONqGFBBd+gesdGw33Pz+LghHKWfi23qRJ0l2RwvUOjgpdavLB3UUWIPIk0AtQdozDv
+	 f5Tg2g1tiOHUiYTRQsnD/kNszAjlK0SlDdRKVpzi9it6UOWeFgkhn7RahdKyvdOwnpw75
+	 uMtw9p0CvY9fzxJG3IdhKkEk6e3pmzjk08g6BGNqHqr27jQLjnz0tp7brKlCGu/6K0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795939129;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=tShp9QTHsRClrtUWzP39gkq6cQ+Ej55asj5MiZdhiR0=;
-	b=W+qDYgrLtDOQg82rftYOBKh+YsrqPm1/DSAqvffd63j1KRx3NS9+0i9ZQKzopgbFQfTZ
-	 RWkyjCpeEnT+HFkomY49bzX8wqb5v6V8gpcyo8Z0Xbv362/XkxZnqEYPODLjstczWr5DT
-	 HdmHcRBzHpIAXysHHkoD97x7L/WJnckwflUrDKAXH/acsx1Wzbj+t7775QmXe7plJZQo5
-	 QZdj9KWISe3K7xD5sHfxfVCd7MCRcSfcyTR/dtX8pMCtcAu9uhVwRmp30p1Ge7ymU4yVp
-	 3oPyiSbMz2wu6JLkw+l5e0u7mbG6l8Gns9EsJH04W1JBf/BvewnE9j+oukzT2mX7Dxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942590;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+	b=ab+fYT0EwQsXsoYmrKfR4iz8WSDedtfxi3wHSVFXgcoAuNK26QEV8n9BaEF/zKUhjbzJ
+	 Zbx+ZjrCt2nd3yGp2smCiod3fb7MpY59b+ngFzGv/6epm3PdTBELu8TzxTdU0pSoArseB
+	 ZzQJ0DREbeK3ddDMbHciEZQIatpQfJbN1w1DDTFx44iiwuau6LqZTzhPxX/o/Mzb1pNlk
+	 ZonoiR6gghcoTGAEbMWoyyyew0552MWyHryKx333nibk3xVV4iZnkVvD4gnZx2tmv6c/X
+	 C3tE2mpy52xMF3d3T9JgZt7iKBCbCAItPfd0AMW+4cSQBoj0txC/J/q379xQcfEYSPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsQtHW+R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JLPN/nWP";
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397F1606A31C;
-	Sun, 29 Nov 2026 07:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8077B606A323
+	for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 08:56:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8077B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsQtHW+R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE241F00897;
-	Sun, 29 Nov 2026 07:58:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795939129;
-	bh=tShp9QTHsRClrtUWzP39gkq6cQ+Ej55asj5MiZdhiR0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GsQtHW+R9Ug5oYIrPaxTgV9rlZuTdlujKmu0qjs0vTbTwhBWBriCq3QfYxBJjB9YB
-	 kBLB357KohS1+ssm3tcODl1Qro5wB4wQ3acPtVRoCqGdNYO/R8q+PJ8tEu+qftkeDI
-	 fum/onAjXl4CHo1swWO0XkDR6TxU9Lg41GbcYzAZAR9xpr3tJhgozaFykmiC3w0ca/
-	 IXXcrzkp7h+Us4I+kV5t2yVYArbt/udcmrCxor9IuDEFG/zuljMNsjqz16exsLm4aJ
-	 BMOUATIYwx0foYgY7hN7IGLIgYQwh6aMIXfkDHWVaFRWU1c1xn2jeSfhhJt+1eDQX7
-	 r9Y06jsbqNxKg==
-Message-ID: <sashiko-outbox-239409@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 05/10] blk-mq: use hk cpus only when
- isolcpus=managed_irq is enabled
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aaron Tomlin" <atomlin@atomlin.com>
-Cc: linux-scsi@vger.kernel.org, virtualization@lists.linux.dev, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261129045436.255364-6-atomlin@atomlin.com>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129045436.255364-6-atomlin@atomlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 07:58:48 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLPN/nWP
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f037bc348dso74439785ad.0
+        for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 00:56:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795942589; x=1796547389; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+        b=JLPN/nWPXdWDWsPWKzjyrue9UzLSwl27HltDSu7lqSS0sgLpg56VT7oXEuW2vjrR+C
+         r+iwwSNJM9LHJLHlaNH5bqnBECPexzvJBxnDoHyqblFIuWggPgx4FrnanLjsM7lcvnFG
+         6aDEG9YzGCSC3UfJtIznfeBbi4sC3rcD1OfLnuKC4vhMngaK8T3D+KFiY+LUpsKYi3CW
+         K3MxAZVkRJTC+lt5yAVHWNNhjYfAb4sO9mrsZ75vCDmhRcnP5Lse2jVPHX2BE8nXQ2i3
+         F7n97WRHqLh5Zl/Ba2Jto4Lu3hANsf1Rde0PujxZxk/PBV+RIpG5s9+Z/7L6iWXVNIuh
+         +YYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795942589; x=1796547389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+        b=xpwqieGfB05p69k0CG+tU0hyDufZ7P/CRaXvcswlqR0uaG1cDpYHP7et5/wme74ikG
+         qyttiM0BFADIxDSXVYl+4+88FqpPc3BcRbiy4vhn4GFAoVw83dR3VZBtL/8JU7ys0AF7
+         06ua9YZ1dkrrEF8tbIdm4I/QS+64tzJ6I/F2lr/MJPKyiWYHSGVgizBTVbrWdpT4D/oW
+         CZ4pOn9wVBipdcmtiFB6RZS4SOJ+4M7Gy+QBzVE6lksDGpHtKF711OpKFMMlaxj6C9WY
+         1KKJP3Z0RKXyOe46/B6zb6vTkoHptKGIwHhacfn/PUr+Oj73I0OlPfB3VWHI/UeGGmje
+         FZyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwILboVdt0kiSpZIQKJnjtTrsDtUT/A1rUqAp6+D/0onWMTYK5Dizp7Zz+ZFSTGkETo23Iyzgnro7O@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HC5VN7B3n0y9BCZK3QoRIRPWsCDr1MW1t17OEq5+J2YGxJXk5
+	s7OxdUxOHHxszogEdf+ayNB9GElyat4V1qo1Xjn7iBIW65xjXwQZu3I2
+X-Gm-Gg: AZFdTZeNuakH5k6oaOqSUTlkycBZfHyR8faSssL9O1Pc1s7tqLx/CntZO9J3As3k5hE
+	9KX1JEeMeb3lr3Dh9+1UKLMZ+prD/zZLoBszW/GOrvkjxBfHh08gbt7qZVXrjNoAesH4VgEr3UC
+	1MAECPfW1lUQ01aSTJ/nhDd+JGhFDlEunn5kpNktXxRTCOoRdqbLovn6eGrkgInnBufdo2f14hr
+	Qu1RKkYbm5vs0Zduo0apZXqFoYWULVL4O/jRuhIOKtYZxNWaaIZgNfCDig5m49ext3zQDtjd/cO
+	PspI2rMabQ2B9Eige2kXaCHylshvahaiAoZsf7tjkBXTBHcrwO2YwCBdezorJtIwIOYQTVd/5w/
+	3yIYizYGEM+Vu6Gxweoyw6kiNP1RbdL5z3GHAm6s0pQU6lOwa3plj0Zg7cpVvVQIa+soSWeNuet
+	wFbM6UXwzgMO08WaGNFysbfKA4rd1ZfgxG6YYH4Tm0rudg2GD5H6p1SAFLDKG1XAyfAKtxyxDTB
+	/IjdDR4YoPf/3yA04HKag0rKoCEZeh/L75cSkvPHL6HB4yg1u87ztOixpA5xT+NPrIWYfWvL1Fk
+	RUmwgKGdYyQk7GNRg7itlClScp15O7M+RQs4iK3HFa3AzUZJP3DcCqdxaLXx6fJekfo/j5XFM1W
+	D3Vx1ZQvVbzynqSXJaC10h29RS0gsAT8nlRZZSgXXy6KTTwmoz26STyfvKtE60aLH+DiG2wX6Op
+	nwa6cA
+X-Received: by 2002:a17:902:e88e:b0:2f0:4f8d:377a with SMTP id d9443c01a7336-2f04f8d38d3mr290354535ad.34.1795942588601;
+        Sun, 29 Nov 2026 00:56:28 -0800 (PST)
+Received: from localhost.localdomain ([2601:1c2:4100:453:29cf:2f71:51d4:4a57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 00:56:27 -0800 (PST)
+From: Jack Wallner <jackwallner@gmail.com>
+To: Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org,
+	Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-pci@vger.kernel.org,
+	Ajit Khaparde <ajit.khaparde@broadcom.com>,
+	Sriharsha Basavapatna <sriharsha.basavapatna@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	Sunil Goutham <sgoutham@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Ketan Mukadam <ketan.mukadam@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	Andy Lutomirski <luto@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>
+Subject: [PATCH 0/8] Preserve object size through PTR_ALIGN()
+Date: Sun, 29 Nov 2026 00:56:02 -0800
+Message-ID: <20261129085612.22266-1-jackwallner@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,233 +125,110 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] blk-mq: offline housekeeping queues marked active in
-  blk_mq_map_queues()
-- [Low] blk-mq: commit message examples contradict blk_mq_map_queues()
-  behavior
---
+PTR_ALIGN() rounds a pointer up by casting it to unsigned long and back,
+which makes the compiler lose track of the object the pointer belongs
+to. __builtin_object_size() and __builtin_dynamic_object_size() then
+return "unknown" for the result and FORTIFY_SOURCE cannot bound accesses
+made through it. This is KSPP issue 191:
 
-commit b027119b22c4d4a60567ed849ca88fa491e6c4b3
-Author: Daniel Wagner <wagi@kernel.org>
+  https://github.com/KSPP/linux/issues/191
 
-blk-mq: use hk cpus only when isolcpus=3Dmanaged_irq is enabled
+Patch 7 changes PTR_ALIGN() to add the padding to the original pointer
+instead, which is the approach the October triage note on that issue
+suggests. Patch 8 adds a KUnit test. Patches 1 to 6 prepare callers.
 
-This commit restricts blk-mq queue counting and CPU-to-hctx mapping to
-housekeeping CPUs when isolcpus=3Dmanaged_irq is enabled, and distributes
-remaining isolated CPUs across active hardware queues.
+Patch 1 changes two crypto templates that compute an address starting
+one past the end of a struct member. That only escaped a FORTIFY warning
+because of the integer cast in PTR_ALIGN().
 
-[ ... ]
+Patches 2 to 6 convert the ten callers that pass a dma_addr_t to
+PTR_ALIGN() over to ALIGN(), one patch per subsystem. Patches 3, 4 and 6
+are needed before patch 7: without them it adds cast warnings on 32-bit
+kernels with a 64-bit dma_addr_t. Patches 2 and 5 are
+for drivers that depend on 64BIT, where nothing would warn, and are only
+there so that no caller passes an integer to a macro meant for pointers.
 
->     A corner case is when the number of online CPUs and present CPUs
->     differ and the driver asks for less queues than online CPUs, e.g.
->    =20
->         8 online CPUs, 16 possible CPUs
->    =20
->         isolcpus=3Dmanaged_irq,2-3,6-7,12-13
->         virtio_blk.num_request_queues=3D2
->    =20
->             Queue mapping:
->                     hctx0: default 0 1 2 3 4 5 6 7 8 12 13
->                     hctx1: default 9 10 11 14 15
+PTR_ALIGN_DOWN() is not changed. Its result is often meant to point
+before the object its argument points into (the start of a page or of a
+block of page table entries), so it needs its own look at the 25 users.
+Patch 7 has the details.
 
-[ ... ]
+I do not know which tree this should go through. The driver patches are
+independent of each other and can be picked up by their maintainers. If
+it is easier, the whole series could go through the hardening tree with
+acks.
 
->         1.  Coarse queue grouping
->    =20
->             Because the driver requests only 2 queues, the 10 possible
->             housekeeping CPUs are partitioned into two groups: hctx0
->             receives CPUs 0-1, 4-5, and 8, while hctx1 receives CPUs 9-11
->             and 14-15. All isolated CPUs (both online cores 2-3, 6-7 and
->             offline cores 12-13) are mapped to hctx0 to share submission
->             capacity without allocating excess queues.
+Testing, on mainline at 946d9ed1aa02 (v7.4-rc4 plus a few merges), all
+with the full series applied unless noted:
 
-[ ... ]
+- lib/tests/fortify_kunit and the crypto self-tests
+  (CRYPTO_SELFTESTS_FULL) under QEMU on x86-64, built with GCC 13.3 and
+  with Clang 18, with and without KASAN: 26 of 26 fortify cases pass and
+  there is no FORTIFY or KASAN report. With the old macro the new test
+  case fails on both compilers and the other 25 pass. Without patch 1
+  the GCC boot prints the warning quoted in patch 1.
+- The same boot with Clang 18, UBSAN_BOUNDS and UBSAN_TRAP, which turns
+  on -fsanitize=local-bounds, with and without the series: no trap.
+- allmodconfig builds with W=1 of the C files that use PTR_ALIGN(),
+  before and after: x86-64 and i386 with GCC, and x86-64, arm64, arm,
+  riscv and powerpc with Clang. No new diagnostics in any file that
+  builds. arch/x86/kernel/unwind_frame.c is not part of that
+  configuration and fails to compile with and without the series. 125
+  of the 136 files build in at least one of these. Six more build with
+  the series applied on s390, loongarch and mips with Clang, without a
+  diagnostic from the macro. The other five did not build in any
+  configuration I tried.
+- sparse (built from git) on the callers that align __user and __iomem
+  pointers on x86-64: no new warnings, also with -Wcast-to-as.
+- The compile-time scan described in patch 7, which is how I looked for
+  callers that would get a new FORTIFY report.
 
->     Noteworthy is that for the normal/default configuration (without
->     isolcpus=3D) the mapping will change for systems which have non
->     hyperthreading CPUs. The main assignment loop will completely rely th=
-at
->     group_mask_cpus_evenly to do the right thing. The old code would
->     distribute the CPUs linearly over the hardware context:
->    =20
->         queue mapping for /dev/nvme0n1
->                 hctx0: default 0 8
->                 hctx1: default 1 9
->                 hctx2: default 2 10
->                 hctx3: default 3 11
->                 hctx4: default 4 12
->                 hctx5: default 5 13
->                 hctx6: default 6 14
->                 hctx7: default 7 15
->    =20
->     The assign each hardware context the map generated by the
->     group_mask_cpus_evenly function:
->    =20
->         queue mapping for /dev/nvme0n1
->                 hctx0: default 0 1
->                 hctx1: default 2 3
->                 hctx2: default 4 5
->                 hctx3: default 6 7
->                 hctx4: default 8 9
->                 hctx5: default 10 11
->                 hctx6: default 12 13
->                 hctx7: default 14 15
+Not tested: any of the drivers on real hardware, GCC other than 13.3,
+Clang other than 18, LTO builds, and sparse on the arm64 __user caller.
+linux-next has four new PTR_ALIGN() users in lib/crypto/tests/ that the
+scan did not cover. They align pointers into buffers allocated with
+room for the padding.
 
-[Severity: Low]
-Do these two examples in the commit message match the actual mapping code?
+Use of AI tools, as Documentation/process/generated-content.rst asks:
+the code, the test and the changelogs in this series were written by an
+AI coding assistant (Anthropic's Claude, run in Claude Code). I asked it
+to pick one open KSPP issue and produce a fix that could be merged, and
+then had separate Claude sessions review the result with the instruction
+to find reasons to reject it. Those reviews are where the caller changes
+in patches 1 to 6, the compile-time scan and the UBSAN boot came from.
+The assistant also ran every build, boot and scan listed above, on my
+machines. I have read the series and the test results, and I am
+responsible for it.
 
-In the first quoted example, both blk_mq_map_queues() and
-blk_mq_map_hw_queues() mark hctx0 and hctx1 as active in active_hctx
-because both receive possible housekeeping CPUs from constraint, and the
-unassigned-CPU loop then spreads isolated CPUs across both queues via
-find_next_bit_wrap() (mapping CPUs 2, 6, 12 to hctx0 and CPUs 3, 7, 13 to
-hctx1) rather than placing all isolated CPUs on hctx0.
+Jack Wallner (8):
+  crypto: gcm, ccm - Derive the rfc4106/rfc4309 IV from the request
+    context
+  crypto: nitrox, octeontx, octeontx2 - Use ALIGN() on DMA addresses
+  misc: pci_endpoint_test: Use ALIGN() on DMA addresses
+  be2net: Use ALIGN() on a DMA address
+  octeontx2-pf: Use ALIGN() on a DMA address
+  scsi: be2iscsi: Use ALIGN() on a DMA address
+  vdso/align: Preserve object size through PTR_ALIGN()
+  kunit/fortify: Add PTR_ALIGN() object size test
 
-In the second quoted example, blk_mq_map_queues() already used
-group_cpus_evenly() before this patch; when HK_TYPE_MANAGED_IRQ is disabled,
-constraint is cpu_possible_mask and group_mask_cpus_evenly() produces the
-same mapping as the baseline code.
+ crypto/ccm.c                                  |  2 +-
+ crypto/gcm.c                                  |  2 +-
+ drivers/crypto/cavium/nitrox/nitrox_lib.c     |  2 +-
+ .../crypto/marvell/octeontx/otx_cptpf_ucode.c |  2 +-
+ drivers/crypto/marvell/octeontx2/otx2_cptlf.h |  3 +-
+ drivers/misc/pci_endpoint_test.c              |  8 +--
+ drivers/net/ethernet/emulex/benet/be_main.c   |  2 +-
+ .../marvell/octeontx2/nic/cn10k_ipsec.c       |  2 +-
+ drivers/scsi/be2iscsi/be_main.c               |  2 +-
+ include/vdso/align.h                          | 23 ++++++-
+ lib/tests/fortify_kunit.c                     | 63 +++++++++++++++++++
+ 11 files changed, 97 insertions(+), 14 deletions(-)
 
-> diff --git a/block/blk-mq-cpumap.c b/block/blk-mq-cpumap.c
-> index 705da074ad6c7..d63c298010540 100644
-> --- a/block/blk-mq-cpumap.c
-> +++ b/block/blk-mq-cpumap.c
 
-[ ... ]
+base-commit: 946d9ed1aa021d572467a1cdcdc2991f89b788a1
+-- 
+2.43.0
 
-> @@ -56,23 +77,92 @@ unsigned int blk_mq_num_online_queues(unsigned int ma=
-x_queues)
->  void blk_mq_map_queues(struct blk_mq_queue_map *qmap)
->  {
-> -	const struct cpumask *masks;
-> +	struct cpumask *masks;
-> +	const struct cpumask *constraint;
->  	unsigned int queue, cpu, nr_masks;
-> +	unsigned long *active_hctx;
-> =20
-> -	masks =3D group_cpus_evenly(qmap->nr_queues, &nr_masks);
-> -	if (!masks) {
-> -		for_each_possible_cpu(cpu)
-> -			qmap->mq_map[cpu] =3D qmap->queue_offset;
-> -		return;
-> -	}
-> +	active_hctx =3D bitmap_zalloc(qmap->nr_queues, GFP_KERNEL);
-> +	if (!active_hctx)
-> +		goto fallback;
-> =20
-> -	for (queue =3D 0; queue < qmap->nr_queues; queue++) {
-> -		for_each_cpu(cpu, &masks[queue % nr_masks])
-> +	if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-> +		constraint =3D housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-> +	else
-> +		constraint =3D cpu_possible_mask;
-> +
-> +	/* Map CPUs to the hardware contexts (hctx) */
-> +	masks =3D group_mask_cpus_evenly(qmap->nr_queues, constraint, &nr_masks=
-);
-> +	if (!masks)
-> +		goto free_fallback_hctx;
-> +
-> +	/*
-> +	 * Iterate directly over the generated CPU masks.
-> +	 * Calculate the final, highest hardware queue index that maps to this
-> +	 * mask. This skips all intermediate overwrites and safely evaluates
-> +	 * active_hctx only for queues that survive the mapping.
-> +	 */
-> +	for (unsigned int idx =3D 0; idx < nr_masks; idx++) {
-> +		queue =3D qmap->nr_queues - 1 -
-> +			((qmap->nr_queues - 1 - idx) % nr_masks);
-> +
-> +		for_each_cpu(cpu, &masks[idx])
->  			qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-> +
-> +		__set_bit(queue, active_hctx);
->  	}
-> +
-> +	/*
-> +	 * If the active_hctx bitmap is empty, attempting to route unassigned
-> +	 * CPUs will map them out-of-bounds. Fall back instead.
-> +	 */
-> +	if (bitmap_empty(active_hctx, qmap->nr_queues))
-> +		goto free_fallback;
-> +
-> +	/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
-> +	queue =3D find_first_bit(active_hctx, qmap->nr_queues);
-> +	for_each_cpu_andnot(cpu, cpu_possible_mask, constraint) {
-> +		qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-> +		queue =3D find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1);
-> +	}
-
-[ ... ]
-
-> @@ -109,24 +199,82 @@ void blk_mq_map_hw_queues(struct blk_mq_queue_map *=
-qmap,
-> +	/* Map CPUs to the hardware contexts (hctx) */
->  	for (queue =3D 0; queue < qmap->nr_queues; queue++) {
-> -		mask =3D dev->bus->irq_get_affinity(dev, queue + offset);
-> -		if (!mask)
-> -			goto fallback;
-> +		const struct cpumask *affinity_mask;
-> +
-> +		affinity_mask =3D dev->bus->irq_get_affinity(dev, offset + queue);
-> +		if (!affinity_mask)
-> +			goto free_map_software;
-> =20
-> -		for_each_cpu(cpu, mask)
-> +		for_each_cpu_and(cpu, affinity_mask, constraint) {
->  			qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-> +			cpumask_set_cpu(cpu, mask);
-> +		}
-> +	}
-> +
-> +	/*
-> +	 * Evaluate active_hctx after mapping to handle overlapping masks.
-> +	 * This ensures queues that were overwritten do not falsely pass valida=
-tion.
-> +	 */
-> +	for_each_cpu(cpu, mask) {
-> +		queue =3D qmap->mq_map[cpu] - qmap->queue_offset;
-> +		__set_bit(queue, active_hctx);
-> +	}
-> +
-> +	/*
-> +	 * If no assigned CPU matches the constraint, the active_hctx
-> +	 * bitmap will be empty. Fall back instead of routing out of bounds.
-> +	 */
-> +	if (bitmap_empty(active_hctx, qmap->nr_queues))
-> +		goto free_fallback;
-> +
-> +	/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
-> +	queue =3D find_first_bit(active_hctx, qmap->nr_queues);
-> +	for_each_cpu_andnot(cpu, cpu_possible_mask, mask) {
-> +		qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-> +		queue =3D find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1);
->  	}
-
-[Severity: High]
-Can blk_mq_map_queues() and blk_mq_map_hw_queues() map online isolated CPUs
-to a hardware queue whose assigned housekeeping CPUs are all offline?
-
-Because housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) includes offline possible
-housekeeping CPUs, both functions set bits in active_hctx for queues that
-only have offline housekeeping CPUs (such as hctx1 with offline CPUs 9-11
-and 14-15 in the second example of the commit message).  The unassigned-CPU
-loop then routes online isolated CPUs (such as CPUs 3 and 7) to that queue.
-
-When all housekeeping CPUs in a queue's managed IRQ affinity mask are
-offline, __irq_startup_managed() aborts startup and leaves the interrupt in
-IRQD_MANAGED_SHUTDOWN, while blk_mq_init_hctx() leaves BLK_MQ_S_INACTIVE
-clear.  I/O submitted from the online isolated CPUs mapped to that hctx is
-then dispatched to a queue with no active completion interrupt, causing I/O
-hangs.  The follow-up commit "blk-mq: prevent offlining hk CPUs with
-associated online isolated CPUs" only checks runtime CPU hot-unplug in
-blk_mq_hctx_notify_offline() and does not prevent mapping online isolated
-CPUs onto queues whose housekeeping CPUs are already offline when queues are
-mapped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129045436.2553=
-64-1-atomlin@atomlin.com?part=3D5
