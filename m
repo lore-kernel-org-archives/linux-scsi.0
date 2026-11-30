@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073789;
-	b=dTnFTIpwL1ABKgRvqCVb0ohvlQ3TdjDm2bI3a6Y+qdi0eBfBq3X3X6mp5CQ9dt4deQHW
-	 4NfsESM3iMLAY35Nf0fvvi9jLuRk1biav0t5bUuB5ucKj7MtMgnRFCsGhCBp7T6Wl3eFR
-	 M+GCUtiDSMIvoRGlc9DWO0Y26/vKVD9LGjAov3A5gedH9mkBX9ixoKG3yDrNqTp93zHYa
-	 IuLrfT4JJ024hFt0Ae0kh4R83zjYwDHMMB8XzxnTpjQ1vW4NUlhtg3DELnoUWxHWR6uxC
-	 nxKNKt2HHubPBYyHwkb9CRHQ5DkYWnuZr5shuaz4rZyvnHjLa9KmFNJFBeN+1pyRo2w==
+	t=1796074189;
+	b=yK/xCTfj+dq3DSDOguxTsy1sCiL6YoH6pXex3qdV+ht4umuFo22aU/KEGAUZrM/VB4PB
+	 3qhaZ9UjphQ0bmLvcpl+aS8D7EVDHWt9SQsAa3omSUWh1ioDCevbhRT1AF2/xiK6A028I
+	 K4xQfETvTASR46+y1uXloapaAp+KRTXf02Mk7Zg/vH007Ha80k7vPlt0gdR6vHyvuVQGn
+	 ktuh07/2GDs+6R00ukHCPr+kJudyIdMAug/EUR+URW94O0EGJU4oTaoagOWr1SiTWjkVw
+	 ABldxiHqiwZma+R0BGc9M0xZgH02HUNpzXjl5yhh8hn7gYw3GUJ2irpp6SD7lZJfOAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073789;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=i1ExZvnwhX4udMXIFGY7qzR6D16PZRGhZlWugXN4YBQ=;
-	b=LQBo4l4ZBUJgPQPNCLFZcJj6MJq0y9r6wteaGepYUIt9RaN7cQDr6jKDX2xycJMCMsDJ
-	 oHQmLyLO275h9zOXf6YK0OMVfi6FVD71/htd8BF+X2D2cPy5C2Tm+p55z0RlrrTt0hUMm
-	 iBXloYiBwhT9NDbiMSKsilGQsef8HYVJ9g6AeXB5NeWLag8ERsUg6TuhMwBUwH2K2RYRH
-	 0bS5RiVJuppwiSRzbcAx6mK5S2INfU7yoOi8aVEXO5xKKbeufIiV7/0r67FxFnCJpXtx4
-	 XZ2wPOgTuvDRV6/Qr/ElgDPga4WympOqWQ5CbJ6pYLcLnOiytimCsr1cpLiqL32hCaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074189;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=YaLWt27T2PgYVQ73cl6oNJ8uRpnErinjLGTzmtiQJpI=;
+	b=m2r7sgJ+khZU3I10TRQ8WI7fspqr2/emMcTaavvQSLkFGnORZt3N0REQLAL/pXDflCtm
+	 MU+AmGuteIXdPlHYk/0ZGt39341HQlDrN6Cx8tgCKxBxSjp9NBFDj/masYdym/UffHASY
+	 kGYXhm7s167xBLVrdwSNPlWmS+BMco4CBmtbPpMs8MzFWpyNWi1OKuuzz5nK4ehu/NnsO
+	 xp59/E4x+0nmiYCXeg8+5JIV2/+NGVp3gBTyZXQN7f1nGaeQOhd1jkr0WoLZTl60yU2Nm
+	 PcIJPDCIIZtCL/KlarQg7tPaEIZ1Rhjptx8LimaQh34v3cyvEuIbrGhgTr3PVtvA4FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuCVPSXu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b="B/N1aFs+";
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lzy3Kb4G;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDB8606A31A
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 21:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8F0606A32E
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 21:29:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8F0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuCVPSXu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A861F000C1;
-	Mon, 30 Nov 2026 21:23:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796073789;
-	bh=i1ExZvnwhX4udMXIFGY7qzR6D16PZRGhZlWugXN4YBQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IuCVPSXuvZRizsyKXJsO1+aaycHVSNc3IvJ+pjqV7vG5ZQey0S/w1gyee8V2CB6py
-	 cCBdiRCBqGJDkmmW5hfUkYuIcW7IdUm/hESIwtW9V3aF/SFfrEzniy2MABkKwyRqhA
-	 w2Oc/fvnwO+t5lJ4/gYiLtaYA4uUVhS21mt0l9nU52/1uR3xv4HDBVe1AM7ZD3cnNG
-	 7i1/1w09WkvWUZyAp6G78NcgYAdU3dSbD3ZMCRQ82b/QNAuYtmPrKdhV3mBOx0DRPa
-	 kdk985hSIRPi0hSwAvzKtTjXwkjKwt6rKxX4hEb4llYN/rn7dqq02HQRT+/vScBwaX
-	 4izt8tk/z+FaQ==
-Message-ID: <sashiko-outbox-241983@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v20 12/13] scsi: ibmvfc: register and use asynchronous
- sub CRQ for events
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dave Marquardt" <davemarq@linux.ibm.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261130-ibmvfc-fpin-support-v20-12-50beb6e4b62a@linux.ibm.com>
-References: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
- <20261130-ibmvfc-fpin-support-v20-12-50beb6e4b62a@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 21:23:09 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=B/N1aFs+;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lzy3Kb4G
+DKIM-Signature: a=rsa-sha256; b=B/N1aFs+75N829/XzKqQruiT6sMcL7lLhqTgFdQsIXggoUWaehN1aXYIlZR4ymO8i8v/Nf0tRy+z3zNK02FDsqv5S3hfqaXnNHrWPRiLhYIwfiWzH8fYo/MWNuuLWmU0tqK5lgxYn2pRiNqG42vdLyg7x+JfzBWT8BYlykUSwDliNAlK3M0QObox99q2Ru7gUFtAwCe91fqEzLahzykkybzwukonK4qGEqR1DN9F6SzFv4uKvK393iyxhJPp0WVgVzqsXQDitEqK99SE3OHc6NR5p5fjbJGO0AFYKQ04LohF48jouaX5WrBeS71V5i0blBAVhdU2RqARP4GkH/YXpw==; s=purelymail3; d=atomlin.com; v=1; bh=A4Tzv7ACu47itgwHEmUbbrjsiZ4oZrrQHhmFMjgwjP0=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=lzy3Kb4GPYOU1BSEy8DNzXCRUvQAoVGMtXN462SJlXMSVf7edUU9LRFcqa8hv68maTRqg2mrv2WpAgt1CCT0NCgzAnfP129uM+Q9ncZZD7j3F9XQTuElL8RJcWmZ09QY/HgLMj66mFKXULnN0HmVbUWK3V9jGyYhp47kvas3tyH9yGcEiitTz0zQPGMavPDKyNJpZ1MszVnW9oXaMe8I4AHEWXHdctnYflJDcWjZoE7WxRG61MDiVxz2Xw09Yl/gRd59tn+cf9GKlJw8KIqxGvI8rk8TALaxsuvHwz2KLkNxDNBdeH0TeuLl37cZo7EaLtDkct2N7KC1YNaGYFG2Lw==; s=purelymail3; d=purelymail.com; v=1; bh=A4Tzv7ACu47itgwHEmUbbrjsiZ4oZrrQHhmFMjgwjP0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-scsi@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 364770897;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 30 Nov 2026 21:28:33 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk,
+	tglx@kernel.org,
+	aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	frederic@kernel.org,
+	bigeasy@linutronix.de,
+	gmaglione@redhat.com,
+	vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu
+Cc: atomlin@atomlin.com,
+	dwagner@suse.de,
+	eperezma@redhat.com,
+	tom.leiming@gmail.com,
+	ionut.nechita@windriver.com,
+	corbet@lwn.net,
+	vincent.guittot@linaro.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	akpm@linux-foundation.org,
+	steve@abita.co,
+	sean@ashe.io,
+	chjohnst@gmail.com,
+	neelx@suse.com,
+	mproche@gmail.com,
+	nick.lange@gmail.com,
+	marco.crivellari@suse.com,
+	rishil1999@outlook.com,
+	linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v18 3/9] lib/group_cpus: Add group_mask_cpus_evenly()
+Date: Mon, 30 Nov 2026 16:28:06 -0500
+Message-ID: <20261130212830.373057-4-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,155 +96,219 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] scsi: ibmvfc: NULL dereference on scsi->scrqs in
-  ibmvfc_channel_setup()
-- [Medium] scsi: ibmvfc: stale active_queues and do_enquiry on CRQ reset
-  and re-enable
---
+From: Daniel Wagner <wagi@kernel.org>
 
-commit 4e91118011515253d54521b6e51230ef63114d4c
-Author: Dave Marquardt <davemarq@linux.ibm.com>
+This commit introduces group_mask_cpus_evenly(), which allows callers to
+distribute a specific CPU mask evenly across groups. It serves as a bounded
+version of group_cpus_evenly().
 
-scsi: ibmvfc: register and use asynchronous sub CRQ for events
+While group_cpus_evenly() operates on the global cpu_possible_mask,
+group_mask_cpus_evenly() confines the distribution strictly within the
+boundaries of the caller-provided mask. It preserves the kernel's native
+two-stage spreading logic, first prioritising CPUs that are physically
+present (cpu_present_mask) to prevent I/O starvation, and then distributing
+any remaining vectors to non-present CPUs to maintain hotplug safety.
 
-This commit wires the asynchronous sub-CRQ into the ibmvfc sub-CRQ
-allocation, registration, channel setup, and teardown lifecycle alongside
-the SCSI and NVMe channel queues.
+Signed-off-by: Daniel Wagner <wagi@kernel.org>
+Reviewed-by: Hannes Reinecke <hare@suse.de>
+Acked-by: Frederic Weisbecker <frederic@kernel.org>
+Acked-by: Marco Crivellari <marco.crivellari@suse.com>
+Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+ include/linux/group_cpus.h |  3 ++
+ lib/group_cpus.c           | 97 ++++++++++++++++++++++++++------------
+ 2 files changed, 69 insertions(+), 31 deletions(-)
 
-> diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/=
-ibmvfc-core.c
-> index 5e8b25673ff5d..4a67a1a472f22 100644
-> --- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
-> +++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-[ ... ]
-> @@ -988,8 +989,20 @@ static int ibmvfc_reenable_crq_queue(struct ibmvfc_h=
-ost *vhost)
->  	spin_unlock(vhost->crq.q_lock);
->  	spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-> =20
-> -	ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs);
-> -	ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs);
-> +	if (ibmvfc_reg_sub_crqs(vhost, &vhost->async_scrqs) ||
-> +	    ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs) ||
-> +	    ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs)) {
-> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
-> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->scsi_scrqs);
-> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->nvme_scrqs);
-> +		spin_lock_irqsave(&vhost->host->host_lock, flags);
-> +		vhost->do_enquiry =3D 0;
-> +		vhost->mq_enabled =3D 0;
-> +		vhost->async_scrqs.active_queues =3D 0;
-> +		vhost->scsi_scrqs.active_queues =3D 0;
-> +		vhost->nvme_scrqs.active_queues =3D 0;
-> +		spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-> +	}
-> =20
->  	return rc;
->  }
-
-[Severity: Medium]
-Does ibmvfc_reenable_crq_queue() (and ibmvfc_reset_crq() below) leave
-active_queues stale when ibmvfc_reg_sub_crqs() succeeds, and re-enable
-vhost->do_enquiry even when vhost->mq_enabled is already 0?
-
-Both functions deregister all sub-CRQs and clear vhost->using_channels =3D 0
-under host_lock, but only zero active_queues if ibmvfc_reg_sub_crqs()
-fails.  While vhost->using_channels is 0=E2=80=94or permanently after migra=
-tion to
-a VIOS that does not advertise IBMVFC_CAN_SUPPORT_CHANNELS=E2=80=94callers =
-that
-test only active_queues (such as ibmvfc_nvme_active() and
-ibmvfc_nvme_create_queue()) will see non-zero active_queues with stale
-vios_cookie handles.
-
-In addition, both functions set vhost->do_enquiry =3D 1 unconditionally
-before calling ibmvfc_reg_sub_crqs().  Because ibmvfc_reg_sub_crqs()
-returns 0 immediately when vhost->mq_enabled is 0, a prior registration
-failure that cleared vhost->mq_enabled =3D 0 causes the error block to be
-skipped, leaving vhost->do_enquiry =3D 1 with no sub-CRQs allocated or
-registered.
-
-Resetting active_queues alongside vhost->using_channels =3D 0 and setting
-vhost->do_enquiry =3D vhost->mq_enabled under host_lock in both functions
-would avoid both issues.
-
-[ ... ]
-
-> @@ -5925,12 +5954,19 @@ static void ibmvfc_channel_setup_done(struct ibmv=
-fc_event *evt)
->  		ibmvfc_dbg(vhost, "Channel Setup succeeded\n");
->  		flags =3D be32_to_cpu(setup->flags);
->  		vhost->do_enquiry =3D 0;
-> -		scsi->active_queues =3D be32_to_cpu(setup->num_scsi_subq_channels);
-> -		nvme->active_queues =3D be32_to_cpu(setup->num_nvme_subq_channels);
-> +		scsi->active_queues =3D min(be32_to_cpu(setup->num_scsi_subq_channels),
-> +					  scsi->max_queues);
-> +		nvme->active_queues =3D nvme->scrqs ?
-> +			min(be32_to_cpu(setup->num_nvme_subq_channels),
-> +			    nvme->max_queues) : 0;
-> +		async->active_queues =3D (async->scrqs && setup->async_sub_crq_handle)=
- ? 1 : 0;
-> =20
->  		if (flags & IBMVFC_CHANNELS_CANCELED) {
->  			ibmvfc_dbg(vhost, "Channels Canceled\n");
->  			vhost->using_channels =3D 0;
-> +			scsi->active_queues =3D 0;
-> +			nvme->active_queues =3D 0;
-> +			async->active_queues =3D 0;
->  			break;
->  		}
-> =20
-> @@ -5942,6 +5978,8 @@ static void ibmvfc_channel_setup_done(struct ibmvfc=
-_event *evt)
->  		for (i =3D 0; i < nvme->active_queues; i++)
->  			nvme->scrqs[i].vios_cookie =3D
->  				be64_to_cpu(setup->channel_handles[scsi->active_queues + i]);
-> +		for (i =3D 0; i < async->active_queues; i++)
-> +			async->scrqs[i].vios_cookie =3D be64_to_cpu(setup->async_sub_crq_hand=
-le);
-> =20
->  		ibmvfc_dbg(vhost, "Using %u SCSI channels\n",
->  			   scsi->active_queues);
-> @@ -5976,10 +6014,11 @@ static void ibmvfc_channel_setup(struct ibmvfc_ho=
-st *vhost)
->  	struct ibmvfc_event *evt =3D ibmvfc_get_reserved_event(&vhost->crq);
->  	struct ibmvfc_channels *scsi =3D &vhost->scsi_scrqs;
->  	struct ibmvfc_channels *nvme =3D &vhost->nvme_scrqs;
-> +	struct ibmvfc_channels *async =3D &vhost->async_scrqs;
->  	unsigned int scsi_channels =3D
->  		min(scsi->desired_queues, vhost->max_vios_scsi_channels);
-> -	unsigned int nvme_channels =3D
-> -		min(nvme->desired_queues, vhost->max_vios_nvme_channels);
-> +	unsigned int nvme_channels =3D nvme->scrqs ?
-> +		min(nvme->desired_queues, vhost->max_vios_nvme_channels) : 0;
->  	int level =3D IBMVFC_DEFAULT_LOG_LEVEL;
->  	int i;
-> =20
-> @@ -6003,6 +6042,9 @@ static void ibmvfc_channel_setup(struct ibmvfc_host=
- *vhost)
->  				cpu_to_be64(nvme->scrqs[i].cookie);
->  	}
-> =20
-> +	if (async->scrqs)
-> +		setup_buf->async_sub_crq_handle =3D cpu_to_be64(async->scrqs[0].cookie=
-);
-
-[Severity: High]
-Can ibmvfc_channel_setup() and ibmvfc_channel_setup_done() dereference a
-NULL scsi->scrqs pointer when mq_enabled is 0?
-
-In ibmvfc_probe(), scsi->desired_queues and scsi->max_queues are
-initialized to at least 1 and vhost->do_enquiry is set to 1 even when
-mq_enabled is 0, while ibmvfc_init_sub_crqs() returns early without
-allocating scsi->scrqs.  When ibmvfc_channel_setup() and
-ibmvfc_channel_setup_done() run, nvme->scrqs and async->scrqs are checked
-for NULL, but scsi_channels and scsi->active_queues are computed without
-checking scsi->scrqs, leading to a NULL pointer dereference on
-scsi->scrqs[i].cookie and scsi->scrqs[i].vios_cookie.
-
+diff --git a/include/linux/group_cpus.h b/include/linux/group_cpus.h
+index 9d4e5ab6c314..defab4123a82 100644
+--- a/include/linux/group_cpus.h
++++ b/include/linux/group_cpus.h
+@@ -10,5 +10,8 @@
+ #include <linux/cpu.h>
+=20
+ struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks);
++struct cpumask *group_mask_cpus_evenly(unsigned int numgrps,
++=09=09=09=09       const struct cpumask *mask,
++=09=09=09=09       unsigned int *nummasks);
+=20
+ #endif
+diff --git a/lib/group_cpus.c b/lib/group_cpus.c
+index b8d54398f88a..5f0d93a9e3c6 100644
+--- a/lib/group_cpus.c
++++ b/lib/group_cpus.c
+@@ -467,27 +467,30 @@ static int __group_cpus_evenly(unsigned int startgrp,=
+ unsigned int numgrps,
+ }
+=20
+ /**
+- * group_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
+- * @numgrps: number of groups
++ * group_mask_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
++ * @numgrps: number of cpumasks to create
++ * @mask: CPUs to consider for the grouping
+  * @nummasks: number of initialized cpumasks
+  *
+- * Return: cpumask array if successful, NULL otherwise. And each element
+- * includes CPUs assigned to this group. nummasks contains the number
+- * of initialized masks which can be less than numgrps.
++ * Return: cpumask array if successful, NULL otherwise. Only the CPUs
++ * marked in the mask will be considered for the grouping. And each
++ * element includes CPUs assigned to this group. nummasks contains the
++ * number of initialized masks which can be less than numgrps.
+  *
+  * Try to put close CPUs from viewpoint of CPU and NUMA locality into
+- * same group, and run two-stage grouping:
+- *=091) allocate present CPUs on these groups evenly first
+- *=092) allocate other possible CPUs on these groups evenly
++ * the same group.
+  *
+- * We guarantee in the resulted grouping that all CPUs are covered, and
+- * no same CPU is assigned to multiple groups
++ * We guarantee in the resulting grouping that all CPUs specified in the
++ * provided mask are covered, and no same CPU is assigned to multiple
++ * groups.
+  */
+-struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks)
++struct cpumask *group_mask_cpus_evenly(unsigned int numgrps,
++=09=09=09=09       const struct cpumask *mask,
++=09=09=09=09       unsigned int *nummasks)
+ {
+ =09unsigned int curgrp =3D 0, nr_present =3D 0, nr_others =3D 0;
+ =09cpumask_var_t *node_to_cpumask;
+-=09cpumask_var_t nmsk, npresmsk;
++=09cpumask_var_t nmsk, local_mask, npresmsk;
+ =09int ret =3D -ENOMEM;
+ =09struct cpumask *masks =3D NULL;
+=20
+@@ -497,9 +500,12 @@ struct cpumask *group_cpus_evenly(unsigned int numgrps=
+, unsigned int *nummasks)
+ =09if (!zalloc_cpumask_var(&nmsk, GFP_KERNEL))
+ =09=09return NULL;
+=20
+-=09if (!zalloc_cpumask_var(&npresmsk, GFP_KERNEL))
++=09if (!zalloc_cpumask_var(&local_mask, GFP_KERNEL))
+ =09=09goto fail_nmsk;
+=20
++=09if (!zalloc_cpumask_var(&npresmsk, GFP_KERNEL))
++=09=09goto fail_local_mask;
++
+ =09node_to_cpumask =3D alloc_node_to_cpumask();
+ =09if (!node_to_cpumask)
+ =09=09goto fail_npresmsk;
+@@ -511,20 +517,19 @@ struct cpumask *group_cpus_evenly(unsigned int numgrp=
+s, unsigned int *nummasks)
+ =09build_node_to_cpumask(node_to_cpumask);
+=20
+ =09/*
+-=09 * Make a local cache of 'cpu_present_mask', so the two stages
+-=09 * spread can observe consistent 'cpu_present_mask' without holding
+-=09 * cpu hotplug lock, then we can reduce deadlock risk with cpu
+-=09 * hotplug code.
+-=09 *
+-=09 * Here CPU hotplug may happen when reading `cpu_present_mask`, and
+-=09 * we can live with the case because it only affects that hotplug
+-=09 * CPU is handled in the 1st or 2nd stage, and either way is correct
+-=09 * from API user viewpoint since 2-stage spread is sort of
+-=09 * optimization.
++=09 * Create a stable snapshot of the mask. The grouping algorithm
++=09 * requires the CPU count to remain constant across its multiple
++=09 * passes. This prevents allocation failures if the caller passes a
++=09 * dynamic mask (e.g., cpu_online_mask) that changes concurrently.
+ =09 */
+-=09cpumask_copy(npresmsk, data_race(cpu_present_mask));
++=09cpumask_copy(local_mask, mask);
+=20
+-=09/* grouping present CPUs first */
++=09/*
++=09 * Grouping present CPUs first. We intersect the provided mask with
++=09 * cpu_present_mask to ensure that we prioritise physically
++=09 * available CPUs for the initial distribution.
++=09 */
++=09cpumask_and(npresmsk, local_mask, cpu_present_mask);
+ =09ret =3D __group_cpus_evenly(curgrp, numgrps, node_to_cpumask,
+ =09=09=09=09  npresmsk, nmsk, masks);
+ =09if (ret < 0)
+@@ -532,34 +537,64 @@ struct cpumask *group_cpus_evenly(unsigned int numgrp=
+s, unsigned int *nummasks)
+ =09nr_present =3D ret;
+=20
+ =09/*
+-=09 * Allocate non present CPUs starting from the next group to be
++=09 * Allocate non-present CPUs starting from the next group to be
+ =09 * handled. If the grouping of present CPUs already exhausted the
+-=09 * group space, assign the non present CPUs to the already
++=09 * group space, assign the non-present CPUs to the already
+ =09 * allocated out groups.
+ =09 */
+ =09if (nr_present >=3D numgrps)
+ =09=09curgrp =3D 0;
+ =09else
+ =09=09curgrp =3D nr_present;
+-=09cpumask_andnot(npresmsk, cpu_possible_mask, npresmsk);
++=09cpumask_andnot(npresmsk, local_mask, npresmsk);
+ =09ret =3D __group_cpus_evenly(curgrp, numgrps, node_to_cpumask,
+ =09=09=09=09  npresmsk, nmsk, masks);
+ =09if (ret >=3D 0)
+ =09=09nr_others =3D ret;
+=20
+- fail_node_to_cpumask:
++fail_node_to_cpumask:
+ =09free_node_to_cpumask(node_to_cpumask);
+=20
+- fail_npresmsk:
++fail_npresmsk:
+ =09free_cpumask_var(npresmsk);
+=20
+- fail_nmsk:
++fail_local_mask:
++=09free_cpumask_var(local_mask);
++
++fail_nmsk:
+ =09free_cpumask_var(nmsk);
+ =09if (ret < 0) {
+ =09=09kfree(masks);
+ =09=09return NULL;
+ =09}
+ =09*nummasks =3D min(nr_present + nr_others, numgrps);
++=09if (*nummasks =3D=3D 0) {
++=09=09kfree(masks);
++=09=09return NULL;
++=09}
+ =09return masks;
+ }
++EXPORT_SYMBOL_GPL(group_mask_cpus_evenly);
++
++/**
++ * group_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
++ * @numgrps: number of groups
++ * @nummasks: number of initialized cpumasks
++ *
++ * Return: cpumask array if successful, NULL otherwise. And each element
++ * includes CPUs assigned to this group. nummasks contains the number
++ * of initialized masks which can be less than numgrps.
++ *
++ * Try to put close CPUs from viewpoint of CPU and NUMA locality into
++ * same group, and run two-stage grouping:
++ *=091) allocate present CPUs on these groups evenly first
++ *=092) allocate other possible CPUs on these groups evenly
++ *
++ * We guarantee in the resulted grouping that all CPUs are covered, and
++ * no same CPU is assigned to multiple groups
++ */
++struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks)
++{
++=09return group_mask_cpus_evenly(numgrps, cpu_possible_mask, nummasks);
++}
+ EXPORT_SYMBOL_GPL(group_cpus_evenly);
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-ibmvfc-fpi=
-n-support-v20-0-50beb6e4b62a@linux.ibm.com?part=3D12
+2.55.0
+
