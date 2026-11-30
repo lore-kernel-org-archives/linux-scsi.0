@@ -1,59 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005988;
-	b=rEzULPnI8DUnA1tGv8gDX1Dp0pSS3XbNgp+42TOryNC+5IDGM3M8sgDGeKhF7CRPwub3
-	 cpFL2ZAoWC4iLTW0sIVMIjVjJNpYWsQQ8YtDyxU25kWygzrkVhiGglWfkiiHzDkEWr+8v
-	 oOAtmxP0wjsT7EcYS5SR7tRP9JvQX/PicxStbcnlAkb0j/hjIDWjyKbPOxXAH9y3CPX+2
-	 6TnsJUQdzHI+/ebc19/+8oE618eqLmlrd7JbDPcu9OqK9a3fj8bdvGh7t7K9FK0m5MDT9
-	 UAViVhTz/PwKcvOVFrImxk6kh2Sejfk8GFIblmf7FD8oSJ4z6qOGBvfTCHXa1E9G2Zw==
+	t=1796006279;
+	b=aFwqgO4T4P9EzKPA1DtYvwW08TpH/YhvW6pSFcHD0H3EQy8iG3lSB3chGkco3eF90CZD
+	 pLfodgztntzKmsUf390NrLq3qCibi9fsXpOGjNqbSTEqu93OPdToH173z9FEAWAgYlas6
+	 0RFcO2jtEXIGjTZjAM0jETF9AWCIY2fU9ZhsdMb9EXuxAwEbSvlIB/afzrK+havPCjhV0
+	 RSTk7dqToSol4cv2um8pVWOO/TvCkhm9qDIv6tKt6qSoT2TIDyfACR12zcIXXqK73BdGb
+	 WlafBOuUzvejwTKJ05pPSY6tHWpcudrC5louWvX2uXaP/4PMv+iFzIYOH2Bdm6V9nxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006279;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=htTgesRDt1OmYKq8AORSuG24xQUkLGAuI1L8BIxSKjQ=;
-	b=hzKcrI+1zVTTB8WjUw9/2ngfI6vy4U0OLI+0/dF+GrrKVy2CcvbEdUFxx6RFp6PCZx/f
-	 DQ38c9OMRIZUza1aaNezRzppPN+JurYDVSEplXhbCIh/3q4K4Q2IonAsa/HQ2+sTmGuMF
-	 SkFT9c7DRRsSasmHcThmSGzcBJeX28PAqe9kGeMlQiFLsTDTiXBjDwJprh0jeydDAyOfB
-	 28MmGI+9vgmr0PdihJdefyk8pb8st2VGG02YOghdKixE/mbwqivPjuTnaxwUjac4Ql+9J
-	 RH2t7o7rZadjNZayhEur/WmCqTL02LJ/t1aeLFMNs03SjkdurYNXtNKefzlXYSuZmog==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
+	bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=;
+	b=Zg1acmTykYUIwjlSBSLxfeUMkRfs/qjtJmcRI2az9drAWHDwHjSO9AIO9Hu9ZC8L849k
+	 Hig2h4USg5UWq7GL5XXnuwY+F5k0/8J7np+VM+AVCWUpjxLpqaCfAwW0H45It8uUb7XEA
+	 l169lyznX04wFYAgjtzAF7ytlmKu8Eaw1FWCtNOHvHiTxUjB2KdymNEI+Qv8fkPxiIqex
+	 N8S2X0aIZo8jcgSl7NX9YKP9WLM6j4B461S+FdVIc10uSaKbwwyNfeh1qWDqY1tBisC1p
+	 rmb9+MYyDrtOwNKHC/XjHZoIiShLRTAsyIWhAUJmoZbD7zEUPJyzOdzTmj1cctOjAdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=wTRCAwHs;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=CJyGdqTT;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=TfXST9Qc;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=2JYxSiet;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42901606A31C
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 02:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42901606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADC3606A31C
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 02:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DADC3606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=wTRCAwHs;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=CJyGdqTT
-DKIM-Signature: a=rsa-sha256; b=wTRCAwHsJJMTG1+EJrt16NLQW7d+5JS1z1A0b0jwOwV2tGdHz4cRPU5JizCva1ZRH/sj1SiYwUhqynq05jm+owCSc6z7HrkK7MD5BEVyC4SPGBMKs5T7ZByTWiwFdG0e2ELVzVTW4ClF/wCQNnzLdBbFOn2Idgj0T+iJGAOaIGt9NKqTuQqnV4NX6q84+Ad6rM3vJzzWg8PUimPY5mF71JBz9DA6x2bimAhT9ZSYM9PZcCh6n/oxZnLMEMGHVC8lBI0jzyHH28KayE8L+h8a+1dEPVhiLA2mX0oewtUeGmTdVBt+9GaocSBNPcMMXhxLXRaCzPAvggi1wFUSQcVp0w==; s=purelymail3; d=atomlin.com; v=1; bh=Cro7m/jU/5KbZJeeXZfLgYMsZ7Dp/zOtm+wZyUhEHJY=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=CJyGdqTTDV0RMq8SEZPUHn0wz3gh4uWXPtArvokUX2AoTD7LLZTs3ME5mSpYHpMRip/xEULl25L2QKfZlfgzQCCbITjmLxreuiBGpcCTXS4ewAVb9ZWPJIFyiTdGs3SaCSY6/KeuAwM5PTPkUxZyZHJq7DdGf62FVVvyIPH/1nVZdM/Q8PuF5bDOLz/NuYNBseXeGU/D5Pid9KqHOXq1ROIc+AvcT1DqOBZ0obyzgYJ0FLUl2dEMxRNjNF9ajXaD9yAXFIJhoCvCcgJYUX61WRah7WKQp2qmzXIaZANhOQDfLe8oGHhR0wYbwRdWEVIBzITwOtVOuRaH9X4ul8FF2A==; s=purelymail3; d=purelymail.com; v=1; bh=Cro7m/jU/5KbZJeeXZfLgYMsZ7Dp/zOtm+wZyUhEHJY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=TfXST9Qc;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=2JYxSiet
+DKIM-Signature: a=rsa-sha256; b=TfXST9QckeCsOU8ctoNANfCEqzUwT/FfysYQoy2MOTcSMkvpeVBcbzJLs2tYI47sq+15YhsoP0cvbXSXaUGDEvWmzHZJMPak5ICTfqxxO1Es32vJcDo3czF75I0mpVgSTwznw8PNIVHJKkzoXo7b2lybZYTakMqy8EUg4Ysihj6v84ZIAbtSxMEBj2uQFJmE8wgX2YB2N7Qg85g1imIYPXa/G0VHuW+ZTG0z5R6CvxQDeWTd5XocvhwTaVF1ii0yjFzNsp5AT3qwYjOBxBHe/hiBnC3JkBqK0u/5kvGf3Sp3fcA4w/cg3Eg1B9nruo3WZrtT32nI8+EaL9f3nXmDpg==; s=purelymail3; d=atomlin.com; v=1; bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=2JYxSietKdhB+vqV7RDG1DXLtAhti3p0FKNCCmDUZcRQBGwLfl0IZGfHICmdK6ZU6xkp/z4MeD04mPU5mXBldAEm8OmQ7PlXVhpPKhmeTVebaEZxowwwmX28fiSgDJfFokSEYZaSG+erXkoF6fDQpItqfmPEY+eAcpNDO45pu8KQrSbMzYJY2vUZo31yrREGim6YQvgo5DiyfhAoIAHjzwCVcrraU9IGKrI1k/txb4dMA6TDLgE+TJn0FLzf8+8VTa7ADz7OhQFm2jy2wYN7VUHptRjGazbcPq/T1FxJKEYosHXZks7z/h9Zbk51f2yfADUW4362zbk1yIKtuhX7rw==; s=purelymail3; d=purelymail.com; v=1; bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: linux-scsi@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 364831066;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -390926910;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 02:33:03 +0000 (UTC)
-Date: Sun, 29 Nov 2026 21:33:02 -0500
+          Mon, 30 Nov 2026 02:36:55 +0000 (UTC)
+Date: Sun, 29 Nov 2026 21:36:55 -0500
 From: Aaron Tomlin <atomlin@atomlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org, virtualization@lists.linux.dev, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH v17 10/10] genirq/affinity: Confine pre and post vectors
- to housekeeping CPUs
-Message-ID: <dexsu6eufvcys7cx426je2626iannbyuzs6gfcopgoxvrce7iw@rdvrwcv4yric>
+To: Frederic Weisbecker <frederic@kernel.org>
+Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org, bigeasy@linutronix.de, gmaglione@redhat.com, 
+	vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de, 
+	eperezma@redhat.com, tom.leiming@gmail.com, ionut.nechita@windriver.com, 
+	corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
+	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
+	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
+	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
+ isolcpus= boot parameter parser
+Message-ID: <qqefy7igvkojp7dep5c24g6p4y3oeu5m5essjghdtzbysmlkxe@tfbwuelgvbev>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129072612.257915-5-atomlin@atomlin.com>
- <sashiko-outbox-239397@kernel.org>
+ <20261129045436.255364-5-atomlin@atomlin.com>
+ <awydEtc72pVlMgip@pavilion.home>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -65,112 +75,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-239397@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <awydEtc72pVlMgip@pavilion.home>
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-On Sun, Nov 29, 2026 at 07:41:21AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] genirq/affinity: pre/post vector masks lost in
->   irq_update_affinity_desc()
-> --
-> 
-> commit e45cd1796d752098cee854c7f5d5fc65f6221300
-> Author: Ionut Nechita <ionut.nechita@windriver.com>
-> 
-> genirq/affinity: Confine pre and post vectors to housekeeping CPUs
-> 
-> When HK_TYPE_MANAGED_IRQ is enabled, this commit confines unmanaged
-> pre_vectors and post_vectors in irq_create_affinity_masks() to the
-> housekeeping cpumask (intersected with irq_default_affinity) instead of
-> copying irq_default_affinity directly.
-> 
-> > diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
-> > index a4bbcaafbe366..e1d64657a3c3d 100644
-> > --- a/kernel/irq/affinity.c
-> > +++ b/kernel/irq/affinity.c
-> > @@ -16,6 +16,30 @@ static void default_calc_sets(struct irq_affinity *affd, unsigned int affvecs)
-> >  	affd->set_size[0] = affvecs;
-> >  }
-> >  
-> > +/**
-> > + * irq_set_reserved_mask - Populate affinity mask for reserved pre/post vectors
-> > + * @dst:	Destination cpumask to populate
-> > + * @hk_mask:	Housekeeping cpumask for HK_TYPE_MANAGED_IRQ
-> > + * @hk_enabled:	True when HK_TYPE_MANAGED_IRQ isolation is active
-> > + *
-> > + * Confine unmanaged pre/post vectors (e.g. the NVMe admin queue) to
-> > + * housekeeping CPUs while still honouring irq_default_affinity when the
-> > + * intersection contains at least one online CPU.
-> > + */
-> > +static void irq_set_reserved_mask(struct cpumask *dst,
-> > +				  const struct cpumask *hk_mask,
-> > +				  bool hk_enabled)
-> > +{
-> > +	if (!hk_enabled) {
-> > +		cpumask_copy(dst, irq_default_affinity);
-> > +		return;
-> > +	}
-> > +
-> > +	if (!cpumask_and(dst, irq_default_affinity, hk_mask) ||
-> > +	    !cpumask_intersects(dst, cpu_online_mask))
-> > +		cpumask_copy(dst, hk_mask);
-> > +}
-> > +
-> >  /**
-> >   * irq_create_affinity_masks - Create affinity masks for multiqueue spreading
-> >   * @nvecs:	The total number of vectors
-> > @@ -65,7 +89,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
-> >  
-> >  	/* Fill out vectors at the beginning that don't need affinity */
-> >  	for (curvec = 0; curvec < affd->pre_vectors; curvec++)
-> > -		cpumask_copy(&masks[curvec].mask, irq_default_affinity);
-> > +		irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
-> >  
-> >  	/*
-> >  	 * Spread on present CPUs starting from affd->pre_vectors. If we
-> > @@ -104,7 +128,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
-> >  	else
-> >  		curvec = affd->pre_vectors + usedvecs;
-> >  	for (; curvec < nvecs; curvec++)
-> > -		cpumask_copy(&masks[curvec].mask, irq_default_affinity);
-> > +		irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
-> 
-> [Severity: Medium]
-> Are the housekeeping-confined masks for pre_vectors and post_vectors
-> discarded on the platform IRQ path?
-> 
-> Unlike alloc_descs(), which sets IRQD_AFFINITY_SET on every descriptor
-> initialized from a struct irq_affinity_desc,
-> devm_platform_get_irqs_affinity() applies the masks via
-> irq_update_affinity_desc(), which does not set IRQD_AFFINITY_SET when
-> affinity->is_managed is false:
-> 
-> kernel/irq/manage.c:irq_update_affinity_desc() {
->     ...
-> 		if (affinity->is_managed) {
-> 			irqd_set(&desc->irq_data, IRQD_AFFINITY_MANAGED);
-> 			irqd_set(&desc->irq_data, IRQD_MANAGED_SHUTDOWN);
-> 		}
-> 
-> 		cpumask_copy(desc->irq_common_data.affinity, &affinity->mask);
->     ...
-> }
-> 
-> When a platform driver requests and starts an unmanaged pre/post vector,
-> irq_startup() -> irq_setup_affinity() sees neither IRQD_AFFINITY_MANAGED
-> nor IRQD_AFFINITY_SET and overwrites desc->irq_common_data.affinity with
-> irq_default_affinity, allowing the interrupt to target isolated CPUs.
-> Setting IRQD_AFFINITY_SET in irq_update_affinity_desc() to match
-> alloc_descs() would preserve the confined mask on startup.
-
-Thank you.
-
-I will set IRQD_AFFINITY_SET in irq_update_affinity_desc() alongside
-cpumask_copy(desc->irq_common_data.affinity, &affinity->mask) to match
-alloc_descs(), ensuring irq_setup_affinity() preserves the
-housekeeping-confined mask for unmanaged pre/post vectors on the platform
-IRQ path.
+On Sun, Nov 29, 2026 at 10:45:54PM +0100, Frederic Weisbecker wrote:
+> Le Sat, Nov 28, 2026 at 11:54:28PM -0500, Aaron Tomlin a =C3=A9crit :
+> > The "isolcpus=3D" boot parameter parser in housekeeping_isolcpus_setup(=
+)
+> > contains an out-of-bounds memory read bug when handling unterminated
+> > flags.
+> >=20
+> > When parsing the boot parameter string, the logic expects flags to be
+> > comma-separated. If a user passes an unrecognised or legitimate flag
+> > at the very end of the string without a trailing comma (e.g.,
+> > "isolcpus=3Dunknown"), the strict strncmp() checks will fail.
+> >=20
+> > The execution then falls through to a fallback for loop designed to
+> > skip the unknown sub-parameter. This inner loop consumes characters unt=
+il
+> > it encounters either a comma or the NULL terminator ('\0'). When the lo=
+op
+> > terminates due to hitting the end of the string, the str pointer rests
+> > exactly on the NULL terminator.
+> >=20
+> > However, immediately following this inner loop, the code unconditionall=
+y
+> > executes str++. This advances the pointer past the end of the string
+> > and into uninitialised memory. The outer while (isalpha(*str)) loop
+> > subsequently evaluates this out-of-bounds memory. If the adjacent byte
+> > happens to be alphabetical, the parser will continue reading garbage
+> > data, potentially leading to undefined behavior or boot anomalies.
+> >=20
+> > Fix this by adding a bounds check immediately before the pointer
+> > increment. This ensures the parsing loop cleanly terminates when
+> > reaching the end of the boot parameter string.
+> >=20
+> > Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=3D" to skip unk=
+nown sub-parameters")
+> > Cc: stable@vger.kernel.org
+> > Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+> > Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+>=20
+> Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
+>=20
+> But this should be sent seperately as a fix.
 
 
--- 
+Hi Frederic,
+
+Thank you for the review.
+
+I will drop this patch from the series and post it separately.
+
+Kind regards,
+--=20
 Aaron Tomlin
