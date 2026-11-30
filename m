@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044901;
-	b=lABowMXwP5B+Awr41F2cjbOxKMYQtu9pKzUdLKMbQ9HpPgD8qh95nN5InAc1Uw6HsJPv
-	 opzw8Gm7iEN2cub0U8GqfTjiw0zJwwvXYcFoxcClH/Og5LcX6JONIKy1LH+lYEC9cyZzJ
-	 uPOdK+ktZSWI4yIcKnHslvy2KRWz8+OQIbQc/c6OSsE01x0U0bBDnJ5WWwb1NbxJv5Ssk
-	 1ga/zO00L0LcAK2pXp8kw41+Csjmd5crwwHL3C7NTjSsesGji1UYNHBa2c/bt6CsyV+fH
-	 sK+QLYpOlXnEJl8Sj8bgPD9vQKh/ael8xZ8bJ5FPpsiBMd11XSIag71JvZ+HcmNZTgg==
+	t=1796044902;
+	b=0i9DPRj6/oxzcO13Wq0NQPDXYaspckUCcyuBTOUBshMmAJPe0eVPW2rU60nfRYaWFOMv
+	 D+2aVc8iX4gNYu+hjEE5TefGfdSqf4rzFg/CxWvUYh38YKNfESdmhJl70MjXorBTz38Kt
+	 77uNuN9Tk1EfqKA+R7+z+4N3nlqQATzATdn4RxhNY3ZvLJgDqnnmgqJpbPSDC1clE3XNW
+	 fL6uZw88t5JwZQAs56HQt16I8p2Lim+BRVkhxnlXrZPp07RyxPqON+CqKsTTHTgQ8HG7O
+	 57qriAl0Vc+Q4Z198MepxwdksOj3C3AtZ0zeYxNedbILEe2wg8r5v2YbaK+0SogLN2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044902;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=WyVPMyWhtGGqNift3dwIWuXTCdhe0FzAVGmW1b4I+s4=;
-	b=e2JoLgbBP6FIGB0zIGAdV1lSkFcBVOwHN1kPjsxQV3VqGarkA71pdjnNS7pQ+6TdNGhl
-	 H1hx6TO5ksr/MsaYvoJzGM/P1pEYz+ZlSb2kp5YoYxlBavJWDmnb6+Sks2V45eE9Zemrj
-	 OlqeGzq2fekEl7wmWfcqFqGZvoD+4elVEOh0F0woZZv8xkskLEYaHGKP7BTD3BpEClqyi
-	 tFF0xSZT81XSlbWpfMT4UmT0/OnZO/6qeM+goQ4MBINqtz1g5fjyowI3bmZnSJ2PAW+6h
-	 mu/7n5fNnSJTf0PeNs+oaY84Yt2qPnEAVcY4EXAWfoGDJ+E6aF0sL8TgW/gYxbeEzbg==
+	bh=aXI+2tRC+6LIHw7EZ90ZHQnHaiw20B7ZACHgCnhBVFU=;
+	b=AKnLN/M0PAAzbo+VlgZTWruVnSdKcDe4BlWrlwy2bVEUV2n9ZOdp1AzQoz/yt6gvduPq
+	 xWfSYJ2qKnAV2YB51+IRo2kcQGkAl2yng5N49Nr7uNnIW6byzrzB0/6PmyQOXUAhvgIyg
+	 lqaWyJfZpxLG0UeMWP8lLmVi1bo9pUsGTR00voX0eAAiXq3thoMCSAam7PCGCEq5uHWbI
+	 FwbURi6XIEvFi2M5NzoeZQJIt4W+eY12huWv/m62/9M5qRQA9E0k1OVECm9DzaRvY5AB3
+	 aqHFq3VEIr74I1cMJEbuPJlTeTTLZl0Bp5V6F9vmsVSzvrLdy2/Xy9fy88Ws9IuOAOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VO8fyRT2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hztRR3bh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AD3606A6AE;
-	Mon, 30 Nov 2026 13:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD04606A68F;
+	Mon, 30 Nov 2026 13:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VO8fyRT2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F2D1F00A22;
-	Mon, 30 Nov 2026 13:21:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hztRR3bh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381241F00924;
+	Mon, 30 Nov 2026 13:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044900;
-	bh=WyVPMyWhtGGqNift3dwIWuXTCdhe0FzAVGmW1b4I+s4=;
+	s=k20260515; t=1796044902;
+	bh=aXI+2tRC+6LIHw7EZ90ZHQnHaiw20B7ZACHgCnhBVFU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VO8fyRT28VMpPNarL6gfunw1FQG9HNUBWu4k3D+6b7nqZFcXcccKbcSXa6ej77WrO
-	 2mEV6s9fD2BB+m1jPcOS79nK+kqg6tGjVEQRqxlK8uMa/Z+ohUqvnPW3KTFzV2ZVnT
-	 JjvDjVCVDyVAspjIdrghJvQWxZn4/hsjooMuCSqB/mjVafxoUO3cn1WWzcWLAX3Keh
-	 8U+A5mskiRj2hRlo5zUSV04reYgoK/EzSiRi2d9av8M29SA94ERCd/OrS0d5uVZ4IP
-	 VM0LoLGILFtkwRE8nEmhZplgI4xWAWQFCofAGUw3gOR4E1kKDAMqLDfYyNyeeXwBkF
-	 oTia6zX6mx5cQ==
+	b=hztRR3bhCiKlP0bZJHPBAtErEzdLKeAsEf0ckpDGeFFZDC3M5W2mwnXvzg697sbwz
+	 hB2Y8OzRZoPVhdlLHGKEf/bmiFACyTwNiObMdE6pAEfKsPGbvQJ3tsEYXyVqrtvTTl
+	 eYtXtnoyfhq+7HrfSyI+Ua7JKGbt01ZApDb87ZKPpRANRFlw3ytPp2vuFQcYRoDgov
+	 NewlbTelfaSqq5gCk4n9feP257JL8WEmWKgJ51cKIuc1gDLxDr20tnrozcqtUeCe1p
+	 nUMv9JdGDXS5suUO6yAtQUfNj8LEurd7ZQCi3VmGneuWvTkg83es0DumOkNSEM0lp8
+	 SgnaoswpjcyVQ==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Mon, 30 Nov 2026 08:21:05 -0500
-Subject: [PATCH v5 03/12] scsi: mpt3sas: Hold event references while
- cleaning up the event queue
+Date: Mon, 30 Nov 2026 08:21:06 -0500
+Subject: [PATCH v5 04/12] scsi: mpt3sas: Requeue topology events only for
+ busy devices
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-sas-abba-v5-3-487c39d1114f@kernel.org>
+Message-Id: <20261130-sas-abba-v5-4-487c39d1114f@kernel.org>
 References: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
 In-Reply-To: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
 To: Sathya Prakash <sathya.prakash@broadcom.com>, 
@@ -71,438 +71,147 @@ Cc: Keith Busch <kbusch@kernel.org>,
  linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=16258; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=f0pKeK5C3PKw5WVFm9sz8CQtnYorInA2n7y03pjS5gs=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrDXhbRJNV4H0QhqgIOPXrSHuwXFNNalsaAd6mR
- 5iU05rlpmaJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaw14WwAKCRAADmhBGVaC
- FabYEACZFNS8fOZbQy/4EHR7OwZ7ts9xJ7BRSRQhutDCDpopSIoEsTAgXhEcPT3Y1yludwb9VRw
- anjYdWCw34u5o7hMy4KPz0Hrx8qv4wRcsDjkApDHdj3paoFz5OdvDYUXSYuW4b0UTVeOX5+wmvx
- aeBg4i7A9bfmMYo6r0pfZnRvh467FbImBOJzfdj/rqDpSO7ZVlT6oKrzthNOB6krBceLVBbDtyy
- GX8+AXfsOfbMgYZ0d+NAuRL52M+9pcZ6TANcSSWNtasIBQUlRtthzoxtNHqoufORrMOdT4c4qlP
- O/eN1+7R+XCpZZoByigpQc1SXnXKsejAuqcWswksLR+Ql6MBZinET3e97uN4vucrZ1bfJQ5MJdU
- YU8LKd6AQ0fSv2AkOzKT8lcqZ9TMkZlWemT4hwn0rYgvnBUP6zuQ/lzMQvYDQ6Vh5AsYo0I2vgG
- LA5mwUm641uKBzeq4pDCbfjVV/ovorYh9enBl8FDSd1BbL6uYbPAinVYk0J5AJIxFiyGh19g3OG
- UhvOqb+AWi9+F0Zh4r/Myd/n6zsxWBwn08s5BjsfSjAxY9UFpXOBu6UBRqbY3rvi3uv2RLLIcg8
- wZCcTu7o9NUjEeKS9vX7zcpxtJER0RrQqrbvMqTV/DdC0f/37X6tC856Vsw/pGAYh55rJwcOXov
- cttchZKreNXaqeA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5181; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=I+B7iG787mB7/7SHOSY/5/m+IU30dPgoY5tfVM47poU=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrDXhbXXrUf1dV+AP4jPU+Lzifkakgea6xK9GtI
+ 2h4QXL7zBiJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaw14WwAKCRAADmhBGVaC
+ FSnXEACP3WA4eFDINv/CLV/9fFirOcf8ZfKvXV93EA3i1T5KhJ4+1IhlOU+v+QxjxH3iedXalm8
+ 2N1OF6rb5U6Pq9V+UqsVrcTKt5VsvxyxbLUeh9/B2QPHOp36Bp9uLdgZQK9Z1jW7zmoeakwXq4Y
+ /4F2UhnulfvfOJT1FqEH6GjqzI7j2uOs8ij0y/CZTUH+1T/xAzvk50zjszZiyMLM0bte6Wp5iw+
+ eigDvdmRit59Nk1SrtMxo1t299RfWQxm/pG7oovunTEY8sol50QSzCpnNnJv3UANXCzndDwRsUO
+ HVOF0kwfRLlIChXxgmBwlwrrwQJs3AXZqeDi8yEY1MpZEMx965RhT2TCvk1lvQBchm4mLG/lNfB
+ 1n5h3SUlCT6XfSPOGK/yc6RtJiA4bK9aX1yF101WyPq+Ghv0dcWCMjDeJz7z9xQCXH0t6oNxunN
+ zX+nUBZlV9+keLBarYeMM9ZLwsbOAUHgJjwyK8vOfxbl6uN+j1QuwKAmD7WwvUOd0TrsepeNPZc
+ 2+AIr47xvqhFFCpZLafn5gYu1XNC9sVKPzZg9NRsTA+3TzdT+90ZZ04/OtiT+PD4g6ZogXtL44+
+ O0piVv12CCbVJjj16rIMYxA5HM56kGW01ECfw0dq1lDTgH3ZqoJZ4FeAPr4O5Vbf6fzdf59Yojc
+ oBwllRtEwbL5bBQ==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-_scsih_fw_event_cleanup_queue() uses events without a reference to
-them. But the work of an event frees the event when the work ends. This
-causes these problems:
+Since commit ad5957193107 ("scsi: mpt3sas: Add firmware event requeue
+support for busy devices"), _scsih_sas_topology_change_event() requeues
+the event whenever _scsih_add_device() returns non-zero. It retries the
+event every second. But _scsih_add_device() returns 1 only for a busy
+device. It returns -1 when it cannot add the device at all. This occurs
+when:
 
- - dequeue_next_fw_event() drops the list's reference before the
-   cleanup cancels the event's work. If the work runs and ends between
-   these two steps, the cleanup calls cancel_work_sync() on a freed
-   event.
+ - the driver cannot read the SAS Device Page 0 of the device
+ - the device is not an end device, or is not present
+ - discovery reported an access problem
+ - the device is already added
 
- - The cleanup holds no reference to an event that it finds through
-   ioc->current_event. The worker drops its reference before it clears
-   current_event. Thus the cleanup can find a freed event there, and
-   set ->ignore on it or read its ->event. For a running
-   MPT3SAS_REMOVE_UNRESPONDING_DEVICES event, cancel_work_sync() waits
-   for the work. The work frees the event, and then cancel_work_sync()
-   enables the work again in freed memory.
+None of these conditions clear with time, and nothing limits the
+number of retries. In a stress test, the driver retried the add of a
+device that was not present 249 times.
 
- - To identify a running event, the cleanup only compares the event
-   with current_event. It waits for the work of all other events that
-   it finds. But the cleanup also clears current_event. Also, cleanups
-   can overlap, because _base_fault_reset_work() calls a cleanup
-   without reset_in_progress_mutex. Thus a cleanup that holds
-   reset_in_progress_mutex can wait for a running event. That event is
-   about to take the same mutex for a hard reset.
+A requeued event keeps the handle and phy number from its original
+report. Meanwhile, the handle may go to another device, because a host
+reset assigns all handles again. In one stress run, a requeued add
+first ran after a host reset. At that time, its handle was not in use.
+Thus the read of SAS Device Page 0 failed, and the driver requeued the
+event. One second later, at the retry, a device that was returning on
+another phy had that handle.
 
-Originally, commit 146b16c8071f ("mpt3sas: Refcount fw_events and fix
-unsafe list usage") kept the list's reference until after the cancel.
-Then commit 9e73ed2e4cf5 ("scsi: mpt3sas: Cancel the running work
-during host reset") added the current_event path. Events on this path
-had no reference to drop. To fix the resulting underflow, commit
-991df3dd5144 ("scsi: mpt3sas: Fix use-after-free warning") dropped the
-list's reference early.
+The retry then makes mpt3sas_transport_update_links() record the SAS
+address of that device on the phy of the event. The add of the device
+then makes _transport_sanity_check() delete the port of the drive on
+that phy. Thus the driver removed the drive, although the drive never
+disappeared.
 
-Fix the reference handling:
+When _scsih_add_device() cannot add the device, return 0, as
+_scsih_pcie_add_device() does. Then the driver retries only a busy
+device. Some failures of the page read do clear with time:
 
- - Let dequeue_next_fw_event() pass the list's reference to the cleanup
-   again. The cleanup drops the reference after the cancel.
+ - -EAGAIN, when no internal command is free or after a reset
+ - an IOC status of BUSY or INSUFFICIENT_RESOURCES
 
- - Set and clear current_event under fw_event_lock. Clear it before the
-   worker drops its reference. Then the cleanup can take a reference to
-   the current event under the lock.
+Continue to retry these failures, up to command_retry_count times, as
+for a busy device. This change also prevents a spin on such a device
+in the loops that call _scsih_add_device() after a host reset.
 
- - When the worker requeues the event, clear current_event in
-   _scsih_fw_event_requeue(). Do this under fw_event_lock, together
-   with the requeue or the drop of the event. _scsih_fw_event_requeue()
-   can now drop the reference.
-
- - Also do the check for events to clean up under the lock.
-
-Thus the cleanup finds the event either as the current event or on
-fw_event_list. It cannot miss the event between the two.
-
-When the worker starts an event, remove the event from fw_event_list
-and make it the current event. Do both in one step under
-fw_event_lock. If the event is no longer on the list, a cleanup removed
-it, so drop it. Thus an event that the cleanup removes from the list
-never runs. The cancel of its work then never waits for a running
-event.
-
-Do not change current_event in the cleanup. Let the worker manage it.
-Wait for the running event only if it is
-MPT3SAS_REMOVE_UNRESPONDING_DEVICES, as before.
-
-Only the broadcast primitive handler clears broadcast_aen_busy. If the
-cleanup drops a broadcast primitive event, broadcast_aen_busy stays
-set. Later broadcast primitives then only count as pending. An event
-that the cleanup cancels before it runs already causes this. With this
-change, an event that the worker drops as it starts also causes it.
-When the cleanup drops such an event, clear broadcast_aen_busy and the
-stale pending count.
-
-Fixes: 9e73ed2e4cf5 ("scsi: mpt3sas: Cancel the running work during host reset")
-Fixes: 991df3dd5144 ("scsi: mpt3sas: Fix use-after-free warning")
+Fixes: ad5957193107 ("scsi: mpt3sas: Add firmware event requeue support for busy devices")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- drivers/scsi/mpt3sas/mpt3sas_scsih.c | 221 ++++++++++++++++++++++++-----------
- 1 file changed, 152 insertions(+), 69 deletions(-)
+ drivers/scsi/mpt3sas/mpt3sas_scsih.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-index f97606785eac..270a26832d9c 100644
+index 270a26832d9c..1743c5c89230 100644
 --- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
 +++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-@@ -3672,25 +3672,37 @@ _scsih_fw_event_add(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work *fw_event)
- }
- 
- /**
-- * _scsih_fw_event_del_from_list - delete fw_event from the list
-+ * _scsih_fw_event_start - start running an event
-  * @ioc: per adapter object
-  * @fw_event: object describing the event
-  * Context: This function will acquire ioc->fw_event_lock.
+@@ -8527,7 +8527,9 @@ _scsih_check_device(struct MPT3SAS_ADAPTER *ioc,
   *
-- * If the fw_event is on the fw_event_list, remove it and do a put.
-+ * An event is on fw_event_list from when it is queued until it starts.
-+ * Take @fw_event off the list, dropping the list's reference, and make it
-+ * the current event, in one step under fw_event_lock.  If it is no longer
-+ * on the list, _scsih_fw_event_cleanup_queue() took it off, and may be
-+ * waiting for its work to end.
-+ *
-+ * Return: true if @fw_event should run, false if it should be dropped.
-  */
--static void
--_scsih_fw_event_del_from_list(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work
--	*fw_event)
-+static bool
-+_scsih_fw_event_start(struct MPT3SAS_ADAPTER *ioc,
-+		      struct fw_event_work *fw_event)
- {
- 	unsigned long flags;
-+	bool start = false;
- 
- 	spin_lock_irqsave(&ioc->fw_event_lock, flags);
- 	if (!list_empty(&fw_event->list)) {
- 		list_del_init(&fw_event->list);
-+		/* the work still holds a reference */
- 		fw_event_work_put(fw_event);
-+		ioc->current_event = fw_event;
-+		start = true;
- 	}
- 	spin_unlock_irqrestore(&ioc->fw_event_lock, flags);
-+
-+	return start;
- }
- 
- /**
-@@ -3704,6 +3716,12 @@ _scsih_fw_event_del_from_list(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work
-  * The reference held by the work that ran @fw_event passes to the delayed
-  * work.  If the event can't be requeued, that reference is dropped.
+  * Creating end device object, stored in ioc->sas_device_list.
   *
-+ * The worker is done with @fw_event, so this also clears
-+ * ioc->current_event.  That happens under fw_event_lock together with
-+ * requeueing or dropping the event, so that
-+ * _scsih_fw_event_cleanup_queue() finds the event either as the current
-+ * one or on fw_event_list.
-+ *
-  * Return nothing.
+- * Return: 0 for success, non-zero for failure.
++ * Return: 1 if adding the device should be retried: it is busy, or
++ * reading its SAS Device Page 0 failed in a way that can clear with time.
++ * 0 otherwise.
   */
- static void
-@@ -3713,6 +3731,8 @@ _scsih_fw_event_requeue(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work
- 	unsigned long flags;
+ static int
+ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+@@ -8543,12 +8545,15 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+ 	u32 device_info;
+ 	u8 connector_name[5];
+ 	u8 port_id;
++	int r;
  
- 	spin_lock_irqsave(&ioc->fw_event_lock, flags);
-+	if (ioc->current_event == fw_event)
-+		ioc->current_event = NULL;
- 	/*
- 	 * Don't rearm the event while the queue is being flushed or the
- 	 * host is going away.  _scsih_fw_event_cleanup_queue() may already
-@@ -3801,9 +3821,10 @@ mpt3sas_port_enable_complete(struct MPT3SAS_ADAPTER *ioc)
- }
- 
- /*
-- * Take the next event off fw_event_list.  *@disarmed is set if this
-- * cancelled the pending delayed_work of a requeued event, and the caller
-- * then puts the reference that the work held.
-+ * Remove the first event from fw_event_list and return it, with the
-+ * reference the list held.  The caller puts it.  *@disarmed is set if
-+ * this cancelled the pending delayed_work of a requeued event, and the
-+ * caller then also puts the reference that the work held.
-  */
- static struct fw_event_work *dequeue_next_fw_event(struct MPT3SAS_ADAPTER *ioc,
- 						   bool *disarmed)
-@@ -3826,13 +3847,47 @@ static struct fw_event_work *dequeue_next_fw_event(struct MPT3SAS_ADAPTER *ioc,
- 		 */
- 		if (fw_event->delayed_work_active)
- 			*disarmed = cancel_delayed_work(&fw_event->delayed_work);
--		fw_event_work_put(fw_event);
- 	}
- 	spin_unlock_irqrestore(&ioc->fw_event_lock, flags);
- 
- 	return fw_event;
- }
- 
-+/*
-+ * ioc->current_event is set and cleared under fw_event_lock, and cleared
-+ * before the worker drops its reference to the event.  While it is set
-+ * under the lock, the event is live.
-+ */
-+static void
-+_scsih_set_current_event(struct MPT3SAS_ADAPTER *ioc,
-+			 struct fw_event_work *fw_event)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&ioc->fw_event_lock, flags);
-+	ioc->current_event = fw_event;
-+	spin_unlock_irqrestore(&ioc->fw_event_lock, flags);
-+}
-+
-+/*
-+ * Return the event the worker is running, with a reference that the
-+ * caller puts, or NULL if there is none.
-+ */
-+static struct fw_event_work *
-+_scsih_get_current_event(struct MPT3SAS_ADAPTER *ioc)
-+{
-+	struct fw_event_work *fw_event;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&ioc->fw_event_lock, flags);
-+	fw_event = ioc->current_event;
-+	if (fw_event)
-+		fw_event_work_get(fw_event);
-+	spin_unlock_irqrestore(&ioc->fw_event_lock, flags);
-+
-+	return fw_event;
-+}
-+
- /**
-  * _scsih_fw_event_cleanup_queue - cleanup event queue
-  * @ioc: per adapter object
-@@ -3846,11 +3901,14 @@ static void
- _scsih_fw_event_cleanup_queue(struct MPT3SAS_ADAPTER *ioc)
- {
- 	struct fw_event_work *fw_event;
-+	unsigned long flags;
- 	bool disarmed;
-+	bool idle;
- 
--	if ((list_empty(&ioc->fw_event_list) && !ioc->current_event) ||
--	    !ioc->firmware_event_thread)
-+	if (!ioc->firmware_event_thread)
- 		return;
-+	spin_lock_irqsave(&ioc->fw_event_lock, flags);
-+	idle = list_empty(&ioc->fw_event_list) && !ioc->current_event;
- 	/*
- 	 * Set current running event as ignore, so that
- 	 * current running event will exit quickly.
-@@ -3859,67 +3917,91 @@ _scsih_fw_event_cleanup_queue(struct MPT3SAS_ADAPTER *ioc)
- 	 */
- 	if (ioc->shost_recovery && ioc->current_event)
- 		ioc->current_event->ignore = 1;
-+	spin_unlock_irqrestore(&ioc->fw_event_lock, flags);
-+	if (idle)
-+		return;
- 
-+	/*
-+	 * Hold a reference to each event while it is handled here: its work
-+	 * can drop the last one as soon as it ends.
-+	 *
-+	 * Don't wait for the running event, other than
-+	 * MPT3SAS_REMOVE_UNRESPONDING_DEVICES, which stops waiting for the
-+	 * host reset when fw_events_cleanup is set.  Another event may be
-+	 * issuing the hard reset this cleanup is part of, and cleanups can
-+	 * overlap, so whether an event is running doesn't depend on another
-+	 * cleanup.  An event taken off fw_event_list here doesn't run, see
-+	 * _scsih_fw_event_start(), so cancelling it never waits for one.
-+	 *
-+	 * Orginal logic of cleaning the current_event is added
-+	 * for handling the back to back host reset issued by the user.
-+	 * i.e. during back to back host reset, driver use to process
-+	 * the two instances of MPT3SAS_REMOVE_UNRESPONDING_DEVICES
-+	 * event back to back and this made the drives to unregister
-+	 * the devices from SML.
-+	 */
- 	ioc->fw_events_cleanup = 1;
--	while ((fw_event = dequeue_next_fw_event(ioc, &disarmed)) ||
--	     (fw_event = ioc->current_event)) {
-+	for (;;) {
-+		while ((fw_event = dequeue_next_fw_event(ioc, &disarmed))) {
-+			/*
-+			 * Driver has to clear ioc->start_scan flag when
-+			 * it is cleaning up MPT3SAS_PORT_ENABLE_COMPLETE,
-+			 * otherwise scsi_scan_host() API waits for the
-+			 * 5 minute timer to expire. If we exit from
-+			 * scsi_scan_host() early then we can issue the
-+			 * new port enable request as part of current diag
-+			 * reset.
-+			 */
-+			if (fw_event->event == MPT3SAS_PORT_ENABLE_COMPLETE) {
-+				ioc->port_enable_cmds.status |= MPT3_CMD_RESET;
-+				ioc->start_scan = 0;
-+			}
- 
--		/*
--		 * Don't call cancel_work_sync() for current_event
--		 * other than MPT3SAS_REMOVE_UNRESPONDING_DEVICES;
--		 * otherwise we may observe deadlock if current
--		 * hard reset issued as part of processing the current_event.
--		 *
--		 * Orginal logic of cleaning the current_event is added
--		 * for handling the back to back host reset issued by the user.
--		 * i.e. during back to back host reset, driver use to process
--		 * the two instances of MPT3SAS_REMOVE_UNRESPONDING_DEVICES
--		 * event back to back and this made the drives to unregister
--		 * the devices from SML.
--		 */
-+			/*
-+			 * If this returns 1, the event never ran, and the
-+			 * reference its work held needs a put.  Otherwise
-+			 * its work drops that reference.
-+			 *
-+			 * An event requeued by _scsih_fw_event_requeue() is
-+			 * pending on its delayed_work instead, and its timer
-+			 * must not fire after the workqueue is destroyed.
-+			 * dequeue_next_fw_event() already disarmed a pending
-+			 * timer.  If either cancel took the pending work, put
-+			 * the reference that the work held.
-+			 */
-+			if (fw_event->delayed_work_active) {
-+				if (cancel_delayed_work_sync(&fw_event->delayed_work) ||
-+				    disarmed)
-+					fw_event_work_put(fw_event);
-+			} else if (cancel_work_sync(&fw_event->work)) {
-+				fw_event_work_put(fw_event);
-+			}
- 
--		if (fw_event == ioc->current_event &&
--		    ioc->current_event->event !=
--		    MPT3SAS_REMOVE_UNRESPONDING_DEVICES) {
--			ioc->current_event = NULL;
--			continue;
--		}
-+			/*
-+			 * The broadcast callback queues one broadcast
-+			 * primitive event at a time, and only its handler,
-+			 * which won't run now, clears broadcast_aen_busy.
-+			 */
-+			if (fw_event->event ==
-+			    MPI2_EVENT_SAS_BROADCAST_PRIMITIVE) {
-+				ioc->broadcast_aen_busy = 0;
-+				ioc->broadcast_aen_pending = 0;
-+			}
- 
--		/*
--		 * Driver has to clear ioc->start_scan flag when
--		 * it is cleaning up MPT3SAS_PORT_ENABLE_COMPLETE,
--		 * otherwise scsi_scan_host() API waits for the
--		 * 5 minute timer to expire. If we exit from
--		 * scsi_scan_host() early then we can issue the
--		 * new port enable request as part of current diag reset.
--		 */
--		if (fw_event->event == MPT3SAS_PORT_ENABLE_COMPLETE) {
--			ioc->port_enable_cmds.status |= MPT3_CMD_RESET;
--			ioc->start_scan = 0;
-+			fw_event_work_put(fw_event);
- 		}
- 
--		/*
--		 * Wait on the fw_event to complete. If this returns 1, then
--		 * the event was never executed, and we need a put for the
--		 * reference the work had on the fw_event.
--		 *
--		 * If it did execute, we wait for it to finish, and the put will
--		 * happen from _firmware_event_work()
--		 *
--		 * An event requeued by _scsih_fw_event_requeue() is pending
--		 * on its delayed_work instead, and its timer must not fire
--		 * after the workqueue is destroyed.  dequeue_next_fw_event()
--		 * already disarmed a pending timer.  If either cancel took
--		 * the pending work, put the reference that the work held.
--		 */
--		if (fw_event->delayed_work_active) {
--			if (cancel_delayed_work_sync(&fw_event->delayed_work) ||
--			    disarmed)
--				fw_event_work_put(fw_event);
--		} else if (cancel_work_sync(&fw_event->work)) {
-+		fw_event = _scsih_get_current_event(ioc);
-+		if (!fw_event)
-+			break;
-+		if (fw_event->event != MPT3SAS_REMOVE_UNRESPONDING_DEVICES) {
- 			fw_event_work_put(fw_event);
-+			break;
- 		}
--
-+		/* wait for it, then flush what was queued meanwhile */
-+		if (cancel_work_sync(&fw_event->work))
-+			fw_event_work_put(fw_event);
-+		fw_event_work_put(fw_event);
- 	}
- 	ioc->fw_events_cleanup = 0;
- }
-@@ -12005,13 +12087,16 @@ mpt3sas_scsih_reset_done_handler(struct MPT3SAS_ADAPTER *ioc)
- static void
- _mpt3sas_fw_work(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work *fw_event)
- {
--	ioc->current_event = fw_event;
--	_scsih_fw_event_del_from_list(ioc, fw_event);
-+	if (!_scsih_fw_event_start(ioc, fw_event)) {
-+		/* _scsih_fw_event_cleanup_queue() took it off the list */
-+		fw_event_work_put(fw_event);
-+		return;
-+	}
- 
- 	/* the queue is being flushed so ignore this event */
- 	if (ioc->remove_host || ioc->pci_error_recovery) {
-+		_scsih_set_current_event(ioc, NULL);
- 		fw_event_work_put(fw_event);
--		ioc->current_event = NULL;
- 		return;
+-	if ((mpt3sas_config_get_sas_device_pg0(ioc, &mpi_reply, &sas_device_pg0,
+-	    MPI2_SAS_DEVICE_PGAD_FORM_HANDLE, handle))) {
++	r = mpt3sas_config_get_sas_device_pg0(ioc, &mpi_reply, &sas_device_pg0,
++	    MPI2_SAS_DEVICE_PGAD_FORM_HANDLE, handle);
++	if (r) {
+ 		ioc_err(ioc, "failure at %s:%d/%s()!\n",
+ 			__FILE__, __LINE__, __func__);
+-		return -1;
++		/* e.g. no free internal command, or a reset intervened */
++		return r == -EAGAIN && retry_count < command_retry_count;
  	}
  
-@@ -12066,7 +12151,6 @@ _mpt3sas_fw_work(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work *fw_event)
- 	case MPI2_EVENT_SAS_TOPOLOGY_CHANGE_LIST:
- 		if (_scsih_sas_topology_change_event(ioc, fw_event)) {
- 			_scsih_fw_event_requeue(ioc, fw_event, 1000);
--			ioc->current_event = NULL;
- 			return;
- 		}
- 		break;
-@@ -12110,14 +12194,13 @@ _mpt3sas_fw_work(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work *fw_event)
- 	case MPI2_EVENT_PCIE_TOPOLOGY_CHANGE_LIST:
- 		if (_scsih_pcie_topology_change_event(ioc, fw_event)) {
- 			_scsih_fw_event_requeue(ioc, fw_event, 1000);
--			ioc->current_event = NULL;
- 			return;
- 		}
- 		break;
+ 	ioc_status = le16_to_cpu(mpi_reply.IOCStatus) &
+@@ -8556,13 +8561,15 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+ 	if (ioc_status != MPI2_IOCSTATUS_SUCCESS) {
+ 		ioc_err(ioc, "failure at %s:%d/%s()!\n",
+ 			__FILE__, __LINE__, __func__);
+-		return -1;
++		return (ioc_status == MPI2_IOCSTATUS_BUSY ||
++		    ioc_status == MPI2_IOCSTATUS_INSUFFICIENT_RESOURCES) &&
++		    retry_count < command_retry_count;
  	}
- out:
-+	_scsih_set_current_event(ioc, NULL);
- 	fw_event_work_put(fw_event);
--	ioc->current_event = NULL;
- }
  
- /**
+ 	/* check if this is end device */
+ 	device_info = le32_to_cpu(sas_device_pg0.DeviceInfo);
+ 	if (!(_scsih_is_end_device(device_info)))
+-		return -1;
++		return 0;
+ 	set_bit(handle, ioc->pend_os_device_add);
+ 	sas_address = le64_to_cpu(sas_device_pg0.SASAddress);
+ 
+@@ -8571,13 +8578,13 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+ 	    MPI2_SAS_DEVICE0_FLAGS_DEVICE_PRESENT)) {
+ 		ioc_err(ioc, "device is not present handle(0x04%x)!!!\n",
+ 			handle);
+-		return -1;
++		return 0;
+ 	}
+ 
+ 	/* check if there were any issues with discovery */
+ 	if (_scsih_check_access_status(ioc, sas_address, handle,
+ 	    sas_device_pg0.AccessStatus))
+-		return -1;
++		return 0;
+ 
+ 	port_id = sas_device_pg0.PhysicalPort;
+ 	sas_device = mpt3sas_get_sdev_by_addr(ioc,
+@@ -8585,7 +8592,7 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
+ 	if (sas_device) {
+ 		clear_bit(handle, ioc->pend_os_device_add);
+ 		sas_device_put(sas_device);
+-		return -1;
++		return 0;
+ 	}
+ 
+ 	if (sas_device_pg0.EnclosureHandle) {
 
 -- 
 2.56.1
