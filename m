@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796034863;
-	b=BiiR4cnb0Y6nyOT4SYCPj4QRa/KTAozN2i2K3CAg/9Ow/zBbNf6JCgKFq7Pofdyh9zlI
-	 aWY+51tadK+PM+u0mDW8no5wxT1KP+NFqbIldpSgTn8wLeAf6lnWvjbE7gDs5nutEJeAB
-	 6iuojtg1groas3HCap8sK8Aj9SJF63PKAegyKbHp6axwhyUwn8BOBw0coYVEsxLjeuilQ
-	 lQD0o5PRV2iY9qQ1CxFotSMoyzbaOdkPdV1Zxq1HwtG3xjEyDH9eztdpKVL8I7U99pdHZ
-	 e4kZNWCFgPkWE7eodk9O20wCgPUICOHW4ZQwBGQJEBM41xrspaE+qRSmS9xWJB/FHXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034863;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XuC6GDhBBTLKG5sFBEwYu+vRyEh0pEAsab8ITs0DS58=;
-	b=uF+t1/SqupmgJoGP6NYoGj+euPCq1f23c+APU74OfDCdzVqYMt0qNVDdxGsWngNIe85H
-	 6NMuBlN+qvH1yUqfm0IH86bvwa5o/2GlWxCRV61V/lZG5yZR9FwJFZRhybOvmabj+7aUA
-	 6P5yCs3XZdWDhUhJt++bITUD+8K+vacD9fTNIQA6JFg1q4SmbSWbCyhSQZfM/mGZTIkVL
-	 pWrUnoq7DRZUuUSV9dtYACMV3NnP5Ogtgzt0beEnE1OnQNKziRfi01R7cHi8us5rmp03G
-	 4i8rVGV7T+Amr49y+IzJ1p8QhZu14+SfMbo/V/vlFK/bN33uKWtuu9wltOXmzl4kQQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mN7lI63g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F9E606A320;
-	Mon, 30 Nov 2026 10:34:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mN7lI63g
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796034862;
-	b=C8Kpta7q3R5COk10/OOteEKq/6IkuqJ3egxPuIoaEFUQLh5i6tHr0ep83uqg667aeRfO
-	 KV0QjLuW4AV4z0412RSGGG1deO1gjpfrth660w2UgA4/1L1M7m/rhkh6y9eAwtlyXEHXU
-	 l6gV92nx6OY0r8/rLXve4xz5I/1+4KCFBEPdcbXRGQyoYi51+8BvYqx4VPzv6CTVGPAkl
-	 mdGFNsPCykdcgXGfuRFY9X1Y0D42qZJvmKKYX2O3Tzfe1bgqB7yclwvlMM+gAygZboabG
-	 M/Zi5pQFxxp9R+f+A1mbT9cS+S9TvYSbrvD5AwMiJK8frpAwlV+rHMcbMB1GicMiQDQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796034862;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XuC6GDhBBTLKG5sFBEwYu+vRyEh0pEAsab8ITs0DS58=;
-	b=dNI0r8P10pXewoIqGJazyFIltSvKZi+Iq86tWo2BzJk5VFD8hQDlQeuyoxUSgnI+Ocn3
-	 MKbj47V5THYzZAtsub3qUzNbxs1FybU+NfifC03UdQ1hvcii9CL+G3kqJ6QG/GzzWhQS7
-	 A+ulqvWx4Ek1/GgoSTBNF9toMCyswWlrBod0bHFLbz772SdNCTnXyZ7e/sRsvXsinUMwW
-	 TwxfQmVIUvjMHuIJho88j3EJD9SHZkDRevUjjsGT1jeGPTfHLG2yjl9xlHZbY0x7d/XPD
-	 dwaNWVZMZPZonWOwhedl/1b0aB72d3XEGDYQ7Wln1nNwezI7XaG6HoahCznvLoluFSQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796034928;
+	b=33EiTQzUMwnLQeo2OVIH+efsNJbtWtlmSOmm9dHBRskYLg2LYo2B9vfuitBckD33WOm3
+	 fwfm0FKu9nQVILAtPlp3MRJBoOHaw8IGG8BY9HdzdLxfr8XWec84zQdJo/a/8NpGt9JXB
+	 9kYB7h/YIKPSME2crvzjMV3sNWWfTwNpig0+IeyYkmiAs5bgoa0DKXu75iCIPq1wqvmI5
+	 39xcgzUEXmgyrWKnOV4aZehbHtyGM6TMn6DGVG+Ondh7wXXHnpguYuO5ssELKkLPbWJAA
+	 SWtroB+GSDPA2nXa6gR0gcxhcnY4VVmNpAxpCtmtazRicWmKYLzeBaAE53HA/GlUtDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034928;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=D9QQGmYCXG8IJbBSp2eQphxqbRgpZ3psgS79bzniRvE=;
+	b=MJD2ZmNy/nooKuLQzeLDMOXG6sbGKJ5LQLb9Q0PUd0Ab7ucpVDJBiDFrolP/YOGN1UIL
+	 BwGL4aohLbMUf+53DWvhNUYB8OP6SlgjwLEf61sOBIowr0XgVKY5oELNakTLhRNbB9qba
+	 YgiK36vcOYxWy/36Bv1cfBQWv4i1CUa2vgk3MR/TI4HA1hfVWhki5rGz9tr2mDdNcbr6P
+	 Hy8tZJhnITiPtKKvnNChrMj7RUY0JT8yG+AOwSBK9lI62EGCCVkWRpuKysNK/FqXDK+aC
+	 GhMKmolaRCfoWmjQROtPI0hE5qTyqiUQHP2MC/7IPK+aGxi75SqxRiBZdimdWMyQYFw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k5vMOZL2;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 462881F0089A;
-	Mon, 30 Nov 2026 10:34:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796034862;
-	bh=XuC6GDhBBTLKG5sFBEwYu+vRyEh0pEAsab8ITs0DS58=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=mN7lI63gWGzSfkj4Dw7O39Hklaw6iov5GhERgzuiD1EIpeBDJXk3r98jxa4VxGvnp
-	 m2QBxTvWDO4G7XunXs1hHvioZ/Z8qFdQzXYqBTyBu5JjCxJT++WBD5bnPx15gXOQT7
-	 4qUp7/gHHO2Ay8SJvH7v8tMc9ql5NJ/bbGTKlsj+cjE1NeFKb2mgBWv75gWZFyC7Wc
-	 Cq56Zi1YTnXElbl9GoWG4LXEK3bYivkEp+zODI9QAEUYoAhdtO26Nf8PT9lSFQlD1+
-	 FtQC7t3znsSqsUuKhWkY2rE7QIxpQgE7io8NaTtcuo9/ZPcLHuVvfPBWXcUbsxO0kM
-	 UkbOZ9d0IpVzQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C349D4E7C5;
-	Mon, 30 Nov 2026 10:34:09 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: peter.wang@mediatek.com, stanley.chu@mediatek.com, 
- martin.petersen@oracle.com, James.Bottomley@HansenPartnership.com
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
- louisalexis.eyraud@collabora.com, linux-scsi@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-Subject: [PATCH v3 3/3] scsi: ufs: mediatek: round scalable clock bounds to
- clk_round_rate()
-Date: Mon, 30 Nov 2026 10:34:09 +0000
-Message-Id: <20261130103406.96018-4-iasnezhkov@gmail.com>
-In-Reply-To: <20261130103406.96018-1-iasnezhkov@gmail.com>
-References: <20261130103406.96018-1-iasnezhkov@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218BE606A320;
+	Mon, 30 Nov 2026 10:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218BE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k5vMOZL2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=D9
+	QQGmYCXG8IJbBSp2eQphxqbRgpZ3psgS79bzniRvE=; b=k5vMOZL2pJZFklexYi
+	YWB+oTWbJ3bAoPqS2uW9lcDPhh5hsKpM8sxwpUeRWU2J3PQ2/2Hv5oJpj9wCOgRp
+	F53EM3Qm+MM6AeZitqOEIfplkIfQYlXXL6VVaRxK6q9685I1F3irhi3FjBlmhvt/
+	HZU1eQScQnC/eQypW5zfJKoaQ=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wC3fMxfUQ1rsrJMLA--.43842S2;
+	Mon, 30 Nov 2026 18:35:11 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: "Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: target: iscsi: hold cmd_lock and istate_lock across status SNACK recovery
+Date: Mon, 30 Nov 2026 18:35:11 +0800
+Message-ID: <20261130103511.1384218-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -92,108 +60,83 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796034847; l=3209;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=RnYZcPy1Vhk80QlhoFdFrleyuqUkpY98lbNNvstEQc0=;
- b=IgQTUDCa2lIpdsvN7xDTGm2rIQsypG0+4PJW0I0owxeb12cdv6Q4gSOocVb6/qzRfRRIo6jQL
- T/QjytungDkBsba02iglqLfFMmZMBnO9ByLIWHcHPtKB95xw3yl4its
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reply-To: iasnezhkov@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wC3fMxfUQ1rsrJMLA--.43842S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW5WF15Jry7tw1UZryfXrb_yoW5Xr1rpF
+	yDWa9xCr1UWFWq9rnrX3Wq9rn0ga1rKr9xCa43XF1rXF1UArZ09F4UJ343WFZIvFZ2gFn8
+	Xw4Dt3ZxCayYyrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jhEfOUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QCK2msNUWCS-wAA3H
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+In iscsit_handle_status_snack(), conn->cmd_lock is released right after
+finding cmd, before acquiring cmd->istate_lock, and cmd->istate_lock is
+released before writing cmd->i_state = ISTATE_SEND_STATUS_RECOVERY and
+queueing the command. A concurrent iscsit_ack_from_expstatsn() (which
+locks cmd_lock -> istate_lock) can transition the command to
+ISTATE_REMOVE, unlink it, and free it in that window, causing a
+use-after-free or overwriting ISTATE_REMOVE.
 
-ufshcd_devfreq_target() determines scale_up via an exact equality check
-against clki->max_freq after rounding the target frequency. When a DT
-freq-table-hz lists a nominal value that a PLL-derived clock cannot hit
-exactly (for example, msdcpll_d2 on MT6789 delivers 191999939 Hz for a
-192000000 Hz DT maximum), clk_round_rate() produces a rate that never
-equals clki->max_freq, so devfreq scales down once and can never scale
-back up.
+Keep conn->cmd_lock held from lookup through cmd->istate_lock and
+iscsit_add_cmd_to_response_queue(), reject ISTATE_REMOVE as well as
+ISTATE_SEND_DATAIN, update cmd->i_state under cmd->istate_lock, and pass
+ISTATE_SEND_STATUS_RECOVERY explicitly.
 
-Round clki->max_freq and clki->min_freq with clk_round_rate() in
-ufs_mtk_init_clocks() for ufs_sel (and ufs_fde when present) before
-ufshcd_devfreq_init() builds the OPP table from those bounds, keeping
-clki->curr_freq synchronized with the rounded bound and skipping the
-adjustment if rounding fails, overflows u32, or collapses min >= max.
+Found by LLM-assisted static analysis and compile-tested on x86_64.
 
-Fixes: b7dbc686f60b ("scsi: ufs: ufs-mediatek: Support clk-scaling to optimize power consumption")
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-Changes since v2:
-- Collected Reviewed-by from Peter Wang.
-- Rebased onto linux-next (no code changes).
+ drivers/target/iscsi/iscsi_target_erl1.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Changes since v1:
-- Use IS_ERR_OR_NULL(clki->clk) and cast max_rounded to u64 before
-  comparing against U32_MAX for 32-bit cleanliness.
-- Found on hardware and drafted with an AI coding assistant.
-
- drivers/ufs/host/ufs-mediatek.c | 35 +++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
-
-diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-index a7981a3..ff00db7 100644
---- a/drivers/ufs/host/ufs-mediatek.c
-+++ b/drivers/ufs/host/ufs-mediatek.c
-@@ -978,6 +978,37 @@ static u32 ufs_mtk_get_ufs_hci_version(struct ufs_hba *hba)
- 	return hba->ufs_version;
- }
+diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
+index d8ca06e69..22638e091 100644
+--- a/drivers/target/iscsi/iscsi_target_erl1.c
++++ b/drivers/target/iscsi/iscsi_target_erl1.c
+@@ -497,9 +497,9 @@ int iscsit_handle_status_snack(
+ 				break;
+ 			}
+ 		}
+-		spin_unlock_bh(&conn->cmd_lock);
  
-+static void ufs_mtk_round_clk_freq(struct ufs_hba *hba,
-+				   struct ufs_clk_info *clki)
-+{
-+	long max_rounded, min_rounded;
+ 		if (!found_cmd) {
++			spin_unlock_bh(&conn->cmd_lock);
+ 			pr_err("Unable to find StatSN: 0x%08x for"
+ 				" a Status SNACK, assuming this was a"
+ 				" protactic SNACK for an untransmitted"
+@@ -508,9 +508,11 @@ int iscsit_handle_status_snack(
+ 			continue;
+ 		}
+ 
+-		spin_lock_bh(&cmd->istate_lock);
+-		if (cmd->i_state == ISTATE_SEND_DATAIN) {
+-			spin_unlock_bh(&cmd->istate_lock);
++		spin_lock(&cmd->istate_lock);
++		if (cmd->i_state == ISTATE_SEND_DATAIN ||
++		    cmd->i_state == ISTATE_REMOVE) {
++			spin_unlock(&cmd->istate_lock);
++			spin_unlock_bh(&conn->cmd_lock);
+ 			pr_err("Ignoring Status SNACK for BegRun:"
+ 				" 0x%08x, RunLength: 0x%08x, assuming this was"
+ 				" a protactic SNACK for an untransmitted"
+@@ -518,10 +520,12 @@ int iscsit_handle_status_snack(
+ 			begrun++;
+ 			continue;
+ 		}
+-		spin_unlock_bh(&cmd->istate_lock);
+-
+ 		cmd->i_state = ISTATE_SEND_STATUS_RECOVERY;
+-		iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
++		spin_unlock(&cmd->istate_lock);
 +
-+	if (IS_ERR_OR_NULL(clki->clk) || !clki->max_freq || !clki->min_freq)
-+		return;
-+
-+	max_rounded = clk_round_rate(clki->clk, clki->max_freq);
-+	min_rounded = clk_round_rate(clki->clk, clki->min_freq);
-+	if (max_rounded <= 0 || min_rounded <= 0 ||
-+	    min_rounded >= max_rounded || (u64)max_rounded > U32_MAX)
-+		return;
-+
-+	if (max_rounded != clki->max_freq) {
-+		dev_dbg(hba->dev, "%s: max_freq %u rounds to %ld\n",
-+			clki->name, clki->max_freq, max_rounded);
-+		if (clki->curr_freq == clki->max_freq)
-+			clki->curr_freq = max_rounded;
-+		clki->max_freq = max_rounded;
-+	}
-+
-+	if (min_rounded != clki->min_freq) {
-+		dev_dbg(hba->dev, "%s: min_freq %u rounds to %ld\n",
-+			clki->name, clki->min_freq, min_rounded);
-+		if (clki->curr_freq == clki->min_freq)
-+			clki->curr_freq = min_rounded;
-+		clki->min_freq = min_rounded;
-+	}
-+}
-+
- /**
-  * ufs_mtk_init_clocks - Init mtk driver private clocks
-  *
-@@ -1033,6 +1064,10 @@ static void ufs_mtk_init_clocks(struct ufs_hba *hba)
- 		return;
++		iscsit_add_cmd_to_response_queue(cmd, conn,
++						 ISTATE_SEND_STATUS_RECOVERY);
++		spin_unlock_bh(&conn->cmd_lock);
+ 		begrun++;
  	}
  
-+	ufs_mtk_round_clk_freq(hba, host->mclk.ufs_sel_clki);
-+	if (host->mclk.ufs_fde_clki)
-+		ufs_mtk_round_clk_freq(hba, host->mclk.ufs_fde_clki);
-+
- 	/*
- 	 * Default get vcore if dts have these settings.
- 	 * No matter clock scaling support or not. (may disable by customer)
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-2.54.0 (Apple Git-157)
-
-
+2.43.0
 
