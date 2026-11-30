@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020499;
-	b=3JpZMA8aCsTlgfUYUndBiCXZYmeozZZQ/udqOq8aX2XOe8Hl5uady2mhKOzjrGFMxbap
-	 oadkT7qjo03UtIudsDPJUkOXq6+uKCBauh+c1AEbRHvj1g2EdSXnoa7wkYCYlseFiMVyM
-	 OHehE+csiZDxT/J1HXTAzHYMQxsiqQ1G0JKntAd5N6GCctazRsGON8St/FxaOA/HYgIGs
-	 SBhuj82SFpTDZOVScdZiMTFPG5O/Vdu/RH586q3gx8OqiAdnN3NHAZZdjNRXMwPlcgmog
-	 QeWc2F8XnpUGLL2Zo8D4IpV8OVnkO+WPhOwaBiTXXE5RZbY+LSez6KRmzjCoaTdomJQ==
+	t=1796020962;
+	b=YOW/y9wlnNxQRcdHPS+5VjZx6+4reF4CTigmIS1M+ePDhjQWVQeJkb7PzKrLShn4tPNf
+	 qEqnbyfK1ItdzRA4+u3mB5QsiP6sVcqgAdnr61oJe5bNYbSNEId9bxJ08I1ryIhawwqRQ
+	 U2PGZuKfad5hhmjDmVwa/L7i/M7D1omRlQNWDgt8fgqmotRvsOKgfUV5rehQBVwbBXAK5
+	 9V3ep0Bp2m2eB6ZnOoA8rCeuEDm1L/qn3INYUo3ZH/3CLVPOJxZavhchhf9MrTXM8vBR0
+	 0GWkB0Fi5ZaCUCQ2akAu9W0nj3Q0/I/me3iQ1/3un/KPR46qbPFS4HWjhXepnCxH4kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020499;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YZfgBMXSU3sT8vImJE2yvnd22h6C8MTD8JMiJMwoETo=;
-	b=PI/BKTMtBH4KP4VHv3OsyhpFkHx/xlkmCeEyb7POU/GIy/X9C4D6k3Qn6OsPAuTBcpNf
-	 JTb4EQBybnVk1a7iiZht149NQomsdIO3SLQ2nweh6ltuusQ+iRP/zJtp+2ju7GwAxWSvH
-	 ++6CmRyr1rUkhGSUShPMd+izWbT0rzt2JP/hIdChy1T3KKl4VL3n7GDym/DPRgFAISK3Z
-	 6/AZNc7TIxdHBwf5a4TKo7aERgkUiUbtJZeGlsJF7YtblCrnipDS0z/m7NoKqJVVZHAgm
-	 un+YrK/vChmV3nDizNYUUMn732VC5nwePlvVdNGCNXnQ5bugd13CU3YaCOJKjDuLzPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020962;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=bQZlC5KGYyN8wok8rrpxvphuhZdAvQVvGXEVfPncbNo=;
+	b=I00hCWR+KN2+HSYMWY+6Fuw9xMBfEpHjL45oO4+viJcCkhzJon00d3lne8AA8VryTWDK
+	 GjnSCDtXAhiumriMsdPmtGb0CYxcTgckYyyn0cuj21ZQ15z15p0OoVlWuICHvZyK9aHeH
+	 N+WrTBI22lUmI5auSnFsnFaXd9nUFEGM4uMpoSkCP9H7DwJ3feRkv+I6e3Uw1312kiNCO
+	 z55CaswJVwT2z3/nGWx2JQTJOeqCVMi8u+KJ3Xjsoo7mBpGQv9jHss9s+Zp5oTaApwsQq
+	 a4WFPe8l193wXVt6ekM4Qc2698D5gw5OuVVvXGyZyPCPBkI+ZTYdiWVa425udWtqPyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UHhlPyJ6;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClBH5rYc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BA6606A31C
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 06:34:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5BA6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5262A606A31C;
+	Mon, 30 Nov 2026 06:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UHhlPyJ6
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55bd96affd2so132076851cf.1
-        for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 22:34:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796020498; x=1796625298; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YZfgBMXSU3sT8vImJE2yvnd22h6C8MTD8JMiJMwoETo=;
-        b=UHhlPyJ6y4J9yp3O24RjXnRN4sUhkRGmIFPFRd7wc4CeDL5kw6cQtTptt9kHniwUWk
-         hsTGncu6YiJQ+DIzFcQZokyC1Y8sIshQOEIrkhI/vgDX4H4tiC7Kwd2l0xJH0sqzWbXA
-         IqfMGBUc2Bj09Bc5rJ1Mm5f2vWRClb5CWKRnqvpjVY9AmgQZvxSrT0lX+z3cUeFs20sf
-         Mjxg5iRYnfNmvaorzhygp/u+HMkQcYOX5WZ92iTfdUgxeQv7+/svS+dDZPburpjeAtcD
-         dAyre0Q7SrKYaNCrz2d8+F2eJeIngjvSVAS3U0XLzXD76wOnL9fC94dah/AIzn6f1oop
-         D9Hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020498; x=1796625298;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YZfgBMXSU3sT8vImJE2yvnd22h6C8MTD8JMiJMwoETo=;
-        b=EErU/RRSmzKWz99YX+QRYL6HylRHTkEoBZGDpBXkbP8d/NirUwnsa8HjfF2+aBEj4e
-         mu7TFjRlbVQsNapHQOyaGewCUeAYCrwQaFmns2eRK4hgt/J6j0IiTjQeS1flhxDIYgtR
-         7hG70PrtIsE1pnanUd4pS/BcF5+QJYsnTHtO1BxMNVLkbEpM76ZcdRBk28rBeupqQgFU
-         csc93Ow3ltu02N5IhOea9U32S5dpvRcmgUnqT4yHNAFKcGNFd6AB79LJdQpQHnuPVvV6
-         UmVXRYLu0Gmbe5SjtSjUWb8GM5sd6nZYDpAVPleqoKA422THV+y47/OYFXqvnRQDoZ2r
-         NbQA==
-X-Forwarded-Encrypted: i=1; AL+hErFjf/TWO2DlxcUT4W4Ll0Hay3dNSvz8/1+BZSCCLLAZ7IW/ywwoVK98PDuCXcRJk854jVuyGwaffMnO@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rvWWjAqf/eYfOvFun7coWph4ZGQtM82qFJ2bKtUEemvUcTLvo
-	px7Eg2FcC+NZ1gihkdgJIltOVzzSaimnx5NXAtrc/DLhdUZx4YO14EoxtDkCmGeWCZA=
-X-Gm-Gg: AZFdTZdBGAS8UOhYyMrbiYSnSGDG/7233gDTcJs3fsfgwI3vELPtTmTKdazWwQ2r/Ju
-	H1HOOniBZgZaym7adgPPkWXc/ZuQu26iC45d6mKeCR46kliPDDAbiF38SRvDxSSufXmINAF0kJG
-	hQZfT/3g76F9ALT4FK3sPUTPSPHUJ3Fd1+HgahpcC3oMBcYylOwgpRreSLSa9XqHOYyndCWr+Sa
-	ktkbOazXj0BS0gDdiT4M/kSLcCIclBNIfxXR3kLl5OjBkSlVRKJiTI+Kqvfw/asEplADdHH1vaM
-	mTcDOjiQEyeU8HSnMPIsyC5lR8DutRzJBL/JGITlfX9fA3d4LnuwPNMxOLUEc96e6MXtZUQE4Iz
-	I21Sq02omQugeo64cbWwi1e9JN8x3UNyCZYSpp7citZqiuD3y0jGzqPYa757PXXxq1ghfHDHnv0
-	ANQUXM+QcIHrtTUZmaKNY2VWdnATHzrUYM/QY3kgoZbXqpDb7I7xttFah9qkqs4XGj2DvzYzMw7
-	2z+F64jTI2EWcgV3FEqBLMRILfBFLwRRI+DYiPloJ6kGVvgixmmMX8lT/SzV2Ugsb662a37SXLM
-	Ok3fNupq7ifNFLrn7XLZeAlaCu3ta0ot4p0s2/gYY8sbY9mKk+5fQnliY09Cv65OkYiVxm9x9ID
-	p9kqsdTgcpQ5Uu8ANlAdK3eY=
-X-Received: by 2002:a05:622a:400d:b0:536:7f96:915c with SMTP id d75a77b69052e-55d6fbfc5f7mr571157141cf.5.1796020497770;
-        Sun, 29 Nov 2026 22:34:57 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:c430:30ff:570a:a90e])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921347a0b6bsm283018146d6.1.2026.11.29.22.34.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 22:34:57 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Mike Christie <michael.christie@oracle.com>,
-	target-devel@vger.kernel.org,
-	linux-scsi@vger.kernel.org
-Subject: [PATCH] scsi: target: iscsi: Reject SendTargets=All on Normal sessions
-Date: Mon, 30 Nov 2026 01:34:56 -0500
-Message-ID: <20261130063456.58615-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClBH5rYc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBDFD1F00896;
+	Mon, 30 Nov 2026 06:42:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796020962;
+	bh=bQZlC5KGYyN8wok8rrpxvphuhZdAvQVvGXEVfPncbNo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ClBH5rYcg8uMmK+ha1VCrYZyQJmqGSzgplZjztZSN3m4NAqJ11ADqHpSqZKADk7Jm
+	 soQEwCgKFrwgKIqzXh1YE8wH3uEz4Y42d8ZPmV8+SFzzVzHo/wF3ResqaYDlc/pA3w
+	 MVltRa94t7Pg1g1L/sYIJ2v/fyufVeHQ6SNDLet+2U4/eV13ENmd8KvoShrVltaJ7t
+	 aj5s1/wm9ctUM3F3GKFQlMWK7B2r1MuYwRjVvHPZmsPcWpt+gMkEM5981gXJD+uqLe
+	 oWg2cITp0ysduN2HX7IaLuX0LEidOJ+hUfpl/c+yqnnJDZo6kaPuxf5kwSsh8mlcd2
+	 ix4c+GYP3z1cw==
+Message-ID: <sashiko-outbox-240519@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH scsi-fixes 3/3] scsi: target: iscsi: Reject Status
+ SNACKs beyond sent StatSNs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
+In-Reply-To: <20261130062812.56660-4-bugs@stellman-greene.com>
+References: <20261130062812.56660-1-bugs@stellman-greene.com>
+ <20261130062812.56660-4-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 06:42:41 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -95,67 +60,186 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] scsi: target: iscsi: wrong initial_stat_sn and exp_statsn in
+  Status SNACK
+- [Medium] scsi: target: iscsi: Status SNACK bounded by initial_stat_sn
+  not exp_statsn
+- [Medium] scsi: target: iscsi: non-wrapping StatSN comparisons in
+  Status SNACK handler
+- [Medium] scsi: target: iscsi: unlocked multi-read of conn->stat_sn in
+  Status SNACK
+- [Low] scsi: target: iscsi: exp_statsn > begrun skips Reject in Status
+  SNACK handler
+--
 
-RFC 7143 Appendix C says the SendTargets value All "MUST NOT be
-supported on an operational session", but iscsit_process_text_cmd()
-accepts it on Normal sessions. With two targets configured with
-generate_node_acls=1 and authentication=0, a Normal session to one
-target got both target names for SendTargets=All.
+commit 5a8324fc6b642a7631e331d3ec3152304756fdfa
+Author: Andrew Stellman <astellman@stellman-greene.com>
 
-Send All on a Normal session to the existing Protocol Error Reject, as
-for other invalid SendTargets values. This changes existing behaviour:
-a Normal session that sends SendTargets=All no longer gets a target
-list. From reading the code, the reject path also ends the connection.
+scsi: target: iscsi: Reject Status SNACKs beyond sent StatSNs
 
-Named-target requests on Normal sessions are unchanged and are not
-covered by this patch. In the same setup, a Normal session asking for
-the other target still got that target's name and address, in single
-runs on head and with the patch.
+This commit saves the connection's initial StatSN at login and rejects
+Status SNACK requests whose range falls outside the StatSNs sent on the
+connection with a Protocol Error Reject PDU.
 
-Tested over TCP in an arm64 KASAN QEMU guest. In an earlier boot, one
-Normal-session request on head got both target names for
-SendTargets=All. With the patch, ten Normal-session SendTargets=All
-requests returned no target name: five got the Reject (reason 0x04)
-and five ended with EOF and no response. On head, ten Normal-session
-SendTargets=Bogus requests, which go to the same reject label in the
-code, got three Rejects and seven EOFs. In earlier boots, single runs
-of Discovery All and of a request for the session's own target
-returned the same responses on head and with the patch.
+> diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
+csi/iscsi_target_erl1.c
+> index 3562e9ad5e4c8..542467dd5960d 100644
+> --- a/drivers/target/iscsi/iscsi_target_erl1.c
+> +++ b/drivers/target/iscsi/iscsi_target_erl1.c
+> @@ -468,6 +468,7 @@ int iscsit_handle_recovery_datain_or_r2t(
+>  /* #warning FIXME: Status SNACK needs to be dependent on OPCODE!!! */
+>  int iscsit_handle_status_snack(
+>  	struct iscsit_conn *conn,
+> +	unsigned char *buf,
+>  	itt_t init_task_tag,
+>  	u32 targ_xfer_tag,
+>  	u32 begrun,
+> @@ -475,8 +476,12 @@ int iscsit_handle_status_snack(
+>  {
+>  	struct iscsit_cmd *cmd =3D NULL;
+>  	u32 last_statsn;
+> +	u32 sent, offset;
+>  	int found_cmd;
+> =20
+> +	if (!begrun && !runlength && conn->exp_statsn =3D=3D conn->stat_sn)
+> +		return 0;
+> +
+>  	if (!begrun) {
+>  		begrun =3D conn->exp_statsn;
+>  	} else if (conn->exp_statsn > begrun) {
+> @@ -486,6 +491,11 @@ int iscsit_handle_status_snack(
+>  			conn->cid);
+>  		return 0;
+>  	}
+> +	sent =3D conn->stat_sn - conn->initial_stat_sn;
+> +	offset =3D begrun - conn->initial_stat_sn;
+> +	if (offset >=3D sent || (runlength && runlength > sent - offset))
+> +		return iscsit_add_reject_keep_conn(conn,
+> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
-Claude Sonnet 5.5, and both were reviewed by me.
+[Severity: Low]
+Does returning 0 on conn->exp_statsn > begrun before checking sent and
+offset skip the Reject for out-of-range requests?
 
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Only the TCP path was run; cxgbit calls the same function and was not
-tested.
+When 0 < conn->initial_stat_sn <=3D conn->exp_statsn, a non-zero begrun
+below conn->initial_stat_sn (a StatSN never sent on the connection), or a
+begrun in [conn->initial_stat_sn, conn->exp_statsn) whose runlength
+extends past conn->stat_sn, takes the early return 0 instead of sending a
+Protocol Error Reject.
 
-A reproducer is available on request.
+[Severity: Medium]
+Should the requested range be bounded by conn->exp_statsn rather than
+conn->initial_stat_sn?
 
- drivers/target/iscsi/iscsi_target.c | 2 ++
- 1 file changed, 2 insertions(+)
+iscsit_ack_from_expstatsn() removes and frees acknowledged commands from
+conn->conn_cmd_list and assigns conn->exp_statsn =3D exp_statsn without
+checking that exp_statsn moves forward:
 
-diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index 03d618cd76721..2dd6aa6ed7ee4 100644
---- a/drivers/target/iscsi/iscsi_target.c
-+++ b/drivers/target/iscsi/iscsi_target.c
-@@ -2197,6 +2197,8 @@ iscsit_process_text_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
- 	text_ptr = strchr(text_in, '=');
- 	BUG_ON(!text_ptr);
- 	if (!strncmp("=All", text_ptr, 5)) {
-+		if (!conn->sess->sess_ops->SessionType)
-+			goto reject;
- 		cmd->cmd_flags |= ICF_SENDTARGETS_ALL;
- 	} else if (!strncmp("=iqn.", text_ptr, 5) ||
- 		   !strncmp("=eui.", text_ptr, 5)) {
--- 
-2.53.0
+drivers/target/iscsi/iscsi_target.c:iscsit_ack_from_expstatsn() {
+	...
+	conn->exp_statsn =3D exp_statsn;
 
+	spin_lock_bh(&conn->cmd_lock);
+	list_for_each_entry_safe(cmd, cmd_p, &conn->conn_cmd_list, i_conn_node) {
+		spin_lock(&cmd->istate_lock);
+		if ((cmd->i_state =3D=3D ISTATE_SENT_STATUS) &&
+		    iscsi_sna_lt(cmd->stat_sn, exp_statsn)) {
+			cmd->i_state =3D ISTATE_REMOVE;
+			spin_unlock(&cmd->istate_lock);
+			iscsit_free_cmd(cmd, false);
+	...
+}
+
+After N responses have been acknowledged and freed, an initiator can send
+a PDU with hdr->exp_statsn set back to conn->initial_stat_sn followed by a
+Status SNACK for those N historical StatSNs.  That passes both
+conn->exp_statsn > begrun and the conn->initial_stat_sn bounds check,
+causing the loop below to walk conn->conn_cmd_list under conn->cmd_lock
+and log "Unable to find StatSN" for every freed StatSN sent since login.
+
+> =20
+>  	last_statsn =3D (!runlength) ? conn->stat_sn : (begrun + runlength);
+
+[Severity: Medium]
+Can reading conn->stat_sn multiple times without a single snapshot race
+with the TX thread when runlength is 0?
+
+The TX thread increments conn->stat_sn when building a response PDU before
+transmitting it and before setting cmd->i_state to ISTATE_SENT_STATUS:
+
+RX thread (iscsit_handle_status_snack)  TX thread (iscsit_response_queue)
+--------------------------------------  ---------------------------------
+sent =3D conn->stat_sn -
+       conn->initial_stat_sn;
+if (offset >=3D sent || ...)
+                                        iscsit_build_rsp_pdu()
+                                          cmd->stat_sn =3D conn->stat_sn++;
+last_statsn =3D conn->stat_sn;
+while (begrun < last_statsn)
+  /* matches in-flight cmd */
+  cmd->i_state =3D
+    ISTATE_SEND_STATUS_RECOVERY;
+  iscsit_add_cmd_to_response_queue()    <-- queued twice while in flight
+
+If conn->stat_sn advances between the bounds check and the last_statsn
+assignment, last_statsn includes the in-flight command whose i_state is
+still ISTATE_SEND_STATUS, and the RX thread queues it onto
+conn->response_queue_list a second time.
+
+[Severity: Medium]
+How does this handle 32-bit StatSN wrap-around across 0xffffffff?
+
+sent and offset use wrapping u32 subtraction, so a range crossing
+0xffffffff -> 0x00000000 passes the new bounds check.  However,
+conn->exp_statsn > begrun and while (begrun < last_statsn) use raw
+unsigned comparisons rather than serial number arithmetic.  When begrun is
+0xffffffff and runlength is 1 (or 0 with conn->stat_sn wrapped past 0),
+last_statsn wraps to 0x00000000 (or conn->stat_sn), so begrun < last_statsn
+is immediately false and the loop exits without retransmitting the
+unacknowledged response.  Likewise, when conn->exp_statsn is pre-wrap and
+begrun is post-wrap, conn->exp_statsn > begrun is true and drops a valid
+SNACK.
+
+> diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/i=
+scsi/iscsi_target_login.c
+> index c282b6a702968..83e721075f8df 100644
+> --- a/drivers/target/iscsi/iscsi_target_login.c
+> +++ b/drivers/target/iscsi/iscsi_target_login.c
+> @@ -177,6 +177,7 @@ static int iscsi_login_set_conn_values(
+>  	ret =3D get_random_bytes_wait(&conn->stat_sn, sizeof(u32));
+>  	if (unlikely(ret))
+>  		return ret;
+> +	conn->initial_stat_sn =3D conn->stat_sn;
+
+[Severity: Medium]
+Does saving conn->initial_stat_sn before Login Response PDUs are sent,
+without initializing conn->exp_statsn, cause false Rejects and allow
+SNACKs for login StatSNs?
+
+iscsi_login_set_conn_values() runs on the first Login Request PDU, after
+which every Login Response PDU increments conn->stat_sn without adding an
+entry to conn->conn_cmd_list:
+
+drivers/target/iscsi/iscsi_target_nego.c:iscsi_target_do_tx_login_io() {
+	...
+	login_rsp->statsn		=3D cpu_to_be32(conn->stat_sn++);
+	...
+}
+
+When Full Feature Phase begins, conn->stat_sn has advanced past
+conn->initial_stat_sn by the number of Login Response PDUs sent, while
+conn->exp_statsn is still 0 until a command calls
+iscsit_ack_from_expstatsn().  As a result, a Status SNACK with BegRun 0
+and RunLength 0 sent right after login sees conn->exp_statsn !=3D
+conn->stat_sn, sets begrun to 0, and is rejected with
+ISCSI_REASON_PROTOCOL_ERROR instead of being treated as a no-op.
+Conversely, a Status SNACK requesting the Login Response StatSNs in
+[conn->initial_stat_sn, conn->stat_sn) passes the bounds check and logs
+"Unable to find StatSN".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130062812.5666=
+0-1-bugs@stellman-greene.com?part=3D3
