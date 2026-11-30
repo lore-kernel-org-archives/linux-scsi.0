@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025070;
-	b=OzhEdlg66uO+D4vsz1vploOcZUtPKuUAOj8y5l2JvHzsXm+Cqq/Uz79k7vsOqBylCaQm
-	 QukktUoj4yaJO4W9u7P4bg47N4Oskb/Mswl71csiIpczwhEOnTXgqJr33mmZ/RKNsHpyL
-	 dUo1hq5WYHdnZJV1rUJOyQoy6kbKmJW2/slVm5h3YYr8pE44NW37cnlFkveqs41Z6HdZ+
-	 hdyzKTxsn6BZ5BfP3ghOvcpS6h7HwjgqyB30wcrqsBlOpHo3rEnmxhOvJE5MqaObcOiBP
-	 ukETTuk0AjNXDUNWgMyViRZeeI8x0PIT6dBt5c/2xjAgXFKmEfR21L2p2X1xtsVtPng==
+	t=1796025262;
+	b=oFTE9ridEfxpWs4YZ1yUq71OLsc4czkaHFJEBoTfp3KpER5xdWvrHDVlfefNZk1k6HJY
+	 ypMePaoOVN6Q8Ia7YYs4os1MNpjsYXohg3tVNU0FCoC5Cpn9dw/KxsGZLH1BnnA9HhJkR
+	 PdxGWWnN9wp/A1Hnb31BTtuV3vU4vE/l78QSIKnCcAObVQzTsEGi6HoNF1wGUMXQay9aU
+	 EXLC9sagpdLTMuC0ycyP66oisH/SCgDnjFT0W3M3WP6Fs06vp19AlX/70G7hjuYGw4jmN
+	 vDCueSYFWpi0cEWz6JJgfx7NsQspYKSL6BSCzIALg71yRR9ES8+ZbKnyOsAV6fUGaJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025262;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aF0oFym8lcEKKsemc47Vo2k4V1j0Iet5nMV+N8+zz4k=;
-	b=ORk0eX7QIja0OBKKx2gcM4GnU+InQaNe1rST8Wz3m6V5S8Hagk8x0GMLXFLBlWF1a7eL
-	 3E8XGQY7syUqsVBKDVBqHa01IvyJhkA2lpa1G5WfImxMS4Tw9V3GtfIVLkjQPeshWnaqj
-	 IaeEXyd4L8gl6oHvrg4yYRLh0PIhGVZsZzNW+27PZGjJ3a0CpOMVOC11MfpHgtAxxBUtc
-	 rQCWooz9GReI95YG5HMzmZ95BGbDO72koXHh1uYTRJYVZpLStImG9AUNTFuBM6+qkvFpk
-	 klMXDTx5TwGYy441GbdqdFw/cfzQps8/a6lGPmV6U1Its625GKYiiJLE2DZRDo1jEzQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=e63YedW3Xc2vJ88ByiC4wyuaXy5AzJAOdNLQfduCVNc=;
+	b=YurZjyVVkw6EmBxc4LUT2qhYPBmu/HsIN7+HVPWQYaNx/Yc/4NW6gA7C4LC6MbQxxrxV
+	 TpMTDen7//pop7/0rwCzXcPpqhy56yVHzyeqWkStErYKvkwNWj50bShIdwQ7NIDEwPl0C
+	 240Z8Ml7IuTkTrcA0pzYaFnMLAZN2IPXgbCAUiTvWWalTM5fFfpqxcoMNNOWq/+UGPV9b
+	 ZEgtidlk1uN9YVy6BAbfFDkgxw2DBaSTgHrQ4WcjGKGXo+flq4SDlN7pjEMCb6nycuAs0
+	 0eE19okWe7ym76yN4cH1sRpExzDIrdi8gQWmNb8onb0bRdTJ6HRkWuNpokIG1XGdWUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EMVgTXtf;
-	arc=none smtp.remote-ip=95.215.58.176
-Received: from mta1.migadu.com (out-176.mta1.migadu.com [95.215.58.176])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WWR6C8Xj;
+	arc=none smtp.remote-ip=91.218.175.120
+Received: from mta0.migadu.com (out-120.mta0.migadu.com [91.218.175.120])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32666606A31C
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 07:51:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32666606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E0D1606A31C
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 07:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E0D1606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EMVgTXtf
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WWR6C8Xj
 X-Envelope-To: linux-scsi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=l2QE1Rb8kWaHrL9OBD2GioBTNM2T+baA+jAWZfV9pTE=;
+DKIM-Signature: a=rsa-sha256; bh=9hi2CbqvKgxkE+j3BUdxg/0x/LeWpq4qZtd9qM0UHBk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796025067; v=1; x=1796629867;
- b=EMVgTXtf9V8Twr0R8czTDXBjLx3Z6VXKCZ9Y3n6QMnkgvznBaoDluHj2TQejMKgYiU2QCKSi
- upZ51YF90ISoaGPuZN13ZXwKIrih30CKfog3F3J+82+PTZ2BPM4iUp/Qv3hnvHU71sf2YnADFtM
- fZ+tINCImBdCdheN7DDO63r0=
+ t=1796025259; v=1; x=1796630059;
+ b=WWR6C8XjqfHarqzilpATwSl3YBSbktEneQHzyhLEkuxUpukiwjqOYr59MdOsXAyExXRt6jpF
+ 34KHRnoB6cFAi1GyBsNTWXNS90XdfXlSQpJ71Oau4COXcbf4slEB+S/tBPbJ/Q9uHjMdgx14D2G
+ F9XgMngJzXKtySJ/YE3pWUQ4=
 X-Envelope-To: linux-scsi@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 31706eac55f0a316;
-	Mon, 30 Nov 2026 07:51:07 +0000
-X-Mizu-Trace-ID: 31706eac55f0a316
+Received: by mta11.migadu.com with ESMTPS id b22b5d239a365b9a;
+	Mon, 30 Nov 2026 07:54:19 +0000
+X-Mizu-Trace-ID: b22b5d239a365b9a
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <2958ecde-6424-4d30-83f3-5856a3885e26@linux.dev>
-Date: Mon, 30 Nov 2026 07:51:06 +0000
+From: John Garry <john.garry@linux.dev>
+To: James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	bvanassche@acm.org,
+	stable@vger.kernel.org,
+	John Garry <john.garry@linux.dev>
+Subject: [PATCH v4] scsi: core: Clear cmd->flags for terminal queuing error
+Date: Mon, 30 Nov 2026 07:54:02 +0000
+Message-ID: <20261130075402.113855-1-john.garry@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -58,33 +66,64 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] scsi: core: Clear cmd->flags for terminal queuing
- error
-To: Bart Van Assche <bvanassche@acm.org>,
- James.Bottomley@HansenPartnership.com, mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org
-References: <20261129185549.98746-1-john.garry@linux.dev>
- <be338d88-3e9a-4019-b4ae-193ab36868c3@acm.org>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <be338d88-3e9a-4019-b4ae-193ab36868c3@acm.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/29/26 21:30, Bart Van Assche wrote:
-> On 11/29/26 10:55 AM, John Garry wrote:
->> Fixes: 64104f703212f ("scsi: Call scsi_initialize_rq() for filesystem 
->> requests")
-> This patch relies on scsi_cleanup_rq() clearing cmd->flags, which was
-> added in commit 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd
-> that did not complete"). Because 54bebe46871d cites Fixes: 4abafdc4360d
-> (v5.16), it was backported to 6.1+ stable trees but not to 5.15.y. If
-> this patch is backported to 5.15.y without 54bebe46871d, it will apply
-> without clearing cmd->flags.
-> 
-> Please add a Cc: stable@vger.kernel.org tag noting either # 6.1+ or the
-> prerequisite commit 54bebe46871d if 5.15 is still targeted.
+If a request can't be queued in scsi_queue_rq(), then we error out with
+a blk_status_t code. Such a scenario may be the scsi_device has its
+transport offline.
 
-Fine, I'll mark this one as stable for 6.1 and further backport can be 
-done for earlier
+For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
+in the block layer. For other errors, the block layer ends the request and
+so we won't see it again (until recycled).
+
+Normally when a request completes scmd->flags is cleared in
+scsi_end_request().
+
+However for the error scenario mentioned above, scsi_end_request() is
+not called and so scmd->flags is not cleared. As such, when the request
+is recycled we see the old value in scmd->flags.
+
+Fix this issue by clearing scmd->flags in the error scenario mentioned by
+calling scsi_cleanup_rq().
+
+Fixes: 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd that did not complete")
+Cc: stable@vger.kernel.org # v6.1+
+Signed-off-by: John Garry <john.garry@linux.dev>
+---
+Differences to v3:
+- stable tag and fixes change
+
+Differences to v2 (https://lore.kernel.org/linux-scsi/20261108204733.557995-2-john.garry@linux.dev/)
+- Adding same handling for BLK_STS_AGAIN
+- Add fixes tag
+
+v1 was sent in https://lore.kernel.org/linux-scsi/20260911075415.634921-1-john.garry@linux.dev/
+
+diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
+index ab39514cc0c6..3d9ef83d3d10 100644
+--- a/drivers/scsi/scsi_lib.c
++++ b/drivers/scsi/scsi_lib.c
+@@ -1976,8 +1976,7 @@ static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 		break;
+ 	case BLK_STS_AGAIN:
+ 		cmd->result = DID_BUS_BUSY << 16;
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
+ 		break;
+ 	default:
+ 		if (unlikely(!scsi_device_online(sdev)))
+@@ -1989,8 +1988,8 @@ static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 		 * we hit an error, as we will never see this command
+ 		 * again.
+ 		 */
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
++
+ 		scsi_run_queue_async(sdev);
+ 		break;
+ 	}
+-- 
+2.43.0
+
