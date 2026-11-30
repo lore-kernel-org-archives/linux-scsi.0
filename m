@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046395;
-	b=oNjSHxr+EEcgD+z2RMJWHDOXYBfSIqOn5PZ3n6HeuQONyrTygqu11cPoQlo8jOfFJnUv
-	 7z5IwvAnysoXnnQhJrfcBlrcGQLAFXlsH2PqloklWwjeol23tcCr91Ej7sWo1EKgNXa29
-	 J837LU611+lHHBDbxhX6skhvxbs9evyIOF66mJ9onandgsUeTbFGkSWryUlY3/hDpfHax
-	 dlfS3aF15vaGJPRNMlW1O5OE+J46xRqbc0e2hQYmmnzMKNejQOuDU+RJH7o5FOfiB6iAI
-	 dAUkbo1FrlGohkOnTmiCnn5rpG8+K8kckWnUxSfRvFVYevg8KRXteQY9w1FbcPtVTww==
+	t=1796046398;
+	b=XyKoyWDivHVQZEcmas84QXMpj5zBOo0KtXNQLKOF0WjgftwycePWuvnpM2DONMIvoh7B
+	 KwVe7GVTdwhpHjZN0vinJH/v8W4sHmuIPwtqttS4V4Hy9IQ7eDkgUZVgavVJ0Buy3IlY/
+	 8y4P3ClIcnhSocSFn87AgBF589vgvzTDsXUHhDyCshna7qGDXZh7oJrGlSoNRRfbTdIVW
+	 JKG1V+Vr+RtKB8eW10HK9gkGnPnYj/WeOaHpKfvOkgNmDFsGdltmxvpaYL1ttIwuEKBNm
+	 OBgK2rQOiK/9NecSg1RrvlTnAAGl3JUygLpYqoF1pdTW3sN+LMYARnIeZSF16Naw0Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046395;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=k09fbYLOhIEtsZeEXGynmVs6SksOf+dKwoTD06MkzSQ=;
-	b=oPDomcx69EbON0NwSyEgZ8ctgXCBJNlF4krvNsZfC0BoDrWQnSS3c0Be6Dn/hbHFOjW5
-	 6mt4VrKIunLBJJBBdi1SX7CbzOu6MHrmy5GMiaBMgbCt0kSTqkJFhCo/uZKC7YkpxqWuY
-	 v3KPD/6Bqzz9kKbO3QCtEx0lECd5zobqJJgMFMU88UBLm6YUDB9jGeTNFye6y5ZNJvrqN
-	 r1fry+jvPFnb2XuoewRPdZB+HDarBwysUrX7jG1B1k69RpD+Y8rqaIcbCXaTYY6k3llSb
-	 tYu3eD+UopJQNmUvMfCm8pB0TF/+zLorTeXXQzwwXPhARoYtPsRdIxbF+PWsZbM/XDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046398;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=TFgqKxlazYIiygHGpDBq+o3O+fyKWKSRL7cBtsKpS80=;
+	b=UYXoNTEFva7amJeBc5q6IhpFzZZ2VDz/HpGPUo/mqxn3PyRlQQY4p+nCQQeqGAslW3TA
+	 l9MrxNQ4z/nGPxYvfYAHY2rTbWhTi8bkN6nn1X5TFd3oeorNlOdlintx6S2NpCV9X7RcR
+	 MYzNMQp8ci0dhnLZL5j0mJsxmHiuEypPQS3VqMd3OVyYo87ADOznrIrl38SBrhpkB7ig7
+	 KsimIHIc/1fnPWFBXV8LQdJvY9zk8CtsNRR0TQ/E865apz67WLjg5px/s0agd3zapxCcK
+	 XVfTZhF48VqyfAPZzLJsTYVZAXXzAzI+/tvYulr7V88WWj7sdZ3KiWuOH0/V4VA7oIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAAjK7ev;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=na2HDCPm;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C01B606A69B
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 13:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BBB606A33E
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 13:46:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51BBB606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAAjK7ev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6F81F0181E;
-	Mon, 30 Nov 2026 13:46:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046394;
-	bh=k09fbYLOhIEtsZeEXGynmVs6SksOf+dKwoTD06MkzSQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nAAjK7evjp4KV9+t2auF2YM6P7aKbV48M5aq7TZ4XG2iqTqAxoMc7ydHF+ENwU8nK
-	 mMS31Mp9duzTclH5YxtI3ePIP1zPhgnjyW/Lq+R/Ze5HAWh+gwIfV5uviF6SqYen4m
-	 FFhTgrWDjDgDfzgm4E/ja3OIlmE5vJH+WDYX/KoKNhN0lq62H1b1CehyZJbvCHGYSS
-	 dndvkOAMskPsYipIzrrT0/4AN/LsGldaFFdx8/MlrAeoKVuhZTG4IbkMiQV+K5btRq
-	 bhgw/iLa9fYqco1iXPYj5TGAwT77E9CUZxkztk/xE8x/S8tbXxJjXgtV7d0KUIUuT2
-	 8xgep8GpjcSEA==
-Message-ID: <sashiko-outbox-241295@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/12] scsi: mpt3sas: Serialize interrupt-time sdev
- block with hostdata teardown
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261130-sas-abba-v5-10-487c39d1114f@kernel.org>
-References: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
- <20261130-sas-abba-v5-10-487c39d1114f@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 13:46:34 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=na2HDCPm
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso6681804f8f.2
+        for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 05:46:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796046397; x=1796651197; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TFgqKxlazYIiygHGpDBq+o3O+fyKWKSRL7cBtsKpS80=;
+        b=na2HDCPm8Z/WQgyR0fQKTy5GIMbOiDEkmfddaXAEw2letzklHGNEoWKiBk62rrPdzx
+         fSuFR+okJfZxjdbBjUXriLisOTH7eTcyI5I8sFORIU+p/J1giwP0F7qsClo8Xxw9No7Z
+         1xdnRMAQ9Ebjzrhb8MK/vkNMlSv2nBny6Ha6N+nhEFImvDJxK9pbSHwumjEnNGVCB7ig
+         TWoLDgnJ0rL0/zcYvXexGpfkZfSuWIr9RR+Dn2uf/iNCvJH6uAXML1VhmU61wH6ZwBDP
+         TDVLwiGJcGUJlSfWVrMwI7WLEXBVgIIIq8FOfqmidQZcSvi7yDU7rkE367gznvAsry+D
+         oWoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796046397; x=1796651197;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TFgqKxlazYIiygHGpDBq+o3O+fyKWKSRL7cBtsKpS80=;
+        b=NzLS+L+jirrX9ArYCkjfMA2u/FUyRyqRav7WT9Y0qugD1P49yYznDj3WpBZ49g//eL
+         vUMqnFIFaiZ0vu1Oyhy1LvF2p9INwj+PKIx/bnNIH4MWaPFttAmID45Z8rIQia9HSK1k
+         DBcnCDdzxfm9gbao9xqFmfbyYBF+Nz4yJnrdlp9wlD6EadA+hTfH8lvBOKiM4wJjoTyB
+         A/iZA2h0jQ6GqJUoFhRObXjGyC+rTSFXUNCH+CtAuY9IVsFIp1EtN4cml5AnsjOXc1yu
+         PKyCmkoMAx5l/zqAsIsTOhnKVBtjVQNlcywyQT+XoiDlGgiN1S3GiTN+G0eHAPAMrMur
+         XHFA==
+X-Forwarded-Encrypted: i=1; AL+hErGdwaL++0VdxUrQvAVkmS7y9gbpga+RzQOXdEtY7JJAs2vyks++YR+st16Sj5OjDIzjNmWiDihJlH34@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ymJEUR5xKLfLL+GYpiLbmKOM/s+50Unx+3EiZR6BoP6pnbh/V
+	zUljBmWorE/zH5zzm08ua6nXHw52VdE0iPr6tkW5S4v8Di4+a5Uw0GDW
+X-Gm-Gg: AZFdTZfH8X9/NDqv3OYVs1X7z/ihYiQjwfBBBJPO6e3Ri7eZWOqvn5uAG3/G2Jpf16y
+	AkaHdoiGWD01mNfqaprtQVphrk1+jdLU+4ONSwE+Yrxr+A1cThMpoFBWLXmzP/xtp/jYO17y9vw
+	16a+qlXBpLOH+DdrtNMZ8duHbMANFa2pOPvnrjZ/sn1VwB/DCChZD5LPHd4YRrF8aVXGVKkL9rQ
+	DAq8SiKf4vpKbo1nbz61DlOoaheqCnHLlFB8A4ieU0Kd1tnSmhtP8WPwzN0hK2FfRhbFr7xy7N5
+	GazmLSPlShbVGIBhZMCZTE4ytm3/J4niMYmekjw/q5gvKcxr3JSyPxzkdoeHxGKlcRoO3VBqvJg
+	FzuuoLDZJk8daJzW1k1RbMkPIc07AFHIxsDn+wQUt9+8EUir9c9NGz2XFsDaaEtoySn/VQmBqV/
+	7iduMTOaydTxTDOjy/d1oq6iABDXa2DVsg3sgzAV98MWhWsBec3Xuo8FrD5cjwSKJCtNZ8954CM
+	oBnB+lAbXCku9PP5vyJNZcUg4asOhdrlagh5RVDNyRERvj5aHMH5WXnvhgsMGY15mnrNVphlF6w
+	N1OKfDOWLzxuFC+EIAZnZqYUm/bxCr0wIJa+kg==
+X-Received: by 2002:a05:6000:4541:b0:4aa:d196:f329 with SMTP id ffacd0b85a97d-4abb4c7afc6mr44969395f8f.27.1796046396728;
+        Mon, 30 Nov 2026 05:46:36 -0800 (PST)
+Received: from [10.32.31.199] ([212.58.121.92])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.46.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:46:36 -0800 (PST)
+From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Date: Mon, 30 Nov 2026 13:46:17 +0000
+Subject: [PATCH v4 03/12] dt-bindings: usb: qcom,snps-dwc3: Add Halliday
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,104 +91,86 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-halliday-dts-v4-3-8bd36ef89b74@gmail.com>
+References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Georgi Djakov <djakov@kernel.org>, 
+ Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
+ linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org, 
+ linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org, 
+ Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=1362;
+ i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
+ bh=rZ5xhc0Wj0SK9I/jsxkVVRd7EbEiuk5dcQZat95a7Og=;
+ b=63RGW54oqAghAAcp++wpsuBx7AaMm2YFPKPJTtHulb1XqrYelvCChi0GVkk63ze1jj7up8xh8
+ 1TDb0wZAjkPCqLmF1W/5bM7WLbGBFdSDTZu41nxtM/+MpyGcvWqoVlS
+X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
+ pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] scsi: mpt3sas: sleeping in IRQ context via
-  shost_for_each_device()
---
+Document the DWC3 USB controller on the Qualcomm Halliday SoC.
 
-commit 1a4b089456cad5e9b57e64d60c29eab7e4c9da7f
-Author: Jeff Layton <jlayton@kernel.org>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+---
+ Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-scsi: mpt3sas: Serialize interrupt-time sdev block with hostdata teardown
+diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+index b77c02c64d45..7a8b72d2929d 100644
+--- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
++++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+@@ -27,6 +27,7 @@ properties:
+           - qcom,eliza-dwc3
+           - qcom,glymur-dwc3
+           - qcom,glymur-dwc3-mp
++          - qcom,halliday-dwc3
+           - qcom,hawi-dwc3
+           - qcom,ipq4019-dwc3
+           - qcom,ipq5018-dwc3
+@@ -209,6 +210,7 @@ allOf:
+         compatible:
+           contains:
+             enum:
++              - qcom,halliday-dwc3
+               - qcom,hawi-dwc3
+               - qcom,ipq5210-dwc3
+               - qcom,ipq5424-dwc3
+@@ -570,6 +572,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,eliza-dwc3
++              - qcom,halliday-dwc3
+               - qcom,hawi-dwc3
+               - qcom,ipq4019-dwc3
+               - qcom,ipq8064-dwc3
 
-This commit adds ioc->block_lock to serialize _scsih_block_io_device()
-against sdev->hostdata initialization and teardown in scsih_sdev_init() and
-scsih_sdev_destroy().
+-- 
+2.55.0
 
-> diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/=
-mpt3sas_scsih.c
-> index e2973fbb8814c..de77bf0137f3b 100644
-> --- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-> +++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-
-[ ... ]
-
-> @@ -4403,26 +4412,30 @@ _scsih_block_io_device(struct MPT3SAS_ADAPTER *io=
-c, u16 handle)
->  	struct MPT3SAS_DEVICE *sas_device_priv_data;
->  	struct scsi_device *sdev;
->  	struct _sas_device *sas_device;
-> +	unsigned long flags;
-> =20
->  	sas_device =3D mpt3sas_get_sdev_by_handle(ioc, handle);
-> =20
->  	shost_for_each_device(sdev, ioc->shost) {
-> +		spin_lock_irqsave(&ioc->block_lock, flags);
->  		sas_device_priv_data =3D sdev->hostdata;
->  		if (!sas_device_priv_data)
-> -			continue;
-> +			goto next;
->  		if (sas_device_priv_data->sas_target->handle !=3D handle)
-> -			continue;
-> +			goto next;
->  		if (sas_device_priv_data->block)
-> -			continue;
-> +			goto next;
->  		if (sas_device && sas_device->pend_sas_rphy_add)
-> -			continue;
-> +			goto next;
->  		if (sas_device_priv_data->ignore_delay_remove) {
->  			sdev_printk(KERN_INFO, sdev,
->  			"%s skip device_block for SES handle(0x%04x)\n",
->  			__func__, sas_device_priv_data->sas_target->handle);
-> -			continue;
-> +			goto next;
->  		}
->  		_scsih_internal_device_block(sdev, sas_device_priv_data);
-> +next:
-> +		spin_unlock_irqrestore(&ioc->block_lock, flags);
->  	}
-
-[Severity: High]
-Can shost_for_each_device() in _scsih_block_io_device() drop the final
-reference on sdev in interrupt context?
-
-shost_for_each_device() pins sdev via scsi_device_get() and releases it on
-the next iteration via scsi_device_put().  In the race with
-__scsi_remove_device() that this patch addresses, __scsi_remove_device()
-calls ->sdev_destroy(sdev) and immediately drops its own reference with
-put_device():
-
-CPU0                                    CPU1 (<hardirq>)
-__scsi_remove_device()                  _scsih_block_io_device()
-                                          __scsi_iterate_devices()
-                                            scsi_device_get(sdev)
-  scsih_sdev_destroy(sdev)
-    spin_lock_irqsave(&ioc->block_lock)
-    sdev->hostdata =3D NULL
-    spin_unlock_irqrestore(&ioc->block_lock)
-  ...
-  put_device(&sdev->sdev_gendev)
-                                          spin_lock_irqsave(&ioc->block_loc=
-k)
-                                          ...
-                                          spin_unlock_irqrestore(&ioc->bloc=
-k_lock)
-                                          __scsi_iterate_devices()
-                                            scsi_device_put(sdev)
-                                              scsi_device_dev_release()
-                                                might_sleep()  <-- sleep in=
- irq
-
-scsi_device_dev_release() calls might_sleep(), cancel_work_sync(),
-blk_put_queue() and mutex_lock(&sdev->inquiry_mutex) from hard interrupt
-context.
-
-Using __shost_for_each_device() under shost->host_lock avoids taking and
-dropping sdev references in interrupt context.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-sas-abba-v=
-5-0-487c39d1114f@kernel.org?part=3D10
