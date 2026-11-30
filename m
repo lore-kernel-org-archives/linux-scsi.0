@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796072418;
-	b=ZlqB1YLY5CnvlFzjSpo8R5RqUVqVDKu8OY8xLDsvREC2xA1Qglv2YOFmD9Zz+l7prCNx
-	 aDFxcXAR79Hydvpi/Y9aqQHkFW8rZy8S7VCWjvuQ1W74D2/egIg0EfQnp/CrMNT2ipV7V
-	 QmOUx1DDfH6wlHleCrlYmxeY2TziRl3LI8tNErzDF3ghukyyulcmpxqUzFXi4YgZcqxDa
-	 6N+NB0tKrDfVFv9TViKpcpzyvRyPaloEMyty7ls0XcGFRe7SYL6bhYQHnwx+RZv5yV24n
-	 z9Ox3zqEKccpVS1LJqWhaP4Q03BCGohuEiNshGTAa3v5T9Ftkm3PE+psVgMRvzhsImg==
+	t=1796072421;
+	b=pHxfYft40vXJL6DH4ceWnmE9rMo4bTvSaT+XPdJ+EXNen8SDDDI+d3bsmqNy8G1ldZK1
+	 b9AQV+3BW3U2+DftcxYtTIl2D5erj/Sds7qgj57t7mhj5UZJNduDMDPi86CypIbPPQ6DJ
+	 3vGoYtWZfcbYRmmT1+GKeWfGlFQhg4MvAiP2wzv/XCqf5ANLtkgREBPdBWkGiSPKvCzR/
+	 /eo2LvukuRllRiTnzpkjJ9Zv9USPWe3mcVaOUwgO7/5CFZ3kvBve81fhvDu3fPNlVFSfL
+	 cTv4G2q/Uq2WTETwbRJP31YnTtGyAAbDygpyoYHWlNkvOvUcxU3BdG6FiRz0GwIzS+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072421;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PkDHZT3uXNUY1UIR7AM2cdqdtp1pCRu0dgqe7DjmOzY=;
-	b=TgYyPOjdQMOWzQ+Q+VKJDlvUFmIU3B0yMr0WcgJ02o8xq78af+yzvC0Kf0Jss4sT7yIc
-	 cNsQFmK31fJ37dnfGiDeD105Z01WjAkgF3P4p+9FXe9JKJobyTMg7Vy3xOWCwRxtgH9Rx
-	 W0eI8H+IjBrr0XJEf3C6vNAdcda0WWIUKcXRHpi1Q9kS3Kw1yXOTydgJrVZ1Ka7uFTby9
-	 Lv0L93UlxDuwei1Qt/03J4O+h528eSK4b4uBUfVLLQiwgtYQTi7GthyI2wi5cRN+SEHlw
-	 K0nMZ1OfDbydMY8tOSStZI5wiruioN753ozkFdgywLNk/muGBCoQrce9XfZivknzPXw==
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
+	b=b5/rXg3QDpdahPQM3kV3pY4KGkKV0xKRwFcvk/lYybustnrqicayDHDbKkB5Qpr7xYq4
+	 Xmui8oQeixh+0nyJLkeUtcApqSQ5FmizOvbtOQUHZ3C7vPSqBbQcr9xfhQytTN80hDL4+
+	 rMtjH9lpUdxUloUPVCO1Pm9+Q0Gk2IB6zJCK5tyyA6fmc2H5olFTepwa5KFehZVEYztYA
+	 /LMdSyHW/Q5cGjRRZQRfRkLRFY2WHa8GkXnCJdFPE8xFJvk5ZnaqEXD6QJi8laq1MH3Ca
+	 zCMXmVKd/7f112qt7zRiRuMaTRmkjbbebMHUfMA3Uh3jEBg+j25PLbhhYBPRpcg8LeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/57BLhp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvulFIk+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EE1606A336;
-	Mon, 30 Nov 2026 21:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BF9606A339;
+	Mon, 30 Nov 2026 21:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/57BLhp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvulFIk+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796072417;
-	b=oOn+t91Edw7aRJN9Zg0px7QOZ9e+RC3iqPl8VLCA/OGuSnvy3gzdfaW6LNGJHrRcJTTF
-	 VSciVBxzigqsJDOqjAYIeFf2CGXek3/YBdjDCmG857ijEMiwzaxdVqErs0c5JfuzSiNu2
-	 BbUw6Uu5PMYUGh7pZqFCma5FU/eavqKoDiUkOEvHDHl3D3Af7mGPQff+DZADuNALzHE/o
-	 /9idu2ezAcybkSWb/hdwApKmWzk5ZgzS20MuoM4FaxFAC/b3+4PPopU9+9y7sbjxYEPwA
-	 gf+stT1cnyIvfals/dm2Y9Tm2RIthH/1xOcBfzvrSQslH8QIs+QHTscU4rPLWggTbgw==
+	t=1796072421;
+	b=IMcXXOgff85lK751mjvLfZxxTa5wQLgrc4VNUlipvudENT9IGKp+8tCSkQTbbTBbk3Pm
+	 WotuBduhYW0G5b77O7rvowei+n+ITD3YmgLi0j/9uXyLOzGpAWQM8B7y2mJYgSSDZsDIn
+	 e37+zGz/yEwqmgThvwGIgGHY0Up0Nd4FAqPMCaDJZyKb7oCWSeKC+cG3MuhKxsCURfAyE
+	 aQP6pU6vNFL5OpJIl3cARclqp0HACzrmJ2U8GVzRb1pcLswQ025sKTjEe+bJ4PIP4n3GE
+	 VqbkA9mILUuQF899dCVt0ykXAGZkGbqGv1HjRtKyuzpwo0COGh4KAKBpAn/pKVoIF2g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796072417;
+	c=relaxed/relaxed; t=1796072421;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PkDHZT3uXNUY1UIR7AM2cdqdtp1pCRu0dgqe7DjmOzY=;
-	b=wBPWP8jRlxNZcRqUdL15DyueKJ1OmKlgszzmKSbdrjS5G9hw2TygYJejcn4+clhfzvL3
-	 +M4BdROOoTdOhlUP4ddSi9s5dHtDq+ZrP9iJY5nqEGLfIqkcTvT6sNrnaqk0+6Q3pnBpO
-	 y1G+94k+vZUfjv9OMFNcIzlx3pd8bWAvMoI8aveqwM281jodazOZUwa7jUlBaMRjHu6xM
-	 ++OFE7YWYLX8zVawQ6HTCiueI/voNtaCVo+mI9Ax0/Dadt0W0GvwoCQvXkkwjPjWsmY3V
-	 mxWcVu9TnCNqSsSSeg0Cd0UEdGdQ0R2KL9DDpwYD1I1OzKno3yYYIZeT+3i1wVKtdDQ==
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
+	b=P6n7kN0mqwFTpVgTrT/OgGK8EeJAvxiRWBd9NgAOPQjYyYtiyUc3oNTK3BYsohwyi9yA
+	 HKtjgM+MvTecD9aIIr4C3jxoOwIv1/2ZMoRrDG838s5Pqd8/Ev6e5toyE7lYHn/rCP19g
+	 NptVDcSzXrIbC4e00L4j+edwudWy0ctVG/WKXOQ3iHCfQu90joKWDCOsHmUSDiVhQRr2R
+	 G9ryeT3r4prmRsSf+C8hWzqlGfLGJuV4Hl1HnkVUb0mS1ikg/jXyKmG5xxTRhe6tCnHgU
+	 XiWiTVZfWuwaVTZ2DEMj2VlLb4BtQsMRROIjIqH3trQ7dklHLNQDYKFp/nS6V/Up0qA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8CE051F00896;
-	Mon, 30 Nov 2026 21:00:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 358C61F0089B;
+	Mon, 30 Nov 2026 21:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796072417;
-	bh=PkDHZT3uXNUY1UIR7AM2cdqdtp1pCRu0dgqe7DjmOzY=;
+	s=k20260515; t=1796072421;
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P/57BLhp7r5Nzbdaiqj45umGEFWWzFhA/itgSZMMl3bZGgwxor+ncNExYX8o1K81A
-	 m2OT+L6FWxcRVOwcnFPCA5KpThBEEykNVq4/1xEMxx1k1DQuSFYGjZxaR87eZt0XvS
-	 eEwfwBGC9rLUXtyZBg2Tg7LYw0SJYttkTTcic8RZxkAEkPxzJ5yUuTdBY3lWHoJaNJ
-	 MsSFPWIAKkUWuLSWrgaCV7xtca3s9h89lIutvQ71VdmY3JjveVWLLW5mcsfLZAmVF7
-	 4+IJ36MN4RfjzrZ+nv5bnDyZ8retyZcKi4WP1h7CABzcyHeMZSOk6IUvzfUlaeLpFi
-	 9ngHoJmMfefSA==
+	b=fvulFIk+OMS88hWFv/9eYWlzq1u+psth6GBToNSVIVJlx2axK4jlMv9qSbIRvgAvC
+	 bGLscY7fI1HNHVTxsB5SnaXwdIWvlNjAuWVHoIzvlYN0SNTFaNZMRlE4BEI3vIsbur
+	 shtb4OHDj2YvrtZF3dWK2LWyMMExncSFFDBlQPZIu+dq4EUlzbWbaRh5gFXUKzcApH
+	 +qKvTsD8vOlyj695+8PiUU6IWCHPxfVApRmSrb1mKg7B4yD0SwMOY3mu6bITUEqGPX
+	 klwpB8rmUn47J4fO9CormlkN+X+SV4R0w6so5GXY5rDU1maEUIArMC3bH3tf/pX2zx
+	 bVK2i8xxXDXCg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D00D34EA02;
+	by lkml.kernel.org (Postfix) with ESMTP id AE2684E9FE;
 	Mon, 30 Nov 2026 21:00:04 +0000 (UTC)
 From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
-Date: Mon, 30 Nov 2026 15:00:06 -0600
-Subject: [PATCH v20 05/13] scsi: ibmvfc: fix resource leaks on partial
- queue allocation failure
+Date: Mon, 30 Nov 2026 15:00:05 -0600
+Subject: [PATCH v20 04/13] scsi: ibmvfc: fix stale rc and IRQ mapping leak
+ in ibmvfc_register_channel()
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-ibmvfc-fpin-support-v20-5-50beb6e4b62a@linux.ibm.com>
+Message-Id: <20261130-ibmvfc-fpin-support-v20-4-50beb6e4b62a@linux.ibm.com>
 References: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
 In-Reply-To: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
@@ -97,11 +97,11 @@ To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796072403; l=2870;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796072403; l=1968;
  i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
- bh=H+NDG6z+QOVCJEeaKhtnUXswDgE5r9mLQX+AZqOwgCY=;
- b=X8usLHBC8ul5Twke+AU/mn+cD1K6H5+903V/ik7QQg9GAKsk9CtxNjTMGWL0eJMj7uqlqFlAD
- FY384QoU0saAMM3pe7eSfu6g+ub3u6l8WcxXF39yQFPaItt12mTgI0d
+ bh=sTJyPHJfs/bQRnn+2XyQ7Vx6ZuZqFlLSLwCrzeGUCTM=;
+ b=bCPzRALs/xIS73IieTqvdGsq2JzBbZAxqVBY+Q8Nla2LT3exEo0nN1MBJ8/zYD+39PNpn0zJO
+ +LfdCT3ZR+DC8E8cA1C9BI4rOcMM8tS+C5oejPdhsfJ8d+qmRKLF4HI
 X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
  pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
 X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
@@ -112,74 +112,58 @@ Content-Transfer-Encoding: 7bit
 
 From: Dave Marquardt <davemarq@linux.ibm.com>
 
-ibmvfc_alloc_queue() leaks the event pool on both failure paths
-after ibmvfc_init_event_pool() succeeds: neither the
-get_zeroed_page() failure path nor the dma_mapping_error() failure
-path calls ibmvfc_free_event_pool(). No caller compensates, since
-ibmvfc_init_crq() returns immediately on ibmvfc_alloc_queue()
-failure, ibmvfc_alloc_channels() only unwinds previously succeeded
-queues, and ibmvfc_alloc_mem() jumps to a label that does not free
-the failed queue. Add ibmvfc_free_event_pool() calls on both error
-paths in ibmvfc_alloc_queue() to close the leak.
+The default: case of the protocol switch in ibmvfc_register_channel()
+jumps to irq_failed without setting rc, leaving a stale value from
+h_reg_sub_crq() (0 or H_CLOSED) that the caller sees as success even
+though the sub-CRQ was just freed. The mapping created by
+irq_create_mapping() is also never disposed, leaving scrq->irq non-zero.
 
-ibmvfc_free_queue() also unconditionally calls dma_unmap_single()
-and free_page(), even if the message page was never allocated. In
-that case msgs.handle and msg_token are both zero/NULL, and calling
-dma_unmap_single() with address 0 is unsafe on many architectures.
-Guard dma_unmap_single() and free_page() together under a
-msgs.handle check.
+Set rc = -EINVAL in the default: case. Introduce an irq_mapping_failed:
+label that calls irq_dispose_mapping() and clears scrq->irq before
+falling through to irq_failed, and jump to it from both the default:
+case and the request_irq() failure path, eliminating the duplicate
+inline dispose/clear in the latter.
 
-ibmvfc_alloc_queue() releases everything it allocated when it
-fails, so a queue it failed to allocate must not be passed to
-ibmvfc_free_queue(): ibmvfc_free_event_pool() does not reset the
-pool size or pointers, so the stale values would be used again. No
-caller does this.
-
-Fixes: 003d91a1393d ("scsi: ibmvfc: Init/free event pool during queue allocation/free")
+Fixes: eb85f1d76aac ("scsi: ibmvfc: Add protocol field to ibmvfc_channels")
 Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
 ---
- drivers/scsi/ibmvscsi/ibmvfc-core.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/scsi/ibmvscsi/ibmvfc-core.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-index 77c685f6f959..e04c80050b98 100644
+index 65829c3d2eea..77c685f6f959 100644
 --- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
 +++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-@@ -914,9 +914,11 @@ static void ibmvfc_free_queue(struct ibmvfc_host *vhost,
- {
- 	struct device *dev = vhost->dev;
- 
--	dma_unmap_single(dev, queue->msg_token, PAGE_SIZE, DMA_BIDIRECTIONAL);
--	free_page((unsigned long)queue->msgs.handle);
--	queue->msgs.handle = NULL;
-+	if (queue->msgs.handle) {
-+		dma_unmap_single(dev, queue->msg_token, PAGE_SIZE, DMA_BIDIRECTIONAL);
-+		free_page((unsigned long)queue->msgs.handle);
-+		queue->msgs.handle = NULL;
-+	}
- 
- 	ibmvfc_free_event_pool(vhost, queue);
- }
-@@ -6303,8 +6305,10 @@ static int ibmvfc_alloc_queue(struct ibmvfc_host *vhost,
+@@ -6429,16 +6429,15 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 	default:
+ 		dev_err(dev, "Unknown channel protocol (%d)\n",
+ 			channels->protocol);
+-		goto irq_failed;
++		rc = -EINVAL;
++		goto irq_mapping_failed;
  	}
  
- 	queue->msgs.handle = (void *)get_zeroed_page(GFP_KERNEL);
--	if (!queue->msgs.handle)
-+	if (!queue->msgs.handle) {
-+		ibmvfc_free_event_pool(vhost, queue);
- 		return -ENOMEM;
-+	}
+ 	rc = request_irq(scrq->irq, scrq->handler, 0, scrq->name, scrq);
  
- 	queue->msg_token = dma_map_single(dev, queue->msgs.handle, PAGE_SIZE,
- 					  DMA_BIDIRECTIONAL);
-@@ -6312,6 +6316,7 @@ static int ibmvfc_alloc_queue(struct ibmvfc_host *vhost,
- 	if (dma_mapping_error(dev, queue->msg_token)) {
- 		free_page((unsigned long)queue->msgs.handle);
- 		queue->msgs.handle = NULL;
-+		ibmvfc_free_event_pool(vhost, queue);
- 		return -ENOMEM;
+ 	if (rc) {
+ 		dev_err(dev, "Couldn't register sub-crq[%d] irq\n", index);
+-		irq_dispose_mapping(scrq->irq);
+-		scrq->irq = 0;
+-		goto irq_failed;
++		goto irq_mapping_failed;
  	}
  
+ 	scrq->hwq_id = index;
+@@ -6446,6 +6445,9 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 	LEAVE;
+ 	return 0;
+ 
++irq_mapping_failed:
++	irq_dispose_mapping(scrq->irq);
++	scrq->irq = 0;
+ irq_failed:
+ 	do {
+ 		hcall_rc = plpar_hcall_norets(H_FREE_SUB_CRQ, vdev->unit_address, scrq->cookie);
 
 -- 
 2.56.1
