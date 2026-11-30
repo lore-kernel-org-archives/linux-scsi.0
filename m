@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044915;
-	b=tij7untCFTVxO355l604JZ41nlY+eN5MRjcAUF5/juCC+1JZCc8CCGqq8CDwMGea2lPs
-	 tWiun3bBpn/w+iWTt8zmq5N7FgomsiJkE7dZW8jHjUPRW6ZTVTd90XY/BMmAg4tNhyiff
-	 64i5MswEmosDiCBPecrZ1WaWyKZP/HQxMtQmYjAIBcbBnp1uq2is9xTcl0tOf3WT89KtO
-	 i2gHrgxIT5fUBeXs1GRchzgZIBwEEQkBV9o3N1+mQuJbZnydwtFZVyGZJ4nmlWgfGJQGa
-	 2UrWjSiZo5cwpDtj8Fh1xnxY9uP+tx2BaoK7jPnzDSdzKoX8iWS7TdWHYAIXRdFpyFQ==
+	t=1796045283;
+	b=spKYfgnHInO0Fb3eqkC2EbOLVcQ9ZnXJCd3wPKS9aA+DH9rAyGt/DGhfSC9GN6Yp5Ba7
+	 otXrpyZnyDPHVs4skrpg5AFY+D2SphHK898bDhr6/GRut8c/Rf7trA5VkEo3/TdiGYvi4
+	 gNUrl5Mt1a3RWg9+SttrEjD4A/ZvWnwmFaQUkla8ZpCEIN0VTXKhQ6g7SejQQo1hqIzSj
+	 sUvQ/RyJbL/fJYMew1sNQvwojA5+hE4LtcoGNXOvu7vcBrFXyEz3wU9odA+3vRzFGvayl
+	 1XoalLA/M5AgHrTWe4wdnPNqVdmxunRn8xeqLGPCXNleD8vsWegAc+ys4Xwfwh4a+Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044915;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VRrvO5k73MKz1a5nwMKn6geCMB4StoxbxK2KJ5IQCJo=;
-	b=LSHrzJeAPz9O9NXR7/si+J/DRj9afCzRRUIxnCbXrvl2F0VT3ZjYs4LnAbKZGmgzCV13
-	 hd8P9urOqJbHXAz10YzepSKOGKD+NjlAJ51+pVBnaqUZP9B/JPEt/0ec4uUNvlbHbm59Y
-	 FR/t0/9hWXnj6RaBhswyMDPzIO2zMNmmfPJPT5TDtle2uxVzA8YwFU96KqswZUx0q4Crf
-	 LuDdHLl9TqgDEfkDRa84Jy85vd8T46Ka0UcaPv6kAQgadUoSZG/H/7319U1N+WY4B6Fwz
-	 h/OpPVZ4vH5JF/F5OiKZDp3oTWpprNHXxRg3I1BiWVUpKVjw/JSDFlpvobS3NUwyg2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045283;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
+	b=wZhMPgK0ufggazFa5lqonI2dE2efl6XCeC3OIPXlY9VCjprk281Sxmkzj70iL0qojFzf
+	 7R2T6KBz13U3tLHTyDmQWaw6sgcNeghRaD0A2TL4ljrfK5uE6HwadZxVfpClbS44bHvcQ
+	 APomSWnA8dawgUPHczcf+rNwo9Efp9xMDVaQbQsx7J1piTdaiqwefb3tfFPiyYoz8pDue
+	 06ulDYkgARzEXCAS6Fhfm01gPhEMKtTJ4ixpecsIQWlN/t/ELMkfZmYCxA3sbl04Zj1Ht
+	 X9/GzolJvchuIwD9MLYv4b+OjLaEM2IEiRRqdSCRMPE+e3r9D4bXZ0tdJe+Tulz2pKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvCJMNKU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKq3cTfl;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F04160A5BEB;
-	Mon, 30 Nov 2026 13:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983DC606A32C
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 13:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 983DC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvCJMNKU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124BB1F00A28;
-	Mon, 30 Nov 2026 13:21:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044915;
-	bh=VRrvO5k73MKz1a5nwMKn6geCMB4StoxbxK2KJ5IQCJo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CvCJMNKUHQgzVQDg6tR/jnWDNaNmRvuMCu1Hbub8947uqGHO7W6n1pT74ziVnyX+U
-	 /jnSj29IMYXBFJj4KVuDMdDsQbJH7IZgyLvbvrw9UDK7Cpdyo87vUs3MDCoWqYlK0O
-	 njR4KXqQ225+PamOsQCIlpUIk61NY8glynKFbZYFeCBUq/50QgMWwsCxruknO4Lw6N
-	 Fy3dNu+87mRI24+Ftr9wh8Pnzd2V7Lk1DUH9VzvfdahiouIClCqYzV9LIu32ylg6f0
-	 7Q/I+gd/Q8TdtwZnh1RJUTvbxiyxxMGACLzMUpQ/f/g1hrTkwMfoeCPKezyz5JjBHy
-	 2+hfcprKuUYQQ==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Mon, 30 Nov 2026 08:21:13 -0500
-Subject: [PATCH v5 11/12] scsi: mpt3sas: Don't use freed hostdata while
- polling devices
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKq3cTfl
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38644aedba1so17665131eec.0
+        for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 05:28:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796045283; x=1796650083; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
+        b=HKq3cTflogcY5dm0ynr0mY1Kz0h/sNyunWahp4tgw16gqz0yMwEuFAqz4mMT25p6mr
+         /jNFGabjoqWwXpVdY1Y+9jJIrtM0B/1Ih9/j5wCuZk/pBkbLA+hRo2GFIRxDctzoM/JR
+         vCYuaNdW7eBFa+rXZMGZSHMpjiffPrZigRaaczyNn4mCObN/xdyG7VTt65Mqu2JSuAco
+         XGX1Pq8NGQL8VMv9uV3j5lM+iDSaNglukgV/0Z6B+249SnFwsf7jVIY/bUWD6yAlGsPQ
+         GDXM3mmZ47XBz8ZmPtevjEei4ci8In0c617kZqshN0uul1jhuALk2iKHWSHy2hECqG3Z
+         ECfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045283; x=1796650083;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
+        b=MpstEqMgY5pJeOeJW5OEu8hKfKuLdZL3IUx6WVqeokYshlMv+y0dbYhZ8LAoC1V+8G
+         y8cRTHkvTCzuPEF8t0wVmZ5ePh9pRUZs2q30RnU814rCwqxo464xG7uRn5QcV+KAk4uO
+         FY+fMJNdPyImQCbSkgzBcUk2PdfdgNOWhFCX4kwOmG79DLTOM64/j+RQFeCtO5tB4qoV
+         X0pzZTJXB/j6fVIpsIhkD/3vm0diWG5JnUo2ZZvxjQXV8oGElda3qriuv6C5MsWIqx+g
+         QT9hK3a7HY+7JH1WoXRKNv6pnXckve4K/dllx6cRwrM1lzCPsnGdRoy4PqLyOqffBiWJ
+         JOTQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJu1N19IpFTiiDtKj3/8V6KIHAn6mkn8RQwnOip3oeMvib6uztAO551E5q5ZqhXayFteN+nvRIkxb+@vger.kernel.org
+X-Gm-Message-State: APuU4Z/u5bg0EQT0y0DQO2R6Ec6TiAjr3jE5mzIGpcLLFy2S19t0m4Bn
+	eVAucbWkFPF02NFtEYNEXABPcyXmAxs97c042+kPFb03x7KtPjAOd2G6
+X-Gm-Gg: AZFdTZcR5j2n9XV4Wj8Q2wGCNVqq9flZrgWELEqCVo0jEZxbbiOdr7T2LI2EIXNmteh
+	36FGwEBeF7x/2qmfgru/WUWJVY2BeqeVHQw26yOzj3qT31+FvKxTggf6EorELwCYCEhJIPRx3Ol
+	mVlY6cMPvgIVSp/2CVj0BP49enVGwD261ZJz5fwaLlaGthjX7TYSM0JSRk2G20RyYl0tws8ST6Z
+	IsV+RMj+zjkQyJAWkmimPnzhPz/l+UAkb97u2LUfl20Dl6vlrNBftVHzX/qdeXQnLsShyWBp9XV
+	pRH6UkZNezrbszvd6HbJIsJjTUYjEtCR0LH1/5hvU39UdPJPqIeKn07Qe/P5pUG1PnIgWzTs9gw
+	BXL0G9wRQaxF/MSNj0wgDfVVzXIt88lxiyMqrRLJ001gC8BVVbKsW6RLcq8Y0/AAFQkvAnWFrsR
+	88TtHJXzs5pZUQYJvAzJC6PgFTYgfvRzsxkS4fE/w0PQTx6hpvPY44+nH8jOQT/GBtdcOSBHLne
+	e9MVQtmlYkf9Dv58fT+d3aOPzZv8sK9w5XqIKgeMyXzqbYBfNELVX4AHZch1J68QGFMP//NyTlg
+	SzlBKjibAwPar/+gL+aB013+IwHpYrBIzv3TAytQdw1iEdSJnzV5puAxbHdIA5csWX3LzVCnVgG
+	v7p7P/y3JZ4O5NlDY2BskT6C9kg==
+X-Received: by 2002:a05:7301:f02:b0:378:7434:a526 with SMTP id 5a478bee46e88-3856f8519d9mr32616498eec.14.1796045282568;
+        Mon, 30 Nov 2026 05:28:02 -0800 (PST)
+Received: from [127.0.1.1] ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm67187812eec.18.2026.11.30.05.27.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:28:02 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Bart Van Assche <bvanassche@acm.org>, Martin K. Petersen <mkp@kernel.org>,
+ James E.J. Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: Bean Huo <beanhuo@micron.com>, Bean Huo <beanhuo@iokpp.de>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Stanley Jhu <stanleyjhu@google.com>,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v2] scsi: ufs: core: disable exception work before removing hwmon
+Date: Mon, 30 Nov 2026 21:27:57 +0800
+Message-ID: <179604527753.2078146.17078942026387111471@gmail.com>
+In-Reply-To: <da3cf284-a0af-4dd0-a320-1fe259a39225@acm.org>
+References: <20261126111400.2828356-1-shunsheng1218@gmail.com>
+ <20261127072503.3922964-1-shunsheng1218@gmail.com>
+ <da3cf284-a0af-4dd0-a320-1fe259a39225@acm.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -53,501 +105,23 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-sas-abba-v5-11-487c39d1114f@kernel.org>
-References: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
-In-Reply-To: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
-To: Sathya Prakash <sathya.prakash@broadcom.com>, 
- Sreekanth Reddy <sreekanth.reddy@broadcom.com>, 
- Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>, 
- Ranjan Kumar <ranjan.kumar@broadcom.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Nagalakshmi Nandigama <Nagalakshmi.Nandigama@lsi.com>, 
- James Bottomley <JBottomley@Parallels.com>
-Cc: Keith Busch <kbusch@kernel.org>, 
- Sreekanth Reddy <Sreekanth.Reddy@lsi.com>, MPT-FusionLinux.pdl@broadcom.com, 
- linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=16604; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=gIUjtsvkGfVi6tzvzwqZz9aPPPltosD4hy101RY0y4s=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrDXhdR64K8cEsgvKBW/ZTgciqk2QaOVlZMNYo8
- 7FCgDJPxNGJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaw14XQAKCRAADmhBGVaC
- FdWgD/47BMxqebiRN/eZOFa1MhbNVFtoo969Jlf/97jwyejyrZZMk/wlbPb7BbIIaMQt2f3dB+2
- +BipNqORDgLMctAa5djTEXIUm9YOW5AHd/FYmFylrd3sSVLJllSuDJGD6WyfZhH5eGKBSGPgzM3
- KqiVwF1NqTKiOOTYQoBFLkcB66fQagoEFs9cgWB2mZn8uizfZLS6aQGsU4V7rPZLD5h1Cricu/l
- cVk/xUOu0mr3W9a5D4qg2zEmNtkqNi8wxZKfFX0/ALZfx0JD5Hqx3vwv6hlPEgyrFtc3ecjFKEH
- e/JQBeJZ+q8A8WDkyEhnVesgsSkENZQnBYnBZp1Cv0Ef7x4T5N4K1zYn95Mq7gf7TsiQnWigjkJ
- seFWnGdukzAjPZIyJiMnDP37XK76cWgV85nBkTpt0fcrmnH8ncBnKMOI9fZQyR1Y6gXuCqYOYNp
- rc55F4QqcpjI2EoCNIJch0K8CiVVxr2Dw7v9MYlkoTt0aiIJLG3P3NotGbjJwbjp+AbYJozVJGW
- eLHcTBPOyRM16mmeg1ozb713OZ60/5IrsOtyoR+3NF696nftS0JiMsZezpNDv6ePYEnYfUQPcfr
- FIrSoFx60KNI3Clk3+ugYRXg8q9s81CHXHJ61huMSp7Op5+MN8VQhu4X1UZzhdrt7PTOHHDwaw3
- jKiEQTKMdbMGNFA==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-_scsih_ublock_io_all_device() and _scsih_ublock_io_device_wait() send
-TURs to each blocked sdev until it is ready, for up to
-command_retry_count rounds. They sleep between retries. They read
-sdev->hostdata and its sas_target once. Then they use both during
-polling and after it.
+Hi Bart,
 
-The sdev reference pins only the scsi_device. __scsi_remove_device()
-can call ->sdev_destroy() during this time. For example, this occurs
-when a scan fails to probe a new LUN, or when the device is deleted
-through sysfs. ->sdev_destroy() frees the hostdata. If the sdev was the
-last LUN, scsi_target_reap() then frees the hostdata of the target.
-Thus the worker reads and writes freed memory.
+Thanks to both you and Bean for the reviews.
 
-Select the sdevs to poll or unblock under block_lock. Before each TUR,
-read the handle and the target flags under block_lock. If the hostdata
-is gone, stop polling. Do the final unblock under the lock, and only if
-the hostdata is unchanged. Copy the target fields that the offline
-logging needs. Take block_lock in the other worker-side walkers that
-block or unblock sdevs too.
+You're right -- e88e2d32200a only added ufs_hwmon_probe()/remove(), and
+322c4b29ee1f is what actually wired ufs_hwmon_notify_event() into
+eeh_work (with the broader missing eeh_work teardown going back to
+66ec6d59407b).  Since the changelog focuses on the hwmon UAF,
+322c4b29ee1f is the right Fixes tag.
 
-Fixes: aee682fad6cd ("scsi: mpt3sas: Improve device discovery and readiness handling for slow devices")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
----
- drivers/scsi/mpt3sas/mpt3sas_base.h  |   3 +-
- drivers/scsi/mpt3sas/mpt3sas_scsih.c | 243 +++++++++++++++++++++++++++--------
- 2 files changed, 191 insertions(+), 55 deletions(-)
+Martin, would you mind updating the Fixes tag to:
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.h b/drivers/scsi/mpt3sas/mpt3sas_base.h
-index 419fdf164fc6..f5e1edf1a280 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_base.h
-+++ b/drivers/scsi/mpt3sas/mpt3sas_base.h
-@@ -1249,7 +1249,8 @@ typedef void (*MPT3SAS_FLUSH_RUNNING_CMDS)(struct MPT3SAS_ADAPTER *ioc);
-  * @pcie_device_list: pcie device object list
-  * @pcie_device_init_list: pcie device object list (used only at init time)
-  * @pcie_device_lock:
-- * @block_lock: serializes sdev blocking against sdev hostdata teardown
-+ * @block_lock: serializes sdev blocking and unblocking against sdev
-+ *	hostdata teardown
-  * @io_missing_delay: time for IO completed by fw when PDR enabled
-  * @device_missing_delay: time for device missing by fw when PDR enabled
-  * @sas_id : used for setting volume target IDs
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-index de77bf0137f3..faba6e90243a 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-@@ -4084,6 +4084,99 @@ _scsih_internal_device_unblock(struct scsi_device *sdev,
- 	}
- }
- 
-+/*
-+ * Target fields the firmware event worker uses while it polls a device
-+ * without holding block_lock.
-+ */
-+struct _scsih_target_ids {
-+	u64 sas_address;
-+	struct hba_port *port;
-+	u16 handle;
-+	u8 raid_component;
-+};
-+
-+/*
-+ * Copy the target fields of @sdev into @ids, if @sas_device_priv_data is
-+ * still its hostdata.  The caller holds block_lock.
-+ */
-+static bool
-+__scsih_get_target_ids(struct scsi_device *sdev,
-+		       struct MPT3SAS_DEVICE *sas_device_priv_data,
-+		       struct _scsih_target_ids *ids)
-+{
-+	struct MPT3SAS_TARGET *sas_target;
-+
-+	if (sdev->hostdata != sas_device_priv_data)
-+		return false;
-+	sas_target = sas_device_priv_data->sas_target;
-+	ids->sas_address = sas_target->sas_address;
-+	ids->port = sas_target->port;
-+	ids->handle = sas_target->handle;
-+	ids->raid_component =
-+	    !!(sas_target->flags & MPT_TARGET_FLAGS_RAID_COMPONENT);
-+	return true;
-+}
-+
-+/**
-+ * _scsih_get_target_ids - read the target fields of a polled device
-+ * @ioc: per adapter object
-+ * @sdev: scsi device struct
-+ * @sas_device_priv_data: hostdata of @sdev when polling began
-+ * @ids: filled in with the target fields
-+ *
-+ * A host reset can change the handle while the device is polled, so
-+ * the handle is read again before each command.
-+ *
-+ * Return: false if @sdev lost its hostdata, true otherwise.
-+ */
-+static bool
-+_scsih_get_target_ids(struct MPT3SAS_ADAPTER *ioc, struct scsi_device *sdev,
-+		      struct MPT3SAS_DEVICE *sas_device_priv_data,
-+		      struct _scsih_target_ids *ids)
-+{
-+	unsigned long flags;
-+	bool live;
-+
-+	spin_lock_irqsave(&ioc->block_lock, flags);
-+	live = __scsih_get_target_ids(sdev, sas_device_priv_data, ids);
-+	spin_unlock_irqrestore(&ioc->block_lock, flags);
-+	return live;
-+}
-+
-+/**
-+ * _scsih_end_poll - unblock a device after polling it
-+ * @ioc: per adapter object
-+ * @sdev: scsi device struct
-+ * @sas_device_priv_data: hostdata of @sdev when polling began
-+ * @ready: the device passed the readiness check
-+ * @ids: filled in with the target fields, if true is returned
-+ *
-+ * Unblock @sdev, and mark it deleted if it is not @ready.  Nothing is
-+ * done if @sdev lost its hostdata while it was polled.
-+ *
-+ * Return: true if the caller should act on @ready, false otherwise.
-+ */
-+static bool
-+_scsih_end_poll(struct MPT3SAS_ADAPTER *ioc, struct scsi_device *sdev,
-+		struct MPT3SAS_DEVICE *sas_device_priv_data,
-+		bool ready, struct _scsih_target_ids *ids)
-+{
-+	unsigned long flags;
-+	bool ret = false;
-+
-+	spin_lock_irqsave(&ioc->block_lock, flags);
-+	if (!__scsih_get_target_ids(sdev, sas_device_priv_data, ids))
-+		goto out;
-+	if (!ready)
-+		sas_device_priv_data->deleted = 1;
-+	if (sas_device_priv_data->block)
-+		_scsih_internal_device_unblock(sdev, sas_device_priv_data);
-+	ret = true;
-+out:
-+	spin_unlock_irqrestore(&ioc->block_lock, flags);
-+	return ret;
-+}
-+
- /**
-  * _scsih_unresponding_scan_cancelled - should polling devices stop
-  * @ioc: per adapter object
-@@ -4115,41 +4208,56 @@ _scsih_ublock_io_all_device(struct MPT3SAS_ADAPTER *ioc, u8 no_turs)
- 	enum device_responsive_state rc;
- 	struct _sas_device *sas_device = NULL;
- 	struct _pcie_device *pcie_device = NULL;
-+	struct _scsih_target_ids ids;
- 	int count;
- 	u8 tr_method = 0;
- 	u8 tr_timeout = 30;
--
-+	unsigned long flags;
-+	bool poll;
- 
- 	shost_for_each_device(sdev, ioc->shost) {
-+		/* sdev_destroy() frees the hostdata under block_lock */
-+		poll = false;
-+		spin_lock_irqsave(&ioc->block_lock, flags);
- 		sas_device_priv_data = sdev->hostdata;
--		if (!sas_device_priv_data)
--			continue;
--
-+		if (!sas_device_priv_data || !sas_device_priv_data->block)
-+			goto next;
- 		sas_target = sas_device_priv_data->sas_target;
- 		if (!sas_target || sas_target->deleted)
--			continue;
--
--		if (!sas_device_priv_data->block)
--			continue;
--
--		if ((no_turs) || (!issue_scsi_cmd_to_bringup_drive)) {
--			sdev_printk(KERN_WARNING, sdev, "device_unblocked handle(0x%04x)\n",
--				sas_device_priv_data->sas_target->handle);
--			_scsih_internal_device_unblock(sdev, sas_device_priv_data);
--			continue;
-+			goto next;
-+		if (no_turs || !issue_scsi_cmd_to_bringup_drive) {
-+			sdev_printk(KERN_WARNING, sdev,
-+			    "device_unblocked handle(0x%04x)\n",
-+			    sas_target->handle);
-+			_scsih_internal_device_unblock(sdev,
-+			    sas_device_priv_data);
-+			goto next;
- 		}
-+		poll = true;
-+next:
-+		spin_unlock_irqrestore(&ioc->block_lock, flags);
-+		if (!poll)
-+			continue;
- 
-+		/*
-+		 * Polling can take minutes, and sdev_destroy() and
-+		 * scsi_target_reap() can free the hostdata meanwhile.
-+		 */
-+		rc = DEVICE_ERROR;
- 		count = 0;
- 		do {
--			pcie_device = mpt3sas_get_pdev_by_handle(ioc, sas_target->handle);
-+			if (!_scsih_get_target_ids(ioc, sdev,
-+			    sas_device_priv_data, &ids))
-+				break;
-+			pcie_device = mpt3sas_get_pdev_by_handle(ioc, ids.handle);
- 			if (pcie_device && (!ioc->tm_custom_handling) &&
- 				(!(mpt3sas_scsih_is_pcie_scsi_device(pcie_device->device_info)))) {
- 				tr_timeout = pcie_device->reset_timeout;
- 				tr_method = MPI26_SCSITASKMGMT_MSGFLAGS_PROTOCOL_LVL_RST_PCIE;
- 			}
- 			rc = _scsih_wait_for_device_to_become_ready(ioc,
--			    sas_target->handle, 0, (sas_target->flags &
--			    MPT_TARGET_FLAGS_RAID_COMPONENT), sdev->lun, tr_timeout, tr_method);
-+			    ids.handle, 0, ids.raid_component, sdev->lun,
-+			    tr_timeout, tr_method);
- 			if (rc == DEVICE_RETRY || rc == DEVICE_START_UNIT ||
- 			    rc == DEVICE_STOP_UNIT || rc == DEVICE_RETRY_UA)
- 				ssleep(1);
-@@ -4166,26 +4274,23 @@ _scsih_ublock_io_all_device(struct MPT3SAS_ADAPTER *ioc, u8 no_turs)
- 			scsi_device_put(sdev);
- 			return;
- 		}
--		sas_device_priv_data->block = 0;
--		if (rc != DEVICE_READY)
--			sas_device_priv_data->deleted = 1;
--
--		_scsih_internal_device_unblock(sdev, sas_device_priv_data);
-+		if (!_scsih_end_poll(ioc, sdev, sas_device_priv_data,
-+		    rc == DEVICE_READY, &ids))
-+			continue;
- 
- 		if (rc != DEVICE_READY) {
- 			sdev_printk(KERN_WARNING, sdev, "%s: device_offlined,\n"
- 			    "handle(0x%04x)\n",
--			    __func__, sas_device_priv_data->sas_target->handle);
-+			    __func__, ids.handle);
- 			scsi_device_set_state(sdev, SDEV_OFFLINE);
- 			sas_device = mpt3sas_get_sdev_by_addr(ioc,
--					sas_device_priv_data->sas_target->sas_address,
--					sas_device_priv_data->sas_target->port);
-+					ids.sas_address, ids.port);
- 			if (sas_device) {
- 				_scsih_display_enclosure_chassis_info(NULL, sas_device, sdev, NULL);
- 				sas_device_put(sas_device);
- 			} else {
- 				pcie_device = mpt3sas_get_pdev_by_wwid(ioc,
--						    sas_device_priv_data->sas_target->sas_address);
-+						    ids.sas_address);
- 				if (pcie_device) {
- 					if (pcie_device->enclosure_handle != 0)
- 						sdev_printk(KERN_INFO, sdev, "enclosure logical id\n"
-@@ -4203,7 +4308,7 @@ _scsih_ublock_io_all_device(struct MPT3SAS_ADAPTER *ioc, u8 no_turs)
- 		} else
- 			sdev_printk(KERN_WARNING, sdev, "device_unblocked,\n"
- 			    "handle(0x%04x)\n",
--			    sas_device_priv_data->sas_target->handle);
-+			    ids.handle);
- 	}
- }
- 
-@@ -4226,47 +4331,66 @@ _scsih_ublock_io_device_wait(struct MPT3SAS_ADAPTER *ioc, u64 sas_address,
- 	int host_reset_completion_count;
- 	struct _sas_device *sas_device;
- 	struct _pcie_device *pcie_device;
-+	struct _scsih_target_ids ids;
- 	u8 tr_timeout = 30;
- 	u8 tr_method = 0;
- 	int count;
-+	unsigned long flags;
-+	bool poll;
- 
- 	/* moving devices from SDEV_OFFLINE to SDEV_BLOCK */
- 	shost_for_each_device(sdev, ioc->shost) {
-+		spin_lock_irqsave(&ioc->block_lock, flags);
- 		sas_device_priv_data = sdev->hostdata;
- 		if (!sas_device_priv_data)
--			continue;
-+			goto next;
- 		sas_target = sas_device_priv_data->sas_target;
- 		if (!sas_target)
--			continue;
-+			goto next;
- 		if (sas_target->sas_address != sas_address ||
- 		    sas_target->port != port)
--			continue;
-+			goto next;
- 		if (sdev->sdev_state == SDEV_OFFLINE) {
- 			sas_device_priv_data->block = 1;
- 			sas_device_priv_data->deleted = 0;
- 			scsi_device_set_state(sdev, SDEV_RUNNING);
- 			scsi_internal_device_block_nowait(sdev);
- 		}
-+next:
-+		spin_unlock_irqrestore(&ioc->block_lock, flags);
- 	}
- 
- 	/* moving devices from SDEV_BLOCK to SDEV_RUNNING state */
- 	shost_for_each_device(sdev, ioc->shost) {
-+		poll = false;
-+		spin_lock_irqsave(&ioc->block_lock, flags);
- 		sas_device_priv_data = sdev->hostdata;
--		if (!sas_device_priv_data)
--			continue;
-+		if (!sas_device_priv_data || !sas_device_priv_data->block)
-+			goto unlock;
- 		sas_target = sas_device_priv_data->sas_target;
- 		if (!sas_target)
--			continue;
-+			goto unlock;
- 		if (sas_target->sas_address != sas_address ||
- 		    sas_target->port != port)
--			continue;
--		if (!sas_device_priv_data->block)
-+			goto unlock;
-+		poll = true;
-+unlock:
-+		spin_unlock_irqrestore(&ioc->block_lock, flags);
-+		if (!poll)
- 			continue;
- 
-+		/*
-+		 * Polling can take minutes, and sdev_destroy() and
-+		 * scsi_target_reap() can free the hostdata meanwhile.
-+		 */
-+		rc = DEVICE_ERROR;
- 		count = 0;
- 		do {
- 			host_reset_completion_count = 0;
--			pcie_device = mpt3sas_get_pdev_by_handle(ioc, sas_target->handle);
-+			if (!_scsih_get_target_ids(ioc, sdev,
-+			    sas_device_priv_data, &ids))
-+				break;
-+			pcie_device = mpt3sas_get_pdev_by_handle(ioc, ids.handle);
- 			if (pcie_device && (!ioc->tm_custom_handling) &&
- 				(!(mpt3sas_scsih_is_pcie_scsi_device(pcie_device->device_info)))) {
- 				tr_timeout = pcie_device->reset_timeout;
-@@ -4275,8 +4399,8 @@ _scsih_ublock_io_device_wait(struct MPT3SAS_ADAPTER *ioc, u64 sas_address,
- 			if (pcie_device)
- 				pcie_device_put(pcie_device);
- 			rc = _scsih_wait_for_device_to_become_ready(ioc,
--			      sas_target->handle, 0, (sas_target->flags &
--			      MPT_TARGET_FLAGS_RAID_COMPONENT), sdev->lun, tr_timeout, tr_method);
-+			      ids.handle, 0, ids.raid_component, sdev->lun,
-+			      tr_timeout, tr_method);
- 			if (rc == DEVICE_RETRY || rc == DEVICE_START_UNIT ||
- 			    rc == DEVICE_STOP_UNIT || rc == DEVICE_RETRY_UA) {
- 				do {
-@@ -4285,10 +4409,13 @@ _scsih_ublock_io_device_wait(struct MPT3SAS_ADAPTER *ioc, u64 sas_address,
- 				} while (rc == DEVICE_RETRY &&
- 							ioc->shost_recovery);
- 				if (host_reset_completion_count > 1) {
-+					/* the reset may have changed the handle */
-+					if (!_scsih_get_target_ids(ioc, sdev,
-+					    sas_device_priv_data, &ids))
-+						break;
- 					rc = _scsih_wait_for_device_to_become_ready(ioc,
--						sas_target->handle, 0, (sas_target->flags &
--						MPT_TARGET_FLAGS_RAID_COMPONENT), sdev->lun,
--						tr_timeout, tr_method);
-+						ids.handle, 0, ids.raid_component,
-+						sdev->lun, tr_timeout, tr_method);
- 					if (rc == DEVICE_RETRY || rc == DEVICE_START_UNIT ||
- 					    rc == DEVICE_STOP_UNIT || rc == DEVICE_RETRY_UA)
- 						msleep(500);
-@@ -4299,23 +4426,23 @@ _scsih_ublock_io_device_wait(struct MPT3SAS_ADAPTER *ioc, u64 sas_address,
- 		    rc == DEVICE_STOP_UNIT || rc == DEVICE_RETRY_UA)
- 			&& count++ <= command_retry_count);
- 
--		if (rc != DEVICE_READY)
--			sas_device_priv_data->deleted = 1;
--		_scsih_internal_device_unblock(sdev, sas_device_priv_data);
-+		if (!_scsih_end_poll(ioc, sdev, sas_device_priv_data,
-+		    rc == DEVICE_READY, &ids))
-+			continue;
- 
- 		if (rc != DEVICE_READY) {
- 			sdev_printk(KERN_WARNING, sdev,
- 			    "%s: device_offlined, handle(0x%04x)\n",
--			    __func__, sas_device_priv_data->sas_target->handle);
-+			    __func__, ids.handle);
- 
- 			sas_device = mpt3sas_get_sdev_by_handle(ioc,
--				sas_device_priv_data->sas_target->handle);
-+				ids.handle);
- 			if (sas_device) {
- 				_scsih_display_enclosure_chassis_info(NULL, sas_device, sdev, NULL);
- 				sas_device_put(sas_device);
- 			} else {
- 				pcie_device = mpt3sas_get_pdev_by_handle(ioc,
--							sas_device_priv_data->sas_target->handle);
-+							ids.handle);
- 				if (pcie_device) {
- 					if (pcie_device->enclosure_handle != 0)
- 						sdev_printk(KERN_INFO, sdev,
-@@ -4336,7 +4463,7 @@ _scsih_ublock_io_device_wait(struct MPT3SAS_ADAPTER *ioc, u64 sas_address,
- 		} else {
- 			sdev_printk(KERN_WARNING, sdev,
- 				"device_unblocked, handle(0x%04x)\n",
--				sas_device_priv_data->sas_target->handle);
-+				ids.handle);
- 		}
- 	}
- }
-@@ -4355,19 +4482,23 @@ _scsih_ublock_io_device(struct MPT3SAS_ADAPTER *ioc,
- {
- 	struct MPT3SAS_DEVICE *sas_device_priv_data;
- 	struct scsi_device *sdev;
-+	unsigned long flags;
- 
- 	shost_for_each_device(sdev, ioc->shost) {
-+		spin_lock_irqsave(&ioc->block_lock, flags);
- 		sas_device_priv_data = sdev->hostdata;
- 		if (!sas_device_priv_data || !sas_device_priv_data->sas_target)
--			continue;
-+			goto next;
- 		if (sas_device_priv_data->sas_target->sas_address
- 		    != sas_address)
--			continue;
-+			goto next;
- 		if (sas_device_priv_data->sas_target->port != port)
--			continue;
-+			goto next;
- 		if (sas_device_priv_data->block)
- 			_scsih_internal_device_unblock(sdev,
- 				sas_device_priv_data);
-+next:
-+		spin_unlock_irqrestore(&ioc->block_lock, flags);
- 	}
- }
- 
-@@ -4382,20 +4513,24 @@ _scsih_block_io_all_device(struct MPT3SAS_ADAPTER *ioc)
- {
- 	struct MPT3SAS_DEVICE *sas_device_priv_data;
- 	struct scsi_device *sdev;
-+	unsigned long flags;
- 
- 	shost_for_each_device(sdev, ioc->shost) {
-+		spin_lock_irqsave(&ioc->block_lock, flags);
- 		sas_device_priv_data = sdev->hostdata;
- 		if (!sas_device_priv_data)
--			continue;
-+			goto next;
- 		if (sas_device_priv_data->block)
--			continue;
-+			goto next;
- 		if (sas_device_priv_data->ignore_delay_remove) {
- 			sdev_printk(KERN_INFO, sdev,
- 			"%s skip device_block for SES handle(0x%04x)\n",
- 			__func__, sas_device_priv_data->sas_target->handle);
--			continue;
-+			goto next;
- 		}
- 		_scsih_internal_device_block(sdev, sas_device_priv_data);
-+next:
-+		spin_unlock_irqrestore(&ioc->block_lock, flags);
- 	}
- }
- 
+  Fixes: 322c4b29ee1f ("scsi: ufs: core: Add temperature notification exception handling")
 
--- 
-2.56.1
+when applying, or would you prefer a v3 with that and the Reviewed-by
+tags?
 
+Thanks,
+Yaohan
