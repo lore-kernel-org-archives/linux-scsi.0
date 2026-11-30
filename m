@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046416;
-	b=h1X6P3im0xNUS1YAYmI9oV5BN6sl4DQNrcMhUA4dmEKhR9uC7KqJTbthlUncZEOj15+e
-	 cdG14F8gE36THWNL1EYrvBTNLoAh7bhMJnwFEO0Onaj/62OkIrfRa6fXeWOLwsXmsPAES
-	 LwFsTpA+F+1LoDICK0fhDkuVeMgUMS495jhaW80ZNUP9KjAA6xKVudfKPy1tEERLoEdDB
-	 N002cuE9M1YZgxTL8y/VeZMAw/S2pzjBwn8hhq7iRJIR8e4TLPT+NEQcwOjjPOzmJd27+
-	 D+LHLf25UEsd9XGzZxk0SKc7dSpTJ889PPVkGDlaz3rRoSCuRlxNracFMozJmALFOEA==
+	t=1796046420;
+	b=u2xRoVp3xgWnwO/s+W+VI9Q+H6D3Fh4EHr4+e8nW1kmiEQktr3YBu0dBjbu56AA5GKWO
+	 eFYv1eBNBi7XvZlk4bAkW5UiB3v+4RitXOprdCp6bdZq0QirOnu26NR7DEGnmNBKmgG/F
+	 A7wSheRMVCgHLvAzDkSxob4z2YWvbQwNWFja6tDUpFiIOkSovomRpVupFaG6WVu4dITnJ
+	 jufwwdqEmiATA5RFGkLetUXwBiPTR1e/66WG+KJSXQ3ni/U6exK98u5vV1O7EjUT8bVm3
+	 Q3dZaxpzKYgah+cnGU4pmA7jbCGJvxVPQF52aJWSLFUKheOJ4WyuYqG5H/EvlxQnerQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046420;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=W2b0VXMdCxwEqSCTP3OlO/X4AxL36r2Zoj510JVt9mk=;
-	b=wMHLv9R8Aa1hq48OMqfjJKoHdD3zHbWzZVIVYKLwL7TZs8H40vpPhQhR3gX8VnB/VXeB
-	 g2bMlSaSc/W1V4q/4eClq1wRDPR/2Z96KJZEfwBpsOraAoJLQxWWbEEtxNNMVuLftpKeD
-	 aTFSTay4i2RTXCKZPtv6L3TL7cfWzxke1HOAa9m7DT1uxVsr/1HbT0mwNbPnOrxvwJ2ry
-	 dYAPtkwyVHyoxsCxHdJoohaukhPlxHDIJy7v+qyL4dqciXgZ8KpCQg0jHjKqCag9DDsQq
-	 IHj96HtXAiBnELoseyciri3g6JC62oVi1WEVSHWibO0k5OY2oyMTTRaNzYcTHXVgJFQ==
+	bh=+ZKraDRr1i3pFiLzoYIEWaHhHBRYyhj/gKsvyx4GUpo=;
+	b=ne/V2iEAGnS+0ImOMyX9GsGyEulKcP+5IUWqKvDjX3P6nHqZ5bXczUJyDTwvNAS3jSMq
+	 t8dD4GdWJGhJDYy6KZMGjDhk4qAsoKkO7sr8qwCPFaoLnNFblfNgA3g7yyF8JtCRgTdf6
+	 Xll3RcIj2SIjWZDfetWDYria//gIv/oBKrHfV/70W5bygKwOK2mJuvRADlUKsyqZyiKZn
+	 0YdygCp7RKR6uLCSPBEjcIB9MXxkK8cJ33wZ34I5Vm+veqT2nJHMVIxCKQYWEUnOWNyR/
+	 wp26xxMmXPDLp2xgSeQceuEFnrB40nnrsEcF/JP2JK7ujob2WZ85nGnqJy0/EEc+EKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B99HA7on;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05hhJVEf;
+	arc=none smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC7F606A68B
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 13:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC7F606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFDB606A331
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 13:46:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFDB606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B99HA7on
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so72653395e9.0
-        for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 05:46:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05hhJVEf
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so5793275a12.1
+        for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 05:46:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046414; x=1796651214; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796046418; x=1796651218; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=W2b0VXMdCxwEqSCTP3OlO/X4AxL36r2Zoj510JVt9mk=;
-        b=B99HA7oni8QsQQCAHaRfz2k1eKq7wQ65b3m3ErEQgjSklqDRw549cAHPJKQFouJKoy
-         HquU/LBUHMq0jh8mgDPsn9201UirHo6GMYOshRjJisrT+sJzNSNJ3ibG1fYwD3WiKqad
-         etZQ+vUM4CsoLtJTO4+nAKsrhN80LeQTrCxgF2u6Nm7+36jxPDO2i5Q86EtwXoMrEpOo
-         7T/feH8PPaqNQDkarSNgJsMGV2P5WU5ouWfg2wZ5lVADY83xzshcncp5LHvS1mTqx/q5
-         zkaR6kfiLRhdvoye/oMbXYTrQlocZdgD5+cQCW31NsB2639hbwFh8C73PVIYxVzq/b87
-         pXwQ==
+        bh=+ZKraDRr1i3pFiLzoYIEWaHhHBRYyhj/gKsvyx4GUpo=;
+        b=05hhJVEfwBl4Qrrap2EMbqdlq8aEwepVNlq3yBoO2i9OgmclPUIiifyboiBkXj5fHT
+         5JAW/ViaDa2VDZkUzvKJm2o3MgNLAYv280U5fes7aJacvn0ASX6i+IuOnnjejFIfMMv8
+         3GabuSW72nW6GwxKPNOGBPcoKtoMdszFq7GcOSTOX7XPZUfZ9sZk9QFSGR0FsHmOdaeW
+         9xB8YBqaHmXOdRvP4F01H7sLmxDWr1iW+lwTkMljtBewT8iVrH+tWREZ6FrxLbCR2iYW
+         Xc5iiYBZdRNXKzxF+SAtWMv8Tl78+Van4zHd+sE0uO7ZuGNRaskfEjuKwIsvH+o29pcd
+         vI5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046414; x=1796651214;
+        d=1e100.net; s=20260707; t=1796046418; x=1796651218;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=W2b0VXMdCxwEqSCTP3OlO/X4AxL36r2Zoj510JVt9mk=;
-        b=iO7T90mir3qoeZQ5vT3y6BXLkpHY/Dcgb8LwY7Q7npVAaPky6zO8NVN7HeRmH7Clq3
-         S/SbqM+rY1oA1BYno78uU+ly9Awi97yh/MryWmgDoRJO+J0HmHgXKvzabU63nWZ9Ag9p
-         519DwaV2kcolV52wZ5UfcnElHm/3LD1094Ib7FqgWatJhHMqrP/rUxJDD2W4lz5/GhyE
-         DG/FeDSs/+ZsgGjykOcaJnb5q+sp0r7ZNl09MpB1MHEY8JylFGw+qlGT0lQlM6YMTO1e
-         9WszhaVjGCZCRfW4QD9xprU8gtzw4ygQK7z0VEOe1hzN5cCquuUU1RQ4g4IoSkG3KvN+
-         4ycA==
-X-Forwarded-Encrypted: i=1; AL+hErHLv3eY+tDru+aViTMRYFRi/96wPAlLFYVRn8BI93LDme1QrKaRkqkj9XvffqZT3H9pNfHKR5ZPqPNE@vger.kernel.org
-X-Gm-Message-State: APuU4Z8h4tjtDl/zss+5Gje57p6KotIA3AP5AWtzMaLWMKbs1zOkH3aY
-	VtkCOLe5yuKqbdO/T8KBT7zUH2sDB/it59zzof4WJI3WXr/Zv2HUpB13
-X-Gm-Gg: AZFdTZekjqNoqjFS+oOajd+Nr+Z1iq8TKYigkXBpZZHaYVKoveuNp1POeX+N/4oGySH
-	Q+WZmP4RHpEBHsm1IBzVRJRWgGkJOgAKP9xfhY3kMl/gKSwcKQiIgNtOWtbDMOplmsrHhzO7a8M
-	96niUPxD6TkyHO0g0Az6flcJ29rntdvaROdbsilAFJ+V/XM77WzHOyKbl1f1b0DT4BqRm5ogPqY
-	+oyzVorDcoTrBYvxwgmE3e4gRAAMDXxnqPpDevhDsm05njokFk/ruKYtSl++4POOaozDW1HOX2R
-	Zau3pNM8q83CsXsSCx6cS1qc9uKi+QiZoBfUCyx8+jslmQIymgtsYvId4FBngMtDz2mSfaYqYAx
-	8vQcJfZQlWkbkLaEHTMvvcjCpzhVhRi+I2PpRhc87FNFKw4KCBc8UITkeWbD/DHwHc98EMvV/w0
-	uWfcs+mmMatx3FTAXd097VqZQFlRqT+fSonF49PngG4fS26/unZtNNE0HJ+8RsKfO+VEQIjAv50
-	zebb3gxLmdKheDucSyLcHoEA1mjJnp3UR7iJlgzYmabYXnZgrlOibzBRbFGkNIWV36uJFisYhs6
-	pOa/5upogg+Q3r29GAhfL+ieL7BIpeLczqpCzg==
-X-Received: by 2002:a05:600c:5307:b0:4a3:d327:6ed with SMTP id 5b1f17b1804b1-4bb888283d8mr663214195e9.17.1796046413941;
-        Mon, 30 Nov 2026 05:46:53 -0800 (PST)
+        bh=+ZKraDRr1i3pFiLzoYIEWaHhHBRYyhj/gKsvyx4GUpo=;
+        b=L9mn9ymMv1e5QVvglKVmsmiabH2guthSp4i1SFzCaX2iaYBv+MRmKF+H0GadCkYDKP
+         8O75x/j74WctX05FRfg4z8YWwloHY7ISqm6JrjMNXmUYFTA6TynxmYrT2jJ7Z6LzcNG/
+         U7j40QuNeaV2UVGVNsqUM68SYIys72IMdPgJiw+wnHD48L011kxsfcLbNPnHmh4+Mnux
+         q536wSHTFlUmyu8rAeEWwy3uhFXYQFyVJRB7dr0htUjQZv+fhfTMpgEs4NneGJcK4WgK
+         gwUQeRzK1rXX4AI4MxYw6YLLaJieNpZGT7XY1eGoTHNGH+QaTGc3W9tI7fS/ttKr/7xc
+         Qpbw==
+X-Forwarded-Encrypted: i=1; AL+hErFw7CQ/uVRa+JgMR6sd047JlWphudP3HZI3XGa9WHm8vovUIH3QvQv3vkNfq+KFOjRnB0+306zcHlT7@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3+eSQjsQE4HNHCEVYUAUTUKeHbYtpqmHH0CWD7LHkFyYu+cCd
+	Vrsrn0uTb1tCYzwJExsotHgSEz075f+ZIaiA2MjpGghjuD0Js59PfoNI
+X-Gm-Gg: AZFdTZelxg1K/35risSfLTZkRVj7djSL7BhTMVz5b/Eqcu8oABGGYVN3cAf9khHZxtd
+	5Wfys726BhLsuNMXsno//kTyrhmnHDR8Y/b2bSclNpOeqpz1jdFy0tMieZ39q8iWVjOd0u+yJJN
+	MkbkYLxf0xlcr7iKfrbSvKtUir2+i2/Ve8qiz5QhbXjxFUQmN7SySiVZ+unYJ8sIXjZyjmhb6/V
+	RX/CQSDmquy/AfkngpbDbhIfaShuTGxQTeGdiVeeco7961F/BpFiN/X4ho5ro0V3Alk/Exwz7P0
+	O/wpfCmLVk9qNrGann7lNI08IWps+VdgejWg9NyazmDGbXAntmD07fKHsTI3mljq1DexZEUBv12
+	qbqvEs2cWRc+S7Yp6LR1G4rFhRn/jqtQgAmX9T5CUDxfqBMWlCQh8bhWRH5TbbaaEu8WWlHzwU+
+	nlgDWfaFfRs3bmw4aSnku03Kcl21+Afr0Zv03hVemLooaedUiX3EVRuTYqCcY0eE1rdQsKtQh3E
+	uEHi81ifvWDNJ5KNpEKNyOorWgiHf1ndPWorsjAcV63TeQ+8zTx0y0QJKYhn1WPfUmctoFt1MXY
+	+XigKrbpyTmg/kiOFVtBZsrF6QSvAZKG4AQ0wg==
+X-Received: by 2002:a17:907:3f0d:b0:c52:11d5:d528 with SMTP id a640c23a62f3a-c5211d5d579mr200141966b.39.1796046418277;
+        Mon, 30 Nov 2026 05:46:58 -0800 (PST)
 Received: from [10.32.31.199] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.46.49
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.46.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:46:53 -0800 (PST)
+        Mon, 30 Nov 2026 05:46:57 -0800 (PST)
 From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Mon, 30 Nov 2026 13:46:21 +0000
-Subject: [PATCH v4 07/12] dt-bindings: thermal: qcom-tsens: Document the
- Halliday Temperature Sensor
+Date: Mon, 30 Nov 2026 13:46:22 +0000
+Subject: [PATCH v4 08/12] dt-bindings: firmware: qcom,scm: Document
+ Halliday SCM
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
+Message-Id: <20261130-halliday-dts-v4-8-8bd36ef89b74@gmail.com>
 References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
 In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -127,34 +127,42 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=899;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=1106;
  i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=Gu7LEPVBsHDlbEA7f0+bCh3HrNIpvCrq8874bMnEMyI=;
- b=KHWlSSlCHYYvm/7uf8Bq/Nh/1D5YUFY43SxiQHTrM+CZgBBEUvzUwnubOIjTPObo85vx3isl9
- phOXfwAqWyMAEGR1hXncNc45Vg6o/MmledZvyzTaKh9dJ+d/juXhCIu
+ bh=OQO+LwEeY64jVYcmV4r5bBUUpcSQt6/n4JPVT4Z/sxw=;
+ b=2dGOjP0yAnzCub1ul+PEcSVj/RAuvhsNHgVT/nZ7U3g4RAybqURd/nrxS9VgkdglP8rSiT6GB
+ gmycYrHLYBMBIxoo0dLXlqAPcAvCVVHmbSKc/duSNRZ5ggmiyPJeRPs
 X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
  pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-Document the Temperature Sensor (TSENS) on the Qualcomm Halliday SoC.
+Document the SCM on the Qualcomm Halliday SoC.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
- Documentation/devicetree/bindings/thermal/qcom-tsens.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/devicetree/bindings/firmware/qcom,scm.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml b/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
-index c78074fbcecf..3b440f395fe8 100644
---- a/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
-+++ b/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
-@@ -57,6 +57,7 @@ properties:
-           - enum:
-               - qcom,eliza-tsens
-               - qcom,glymur-tsens
-+              - qcom,halliday-tsens
-               - qcom,hawi-tsens
-               - qcom,kaanapali-tsens
-               - qcom,maili-tsens
+diff --git a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml b/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
+index 40a267c54b00..fb3da66443ed 100644
+--- a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
++++ b/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
+@@ -25,6 +25,7 @@ properties:
+           - qcom,scm-apq8084
+           - qcom,scm-eliza
+           - qcom,scm-glymur
++          - qcom,scm-halliday
+           - qcom,scm-hawi
+           - qcom,scm-ipq4019
+           - qcom,scm-ipq5018
+@@ -225,6 +226,7 @@ allOf:
+             contains:
+               enum:
+                 - qcom,scm-eliza
++                - qcom,scm-halliday
+                 - qcom,scm-hawi
+                 - qcom,scm-kaanapali
+                 - qcom,scm-maili
 
 -- 
 2.55.0
