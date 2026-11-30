@@ -1,111 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040567;
-	b=HMXb78Z6J4frPe8ZvlrV5yhzSy/3I28DMnIq5U5CHWYtdo8/gzJlMdb1Kdh+01hvlYhy
-	 btyW4r8+PdqCJDNlNnv+/VPrvnT47n8cm20p/EgAUDGQp3QHfPnynWFKazIDjEBr6aExy
-	 7uezvXuyjNIqWbc3olybD9oWlg9lQ9AK+wbA3UrINfY3SSg6HEgWbXuJvjumpU6xVvjYB
-	 mg1zEfiPWSLeph7hSH30soWYs639G9Kc1tsuMIWzRmLaSlAOLKbZxoGXFCmhIHEwP8bX0
-	 KIPCOLEBCMst3wCxdM/gtDCxP5rcd7Vu07spknhICACBFkZYSjnbqnQOMwN+g7Ui5rw==
+	t=1796044895;
+	b=pX7BFITjZuw3dSO2aDWqYcBBJaB6cNKoQRNPidUPm5niboGWcy/xXo9KoFm+M0DD1qBv
+	 c+DlGmnSq/MkNifzGTqElFQWsAoVONUcz8oo39HBgxXM23WyUZ042XgJaiqa/PnY9CQPU
+	 t8TaYNu5RH1NYJsZow1JCTRq21VtR3u9368l7ma6TrAIfIozIDUH+qz+cwe0covv1kMRI
+	 Twh45RDSodY/gL5adwJyYbqYrthhQLzYXdT05jN5yDk28brYwzO1qhFNedfzRHIU2Gdzc
+	 yLoA+RyMcGgQRvJmGvY+P9o2siSs1Cw/k5M13RYlBl3PZLdoRMlh46CtFHA1hEsOhag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040567;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IloxefkNwV6VK3uJpw9b68dLbSB+GpIhDCL92Hjf8zc=;
-	b=Qnh1L17mdXPq5jkOVAFDesuweIySC98UgTohOlTNstOQvpD+AJJM4bNHAG7MtadHEGNV
-	 C1DKcFewBy0h+xhRdN8VcXvdkGVONltXYd2qiDcduvyZlsTMhG5dWC6gDz0CjlZgKIYxk
-	 WTSUkYFcte+NnCuPBZyoVTnJWKr60RJYAjJu3aYVq3FVX6H5UhiQvRjOfzN8pbEZK12w/
-	 XHMEkofDMYh/JsRwoJbeOmxSzd3IKFrc9LnP7PAeVqTcbv4V+chzCfoD3ABJH9K6RrHMY
-	 IJtMwskTSSMLVEYpkzD2AMHFthQLAoaxmrbgoxBQnMrTBabSUMdh0Be1IhXd/eoM3nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044895;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=PiWd9gvd9SPzpHFkI0tFJq9qrM8qzF+kiWDZvRxAEFs=;
+	b=Kk0q0Z5uJwajGdhJq4I23U8kFbBbbdB4UnHLQXKznbFtM5Xt5DfJUgSh3PlUSUaUKTTI
+	 VwFUjbsyiRxu2F71Fwg15TNBxTx5J/kj19ewTJkVPrEg7goi3/tuyd0ZJHFgQXYzTsnhi
+	 XjkLo/E+1WIhBTREhdZEWoNojm0suBjfBlEKILOdnKIUAlyAk+F0ifpIw0EIjBtAXuXIu
+	 arV8KiI3E9N9IFnRIvkQ/KwUSItN1CxMuZMz+K8V8cJQ2yaO8Fl4/egHVMh8Hyu7TanTz
+	 zZ3T+1Vk30UsSjn9/bndX9TPOcQCEFsDK9UK2v53TBGHtRluxDJTwiUsJUau55HdwXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PPDyInTz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="i/V945G8";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REmTiQBM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ABEA606A33B
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 12:09:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ABEA606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEA4606A684;
+	Mon, 30 Nov 2026 13:21:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PPDyInTz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i/V945G8
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUA3i7M1431390
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 12:09:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	IloxefkNwV6VK3uJpw9b68dLbSB+GpIhDCL92Hjf8zc=; b=PPDyInTzZ4KYpsd3
-	9wrCDfJP8cbV1IUtXe07gMv5Wti3lLnNqbj7Lu2bM0koYFqjWtLW+SJdwOMhVDwY
-	3nRCPGqaoYYemLeNtfQL2PMWT6oFWeJS/wxhOVC114tqiCIBfo7GE+m9yRB16Fye
-	wsteg3VuERvekXWfsCavq2s2OrmP3xOKWUngnfM5n04Fm2T6/u4mufyPSKPY7LhW
-	Jz67k0U2YXGydJ0gdcFNuOE8RAyJxWMA8fQkz68f3zOvmhF7b0OrFBlhrWmIrwD9
-	qN/HYPAb81XYPkOJ0lqGsNh3YacVuNKNxJ/aKR7Pvz/0XmcaTYRMnXPSq8xYonna
-	iKpjhg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972drfd4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 12:09:26 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f3960dca5so84631885a.0
-        for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 04:09:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796040565; x=1796645365; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IloxefkNwV6VK3uJpw9b68dLbSB+GpIhDCL92Hjf8zc=;
-        b=i/V945G8h92Xrs8la0WQEfRZCYlqa39ihkdG4cOu6LNggfjGwBxVWqZo+BGp3GiLfg
-         K0ImPEDfNLo3rezg5EGdO1c3Y7ohEWd4uziD5DMA8zsFM+MlDeCwE1/cT94CQ2rOV/tW
-         gjVpSPTKDgio6gOO9aQrWepyQqcDl+cllxJXJSsM40Rk/8f6da8n9GmmM4ecTEDTgOBY
-         Rb3eozhGnBkFNHEmIZ5x6s/kN1MChBK8juRG0k78lgg5c+Ake2fAKHeHI9aNbrqJ0ATt
-         TUpZBcz3YDm6UYeznY9+GMdX/Xp91N5reR3NFcI9wCEg+wGA+7MNxCcrZjDQZBcFl8JE
-         7Oow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796040565; x=1796645365;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IloxefkNwV6VK3uJpw9b68dLbSB+GpIhDCL92Hjf8zc=;
-        b=xiYj0pF++PqVZy4Nq5X1ne/c8sUq2cz+n62TNuwKGnXJcg3uYmTuxxCVZh1WgY+ZYv
-         EAkEqeU/MY2plXbiY9pNMb65/GHI4Jux09mtOyK9E0qBVk8SxMKN6o/huvkeQUHvueYw
-         8k2abdiqwuZ9Veo8GhVnlv2Rc61mHair5ZemS/UTq6ss/HWDyi1G23J5sNojkqYTL/kd
-         ddukOfptLZF2s2DKjkE2CTZuSHIep6Z8161ojJYPvE10wpbnuLSghwh0EuCRIiRvwtN4
-         80LdzeEExirWQLo7gfVPNVRkr131oa6KDaEXmA2joHkEUnKLWs3xgTV1Mlb9NL59m1Dy
-         UHzg==
-X-Forwarded-Encrypted: i=1; AL+hErG6sOouuNOMkum6N8i3SSV7BGlEbK3aMr/P+0FwIpIOD/nlnuUFHYh8LFaAQJbZfFywRLKNXgrkv7xg@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Uf0006awLaYdq1dp/4RD4knTASh+93qh0Oib786v7quHehJ/K
-	3qiTOsGfLRUzS2wS5HR1jH23cpeYdwH6RMQ9YAUNYbJYM4KyEFa5na3GpHxqo4LyuqDUBU9zt+a
-	wfsYB0bB6oO0qF0XLmAc27LouGF0L/mfd8sb/fLrGmVK16Y7Vlp3cGZZyXPavLaav
-X-Gm-Gg: AZFdTZcaxO7hcpsXAsGdNZNjS5FXejGejhw7q2KdGl2r6o18cqMAmYOtCN38kbLma5e
-	JT4uJzph7h2QiEz31ue48x4CYKQDet0VZamgY8f2bX2ypGElYCNl+jttpMb4ixQTb1lKo0kzDx1
-	CLBAFYLBz/8yxSS7V2yAaiqHtGArA7+WBLOWbWAJIrs8ufhnAaUn3iFo1oenvH8cP7PC6bCE706
-	f4b4bGsD4R/oBpbWmBUeDIOgWwIUTycOuKysPo0imoHMmMjcrLeFzty7GRUnmwqKnE/VeHW4WPU
-	E99LJkckLL8nsxuIDSgZJeUhWk8p7fg5DKK6iR6PL2XNLXbpI3LnUUtN5I1OPYryhHFgYE5IDPJ
-	ec4ODn1k/pJatHgXnzpeWCbQDSu0oPrjzs7Q0ubcOKQKoEcu3MoGEgeha5e6GU71+t9smw48=
-X-Received: by 2002:a05:620a:5632:b0:949:a1be:c22a with SMTP id af79cd13be357-949ba9dfabamr5534605585a.3.1796040565353;
-        Mon, 30 Nov 2026 04:09:25 -0800 (PST)
-X-Received: by 2002:a05:620a:5632:b0:949:a1be:c22a with SMTP id af79cd13be357-949ba9dfabamr5534597585a.3.1796040564784;
-        Mon, 30 Nov 2026 04:09:24 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfeda1sm1206494866b.6.2026.11.30.04.09.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 04:09:24 -0800 (PST)
-Message-ID: <34fd1f24-0bc8-4b72-9544-ec4d74312232@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 13:09:20 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REmTiQBM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4E1B1F00924;
+	Mon, 30 Nov 2026 13:21:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796044894;
+	bh=PiWd9gvd9SPzpHFkI0tFJq9qrM8qzF+kiWDZvRxAEFs=;
+	h=From:Subject:Date:To:Cc;
+	b=REmTiQBMBsie4lIykcYwCK5z3W/BYXfxUJs8kFMzc8l9kdHHg29VQ9wlPxU34SZQ6
+	 z+AqUBzmGS+m+ejtFObLuiRF4wkmZ5B2eFV3q/nwWEMooXvQtrSYpz2TMxZax8myrb
+	 k2fnl8TBhbBahCe/3WlwCiJTRFeKpRfAdE7aHVEPJP1EztQfWP4oTERrdVqsQWb47T
+	 C0lRO1HvA0C2idnokJSQU7HF8mvSl0kvpowPtQPmS7TZ6NW23bXEpH/rVs09fPsN+a
+	 AnZooTJVBjcabYXYoamyoSIVJqxf/ddGN55q4zIjWVimGzayAxzEZAIhGrrv1axu6W
+	 jp7LsZy9gPq6w==
+From: Jeff Layton <jlayton@kernel.org>
+Subject: [PATCH v5 00/12] scsi: mpt3sas: Fix delayed not-responding block
+ deadlock and related bugs
+Date: Mon, 30 Nov 2026 08:21:02 -0500
+Message-Id: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -115,98 +54,172 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 14/14] arm64: dts: qcom: Add Samsung Galaxy XR
-To: Stanislav Aleksandrov <lightofmysoul@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>,
-        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
-        Stanley Jhu <stanleyjhu@google.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Georgi Djakov <djakov@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        iommu@lists.linux.dev, linux-usb@vger.kernel.org,
-        linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org,
-        linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com>
- <20261125-halliday-dts-v3-14-5c8311c0b70b@gmail.com>
- <87280d80-9047-405b-8dcc-11276d34d2dd@oss.qualcomm.com>
- <20261127231445.3623202-1-lightofmysoul@gmail.com>
- <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
- <20261130103715.791471-1-lightofmysoul@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130103715.791471-1-lightofmysoul@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 2yzJDEHFgqUbepKI_pxB62qptpF9oFDx
-X-Proofpoint-GUID: 2yzJDEHFgqUbepKI_pxB62qptpF9oFDx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX+j/a/3oZ6eQj
- Mvm+3HGQ9CdURNYXva+ty0dNUonHnq9tP5WmJauI75+z+0vdKYdsLLPk7XCKZSimkF4CsWMyJU6
- WWAATNPfgWIFKwz9mEdjETNOgKKuB/lHFs/84an1t3R4YKWf2uftEpAj7kwBAixR9vlDMJfCPhX
- 2ZebzUiDVdorzqcZGBg07vFK9CSTJDILFiBO7O1z+Lbij542iv8UYvd+MqYSnZTkjq6YYmfSElM
- uZ2WuFv/0EutBq92csKM22yzyRqofGQ7ZaFWqLdT+6lL3JrcJ6/OeTdjx9uYX+eLLCfknwqdf+m
- HHj7pZS1sv95AuSb8PPOd67vEGYp5YDmi0TpuYZ5hkumL9QcaWrRsLimVfDMkEGQokZgm9PbGZE
- M+I0NEs0YfsdVyi3y084v5sFzklskYemzHTPd9oR0TNICr3/0/bSb43Z64Ug7gUSTCh7GLTr8Qn
- iKFBhdqNVdKq3/AzZwg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX5PnAmeAXdTfb
- B49QhBHvOwaZxOwJ3iZIrL31YTnRZwpMJxu/XZjSRrvROirZqP2zPGudWHJWcxXGVgF9rUyOmL0
- zYUVsJVCyUOBOeQ8ym3qNOMqHqz/RIM=
-X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0d6776 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=jk2iGotJ2Xi8wipvegsA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300048
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23MTQ6CMBCG4auYrq3p9A9w5T2Mi2kZoNGAaQ3RG
+ O5uZSOKy28yz/tkiWKgxPabJ4s0hhSGPg+z3TDfYd8SD3XeTAppQSjBEyaOziEn9I332jSkLMv
+ v10hNuM+p4ynvLqTbEB9zeYT39U9kBA7clb6uC9CoCn84U+zpshtiy96VUX4kCLmQkgvulKscl
+ oV2BldSLaVdSJWlKcCVRptK41rqhYTyVxora1sJ31j4ktM0vQCajHCtTwEAAA==
+X-Change-ID: 20261030-sas-abba-eacfcc45fe36
+To: Sathya Prakash <sathya.prakash@broadcom.com>, 
+ Sreekanth Reddy <sreekanth.reddy@broadcom.com>, 
+ Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>, 
+ Ranjan Kumar <ranjan.kumar@broadcom.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Nagalakshmi Nandigama <Nagalakshmi.Nandigama@lsi.com>, 
+ James Bottomley <JBottomley@Parallels.com>
+Cc: Keith Busch <kbusch@kernel.org>, 
+ Sreekanth Reddy <Sreekanth.Reddy@lsi.com>, MPT-FusionLinux.pdl@broadcom.com, 
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Jeff Layton <jlayton@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6293; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=JPKbqPFF4kzeIOhofqnTDJfrNCWrynduwRVix9XJLaM=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrDXhUR0c3CUGfGnioB9gGUjTPyT4Lq17purCR7
+ TUQUHq4vzSJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaw14VAAKCRAADmhBGVaC
+ FV6GEADGVa/A9a21sLQbHWX48NPMQeJnz9NAsuxKebXL2lOq42MGkUZZYOKp9+gtRFekF9xD1Ir
+ nYA7WcZeyQ/SrT4XVeDakr/QzyAvYdYfor6rhvrfWzmnN0rKyVtB9PbmcpAn/Y5CYRNXuVuajt6
+ z+JeJ0fg+jHUtAAboOiEif+LQ9vSqCXntpwXXhzm3RZ54p9Y03NJU9dSCEq8b4YstwRSEsZKiqP
+ 8EFaFtJnU1avgHyoyDNfsONYws8Qe0HWbU+M4yvVCtsrRfGMHaqhKVZUpuZ6PLEWe6rlsFMP14Z
+ RT4lp4Q1a8ddXZYmu1XvArbWCImeBT8FBNWCkwJ5k1rrOGSfgWRLLwZSzZtuxpLwDXrcEcUxinL
+ Fc7B8kGBPiO3AgWcesj1Ry/a41tq1BlkMEZKlEBODm0ZIW8b69tDfINdRDiz2xVV4zWQHSVxtSL
+ QH0iw55Gza+718uq594hRkN4MuCIJhXlo9zklxWfozTh/DdQ4BXdPzCT5lzylqM9lG2bvRFTwLP
+ snDSe6y7zS1VaAq0FzswA8LSx5C+n+XBHXesg5VAqXJTNLhZAcygoUty3vzpOucW1GNdZ9F3qiE
+ s1NgcBupnFp+V5v4vYEMqx4l3xySrkeBdQmRakrgq6EqX4OxN2e0g1cRGCQYlF1TkdJ/SUHXIA6
+ gI0gUiHIsovPp2g==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-On 11/30/26 11:37 AM, Stanislav Aleksandrov wrote:
-> On Mon, Nov 30, 2026 at 09:40:08AM +0100, Konrad Dybcio wrote:
->> Do we know if all of these revisions shipped in production?
-> 
-> 1. The vendor firmware has r00-r22 and r25 devicetree overlays.
->    The bootloader selects the highest one that is not above
->    the board id.
-> 2. My headset was bought very early. Its board id is 24, so r22 is
->    selected.
-> 3. The r25 overlay was added in a firmware update (I610UEU2AZCI),
->    about half a year after the headset release.
-> 
-> So, I assume that only two versions of the headset were sold: the
-> initial one with the Sony panels (rev22 overlay) and rev25 with the
-> Samsung panels. I do not have a rev25 headset to confirm it.
+This version fixes a few more bugs that sashiko and other agentic review
+spotted:
 
-OK then it indeed sounds like we should support both. Let's
-split it up.
+The main impetus of this set is to fix a deadlock that occurs regularly
+in Meta's fleet. We have an agent that writes "- - -" to the sysfs scan
+attribute at regular intervals to check for new devices.  Sometimes that
+triggers a deadlock in the driver (see the last patch for details on
+that).  Along the way, agentic review spotted a pile of other bugs in
+these areas, which I also patched.
 
-Konrad
+This patchset mostly affects firmware event handling, device
+block/unblock, TUR polling after a reset, and teardown. Notably, the
+general I/O path should be unaffected.
+
+I don't do much SCSI driver work, but this problem fell into my lap. I
+relied heavily on AI agents for this series.
+
+If this series is acceptable, I would like to see it in linux-next soon.
+Extra testing would also be welcome.
+
+Thanks,
+Jeff
+
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+---
+Changes in v5:
+- Rebase onto next-20261120.
+- New patch 2: disarm the timer of a requeued event when
+  dequeue_next_fw_event() takes the event off the list. Otherwise a
+  reset cleanup that overlaps with teardown can let the timer fire after
+  the workqueue is destroyed. Patch 3 is updated for this change.
+- Patch 7:
+  - Do not count a TUR check that is skipped during a host reset as a
+    retry.
+  - When the scan is cancelled, also skip the rest of the
+    MPT3SAS_REMOVE_UNRESPONDING_DEVICES handler. Its config requests
+    stall the reset, or deadlock on reset_in_progress_mutex while the
+    driver loads.
+- Patch 11: select the sdevs to poll or unblock under block_lock.
+- Patch 12:
+  - A DNR on an sdev that the worker polls, or will poll later in the
+    same pass, makes a new timed block. The worker leaves that sdev to
+    the new deadline.
+  - Set an sdev that fails its TUR check offline under block_lock, and
+    remove the priv->deleted check before a timed block. Thus an sdev
+    that is set running again through sysfs can be blocked again.
+- Reword all commit messages.
+- v4 went out with a "PATCH v3" subject by mistake.
+- Link to v4: https://lore.kernel.org/r/20261118-sas-abba-v3-0-5562d690cf61@kernel.org
+
+Changes in v4:
+- New patches 1-8 and 10 fix pre-existing bugs in the code that this
+  series changes:
+  - 1-2: fix UAFs and refcounting in the cleanup of the fw event queue.
+    Do not leave requeued events pending at teardown.
+  - 3: requeue topology events only for busy devices. Do not requeue
+    them for devices that the driver cannot add.
+  - 4-7: fix these TUR polling bugs:
+    - a pcie_device leak
+    - a lost unblock retry
+    - polling that continues after the scan is cancelled
+    - a retry count that is not per device
+  - 8: cache the missing delays that the IOC actually uses
+  - 10: do not use freed hostdata while the driver polls devices
+- Patch 11:
+  - Use the PCIe missing delay (from PCIe IO Unit Page 1) for NVMe
+    devices.
+  - Arm dnr_unblock_work for the earliest deadline.
+  - Skip the timed unblock during host reset, but not during SCSI EH.
+  - Do not put a timed block on offline sdevs.
+  - When a hard reset cancels polling, give new deadlines to the sdevs
+    that stay blocked.
+  - Give deadlines to the sdevs that a broadcast primitive pass blocks.
+    Prevent dnr_unblock_work from unblocking them while the pass runs.
+  - A repeat DNR restarts the deadline, at most
+    MPT3SAS_DNR_BLOCK_MAX_EXTENDS times.
+  - At the next worker unblock, do a TUR check on expired sdevs.
+  - Keep the blocks that the driver makes during polling.
+  - Use system_dfl_wq instead of system_wq.
+- Link to v3: https://lore.kernel.org/r/20261106-sas-abba-v3-0-571b854594aa@kernel.org
+
+Changes in v3:
+- Patch 1: publish sdev->hostdata under ioc->block_lock in
+  scsih_sdev_init(), so the interrupt-time block can't see it before
+  its sas_target store
+- Clear block_deadline on all affected sdevs, under ioc->block_lock,
+  before the fw event worker starts TUR polling, not per-sdev mid-poll
+- Take ioc->block_lock in _scsih_block_io_all_device() and clear
+  block_deadline on already-blocked sdevs, so dnr_unblock_work can't
+  unblock them during broadcast primitive TM
+- Defer dnr_unblock_work while scsi_host_in_recovery(), and use
+  mod_delayed_work() for the retry
+- Link to v2: https://lore.kernel.org/r/20261102-sas-abba-v2-0-b3b9ba874b5a@kernel.org
+
+Changes in v2:
+- New patch 1: use a new ioc->block_lock to serialize the
+  interrupt-time sdev block with the hostdata teardown in
+  scsih_sdev_destroy(). This fixes a pre-existing UAF.
+- Do the timed unblock under ioc->block_lock. This prevents a race with
+  an interrupt-time block.
+- Clear block_deadline before the fw event worker polls a returning
+  device with TURs. Then dnr_unblock_work cannot unblock the device
+  during the poll.
+- Link to v1: https://lore.kernel.org/r/20261030-sas-abba-v1-1-b8cdd714a37c@kernel.org
+
+---
+Jeff Layton (12):
+      scsi: mpt3sas: Don't leave requeued firmware events pending at teardown
+      scsi: mpt3sas: Disarm a requeued event's timer when it leaves the event list
+      scsi: mpt3sas: Hold event references while cleaning up the event queue
+      scsi: mpt3sas: Requeue topology events only for busy devices
+      scsi: mpt3sas: Fix pcie_device leak in _scsih_ublock_io_device_wait()
+      scsi: mpt3sas: Restore unblock retry in _scsih_ublock_io_device_wait()
+      scsi: mpt3sas: Stop polling devices when the unresponding scan is cancelled
+      scsi: mpt3sas: Reset the TUR retry count for each device
+      scsi: mpt3sas: Cache the missing delays the IOC actually uses
+      scsi: mpt3sas: Serialize interrupt-time sdev block with hostdata teardown
+      scsi: mpt3sas: Don't use freed hostdata while polling devices
+      scsi: mpt3sas: Time out delayed not-responding device blocks
+
+ drivers/scsi/mpt3sas/mpt3sas_base.c  |  62 ++-
+ drivers/scsi/mpt3sas/mpt3sas_base.h  |  25 +
+ drivers/scsi/mpt3sas/mpt3sas_scsih.c | 939 +++++++++++++++++++++++++++++------
+ 3 files changed, 867 insertions(+), 159 deletions(-)
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20261030-sas-abba-eacfcc45fe36
+
+Best regards,
+-- 
+Jeff Layton <jlayton@kernel.org>
+
