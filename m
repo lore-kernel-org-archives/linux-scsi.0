@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795993680;
-	b=nEDobbTcFEzF6DEKfZAZaw0NH4kY5z4KF3rMhT2rwYN5RqFQRYOytl04SgleT0aDpk6K
-	 hD1PVGqRNjV9KH6ZRuSS9af19YCG8H9K3lwjYxHTBVMdgel8j1H6KK9HVpu0/8kEJ/oZG
-	 SJHqAj0+vy9trUYjkTYDCxPoa3wvjSnqDRIlaTN8ZGkKUvAIkARfjxwtkzxUxYJuBwg8D
-	 Fuxp1ibGNJSDYvVUEevgpNiqkbZQO70zs/gAN7oCaaF2RBhA2BhqscT0Yk7tPcNM1mSHI
-	 41yHl8w1wpVN2yuz+9z2uvfhSevtP7LogQuaN62x7cD9TXBkk4JEVeurXapRyB848Ig==
+	t=1796001086;
+	b=N8WtpBQOOsFijD1AMlpUwraGJCXblcFxRwoF25B4qOXwnEJ9pD9ZAYb4J4riLMQoVAXk
+	 oe0Iwc3NKlR6377gyQmNdEWYKMf4sZf7OWCZ+FPtbYzXr6TYaSNzDPTgGvyPt7+eKv1iy
+	 Hysx5ZlHVsGFTVMU1seD/gMEP3gCYJBZyt/DLcnTjcH6iz9M7c7JO/cjaEnABagZvB+xA
+	 L1hglGqKTPpOm7IuRGFIipEZAx1BwsWm9WWTm8Wq+tVtiqc1h9Vx31vqhPqxcvBWpg3wr
+	 2fbaOJ0KMlEq2t/pC4lqodH8JftXZKd7T6GkVL3nq/KrP5QBTjFO6pDIfu2mI0JYFew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795993680;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=MPh39PHo/p+Il4KyVCh3hMrhKVlgZkPVKT1MTD8NQaM=;
-	b=skfe/YPp8diQgbx0cP1pHv2Wbrehf1HJ2ARh80wXxShxy2U2je00+B2RbMs1aawunx54
-	 lOGiHvt33iX7N0hEdayfVkkMa1p98nB0M+vmsajbl/ivpsKJ1a+JbSy4zkwvSpSde5cUL
-	 xfF1PoMsbQkDviWi3o827L5V39v0Dx6Kryp41l02mJK2T3fwQKts9vpPDl80rfcbDyMfv
-	 MIflXUmEpFR31HSHch4IPRYFfbdB2b5/3Ow/kHWp+bFCwUjubxJnJK6VsygHqYuqFsrMY
-	 n/gH9jpSdvkRBT8rAAiVdX52LbpXOEtyAD7TODRWPdMv/a0BmmgbeYd66GGFG+61phw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001086;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5FXtJ7jQGQD/QHBeF5GOMk0yAfHR9fsyQefDXq48ACI=;
+	b=W+pLtsTxoy/1dQz8zgaMPoDY2aHfC/RZNSzC5JS7HHdtKyUSUs7jil2cwyn2kKJvSvV2
+	 obt4nIEwG/tdk9TFRj3AvmyBVqp5xZIAnaJjmu+l0YBtRDXauiFfgs8t3ONfxRQ/4nCt4
+	 cp91FTnNk12C8aihwDeVruw8KOb9K8vyNcekXmRSwxd+AyfpnBiaZumiaogCd5apEmtQz
+	 p2cZy4vn4XiA8ST65NRWRUNf5CpPgvf9uTFF4E0w5aEPaEEH8EzHo69YEWUbMxkrUQCbP
+	 HDxiprsGHD9dX2sc7hsXfujUhklE/nDiGhq2mwzLpQJiVd/1hpWsripKJhtIEtZjjHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=Ssj4l2GO;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=PUnyff2N;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 865E6606A325
-	for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 23:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 865E6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cc89e86e9eso11389722b6e.3
-        for <linux-scsi@vger.kernel.org>; Sun, 29 Nov 2026 15:08:00 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795993679; x=1796598479;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MPh39PHo/p+Il4KyVCh3hMrhKVlgZkPVKT1MTD8NQaM=;
-        b=nULXUJMujydgdZrhfapeTyy8i04hwze2aMw9SSHdw33QJc2cL6C5xOUOs5nzNnvVIj
-         LIqfWNofde4a+dAhfiC5KCEZePRLnKk3HB5vqDKsgy6d0vLyNwwTQTwevyO7lBgQpcoA
-         1Pycf0L0kFb5qRCNCFcVY1a5PZBBBI+wozPJbSKj+/mwomffRZAophWJdHwJyLfGGH5/
-         uME3KIoeOlPWra2CgoMozJ/5OoYCwoIqPNx/24PWkJ8OYt+f5s51qTVx6ZKonGFi2Ang
-         6g+ygWdKoE+MOyskKdIq7BNLdyTBJmy6yus5qKEqPMe9KtGlwbir0ib4RcXa+5O7pHPv
-         MvIw==
-X-Forwarded-Encrypted: i=1; AL+hErFWCcn2AlrfLChUt9xPyyRQoTLNb7SN6yEF/gjiwNv2YjJCgB+MBu41ElvnB9RNLQVErPqfolciobmu@vger.kernel.org
-X-Gm-Message-State: APuU4Z+i1cIsNkKK1vdcMXFQzQaqd2PiQJBnBXH8Q2od/b2zZMi0RsHO
-	PMdDPkcRWQIokvDW/RWvEtPYYvEURlth1um5OQzXArgWdXCTkzl/ZJgMK1fC+Bibk0+GMIbXAAF
-	e5ecJACUXltdht55yLyPW2xLMmLY4kGmcw8Ep3ApHYJKBUzSoxoKJTCuu+6M=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2274F606A31C
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 01:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2274F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=Ssj4l2GO;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=PUnyff2N
+DKIM-Signature: a=rsa-sha256; b=Ssj4l2GO+/Es5sxiG+R6D5rWUlNNliKzsuC/Q8M2aPdLu2d1vaPN9nFgKCzE5BSdhJmRbE5nbHH4tyVbksgex2dv/RLTKJ+ompUhvRZpMoDts8jA1fVojOOX7PhMIgujVwwaYyVkQbabZ3XGlrwZEoIZNpWWdQDkWvwtX1NwhgLb2OVgx1KEi28Iym+X43aU/v203jQ7F0msxuxf/MnRKTr/Mv4Pl7QBvnGydpASMqxosql5ivAwhLr16sPOTkPeIirbwhZ+gFjUTm6Nt58dpRE+3nzJk4EVNWLrXeBKi61MUtzoo18jz2KnTeTDQb4a8NIm8aWnDOC5hxtLQAyPVg==; s=purelymail3; d=atomlin.com; v=1; bh=ARJgmlzTZPJjmffxK5VS1DjTWAphn+zm/Pbvikk3Zt4=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=PUnyff2NcOFKVPudNlDxlx3VQ6Bs9+08vfpQTqKwKd0TWmTjVRF6U5fv7sBE1baXs6qarfsh+YE4JtKKpOaJjG50MdxqCWZYEGMmPsgJh1Nqo/mTzmznI+voYEEkneChFWAIDQrmwIw/+qFqB9TQXKc7FDPP5cxE9g/NdOC6HRf6nY2+99JFDAi/mqaT0lecEBQntcHm7Hm2rNlafpHD8+tQpsmAxffYYJX8629iEbQYvKzU5nwdgsTs7w3nNPzC4QcZdrLESx8G5wdvpPaa3Hpxd2OsFNxZe+Bb9G66lFFT29VlRI9BSd9BpCE/NhtDhKYCkNmzpUCnetrSAvgF1A==; s=purelymail3; d=purelymail.com; v=1; bh=ARJgmlzTZPJjmffxK5VS1DjTWAphn+zm/Pbvikk3Zt4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-scsi@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2060818983;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 30 Nov 2026 01:11:19 +0000 (UTC)
+Date: Sun, 29 Nov 2026 20:11:19 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org, virtualization@lists.linux.dev, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH v17 06/10] blk-mq: prevent offlining hk CPUs with
+ associated online isolated CPUs
+Message-ID: <muh6xtjxo7vx2kjkdnyzzln4xfhoqcy6pcfh3yucq27quwzkam@5idzubkwcxar>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <20261129072612.257915-1-atomlin@atomlin.com>
+ <sashiko-outbox-239399@kernel.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -58,150 +63,110 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c12e:b0:572:1c6:6108 with SMTP id
- 5614622812f47-57a0a20aff8mr33152052b6e.12.1795993679580; Sun, 29 Nov 2026
- 15:07:59 -0800 (PST)
-Date: Sun, 29 Nov 2026 15:07:59 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0cb04f.8be61036.1c76e2.004f.GAE@google.com>
-Subject: [syzbot] [block?] WARNING in scsi_device_dev_release
-From: syzbot <syzbot+01c4f5314d8c18f22177@syzkaller.appspotmail.com>
-To: James.Bottomley@HansenPartnership.com, hare@suse.de, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-scsi@vger.kernel.org, martin.petersen@oracle.com, ming.lei@redhat.com, 
-	mkp@kernel.org, sumanesh.samanta@broadcom.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-239399@kernel.org>
 
-Hello,
-
-syzbot found the following issue on:
-
-HEAD commit:    822ba3a89c78 Merge tag 'arm64-fixes' of git://git.kernel.o..
-git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=12310903580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=284ed4d28353a6ff
-dashboard link: https://syzkaller.appspot.com/bug?extid=01c4f5314d8c18f22177
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14622dbd580000
-
-The issue was bisected by AI to:
-
-commit c548e62bcf6adc7066ff201e9ecc88e536dd8890
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Fri Jan 22 02:33:08 2021 +0000
-
-    scsi: sbitmap: Move allocation hint into sbitmap
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=d8329c3a-1a26-41d0-9dab-58428a8b6e0b
-
-AI-generated root cause summary:
-In sbitmap_init_node() (lib/sbitmap.c), when kvzalloc_node() fails to allocate
-sb->map after init_alloc_hint() has already succeeded, the error path calls
-free_percpu(sb->alloc_hint) without resetting sb->alloc_hint to NULL. During
-SCSI device allocation failure cleanup in scsi_alloc_sdev(),
-__scsi_remove_device() drops the device reference and triggers
-scsi_device_dev_release(), which unconditionally calls
-sbitmap_free(&sdev->budget_map). Because sb->alloc_hint still holds the dangling
-per-CPU pointer (and sbitmap_free() in include/linux/sbitmap.h also does not
-clear sb->alloc_hint), free_percpu() is invoked a second time on the
-already-freed per-CPU allocation, triggering the WARN_ON_ONCE(1) in mm/percpu.c.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=01c4f5314d8c18f22177
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+01c4f5314d8c18f22177@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: c548e62bcf6a ("scsi: sbitmap: Move allocation hint into sbitmap")
-
-Node 1 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
-Node 1 hugepages_total=2 hugepages_free=2 hugepages_surp=0 hugepages_size=2048kB
-46836 total pagecache pages
-0 pages in swap cache
-Free swap  = 124996kB
-Total swap = 124996kB
-2097051 pages RAM
-0 pages HighMem/MovableOnly
-438546 pages reserved
-0 pages cma reserved
-------------[ cut here ]------------
-1
-WARNING: mm/percpu.c:2262 at free_percpu mm/percpu.c:2262 [inline], CPU#1: syz-executor419/6020
-WARNING: mm/percpu.c:2262 at free_percpu+0x7cd/0x1510 mm/percpu.c:2239, CPU#1: syz-executor419/6020
-Modules linked in:
-CPU: 1 UID: 0 PID: 6020 Comm: syz-executor419 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-RIP: 0010:free_percpu mm/percpu.c:2262 [inline]
-RIP: 0010:free_percpu+0x7cd/0x1510 mm/percpu.c:2239
-Code: 49 29 c7 4d 01 ef 4c 39 fd 0f 82 12 fa ff ff e9 00 f9 ff ff e8 54 b6 a9 ff 48 8b 34 24 48 c7 c7 40 19 1a 90 e8 d4 6d 91 09 90 <0f> 0b 90 e9 46 ff ff ff e8 36 b6 a9 ff 48 3b 1d bf fe 2a 0c 0f 84
-RSP: 0018:ffffc9000398f540 EFLAGS: 00010286
-RAX: 8000000000000001 RBX: ffff888020e85c00 RCX: 0000000000000000
-RDX: 0000000000000004 RSI: ffffffff8e62e6c9 RDI: 0000000000000001
-RBP: 0000000000025cf0 R08: 0000000000000001 R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000000 R12: 0000607edd7c8cf0
-R13: 0000000000000000 R14: ffff888020e85c80 R15: 0000000000025cf0
-FS:  000055557344d400(0000) GS:ffff88812255d000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f2957eab708 CR3: 000000005a68c000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- sbitmap_free include/linux/sbitmap.h:187 [inline]
- scsi_device_dev_release+0x5fc/0x12b0 drivers/scsi/scsi_sysfs.c:482
- device_release+0xd2/0x270 drivers/base/core.c:2640
- kobject_cleanup lib/kobject.c:689 [inline]
- kobject_release lib/kobject.c:720 [inline]
- kref_put include/linux/kref.h:65 [inline]
- kobject_put+0x1f7/0x640 lib/kobject.c:737
- put_device+0x1f/0x30 drivers/base/core.c:3886
- __scsi_remove_device+0x2a3/0x430 drivers/scsi/scsi_sysfs.c:1527
- scsi_alloc_sdev+0xc2a/0xe90 drivers/scsi/scsi_scan.c:384
- scsi_probe_and_add_lun+0x555/0xd30 drivers/scsi/scsi_scan.c:1227
- __scsi_scan_target+0x1a3/0x4b0 drivers/scsi/scsi_scan.c:1803
- scsi_scan_channel+0x1b6/0x1e0 drivers/scsi/scsi_scan.c:1897
- scsi_scan_host_selected+0x307/0x3f0 drivers/scsi/scsi_scan.c:1922
- scsi_scan drivers/scsi/scsi_sysfs.c:151 [inline]
- store_scan+0x435/0x480 drivers/scsi/scsi_sysfs.c:191
- dev_attr_store+0x58/0x80 drivers/base/core.c:2509
- sysfs_kf_write+0xf2/0x150 fs/sysfs/file.c:145
- kernfs_fop_write_iter+0x3e0/0x5f0 fs/kernfs/file.c:345
- new_sync_write fs/read_write.c:575 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:667
- ksys_pwrite64+0x113/0x230 fs/read_write.c:774
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fef31abed37
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffe60061720 EFLAGS: 00000202 ORIG_RAX: 0000000000000012
-RAX: ffffffffffffffda RBX: 000055557344d400 RCX: 00007fef31abed37
-RDX: 0000000000000005 RSI: 00007fef31af40c8 RDI: 0000000000000006
-RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffe60061820
-R13: 0000000000000002 R14: 0000000000000004 R15: 000055557344d3d8
- </TASK>
+On Sun, Nov 29, 2026 at 07:46:16AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] blk-mq: missing kexec shutdown exemption in
+>   blk_mq_hctx_can_offline_hk_cpu()
+> - [Medium] blk-mq: blk_mq_hctx_notify_online() activates hctx without
+>   online hk CPU
+> --
+> 
+> commit b727ebd4323e3c57fb0bd576c67e6c3d028b7b3e
+> Author: Daniel Wagner <wagi@kernel.org>
+> 
+> blk-mq: prevent offlining hk CPUs with associated online isolated CPUs
+> 
+> This commit adds blk_mq_hctx_can_offline_hk_cpu() to prevent offlining
+> the last online housekeeping CPU mapped to an hctx while any isolated CPU
+> mapped to that hctx remains online.
+> 
+> > diff --git a/block/blk-mq.c b/block/blk-mq.c
+> > index d9ab295be4d92..94a5ef154e5ab 100644
+> > --- a/block/blk-mq.c
+> > +++ b/block/blk-mq.c
+> > @@ -3718,6 +3718,76 @@ static bool blk_mq_hctx_has_requests(struct blk_mq_hw_ctx *hctx)
+> >  	return data.has_rq;
+> >  }
+> >  
+> > +/**
+> > + * blk_mq_hctx_can_offline_hk_cpu - Check if a housekeeping CPU may go offline
+> > + * @hctx:	Hardware queue context being evaluated
+> > + * @this_cpu:	CPU going offline
+> > + *
+> > + * Prevent offlining the last online housekeeping CPU mapped to @hctx while
+> > + * any isolated CPU mapped to @hctx remains online, avoiding stranded I/O
+> > + * submissions. System suspend and hibernation are exempted via
+> > + * cpuhp_tasks_frozen.
+> > + *
+> > + * Return: true if @this_cpu may go offline, false otherwise.
+> > + */
+> > +static bool blk_mq_hctx_can_offline_hk_cpu(struct blk_mq_hw_ctx *hctx,
+> > +					   unsigned int this_cpu)
+> > +{
+> > +	const struct cpumask *hk_mask = housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
+> > +	int cpu, fallback_isolated_cpu = -1;
+> > +
+> > +	/*
+> > +	 * During system suspend or hibernation, tasks are frozen and all
+> > +	 * CPUs are being taken offline. Allow offlining to proceed so
+> > +	 * suspend is not aborted.
+> > +	 */
+> > +	if (cpuhp_tasks_frozen)
+> > +		return true;
+> 
+> [Severity: High]
+> Can this trigger BUG_ON(num_online_cpus() > 1) in
+> smp_shutdown_nonboot_cpus() during a kexec reboot?
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Good find.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Unlike suspend and hibernation, smp_shutdown_nonboot_cpus() during kexec or
+system shutdown offlines non-boot CPUs in ascending CPU ID order with
+cpuhp_tasks_frozen == false after system_state has transitioned past
+SYSTEM_RUNNING.
+I will extend the check in blk_mq_hctx_can_offline_hk_cpu() to:
+  
+        if (cpuhp_tasks_frozen || system_state > SYSTEM_RUNNING)
+            return true;
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+> [Severity: Medium]
+> Can an hctx still end up active with an online isolated CPU and no online
+> housekeeping CPU if the isolated CPU is offlined first, the housekeeping
+> CPU is offlined next, and the isolated CPU is then brought back online?
+> 
+> Once all isolated CPUs mapped to an hctx are offline,
+> blk_mq_hctx_can_offline_hk_cpu() allows the last housekeeping CPU to go
+> offline, setting BLK_MQ_S_INACTIVE and shutting down the hctx's managed
+> IRQ.  When an isolated CPU mapped to that hctx is brought back online
+> before any housekeeping CPU, blk_mq_hctx_notify_online() clears
+> BLK_MQ_S_INACTIVE without checking whether a housekeeping CPU is online:
+> 
+> block/blk-mq.c:blk_mq_hctx_notify_online() {
+>     ...
+> 	if (blk_mq_cpu_mapped_to_hctx(cpu, hctx))
+> 		clear_bit(BLK_MQ_S_INACTIVE, &hctx->state);
+> 	return 0;
+> }
+> 
+> Because the isolated CPU is excluded from the managed IRQ affinity mask
+> and hctx->cpumask, the hctx becomes active for I/O from the isolated CPU
+> with its managed IRQ still shut down and no online housekeeping CPU to
+> run its block kworkers, causing I/O stalls.
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+I see. When isolcpus=managed_irq is enabled, an inactive hctx whose
+housekeeping CPUs are all offline still has its managed IRQ in
+IRQD_MANAGED_SHUTDOWN until a housekeeping CPU mapped to that hctx comes
+online.
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+I will update blk_mq_hctx_notify_online() to only clear BLK_MQ_S_INACTIVE
+when the CPU coming online is a housekeeping CPU in the next iteration.
 
-If you want to undo deduplication, reply with:
-#syz undup
+
+-- 
+Aaron Tomlin
