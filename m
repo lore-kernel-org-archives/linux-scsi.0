@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001086;
-	b=N8WtpBQOOsFijD1AMlpUwraGJCXblcFxRwoF25B4qOXwnEJ9pD9ZAYb4J4riLMQoVAXk
-	 oe0Iwc3NKlR6377gyQmNdEWYKMf4sZf7OWCZ+FPtbYzXr6TYaSNzDPTgGvyPt7+eKv1iy
-	 Hysx5ZlHVsGFTVMU1seD/gMEP3gCYJBZyt/DLcnTjcH6iz9M7c7JO/cjaEnABagZvB+xA
-	 L1hglGqKTPpOm7IuRGFIipEZAx1BwsWm9WWTm8Wq+tVtiqc1h9Vx31vqhPqxcvBWpg3wr
-	 2fbaOJ0KMlEq2t/pC4lqodH8JftXZKd7T6GkVL3nq/KrP5QBTjFO6pDIfu2mI0JYFew==
+	t=1796002927;
+	b=hyl6XPGlOGGay7IS3gSaX8M7ifB+U5PT5B2qpTCapE8d9QxQaqpoDJDzFwuuYnmjefWJ
+	 eOTSUaVjPpymvkywRcGpzX35bDFeffZILVv+wPgiTkV2nELwaDe6cFh5jgqF/AvSL4JIC
+	 K2N8SU+VOJiVYyrn/MnicHNSfxbOHAu6+HQvmxZpJNuLdMZNtbGn2nBZwUXKHQbzl9rni
+	 HdXgzsNu62va61xevNh6c8wYHdftD6GIrencwL4+0wElEq+ZxFGXOMj6+pQSVTkMe5ITi
+	 9r0m8T6PVwc/kjeNYAPtHnCViL+PXmlgoMHct9G/oyclUdej2Eo4jcdbgKJ3ftLaJLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002927;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5FXtJ7jQGQD/QHBeF5GOMk0yAfHR9fsyQefDXq48ACI=;
-	b=W+pLtsTxoy/1dQz8zgaMPoDY2aHfC/RZNSzC5JS7HHdtKyUSUs7jil2cwyn2kKJvSvV2
-	 obt4nIEwG/tdk9TFRj3AvmyBVqp5xZIAnaJjmu+l0YBtRDXauiFfgs8t3ONfxRQ/4nCt4
-	 cp91FTnNk12C8aihwDeVruw8KOb9K8vyNcekXmRSwxd+AyfpnBiaZumiaogCd5apEmtQz
-	 p2cZy4vn4XiA8ST65NRWRUNf5CpPgvf9uTFF4E0w5aEPaEEH8EzHo69YEWUbMxkrUQCbP
-	 HDxiprsGHD9dX2sc7hsXfujUhklE/nDiGhq2mwzLpQJiVd/1hpWsripKJhtIEtZjjHA==
+	bh=nARahVlzEGElRM6JwtCCAguzYU7sI0Teg8SmAQIqsKg=;
+	b=1nUeITzBtklkueerEJ/XCvdu5Mq5IyT4ii7r/CjYunHwVFR0yOoCsFQpmhr8WRXX/9EE
+	 aJN6JaTl3aWWrCXep1L+WpKATzanD/r9P/WD3Iz7r7wdA1UmwQAuacIH2w8+efSIulf2V
+	 77NC98Dokr5sl8MgU9NWE6o1iXh4s7pyRe/D6SpxfrmEjHZC3t7CSnn+QyE2QhTHLcDmX
+	 Ueo6OAI9b+koJ59AoKsbN1hjTevJFToLnC1pBmJH7TmRN91x+OZ0yvNBNlADb3us2JPsW
+	 WojWe//Y6sVWJVfVmTm9Gr9rz76rgO3EtwB0IaoM0gbIgt3D5VX/k4H8BxUeKwlM58g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=Ssj4l2GO;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=PUnyff2N;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=U4E422HK;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=3nrY2kDe;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2274F606A31C
-	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 01:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2274F606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD4E606A31C
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 01:42:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD4E606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=Ssj4l2GO;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=PUnyff2N
-DKIM-Signature: a=rsa-sha256; b=Ssj4l2GO+/Es5sxiG+R6D5rWUlNNliKzsuC/Q8M2aPdLu2d1vaPN9nFgKCzE5BSdhJmRbE5nbHH4tyVbksgex2dv/RLTKJ+ompUhvRZpMoDts8jA1fVojOOX7PhMIgujVwwaYyVkQbabZ3XGlrwZEoIZNpWWdQDkWvwtX1NwhgLb2OVgx1KEi28Iym+X43aU/v203jQ7F0msxuxf/MnRKTr/Mv4Pl7QBvnGydpASMqxosql5ivAwhLr16sPOTkPeIirbwhZ+gFjUTm6Nt58dpRE+3nzJk4EVNWLrXeBKi61MUtzoo18jz2KnTeTDQb4a8NIm8aWnDOC5hxtLQAyPVg==; s=purelymail3; d=atomlin.com; v=1; bh=ARJgmlzTZPJjmffxK5VS1DjTWAphn+zm/Pbvikk3Zt4=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=PUnyff2NcOFKVPudNlDxlx3VQ6Bs9+08vfpQTqKwKd0TWmTjVRF6U5fv7sBE1baXs6qarfsh+YE4JtKKpOaJjG50MdxqCWZYEGMmPsgJh1Nqo/mTzmznI+voYEEkneChFWAIDQrmwIw/+qFqB9TQXKc7FDPP5cxE9g/NdOC6HRf6nY2+99JFDAi/mqaT0lecEBQntcHm7Hm2rNlafpHD8+tQpsmAxffYYJX8629iEbQYvKzU5nwdgsTs7w3nNPzC4QcZdrLESx8G5wdvpPaa3Hpxd2OsFNxZe+Bb9G66lFFT29VlRI9BSd9BpCE/NhtDhKYCkNmzpUCnetrSAvgF1A==; s=purelymail3; d=purelymail.com; v=1; bh=ARJgmlzTZPJjmffxK5VS1DjTWAphn+zm/Pbvikk3Zt4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=U4E422HK;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=3nrY2kDe
+DKIM-Signature: a=rsa-sha256; b=U4E422HK7oMDrGj65jK1Qfoo6+PR9wcldnY+4a0c/L508wlkOquz1KYjPyg/31dcnr+l8HpMKvoA/kpSBlWwWgW74OGeu/kI8iOQZkiWweE3OYOF/6QM3QMcR08gyYWjNyrPlv34Wzv8kcT/2ED89UPNoBd14dWaxxy0VkYdm/dpnBjUSQHJbLYzfG6QAKDk7a/5zGVch93uwhDjM60yrkzGE0Tn0L5orUnWQfWld56NIPDjvCNpyhiz0mZYizAv9jpqPKWhvf9QUOgYuBf7u//M0T3RjLiSisncMi8qjvtXNzjIbI4Ye6GLD9yy+MK886H93Yu8p6loA9Qu0Lu0TA==; s=purelymail3; d=atomlin.com; v=1; bh=uekL9HZVKua0vRWu7MufHX+FfyPMO8M7iE+3/0RnhFo=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=3nrY2kDelsJIfZDujuPtfXU+9iupgOpcuRkYYE7NjLsOyuvTPkomeNUlZ4ZmCNqCWnZr/8ZgTF39S8C/IADbpaSrUothdX3KGq//DkfF3mdtQL4Ig38qCiTjeNQku+o5Upz0vPesL3LrlMwU39+slrD+FgZ+B7Yik6GNG0Xg2qz9bouiJLkzn7AsI2D4lsADr9Dg20kcyL2Bq03dUU22RxlOmLYX22rDub8YDuWl0FqgO+tnQl7J6uSupodvPzcEcJ/WfWKXy/crPw3Kl8Nx82PTjZ1eur+R0ABh7nc/WbWh/wTHezsHktLIbLlbpTmdd/bfpJvff7uU43wWcGQZTA==; s=purelymail3; d=purelymail.com; v=1; bh=uekL9HZVKua0vRWu7MufHX+FfyPMO8M7iE+3/0RnhFo=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: linux-scsi@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2060818983;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 690330138;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 01:11:19 +0000 (UTC)
-Date: Sun, 29 Nov 2026 20:11:19 -0500
+          Mon, 30 Nov 2026 01:42:01 +0000 (UTC)
+Date: Sun, 29 Nov 2026 20:42:00 -0500
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-scsi@vger.kernel.org, virtualization@lists.linux.dev, 
 	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH v17 06/10] blk-mq: prevent offlining hk CPUs with
- associated online isolated CPUs
-Message-ID: <muh6xtjxo7vx2kjkdnyzzln4xfhoqcy6pcfh3yucq27quwzkam@5idzubkwcxar>
+Subject: Re: [PATCH v17 08/10] genirq/affinity: Restrict managed IRQ affinity
+ to housekeeping CPUs
+Message-ID: <2ezhujkikpt2osdylkfkot3biaz6lt6topvwh76nbcaadkik4p@xhvgztqca2it>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129072612.257915-1-atomlin@atomlin.com>
- <sashiko-outbox-239399@kernel.org>
+ <20261129072612.257915-3-atomlin@atomlin.com>
+ <sashiko-outbox-239401@kernel.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -65,107 +65,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-239399@kernel.org>
+In-Reply-To: <sashiko-outbox-239401@kernel.org>
 
-On Sun, Nov 29, 2026 at 07:46:16AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] blk-mq: missing kexec shutdown exemption in
->   blk_mq_hctx_can_offline_hk_cpu()
-> - [Medium] blk-mq: blk_mq_hctx_notify_online() activates hctx without
->   online hk CPU
+On Sun, Nov 29, 2026 at 07:48:07AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] genirq/affinity: padding excess vectors with full mask
+>   collapses queues
 > --
 > 
-> commit b727ebd4323e3c57fb0bd576c67e6c3d028b7b3e
-> Author: Daniel Wagner <wagi@kernel.org>
+> commit 7b34278d7bc0891686d6faff17c09feec98bd7c5
+> Author: Aaron Tomlin <atomlin@atomlin.com>
 > 
-> blk-mq: prevent offlining hk CPUs with associated online isolated CPUs
+> genirq/affinity: Restrict managed IRQ affinity to housekeeping CPUs
 > 
-> This commit adds blk_mq_hctx_can_offline_hk_cpu() to prevent offlining
-> the last online housekeeping CPU mapped to an hctx while any isolated CPU
-> mapped to that hctx remains online.
+> This commit restricts managed interrupt affinity masks and vector count
+> calculations to HK_TYPE_MANAGED_IRQ housekeeping CPUs, while clamping the
+> calculated vector count to at least minvec and padding excess vector slots
+> with the housekeeping mask.
 > 
-> > diff --git a/block/blk-mq.c b/block/blk-mq.c
-> > index d9ab295be4d92..94a5ef154e5ab 100644
-> > --- a/block/blk-mq.c
-> > +++ b/block/blk-mq.c
-> > @@ -3718,6 +3718,76 @@ static bool blk_mq_hctx_has_requests(struct blk_mq_hw_ctx *hctx)
-> >  	return data.has_rq;
-> >  }
+> > diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
+> > index 78f2418a89252..a4bbcaafbe366 100644
+> > --- a/kernel/irq/affinity.c
+> > +++ b/kernel/irq/affinity.c
+> [ ... ]
+> > @@ -70,19 +73,29 @@ irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
+> >  	 */
+> >  	for (i = 0, usedvecs = 0; i < affd->nr_sets; i++) {
+> >  		unsigned int nr_masks, this_vecs = affd->set_size[i];
+> > -		struct cpumask *result = group_cpus_evenly(this_vecs, &nr_masks);
+> > +		struct cpumask *result;
+> > +		const struct cpumask *mask;
 > >  
-> > +/**
-> > + * blk_mq_hctx_can_offline_hk_cpu - Check if a housekeeping CPU may go offline
-> > + * @hctx:	Hardware queue context being evaluated
-> > + * @this_cpu:	CPU going offline
-> > + *
-> > + * Prevent offlining the last online housekeeping CPU mapped to @hctx while
-> > + * any isolated CPU mapped to @hctx remains online, avoiding stranded I/O
-> > + * submissions. System suspend and hibernation are exempted via
-> > + * cpuhp_tasks_frozen.
-> > + *
-> > + * Return: true if @this_cpu may go offline, false otherwise.
-> > + */
-> > +static bool blk_mq_hctx_can_offline_hk_cpu(struct blk_mq_hw_ctx *hctx,
-> > +					   unsigned int this_cpu)
-> > +{
-> > +	const struct cpumask *hk_mask = housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-> > +	int cpu, fallback_isolated_cpu = -1;
+> > +		if (hk_enabled)
+> > +			mask = hk_mask;
+> > +		else
+> > +			mask = cpu_possible_mask;
 > > +
-> > +	/*
-> > +	 * During system suspend or hibernation, tasks are frozen and all
-> > +	 * CPUs are being taken offline. Allow offlining to proceed so
-> > +	 * suspend is not aborted.
-> > +	 */
-> > +	if (cpuhp_tasks_frozen)
-> > +		return true;
+> > +		result = group_mask_cpus_evenly(this_vecs, mask,
+> > +						&nr_masks);
+> >  		if (!result) {
+> >  			kfree(masks);
+> >  			return NULL;
+> >  		}
+> > -
+> > -		for (int j = 0; j < nr_masks; j++)
+> > +		for (j = 0; j < nr_masks; j++)
+> >  			cpumask_copy(&masks[curvec + j].mask, &result[j]);
+> > +		for (j = nr_masks; j < this_vecs; j++)
+> > +			cpumask_copy(&masks[curvec + j].mask, mask);
+> > +
+> >  		kfree(result);
+> >  
+> > -		curvec += nr_masks;
+> > -		usedvecs += nr_masks;
+> > +		curvec += this_vecs;
+> > +		usedvecs += this_vecs;
+> >  	}
 > 
 > [Severity: High]
-> Can this trigger BUG_ON(num_online_cpus() > 1) in
-> smp_shutdown_nonboot_cpus() during a kexec reboot?
-
-
-Good find.
-
-Unlike suspend and hibernation, smp_shutdown_nonboot_cpus() during kexec or
-system shutdown offlines non-boot CPUs in ascending CPU ID order with
-cpuhp_tasks_frozen == false after system_state has transitioned past
-SYSTEM_RUNNING.
-I will extend the check in blk_mq_hctx_can_offline_hk_cpu() to:
-  
-        if (cpuhp_tasks_frozen || system_state > SYSTEM_RUNNING)
-            return true;
-
-> [Severity: Medium]
-> Can an hctx still end up active with an online isolated CPU and no online
-> housekeeping CPU if the isolated CPU is offlined first, the housekeeping
-> CPU is offlined next, and the isolated CPU is then brought back online?
+> When this_vecs exceeds nr_masks, does copying the full mask into the
+> trailing vector slots collapse all CPUs onto the last hardware queue in
+> blk_mq_map_hw_queues()?
 > 
-> Once all isolated CPUs mapped to an hctx are offline,
-> blk_mq_hctx_can_offline_hk_cpu() allows the last housekeeping CPU to go
-> offline, setting BLK_MQ_S_INACTIVE and shutting down the hctx's managed
-> IRQ.  When an isolated CPU mapped to that hctx is brought back online
-> before any housekeeping CPU, blk_mq_hctx_notify_online() clears
-> BLK_MQ_S_INACTIVE without checking whether a housekeeping CPU is online:
+> This happens under isolcpus=managed_irq whenever a set requests more
+> vectors than the number of housekeeping CPUs, such as via a driver
+> affd->calc_sets callback (e.g. nvme_calc_irq_sets()) or via the new
+> max(minvec, ...) floor in irq_calc_affinity_vectors().
+> group_mask_cpus_evenly() returns nr_masks equal to the housekeeping CPU
+> count, and the second loop assigns the full housekeeping mask to every
+> remaining vector j >= nr_masks.
 > 
-> block/blk-mq.c:blk_mq_hctx_notify_online() {
+> In blk_mq_map_hw_queues(), each queue maps its affinity mask in order:
+> 
+> block/blk-mq-cpumap.c:blk_mq_map_hw_queues() {
 >     ...
-> 	if (blk_mq_cpu_mapped_to_hctx(cpu, hctx))
-> 		clear_bit(BLK_MQ_S_INACTIVE, &hctx->state);
-> 	return 0;
+> 	for (queue = 0; queue < qmap->nr_queues; queue++) {
+> 		...
+> 		for_each_cpu_and(cpu, affinity_mask, constraint) {
+> 			qmap->mq_map[cpu] = qmap->queue_offset + queue;
+> 			cpumask_set_cpu(cpu, mask);
+> 		}
+> 	}
+>     ...
 > }
 > 
-> Because the isolated CPU is excluded from the managed IRQ affinity mask
-> and hctx->cpumask, the hctx becomes active for I/O from the isolated CPU
-> with its managed IRQ still shut down and no online housekeeping CPU to
-> run its block kworkers, causing I/O stalls.
+> Because the padded vectors cover every housekeeping CPU, the final vector
+> (this_vecs - 1) overwrites qmap->mq_map[cpu] for all housekeeping CPUs
+> (and subsequently all isolated CPUs), leaving queues 0 .. this_vecs - 2
+> unused.  In addition, on architectures using the generic IRQ matrix
+> allocator, irq_matrix_reserve_managed() reserves a vector slot on every
+> CPU in the mask, so each excess vector consumes a vector on all
+> housekeeping CPUs instead of one group.
+> 
+> Wrapping the excess slots across the grouped masks (&result[j % nr_masks])
+> would keep each excess vector scoped to a single group.
 
-I see. When isolcpus=managed_irq is enabled, an inactive hctx whose
-housekeeping CPUs are all offline still has its managed IRQ in
-IRQD_MANAGED_SHUTDOWN until a housekeeping CPU mapped to that hctx comes
-online.
+Acknowledged.
 
-I will update blk_mq_hctx_notify_online() to only clear BLK_MQ_S_INACTIVE
-when the CPU coming online is a housekeeping CPU in the next iteration.
+Instead of padding excess vector slots (j >= nr_masks) with the full
+housekeeping mask, we will wrap them across the generated housekeeping
+masks:
+
+        for (j = 0; j < this_vecs; j++)
+            cpumask_copy(&masks[curvec + j].mask, &result[j % nr_masks]);
+
+This keeps each excess vector scoped to a single housekeeping group,
+prevents trailing vectors from overwriting every housekeeping CPU's queue
+mapping in blk_mq_map_hw_queues() and avoids reserving a matrix slot on
+every housekeeping CPU for each padded vector.
 
 
 -- 
