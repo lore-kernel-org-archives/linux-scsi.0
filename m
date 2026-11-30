@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023575;
-	b=5Bam6Xz1z70hsUqZN/zOLKNtT3THHlwZuWh5yYSeYsOELxXBlzpm+uJYXaTSRHy2PIkQ
-	 jDkyEya2ZfBCTDnA0IV8mak4ylrg/+HAewiyVAkweUbjFhzdvEGwgVhW5tIxVBxC3MteT
-	 my4EE8AFMC66z2/7rM3nAPxL6BiTFatWNjk5nCSa+nnoDDk5I0nx0Ye9fZunh3ENsD/vS
-	 ApP8Vg/aMgfWwMRZLaCc3cdJ7a8sQqGcIQ3Xxby07nB2K41MHsqhyj1Vj3eo9AN/Xew41
-	 jlK3czTTgs4lpER/U2qS3ZR88Bhzf6+3S0K02w63zTQoWRiL1wQU5An1+niK2NXuN7Q==
+	t=1796024078;
+	b=t1mXbyNpRYs2tIIqv1RN/zqDeK8Qbz12yGNjNz4yT58Gy5ezSd4AN+s+HdaVzPURl2Ni
+	 K1VAoayuZhBiel7ZVITpvju8Y8gh4ElHUiLsptSkQ1lcxegQV1couDvoRGRxK+v0t+e+d
+	 hRjQVdY/O+tdJsHjwIqnik/0yjado5kU0OH6hiN3VsglDzfcgN8osi2CwwZ69wUS3SZlf
+	 Y+lzThzvKPJ/HizRhQKcq4euQYqJbNRoB/Xm3k9xdXoq4q/08HrQKSB9HTWx5Q6XeySnW
+	 m2ZrUi7l3aNbhnzNZIZNBkDeUUGsXikCHHyewvokq3shssrTd8c/j/xi2uJVrPhiidQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023575;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CGox8lGCN5lg7rcFolp/tqo0FzX7gnRTBbG1L9ZmQE8=;
-	b=cKM0rcsAbb57iSdcNUZrfDWfvuBRD/owo30GEACbSDZ4IqP52dpJNmsxBdX1yjKDYAJY
-	 sh+QktST8z8gyApchAEz/dlRdGbTP3gEk6Pm6WbavbNd8BomcP4qy43lCcFw3MIfuwrcM
-	 +SBkhd4joKg9BfNf5CaFPiH55Kg/g7LBEswEjZq2DPVMGDJRhOxHeMsKyv1ofcAn74D4p
-	 Jw+I3S6ofepBI2JcL/pnbCuQIytdrLlbuvwVJFACPeJLlq0ev3poucH6xcu21bcICqC6s
-	 EWMDw68oN3Qz85WAUuhkItMi1bd0YtwFGqsV7CSKWQUWy+OU9qPVBybjXu5FMTYsSpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024078;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=OayHqxfpl1ENHJaYgcff+3vE3sWao36/sOvZ+OzFoVE=;
+	b=HTb5JgvjeNuFnETUd/Uf/9hU59kuEQUOSuspz4+bd83gFcuptyENiFEmq4z7EV8VidW4
+	 7WcHneVNpIPZHRTvwIYtknKrPpMcQq66ydpBkdxpSke7YuqsqhagIKMzBudlzA1VyjcRP
+	 9pc6MIgGgDwYkC78CSK3bjGrF5q6IEgnPTq93smZapu6E9m+cGVkqABLx8NTfFtkg1gkM
+	 XmPZZOQbPk7xucGn2TIbylPSX/alqU0iLPBaX/GhUXgrCTmm8k46lPgi6CVyQ3HZzhot7
+	 /6cN9H2FkVsd84HdSlBe8vqoAb7RWHKp0xk+teBpWYvVTLGYBjKfpcfjIZLkuKELhfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NafF27vI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Kz1Qp6DY;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA501606A31C;
-	Mon, 30 Nov 2026 07:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9137606A31C
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 07:34:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9137606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NafF27vI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA101F00898;
-	Mon, 30 Nov 2026 07:26:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796023575;
-	bh=CGox8lGCN5lg7rcFolp/tqo0FzX7gnRTBbG1L9ZmQE8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NafF27vISsuku85qtxmosE3SesSTaWLqZ6xhNSOuUUDtGiVTXg69/h+BECffWpEYz
-	 1TygfatMuzBGSxuUR3rTZ7gcdfYmy9P7JDYoE8zZ8+66Cl+e2zkw2RuriN5CYurbCK
-	 9TPF1BdWErxJo/HGrU3Ya6fOJKWVaJ++DCr86f06RMJjpGgZhtb3FHG6rF5yGflGDk
-	 t6pnY2kBfjcloElhZcSIusdFiFiTexCx3BYUZ8kUsujxHNIVWUchT9UmR6C2KLrtqe
-	 huUYPqWKGjhDe5+/PJ0xV7linoAH76UgjDZDVzhLB0hrIZNJKsuAbNG/XNyfnajB7s
-	 g3Pum8be8CLCQ==
-Message-ID: <sashiko-outbox-240586@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 2/2] zfcp: Use DMA streaming API to map I/O
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "M Nikhil" <nikh1092@linux.ibm.com>, linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org
-Cc: "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261130065416.64595-3-nikh1092@linux.ibm.com>
-References: <20261130065416.64595-1-nikh1092@linux.ibm.com>
- <20261130065416.64595-3-nikh1092@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 07:26:14 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Kz1Qp6DY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796024076;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OayHqxfpl1ENHJaYgcff+3vE3sWao36/sOvZ+OzFoVE=;
+	b=Kz1Qp6DYw/n4yjhHGn0IztBeCDT1FjOKoNDouuGQJe2GJT+b56KyYFoKfSQPxLB6vTnQ3C
+	T5Yzy5ZBF+Z7tm3JmfCP5h0hg8FSV2swRuQmblRHWKcDVOsvbo/Se8Fk6cI7ndgVRkuqev
+	BGnHQOtLvzQYKMylA9ro32uihPOFIg8=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-624-4E-_uC2VNc2i3BRaD7VEeg-1; Mon,
+ 30 Nov 2026 07:34:21 +0000
+X-MC-Unique: 4E-_uC2VNc2i3BRaD7VEeg-1
+X-Mimecast-MFC-AGG-ID: 4E-_uC2VNc2i3BRaD7VEeg_1796024060
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8FEA31800495;
+	Mon, 30 Nov 2026 07:34:19 +0000 (UTC)
+Received: from snishika-thinkpadp16vgen1.tokyo.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D9CAA1956042;
+	Mon, 30 Nov 2026 07:34:16 +0000 (UTC)
+From: Seiji Nishikawa <snishika@redhat.com>
+To: Justin Tee <justin.tee@broadcom.com>,
+	Paul Ely <paul.ely@broadcom.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Seiji Nishikawa <snishika@redhat.com>
+Subject: [PATCH] scsi: lpfc: Put Fabric Controller ndlp initial kref only in UNUSED state
+Date: Mon, 30 Nov 2026 16:34:09 +0900
+Message-ID: <20261130073409.232816-1-snishika@redhat.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,383 +77,84 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] scsi: zfcp: race between req_list removal and scsi_cmnd DMA
-  unmap
-- [High] scsi: zfcp: premature DMA unmap and UAF on adapter shutdown in
-  SCSI EH
-- [High] scsi: zfcp: UAF and DMA leak in
-  zfcp_scsi_eh_host_reset_handler()
-- [Medium] scsi: zfcp: data race on req->status between abort and
-  request completion
-- [Medium] scsi: zfcp: stale handle filter in zfcp_scsi_forget_cmnd()
-  skips DMA unmap
---
+lpfc_dev_loss_tmo_callbk() crashes with a NULL pointer dereference on
+the Fabric Controller ndlp (DID xfffffd) when dev_loss_tmo expires 30
+seconds after a link down. The ndlp was already freed right after the
+link down:
 
-commit 333147fc69f308b7d567f51ba5732bec1331a0de
-Author: M Nikhil <nikh1092@linux.ibm.com>
+0279 lpfc_nlp_release: ndlp: xXXXXXXXXXXXXXXXX did fffffd refcnt:0 rpi:3
+**** lpfc_rport_invalid: Null vport on ndlp xXXXXXXXXXXXXXXXX, DID xfffffd rport xXXXXXXXXXXXXXXXX SID xffffffff
+BUG: kernel NULL pointer dereference, address: 0000000000000000
+...
+RIP: 0010:lpfc_dev_loss_tmo_callbk+0x54/0x5c0 [lpfc]
 
-zfcp: Use DMA streaming API to map I/O
+The ndlp is freed early because it has one reference less than it
+should before the link goes down. On a port that does not crash, the
+Fabric Controller ndlp has nlp_flag x80000000 and refcnt 3 at rport
+unregister:
 
-This commit converts zfcp I/O buffer mappings (QTCB, SRB, CT/ELS, and SCSI
-I/O) to use the DMA streaming API via dma_map_sgtable() and
-dma_unmap_sgtable(), and coordinates SCSI command DMA unmapping across
-completion and SCSI error handling paths.
+0211 DSM in event xc on NPort xfffffd in state 6 rpi x3 Data: x80000000 x5
+3184 rport unregister xfffffd, rport xXXXXXXXXXXXXXXXX xptflg x2 refcnt 3
 
-> diff --git a/drivers/s390/scsi/zfcp_scsi.c b/drivers/s390/scsi/zfcp_scsi.c
-> index ea4b968352f4d..9f57176986d18 100644
-> --- a/drivers/s390/scsi/zfcp_scsi.c
-> +++ b/drivers/s390/scsi/zfcp_scsi.c
-> @@ -163,6 +163,59 @@ static int zfcp_scsi_sdev_init(struct scsi_device *s=
-dev)
->  	return 0;
->  }
-> =20
-> +/**
-> + * zfcp_scsi_unmap_cmnd() - Unmap the DMA mappings of a SCSI command.
-> + * @adapter: Adapter whose device the command was mapped for.
-> + * @scpnt: SCSI command whose data and protection SG tables are unmapped.
-> + *
-> + * Caller must guarantee that the hardware no longer uses the buffers and
-> + * that nobody else unmaps the same command, otherwise the SG tables wou=
-ld
-> + * be unmapped twice.
-> + */
-> +void zfcp_scsi_unmap_cmnd(struct zfcp_adapter *adapter,
-> +			  struct scsi_cmnd *scpnt)
-> +{
-> +	if ((scsi_get_prot_op(scpnt) !=3D SCSI_PROT_NORMAL) &&
-> +	    scsi_prot_sg_count(scpnt))
-> +		zfcp_fsf_req_unmap_sg(&adapter->ccw_device->dev,
-> +				      &scpnt->prot_sdb->table,
-> +				      scpnt->sc_data_direction);
-> +
-> +	zfcp_fsf_req_unmap_sg(&adapter->ccw_device->dev,
-> +			      &scpnt->sdb.table,
-> +			      scpnt->sc_data_direction);
-> +}
-> +
-> +/**
-> + * zfcp_scsi_abort_unmap() - Unmap a command from the abort handler.
-> + * @adapter: Adapter the aborted command was sent on.
-> + * @scpnt: The command whose hardware use is known to be over.
-> + * @old_reqid: Request ID of the original FCP command, taken at handler =
-entry.
-> + *
-> + * Under abort_lock, unmap @scpnt and mark old_req
-> + * ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED, so that its completion, its dismiss=
-al
-> + * by ERP and zfcp_scsi_forget_cmnds() skip @scpnt.  If old_req is no lo=
-nger
-> + * on the request list, it was completed by the hardware or dismissed by=
- ERP.
-> + * Because ZFCP_STATUS_FSFREQ_SCSI_EH_OWNED was set at handler entry, th=
-at
-> + * path has unmapped @scpnt (or is about to) without touching anything e=
-lse,
-> + * so there is nothing left to do here.
-> + */
-> +static void zfcp_scsi_abort_unmap(struct zfcp_adapter *adapter,
-> +				  struct scsi_cmnd *scpnt, u64 old_reqid)
-> +{
-> +	struct zfcp_fsf_req *old_req;
-> +	unsigned long flags;
-> +
-> +	write_lock_irqsave(&adapter->abort_lock, flags);
-> +	old_req =3D zfcp_reqlist_find(adapter->req_list, old_reqid);
-> +	if (old_req &&
-> +	    !(old_req->status & ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED)) {
-> +		zfcp_scsi_unmap_cmnd(adapter, scpnt);
-> +		old_req->status |=3D ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED;
-> +	}
-> +	write_unlock_irqrestore(&adapter->abort_lock, flags);
-> +}
+On the port that crashes, it has nlp_flag x80010000 and refcnt 2. Bit
+x10000 is NLP_DROPPED, which means the initial reference was put:
 
-[Severity: High]
-Can zfcp_scsi_eh_abort_handler() or zfcp_scsi_task_mgmt_function() return
-to scsi_eh while zfcp_fsf_fcp_cmnd_handler() is still about to dereference
-and unmap scpnt?
+0211 DSM in event xc on NPort xfffffd in state 6 rpi x3 Data: x80010000 x5
+3184 rport unregister xfffffd, rport xXXXXXXXXXXXXXXXX xptflg x2 refcnt 2
 
-Both zfcp_fsf_reqid_check() and zfcp_fsf_req_dismiss_all() remove old_req
-from adapter->req_list without holding adapter->abort_lock before
-zfcp_fsf_req_complete() reaches zfcp_fsf_fcp_cmnd_handler() (and
-zfcp_fsf_req_dismiss_all() splices the entire list into a local
-remove_queue upfront).  If zfcp_scsi_abort_unmap() or
-zfcp_scsi_forget_cmnds() runs in that window, it does not find old_req in
-adapter->req_list and returns to scsi_eh before CPU0 has unmapped scpnt:
+Commit 0b8b15a0b74d ("scsi: lpfc: Modify kref handling for Fabric
+Controller ndlps") added a put of the initial reference of the Fabric
+Controller ndlp in lpfc_cmpl_els_disc_cmd():
 
-CPU0                                  CPU1
-zfcp_fsf_reqid_check()
-  old_req =3D zfcp_reqlist_find_rm(...)
-  zfcp_fsf_req_complete(old_req)
-                                      zfcp_scsi_eh_abort_handler(scpnt)
-                                        ...
-                                        zfcp_scsi_abort_unmap(...)
-                                          write_lock(&adapter->abort_lock)
-                                          zfcp_reqlist_find(...) -> NULL
-                                          write_unlock(&adapter->abort_lock)
-                                        return SUCCESS
-                                      scsi_finish_command(scpnt)
-                                        scsi_free_sgtables(scpnt)
-    zfcp_fsf_fcp_cmnd_handler(old_req)
-      read_lock(&adapter->abort_lock)
-      zfcp_scsi_unmap_cmnd(..., scpnt)  <-- use-after-free
+        if ((cmd == ELS_CMD_SCR || cmd == ELS_CMD_RDF) &&
+            !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
+            !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
+                lpfc_nlp_put(ndlp);
 
-Once the EH callback returns, scsi_eh can free scpnt's SG tables via
-scsi_finish_command(), requeue scpnt, or zero scpnt->sdb in
-scsi_eh_prep_cmnd() for a TEST UNIT READY (which makes CPU0's later
-zfcp_fsf_req_unmap_sg() see sgt->nents =3D=3D 0 and leak the DMA mapping).
+Its commit message says this is for an ndlp that remains in UNUSED
+state, but the code does not check the ndlp state. It runs when an ELS
+discovery cmd completes with an error and SCSI_XPT_REGD is not set. But
+SCSI_XPT_REGD is not set while the REG_LOGIN issued by
+lpfc_reg_fab_ctrl_node() has not finished. If the ELS discovery cmd
+fails during that time, the initial reference is put on an ndlp that is
+in use.
 
-> @@ -179,12 +232,28 @@ static int zfcp_scsi_eh_abort_handler(struct scsi_c=
-mnd *scpnt)
->  	write_lock_irqsave(&adapter->abort_lock, flags);
-> =20
->  	old_req =3D zfcp_reqlist_find(adapter->req_list, old_reqid);
-> -	if (!old_req) {
-> +	if (!old_req ||
-> +	    (old_req->status & (ZFCP_STATUS_FSFREQ_SCSI_EH_OWNED |
-> +				ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED))) {
->  		write_unlock_irqrestore(&adapter->abort_lock, flags);
->  		zfcp_dbf_scsi_abort("abrt_or", scpnt, NULL);
->  		return FAILED; /* completion could be in progress */
->  	}
-> -	old_req->data =3D NULL;
-> +
-> +	/*
-> +	 * Hand scpnt over to scsi_eh: the SCSI_EH_OWNED flag makes the
-> +	 * completion handler stop at the DMA unmap and never touch scpnt
-> +	 * otherwise.  The unmap is deferred until the hardware has stopped
-> +	 * using the buffers, so that dma_unmap_sgtable() is never called
-> +	 * while the FCP channel may still be writing into the pages.
-> +	 *
-> +	 * The flag stays set on all return paths, as scsi_eh may finish or
-> +	 * requeue scpnt at any time later, including after device, target or
-> +	 * host reset.  Whoever sees the hardware done with the buffers first
-> +	 * unmaps exactly once: this handler (zfcp_scsi_abort_unmap()),
-> +	 * zfcp_scsi_forget_cmnds() or the completion/dismissal of old_req.
-> +	 */
-> +	old_req->status |=3D ZFCP_STATUS_FSFREQ_SCSI_EH_OWNED;
+This is not the problem fixed by commit 8dbdaf88f4b9 ("scsi: lpfc:
+Update correct ndlp refcnt when rejecting an unsolicited PLOGI"). The
+crash happens with and without that commit.
 
-[Severity: Medium]
-Can non-atomic updates to old_req->status race between the abort paths and
-request completion or dismissal?
+Put the initial reference only when the ndlp is in UNUSED state.
 
-zfcp_reqlist_find() releases req_list->lock before returning old_req, so
-while zfcp_scsi_eh_abort_handler() or zfcp_scsi_abort_unmap() holds
-adapter->abort_lock, another CPU can remove old_req from req_list and
-modify old_req->status without adapter->abort_lock:
+Fixes: 0b8b15a0b74d ("scsi: lpfc: Modify kref handling for Fabric Controller ndlps")
+Assisted-by: LLM
+Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
+---
+ drivers/scsi/lpfc/lpfc_els.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-CPU0                                  CPU1
-zfcp_scsi_abort_unmap()
-  write_lock(&adapter->abort_lock)
-  old_req =3D zfcp_reqlist_find(...)
-  zfcp_scsi_unmap_cmnd(adapter, scpnt)
-                                      zfcp_fsf_reqid_check()
-                                        old_req =3D zfcp_reqlist_find_rm(..=
-.)
-                                        zfcp_fsf_req_complete(old_req)
-                                          zfcp_fsf_fsfstatus_eval(old_req)
-                                            old_req->status |=3D ..._ERROR
-  old_req->status |=3D ..._SCSI_UNMAPPED
-                                            <-- torn RMW on old_req->status
-  write_unlock(&adapter->abort_lock)
-                                          zfcp_fsf_fcp_cmnd_handler(old_req)
+diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+index 804aa7509b69..b1c0e23e6271 100644
+--- a/drivers/scsi/lpfc/lpfc_els.c
++++ b/drivers/scsi/lpfc/lpfc_els.c
+@@ -3491,10 +3491,12 @@ lpfc_cmpl_els_disc_cmd(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 				 ulp_status, ulp_word4);
+ 
+ 		/* In the case where the ELS cmd completes with an error and
+-		 * the node does not have RPI registered, the node is
+-		 * outstanding and should put its initial reference.
++		 * the node is in UNUSED state and not registered with the
++		 * SCSI transport, the node is not in use, so put its initial
++		 * reference.
+ 		 */
+ 		if ((cmd == ELS_CMD_SCR || cmd == ELS_CMD_RDF) &&
++		    ndlp->nlp_state == NLP_STE_UNUSED_NODE &&
+ 		    !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
+ 		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
+ 			lpfc_nlp_put(ndlp);
+-- 
+2.56.1
 
-zfcp_fsf_req_dismiss_all(), zfcp_fsf_protstatus_eval(), and
-zfcp_fsf_fsfstatus_eval() all perform non-atomic |=3D on req->status before
-zfcp_fsf_fcp_cmnd_handler() takes adapter->abort_lock.  If a torn RMW
-drops ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED or
-ZFCP_STATUS_FSFREQ_SCSI_EH_OWNED, zfcp_fsf_fcp_cmnd_handler() will unmap
-scpnt a second time or call scsi_done() on a command owned by scsi_eh.
-
-> @@ -198,16 +267,34 @@ static int zfcp_scsi_eh_abort_handler(struct scsi_c=
-mnd *scpnt)
->  		zfcp_erp_wait(adapter);
->  		ret =3D fc_block_scsi_eh(scpnt);
->  		if (ret) {
-> +			/*
-> +			 * fast_io_fail_tmo fired.  This may come from a
-> +			 * per-port reopen that closes the port without
-> +			 * shutting QDIO down or dismissing requests, so the
-> +			 * hardware may still use the buffers.  Only unmap if
-> +			 * QDIO is down; otherwise escalate and leave the
-> +			 * unmap to a later completion, dismissal or reset.
-> +			 */
->  			zfcp_dbf_scsi_abort("abrt_bl", scpnt, NULL);
-> -			return ret;
-> +			if (atomic_read(&adapter->status) &
-> +			    ZFCP_STATUS_ADAPTER_QDIOUP)
-> +				return FAILED;
-> +			retval =3D ret; /* FAST_IO_FAIL, QDIO is down */
-> +			goto out_unmap;
->  		}
->  		if (!(atomic_read(&adapter->status) &
->  		      ZFCP_STATUS_COMMON_RUNNING)) {
-> +			/*
-> +			 * Adapter is gone; ERP shut down QDIO and dismissed
-> +			 * all requests before clearing RUNNING.  Safe to
-> +			 * unmap now.
-> +			 */
->  			zfcp_dbf_scsi_abort("abrt_ru", scpnt, NULL);
-> -			return SUCCESS;
-> +			goto out_unmap;
->  		}
->  	}
-
-[Severity: High]
-Can checking ZFCP_STATUS_COMMON_RUNNING and ZFCP_STATUS_ADAPTER_QDIOUP
-here and in zfcp_scsi_task_mgmt_function() unmap buffers while DMA is
-still active, or leave commands mapped when reset returns SUCCESS?
-
-In zfcp_erp_adapter_shutdown() -> zfcp_erp_adapter_reopen(),
-zfcp_erp_adapter_block() clears ZFCP_STATUS_COMMON_RUNNING synchronously
-before enqueueing the ERP action that later closes QDIO and dismisses
-requests on the ERP thread:
-
-drivers/s390/scsi/zfcp_erp.c:_zfcp_erp_adapter_reopen() {
-	zfcp_erp_adapter_block(adapter, clear);
-	if (atomic_read(&adapter->status) & ZFCP_STATUS_COMMON_ERP_FAILED) {
-		zfcp_erp_adapter_failed(adapter, "erareo1");
-		return -EIO;
-	}
-	return zfcp_erp_action_enqueue(ZFCP_ERP_ACTION_REOPEN_ADAPTER,
-				       adapter, NULL, NULL, dbftag, 0);
-}
-
-If zfcp_erp_adapter_shutdown() runs after zfcp_erp_wait() returns (or
-between zfcp_erp_adapter_block() and zfcp_erp_action_enqueue()), the
-!ZFCP_STATUS_COMMON_RUNNING branch in zfcp_scsi_eh_abort_handler() jumps
-to out_unmap and unmaps scpnt while QDIO is still up and the FCP channel
-may still be doing DMA.
-
-In zfcp_scsi_task_mgmt_function(), the matching !ZFCP_STATUS_COMMON_RUNNING
-check returns SUCCESS without checking QDIOUP or calling
-zfcp_scsi_forget_cmnds(), so scsi_eh frees or reuses scpnt while old_req is
-still on adapter->req_list without ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED,
-causing a use-after-free in zfcp_fsf_fcp_cmnd_handler() when old_req is
-later dismissed.
-
-Also, zfcp_qdio_close() clears ZFCP_STATUS_ADAPTER_QDIOUP before calling
-qdio_shutdown(), so the lockless QDIOUP checks on the FAST_IO_FAIL paths
-can observe QDIOUP clear and unmap buffers while qdio_shutdown() is still
-terminating active DMA.
-
-[ ... ]
-
-> @@ -237,11 +338,17 @@ static void zfcp_scsi_forget_cmnd(struct zfcp_fsf_r=
-eq *old_req, void *data)
->  {
->  	struct zfcp_scsi_req_filter *filter =3D
->  		(struct zfcp_scsi_req_filter *)data;
-> +	struct scsi_cmnd *scpnt;
-> =20
-> -	/* already aborted - prevent side-effects - or not a SCSI command */
-> -	if (old_req->data =3D=3D NULL ||
-> +	/*
-> +	 * Already unmapped - prevent side-effects - or not a SCSI I/O command.
-> +	 * Commands owned by scsi_eh (SCSI_EH_OWNED) are still unmapped here,
-> +	 * as the hardware is done with them after a successful reset.
-> +	 */
-> +	if (old_req->status & ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED ||
->  	    zfcp_fsf_req_is_status_read_buffer(old_req) ||
-> -	    old_req->qtcb->header.fsf_command !=3D FSF_QTCB_FCP_CMND)
-> +	    old_req->qtcb->header.fsf_command !=3D FSF_QTCB_FCP_CMND ||
-> +	    old_req->handler =3D=3D zfcp_fsf_fcp_task_mgmt_handler)
->  		return;
-> =20
->  	/* (tmf_scope =3D=3D FCP_TMF_TGT_RESET || tmf_scope =3D=3D FCP_TMF_LUN_=
-RESET) */
-> @@ -252,8 +359,10 @@ static void zfcp_scsi_forget_cmnd(struct zfcp_fsf_re=
-q *old_req, void *data)
->  	    old_req->qtcb->header.lun_handle !=3D filter->lun_handle)
->  		return;
-> =20
-> -	zfcp_dbf_scsi_nullcmnd((struct scsi_cmnd *)old_req->data, old_req);
-> -	old_req->data =3D NULL;
-> +	scpnt =3D old_req->data;
-> +	zfcp_dbf_scsi_nullcmnd(scpnt, old_req);
-> +	zfcp_scsi_unmap_cmnd(old_req->adapter, scpnt);
-> +	old_req->status |=3D ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED;
->  }
-
-[Severity: Medium]
-Can zfcp_scsi_forget_cmnd() miss commands if a port or LUN reopen updated
-port->handle or zfcp_sdev->lun_handle before the TMF ran?
-
-Previously, zfcp_scsi_eh_abort_handler() cleared old_req->data =3D NULL on
-entry even if the abort later failed.  Now, when an abort fails (for
-example with FSF_LUN_BOXED or FSF_PORT_BOXED, which triggers a LUN or port
-reopen), old_req->data still points to scpnt without
-ZFCP_STATUS_FSFREQ_SCSI_UNMAPPED, and zfcp_scsi_task_mgmt_function() waits
-in zfcp_erp_wait() for that reopen to finish before sending the TMF.  A
-port or LUN reopen does not dismiss requests from adapter->req_list, and
-can assign a new port->handle or zfcp_sdev->lun_handle.  Because
-zfcp_scsi_forget_cmnds() filters by the current handles in zsdev while
-old_req->qtcb->header still holds the old handles, zfcp_scsi_forget_cmnd()
-will skip old_req, leaving scpnt mapped when reset returns SUCCESS and
-causing zfcp_fsf_fcp_cmnd_handler() to dereference scpnt after scsi_eh
-has finished or requeued it.  Matching against scpnt->device (and
-sdev_to_zfcp(scpnt->device)->port) instead of the QTCB handles would avoid
-this.
-
-> @@ -305,6 +414,21 @@ static int zfcp_scsi_task_mgmt_function(struct scsi_=
-device *sdev, u8 tm_flags)
->  		ret =3D fc_block_rport(rport);
->  		if (ret) {
->  			zfcp_dbf_scsi_devreset("fiof", sdev, tm_flags, NULL);
-> +			/*
-> +			 * QDIO still up: the FCP channel may still be using
-> +			 * the buffers of outstanding commands.  Do not let
-> +			 * scsi_eh finish them; escalate to host reset instead.
-> +			 */
-> +			if (atomic_read(&adapter->status) &
-> +			    ZFCP_STATUS_ADAPTER_QDIOUP)
-> +				return FAILED;
-> +			/*
-> +			 * QDIO down: the hardware is done with the buffers.
-> +			 * Detach and unmap the commands so that a later
-> +			 * completion or dismissal of their requests cannot
-> +			 * touch a finished scpnt.
-> +			 */
-> +			zfcp_scsi_forget_cmnds(zfcp_sdev, tm_flags);
->  			return ret;
->  		}
-
-[Severity: High]
-When abort and device/target reset return FAILED here because fast_io_fail
-fired while ZFCP_STATUS_ADAPTER_QDIOUP is set, does escalating to
-zfcp_scsi_eh_host_reset_handler() actually shut down QDIO and unmap the
-commands?
-
-On a local link-down event (zfcp_fsf_link_down_info_eval()), zfcp sets
-ZFCP_STATUS_COMMON_ERP_FAILED on adapter->status while leaving
-ZFCP_STATUS_ADAPTER_QDIOUP set and outstanding requests on
-adapter->req_list.  When fast_io_fail_tmo fires and scsi_eh escalates to
-zfcp_scsi_eh_host_reset_handler(), it calls:
-
-drivers/s390/scsi/zfcp_scsi.c:zfcp_scsi_eh_host_reset_handler() {
-	...
-	zfcp_erp_adapter_reopen(adapter, 0, "schrh_1");
-	zfcp_erp_wait(adapter);
-	fc_ret =3D fc_block_scsi_eh(scpnt);
-	if (fc_ret)
-		ret =3D fc_ret;
-	...
-	return ret;
-}
-
-Because zfcp_erp_adapter_reopen() is called with clear =3D 0 while
-ZFCP_STATUS_COMMON_ERP_FAILED is set on adapter->status,
-zfcp_erp_handle_failed() suppresses the adapter reopen, so QDIO is not
-closed and zfcp_fsf_req_dismiss_all() never runs.
-zfcp_scsi_eh_host_reset_handler() then returns FAST_IO_FAIL (or SUCCESS)
-to scsi_eh, which finishes and frees the commands while their DMA mappings
-are still active; when the link later recovers or the adapter shuts down,
-zfcp_fsf_req_dismiss_all() -> zfcp_fsf_fcp_cmnd_handler() dereferences the
-freed scpnt to unmap it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130065416.6459=
-5-1-nikh1092@linux.ibm.com?part=3D2
