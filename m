@@ -1,56 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034928;
-	b=33EiTQzUMwnLQeo2OVIH+efsNJbtWtlmSOmm9dHBRskYLg2LYo2B9vfuitBckD33WOm3
-	 fwfm0FKu9nQVILAtPlp3MRJBoOHaw8IGG8BY9HdzdLxfr8XWec84zQdJo/a/8NpGt9JXB
-	 9kYB7h/YIKPSME2crvzjMV3sNWWfTwNpig0+IeyYkmiAs5bgoa0DKXu75iCIPq1wqvmI5
-	 39xcgzUEXmgyrWKnOV4aZehbHtyGM6TMn6DGVG+Ondh7wXXHnpguYuO5ssELKkLPbWJAA
-	 SWtroB+GSDPA2nXa6gR0gcxhcnY4VVmNpAxpCtmtazRicWmKYLzeBaAE53HA/GlUtDQ==
+	t=1796035054;
+	b=yYFQ7vXP/FXWvU9CwvQkT+Vc6fV+j11um7A1P10dTmOofYJ8jwnqlywrXaNRnnuitOcN
+	 VOX4de5vDhNAXMaoetjT3Vj1XoFRCMM9zUoyhnS3Y4kRzuaRuCwyMGmjshc6oerwYMjxM
+	 LLUrtyaRGFjVH0kLHKwYczr+lNv43IwiNbYKQ88IpPaI6rVvROals+0w9BviKBerBtF26
+	 BjUBnuTeOTMKcWzrku+N+YvEulva+ZtziOKSyZv5/5Hd5kQ3sAoBUChI0KFvtXjH7JBrl
+	 vw4vQz/h45Faw8z+K7ndOWPl6WXzb//2B4nr8fmLkVMWraHNeZN3O/yIyXRENeOjXGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034928;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=D9QQGmYCXG8IJbBSp2eQphxqbRgpZ3psgS79bzniRvE=;
-	b=MJD2ZmNy/nooKuLQzeLDMOXG6sbGKJ5LQLb9Q0PUd0Ab7ucpVDJBiDFrolP/YOGN1UIL
-	 BwGL4aohLbMUf+53DWvhNUYB8OP6SlgjwLEf61sOBIowr0XgVKY5oELNakTLhRNbB9qba
-	 YgiK36vcOYxWy/36Bv1cfBQWv4i1CUa2vgk3MR/TI4HA1hfVWhki5rGz9tr2mDdNcbr6P
-	 Hy8tZJhnITiPtKKvnNChrMj7RUY0JT8yG+AOwSBK9lI62EGCCVkWRpuKysNK/FqXDK+aC
-	 GhMKmolaRCfoWmjQROtPI0hE5qTyqiUQHP2MC/7IPK+aGxi75SqxRiBZdimdWMyQYFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
+	b=gusxwg0X3TChnsZkvTTxihICwrqTbieEb/mPSmE4/LwRAAfeq2qFf4AkY8FBIne3OPR/
+	 QrqipS4si7MSwb4AsBLynYZW0NYEg8rnCMoO2cNmhHZVYfbXFO5uttW6VdHt8AfxsXs4D
+	 AhQIKkHRQFgDDBXnUthx1qXZyovLzPQT176maqkcOHt2fpS+RnhMBmwuud9ElpWvohVqX
+	 cxJE3Y6/KPxSoknSw+ssMh0MCzG1E+dmYrfnCAnAc32YFIiDDcsBQPGY9Z6ozUn7HGa8j
+	 dT3Q49VJNsx+ZGwowx8+RbzCGPPYia+6JKIRdREi6CY4BBwsPCqRhYQ0PD5tZat9bzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k5vMOZL2;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BYI+omzH;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218BE606A320;
-	Mon, 30 Nov 2026 10:35:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218BE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B129D606A6A8
+	for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 10:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B129D606A6A8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k5vMOZL2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=D9
-	QQGmYCXG8IJbBSp2eQphxqbRgpZ3psgS79bzniRvE=; b=k5vMOZL2pJZFklexYi
-	YWB+oTWbJ3bAoPqS2uW9lcDPhh5hsKpM8sxwpUeRWU2J3PQ2/2Hv5oJpj9wCOgRp
-	F53EM3Qm+MM6AeZitqOEIfplkIfQYlXXL6VVaRxK6q9685I1F3irhi3FjBlmhvt/
-	HZU1eQScQnC/eQypW5zfJKoaQ=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wC3fMxfUQ1rsrJMLA--.43842S2;
-	Mon, 30 Nov 2026 18:35:11 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: "Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: target: iscsi: hold cmd_lock and istate_lock across status SNACK recovery
-Date: Mon, 30 Nov 2026 18:35:11 +0800
-Message-ID: <20261130103511.1384218-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BYI+omzH
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so92762355e9.2
+        for <linux-scsi@vger.kernel.org>; Mon, 30 Nov 2026 02:37:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796035052; x=1796639852; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
+        b=BYI+omzHkVFM/G5Z64YbRQFULtQJ3Mcwr13+yvEctRTDcKHZNnh+FYP2jhnw3ATwXT
+         BiDYHImI/DCrx8EM5T5fSw9anqoP8s7HFa8OhzRuA/IM60VhQe5LBa7jSREPTnnmQbKS
+         MpTTs3Edqfh6tpQtQEjtH6ux8IEvf9NtSCv/4p+03zzpUo2scb6w6OY9sSqD855kvvK4
+         6oRtsIYA9QR+bbF3oDXdqhyyFvhv2LSL8+t1OK7xHpk/WLF2X9h9nR10MNwRKo3qhg6X
+         lUK5zy9asGEH4zXqdCPsSZ7c8sel0Y48GICv17O5Z9Q0RjaP2BLHyfGGflFcwdgpZ3W+
+         QnRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796035052; x=1796639852;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
+        b=ReZVGxxpvGsOTRwUsP0dZXvLNM/11f3ulO3d/5ytuTWp/CnxkK6tluC5LhHyVG5DY4
+         No6gj1CkEUNetgZFMikcywa+Ze9nyMdwgv4m8WOmOg8Z6UlebBdq4Kgl5mQrrk2bo6g8
+         zClytWyKq+eMN2+rs+81oJ6qtPVb4IBXBv+68tUE5SAJtbg2vmSsk35KqL0KGFA1kpgu
+         OKe5ouevybt8/JPyMAmIPrydfXUTZ+nzdi1teg9WG81YZm3r02kI6YJLR5CUybh7dWVm
+         IAMMOkNjtcWJNqRXwhCCGQckbCl9TfVQwq8EoZn7yBGqE9Z5dTE9pD2PUrQRiek9LDpO
+         j0Ow==
+X-Forwarded-Encrypted: i=1; AL+hErEA07I4mgw3qXLlCP3rI+CFX3ai6mQ2MjRF/3yKLp/gw99d6tmf99vutcfzoNHm2P4ZXCG8k1EAf/1h@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KO9ka+qt78UTd169CEzZeBmurhT8nx64016UhBxZO2TyXbfEp
+	LgdMN0McYDp0TZsxN67u5yQDe3Vg/gUxy6BtxM77pqkVaERwx8rxl/5O
+X-Gm-Gg: AZFdTZcjik72pmUmVIiI7pS9Jdj6GAtSa+rF34rX5fbIGnp3FjObwRfdov8FR+V1iN5
+	uW0fpp7vs+5caG6krDxSNqm8Py3k0FGiVQIx5lqGOHZXE4YqcwbuAvAU5sxS82loFhzMck8mYZM
+	459rqAv1Ie4F1dmwG77sAmBr3gaOHG7TYpQkUrnwNVz+vL+5fme8wqtjEb5UqlzufPiFCtI/pCt
+	s7NOOUchDXPHRLYbiEI7YCmpEyhGyl0nFUPv3jyDwyF+WVMgPxmfGe2leD/6CjVYmmJF23C3dJ6
+	0yNngNhj0bsv2mM6YG+J+CmMoulPXaG49N8d+sNj56eUHuqeFVVMh+bVs2oDOCQAkHk6TXIjrdY
+	EKuHf/9y/vSweXRHqSk/n2RFqs2nYXXBOLplh6LZsRE+JcwkRKn4c1BsEE2d9ZAtFIe9C90MmIw
+	EX4Y7esYpOvcCYwlW5j/JkfEo+nm+KF3jow/IfjfmTOuiG4FhJfICiFW8fvxRXFmllORmcKO2GL
+	Ex/dFN9waq0JYiWidrUMKKzEzWiJCTCH9ru/H2ZiUO0dRUXoXL+2Cl0eyqkTS6v3FEpyckpVqHv
+	PFBJVErGTrZclwKDtQSGU0/UtvM=
+X-Received: by 2002:a05:600c:4f10:b0:4bb:60bd:5398 with SMTP id 5b1f17b1804b1-4bb88804d35mr750895615e9.10.1796035051785;
+        Mon, 30 Nov 2026 02:37:31 -0800 (PST)
+Received: from flare5 ([212.58.121.92])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906817ccsm578500775e9.5.2026.11.30.02.37.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 02:37:31 -0800 (PST)
+From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Georgi Djakov <djakov@kernel.org>,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-scsi@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v3 14/14] arm64: dts: qcom: Add Samsung Galaxy XR
+Date: Mon, 30 Nov 2026 10:37:15 +0000
+Message-ID: <20261130103715.791471-1-lightofmysoul@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
+References: <20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com> <20261125-halliday-dts-v3-14-5c8311c0b70b@gmail.com> <87280d80-9047-405b-8dcc-11276d34d2dd@oss.qualcomm.com> <20261127231445.3623202-1-lightofmysoul@gmail.com> <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,82 +140,21 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3fMxfUQ1rsrJMLA--.43842S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW5WF15Jry7tw1UZryfXrb_yoW5Xr1rpF
-	yDWa9xCr1UWFWq9rnrX3Wq9rn0ga1rKr9xCa43XF1rXF1UArZ09F4UJ343WFZIvFZ2gFn8
-	Xw4Dt3ZxCayYyrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jhEfOUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QCK2msNUWCS-wAA3H
 
-In iscsit_handle_status_snack(), conn->cmd_lock is released right after
-finding cmd, before acquiring cmd->istate_lock, and cmd->istate_lock is
-released before writing cmd->i_state = ISTATE_SEND_STATUS_RECOVERY and
-queueing the command. A concurrent iscsit_ack_from_expstatsn() (which
-locks cmd_lock -> istate_lock) can transition the command to
-ISTATE_REMOVE, unlink it, and free it in that window, causing a
-use-after-free or overwriting ISTATE_REMOVE.
+On Mon, Nov 30, 2026 at 09:40:08AM +0100, Konrad Dybcio wrote:
+> Do we know if all of these revisions shipped in production?
 
-Keep conn->cmd_lock held from lookup through cmd->istate_lock and
-iscsit_add_cmd_to_response_queue(), reject ISTATE_REMOVE as well as
-ISTATE_SEND_DATAIN, update cmd->i_state under cmd->istate_lock, and pass
-ISTATE_SEND_STATUS_RECOVERY explicitly.
+1. The vendor firmware has r00-r22 and r25 devicetree overlays.
+   The bootloader selects the highest one that is not above
+   the board id.
+2. My headset was bought very early. Its board id is 24, so r22 is
+   selected.
+3. The r25 overlay was added in a firmware update (I610UEU2AZCI),
+   about half a year after the headset release.
 
-Found by LLM-assisted static analysis and compile-tested on x86_64.
+So, I assume that only two versions of the headset were sold: the
+initial one with the Sony panels (rev22 overlay) and rev25 with the
+Samsung panels. I do not have a rev25 headset to confirm it.
 
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/target/iscsi/iscsi_target_erl1.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
-index d8ca06e69..22638e091 100644
---- a/drivers/target/iscsi/iscsi_target_erl1.c
-+++ b/drivers/target/iscsi/iscsi_target_erl1.c
-@@ -497,9 +497,9 @@ int iscsit_handle_status_snack(
- 				break;
- 			}
- 		}
--		spin_unlock_bh(&conn->cmd_lock);
- 
- 		if (!found_cmd) {
-+			spin_unlock_bh(&conn->cmd_lock);
- 			pr_err("Unable to find StatSN: 0x%08x for"
- 				" a Status SNACK, assuming this was a"
- 				" protactic SNACK for an untransmitted"
-@@ -508,9 +508,11 @@ int iscsit_handle_status_snack(
- 			continue;
- 		}
- 
--		spin_lock_bh(&cmd->istate_lock);
--		if (cmd->i_state == ISTATE_SEND_DATAIN) {
--			spin_unlock_bh(&cmd->istate_lock);
-+		spin_lock(&cmd->istate_lock);
-+		if (cmd->i_state == ISTATE_SEND_DATAIN ||
-+		    cmd->i_state == ISTATE_REMOVE) {
-+			spin_unlock(&cmd->istate_lock);
-+			spin_unlock_bh(&conn->cmd_lock);
- 			pr_err("Ignoring Status SNACK for BegRun:"
- 				" 0x%08x, RunLength: 0x%08x, assuming this was"
- 				" a protactic SNACK for an untransmitted"
-@@ -518,10 +520,12 @@ int iscsit_handle_status_snack(
- 			begrun++;
- 			continue;
- 		}
--		spin_unlock_bh(&cmd->istate_lock);
--
- 		cmd->i_state = ISTATE_SEND_STATUS_RECOVERY;
--		iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
-+		spin_unlock(&cmd->istate_lock);
-+
-+		iscsit_add_cmd_to_response_queue(cmd, conn,
-+						 ISTATE_SEND_STATUS_RECOVERY);
-+		spin_unlock_bh(&conn->cmd_lock);
- 		begrun++;
- 	}
- 
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
-
+Best regards,
+Stanislav
