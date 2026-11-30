@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029404;
-	b=1JqTo9X0l7w1IVeHztDWUrUr3s9WqED6cp5rZGGlrtmfTmIwhiy/TDeXpFyLfTGgRadt
-	 n7BhPy+/reXw73izD44Ipykl/yDbVVPYxYPb97vNoNwc/oI5ab3+62SR4xaAqbSHhOr/K
-	 jRRRfuTQgwreSx05PwZGo/G9sIx0zWIF0OUQD4Jq7S5XRCnCzI7oznsg4ggp/HaEcvIF2
-	 XmbQ5jWa39a9eq/tDbT3veN7QE1w+JKV8YM5e7t5DaiwEyljKWzh/nhSSJifuEVKSHjpc
-	 BWIVCTfcVh8VWW2Sn2JUd7g1Ydd0W8KRrt34nkqqTV2UV4AnUGnQxu7sCKsiiUpMExA==
+	t=1796030136;
+	b=HI5tMUrOv7/p4LVctFGXsjXHvg7Oz2cNejYZIjC/p43fvz2z4LZG8tPi1e5KA/iv5qUV
+	 Jwb0BvVmOPvrDbLtQoWmm8/lGLoTOCn9gqZu4cAO+qYaQPZGe+SdHQGaT9ZJpGP3NYrSl
+	 sgHIZvwyi9Gh7VnzyPFy2Y3h/vTg6A+ezUqB6chDugEoj40YsT4/V2+jJ7VQ+vY2gkNuv
+	 jYyY3l7MOc5XKv4yMjdcvN8HIfZzDXm3wYtUUYm8qeYfzk8uTGGyxlszZ/o8F/BUwRd26
+	 uLC3L4wMY4D4/R1YHCGou+lVoAZ+OwAzAO+A9mzooPwHuBOieWcT0+UvbV93vWBEBew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029404;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030136;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
 	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=a+abhe44h4HBYX8//wkSlW5L88w7ben29jiJRsM1nVzCvfhq57Jk7QoxhxTSI2kjwiy0
-	 m3Qqm6sTGwYflYPtazGs0NSY3j6KV0h2C9IKR1fw6SyzbMO/BT5g30o9XUCp5Sv9adpVf
-	 x0muFmmoexBhVwZa6hf4i1LgFRVDabLEUmUlZwppiIuCaexLNsMH31P+qXDRgZIlPrIMF
-	 MqSji0DxF7zq0NtsL96OrMac1VFdlP2r8blrn0ZfBloJj7kJC9KCVU5HD7qgLPZk2JydB
-	 P/uiVmA8/ApEQxFWhTmiIdP8h0FZntYLp/3WZQvOiaNbB4aRt0/71480QTL0+QPboqg==
+	b=EczOG6f9fiTwdpTZEB9/nT//rkwcTvU5DnvT7x+KrWG1qJDHhQ6Y8ymJPK4SKypMuzWU
+	 vjMHTgEJI4/wQZyEDR4N8sscW2Ur20JgvmB6zz2qtKSu8Gac6FjE+zx2ukV/H5aKWrG1C
+	 mGH5HM51ot7uRXMcrdhFbh97TBS4gL3vPD6sItj1JMhlx6Yy86T1yllVESt2tHAlT0C0L
+	 TepnEAhDJNGHPbE8ibkfbwwN5tnPZ1BM/+yZ4YYJ7i5RsH/WnXeA1TLZcwRuVureYBjVs
+	 IGADQPzSz9XMCXQm2Yy15knFBFwEWup5y7X43nwDCfvXxBPZulEryToEGcnUtRBVLCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IX6yAcVv;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385E0606A32F;
-	Mon, 30 Nov 2026 09:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 385E0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IX6yAcVv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=IX6yAcVvxI7EL3yabDTH1TB9mF
-	Mr+wHR202yt90ca/rQjd9Pn/nsmcPnWm70Be1lvRNVfYJ63P+EdMgNtRCHxgpqQMBvo56zadqpJaH
-	B2N0ZW2Vtj8lmqem+GN5fj3S4SPaoU9DxGh8zTkABr5rCdQhgbgyqeSFXKVWDJIoKundF8p6FRXgZ
-	XjauJ/TR2dsOj7I7Fu8ZMfHUwyWsqtwbrcCO/kT7hWHbVxHkm2T86GcAyp99wXN2JmwgF6aV7vcyW
-	O7NwN/Ij/Gq1dB8mfHTpE3HMOFRMeiCwgWNt7jtN3VF8YjBG10yClgtn9lyFc70IvOE4ayBQNxGBK
-	e5HsCJSQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxIA-00000003tHG-3dWn;
-	Mon, 30 Nov 2026 09:03:22 +0000
-Date: Mon, 30 Nov 2026 01:03:22 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Tal Zussman <tz2294@columbia.edu>
-Cc: "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	John Garry <john.garry@linux.dev>,
-	Luis Chamberlain <mcgrof@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Douglas Gilbert <dgilbert@interlog.com>,
-	Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] scsi: scsi_debug: generate protection information
- for writes without it
-Message-ID: <aw072mWIzGi0ICfW@infradead.org>
-References: <20261110-scsi-debug-pi-v1-0-539829902b3a@columbia.edu>
- <20261110-scsi-debug-pi-v1-2-539829902b3a@columbia.edu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B14606A31C;
+	Mon, 30 Nov 2026 09:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B14606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 0373468BFE; Mon, 30 Nov 2026 10:15:27 +0100 (CET)
+Date: Mon, 30 Nov 2026 10:15:26 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Chris Down <chris@chrisdown.name>
+Cc: "Martin K. Petersen" <mkp@kernel.org>,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+	Christoph Hellwig <hch@lst.de>, linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Bart Van Assche <bvanassche@acm.org>
+Subject: Re: [PATCH v3 1/5] scsi: sd: Fix stale
+ max_hw_wzeroes_unmap_sectors after a mode change
+Message-ID: <20261130091526.GA12202@lst.de>
+References: <cover.1795967558.git.chris@chrisdown.name> <e7f5fc5e63a1b6b3dec03ab94886b087b5070880.1795967558.git.chris@chrisdown.name>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -73,8 +53,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261110-scsi-debug-pi-v1-2-539829902b3a@columbia.edu>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <e7f5fc5e63a1b6b3dec03ab94886b087b5070880.1795967558.git.chris@chrisdown.name>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
 Looks good:
 
