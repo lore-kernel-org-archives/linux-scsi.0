@@ -1,112 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140642;
-	b=RzptAKINZW+GEnuG6Okfy5gfP0u2sh9McYBF0xJ0g4AKMJsF3QCCPtzxhrsRB9XoOyIJ
-	 Pz2BA829sglqjbPEZznQkURtMoRK9uaejbOAcOFxPpXFTt6UkFDi122npHbJJiVMtu1Pj
-	 cHu6Op9hFXDtFuUbgnSkxAHecV2wHPQbeFYv9tFBRfIBAvA60w3e4Rb9yq0By7+j4Ns/E
-	 lB3g9F7JNnvj+mYrY2IfEZ4AmtBnDgy9j9L5itvGAPVGAcRgHTX7rtFQtXrruu8FL9/AR
-	 m5maPOI4YX0+4eTj+wGhvLpnBTJBaVLYyA992e0oQKfmOZdDBOLBPhJ7fn7OpthnfPA==
+	t=1796147815;
+	b=4GlQ4ch2MtJ8Mn01dqrx/UXfMeIG62+JboC33XOjOFe+iYfX6odfiRQhbDwWgUQd7Xc9
+	 aZOKbc+uWcAYHJ/oz8AU2wwsKNtwMzTk5D9ouDLV5HeDsQCfW7IPL2+KvTmFscQ0nEdnD
+	 WP9yCCY4XlVt6ZofsGmIF/dFJ2+zmYROLeroUePYg+T1u6+VXQu5fr3gUdIzx5/Qp8MTo
+	 pqYTuMRUoxPOYEyL37BBnPXgG5eoOwt/jRsAg7EL3sOXG1986iGjoosl+YfT/x9Sm9xA5
+	 ol9rVPIGHPBaZ92I8QBmIPilG8ZxLmwyO5aCQwnsFlEdDKsqEeYkL/JNy60PpYH0Sdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140642;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147815;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=OZ8XNeug5aja6CKCBbQUT8VJWCRc3AJiWFAAhW5Qnxc=;
-	b=hrI3jbngbtZtuOvJlslifTnNKV0mpf3QY15ALHFXLMDiP7FxXDNidjSY7IdZmiTsahte
-	 q4nY36kcg8viFntCO4IBhi+CJSGNN6HBksV5UvI53YN0Z1WCqNVQ8xWBkKfISQ+0hGNlJ
-	 1NkJca8PHkPHqra7T1l4IdATf1T6QGdqO4IDgS0/ln6CiObPqOtl4gnk/UPXK0BU0JBVk
-	 KeK2IOaXYJvBWdnlLWpO455dMpwKYqaeWQtJuH/Of2PsJoD+Dqt7u19JhjAAx61flynyE
-	 UwmH+KN0ClXIjVCXXaqg34Z7kZnS3inwKBSddekhE3dAZpj6FxDNXGUwHHu7zWPqsAA==
+	bh=rn5X4junqhT96mGopn3xpWcELUkSFnBrrmHLJiWsWr4=;
+	b=fFEiGRSZeX01CBbUpIyMCjE5gFz7c/XQr2AZSB3dy34argd8yR49KIa08K2FVN8WRFcp
+	 GJfZtcBBkJU08m5HSM3uoQSezb+1GoxWx5VbUArBYavIlg8O8qK4C6cKTnOL5R9Ua22x9
+	 SjAu8zqeL7L01K6AuYxD97lW915b97OrAiWUkIaEqjTXgiWEhJinZNc+s5yNn3afVdbh5
+	 nkMpyFoCzMjZQkXe2wftQnP2KvkKSSf9n7fDalgMXvUmEOnOjwWwCQKHFH+Jj1H50iOCo
+	 J4d4RHDw+kH/G8qKGLLba/yBpN7G3pKZ5/urJejgCEO/pV7Bkd+IUFJuFlmusapidPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kytFELwC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="ixRRXx/8";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="o/tKRsdm";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D729606A331
-	for <linux-scsi@vger.kernel.org>; Tue,  1 Dec 2026 15:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D729606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303CC606A31A;
+	Tue,  1 Dec 2026 17:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 303CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kytFELwC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ixRRXx/8
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F78QN2749451
-	for <linux-scsi@vger.kernel.org>; Tue, 1 Dec 2026 15:57:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	OZ8XNeug5aja6CKCBbQUT8VJWCRc3AJiWFAAhW5Qnxc=; b=kytFELwCTj12D+IP
-	rhmZNa2bsi9aCziQO3Nqn38yZch6uPcXphw9z5limQ9qmaQPVtWl58ByI1Lmo1KQ
-	OP9R0U8aciedvCPnqsw79TaLqgZsO7jYj+OPl37C59FBX1buxBit7Wd6eenEQ6ZJ
-	3N47eQfg+vQvoP1LVwgOSKNXaauQYnWWdOLvPJLAtoyfBZmFZWmD/5DBU2XZrp8M
-	9NwIkuap3FnSrRi3R2HT2fSOr9VoiBawXsl/ZhgcRqA+A2nhZCOssTlN/rNZfGvH
-	m4fLrjmSVpCHu0Z0V4HRzxFgeDrbqfYkZHUpbuF/MseBIECnCuO6QQj0nQqNYrXQ
-	Hi2JsA==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke33jcn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-scsi@vger.kernel.org>; Tue, 01 Dec 2026 15:57:20 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso13891814eec.1
-        for <linux-scsi@vger.kernel.org>; Tue, 01 Dec 2026 07:57:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796140639; x=1796745439; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OZ8XNeug5aja6CKCBbQUT8VJWCRc3AJiWFAAhW5Qnxc=;
-        b=ixRRXx/830B03xLtjMKeJzWuRqn1ugorhsRV5C2dypELUqBzSJ0WU+CJeSFGpz7Up6
-         F4+D+MH++LwSkd7+pRI8ojYk73vH5BRknIlzNiHavMMJqqvZsrNXPFbe+aH/nkxLJaLK
-         oLrpY5J0pWzul7idZdVNOcazHOwb5yDg2loVdsnNXoNVC1//+aVVEibCCJUZfGwxjqeU
-         TMtOAAprveDEa0NglcgAACtT03fdxB9B+ZxwLp2xr1XuzNzzIeQM0Tk/q5UOmVY51CHJ
-         lG5kfDQtGub+AFzL98RqaToRnB47u/H0uhDRzxSu2cbx0iCklD76l9NDEPWvIY7EvIdH
-         zL/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796140639; x=1796745439;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OZ8XNeug5aja6CKCBbQUT8VJWCRc3AJiWFAAhW5Qnxc=;
-        b=c8KbLOYTePuNsjmsoqwjKuuBInvC6DzI0a4KY20tq3/kggM13R02AZardWf9U1XvMV
-         00kkyowu3W8LrQxa8NgISxDpCncGh01Rn/g2VCnPgyBUEqga62WTBdQ9sXFXvP9bCcUH
-         rFBkO2h9z9MR8yp5I5RytM04eDDg/YibzQtj3MDLqpJq7hwSPMmsL3thxOnG+aH6jKx4
-         U8K2WfHpBTjVHynCzYwTy9jw9/XiF99jm/O24q0y0XWYqFTdplNAbcxaYW+bGf7zH308
-         RLWVdPePkZZopL9qvG8MkYB0HyIcOVxyZA056NArcshmuZAxZKLWNSCMaMaEWHUvd/kP
-         LbuQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2/i3cc5CZG2Pt9vjldYMqGcckM9jE+3CdQA/vh6LCUuSRDs8i00IC7aOv+dphBE106FiwSQ2ZV4wr@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1uKxxYTgxGr3M9lfTOo0kK0LzDmc7JQ6uqnFYNAv1TrcqxkJn
-	rMMnbci1Qy4CLJX5fFsJoRcQnWKD1CAHjJDFk8GTG5FEC+8KeBxrmOZhTY18aJZQgIZG+AUb+x0
-	QMtqBOEyd8B1yk14OffudZt+H7ruBfQ4bs1y0Tjon9LKZrpF5yfwuXBqxO8DkIRPD
-X-Gm-Gg: AZFdTZdwpdmPtQ/8k6JMQ6Jgmc5NDK1ZXk2YvekG4mh5Mdo/DsD+Z2UZKE+fza7Cc0j
-	l4sOqWhN4RLWLoygOjAwUq3y4gCjCE/ueholqEDWP2fF4ogBkvoYKSdDV12mVZ5CStqLXFpxdLI
-	6eJExB2l7PIrE0HGwISGHeHIUdUgrnlUtpnIC8VOjmcnsJagIokcKdQ8p8in8PiS5e7tW4htb5g
-	r5f1Y6eqdeKlOJvNnlm/IIWirr4T4nMLWThq06u5SBzlHcau/MMy235l8Oaga+BUQIXliidUYFA
-	qslVJQXf75VBvSLiUYEok0pQpEX8wvUQZLYUa6e+P+3qZW0iPLnDzMyitweVG8qH3JmlC0H4hnW
-	FRREVy845tE0YSslbsZ5k3dP9i73EBLnls0tqZsSu0mGjbeGORExrXnwPp0XWZZUvQTEhV9081t
-	jNXg==
-X-Received: by 2002:a05:7301:241b:b0:386:b526:24d2 with SMTP id 5a478bee46e88-386b52636aemr28144146eec.41.1796140639236;
-        Tue, 01 Dec 2026 07:57:19 -0800 (PST)
-X-Received: by 2002:a05:7301:241b:b0:386:b526:24d2 with SMTP id 5a478bee46e88-386b52636aemr28144100eec.41.1796140638491;
-        Tue, 01 Dec 2026 07:57:18 -0800 (PST)
-Received: from [192.168.1.8] ([122.177.246.50])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm45128901eec.4.2026.12.01.07.57.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 07:57:18 -0800 (PST)
-Message-ID: <7cf2d678-6785-49f4-85df-a3fcf4741405@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 21:27:10 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o/tKRsdm
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F5vQ62082445;
+	Tue, 1 Dec 2026 17:56:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=rn5X4j
+	unqhT96mGopn3xpWcELUkSFnBrrmHLJiWsWr4=; b=o/tKRsdm2SVULCxft7ICuA
+	xGBoNA6Y5tWdn3oFFb5Yz7TYLyc+iwHNMYVY5xFMHR+gY/HBx6/VW+Hf3jng0/g0
+	Q0HksHz76sEcAGZI8c5T+DLcwBkSR/V7Tzm54llyENFFqor6Sg0o6O5R8SAnxrlq
+	oSFJO3A9cTGpKqsXruNhIcWfUR7Ija+Aif9w/kdZ6XlVfH74WSLLSoEMl1G1MJ2J
+	hgCFWIfWcLVXKvoW99y4nd5/NUQiLFcpOK9DqaLjEXew1ESESUJvtu33khtSLppL
+	ySFxgOdB1HBV8uX5MhQ/h663awYwTWSYphUAZZE3fmDndYBUM91MdeOnqm2PEPiQ
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mckdqcv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 17:56:53 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1Hf8MI3003907;
+	Tue, 1 Dec 2026 17:56:53 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv026t-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 17:56:53 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1Huq0119399226
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 17:56:52 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B940E58069;
+	Tue,  1 Dec 2026 17:56:52 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 97C9258063;
+	Tue,  1 Dec 2026 17:56:52 +0000 (GMT)
+Received: from e (unknown [9.16.46.225])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  1 Dec 2026 17:56:52 +0000 (GMT)
+From: Dave Marquardt <davemarq@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v20 12/13] scsi: ibmvfc: register and use asynchronous
+ sub CRQ for events
+In-Reply-To: <sashiko-outbox-241983@kernel.org>
+References: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
+	<20261130-ibmvfc-fpin-support-v20-12-50beb6e4b62a@linux.ibm.com>
+	<sashiko-outbox-241983@kernel.org>
+Date: Tue, 01 Dec 2026 11:56:52 -0600
+Message-ID: <87jyls995n.fsf@linux.ibm.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -116,166 +95,214 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] scsi: ufs: core: Do not recover the link
- concurrently with a PM callback
-To: Peter Wang <peter.wang@mediatek.com>, Stanley Jhu
- <stanleyjhu@google.com>,
-        linux-scsi@vger.kernel.org, "Martin K. Petersen" <mkp@kernel.org>
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        Bart Van Assche <bvanassche@acm.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
-        Brian Kao <powenkao@google.com>, Can Guo <can.guo@oss.qualcomm.com>,
-        "Bao D. Nguyen"
- <quic_nguyenb@quicinc.com>,
-        Hongjie Fang <hongjiefang@asrmicro.com>,
-        Praveen Talari <praveen.talari@oss.qualcomm.com>,
-        Hoyoung Seo <hy50.seo@samsung.com>, John Garry <john.garry@linux.dev>,
-        Hyeoncheol Jeong <hyenc.jeong@samsung.com>,
-        Jens Axboe <axboe@kernel.dk>,
-        "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-        linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261113111202.3551341-1-stanleyjhu@google.com>
- <20261113111202.3551341-3-stanleyjhu@google.com>
- <77e60c6e52705b3abd97d72ab3a766a5e6ba229e.camel@mediatek.com>
-Content-Language: en-US
-From: Manish Pandey <manish.pandey@oss.qualcomm.com>
-In-Reply-To: <77e60c6e52705b3abd97d72ab3a766a5e6ba229e.camel@mediatek.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: -2F1JKORLzWCeu0DZmi1QnkekKxfG5NL
-X-Proofpoint-GUID: -2F1JKORLzWCeu0DZmi1QnkekKxfG5NL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MyBTYWx0ZWRfX6mnNhdkqaRQ7
- UxkZt0od5RULBJ/biZzmDV5RKD8Gt4S1gMeJDoONAZwIh4OcwxEyReNyHWXRF3p3M0TYEAkHEvi
- Rl0ZFVIdjnnn8W/qCTwBBR/T5/gNOTO01JMv+QvYSTTwtKECZXW0+GGwJd6scN3OkZhJLk9umzH
- qysIRxoKrjJTTPkNjZw58xha7w6ICQyG1szqmC21Q3j/8brhIt/8qoRxzi6ghNuwxBanSdwyGA8
- tlbr5KGX1P99KjafeD4NJJLPJv3sNWQTBMLugUfVqO1ZP5vKzaz+s+fqBJHix30x53SbrLtllGt
- gWs/cpx1o/qtgK3a2mSFxejYiaeAGB1FVPL6c5/MJdP3B30ckuRmyKQ9jh1ArL6x7TzRxOLu956
- QZM0imWPVIgMoApipmUCDo4xqDFFHcijuWERXNw3kS4loII50dyoB+U+rOIbomvGalUTXxsmm7Z
- x6Ngqb+h7qJbrltBekw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MyBTYWx0ZWRfX9d7LFMYlwnGx
- ETFX+8InSTWrxWo5Z5gE1/ZvA/PKc/5UBsRid05dOE/cAnXCYEDSbqPa/JIkRx/Cxp1GJD9uI+O
- 4cemaP0sIAgIY0fFAHdFsCHOaJAguLU=
-X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0eee60 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=k4niG6xp1VCxvVHM/Mvj1Q==:17
- a=hN65tFJlujthaZ5p:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=1XWaLZrsAAAA:8 a=CmJMYcYKsVcbLq2nu0IA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfXwLPsACwMJ8DG
+ Z22Z08tCyCQeXPFggFzVHm4DM/sJo8yDujFrfjAZbNsDPdSXOVMgStY/Uvr8Gwhr8yrufCyLoJc
+ EYbJg2WBEbZJwXD302bUtESsMKG1G4A=
+X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0f0a65 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=s1q6AjveH8Oajvicn8MA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX86JUAt3wjZrZ
+ +/g9VU45OXi/tie5RoeK9NO/m4BKplX0KhOE71VrvNeAWzMKrGfvr1ywn9ofog+dtZKhgIjyqAI
+ 4Q6zQkKJzrQeBnojC7XQykSS3Nkz+2OJjGEXGh6i6iCmTUvzdzFYNEoGrTb40pEHhzcXgG1Nj0i
+ 2nN47Tm2s9uCbaeQxZqkMrg48q4CUUgswBoVp28Y4M9QbHfxsDUkDxtk6FgFU8QyUOgD+SToJ77
+ x8IzXBN0MxIgMQFp9A3z/VcG2fjxlOccmGVEyuOD9hKV2rCJOvqdSOTjqtuJzpR0OwSsNEKr5mA
+ SjYxYScOsq+DtHRyGnHeiNSkzX+YXY2ewyMYB0clnRvbkloD2vbD6XI6DUAFxPv/m08ow/IEb0O
+ F6S8tcoNy+TM1zcITCT33fCUBMPBYDIol6cPmwzqFQzaVoEtQdlrH3+FB1rIuDGi2/rSApCRSPm
+ gz0GxSHzmNWBZF9idYA==
+X-Proofpoint-GUID: nC_IuUESCP6oc8XVh4TA-eZrqVQyy4EN
+X-Proofpoint-ORIG-GUID: nC_IuUESCP6oc8XVh4TA-eZrqVQyy4EN
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 priorityscore=1501
- bulkscore=0 adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010063
+ adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010070
 
-Hi Stanley,
+sashiko-bot@kernel.org writes:
 
-This fix is helping as far as it goes with
-ufshcd_err_handler Vs __ufshcd_wl_resume
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] scsi: ibmvfc: NULL dereference on scsi->scrqs in
+>   ibmvfc_channel_setup()
+> - [Medium] scsi: ibmvfc: stale active_queues and do_enquiry on CRQ reset
+>   and re-enable
+> --
+>
+> commit 4e91118011515253d54521b6e51230ef63114d4c
+> Author: Dave Marquardt <davemarq@linux.ibm.com>
+>
+> scsi: ibmvfc: register and use asynchronous sub CRQ for events
+>
+> This commit wires the asynchronous sub-CRQ into the ibmvfc sub-CRQ
+> allocation, registration, channel setup, and teardown lifecycle alongside
+> the SCSI and NVMe channel queues.
+>
+>> diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi=
+/ibmvfc-core.c
+>> index 5e8b25673ff5d..4a67a1a472f22 100644
+>> --- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
+>> +++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+> [ ... ]
+>> @@ -988,8 +989,20 @@ static int ibmvfc_reenable_crq_queue(struct ibmvfc_=
+host *vhost)
+>>  	spin_unlock(vhost->crq.q_lock);
+>>  	spin_unlock_irqrestore(&vhost->host->host_lock, flags);
+>>=20=20
+>> -	ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs);
+>> -	ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs);
+>> +	if (ibmvfc_reg_sub_crqs(vhost, &vhost->async_scrqs) ||
+>> +	    ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs) ||
+>> +	    ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs)) {
+>> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
+>> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->scsi_scrqs);
+>> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->nvme_scrqs);
+>> +		spin_lock_irqsave(&vhost->host->host_lock, flags);
+>> +		vhost->do_enquiry =3D 0;
+>> +		vhost->mq_enabled =3D 0;
+>> +		vhost->async_scrqs.active_queues =3D 0;
+>> +		vhost->scsi_scrqs.active_queues =3D 0;
+>> +		vhost->nvme_scrqs.active_queues =3D 0;
+>> +		spin_unlock_irqrestore(&vhost->host->host_lock, flags);
+>> +	}
+>>=20=20
+>>  	return rc;
+>>  }
+>
+> [Severity: Medium]
+> Does ibmvfc_reenable_crq_queue() (and ibmvfc_reset_crq() below) leave
+> active_queues stale when ibmvfc_reg_sub_crqs() succeeds, and re-enable
+> vhost->do_enquiry even when vhost->mq_enabled is already 0?
+>
+> Both functions deregister all sub-CRQs and clear vhost->using_channels =
+=3D 0
+> under host_lock, but only zero active_queues if ibmvfc_reg_sub_crqs()
+> fails.  While vhost->using_channels is 0=E2=80=94or permanently after mig=
+ration to
+> a VIOS that does not advertise IBMVFC_CAN_SUPPORT_CHANNELS=E2=80=94caller=
+s that
+> test only active_queues (such as ibmvfc_nvme_active() and
+> ibmvfc_nvme_create_queue()) will see non-zero active_queues with stale
+> vios_cookie handles.
+>
+> In addition, both functions set vhost->do_enquiry =3D 1 unconditionally
+> before calling ibmvfc_reg_sub_crqs().  Because ibmvfc_reg_sub_crqs()
+> returns 0 immediately when vhost->mq_enabled is 0, a prior registration
+> failure that cleared vhost->mq_enabled =3D 0 causes the error block to be
+> skipped, leaving vhost->do_enquiry =3D 1 with no sub-CRQs allocated or
+> registered.
+>
+> Resetting active_queues alongside vhost->using_channels =3D 0 and setting
+> vhost->do_enquiry =3D vhost->mq_enabled under host_lock in both functions
+> would avoid both issues.
 
-but there is a second, structurally identical bypass that the commit 
-didn't touch, in ufshcd_eh_host_reset_handler()
-(the SCSI .eh_host_reset_handler callback),
+Agreed on the first point. After a successful re-register, active_queues
+keeps its old value until the next channel setup, and
+ibmvfc_nvme_create_queue() tests only that field. v21 zeroes the async,
+SCS I and NVMe counts under host_lock next to using_channels =3D 0 in both
+ibmvfc_reenable_crq_queue() and i bmvfc_reset_crq(). The other readers
+are already guarded by using_channels, and queuecommand holds hos
+t_lock, so there's no race with the new zeroing.
 
-  static int ufshcd_eh_host_reset_handler(struct scsi_cmnd *cmd)
-   {
-         ...
-         if (hba->pm_op_in_progress) {
-                 if (ufshcd_link_recovery(hba))
-                         err = FAILED;
-                 return err;
-         }
-         ...
-   }
+I'm not changing do_enquiry. With mq_enabled =3D=3D 0 the login doesn't
+advertise CAN_USE_CHANNELS, so the VIOS doesn't return SUPPORT_CHANNELS,
+and ibmvfc_npiv_login_done() takes the non-channel branch and clears
+do_enquiry itself. Probe leaves the same state when the mq module
+parameter is 0. Gating it on mq_enabled would behave the same.
 
-This has exactly the same shape:
-it calls ufshcd_link_recovery(hba) directly, without taking
-hba->host_sem and without going through ufshcd_err_handling_prepare() / 
-ufshcd_rpm_get_sync().
+> [ ... ]
+>
+>> @@ -5925,12 +5954,19 @@ static void ibmvfc_channel_setup_done(struct ibm=
+vfc_event *evt)
+>>  		ibmvfc_dbg(vhost, "Channel Setup succeeded\n");
+>>  		flags =3D be32_to_cpu(setup->flags);
+>>  		vhost->do_enquiry =3D 0;
+>> -		scsi->active_queues =3D be32_to_cpu(setup->num_scsi_subq_channels);
+>> -		nvme->active_queues =3D be32_to_cpu(setup->num_nvme_subq_channels);
+>> +		scsi->active_queues =3D min(be32_to_cpu(setup->num_scsi_subq_channels=
+),
+>> +					  scsi->max_queues);
+>> +		nvme->active_queues =3D nvme->scrqs ?
+>> +			min(be32_to_cpu(setup->num_nvme_subq_channels),
+>> +			    nvme->max_queues) : 0;
+>> +		async->active_queues =3D (async->scrqs && setup->async_sub_crq_handle=
+) ? 1 : 0;
+>>=20=20
+>>  		if (flags & IBMVFC_CHANNELS_CANCELED) {
+>>  			ibmvfc_dbg(vhost, "Channels Canceled\n");
+>>  			vhost->using_channels =3D 0;
+>> +			scsi->active_queues =3D 0;
+>> +			nvme->active_queues =3D 0;
+>> +			async->active_queues =3D 0;
+>>  			break;
+>>  		}
+>>=20=20
+>> @@ -5942,6 +5978,8 @@ static void ibmvfc_channel_setup_done(struct ibmvf=
+c_event *evt)
+>>  		for (i =3D 0; i < nvme->active_queues; i++)
+>>  			nvme->scrqs[i].vios_cookie =3D
+>>  				be64_to_cpu(setup->channel_handles[scsi->active_queues + i]);
+>> +		for (i =3D 0; i < async->active_queues; i++)
+>> +			async->scrqs[i].vios_cookie =3D be64_to_cpu(setup->async_sub_crq_han=
+dle);
+>>=20=20
+>>  		ibmvfc_dbg(vhost, "Using %u SCSI channels\n",
+>>  			   scsi->active_queues);
+>> @@ -5976,10 +6014,11 @@ static void ibmvfc_channel_setup(struct ibmvfc_h=
+ost *vhost)
+>>  	struct ibmvfc_event *evt =3D ibmvfc_get_reserved_event(&vhost->crq);
+>>  	struct ibmvfc_channels *scsi =3D &vhost->scsi_scrqs;
+>>  	struct ibmvfc_channels *nvme =3D &vhost->nvme_scrqs;
+>> +	struct ibmvfc_channels *async =3D &vhost->async_scrqs;
+>>  	unsigned int scsi_channels =3D
+>>  		min(scsi->desired_queues, vhost->max_vios_scsi_channels);
+>> -	unsigned int nvme_channels =3D
+>> -		min(nvme->desired_queues, vhost->max_vios_nvme_channels);
+>> +	unsigned int nvme_channels =3D nvme->scrqs ?
+>> +		min(nvme->desired_queues, vhost->max_vios_nvme_channels) : 0;
+>>  	int level =3D IBMVFC_DEFAULT_LOG_LEVEL;
+>>  	int i;
+>>=20=20
+>> @@ -6003,6 +6042,9 @@ static void ibmvfc_channel_setup(struct ibmvfc_hos=
+t *vhost)
+>>  				cpu_to_be64(nvme->scrqs[i].cookie);
+>>  	}
+>>=20=20
+>> +	if (async->scrqs)
+>> +		setup_buf->async_sub_crq_handle =3D cpu_to_be64(async->scrqs[0].cooki=
+e);
+>
+> [Severity: High]
+> Can ibmvfc_channel_setup() and ibmvfc_channel_setup_done() dereference a
+> NULL scsi->scrqs pointer when mq_enabled is 0?
+>
+> In ibmvfc_probe(), scsi->desired_queues and scsi->max_queues are
+> initialized to at least 1 and vhost->do_enquiry is set to 1 even when
+> mq_enabled is 0, while ibmvfc_init_sub_crqs() returns early without
+> allocating scsi->scrqs.  When ibmvfc_channel_setup() and
+> ibmvfc_channel_setup_done() run, nvme->scrqs and async->scrqs are checked
+> for NULL, but scsi_channels and scsi->active_queues are computed without
+> checking scsi->scrqs, leading to a NULL pointer dereference on
+> scsi->scrqs[i].cookie and scsi->scrqs[i].vios_cookie.
 
-Also i would like to know what is the plan for Stable kernels Like
-kernel 6.18 ? As same issue is observed there also.
+ibmvfc_channel_setup() is only reached from
+ibmvfc_channel_enquiry_done(), which is only started from
+ibmvfc_npiv_login_done() when the login response has
+IBMVFC_CAN_SUPPORT_CHANNELS. The VIOS sets that only if the client
+advertised IBMVFC_CAN_USE_CHANNELS, and ibmvfc_set_login_info() does
+that only when mq_enabled (or using_channels) is set. Every path that
+leaves scsi->scrqs NULL also clears mq_enabled, so with mq_enabled =3D=3D 0
+the login doesn't request channels and ibmvfc_npiv_login_done() takes
+the n on-channel branch, which clears do_enquiry. That is why the NVMe
+and async sets need the NULL checks (they can be absent while channels
+are granted) and the SCSI set doesn't. The unguarded scsi->scrqs[i]
+loops are unchanged from the base.
 
-Thanks
-Manish
-
-On 16-11-2026 18:23, Peter Wang wrote:
-> On Fri, 2026-11-13 at 19:12 +0800, Stanley Jhu wrote:
->> From: Brian Kao <powenkao@google.com>
->>
->> ufshcd_set_dev_pwr_mode() now recovers the link after a START STOP
->> UNIT timeout. ufshcd_err_handler() must not recover the link while a
->> PM callback runs. Its pm_op_in_progress branch still does so when a
->> fatal UIC error arrives during that recovery.
->>
-> 
-> Hi Stanley,
-> 
-> Could we just add a check to prevent the concurrency issue
-> in ufshcd_link_recovery?
-> 
-> --- a/drivers/ufs/core/ufshcd.c
-> +++ b/drivers/ufs/core/ufshcd.c
-> @@ -1,10 +1,16 @@
->   int ufshcd_link_recovery(struct ufs_hba *hba)
->   {
->   	int ret;
->   	unsigned long flags;
->   
->   	spin_lock_irqsave(hba->host->host_lock, flags);
-> +	if (ufshcd_eh_in_progress(hba)) {
-> +		spin_unlock_irqrestore(hba->host->host_lock, flags);
-> +		dev_info(hba->dev, "%s: link recovery already in
-> progress, skipping\n",
-> +			 __func__);
-> +		return -EBUSY;
-> +	}
->   	hba->ufshcd_state = UFSHCD_STATE_RESET;
->   	ufshcd_set_eh_in_progress(hba);
->   	spin_unlock_irqrestore(hba->host->host_lock, flags);
-> 
-> 
-> 
->> @@ -7074,23 +7074,6 @@ static void ufshcd_err_handler(struct
->> work_struct *work)
->>   		 hba->saved_uic_err, hba->force_reset,
->>   		 ufshcd_is_link_broken(hba) ? "; link is broken" :
->> "");
->>   
->> -	if (hba->ufs_device_wlun) {
->> -		/*
->> -		 * Use ufshcd_rpm_get_noresume() here to safely
->> perform link
->> -		 * recovery even if an error occurs during runtime
->> suspend or
->> -		 * runtime resume. This avoids potential deadlocks
->> that could
->> -		 * happen if we tried to resume the device while a
->> PM operation
->> -		 * is already in progress.
->> -		 */
->> -		ufshcd_rpm_get_noresume(hba);
->> -		if (hba->pm_op_in_progress) {
->> -			ufshcd_link_recovery(hba);
->> -			ufshcd_rpm_put(hba);
->> -			return;
->> -		}
->> -		ufshcd_rpm_put(hba);
->> -	}
->> -
->>
-> 
-> This section of code is used when a UIC error occurs
-> before SSU is sent.
-> 
-> Because the error handler uses link recovery, it will
-> recover from the error quickly rather than waiting for
-> the 10s SSU timeout. The end user will feel lag because
-> the I/O cannot resume for 10s.
-> 
-> Thanks
-> Peter
-
+-Dave
