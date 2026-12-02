@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796181996;
-	b=BB72M2Ne6HjJA3dP5Soh9e7ZHR73VQnR5Q9S/LzEBzbn7smxw24lKFvU/7Nr92JKH2i+
-	 PYpRYdlcnJUN1i/BbpvHBF70uDTqT2qzoWvvGgOfEooH6GXHETcSHNUN1RNVgMgP3s4W7
-	 uRxaiM4W8MwvLQ3rr9JEaDBOZ+lp4xzFkkoco1006to2G6vGDiLY9uAcOzt9aNt9pwjsv
-	 oF1ljihyVJQyFNXK3Pz9uzW2+m4PKls9eFOJEzgL966NzusD6MNk+2zp/bP4f4sOw8mCT
-	 W5ZsqP8MKoEY4VpVykskN5Pj/H17ylr4d1dc2ZYK3uj9yzkGDEHlwneui07/8Ualv9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181996;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MF3v6CfBKdQJyEHs97hqpVv8d7IPBybbZrUNuvOSh6s=;
-	b=GuSndpwtKszJ+GJIjXyV6Ge0vddBG+kfmEP70oERbITVDDJNGsf7GCKpr/1mQgQSJOms
-	 SLbJdB2zO61k60+qqC7mv6Ax5RlsYohYvKk4O8upheYreQS3+EtaOG/sJYSCNnAXChNLb
-	 0Od7QUPvZh7Kwakdv6JTh1rxO7v8dzXfZ03K19yRACigrsY+FkUSc3gdW+9D1Yw5sDW72
-	 6u+0HcgPB9yrmL04c5TfSq3c2Tuxo3Uapja8pRMTGTKp9JNG4Vj1B57eBxJRCdWQFofUf
-	 RV5/vvUDMP5umMqQbUGjBgBSkvczsN+b01IVXVyO06qg6KuCdHbos76n3aQscOZ48zA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O18NozGE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A428606A322;
-	Wed,  2 Dec 2026 03:26:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O18NozGE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796181996;
-	b=Ci+5SdP4vH1D94TzA4VUkhkJ0UJ1+RmPVku90+IsGuVqE27dVrTv9R6pg/l33hxWe9C9
-	 Ele+JihsfqGuDj947pWAkkDoZdFb9d0n4/LI/FH7imJPzCZbtkoj2OyQGImaY+eJCbVPy
-	 RoozbefGgNXS45yQEQS1Y0ZkQ7pV2/jeTg7+yksVgUepgrkvCybJIDIt6XG916hu4LRxf
-	 eQk3RBff3dNWiPsslLsGNEowx53IzbXIiQDtslIClpBlta3nYNuYtuTaShZZq8qmf4Gms
-	 qpJR6JvcixAYKZ8aDp2GseBABSQ2qmF4scu1E9gAunr7net0SNHZ4JM2AK4elIxjw8Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796181996;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MF3v6CfBKdQJyEHs97hqpVv8d7IPBybbZrUNuvOSh6s=;
-	b=CU8w6gMnLj51W9wXVkNKYpsl1j5jHrv74Frq8GLZZp4E/MPaYrEASz7d9dsKnKCyUh9U
-	 EPcmQbVE6ccZQ58pxYczfqjEYHMOaDE9EX6PXql/wxMlmCNIChS1Mml+iUHH3/nB/c/MC
-	 sFmRTIQS01F91z8VvseN9tpQZE0IMU1VmPcq+LGUkq7PzLUMLeGQwlRYAe4HqJyIrSp+Z
-	 jRlhjv41lS30+/WTh0zxxqZD5jonfi4iNydSW/WjpqmiK2FogYETcIywn0fQ6aseeVcIS
-	 h6YUfrES6SlB5Nr4nweEjC/tTqDfJryyTqCtY4Q45xbdXLBA1E9a2c0qG3CfpEeJ8Yw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796184904;
+	b=TgTavvPwUE1LgfAQsEFYBSgA+JRZSNSon7tS/0+/gh/EYfuhp9Ak1D8NktiN8HOPTgHg
+	 cmnjLfNg/SPXE4EEe0JfBmmOPk3L4PBgKjx3Ey04Y3erIlmJxBInZwvcf0YgZc3YtRYwt
+	 OebHX9QMFMfFl9duV8vnDr/EnqlgTxm/kc1P70v4LhnqZK3OYOVPyGaJJ5OIxztb+/aau
+	 0nrIefchrswpl2nQSr5FfwjyoySnphLYDMc8ABk8B0WCaKbL5CsVkGHcte+EBKSzBca/s
+	 lV4oCMoSxBjYw5tJEsk6hc/edB2RmxmIdxutup2hUUrWBwwnCcH3FXkvjoVwYA7Soog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796184904;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=GGFbSinVSO1XdEY3FhqDiH9vFlIl1z62/r6vud+9ATY=;
+	b=HYufDso/cfM577fn1L1LzmCedq0V+n5LQeKIJ8p/dqeKwN3QTLYJ2HmK9JYpW5dj3XsN
+	 OWjiKGWqJcoZiDbr3BY6GOxgp9oWwXNo6VoO3OIk6+GjQKneZTAJVoxs4YMUBqdR3WoiR
+	 QQg7cwKkmaVBL3Ah/W1di2PkTsWI7+kWbmaKctlsvVfwoofXY0lrX80DPxEglpc4l6Q/a
+	 Ht8yWVo2tozrxRWCBTUw2HJa0pB3y68WQ1/mhfM4Mqj+yomeV5RylZz7T0XumTCcLrPQ5
+	 ZBMIk/vX9jPICuECCXrnb/xDnoFlxzeMKoDvX4AzKBBokYpmYPAvy57IMKn0N3MUvuw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="dJ97r9/p";
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3E89A1F008A0;
-	Wed,  2 Dec 2026 03:26:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796181996;
-	bh=MF3v6CfBKdQJyEHs97hqpVv8d7IPBybbZrUNuvOSh6s=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=O18NozGEKFYGg6TcoGS3NR44dlapQ6UO/Q6x9y75tXfI5HtpmZD/TD90riGta1V8c
-	 UBVq7808P13GzoHJ9E6DLAYtgob3gkaOWieppItDXlr84UiIZjVBMSFNoqFwm5o9/L
-	 2ENv7kvgwtU3TFi6SCSG7AwGhGeiDYc0BRAAX3eFJ1m6/QduAcaHRD4t+snW9wwQ/o
-	 w0AchLKbk9XUc9SmDt2XnefhIa03Bb1C8Skrz4vMhyTasxa076TW7rTlpmaKro/jUe
-	 QuvL8zHFIZwm559+rsjAJijGYq+9E7PkicN8QBSnzzU+rAmgUEmv8qmsdhTFAt4Yc3
-	 np7OCt4haV0lg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ACBE14F1FA;
-	Wed,  2 Dec 2026 03:26:34 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 21:26:35 -0600
-Subject: [PATCH] scsi: qla2xxx: Fix heap overflow in
- qla2x00_get_tgt_stats()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D41606A31A
+	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 04:15:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D41606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dJ97r9/p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=GG
+	FbSinVSO1XdEY3FhqDiH9vFlIl1z62/r6vud+9ATY=; b=dJ97r9/pYH/PnVOaxG
+	GVa6ZO0cZZgfWIODmzpQe6f7mxtoNRmj7k40vFeoDlaBIkKUpvMoB7dU2PcoE1+x
+	1R4g4gO5GcUlaleSm2VcQQJH2flzuOAYm9HFTdKOFds7Dh0Pov3blC43ob0mtKb6
+	DFxYQhWOGgwEEG2JCI8bdOQuc=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCnIYgZmw9rvpmzJQ--.17412S2;
+	Wed, 02 Dec 2026 12:14:18 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: loberman@redhat.com,
+	jmeneghi@redhat.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	fujita.tomonori@lab.ntt.co.jp,
+	Kai.Makisara@kolumbus.fi
+Cc: linux-scsi@vger.kernel.org,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH] scsi: st: Free the reserved page array on probe failure
+Date: Wed,  2 Dec 2026 12:14:12 +0800
+Message-Id: <20261202041412.4009678-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -83,83 +64,38 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-kbug-l941-v1-1-f18d98e4ca0b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAOqPD2sC/yXM3wpAMBSA8VfRubbaWfLvVeRim4OD0IaUvLvh8
- ldf3wWeHJOHMrrA0cGelzkA4whsr+eOBDfBoKRKUUkUo9k7MRUJikRnaWFkIzG3EPrVUcvn96r
- q3343A9ntHcB9P/Z8Yq1tAAAA
-X-Change-ID: 20261201-kbug-l941-4a769b0d018c
-To: Nilesh Javali <njavali@marvell.com>, 
- GR-QLogic-Storage-Upstream@marvell.com, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- Saurav Kashyap <skashyap@marvell.com>, 
- Himanshu Madhani <himanshu.madhani@oracle.com>, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181994; l=1862;
- i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
- bh=WRmWixsqw/rt5yQfzoRFN9QHXc6cag8pj60vfnZ49nU=;
- b=PEBxtOjFsRZQPZkEK3nPjg60zqDnjoEOtXkmbX6XL+/29Xdkxkl62k8JNiiREuLIWSJ0TZUAo
- GCDl1q8Jf36CjkjZVymo1OD5ALOXIpNRVcROeIC/ZRlU5cNp0FzcaDF
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
- auth_id=1645
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgCnIYgZmw9rvpmzJQ--.17412S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrZrWxWr1fKw48Aw1Dtw43Jrb_yoW3tFg_C3
+	9agwn2vw1jkr48JrnIgF4avrZa9an8Wrn29w1YgryfAryUZrsY9Fy7urn8ArW8WaykZa4D
+	Gw10vr1Svw1DGjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRubyCUUUUUU==
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7RqL+WsPmxpMYwAA3P
 
-From: Zijie Zhao <zzjas98@gmail.com>
+new_tape_buffer() allocates a buffer and page pointers.
+However, if subsequent probe setup fails, st_probe()
+frees the buffer without freeing pointers, resulting in
+a memory leak. Free page pointer array before freeing
+the buffer on the probe error path.
 
-qla2x00_get_tgt_stats() requires a 16-byte request payload
-(sizeof(struct ql_vnd_stat_entry)) but copies it into an 8-byte
-struct ql_vnd_tgt_stats_param. Every accepted QL_VND_GET_TGT_STATS
-request therefore writes 8 bytes of caller data past the end of the
-allocation, which can corrupt adjacent slab memory.
-
-The handler only uses tgt_id and stat_type, so copy just
-sizeof(*req_data) bytes. Keep the length check so that the 16-byte
-requests user space sends today are still accepted.
-
-Found by a static analysis tool.
-
-The fix and this changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Fixes: dbf1f53cfd23 ("scsi: qla2xxx: Implementation to get and manage host, target stats and initiator port")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Fixes: d0e1ae31be22 ("[SCSI] st: add struct rq_map_data support")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/scsi/qla2xxx/qla_bsg.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/scsi/qla2xxx/qla_bsg.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/scsi/st.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/scsi/qla2xxx/qla_bsg.c b/drivers/scsi/qla2xxx/qla_bsg.c
-index ab559048dbb8..65dbe71ff309 100644
---- a/drivers/scsi/qla2xxx/qla_bsg.c
-+++ b/drivers/scsi/qla2xxx/qla_bsg.c
-@@ -3258,7 +3258,7 @@ qla2x00_get_tgt_stats(struct bsg_job *bsg_job)
- 	/* Copy the request buffer in req_data */
- 	sg_copy_to_buffer(bsg_job->request_payload.sg_list,
- 			  bsg_job->request_payload.sg_cnt,
--			  req_data, req_data_len);
-+			  req_data, sizeof(*req_data));
- 
- 	response_len = sizeof(struct ql_vnd_tgt_stats_resp) +
- 		sizeof(struct ql_vnd_stat_entry);
-
----
-base-commit: 4be084ac36f95f95e21a1e39207e87326967a73d
-change-id: 20261201-kbug-l941-4a769b0d018c
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
+diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
+index e9d41e3cc2dd..77f4a66af2ec 100644
+--- a/drivers/scsi/st.c
++++ b/drivers/scsi/st.c
+@@ -4593,6 +4593,7 @@ static int st_probe(struct scsi_device *SDp)
+ out_free_tape:
+ 	kfree(tpnt);
+ out_buffer_free:
++	kfree(buffer->reserved_pages);
+ 	kfree(buffer);
+ out:
+ 	scsi_autopm_put_device(SDp);
+-- 
+2.25.1
 
