@@ -1,98 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249169;
-	b=QDVS3VG2cvkB1Q8kAOV/eZHu7pFIo55ThZNxAtOMWEjdX0Uzx7YpnaI+RNNJKr2DN027
-	 4fE3yNrie7xHGoTtoQgQKmY+9p0F+MzpWrk5qvpAT6Pl8AzPyq7vvsow4Yeb9d8CbIn/U
-	 QDv6Vsl2OPoy4YsrU9w8lz6LL5fzYdXm+1YxiuRqDRVSmFNSmTWHI3oyGujniU+ZR+vS9
-	 GC1TjnLQepdZ/qs/wy/Mu9m9PYhSnOHifYukpyQ0iaTqr4m0pETfTTGNhdTrwx8B4X4/l
-	 sT9AK05VqZXq2RSjmqdIYDETa2jrmVlodtfWKmH5lG4e4mzuFx0f8ODm8PbnYqvu/Zw==
+	t=1796249857;
+	b=Ik6whcauqf4pIv19F1YnaEQPDZTk5J3c2IKFDuAc7fbOI0/R6laDoFczEb+1PZST1nCT
+	 cpkYy7CxKlwTNiLJs+il3XGsk+zPpJZUMQsEvHCvQp0vOY1fzJTy6mBVZByFOUE0+bYBE
+	 RNIw207CCnJYP+kOWdbBqGYTgQ8EnwPhIejXnsjGvMxHpb3FkkfRNtNWUnG7b/+Lnt5wj
+	 pwwb+hElsfczLXflNrmykTMaJNn+bKlU3s+oRiYgefIR5au94lc4i0SOCwczZN3mD1qN1
+	 0FqSCCmYLhKrpHpRfn5ZPGqHZVDBVaoBOlDDalbBdT5GiW6iuewGyE6tNUdXqwbZ8Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249169;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+HUxNxkzWy2tvKeuBb+0ZF565FrET/SlnjxBEah1OV4=;
-	b=zruqxpl3ucAPEfBigf8Hl0j5a/mNdsWs4sV8qd+MtQcAZsB8GkI5LYZJhq/g49k6WyRC
-	 mY3UM3Agh1+PanxOP0jXju8CBOimSpT1gdjWKuN3ZlOthvisxZKaHio95eQhwzV/QSRh2
-	 HNnPr+OFSpZXVkhMp9Rq1sEwGBqOjlKsjfwTQRz6Hf9Oh/upGt8wWaDVk/88SOevjme7u
-	 /+0D9rlSVBXI2qMGaX6ZC4MjccP+dUQIPUuRLfKTsF7KUyM5T47gAIrt524DbD9CFTcAC
-	 m5GeJtYY378kGQGe3bgLJijDNssuTj6G+pil9skrln126SOVqYg/WxDXavutsW1RSXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249857;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=hUQWcL3HSpEJRcniHdeB2kinJrMFMGnrhj2LxC83hoc=;
+	b=B/BaBnhWqr5AvQe2KC94FRvgJC4rZQnruGcWzRl1KwtKguiMqu8tLUy8MxanB+O2l3tC
+	 L8Y3GCnbIbcayUD1BKD/sJd6HG+0StsJgqcVhLTk4xnTGvGBdEqDAWQOe2njgjZ28+kfN
+	 2wIcK7IxH0c72UuoDKATnyH/jUSn2hraRgFHpz3eApx5UyA/YjetrCxin6fvqXM9jXKlc
+	 Oedj6CsW7Jj+UTfkHsz9Zqrv0jqR9laasLAFO+las2WRWqN48ayUREVqmy3x5w1uw9rlR
+	 Yr1IgKVp0B7A4dA96dQLSzJkSGaagBGyrhqiAU/lK+JnhNHLNTIQQZaufGLgJpw6cWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPQHaYag;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffHoj5Gh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA1F606A332;
-	Wed,  2 Dec 2026 22:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43B97606A322;
+	Wed,  2 Dec 2026 22:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPQHaYag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9C991F008A0;
-	Wed,  2 Dec 2026 22:06:05 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffHoj5Gh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42DF1F00893;
+	Wed,  2 Dec 2026 22:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796249168;
-	bh=+HUxNxkzWy2tvKeuBb+0ZF565FrET/SlnjxBEah1OV4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gPQHaYagdhuVDh7rceqH3ZPmVWOToeSTeoZ8ctjxvA8rVYjUiOR5TSeGMPT4Pz7yR
-	 qHUJE7jezY/caVFZlmzl8Lm7PhTdrahLmEMr3VesFJ1TIhf9UdSNNOGVXsOMfJYdYD
-	 cRCVzzPvwDLKN3MXcnJCsgm/AnFZycTI38Cp2BTBkf+1L/4Hk0mgONFP1DAXX8/iJ6
-	 C4c9wJRO5cL3nQujXOqFv8/EM3W7oJmAvPHtgqE06+3YDM+IQj3kA/b95CyWG9nr0l
-	 7EtYMAVDitLELhnZVckkKa3LurMPqRYfW6TUoakmplAG/lDmLAYxSUB/xSrVP3cl2f
-	 ZPWdE22vptSVA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	s=k20260515; t=1796249856;
+	bh=hUQWcL3HSpEJRcniHdeB2kinJrMFMGnrhj2LxC83hoc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ffHoj5Gh3JCMawkTKQ0EgvBZw8GboORt3Tz5sLvIS1rHZyOYp8KiXdC/8Ix+W9dfC
+	 zkmemqdvC0ah2U/PUJVRAPgDewhW5opSjCu4TDWa1EKygZFOWosy0yn0w6qs0nkE97
+	 w9tNEPfJB8G2pADAbacB6zH4JqcbZcg0kvmnSD8GUq5t2+j2FDUWUL9CqkFbdsOWiM
+	 b2kIxtUFcUUmKhWl4fnbIKi9pujOem/bP2mdpmhCPF41xks1kFspquh9rZJw3/Vqct
+	 skASBX8QBP+lMpfKHj8Itd/fwFrzjbUhAmllc0g89PG8n3fjX8Gr+cCyvKSz5wN2EK
+	 +RcBAlKDP5O4w==
+Date: Wed, 2 Dec 2026 17:17:34 -0500
+From: Hamza Mahfooz <hamza@kernel.org>
+To: Laurence Oberman <loberman@redhat.com>
+Cc: linux-hyperv@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Bean Huo <beanhuo@micron.com>,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Georgi Djakov <djakov@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-scsi@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 00/12] Add initial support for Qualcomm Halliday and Samsung Galaxy XR
-Date: Wed,  2 Dec 2026 16:05:53 -0600
-Message-ID: <179624915638.215017.8843952533107463154.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Jake Oshins <jakeo@microsoft.com>, linux-pci@vger.kernel.org,
+	Michael Kelley <mhklinux@outlook.com>, stable@vger.kernel.org,
+	Asher Kariv <askariv@microsoft.com>,
+	Mukesh R <mrathor@linux.microsoft.com>, njavali@marvell.com,
+	GR-QLogic-Storage-Upstream@marvell.com, linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v3] PCI: hv: Hardwire PCI_INTERRUPT_LINE and
+ PCI_INTERRUPT_PIN to 0
+Message-ID: <axCY/jX7dfT4AwUf@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261202144345.275647-1-hamza@kernel.org>
+ <5eb3294725c5b0be0d397aa830baec13341320ca.camel@redhat.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -102,25 +68,119 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <5eb3294725c5b0be0d397aa830baec13341320ca.camel@redhat.com>
 
-
-On Mon, 30 Nov 2026 13:46:14 +0000, Stanislav Aleksandrov wrote:
-> This series introduces initial Devicetree support for the Qualcomm Halliday
-> (SXR2250P / Snapdragon XR2+ Gen 2) and the Samsung Galaxy XR headset
-> (board compatibles "samsung,xrvst2-rev22" and "samsung,xrvst2-rev25").
+On Wed, Dec 02, 2026 at 04:06:19PM -0500, Laurence Oberman wrote:
+> On Wed, 2026-12-02 at 09:43 -0500, Hamza Mahfooz wrote:
+> > Hyper-V Discrete Device Assignment (DDA) does not support legacy
+> > (INTx)
+> > interrupts.
+> > 
+> > The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
+> > reads and forces a zero value, but only for 8 bit reads. If a 16 or
+> > 32
+> > bit read overlaps these fields, they may be returned as a non-zero
+> > value. Fix this by recognizing such overlap, and forcing the
+> > PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while
+> > retaining
+> > the adjacent bytes returned by the host/HW.
+> > 
+> > Cc: stable@vger.kernel.org
+> > Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for
+> > Microsoft Hyper-V VMs")
+> > Co-developed-by: Asher Kariv <askariv@microsoft.com>
+> > Signed-off-by: Asher Kariv <askariv@microsoft.com>
+> > Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+> > Signed-off-by: Wei Liu <wei.liu@kernel.org>
+> > Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+> > ---
+> > v2:
+> > - Fix a compilation error
+> > v3:
+> > - Capitalize "Hardwire" in the subject. (Michael)
+> > - Add description/comment clarifications. (Michael)
+> > - Also hardwire PCI_INTERRUPT_LINE to 0 for 16 and 32 bit reads.
+> > (Michael)
+> > - Emulate 16 bit reads of PCI_INTERRUPT_LINE/PCI_INTERRUPT_PIN, and
+> > clear
+> >   the low 16 bits of 32 bit reads instead of writing through a char
+> >   pointer.
+> > ---
+> >  drivers/pci/controller/pci-hyperv.c | 11 +++++++++--
+> >  1 file changed, 9 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/pci/controller/pci-hyperv.c
+> > b/drivers/pci/controller/pci-hyperv.c
+> > index 824cf27e85e6..05a528df7a51 100644
+> > --- a/drivers/pci/controller/pci-hyperv.c
+> > +++ b/drivers/pci/controller/pci-hyperv.c
+> > @@ -1213,8 +1213,7 @@ static void _hv_pcifront_read_config(struct
+> > hv_pci_dev *hpdev, int where,
+> >  		   PCI_CAPABILITY_LIST) {
+> >  		/* ROM BARs are unimplemented */
+> >  		*val = 0;
+> > -	} else if ((where >= PCI_INTERRUPT_LINE && where + size <=
+> > PCI_INTERRUPT_PIN) ||
+> > -		   (where >= PCI_INTERRUPT_PIN && where + size <=
+> > PCI_MIN_GNT)) {
+> > +	} else if (where >= PCI_INTERRUPT_LINE && where + size <=
+> > PCI_MIN_GNT) {
+> >  		/*
+> >  		 * Interrupt Line and Interrupt PIN are hard-wired
+> > to zero
+> >  		 * because this front-end only supports message-
+> > signaled
+> > @@ -1256,6 +1255,14 @@ static void _hv_pcifront_read_config(struct
+> > hv_pci_dev *hpdev, int where,
+> >  			mb();
+> >  		}
+> >  		spin_unlock_irqrestore(&hbus->config_lock, flags);
+> > +
+> > +		/*
+> > +		 * Make sure PCI_INTERRUPT_LINE and
+> > PCI_INTERRUPT_PIN are
+> > +		 * hard-wired to 0, since they may be included in a
+> > 32 bit
+> > +		 * read, which is skipped by the above emulation.
+> > +		 */
+> > +		if (where == PCI_INTERRUPT_LINE)
+> > +			*val &= ~0xffff;
+> >  	} else {
+> >  		dev_err(dev, "Attempt to read beyond a function's
+> > config space.\n");
+> >  	}
+> Hi Hamza,
 > 
-> With this DT and the driver series, the headset boots to an initramfs
-> with a shell over USB NCM.
+> No objection to this change.
 > 
-> [...]
+> For the record, it affects qla2xxx under DDA. The driver uses
+> PCI_INTERRUPT_PIN to identify the physical port of a multi-port HBA,
+> which selects that port's NVRAM and WWPN. With the pin reading 0 and
+> every function presented as function 0, all ports get port 0's WWPN.
+> I described this earlier in [1].
+> 
+> Nilesh (Marvell, Cc'd) has a qla2xxx fix that reads the physical port
+> from the ISP control/status register in the HBA's MMIO space instead of
+> from PCI config space, so it is not affected by this patch. I tested it
+> today on an ISP2281 with the DDA conditions simulated (pin and function
+> forced to 0): with the fix each port gets its own WWPN; without it both
+> ports report port 0's WWPN and the second port never comes up on the
+> fabric. Nilesh will post it to linux-scsi.
+> 
+> Since this patch is tagged for stable, the qla2xxx fix should go to
+> stable as well. Otherwise multi-port QLogic HBAs in DDA guests on
+> stable kernels will end up with duplicate WWPNs.
+> 
 
-Applied, thanks!
+That sounds reasonable to me, espesically if you have hit the qla2xxx
+issue on stable kernels.
 
-[08/12] dt-bindings: firmware: qcom,scm: Document Halliday SCM
-        commit: 56215dd70c784aab4d18642fc12f78f214216759
+Hamza
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+> [1] https://lore.kernel.org/linux-hyperv/<your RFC message-id>/
+> 
+> Thanks,
+> Laurence
