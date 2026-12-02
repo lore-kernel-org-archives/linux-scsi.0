@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230983;
-	b=qNBLqBJbop/cBRQKWPLIDcsnjbWbRQ0Lnuherts19CQM+Q4ZVhRgFl+FBKPzXGpLs5yZ
-	 O2d5nxP1DN7NgS038zCP1qlRovO4HDXQUFHs3n8JyvHlAIqb/34WuYZVrFQsyqkSD2zj9
-	 K76V1uF9YgQIR1cdob41k7SwtjRCfcwSCqs5jQb4lGqxbVZT9cwxb+Q9TjbdVR/AKl+ap
-	 ANSGC5q+KNJN5OSwEmUg5AiD4OK7KMyEfgTbyRvwe1b4lvBKCWKo5xJuH4GbiAAoAMEzH
-	 AlXU6gj9lWYcXawpLXGykaJSDpYrqoTmaehwJ3vCCOwtfHnNBFoEULH6cJW3Zm1vAdg==
+	t=1796231721;
+	b=wiGVgi6HuNELHto69T3LNYELfCUFaAqDTgBhZnONdppuN0PB3UIU0aIRhhYhsXslTugQ
+	 3OJkcwHoSjq3EkJ5CricZ/LwrO7+CC4RpT289nRC6ptsZinc10mS8oT3MbFgTIgi5JXcU
+	 Md7kSBsq3U5ePEy09k0HLh5MWmjEo8DhWAPopFC48llJBrcvMUl5xMXqHx6hCpcHjoIQb
+	 KBF6+hYPvUd0Xyxaaz1hVOzXXDvkYGfv4lqBXDsgyaKtyNZkHLOccLs//86gpW0izOsc3
+	 VD63O3QxQ6LBf0Vsy+B3SS3vbKFXhi5N5eL4QxHof3ZQHBLIzEg4wRUYO4PwZ69hItQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231721;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ks583E74EwEeHAPJ0K1xCHaRU+imoyXeaL1kB39P278=;
-	b=dVi6KBgsFSzFaCagoQMi8WuIncWa40UY/tYcVZCJ8ksA6XDVLtC8ZoU91oesbJAOIPdN
-	 WT+LykHmwS2ARoM0c/XKxG00Vp0y2AfUw+z43cMuVUaqWmHUEDVzxq3V1gtrcN6AUhctD
-	 XbKK9YjoHPaVksASPywJW/N+fZeYDi5sZdUuOO9khsjb+KK9lVPu/azQHdZgsd7m5emZT
-	 CM2vZXkxVzrk5IOCTIl/3CDTxN2/NfqPMr7A0JrjoC2vvzaYekKFZ4A/CZaIaUw/iuBeL
-	 QN3D2r3IaXckA1pIA3zE6WV5aGSlPNYV3K26x3IYLcqA+Bhq5L+cC2U+2DxmVbrChBQ==
+	bh=vlg85ra2G3woZQUGlKQveyszBQ72dOYxEUURkMRIp8U=;
+	b=PLQJWHpilkm8JsYKAM4LfAKd/iRfRNv73iioQgnaUF7t092WhWDt9oItc6VyPwo1DPa9
+	 5tDKyueKotwWNHUXw+VcpcUMs6ME8Zqz1Me7qLLlEH9BLvgxgvBlPQJZF9s7fSjjk/Ook
+	 pz7+eJvQYmZRgj49OBRsYSqwCERCyDts/BedP3ZZWT0vtPLgrnQvLboEZRrZgLa55L4A5
+	 I7d4mYr7yk6evk6yEDFwbx3YARkmql5NI6TtZAbHIxXZUu+7WFyCtIv62SjapO3ilJwM6
+	 92b+DIN13YBXkMNBuPyLHBaR4MMUmHtj7iTZ4kfb9HTHyNTPks0JwLZaw1yLyHwBeMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsdPyhkf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QiuKf/tK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A40606A31A;
-	Wed,  2 Dec 2026 17:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03721606A32F;
+	Wed,  2 Dec 2026 17:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsdPyhkf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A15951F00893;
-	Wed,  2 Dec 2026 17:03:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiuKf/tK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D8601F00893;
+	Wed,  2 Dec 2026 17:15:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230982;
-	bh=ks583E74EwEeHAPJ0K1xCHaRU+imoyXeaL1kB39P278=;
+	s=k20260515; t=1796231720;
+	bh=vlg85ra2G3woZQUGlKQveyszBQ72dOYxEUURkMRIp8U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WsdPyhkfsNZKng2y034kgF3LhZVSS4Z5efbMFq6G98bc/zFdd50Iigp92MGC3+qZB
-	 ujmWxyEuhmpCuXRhyKWfRWT5kVDkVJuc2J8Yx7jw48z2ov4w1Y8R83DjhNsGlwQHgE
-	 /4pNURucRSzDXopbrWybrnyhkjDiZP6yKLdd9hZkPNAvPZFMQoYURbwAIx3ATWEvxn
-	 NfkvF3H81Veo1kvrUQRIdIsbuOdyEJGS6fYTPO1v0CB9gpAE2MrxgDWu33Lc7zLJQ2
-	 U/zhrUBsOVlxeEo/0CUHv6H6q/OvVNCR8tofnz44JhVyH+Efmdn25OxmSH5etark2I
-	 NtVDUahMZscuA==
-Message-ID: <sashiko-outbox-246280@kernel.org>
+	b=QiuKf/tKqZwvwx6vWxOKuqgX/w6IcwWAR9VG4Vwf9o7KnGcgVHqS3ejodPN3Rt4t2
+	 rqN/SSKr7gqzQSgsdLpgJ6teGqMoRsscfj1+Lp0seBgpOPxJQSSV/OUgk769SpVtf2
+	 eXrPtMLOYJx0ooModl+ZZ+cgrUmwcQ5NHNTI3ZG1aWpsiN/ulbinxF9QrZR/CjBaIP
+	 1maN5/8qagcGtYvzhj7as2qhuTZwKqTCgySdH3x+fv3WE4P0Wae0h4mvcHV2Y6dGc8
+	 vSAdLRe08MttQeY6sTGneRnUqR1THn67sYlXLiR55fesNYN1SLf535p4CDHr6G2R/6
+	 HqoVNbNvUC9gQ==
+Message-ID: <sashiko-outbox-246314@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 scsi-fixes 1/2] scsi: target: iscsi: Reserve tags on
- standalone Rejects
+Subject: Re: [PATCH v2 scsi-fixes 3/3] scsi: target: iscsi: Bound Status
+ SNACKs to unacknowledged StatSNs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrew Stellman" <bugs@stellman-greene.com>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261202164950.49838-1-bugs@stellman-greene.com>
-References: <20261202164950.49838-1-bugs@stellman-greene.com>
+In-Reply-To: <20261202165734.51018-4-bugs@stellman-greene.com>
+References: <20261202165734.51018-1-bugs@stellman-greene.com>
+ <20261202165734.51018-4-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:03:02 +0000
+Date: Wed, 02 Dec 2026 17:15:20 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,63 +61,166 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] scsi: target: iscsi: iscsit_find_cmd_from_itt() matches
-  Reject RESERVED_ITT
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: target: iscsi: premature loop break in
+  iscsit_handle_status_snack()
+- [Medium] scsi: target: iscsi: non-SCSI responses resent as SCSI RSP on
+  Status SNACK
 --
 
-commit 0c7a31e09b4e80ec4c1b3312cdddc1bc8f4f0667
+commit 1e2b7340230a6d6cf159ffb169b465170253c238
 Author: Andrew Stellman <astellman@stellman-greene.com>
 
-scsi: target: iscsi: Reserve tags on standalone Rejects
+scsi: target: iscsi: Bound Status SNACKs to unacknowledged StatSNs
 
-This commit sets init_task_tag to RESERVED_ITT and targ_xfer_tag to
-0xFFFFFFFF on standalone Reject commands in iscsit_add_reject() so they do
-not stay zeroed on conn_cmd_list.
+This commit initializes conn->exp_statsn at login, ignores invalid ExpStatSN
+updates, validates that Status SNACK ranges fall within the unacknowledged
+StatSN window, and queues only ISTATE_SENT_STATUS commands under cmd_lock.
 
-> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
-scsi_target.c
-> index 2b4956f46c132..359c66d1051ab 100644
-> --- a/drivers/target/iscsi/iscsi_target.c
-> +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -797,6 +797,8 @@ int iscsit_add_reject(
+> diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
+csi/iscsi_target_erl1.c
+> index 3562e9ad5e4c8..bf7d7dcf2e334 100644
+> --- a/drivers/target/iscsi/iscsi_target_erl1.c
+> +++ b/drivers/target/iscsi/iscsi_target_erl1.c
+> @@ -468,28 +468,32 @@ int iscsit_handle_recovery_datain_or_r2t(
+>  /* #warning FIXME: Status SNACK needs to be dependent on OPCODE!!! */
+>  int iscsit_handle_status_snack(
+>  	struct iscsit_conn *conn,
+> +	unsigned char *buf,
+>  	itt_t init_task_tag,
+>  	u32 targ_xfer_tag,
+>  	u32 begrun,
+>  	u32 runlength)
+>  {
+>  	struct iscsit_cmd *cmd =3D NULL;
+> -	u32 last_statsn;
+> -	int found_cmd;
+> -
+> -	if (!begrun) {
+> -		begrun =3D conn->exp_statsn;
+> -	} else if (conn->exp_statsn > begrun) {
+> -		pr_err("Got Status SNACK Begrun: 0x%08x, RunLength:"
+> -			" 0x%08x but already got ExpStatSN: 0x%08x on CID:"
+> -			" %hu.\n", begrun, runlength, conn->exp_statsn,
+> -			conn->cid);
+> -		return 0;
+> +	u32 next_statsn =3D READ_ONCE(conn->stat_sn);
+> +	u32 exp_statsn =3D READ_ONCE(conn->exp_statsn);
+> +	u32 sent, offset, count;
+> +	int found_cmd, ret;
+> +
+> +	if (!begrun && !runlength) {
+> +		if (exp_statsn =3D=3D next_statsn)
+> +			return 0;
+> +		begrun =3D exp_statsn;
+>  	}
+> +	sent =3D next_statsn - exp_statsn;
+> +	offset =3D begrun - exp_statsn;
+> +	if (offset >=3D sent || (runlength && runlength > sent - offset))
+> +		return iscsit_add_reject_keep_conn(conn,
+> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
 > =20
->  	cmd->iscsi_opcode =3D ISCSI_OP_REJECT;
->  	cmd->reject_reason =3D reason;
-> +	cmd->init_task_tag =3D RESERVED_ITT;
-> +	cmd->targ_xfer_tag =3D 0xFFFFFFFF;
+> -	last_statsn =3D (!runlength) ? conn->stat_sn : (begrun + runlength);
+> +	count =3D runlength ? runlength : sent - offset;
 > =20
->  	cmd->buf_ptr =3D kmemdup(buf, ISCSI_HDR_LEN, GFP_KERNEL);
->  	if (!cmd->buf_ptr) {
+> -	while (begrun < last_statsn) {
+> +	while (count--) {
+>  		found_cmd =3D 0;
+> =20
+>  		spin_lock_bh(&conn->cmd_lock);
+> @@ -499,9 +503,9 @@ int iscsit_handle_status_snack(
+>  				break;
+>  			}
+>  		}
+> -		spin_unlock_bh(&conn->cmd_lock);
+> =20
+>  		if (!found_cmd) {
+> +			spin_unlock_bh(&conn->cmd_lock);
+>  			pr_err("Unable to find StatSN: 0x%08x for"
+>  				" a Status SNACK, assuming this was a"
+>  				" protactic SNACK for an untransmitted"
+> @@ -510,20 +514,22 @@ int iscsit_handle_status_snack(
+>  			continue;
+>  		}
+> =20
+> -		spin_lock_bh(&cmd->istate_lock);
+> -		if (cmd->i_state =3D=3D ISTATE_SEND_DATAIN) {
+> -			spin_unlock_bh(&cmd->istate_lock);
+> -			pr_err("Ignoring Status SNACK for BegRun:"
+> -				" 0x%08x, RunLength: 0x%08x, assuming this was"
+> -				" a protactic SNACK for an untransmitted"
+> -				" StatSN\n", begrun, runlength);
+> +		spin_lock(&cmd->istate_lock);
+> +		if (cmd->i_state !=3D ISTATE_SENT_STATUS) {
+> +			spin_unlock(&cmd->istate_lock);
+> +			spin_unlock_bh(&conn->cmd_lock);
+>  			begrun++;
+>  			continue;
+>  		}
 
-[Severity: Critical]
-Can an ISCSI_OP_TEXT PDU with hdr->ttt !=3D 0xFFFFFFFF and hdr->itt =3D=3D
-RESERVED_ITT match this Reject command via iscsit_find_cmd_from_itt() and
-cause the same use-after-free on cmd->buf_ptr?
+[Severity: Medium]
+Can breaking out of the conn->conn_cmd_list walk on the first entry with
+cmd->stat_sn =3D=3D begrun miss the actual ISTATE_SENT_STATUS command and s=
+kip
+resending its status?
 
-When hdr->ttt !=3D 0xFFFFFFFF, the ISCSI_OP_TEXT handler looks up hdr->itt
-without rejecting RESERVED_ITT or checking cmd->iscsi_opcode:
+An unsolicited NOP-In queued by iscsit_add_nopin() copies conn->stat_sn
+without advancing it and stays on conn->conn_cmd_list in
+ISTATE_SENT_NOPIN_WANT_RESPONSE:
 
-drivers/target/iscsi/iscsi_target.c:iscsi_target_rx_opcode() {
-    ...
-	case ISCSI_OP_TEXT:
-		if (hdr->ttt !=3D cpu_to_be32(0xFFFFFFFF)) {
-			cmd =3D iscsit_find_cmd_from_itt(conn, hdr->itt);
-			if (!cmd)
-				goto reject;
-    ...
+drivers/target/iscsi/iscsi_target.c:iscsit_build_nopin_rsp() {
+	...
+	cmd->stat_sn		=3D (nopout_response) ? conn->stat_sn++ :
+				  conn->stat_sn;
+	...
 }
 
-If the initiator follows a non-fatal Reject (such as an oversized
-Data-Out) with an empty non-immediate ISCSI_OP_TEXT PDU carrying hdr->ttt
-=3D=3D 0, hdr->itt =3D=3D RESERVED_ITT, and hdr->cmdsn < ExpCmdSN,
-iscsit_process_text_cmd() overwrites cmd->targ_xfer_tag on the matched
-Reject command and passes it to iscsit_sequence_cmd().  Because CmdSN is
-lower than ExpCmdSN, iscsit_sequence_cmd() queues the Reject command onto
-conn->immed_queue_list with ISTATE_REMOVE, freeing cmd->buf_ptr on the TX
-thread before iscsit_response_queue() sends the Reject PDU.
+The next response on the connection consumes that same StatSN and enters
+ISTATE_SENT_STATUS later in conn->conn_cmd_list.  Because the loop breaks on
+the earlier NOP-In before checking cmd->i_state, the cmd->i_state !=3D
+ISTATE_SENT_STATUS check drops the SNACK for begrun instead of continuing t=
+he
+list search, leaving the initiator to time out waiting for the status
+retransmission.
+
+>  		cmd->i_state =3D ISTATE_SEND_STATUS_RECOVERY;
+> -		iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
+> +		ret =3D iscsit_add_cmd_to_response_queue(cmd, conn,
+> +						       ISTATE_SEND_STATUS_RECOVERY);
+
+[Severity: Medium]
+Does queuing any ISTATE_SENT_STATUS command as ISTATE_SEND_STATUS_RECOVERY
+cause non-SCSI responses to be resent as ISCSI_OP_SCSI_CMD_RSP PDUs?
+
+In iscsit_response_queue(), non-SCSI responses such as ISTATE_SEND_REJECT
+(including the reject added above by iscsit_add_reject_keep_conn()),
+ISTATE_SEND_NOPIN, ISTATE_SEND_TEXTRSP, ISTATE_SEND_TASKMGTRSP, and
+ISTATE_SEND_ASYNCMSG also advance conn->stat_sn and transition to
+ISTATE_SENT_STATUS:
+
+drivers/target/iscsi/iscsi_target.c:iscsit_response_queue() {
+	...
+	case ISTATE_SEND_STATUS:
+	case ISTATE_SEND_ASYNCMSG:
+	case ISTATE_SEND_NOPIN:
+	case ISTATE_SEND_STATUS_RECOVERY:
+	case ISTATE_SEND_TEXTRSP:
+	case ISTATE_SEND_TASKMGTRSP:
+	case ISTATE_SEND_REJECT:
+		spin_lock_bh(&cmd->istate_lock);
+		cmd->i_state =3D ISTATE_SENT_STATUS;
+		spin_unlock_bh(&cmd->istate_lock);
+		break;
+	...
+}
+
+When a Status SNACK covers that StatSN, queuing the command as
+ISTATE_SEND_STATUS_RECOVERY sends it through iscsit_send_response() ->
+iscsit_build_rsp_pdu(), which transmits a bogus SCSI Command Response and
+calls iscsit_increment_maxcmdsn() even for PDUs like Reject or Async Message
+that never incremented MaxCmdSN, desynchronizing the session CmdSN window.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202164950.4983=
-8-1-bugs@stellman-greene.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202165734.5101=
+8-1-bugs@stellman-greene.com?part=3D3
