@@ -1,106 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796224736;
-	b=DzxC+WpDELT0I4lNznRBYW2TqQiCNQ0Xo/tA6ezn59PN8b6pxJqoAlR30ubYe/QT1vzQ
-	 bZYtoARXWaPRd2zLsUJLaa79gjJzCJ9P2aclU+iaDbS/ucacZoExjUVf8cLyzRvPCmjKU
-	 dZmET83ny0SmWo6PhQlUUm7GM0FuxSP+6gpBfgNzXiufOCkLKkWsqzLzldMRgejj68gKJ
-	 RZg9ua8Ou0/VohFSFduzvveSIWoCA/5GnaSkGn/vlagu0xrVlXVOI3e/LhQyZHrCIFETr
-	 /TekhCCdWBGv7TWW8ygp2bFS/cL3rvGunqtNYnS5rxQ2YLDuzye1QWrg7FC7Pt3QnTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224736;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796226174;
+	b=Z+Qv05yAdlizcGrYC1YI6LgrZylbUXrrtGnF0Up8f1sdoehCj+cC7eGisR4Bhm2/RfUh
+	 iHCcgPLLJqzvRByl1a/IcS5g55OmRk/pq7JPI2AcceQ24gxmur9Dxpxib3fLUC6PM38hN
+	 zYfNmCs9klwGeQkQyNoJw04libwZB7ZiyikppEwZFCoXRyG3uuFAodnL9KGrm7KPbncIi
+	 9JVq4qgaf/nEF0Fpwij1a0MIJ14kSclEzl/GZnj9RIyPJtzt+Bttn7vLLpes6+TrZog9p
+	 SK7rZEFNJX9pT3X85Cq+EIbby06DubIoj/XzOmU+Xa4T8Wj2biQyAiKbytUoCU2hCEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226174;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=i2URE9wasEw0qgAAlOkVfxeATi6IFEYu2lwDqE7sR5A=;
-	b=Y43DI6+nL3uGAY61U6GgNwH68E0wBi5hVdJLNLoxNL/ckIrI1iyclbfGs+uWJeK7edex
-	 1Mz6p/UELBwWwiJwdFRC/uC+8Pjj7/q8VantBXGfH+erTtc6PWz0t1jZb/QQBhEBQCNif
-	 gRWu/A+GaJz4xP6mGzyzbJe55AUBHZdNQNb8NQJVcxFffiWfuliXmvGvLyaqoMhGSNDBV
-	 LIaSELlI1at3HeIWnxFaNE9gC3JevgkIRzou2xcA5zwU7r8p4CRprYJBkapEhJMnuPtkH
-	 gxLyEzo8juKPaxcReXhFdu8Dua/mpuOxm21WLktp8eLcZb9KRxZvGH7Bla2BCR5UbKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyN1meaF;
-	arc=fail smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eg1H3GkEBtflM363nV04vmcE9ccrM2CzFXrJtVbreco=;
+	b=KcwT15KoKY+NTwmHyCH27nckuBYG+Z3129aZWZfwuvejamxnPKhAbM1MEQpzx8EW8UzU
+	 lgZAB6cBEgSdYX6ZVRcAs4IkAcO9Vskk64YyQKSQPi9T14j/O+O6l2bUKOKLu3D0JG7Dz
+	 y/TK+Xlk6Tqf8f4g/LSU6coooIMU6lXIbFvu9aMefX4yEFO6WZv/6xSbkSg6T7nJtcgr7
+	 fDHfCbI/i3gI7ncsZRQRFrbDU7iI6190AIcMlfRy/IgeMHT1/AFB8G+lwDTarYWRjmlSy
+	 oKZyLA4Ep9Sne/nO+0XeNV0kogdXm0hadwh7gPpnok3dUMgdSuYUalfmdQh2/XupnnQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CF9E0VQt;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E30606A685
-	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 15:18:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E30606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2856C606A334
+	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 15:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2856C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyN1meaF
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-93f20b304c0so1177093185a.3
-        for <linux-scsi@vger.kernel.org>; Wed, 02 Dec 2026 07:18:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796224735; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e5rddrxs+t4xMm+sY6lEOXl5S+oy6QVj1m9L2Gf6Tbj1fK4I1nkPvNS7GSVleoZnx7
-         9MitBtN0JUekHjpWMA41ex7o7wSbTXWbWHdyIOgr/5w7SZwv+h87Z767SdE/vI+tsA5j
-         LqroNaOJld2upf/lXiI5IPts+YRv4FQYIcSbvI4NHFu7FDe+MFvoATecxonPua2CE5pU
-         wcGRf941VXKh40U16ojq3e8tuXtOuaREtpTBrnrUt4zgSugA/eXTscUTW7vzKOrjQxy6
-         jZ55pBO5MTItejwoX7lfVbrcXoYl1s1HTE/p0VdNj1knkuHZJv3iy8U4Ekwqm4dGbFVg
-         w6OA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=i2URE9wasEw0qgAAlOkVfxeATi6IFEYu2lwDqE7sR5A=;
-        fh=5kX+Q/4zC+K5UB7Jh7B0Y6Q/70azDC+kUM91NXLzwjI=;
-        b=aJ/606GcfMkhgZ4HMuznuW0CYN3gZI9vjz67eYaz3xPbnTP+fBtLpPw1nkKF5F7O1Z
-         LrRDzrn14Hi5ylizeV0FrMhrEuiXC/Ki7/hqdqRsew0hYv3Dw2nAbhPjgE3mBk5klMqT
-         au5fjxFhu0GQ78LQYFxxgdV6AVnOdUcBxNw5piT4iNGnRjaL46dUXs4WiDdyYFXTPxZY
-         NRR4hY7WryveUPk9pYm4sy0+Ta7AhY3+/8Eqb8oWcFWiANoGW63SCtnH2SJUklzvT3Zm
-         elfyI0BwPn4E33A6+miVYoqgNaoRFchvRCnhDLSWjxiqfuYNBso07nnXOQwkr6AGzSI2
-         ft2A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CF9E0VQt
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3adfb744fa6so11012691fa.2
+        for <linux-scsi@vger.kernel.org>; Wed, 02 Dec 2026 07:42:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796224735; x=1796829535; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i2URE9wasEw0qgAAlOkVfxeATi6IFEYu2lwDqE7sR5A=;
-        b=JyN1meaFEYdekoxCT8sUj3JLDgGdTAjn0UD4al/TqyeZfoUbpZC6qoTrRmFTQ8+/vq
-         uQ7kGmVux0Qic5hf/Tcus+xknFmwwqG+YceiOc+G+yo1ElBhNCec1n+9lr7bqvTOQWaM
-         /gVTefgaxZJqd96La8Em2XyBo3A7ErWy1/6dsz6z8w05Ou08fKYeT+8ySeYOwWVOmZwI
-         ina1SXvBNmosrxlalTxDj8IyKadsJd+0OBDVHGwAfz+m/QV2JSCXcQlYf+QSGAsewJnH
-         95xg/xLyytvNOTpA6fJ181oBUhx/aGlNq9cMT4NUALmMlcabGBTwPS/T0XWFPTDLytVt
-         4ATQ==
+        d=linaro.org; s=google; t=1796226172; x=1796830972; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eg1H3GkEBtflM363nV04vmcE9ccrM2CzFXrJtVbreco=;
+        b=CF9E0VQtuvblmWhdqk/mYCKeXffZtI+byzWsO8S16bkN++/ZLqQGUCktwDl4OiCGSB
+         iopov+axkWtd9bPvLqwWE+cyURqe+pRE53Ff53RCfOmvepnA/FbIOm4OPJ1CGOoh1GGh
+         ifPME5HiWFfgt6O9Y0gTa+/jRM2t4JZOh7jhq8H12FMqY/HrLvLZGbWKHGx3kViFz9ld
+         Yavd1WBAJXCLDmpCmEYHVjXpKTi7WxbY8IUq6/Kit4kLGFEoNTMEFJ+Jam8Onqnlx9eP
+         Dwv3Tt+HqKFomQHLBYIepsSAO6AOqaVhvMCcMu8uJN2CDAu2OnU86cy16T38d6V5t3nO
+         Vv9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224735; x=1796829535;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796226172; x=1796830972;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=i2URE9wasEw0qgAAlOkVfxeATi6IFEYu2lwDqE7sR5A=;
-        b=aAequODU3DpdeJbdA9V3hF8E+MLPEAFdBNXi+BJIg2QbwDCJOyAVZO9XNmr63kbyjD
-         erykoAW0DuT+zClVI99d8d/OCK+lmhNVVBUec7LM20AjVLf539j1pTl4JKdUGw8ncYvd
-         +ZHFgCPfqy5e+taIfbHX1SwuhCX+d5b8B2CQapq4XjwPE/9qMyXbXo2MvX+Ge8Gkft32
-         8lFhpb59zKi9lGRF6f1r9I9pNw5o3g/Wyr+KFAAfiKFPVEKQpfSZBLaT74L1rtNXyEAS
-         lHXyiYcbosOwNfLynCkWTDMwoh7LHFG1wYEnNI0foF9IfsYTjqsE+wr0NSWbEPEQVzvb
-         fg5g==
-X-Forwarded-Encrypted: i=1; AL+hErH5NjTZh7cdShuRV+s1QJUOm0YteSSIlDNQg9mP3/FohVVSXqA1EeCm3/kPU6NqKbTZo96ZZQUkmYbU@vger.kernel.org
-X-Gm-Message-State: APuU4Z9TkahuTxzi6kuEyPhfslI2LPvKVkRqmgcLSkZjWwHn97V8Z+6C
-	jInyZnUy+4xrewdiRJR5+Y8GtQyZD82gWoZieW3U7hHnKKFeoMpI+ArumbmbXQc9SJqJarPb76c
-	GzIi4tcna9mDi7XbBuLr34uvx1mWJeVo=
-X-Gm-Gg: AZFdTZcfokUZGHHef4P+tGhSPvq6NPqTrfLRIX7/gpfP6LZlBiDmu7FBTrFLBKRv3x+
-	/IkuZIXumxDYTvOCQbBmb2MSeI06LKP03DjetT648aC2vAsSBl1K+pJhiSYvT5L/7YfoSHr48Qj
-	3KInoOAF8XECCq0Pe974oAXzRSzxWC7+hncO7iaXnU2KnPzxWUHmmJEA5iowiYyXcXEhX1UOuSG
-	wrG5P8JWENnYNxst7BitC4WC6tQTcOsIPPhdZHZ+urfPn3jzS+ItTEZ+DT5wEn0LtsvCLMegjJE
-	kzLICZ9Z7fIIkmlnULU7HqDfsRHP4i9YpouStQCxNyzsMEAMDqRT2zGEfUy3tD87gD0KfO6bZh1
-	rbHKEFB4MrjvaQFEfdxwQYmNqFcsbAE+q1oRcq4cRec276k5leNJW1egfv0nxSnVnqdOA7hIKLS
-	KCjxfdBOKV7mQ=
-X-Received: by 2002:a05:620a:40c2:b0:949:5db7:b32a with SMTP id
- af79cd13be357-949ba9be85fmr7395258785a.43.1796224735428; Wed, 02 Dec 2026
- 07:18:55 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 10:18:54 -0500
-From: thanhnguyentuan2007@gmail.com
-In-Reply-To: <46018d9e-df6c-499c-adbb-4de10edc8806@acm.org>
-References: <20261202041507.603-1-thanhnguyentuan2007@gmail.com> <46018d9e-df6c-499c-adbb-4de10edc8806@acm.org>
+        bh=eg1H3GkEBtflM363nV04vmcE9ccrM2CzFXrJtVbreco=;
+        b=LJdd9hhYkFPQxGuzZHhJE64e3PGpJGYKjnr3I6SYVCbaxTzQUThwhlmw5iWeqAdg3F
+         dPehaX5ZjA0RPj2UI4WCuK6DPtOAD2tirrQVRtHEa06eWD5jZ7bQgOGLFMvHaiojPXaH
+         hwibRIrX0cbSNyMefGZyIeZsQ989hdrmZQ68q8Bb9dmPpP4eU7SFqMS9cFb1B+CSWGxJ
+         0BHV+sqJvScD2JkXnWtZhDpUWPvv7KZ8r3gL4XAhQ4GtUPVkLsmHTez8jxOiQY3lR+i3
+         NnWs0ErGVrGlv/vgKIFw+aivfjJyqKjpqxP+mhkTEHBaxEJV0UWqzvTgIapEfvnaqmSY
+         5aZQ==
+X-Gm-Message-State: APuU4Z9P4VlfTCXk5iYqgn3KWesnp/A9/8pSXnevOQzIQ7CNp86GcyfO
+	yrR4nU9yxOePwslg/M08Cy8+hvJce9cUjaZ4/wN3A1fHeMMHTIkceV+wtpJTlb7bFXDokK3g2qD
+	+MvOIBds=
+X-Gm-Gg: AZFdTZfgfhWdXo/vpTRVyhZ8YzP9fYOA8WAN2VO2OoNeKepYkm6K1RAKZHnuKQ40omM
+	aGuP18wfcyQL/0Uvt+1f8CWMzPELnI418NVbiCsN2CBXELU4WPUwWFpUlGn9oCLQkT1KPANyVCn
+	9d4kh4K+m2tGL7KW6E4/qO2nw9Zk3ildZqXxVPSD3C6KrUA1XUgFlkjvl3O7GkEw5EYfjAw7woq
+	9NI8iKpOENaTRJNH4aNzmlS0G5gjrEa8E40/hUcfsX4vTIR8JFeFYvGVrD4iA633a3XTt/dEDcZ
+	RjkZ4dLyEkpwIgP0oZhUY/Gm2o3CrmGbopXhOmLOwhH0rsarWDosVCoLwjGAB5vz6uVDhsWpH02
+	g2U+IDLAD0+ozYNxAEZ0AGjPcSNZopP+rnr+DEtyu/DGIajmexAPXBFk3g3qi1sGSBjR0SSrAhO
+	J4A60HPxLbeSvr1HlW4cnDKyvlH353w2bMHxbdWNqqMffthWFJSmJ21m5Eg5fYwxPmtIY61GRGc
+	a0ybtUGneTKdIfVNEhUaYaxzJdsHfwCqyjLXDPuoWMDpOG0bk4Xpu+mBYbzkMHOjwLZhepuqipc
+	MJ8PZHI9eKjGLf40XGzkoLvaGS2JB6hcKVUZYx9wIw2eiT/cq04d26ce8fU8TzLGbueAUpxdafK
+	7PDOjAA==
+X-Received: by 2002:a05:6512:304a:b0:5c1:57b9:90d3 with SMTP id 2adb3069b0e04-5c1bc6d29ffmr14201863e87.1.1796226172357;
+        Wed, 02 Dec 2026 07:42:52 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff98c6sm10143364e87.25.2026.12.02.07.42.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:42:52 -0800 (PST)
+Message-ID: <df172aa2-a414-4648-8ffd-bb3dbc63bf5c@linaro.org>
+Date: Wed, 2 Dec 2026 17:42:12 +0200
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -110,75 +91,57 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 2 Dec 2026 10:18:54 -0500
-X-Gm-Features: Aa3M54pULijQ6pC4Rbj0yt-yRP2HCr0nunv3l445GPz22V19Z4KupPAY4-gIHro
-Message-ID: <CADjmwVVbxqiZg1eQcCVfhDSJ6u+df9q13TRQpMACfNYPdR3FRw@mail.gmail.com>
-Subject: Re: [PATCH] sbitmap: reset alloc_hint to NULL after freeing
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
-	Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org, 
-	linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] scsi: core: Clear cmd->flags for terminal queuing
+ error
+To: John Garry <john.garry@linux.dev>, Bart Van Assche <bvanassche@acm.org>,
+ James.Bottomley@HansenPartnership.com, mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org, stable@vger.kernel.org
+References: <20261130075402.113855-1-john.garry@linux.dev>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261130075402.113855-1-john.garry@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Bart,
+On 11/30/26 09:54, John Garry wrote:
+> If a request can't be queued in scsi_queue_rq(), then we error out with
+> a blk_status_t code. Such a scenario may be the scsi_device has its
+> transport offline.
+> 
+> For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
+> in the block layer. For other errors, the block layer ends the request and
+> so we won't see it again (until recycled).
+> 
+> Normally when a request completes scmd->flags is cleared in
+> scsi_end_request().
+> 
+> However for the error scenario mentioned above, scsi_end_request() is
+> not called and so scmd->flags is not cleared. As such, when the request
+> is recycled we see the old value in scmd->flags.
+> 
+> Fix this issue by clearing scmd->flags in the error scenario mentioned by
+> calling scsi_cleanup_rq().
+> 
 
-Thanks for pointing this out. Your patch is indeed more complete =E2=80=94 =
-I
-missed the dangling sbq->ws in sbitmap_queue_free() and the
-init_alloc_hint() failure path. I hadn't seen your patch before
-sending mine.
+It's even a better fix than my change sent earlier today:
 
-I'll drop my patch.
+* https://lore.kernel.org/linux-scsi/20261202140713.1614683-2-vladimir.zapolskiy@linaro.org
 
-Thanks,
-Thanh
+> Fixes: 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd that did not complete")
+> Cc: stable@vger.kernel.org # v6.1+
 
-On Wed, 2 Dec 2026 07:02:33 -0800, Bart Van Assche <bvanassche@acm.org> wro=
-te:
-> On 12/1/26 8:15 PM, Thanh Nguyen wrote:
-> > diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
-> > index cc7ad189c..620480e33 100644
-> > --- a/include/linux/sbitmap.h
-> > +++ b/include/linux/sbitmap.h
-> > @@ -185,6 +185,7 @@ static inline unsigned int __map_depth(const struct=
- sbitmap *sb, int index)
-> >   static inline void sbitmap_free(struct sbitmap *sb)
-> >   {
-> >   	free_percpu(sb->alloc_hint);
-> > +	sb->alloc_hint =3D NULL;
-> >   	kvfree(sb->map);
-> >   	sb->map =3D NULL;
-> >   }
-> > diff --git a/lib/sbitmap.c b/lib/sbitmap.c
-> > index 4d188d05d..59879e27d 100644
-> > --- a/lib/sbitmap.c
-> > +++ b/lib/sbitmap.c
-> > @@ -119,6 +119,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned =
-int depth, int shift,
-> >
-> >   	if (depth =3D=3D 0) {
-> >   		sb->map =3D NULL;
-> > +		sb->alloc_hint =3D NULL;
-> >   		return 0;
-> >   	}
-> >
-> > @@ -132,6 +133,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned =
-int depth, int shift,
-> >   	sb->map =3D kvzalloc_node(sb->map_nr * sizeof(*sb->map), flags, node=
-);
-> >   	if (!sb->map) {
-> >   		free_percpu(sb->alloc_hint);
-> > +		sb->alloc_hint =3D NULL;
-> >   		return -ENOMEM;
-> >   	}
-> >
->
-> This patch looks more complete to me:
-> https://lore.kernel.org/linux-block/d8da37180d44f60c0d4345683bfa2e3a2cfb8=
-335.1795999192.git.bvanassche@acm.org/
->
-> Thanks,
->
-> Bart.
+The only discrepancy I see is the mismatch between v6.1+ and commit
+54bebe46871d, which landed into v6.2.
+
+I've also noticed that there was a relevant discussion about it at
+v2/v3 times, anyway it might be better to specify commit 4abafdc4360d
+("block: remove the initialize_rq_fn blk_mq_ops method") from v5.16.
+
+> Signed-off-by: John Garry <john.garry@linux.dev>
+
+Tested-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+
+-- 
+Best wishes,
+Vladimir
