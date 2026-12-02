@@ -1,95 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197122;
-	b=v55WpjLNIdKsEedqG8XpZbmhpIspWtLmY4IsLgRw/uA7yegYy5dXv/BJmrM3OVvxEwE0
-	 mqy+H6xX4HHmLi+bCSRgfnNRYQyv9jpidc8J65+QXCDtkbsGvMNCjkzDwY+TrH8w5mg/+
-	 CgdSHLqSnF4FlGoFCqvuBYI923zttKSIVc0vnovgbr+Z9ejhqJgRTUyg1CiygDuV6aJh2
-	 zAv4eSA7z5paxaBEHlhMva8Wy7g+ss+9vdvHwOJU9A8JJPdm1REOEutylKvjR0SDQEgW2
-	 jBTUYfz8dXDcd4veIIbD89qHlV49iAranaj6QWOwfqAY4e3MJ+b8CU6qQJppN23e7xw==
+	t=1796199310;
+	b=jLMAWQk5RpAi5l5zbsE0ebKo68t7f3wvTVAMuo+dXIUgTdkyiY0jTeExIZPgHSVAMBhb
+	 4/mGmMF5K/AFG/iv2j1WQcVPa5pcPfGd2tn4dZNFA6/BlTciOnFDX6gCAPY68gXPbhJPz
+	 u/kuL/ILdGB2jRusUuXXSNxTBmH0lnXMoXCziJAYPlAXqLzbiJpCfSOgO5KFoXvCDlDZ7
+	 65aMOWPU/59BqlNo1r+3qFIDy7bgOTydRDS2lqWOs9/Y9/vs40iphfA8uhwgAU7Mw+wFf
+	 6hf9Q60xbMmOO0cWAJNlmU7e2vCQQfuZass80t8lwKT0x3x9qHROK5M/9toNMITzCRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197122;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/05luk3zLa8dlgz4Hg6EiA7Rw1awK8dU+VtnobtxvgY=;
-	b=SrNcMjdiAWQfGU+r+AQQnxw6OG4i6XRbeCExzVcVsMFFOgUJskzV6q94muDPOsYaA3XB
-	 t12kGSqD2GDRTHcxjHPXvTvKKbjM6T04d7vhC773hfEOeMC5Sp9jlX7B2ojPC/U5qWnfB
-	 E8W2dLAcJnQ+d3wPo5OQjxXb8110EVteZYpeIK5mVyIfEnrWy3kOqoJqbj5/5k8irI11k
-	 DqYp8B1mJPGVPYnWv2+Xg06XO7NSNKtdjncyO0sCV7qY4tgjwRANSq5+jY+BbBntBWjxW
-	 XhsUL3WO58DKguCXHnlKUT7vIvI47uefAqNHgJpyPWuL0mj6tryOah3bWzUjoH8Duuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199310;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=73VLbFrFB4O6RDgAH5B6wMazlrn+OcvjNvoR+iKCSWw=;
+	b=FQMSlxu23DZnlWSgHpvRTTg3xusXgPF6+S83YovNUL2ljA6eMljovrpxL1PWW6/3JDK2
+	 bwp+KTfAZDKm/ZGd0DYiBrjcRNTLQIFg/0vk3mHT1JqvCCAWco4Wi0iOt1evbnmCHWWzj
+	 QxlKdIpuEJ1dr7m5WYjC9705Mx3CBodXUKi0Ia4UACRCR7wxuFvfeGYiaJBLIyG1ATkrx
+	 Vzl1kQJJ6k+SERpUsOXojodfYCcejLqvr08hoLcPDHw7Ah1+VPCjB1nu0k8VBIvsZ+j/Y
+	 qEhcTdgM+j22T4+boyMH4S8VfD8Fr+6/gegt7BJ/B4EfNwoDbR/1jXBlyflimYjmC6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P6TxU6Iz;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d6Dyu7ZU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RU+uvuEq;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F82D606A32E
-	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 07:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F82D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E141606A33A
+	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 08:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E141606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P6TxU6Iz
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso8489749a12.2
-        for <linux-scsi@vger.kernel.org>; Tue, 01 Dec 2026 23:38:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d6Dyu7ZU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RU+uvuEq
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p5je2201520
+	for <linux-scsi@vger.kernel.org>; Wed, 2 Dec 2026 08:15:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=73VLbFrFB4O6RDgAH5B6wM
+	azlrn+OcvjNvoR+iKCSWw=; b=d6Dyu7ZUR+m/nYgEmDkcK8PtT1SVvK/9MxOUsY
+	VHJqzZCizCpzhEaVMLuInLR5ccUnAhiSOZ2cbRQ841Gxo0LSfWLMZjmvzffoiYmn
+	LKauu77s1Mji55LZcl2dIs04tLb0HgF+MtteCNbj2lLkcfq+44G5BJ/pCeJ2x4gn
+	vCHfR9VUlS5keZ07nQQCpdz7L1LiIP13IC+nDynzx8jmlnE3aWDZEtG4SX0WYhwQ
+	BvqQB3LLdRKGTK9ygM8T83xLNs64Gg6H12DY6WkegNcmYvpRNEPxyRChlpMo6U37
+	4J77XDeRabtViWzYSHN9VAMEOiGoEnvHpaTxIIOtvDz0ZRgQ==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja7v3hsa3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-scsi@vger.kernel.org>; Wed, 02 Dec 2026 08:15:08 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3425098ae4bso12374584eec.0
+        for <linux-scsi@vger.kernel.org>; Wed, 02 Dec 2026 00:15:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796197121; x=1796801921; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/05luk3zLa8dlgz4Hg6EiA7Rw1awK8dU+VtnobtxvgY=;
-        b=P6TxU6IzsSS6yC+jWbYgbodsSBhFOx8k7utEfR1BjSe1JfWXaR4utFXLBTE4ZaYqkz
-         Hqpa/NmnR5YZ8CLBgDSHEeA0luAttd6YLJktBlAz9yGrlJMmreWS9+yPro/Pq2+LADQk
-         a0USYEUJOJXKyqorQtCIvR2HDmBpEvCr54XyT6N9z6dTyBLGxlK2O0hhzNgPPt6I51En
-         s/aBgsB/9PVnoYrA0eCIZC5RQKVlWtRVjj/ZrMDBi4ISv7GAoZctfx7HCeRw5JrPY/yy
-         e4Zti21I/pJ9wG3XzySPxjSMAnC892pbBVDnWSLsDHSyX0NivcWMphoSPfUnzxVLUvo1
-         XyhQ==
+        d=oss.qualcomm.com; s=google; t=1796199308; x=1796804108; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=73VLbFrFB4O6RDgAH5B6wMazlrn+OcvjNvoR+iKCSWw=;
+        b=RU+uvuEqAF0YcmoeKVi3TBQOhxGs2zkuQR5n4Nh8DbtlFN2TIgqmNpicPXgJmf5NgM
+         311mQupDq4K4lcoo3DXm3gRQNcNS2f+N6JcKYh5Oku+v8Bq1bADPXr6Pzo60TNni0V8z
+         lff6/SXTCQkJx00k4OEsxF6Wux7O4QHPY2GmgwK2dmuasfI0ESC0uuPIlN3Fzlr8YimG
+         36gCNerDAgQ1e2hP/+fUUGDmn3zbC/JOMqraIGJ47jB6iuDAzZlE3srSjgvJBP4edjkC
+         OROfBryyHdISRlnkZ3wZLLW3jm3sU33WwJacazDSaAqbdOZGIxZ1OXnStr19BSLk6T7v
+         FefA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796197121; x=1796801921;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/05luk3zLa8dlgz4Hg6EiA7Rw1awK8dU+VtnobtxvgY=;
-        b=xdrr2WoapAfxixdsG2SR47wQUKkHCVhx3KLcGJ8vRh41OEnVApSDIJWWPrzMH8EfRo
-         0mFGmI1WrisBnX/4fuNd7gf/agpVX6CAGCEb93Sam+rA6u9Wjo5obP3jHFUr/pw+3xe3
-         /BDhX9oxmjpJ/395mvESUxktZb5UqTDoGeW3ng8/lKX1lgZBaJ5uOyjfn67cmheCFa0K
-         7KVavHDbNb/Yc7ApwuXJ6e6NRy4xQzfVXac2XRMKL9rBGfSMikTZ69NhWtxJ22Kwq6uq
-         Nq8NDIdbmTlG6IV6XEpSsngf0YoRB1apKUkQYosH+5mdO+Kv8o5hzfNYDGMKz7Bgel9j
-         BnAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFug2fYY+FV0k65oyqM99rvOqqLsd75in43JchizeL+TPNfF6VTiuOAjMpvMLkSEVeWbSnAD6hDtx1X@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mM1U9KFaxxBgkocdOW5IM1VbbN7YKyScVqeupZkGTBbiIqsXD
-	ml0Nkii+WydU8+jpzVePn2NaoPBRR4m/eCKutXlyoHivS3omJQ6QTy737y1gfm6rYlg=
-X-Gm-Gg: AZFdTZf6l9zcOXSw2MndBLWzkR8K/uLaFYr4XUCRbedwnFtDgygyfx+vMga8PS2uUPU
-	LLUpDoWh5k2FSy8316iYbVexvMuc6IAOv7l0wA1Qzz8s3bJSzN2zzEF4xJB6r40QvI03pTIDjgQ
-	753+ipdBHLvmk+OhJSoFHHoLKIIM04wCawC+J8+PMMGjyGNpH4KcJZdhRKVEW7AkgcnZFiygbNh
-	LZdQGOyzp7iB4N/A5qGJ4mWIWf3o6cMatnoMIYznpb+QxClA9A1vNw5V/2rUDBGsEdEcSRKx0Io
-	ot/yv/ijfkFn9Nksva8wzlSj7AfERegHBf7PTKn7o9g2QtMkCApwzwUkkAeF7uE6ktMyYVLRtkT
-	2e69KqkIMQ/xbbfpVbFHBUb1rzP/Zn77Oq3RK/rwwefI3SlMiSCdUpoRl1+lh+hfDX0XGD6Eoxv
-	s5Cco5Gytz8nalY3Lfy3ntZg+FTMDn7rTtEQTS4ruVLP+DFgGgSbMi7m64YaB3Ddqj/z9E3Etsa
-	n9NIe61jE4Xpgf1ZsafEPAcd5O3ryUxSFNkRUBtstC2SfkFNyQIdhDFg6L7YRcuHtqS5UV/gsn7
-	8BUyy+/2kIP+93fNuKFASvh5yQRn90c8q3mSc+gxuXyp7YDF5bIj6iDv0FeeX6mztgtawsz0+VD
-	fu6guGg1xDkXGY9Y4B1b2dj5ICiZKqEe3azTlPLjQ7+BIdgsIFSzHzxGJj7Z51LHYbFVKdNMspa
-	ySZYpnDzV7AnrgTV6FZ+SZmA==
-X-Received: by 2002:a17:90b:248e:b0:3b5:29e:11a8 with SMTP id 98e67ed59e1d1-3b5029e13e8mr18331095a91.8.1796197121506;
-        Tue, 01 Dec 2026 23:38:41 -0800 (PST)
-Received: from LAPTOP-3B99V33A ([240c:c983:10:3f3:204f:902a:c2ed:bb15])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4efb59622sm18530971a91.4.2026.12.01.23.38.38
+        d=1e100.net; s=20260707; t=1796199308; x=1796804108;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=73VLbFrFB4O6RDgAH5B6wMazlrn+OcvjNvoR+iKCSWw=;
+        b=jLBUXynJFRa8S8dRSuAmG6KObZ8ce/kMzxhRaa8ZYiNCsaiJ5dsm14+KJDZkVkaUp1
+         hQ/jX4CKB1a2oPVYL3XQjtTLJcw5G3TNXgNVZTJXgOMp/Q92LvXeBgSfREglPrVpPIXB
+         686edTRnAhhdrJMflNEyK9Fb4MRufnURpvWScPeSQTCzUKoJ8HcZOQRINgRte/2VAIey
+         Ulb2UURtZuw6d62V6fMwD9T6B+Ga7ru8+6wSOVpGfZ15X0OGoDWwzE1GhWdlEz5ZsD6W
+         633W2FHH6NGVmby/+1mYD5OeWbp2ZRmruCY91kQnZIVFbjrSyjzjRbzIBg0tIxeJdzR9
+         mysA==
+X-Forwarded-Encrypted: i=1; AL+hErEXSTLkJhKnwipUpWe8faMTbow8yUvYtt5WUnOErNZRYKajqGxax7EiPQYI3KkIqc9z8vuvr908IorE@vger.kernel.org
+X-Gm-Message-State: APuU4Z9U3H0JWFHT4H1RlQSbi6MANT5J7ZdV/NpUdOfmMKkV+ehJ5hYg
+	zrMgaSJgMJ4i+DNMkiCQIPSv16K+ZMlKlvKLDptN3r6XoOLwkAjabA8nb6KsPBxXTQ0WjtA/wiz
+	VnEJ86g2vjwKWms8plVrThfmwteWw/4zcozo2qWtAROMHwJ3lg5xzlYecTwmXVZb8
+X-Gm-Gg: AZFdTZf2c6m4i857g5DUAnf4yWrH3MRdldFD2lWwf+w910mtZpF125wjqao8aLnzIrj
+	AknZmRkPcz8hpjl9WnPdmPW69avG9aXqL93JOHeO2mkni7ww8Pd35KCjPCfazsqT/BwSrk8QyvU
+	PKnmD/qEtfWY4JHk0bR1QTwBFUNRBFpr9c8H87z3VjsNttIxtEY3AD9LoBm1L1eIElz2Rut6H8C
+	c2Nt4oKcdmsKru+VrD/nFlYWlS83pDo1nwTlEexFpOJQLttFZrwuxrxg3oOD218VcqNjRFBzbVA
+	LEUyLtkrjzdztosJxSZRv2xoF/Xi5WDO/au63J//eknpgzTiwzH+vlZ8u4MaXqimSpnKar1jgwU
+	bGztkqbnNFuA9Pcshv8UWILAN9Z4Zxau7H5FLLCdW80adFYZu+8WT8jufK6IRk0bLrCKpvHV35v
+	oqIpUIp3gRWA==
+X-Received: by 2002:a05:701b:4583:20b0:1ab:cbd0:1c96 with SMTP id a92af1059eb24-1b55247f0e4mr36037000c88.4.1796199307720;
+        Wed, 02 Dec 2026 00:15:07 -0800 (PST)
+X-Received: by 2002:a05:701b:4583:20b0:1ab:cbd0:1c96 with SMTP id a92af1059eb24-1b55247f0e4mr36036968c88.4.1796199307204;
+        Wed, 02 Dec 2026 00:15:07 -0800 (PST)
+Received: from hu-ggoripar-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm88145403c88.4.2026.12.02.00.15.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:38:41 -0800 (PST)
-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-To: mkp@kernel.org
-Cc: michael.christie@oracle.com,
-	bvanassche@acm.org,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: target: use kref_get_unless_zero() in PR deve lookups
-Date: Wed,  2 Dec 2026 15:38:31 +0800
-Message-ID: <20261202073831.1198-1-luob87709@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
+        Wed, 02 Dec 2026 00:15:06 -0800 (PST)
+From: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+Subject: [PATCH v2 0/3] ufs-qcom: Add specified gear support for multi gear
+ scaling
+Date: Wed, 02 Dec 2026 13:44:57 +0530
+Message-Id: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -99,130 +115,99 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIHTD2sC/yXNwQrCMAyA4VcZORvIogzxVcRD22U1snXarEMYe
+ 3erHr/L/29gklUMLs0GWVY1nVMFHxoId5eioPbVwMRdy9SiP2EZDF9hnnAq46IYxWW04EZNEY8
+ kdOaenPgOauSZZdD3b3C9/W3FPyQs3yrs+wff6qksggAAAA==
+X-Change-ID: 20261201-b4-ufs-qcom-multi-gear-scaling-30e082d0aeb6
+To: Manivannan Sadhasivam <mani@kernel.org>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>,
+        Ziqi Chen <ziqi.chen@oss.qualcomm.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Authority-Analysis: v=2.4 cv=WJ7qzXsR c=1 sm=1 tr=0 ts=6b0fd38c cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=WlcqR77dd5VvDQ4quV0A:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-GUID: 78kMHM1rSuZd6qP7JutRT28qVs7StqWe
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX5Hr9IZbc3toh
+ L9jDUz8+X1+ghMCnHJZBVGefgPQsIpQYIv4dpC997P4qbZtm7aej5IHfYiTq7Y0DJsAJ5ODl+sC
+ joDNy8gahZ+WcCpBO16/76uypUu9FpY=
+X-Proofpoint-ORIG-GUID: 78kMHM1rSuZd6qP7JutRT28qVs7StqWe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX6kh/sZ/BnTbJ
+ zTr0eA8u9rCot3hpmmXmFG0AhSmoWjnOQuCkOaWosHcVoxT6lnf3/eJdL0KTn6MReS3G/47hYgM
+ 3JLiIx9UtkPR/LwBeMXnq7DVOjhvYZJkKAx36T37fX+js+qP55H9I0/31uLbTFsTZyJ9ZOwmZD9
+ abBig0Ha0iBrUPLq1eZ/QAQMyIrv1NLJUtIQQmADzfx9NFPRVlAZ0MqKljiVE4twMXjdwZxpVFd
+ 4Ouh6sYH8h3oRk7WV8ilmQifEJvW5xxN5WsEcWW/jeUenQNLIe07Zn1dp6epcDbHWf5+BpqMs0P
+ xSDP4Y+QOc/WI39DsfFSbF0dnYOg/+/+e0xU0+SSj9i86Heq2Fx8jTlAycMpzlO3HpYIf5eR59H
+ j0MTd0tcMDwxSirPP7WLtGyqc7/T7yAxFovmeYaiJhTAMIj3aqFTIB3xO/Hs8Z6o5l0gRqShlg3
+ 6c1aXT4Wo2wF/lWit2A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ spamscore=0 phishscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020032
 
-core_get_se_deve_from_rtpi(), __core_scsi3_do_alloc_registration(), and
-__core_scsi3_check_aptpl_registration() look up a struct se_dev_entry on
-nacl->lun_entry_hlist under rcu_read_lock() without holding
-nacl->lun_entry_mutex, and then unconditionally call kref_get() on
-deve->pr_kref.
+This patch series adds support for configuring UFS gear speeds on a
+per-OPP frequency basis for Qualcomm UFS host controllers, enabling
+more flexible multi-gear scaling.
 
-Concurrently, core_disable_device_list_for_node() (and the dynamic-to-
-explicit replacement path in core_enable_device_list_for_node()) unlinks
-the entry via hlist_del_rcu(), drops the last pr_kref via kref_put(),
-waits on orig->pr_comp, and frees the entry via RCU.  If an RCU reader
-finds the entry before hlist_del_rcu() completes and reaches kref_get()
-after pr_kref has already dropped to zero, it resurrects a zero refcount
-and later dereferences a freed se_dev_entry after rcu_read_unlock():
+On certain Qualcomm platforms, the UFS clock frequency and gear speed
+do not have a strict one-to-one mapping. To handle this, the first patch
+introduces a device tree based configuration mechanism using the
+"opp-level" property within the OPP table. This allows each supported
+operating frequency to be explicitly associated with a specific HS gear
+speed. When this property is absent, the driver gracefully falls back to
+the existing default frequency-to-gear lookup table.
 
-  refcount_t: addition on 0; use-after-free.
-  WARNING: lib/refcount.c:34 at refcount_warn_saturate+0xc0/0xe0
-  Workqueue: target_submission target_queued_submit_work
-  Call Trace:
-   __core_scsi3_do_alloc_registration.isra.0+0x6ce/0x8e0
-   __core_scsi3_alloc_registration+0x9b/0xd60
-   core_scsi3_emulate_pro_register+0x5c4/0xe60
-   target_scsi3_emulate_pr_out+0xe93/0x2040
+The second patch applies this configuration to the Hamoa platform,
+assigning the appropriate HS gear levels (G1, G3, G5) to the
+corresponding OPP frequency entries in the device tree.
 
-Use kref_get_unless_zero() in all three RCU readers, skip entries whose
-pr_kref has already reached zero, and avoid storing a dying se_dev_entry
-pointer into pr_reg->pr_reg_deve before a reference is acquired.
+The third patch applies this configuration to the Talos platform,
+assigning the appropriate HS gear levels (G1, G1, G3) to the
+corresponding OPP frequency entries in the device tree.
 
-Fixes: 29a05deebf6c ("target: Convert se_node_acl->device_list[] to RCU hlist")
-Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
+Changes in V2:
+- Retained Reviewed-by tag from Mani on hamoa.dtsi
+- Drop __func__ from dev_err() [Mani]
+- Fix variable declaration order to preserve Xmas order [Mani]
+- Fix opp-level validation to check OPP_LEVEL_UNSET 
+  explicitly [sashiko-bot]
+- Add Talos DT opp-level entries
+
+Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
 ---
-Found by static call-chain audit and reproduced on v7.4-rc4 (same code in
-v7.4-rc5 / current master) in QEMU x86_64 with CONFIG_KASAN=y,
-CONFIG_TARGET_CORE=y, CONFIG_LOOPBACK_TARGET=y, and preempt=full using
-tcm_loop + configfs mapped LUN unlink/relink racing against SG_IO
-PERSISTENT RESERVE OUT (with a kretprobe scheduling-delay helper on
-target_nacl_find_deve()).
+Giri Prasad Goriparthi (3):
+      scsi: ufs: ufs-qcom: Add specified gear support for multi gear scaling
+      arm64: dts: qcom: hamoa: Add opp-level for UFS gear speed
+      arm64: dts: qcom: talos: Add opp-level for UFS gear speed
 
-Validation:
-- scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
-- W=1 KASAN build of drivers/target/target_core_device.o and
-  drivers/target/target_core_pr.o: 0 warnings, 0 errors
-- Patched QEMU regression: 1000 PR iterations with workqueue preemptions,
-  0 refcount warnings and 0 crashes.
+ arch/arm64/boot/dts/qcom/hamoa.dtsi |  3 +++
+ arch/arm64/boot/dts/qcom/talos.dtsi |  3 +++
+ drivers/ufs/host/ufs-qcom.c         | 24 ++++++++++++++++++++++--
+ 3 files changed, 28 insertions(+), 2 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261201-b4-ufs-qcom-multi-gear-scaling-30e082d0aeb6
 
- drivers/target/target_core_device.c |  3 ++-
- drivers/target/target_core_pr.c     | 20 +++++++++++---------
- 2 files changed, 13 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
-index c5d5d6a..46ade15 100644
---- a/drivers/target/target_core_device.c
-+++ b/drivers/target/target_core_device.c
-@@ -220,7 +220,8 @@ struct se_dev_entry *core_get_se_deve_from_rtpi(
- 		if (lun->lun_tpg->tpg_rtpi != rtpi)
- 			continue;
- 
--		kref_get(&deve->pr_kref);
-+		if (!kref_get_unless_zero(&deve->pr_kref))
-+			continue;
- 		rcu_read_unlock();
- 
- 		return deve;
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index ca1a280..3a866af 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -626,6 +626,7 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
- 	int aptpl)
- {
- 	struct t10_pr_registration *pr_reg;
-+	struct se_dev_entry *deve;
- 
- 	pr_reg = kmem_cache_zalloc(t10_pr_reg_cache, GFP_ATOMIC);
- 	if (!pr_reg) {
-@@ -652,15 +653,15 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
- 		pr_reg->pr_reg_deve = dest_deve;
- 	} else {
- 		rcu_read_lock();
--		pr_reg->pr_reg_deve = target_nacl_find_deve(nacl, mapped_lun);
--		if (!pr_reg->pr_reg_deve) {
-+		deve = target_nacl_find_deve(nacl, mapped_lun);
-+		if (!deve || !kref_get_unless_zero(&deve->pr_kref)) {
- 			rcu_read_unlock();
- 			pr_err("Unable to locate PR deve %s mapped_lun: %llu\n",
--				nacl->initiatorname, mapped_lun);
-+			       nacl->initiatorname, mapped_lun);
- 			kmem_cache_free(t10_pr_reg_cache, pr_reg);
- 			return NULL;
- 		}
--		kref_get(&pr_reg->pr_reg_deve->pr_kref);
-+		pr_reg->pr_reg_deve = deve;
- 		rcu_read_unlock();
- 	}
- 	pr_reg->pr_res_mapped_lun = mapped_lun;
-@@ -927,6 +928,7 @@ static int __core_scsi3_check_aptpl_registration(
- {
- 	struct t10_pr_registration *pr_reg, *pr_reg_tmp;
- 	struct t10_reservation *pr_tmpl = &dev->t10_pr;
-+	struct se_dev_entry *deve;
- 	unsigned char i_port[PR_APTPL_MAX_IPORT_LEN] = { };
- 	unsigned char t_port[PR_APTPL_MAX_TPORT_LEN] = { };
- 	u16 tpgt;
-@@ -958,14 +960,14 @@ static int __core_scsi3_check_aptpl_registration(
- 			 * is released by __core_scsi3_add_registration() below.
- 			 */
- 			rcu_read_lock();
--			pr_reg->pr_reg_deve = target_nacl_find_deve(nacl, mapped_lun);
--			if (!pr_reg->pr_reg_deve) {
--				pr_err("Unable to locate PR APTPL %s mapped_lun:"
--					" %llu\n", nacl->initiatorname, mapped_lun);
-+			deve = target_nacl_find_deve(nacl, mapped_lun);
-+			if (!deve || !kref_get_unless_zero(&deve->pr_kref)) {
-+				pr_err("Unable to locate PR APTPL %s mapped_lun: %llu\n",
-+				       nacl->initiatorname, mapped_lun);
- 				rcu_read_unlock();
- 				continue;
- 			}
--			kref_get(&pr_reg->pr_reg_deve->pr_kref);
-+			pr_reg->pr_reg_deve = deve;
- 			rcu_read_unlock();
- 
- 			pr_reg->pr_reg_nacl = nacl;
--- 
-2.43.0
+Best regards,
+--  
+Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
 
