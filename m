@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255485;
-	b=dTd2X8r0PJe8JKsbWaeBGY24Id8C/7oT9cM0v8FjlP8m8RY8lualVhTr/12Lo/2YS7ch
-	 03VKLpL8zkb6fBCetBsRdWykjW2W0f9jdC2E6G1E//LeQe7MzECQVGRMQEnvKDR0E2GhA
-	 L1M3UN1bgK33Ehmxpa4oIZs+TNzse9dLQCDWbea8NsqObg7/mpdIPXa79RcFOspJi50eu
-	 IP3H9Wb6gVXFql/qXS5tgqv0KfQrqo9Sppl65kG80wQvSdjfyMfbnjkVwQP335f+vgGTJ
-	 mwdnIxyPY4wRC1U8v8CYRiirmAVNsksrP3Modk48/+U5TxxC18FfRdn2kh6F1KwAHjA==
+	t=1796255486;
+	b=alfuX5HA6/q3Tth4HIoC8M6SQHYgSVQEXZUCYybHLehQ4o59B+gnF7/KE6ztLY0EQ80O
+	 +Dajfvj6xVeHZz62H3ho8XRfRGLgff5xJTCTpqe/JujmltXtH5uWn5vCFyM94pF5uh/nY
+	 ed7M5KDOsuY0bIjb+s1FWVnmrr6OakJZnSTWfCvjVVMrn5A1Mq0Ms12To6xhAUBdm293B
+	 UAIKk2Q+V28+WTPlLlyJXxTaJTS+laXgir7evoDImd6/IWfkA52zrMRp4AIAQqSMhitIr
+	 HVDYOEPL8un63bO2/6saFORA1zDjP5IF9xuPenT/Tzu9GCHPITUj9sCNuGyDGwMbfLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255486;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5R0XecGOcWEcsiAY0mlahi3cCKaNYsUHmKQ1gpHN3x4=;
-	b=VtKpIE6z1kHrrsCm77kUrFksfs4vI9urK/euIkhDjGOD92bXLJxGuRwyAZ+CE/JRHQTI
-	 pyIH6UzntWIo/2WU4jc9zX3HpHBGImfu2Yjo/gmg+P0tOxh33yi/a+oK4RTUz9mQHSi6X
-	 M2w07VZAtJ6lwpCRPLTZCZnbuV8TF7YCLk/ian0c1qeDZcTgVs8RbM56B3tC/AqPoxZxL
-	 VYhJBAIK5r/Gc3Y9RP76Qy0PF0yRwMq5cvC6F7L1bj5DlWEb+uR356nhCG0NPsCApaRpg
-	 ZQXPTiN2ewJT9hN6poAw+dTATqVVkBoWQNC8fn9L6sji7O5i0EmQ2vEKOSVks/8mBJg==
+	bh=5Z+Nr6ZmUiD6nPUF1NvsiN4N1NwSe9/cYbAUnXGFkxI=;
+	b=F/S8+ya8f0gYK2KrhAZrAM/gOPosUpEZSH9Ofy1axDpRs0+LWwnABLsxOqJiNaZMb+eJ
+	 HoIvS49oM4PAXK5MotV/Sw54X1Bg8e/NxQbhA4NJVb+XxNXhzAh74GvmfUrPdX8zyLzpn
+	 Q9DkIBMsDK742W6edBt4/o/RAe7epPe1Kd+iGYbTvTj6twpPuGteDM1Oi/BoK+rSB3+vA
+	 Gq34HaNtGq4pk+A9GgSHj0mWBs6L7ApPET2HkCXll9Kae+9O2I50FmWWOiXEtw64cUo1B
+	 j3xpvc95Uus4K3lyEWHfalKz3DLD5hspRXB3v6firs4gcYzVmJiFQ9f8b3HXzX37sHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wybDHAaU;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kgXl6Yl4;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9E8606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AF2606A335
 	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 23:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9E8606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21AF2606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wybDHAaU
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c34ba1de84so364996e87.0
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kgXl6Yl4
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3adfb744fa6so11643971fa.2
         for <linux-scsi@vger.kernel.org>; Wed, 02 Dec 2026 15:51:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=linaro.org; s=google; t=1796255484; x=1796860284; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5R0XecGOcWEcsiAY0mlahi3cCKaNYsUHmKQ1gpHN3x4=;
-        b=wybDHAaUJiLblz+p9FUYCozYiX8V+Wo7E8et9rGQdIzsVRgNjGQiHHcMsDTSoAHam5
-         TbZILHwxyHh/NkL1F5zS0s1oB+/KEE5dIfbgMza+D7x4jk0t+MGIUMOHCGBtb86yJbPi
-         smtM6tKt+mRmlJF0ElYAuXxe8wDNxOyJAUT5eHCqM/Wh1ZKmI61Hyp4t7x7sfs2faHE4
-         GDEOqgr8WM151r8y3EVM9lVZOcSEpezsF2OjceJli2Z636xcWK32F1aQOWdrV6vRIUiX
-         pg7zxX1cRKpFhZitFVKW81XIdAiotnimIFBsddc2aW7p9qCZTeBxeYYO6+w0xrctnuLO
-         jkQQ==
+        bh=5Z+Nr6ZmUiD6nPUF1NvsiN4N1NwSe9/cYbAUnXGFkxI=;
+        b=kgXl6Yl4JYZ4dnzVxXNjVtckqgb1z9nobS64X8/1Upcq+NOTDWGgvTaezArfKTLTJB
+         TtD59/UKzpfIzksI+h+BQjvTGoWc1yPGdTHLzgcTz+p+CUVz4mj3BYwW7mCyDw7G1MS5
+         st2rtMrFtebd3f51xcO2f2qYOnJJko26Q4+3SR3mWnePLmkvTlXGSqzLMED8B8t3d3it
+         U4Slzp85gmSXFdf9i824XrS3LaaDZRrxBglomoRoMLT39OSLDR48EaXzXhuao6omcmKm
+         soBuQEKvi0vwP5/UGUtegUUlcYtYeQmFAjnIFCi4ZFeHUByUnJK4ifZoEgPoVjPwxsHM
+         einA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796255484; x=1796860284;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5R0XecGOcWEcsiAY0mlahi3cCKaNYsUHmKQ1gpHN3x4=;
-        b=hIt98BI/YIJ2dI+epsYnVfnhIPLAbJ9+B1Drrqq/buNzcbakdjBQfEh2GbdgB9zo80
-         ZAeaWIdB5Ry/g4bSuqhw+g70e7HI2EEQEcRFgVRmBfV6nL/UtYwa8OKkbCNNxyfB1wXx
-         F21HjRIekR4k3Jr5mJ1H6mTqHVwNbLCdicLDKm/s6yiM7/G3A8GAJzZoLAMPtU+C1uM/
-         9utp2Y+5yCPVpRIyLHsKFk5i4La3tV4+vthaDWuhNzesy0yt/1I/x6J+OEIcMdy5XUkI
-         XD6SYg/anglWlLJHeEiC2QAYJcK7eIzUDhmVEqQO9Ee2fZqVHiPpOUphuCA34pjdDCVa
-         cj4w==
-X-Forwarded-Encrypted: i=1; AL+hErGG5RHlRH+F9KBYZdV44ViwUqiBGKlQui04uunn2VE6pABvQ3PVoZfZWGhmnQJdEOJ05qC3gqz8jY+0@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NvxYFIXKLXIMcuJCP1wOh/D92EhwAxhTNc5VGaSgJixnm2UkY
-	VoQLzDcqcVxOeJUw8F1Y+ZNN3p9GyLwrv2tOa7qKU5SRd9wYTbZ+73RFeurT+NDaM3g=
-X-Gm-Gg: AZFdTZcAY7HmgPxkRFVyyjEEIbiujXNVAIS+X3RyO4PRGFILm+u7LlSGWhr4qLExTcd
-	7taYF/d7p5EikIBzo4zpbdMGjsI9PPGCl51Ky7T4qL84VD8CSR2aEv3oato8L7LwkCYFgbCjJNH
-	bEavfOGhWY3EOUol/F03YdrQEdzvblLSEplJlXfdBMucc6RCfYx3HrDLP9mp3Po1Sxd/EXIH1YY
-	Ke68z9HXa8pog+iKiQD2Qot/8cjIOjNUJdDbmTVEBBptEjFoUAXBVZmRcBf1ji/YDuktEQ3Ok1H
-	jfWtzguaM3RMDtkO9AvB1pUUJQ6lIFRniMcrWC7IfQnyAx5KvDhcmjvHBCPtKTP3tBnZ+PzYzeb
-	7hCP1dmwO1Nr0SOfT1c/GpA5lG/HxuQTn0OgEM5abk/0CKjyvfn9uEbie5FSR0I8Wler6W+VoeI
-	UMK7vd8uP7Rx/AuHbcOQCqYl/E2QXMD5bsUv2U3t6W0ecbAFBvitf0j22RTUiEkbILh4vhwPGPK
-	HbE/lTz82O7wfMU0TPJNcfuDzGFb6xTCwd1PW0SIQaT7OF1YmkfI7DbAWhPRR3nb71lKhuIPblv
-	6WSsDjUOaHpwsQ/2gK8qURPRowsk5JSWLgrDXKJsq16Xfda3fWomWV9Hx683CqUYQHSi2g==
-X-Received: by 2002:a05:6512:3d1e:b0:5c1:7a17:6f69 with SMTP id 2adb3069b0e04-5c37b6a6b4dmr6806e87.6.1796255483550;
-        Wed, 02 Dec 2026 15:51:23 -0800 (PST)
+        bh=5Z+Nr6ZmUiD6nPUF1NvsiN4N1NwSe9/cYbAUnXGFkxI=;
+        b=EzzpMtAs0kmgaLT11L6rgq4H9zjPok1Izg4Lv3f+bAy/8IdoNeM9+AOXnHilKDrOEA
+         bz17HAoOHUiWNW7DzY8qmFLjSnjPg5porLGH17M18DbJXG9cm335Ey5ORw7uGaU/GRqr
+         J1AuC+VdbC9Rui3nryPiJQ3vkInK0Cph0kt1/AS8WOMci3A7CHjzYutuzqD57Jo15nFw
+         OQJYlz1JkZXKrQVl4ZB/MnL6K0MMVtBG1QexwaJyWNlDSkQR8aN6783rE7/ZwJab0wUw
+         4bThokBq1ax4CtCewoMl4RrPvRaJEtL8sdXta4zyeAMg3q5zYVbKZ1/Xj1/JUuxm77eB
+         /LSA==
+X-Forwarded-Encrypted: i=1; AL+hErFE36byBkr6f376k4u8srEH1+elU27H1raFUmeOJkc2DMWrav2w7Oii2vHD4V6CnAaDUnRUb+6PDDMk@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+WQtXuLTcMbmL6G87ilwrZOJyc+rQzUO7rpYKALIHn5htFokt
+	A59zTGiXABR3lEFMt/wWSAg3+o4tGt76+2l1/SP1RSDi0sYHPMOD4xJ2uQlstjZSd8o/iRMPsvE
+	FBprDSsQ=
+X-Gm-Gg: AZFdTZeUD0M3v/jehovrorVtNPj6gVYs5qurge6F7wqu+b/OpjCflqsYSws5mzgZX7c
+	3Y7RRzeRu7rCWeUYnyTtJAvnE9vN9qWbC5Lyen4XY9+EnUyEggFC3KdW+6019jlMdXySdj8GWEE
+	6x7jArKsxmmVxlZ5DGxD7YjYNDPeG4TKFwlmAgiKNd1gGMuuIoUZyZlqPBSoeFRkg96di6diVS8
+	5B2F9IdTWEqZ+e0DuLJ/k37ZebHb0bqcG+WaZ3JVCeRykQ2v8FtmWJXG+WNKUD+piXOdNerYffi
+	SsZ3RNJ6inxFIqPF/PitIk7kOGjGBVA9qjl2kK50eamKK2YjcxHXndIrEp70f1QKRmWV1D9nndO
+	/htf9q/uNSSTn7x4nQ5cP/6DkQztB52KJ+LSBAJkUp9EzlnvIF+a2OeSAzaaz4XsxyctCuZC8Qm
+	0qX3cdk5VwPOJ6mg8yPj4y6dEUsDEx761/8z76vX6vxFwvIO7UgfIzElESQmcIyMP3dfWx2999n
+	2s1tnXhQeu47tjrFrpFZ8nnqMWslh8ZLzvvDqrjrVngqp9oYmRg5qgCsBel4d4XmXG1dS861Rpv
+	j5UAayf1j6fFY1Hm1dGn8R6rJmS0o+Snk47T7uKKP1pn0D7/RySoiGht+zqmgaXRHihA8A==
+X-Received: by 2002:a05:6512:260a:b0:5bf:ba43:fa67 with SMTP id 2adb3069b0e04-5c37b697705mr4240e87.6.1796255484344;
+        Wed, 02 Dec 2026 15:51:24 -0800 (PST)
 Received: from thyme (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf332c9sm10148888e87.7.2026.12.02.15.51.22
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf332c9sm10148888e87.7.2026.12.02.15.51.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 02 Dec 2026 15:51:23 -0800 (PST)
 From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
@@ -86,9 +87,9 @@ Cc: Alim Akhtar <alim.akhtar@samsung.com>,
 	Bean Huo <beanhuo@micron.com>,
 	Stanley Jhu <stanleyjhu@google.com>,
 	linux-scsi@vger.kernel.org
-Subject: [PATCH 1/3] scsi: ufs: core: Set CLKS_ON when ufshcd_gate_work() keeps clocks on
-Date: Thu,  3 Dec 2026 01:51:11 +0200
-Message-ID: <20261202235113.1632498-2-vladimir.zapolskiy@linaro.org>
+Subject: [PATCH 2/3] scsi: ufs: core: Enter hibern8 in ufshcd_gate_work() only on an active link
+Date: Thu,  3 Dec 2026 01:51:12 +0200
+Message-ID: <20261202235113.1632498-3-vladimir.zapolskiy@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202235113.1632498-1-vladimir.zapolskiy@linaro.org>
 References: <20261202235113.1632498-1-vladimir.zapolskiy@linaro.org>
@@ -103,64 +104,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ufshcd_gate_work() returns without gating when a request is active,
-the device is busy or the host is not operational, but leaves the state
-at REQ_CLKS_OFF. ufshcd_hold() then queues the ungate work, which
-enables the clocks a second time. This powers the PHY on twice, and
-the next host reset powers it off only once, so the PHY is never power
-cycled and its calibration fails with "Failed to calibrate PHY: -110".
+ufshcd_gate_work() sends DME_HIBERNATE_ENTER without checking the link
+state, while ufshcd_ungate_work() exits hibern8 only if the link is in
+hibern8. After a failed W-LUN resume left the link in hibern8, the gate
+work caused a UIC error, a 500 ms power mode change timeout and an error
+handler run.
 
-Set CLKS_ON on these returns, as the is_suspended return already does.
-Check the device and host state under clk_gating.lock as well, in the
-lock order of __ufshcd_release(), so that no ufshcd_hold() or release
-runs between the check and the state update.
+Enter hibern8 only if the link is active, otherwise only gate the clocks.
 
 Fixes: 1ab27c9cf8b6 ("ufs: Add support for clock gating")
 Signed-off-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 ---
- drivers/ufs/core/ufshcd.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ drivers/ufs/core/ufshcd.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 7d0e60e07302..3ec8e27df554 100644
+index 3ec8e27df554..eedd74d7dbdd 100644
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -2056,6 +2056,7 @@ static void ufshcd_gate_work(struct work_struct *work)
- {
- 	struct ufs_hba *hba = container_of(work, struct ufs_hba,
- 			clk_gating.gate_work.work);
-+	bool keep_on;
- 	int ret;
- 
- 	scoped_guard(spinlock_irqsave, &hba->clk_gating.lock) {
-@@ -2073,14 +2074,20 @@ static void ufshcd_gate_work(struct work_struct *work)
- 			return;
- 		}
- 
--		if (hba->clk_gating.active_reqs)
--			return;
--	}
--
--	scoped_guard(spinlock_irqsave, &hba->host->host_lock) {
--		if (ufshcd_is_ufs_dev_busy(hba) ||
--		    hba->ufshcd_state != UFSHCD_STATE_OPERATIONAL)
-+		/*
-+		 * The clocks stay on. Do not leave the state at REQ_CLKS_OFF:
-+		 * ufshcd_hold() would take that for "gating done or running"
-+		 * and switch the clocks on a second time.
-+		 */
-+		scoped_guard(spinlock_irqsave, &hba->host->host_lock)
-+			keep_on = ufshcd_is_ufs_dev_busy(hba) ||
-+				  hba->ufshcd_state != UFSHCD_STATE_OPERATIONAL;
-+		if (hba->clk_gating.active_reqs || keep_on) {
-+			hba->clk_gating.state = CLKS_ON;
-+			trace_ufshcd_clk_gating(hba,
-+						hba->clk_gating.state);
- 			return;
-+		}
+@@ -2091,7 +2091,8 @@ static void ufshcd_gate_work(struct work_struct *work)
  	}
  
  	/* put the link into hibern8 mode before turning off clocks */
+-	if (ufshcd_can_hibern8_during_gating(hba)) {
++	if (ufshcd_can_hibern8_during_gating(hba) &&
++	    ufshcd_is_link_active(hba)) {
+ 		ret = ufshcd_uic_hibern8_enter(hba);
+ 		if (ret) {
+ 			hba->clk_gating.state = CLKS_ON;
 -- 
 2.53.0
 
