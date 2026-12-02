@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796189103;
-	b=d5SRuIkmPCHjcTLsvajyKzgcI1k9ZrX1HNZ8k2YNkXUtI0KFEqHlZraK/pPcAWulDyGF
-	 QRokxg2K72sMlmynXlFMNqHScgQzZGkbEEkurfKK+xqE8dlATcqK8LyYFPZ4S/UAh0IWo
-	 7MnR1o1F+5Ul+ximiTymD8HNIPH09r0aDW4bOtPvyZiWwwfdMtnKG2tNFCR8UNqHJaaWj
-	 kK5oUBZI4wHymO3FvNiF4k08OAU5GdinQylOy4tz4c0itbPJNByekG+qx/WqjhjyTQRT1
-	 DbS1fcF79579dW2Xh1f3eUgdEx9Ue9ksbHDRRVp8doIlfwnbNcRGwOgrU8BQNrbxDCA==
+	t=1796189666;
+	b=HBT/WbJnx7x4vMtDnLk0pX/TgKMbdC47DOdnU6j9r8ErVblvkC/FtMlpDalZ2VsCVKd1
+	 9u9hbmov+A2QBAyI8p4IgxpVwp5hSBC9KhIs5Q44jl7MAaru9VvyQAnFPcIdDqjCUJ/aT
+	 3FNgrqO1ALLxIOGdo77TD37lloTXpPKcS2tat0J1KlMUxetwNaXYGDnMUq3wuYBOEwG+n
+	 pSWYiBNc7IfD9zxcaksaU0htywofpZfX2k90hzMeOe+jGj3+Sp9EkaXk81mp7ux0h62vW
+	 ejG9Ew9tAwQK9cIH+wUvMYr8hDvZXTGUDH1nvWfOAzDpZPlBzhHq1PqL+39nBzOZnQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189666;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=AiKxCh+9BvOxEXLlSP5CqBkGQjFACk7dxQ5tMX2Ztfk=;
-	b=oRzM3Yn37Is2sXHUdfheggovmi3iARJX1IkJQGF3NEOtgyEPCCqnWorovapVsYpIxtBs
-	 XLZWxUgyShJJlBYLRqv2Gho7tBNN6cIxvCFFpr1sJHJ06OFTVYBbdqC0huqV3SzQuUYcr
-	 9oHPZok88OsIHaOia1+7IPfIcaxZfGoCldGVRXL754H5jq1g7e5au+WblIUp2/qGo6IoQ
-	 Eb4nXFVLmq3f5TF0fZ7fgalBXVCMW2nDvMgZuFzFfvsQa8sYyiUTjcuSdJWVFtOj/PuOB
-	 HH/Ma+3B0A+qGxGBArY+Sei6+Y8zOpYOyV6WxFjLLjgt+lYT2gGz6b5VzqdtD7tfV9A==
+	bh=VFqz0boNSb/qLOIlKdjIenYZWkh51UUWG0kL5dQLaaI=;
+	b=qjyF0SnF5XKXt0HZYAxfSP6x2xz86TYsXY4NHtNjnTLmGDKnfnUUy/dnV5BCnA7e8JKI
+	 b75U56ehAX4HF6f7bbMav6ZF+7FP3WbN38q9DJ5A+MeNWsMze14ApSwmjnlHNo0mo+89N
+	 6xgOahzwN83hhxWN+arpkcL+868SRYuTA1ZRtA1P8MWDqA63Sy0oddXY4TH7TyDhLVPfh
+	 UgHcZB1ZwAjs17S3rSEO9W/NdTkjl1CsH7vGlrs6Pig1EmDMBI9UsrD+SvWZ6uR7/ZcgD
+	 tt8n6+PxMlMFFhLKyG8Yu4OV6v91CVC4vnsR4Ciu42vQPcsqUKYV32eoibINmZb/TKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C30H8Bel;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ldFBdq0C;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD3B606A31A
-	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 05:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD3B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C885606A325
+	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 05:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C885606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C30H8Bel
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ldFBdq0C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ai
-	KxCh+9BvOxEXLlSP5CqBkGQjFACk7dxQ5tMX2Ztfk=; b=C30H8Belrw5BacQNPr
-	nYRJkV0pNVHionRzcMMnAlPI4iTnusE/3E4XZ34M8+Qh9QYlaCWi9BuKy+aC55Nn
-	NoIY7BO1ULaHyvhSPmky3Lf+CB3LiqBoSJb+nWCvc6D+pgfYd0Nz6MtSzIxrsoRf
-	pRsZVq9m6amklbrpH4vVakE3o=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=VF
+	qz0boNSb/qLOIlKdjIenYZWkh51UUWG0kL5dQLaaI=; b=ldFBdq0CFGv+DGdKJP
+	U9PoYAPpiftomGhfFnUNsct0mMI274/3JShpIYKxIMbPFaPgPHQwkwJhGmKvlkxI
+	qyDwEyj49UdA5xo05WrNOECM7R6dMwjPyuYAfEO1ecKvYmxJVSsFOUmiTTwR9Zid
+	YP4sM5zZS3vavTmmjvbi0vZqU=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgBn14SMqw9rxL++JQ--.20703S2;
-	Wed, 02 Dec 2026 13:24:29 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgBX3uXLrQ9rDSO6IQ--.5158S2;
+	Wed, 02 Dec 2026 13:34:04 +0800 (CST)
 From: Haoxiang Li <haoxiang_li2024@163.com>
-To: njavali@marvell.com,
-	GR-QLogic-Storage-Upstream@marvell.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	duane.grigsby@marvell.com,
-	rhicksted@marvell.com,
-	hare@suse.de,
-	qutran@marvell.com
+To: James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
 Cc: linux-scsi@vger.kernel.org,
 	Haoxiang Li <haoxiang_li2024@163.com>
-Subject: [PATCH] scsi: qla2xxx: Release the EDIF free pool on probe failure
-Date: Wed,  2 Dec 2026 13:24:27 +0800
-Message-Id: <20261202052427.4048420-1-haoxiang_li2024@163.com>
+Subject: [PATCH] scsi: qlogicpti: Unmap QLogic registers if status mapping fails
+Date: Wed,  2 Dec 2026 13:34:02 +0800
+Message-Id: <20261202053402.4055950-1-haoxiang_li2024@163.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -67,39 +61,38 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgBn14SMqw9rxL++JQ--.20703S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Jr15GFy3GF4rXF15Gw18Grg_yoWDGrbEvw
-	48Xry2qr15KFW7Xr1xJr95A39xCF1qqryv9r1avryrAa4rZ3W7Jrs0qrW5Xa1SgayjyFW5
-	Aw4DZayUur18XjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRK3kuDUUUUU==
-X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7Q2sG2sPq43nAAAA3y
+X-CM-TRANSID:PCgvCgBX3uXLrQ9rDSO6IQ--.5158S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Gr45KF43Jr4kGrW3Ary5Arb_yoWfXFgEgF
+	409Fy7Aa98CrnYk3W2vry8A39xZwsFgFnxXw1YvF93uw1UurnFqryxZFWrWFy0gw48JFWD
+	Jryv9rWfuF4fXjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_D73DUUUUU==
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7gw9q2sPrcw+vgAA3x
 
-qla_edif_sadb_build_free_pool() allocates rx and tx sa_index
-free pools, but the pools are not released on probe failure
-after qla_edif_sadb_build_free_pool() succeeds, causing a
-memory leak.
+qpti_map_regs() maps the QLogic registers before mapping the PTI
+status register. If the second mapping fails, qpti_sbus_probe()
+leaves the first mapping unreleased.
 
-Fix this by adding qla_edif_sadb_release_free_pool() under
-label iospace_config_failed.
+Call of_iounmap() to release the QLogic registers before returning
+the error.
 
-Fixes: dd30706e73b7 ("scsi: qla2xxx: edif: Add key update")
 Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
- drivers/scsi/qla2xxx/qla_os.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/scsi/qlogicpti.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
-index 3c412c7fb6fe..ba4b83547c3e 100644
---- a/drivers/scsi/qla2xxx/qla_os.c
-+++ b/drivers/scsi/qla2xxx/qla_os.c
-@@ -3785,6 +3785,7 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
- 			iounmap(ha->cregbase);
+diff --git a/drivers/scsi/qlogicpti.c b/drivers/scsi/qlogicpti.c
+index 098916061835..5d79e52fdb47 100644
+--- a/drivers/scsi/qlogicpti.c
++++ b/drivers/scsi/qlogicpti.c
+@@ -729,6 +729,8 @@ static int qpti_map_regs(struct qlogicpti *qpti)
+ 					"PTI Qlogic/ISP statreg");
+ 		if (!qpti->sreg) {
+ 			printk("PTI: Qlogic/ISP status register is unmappable\n");
++			of_iounmap(&op->resource[0], qpti->qregs,
++				   resource_size(&op->resource[0]));
+ 			return -ENODEV;
+ 		}
  	}
- 	pci_release_selected_regions(ha->pdev, ha->bars);
-+	qla_edif_sadb_release_free_pool(ha);
- 	kfree(ha);
- 
- disable_device:
 -- 
 2.25.1
 
