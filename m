@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185183;
-	b=5fFr5EDWUVkwBg2q3vyRzzlujaB8/H6KMoWuRtwj458xeouh2OVSB2qk+bCSEbUuZest
-	 HklzkxvSYg2kAuXMaa0yaLz+28cjMaCbVWHFiQbz9WMpxQFGujX1cLSQe7MHQZYKsHUOo
-	 E4QkiDcrhodDZmATMOarakBuQg6kdhJ1be6vHKHIHsM30zf+hIJ115BSFucvYB13ffllY
-	 dlh2ukLt+uxjV6mMNlolemmcpv/GBtojki2ZVYZtrvkIutNVFihSp3jJxKBQJ3hzDqt0/
-	 joIN7QLeiVrx7w3ySpTdUCu6QKee/bYW7CDeleAtLW6G572RyZT6rlA2xEWGvEGUHtg==
+	t=1796189103;
+	b=d5SRuIkmPCHjcTLsvajyKzgcI1k9ZrX1HNZ8k2YNkXUtI0KFEqHlZraK/pPcAWulDyGF
+	 QRokxg2K72sMlmynXlFMNqHScgQzZGkbEEkurfKK+xqE8dlATcqK8LyYFPZ4S/UAh0IWo
+	 7MnR1o1F+5Ul+ximiTymD8HNIPH09r0aDW4bOtPvyZiWwwfdMtnKG2tNFCR8UNqHJaaWj
+	 kK5oUBZI4wHymO3FvNiF4k08OAU5GdinQylOy4tz4c0itbPJNByekG+qx/WqjhjyTQRT1
+	 DbS1fcF79579dW2Xh1f3eUgdEx9Ue9ksbHDRRVp8doIlfwnbNcRGwOgrU8BQNrbxDCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185183;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NaOSSgtUs4/R+srk6tdckdxaXG5KarV8LhOUnxDTtr8=;
-	b=uqEmAlVTqutH/Hm0FrhERUAavhkd6C82gHxzEwiA0Ha4RzDMvlRoC8CPDSwKfiwnombd
-	 YvdDYnRyI1A+aXegEEJoEcdlIMrTSG0RqJGxWv14PjduUgHtz81OYLYm4ZZsK0O9lXv5b
-	 SN+OZNYlKy69y8uDpssevSmysJshxTsY1+mh+rSh3pvc/ETax13GpHZZIezNOr30fKwlT
-	 fVd75L5ygERd0JjJiYHaU4VQbTQW1HvTFEoROditsNvsG/13NV/I3jbPX9ipTK7BZ4YLC
-	 JrGE2t7jPsCZ40waHvPdY7xffDCtzbJU2dl1sJj6ITWEk7A9Syf/YqxzfGphLXehkyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189103;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=AiKxCh+9BvOxEXLlSP5CqBkGQjFACk7dxQ5tMX2Ztfk=;
+	b=oRzM3Yn37Is2sXHUdfheggovmi3iARJX1IkJQGF3NEOtgyEPCCqnWorovapVsYpIxtBs
+	 XLZWxUgyShJJlBYLRqv2Gho7tBNN6cIxvCFFpr1sJHJ06OFTVYBbdqC0huqV3SzQuUYcr
+	 9oHPZok88OsIHaOia1+7IPfIcaxZfGoCldGVRXL754H5jq1g7e5au+WblIUp2/qGo6IoQ
+	 Eb4nXFVLmq3f5TF0fZ7fgalBXVCMW2nDvMgZuFzFfvsQa8sYyiUTjcuSdJWVFtOj/PuOB
+	 HH/Ma+3B0A+qGxGBArY+Sei6+Y8zOpYOyV6WxFjLLjgt+lYT2gGz6b5VzqdtD7tfV9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MvRf/AD/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C30H8Bel;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27067606A31A
-	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 04:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD3B606A31A
+	for <linux-scsi@vger.kernel.org>; Wed,  2 Dec 2026 05:24:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD3B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvRf/AD/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD84F1F000C1;
-	Wed,  2 Dec 2026 04:19:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796185182;
-	bh=NaOSSgtUs4/R+srk6tdckdxaXG5KarV8LhOUnxDTtr8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MvRf/AD/h6hmUhekRhH1xSAErhRghOXQkWNcWfkspRNCJKh6IgYS3/XWMBQDFhZCQ
-	 H3PJpyBZoeyMOgDF2cDxqduOxJss9BLz84QVD9t+xzUFulFGEjDzyRzIoOEqLMyhmP
-	 eX5Kw5khosO5A0TN/ExFTPM5mFDoqBB1Ef6g8SHilj00JUBiEfcfOcAFF5SjdWh+0D
-	 EbSrJxc3wt60OevK5dBfNA82t+6yqOB+05xccR+idZc/QXtyJyXUeNlRTPoqjIUG2S
-	 /6ioj7RZTPQFexFbLenOMYB+z5Fo5d01/ITT58q9Ky8xpMumVidQaMqChoEqka/m3I
-	 LydDxjtoMvpmw==
-Message-ID: <sashiko-outbox-244839@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: st: Free the reserved page array on probe failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haoxiang Li" <haoxiang_li2024@163.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261202041412.4009678-1-haoxiang_li2024@163.com>
-References: <20261202041412.4009678-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 04:19:41 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C30H8Bel
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ai
+	KxCh+9BvOxEXLlSP5CqBkGQjFACk7dxQ5tMX2Ztfk=; b=C30H8Belrw5BacQNPr
+	nYRJkV0pNVHionRzcMMnAlPI4iTnusE/3E4XZ34M8+Qh9QYlaCWi9BuKy+aC55Nn
+	NoIY7BO1ULaHyvhSPmky3Lf+CB3LiqBoSJb+nWCvc6D+pgfYd0Nz6MtSzIxrsoRf
+	pRsZVq9m6amklbrpH4vVakE3o=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBn14SMqw9rxL++JQ--.20703S2;
+	Wed, 02 Dec 2026 13:24:29 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: njavali@marvell.com,
+	GR-QLogic-Storage-Upstream@marvell.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	duane.grigsby@marvell.com,
+	rhicksted@marvell.com,
+	hare@suse.de,
+	qutran@marvell.com
+Cc: linux-scsi@vger.kernel.org,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH] scsi: qla2xxx: Release the EDIF free pool on probe failure
+Date: Wed,  2 Dec 2026 13:24:27 +0800
+Message-Id: <20261202052427.4048420-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -58,62 +65,41 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgBn14SMqw9rxL++JQ--.20703S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Jr15GFy3GF4rXF15Gw18Grg_yoWDGrbEvw
+	48Xry2qr15KFW7Xr1xJr95A39xCF1qqryv9r1avryrAa4rZ3W7Jrs0qrW5Xa1SgayjyFW5
+	Aw4DZayUur18XjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRK3kuDUUUUU==
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7Q2sG2sPq43nAAAA3y
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] scsi: st: use-after-free in st_probe() [1]
---
+qla_edif_sadb_build_free_pool() allocates rx and tx sa_index
+free pools, but the pools are not released on probe failure
+after qla_edif_sadb_build_free_pool() succeeds, causing a
+memory leak.
 
-commit bf382c81186020068666c0ef5a2d0f660a45bfd1
-Author: Haoxiang Li <haoxiang_li2024@163.com>
+Fix this by adding qla_edif_sadb_release_free_pool() under
+label iospace_config_failed.
 
-scsi: st: Free the reserved page array on probe failure
+Fixes: dd30706e73b7 ("scsi: qla2xxx: edif: Add key update")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+---
+ drivers/scsi/qla2xxx/qla_os.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-This commit frees buffer->reserved_pages on the st_probe() error path
-before freeing the tape buffer itself.
+diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
+index 3c412c7fb6fe..ba4b83547c3e 100644
+--- a/drivers/scsi/qla2xxx/qla_os.c
++++ b/drivers/scsi/qla2xxx/qla_os.c
+@@ -3785,6 +3785,7 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 			iounmap(ha->cregbase);
+ 	}
+ 	pci_release_selected_regions(ha->pdev, ha->bars);
++	qla_edif_sadb_release_free_pool(ha);
+ 	kfree(ha);
+ 
+ disable_device:
+-- 
+2.25.1
 
-> diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
-> index e9d41e3cc2dd3..77f4a66af2ec3 100644
-> --- a/drivers/scsi/st.c
-> +++ b/drivers/scsi/st.c
-> @@ -4593,6 +4593,7 @@ static int st_probe(struct scsi_device *SDp)
->  out_free_tape:
->  	kfree(tpnt);
->  out_buffer_free:
-> +	kfree(buffer->reserved_pages);
->  	kfree(buffer);
->  out:
->  	scsi_autopm_put_device(SDp);
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can kfree(tpnt) at
-out_free_tape cause a use-after-free [1] if a concurrent st_open()
-acquires a reference to tpnt before probe failure cleanup completes?
-
-st_probe() publishes tpnt in st_index_idr via idr_alloc() before allocating
-tpnt->stats and calling create_cdevs().  If either step fails, a concurrent
-opener can look up tpnt in st_index_idr and increment tpnt->kref before
-out_idr_remove removes the entry, while out_free_tape frees tpnt
-unconditionally instead of dropping its reference:
-
-CPU0                                CPU1
-st_probe()
-  kref_init(&tpnt->kref)
-  idr_alloc(&st_index_idr, tpnt, ...)
-  create_cdevs(tpnt) // fails
-                                    st_open()
-                                      scsi_tape_get()
-                                        STp =3D idr_find(&st_index_idr, ...)
-                                        kref_get(&STp->kref)
-  remove_cdevs(tpnt)
-  idr_remove(&st_index_idr, ...)
-  kfree(tpnt)
-                                      filp->private_data =3D STp;
-                                      ...  <-- use-after-free
-
-[1] https://sashiko.dev/#/bug/linux-9c29c2d3-7e87-4362-b5ae-ae4459b36d9f
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202041412.4009=
-678-1-haoxiang_li2024@163.com?part=3D1
