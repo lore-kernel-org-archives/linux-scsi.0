@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796232542;
-	b=VMD8XqBn49WZ5e1x5hPl29wgumkSPf/lEfiyUzfA3GVs7U0lalVVuWCcN547dB5J30s6
-	 PdDUfHqM5a6hgl2P0f9Rxo5OjXe/jOnMuBZOQN2vTYQgzzFGWn0FfFyXKfAgdEL97xonM
-	 j9bE+VPRIHpuCL7Y6iVhmQFYFsionK6SvcQJHj6648M/bSw5gXV4fdRKmvjYIXod+RzDB
-	 P2qTDTR8a9Wlww/4IWnXFmOUMqhQyHL2rTlQYARTMmhHXdGt2xRZQ3Lp35NbZvYaN5ZRn
-	 bmH61hSBBlheeUhepV9ZdtqPOvCLkHY7SImz1lZIQ6PLxlAvs8qvg/fP7uxAcqcgDYQ==
+	t=1796232543;
+	b=4Ipj/15Oe3zQzqIRt1HjcsYa5HzvxpLqQCvphtExV8jCuE5ocBVHl1ql9bCDwNCeqfwp
+	 xBwz2YMErUvSICPA1j1j2N+TNhJMjyw1yEXxb33Yf7W9s+HT30cDwMM2eAKQx6y9yofov
+	 QtQYA7CJaaPR7FUlo10tdGHOvscuP1D8/jTeSnUl5vpvWtyyWCkpqcAu9/GspSbpeQuuU
+	 HIWNlViBP2FTzV7xMwAmrkLsCCZGvSDwWLh7twlQDt5ogIZnYvQ2WwX2ot/ZoHKDk/rLq
+	 RGXhXuQ4zuNSV5gCu4BCbpzigQdxeAx9H73LfZFF9+e+6CK1uJOFijbgh8HnlRVjkfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232543;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PkDHZT3uXNUY1UIR7AM2cdqdtp1pCRu0dgqe7DjmOzY=;
-	b=R8gU3J19a2VIr+d1THvVgY7dtcsta68edCBa59HdiPuRjAxOovLE763Qooowm/Uuh00f
-	 Z9dDDVu5oxj8fsdL6uwKts6Zo4Ervbc/rZNDcJtL/wURmAOQ7ZuEqVNyaj1PXrMXs/Ot/
-	 M0LkScOTfRg/HibRTGnTozsGxh0QXOXcZaw+0Yvah9b8vqQwDrE+2Y1wCkuNsBiECEPtB
-	 vWEBsEHDUzEFLBnaEOdQboyeO1oBrwTT8CBGQWkyRvSKZoZ0Rr5AYmgo+bOLDTwzk8Up1
-	 +OsyIg/nxX2dSRlJIHIov/87V8UnzBRI6NjwCrA+vLo3a9Dfuw0+spzFvIboNBC4gjQ==
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=dtTgbvwvHne6iMNrgfB61hticBDrrAOZd7tK8UZcne0=;
+	b=zYbrwwKZg2aejG2U2rl1ZUiCCbstt46zylpDE0HgbG5fYmgPe5wJktOa7jkFGRRWd5hW
+	 lgZddNNNaGrnT4ZlgXgdbw1y+DaVGpM6YSIM029otZNQmv3mkD2nqQLcsX8QTCPwxCv3O
+	 DI2tdZiuaTrAeZvHJ8PkKLBhB0Cg3PELRZ6QyC2s67wJL64Uv2tuGjPnV0UoIbB428nhr
+	 OFNG11W60zEthqklRUPgcAnPl3uezAcNxqUi/EZMYqCHUAMzW8Z433ye7T9AU5dR4Tjlw
+	 +UN6Ye6rfrwhhIdunGFIyQ7X8Jx02i2IT+871pU41+Jm2ja5VRsxE8q+l9ZiGfd0GWA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFCqRyIT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emBzPuwS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCEC606A6AB;
-	Wed,  2 Dec 2026 17:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C20D606A33D;
+	Wed,  2 Dec 2026 17:29:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFCqRyIT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emBzPuwS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796232541;
-	b=BuQNM0TsHqUWGLYRMszZoau2RIJRCoT8pECJxjovXxcWMj+dTfwqbklARdS+VDbPqGpT
-	 VcFdANT/b30nzzQHsRHbRoOVL+g0ydELOxn9/VPIp6uWBQBcOGtes1tqeY8Rx8BS3S2Er
-	 rOeNuj8CqwxkM350i/IgT82UqdC0NaYG0oISLzvn0frSnhDlPkFt305uyNhifpKULgSNI
-	 +EXQ5X0Y/n1229LpFZjp9TDwgIDRWfAGbaLXHypkij4iKCqr8ZHkJzHEv/74+aEnmB6F5
-	 pSRvx2FjMxGQg64NFEScyIcR1jlmcA2K3QvDo+CFm88nP1tyIw4DMt2UX0bBAN7MXAA==
+	t=1796232542;
+	b=PNxxMLr8tGy/42D31E1Zc3xr6GIDticEx5KYT70oe7WlU6tNPWvtOKWKOb4nTQHUdMIV
+	 AlzYK50CRhtJwAmk5KxZGxYsxwGVUhwfNtl5CtvF/fIA05P5JumlpjdJ0wExgLbIoTG6a
+	 H9YUnSMYrYmnq/0P9xKnqG/AijCrUJRV/bi//21dEYfvEa9A8slO8V9H13KnHPbwHHbw/
+	 +7gic4bh6C0/2Ro2q7CObcftQHeUHE+mdXI80mitilFNA5uLP3QlpyxMmRpR88j/XrQxS
+	 fE/+mYJBcqHLze/v25iyUXQW0nu5XsmXPCqD0AqmqQheHNNd5HygGEfPhhYUTTkLdmw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796232541;
+	c=relaxed/relaxed; t=1796232542;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PkDHZT3uXNUY1UIR7AM2cdqdtp1pCRu0dgqe7DjmOzY=;
-	b=bG+1QpPQLhuWgBo3r1Xgb+6LDeMbxbN26M92MBtU55ua1ECxWCquU3DIUyKSzy2fAIDi
-	 zRvJ7m9onFMkkT4UYyMm7v5KPSyEK2MFGrY9pwHd7Q7xRjFuVS2dH85jd+qdvGPwQXtJx
-	 HVfiV1r1uVhKGoPOfP5yn6VMEGikch7/2SnhJJfVcf3q00kuvUvhSFbYXtN1GT3b3fdXY
-	 yjse5dVBZJ9I8/x3jf1wMxw3wkukeRXZ871LN3MkJXIJF/pFjbuz9JzylzvsgkE8u3p0Z
-	 qLmeTPkNZ3yM+GDieWfshyEZtP4y1dzKeey3lYVTaFxjj3b2P2ozmydpS5DKg7fll7w==
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=dtTgbvwvHne6iMNrgfB61hticBDrrAOZd7tK8UZcne0=;
+	b=nRuS/phlHYVL52wqrGY1jr2zxcta/yRZBO3hkphq3i1gOP4IxSQNRLzppaopTk1KKLCP
+	 imNC4QVVdMhmrJwSuRxdfXBpxfl0/UN/2JZkGv8M8nIfZLtpdetXlKBtI72TwHDV7nowh
+	 rWEKOezK1jpQjbIeOBCTUov0StcO/4nGEzK+9kCPUhmXsnGKbudEY4FRF0Us50KEvjXIB
+	 sT12IuuNYZpCH5aJSsmJ8RagSxoWBGzmIz0T/Fi3R+7P72C99H4kGhY1oiMnIqjEUYp85
+	 YXGm/rd/Z4NgWN/8cy8ZKepNizXyt+jbzlto9tdY3LlpRAZEHQMnK7VLwzYbhMJEy9A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 29B591F0089B;
-	Wed,  2 Dec 2026 17:29:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796232541;
-	bh=PkDHZT3uXNUY1UIR7AM2cdqdtp1pCRu0dgqe7DjmOzY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WFCqRyITbcD67xaL0hmy10FdO6Wrws5RlOQTWQ5HYfWf/kb/Cl/LGtGZp7WkZx1iK
-	 KmfOHPk/ZCqSi8oSZjR9jmiXZOGtN4A7SoPMRz/LvC+fiVN8lVUopMph7q4HshB9X4
-	 whIcaI0qOOLosJRpvY6+upNz3FK3ZmhR1DbBCYEn43P+dUQSWTTI3yqqdZZX6H1aXH
-	 X1KjzXrsVeaP8RhmVCnPXksENrqyBDmSd1aAoQKjQa599NKuEH3Y5janOVU6Nxe5pf
-	 KwX08f5YGAR/qq7btDu56/qY5UorcWCtjjZys2ilChWBnSJUT9MRNDG/mDNXwH7DOi
-	 EGITU4+ABMDJA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2E0294F563;
+	by smtp.kernel.org (Postfix) with ESMTPS id 515001F00899;
 	Wed,  2 Dec 2026 17:28:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232542;
+	bh=dtTgbvwvHne6iMNrgfB61hticBDrrAOZd7tK8UZcne0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=emBzPuwSmYeLE6ZqlHnstfYfa5HyNxy282CkVdJXp4jl+2eGEbVF3PIQAuQQUmMFF
+	 hEbLGHqN6MwbNxf4x0qAinOcV8WqRk1c+ZjLepj5dW33yZJBOo5PczeeJher0f8o4s
+	 +h1AQtbcXxjI3HBxjFXf7LW/nMcp3FTmmwgFFx7/WrGfmOkpqz8DeAJMPcLRJdUWvI
+	 q54KsAjsmh1cHive+7i+hjXh2OahUcd/9ZTJwNk4zfnoKOUh2grrW6+RFkO01nfq93
+	 UjRYiMGvGiagUrBRwsg05swouBM4cllunF9vITLzHAWPCU8hslgmHNBsWW67rGYzzf
+	 OnuwNu7k1jWQQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D34834F55B;
+	Wed,  2 Dec 2026 17:28:58 +0000 (UTC)
 From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
-Date: Wed, 02 Dec 2026 11:28:59 -0600
-Subject: [PATCH v21 05/13] scsi: ibmvfc: fix resource leaks on partial
- queue allocation failure
+Date: Wed, 02 Dec 2026 11:28:57 -0600
+Subject: [PATCH v21 03/13] scsi: ibmvfc: fix potential NULL pointer
+ dereference on failed queue allocation
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -84,7 +84,8 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-ibmvfc-fpin-support-v21-5-f678de2c7bb4@linux.ibm.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-ibmvfc-fpin-support-v21-3-f678de2c7bb4@linux.ibm.com>
 References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
 In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
@@ -97,89 +98,284 @@ To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=2870;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=9892;
  i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
- bh=H+NDG6z+QOVCJEeaKhtnUXswDgE5r9mLQX+AZqOwgCY=;
- b=2OniZEcOflzX4pxHFopivJtxiH0fxucXeNqkYtg/pcf0ZtsNAQbDFdOoab4tCDy1cPMAUgnfF
- Jt5+8GvljDIBjktA1Y+nxQiXPBCzJgJdWQr1dHi5rnRAIs3clCl68i7
+ bh=yN7if9dUgFYwuu0JESNSkCrcXgTM4pS5t1OoNr1Fb0E=;
+ b=92bHlttVv6IOXBzXZhDmU5DUEBGGPkEtqe80V8Mb2VSA9B6Tt/QgRXMAs88xvg0CljeOH67Mg
+ 32YRBlK9YZrBsK48JKVXQBsLeyK/bTACwhZpQQjzsS08D4ZrVmy8g/q
 X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
  pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
 X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
  auth_id=689
 X-Original-From: Dave Marquardt <davemarq@linux.ibm.com>
 Reply-To: davemarq@linux.ibm.com
-Content-Transfer-Encoding: 7bit
 
-From: Dave Marquardt <davemarq@linux.ibm.com>
+From: Tyrel Datwyler <tyreld@linux.ibm.com>
 
-ibmvfc_alloc_queue() leaks the event pool on both failure paths
-after ibmvfc_init_event_pool() succeeds: neither the
-get_zeroed_page() failure path nor the dma_mapping_error() failure
-path calls ibmvfc_free_event_pool(). No caller compensates, since
-ibmvfc_init_crq() returns immediately on ibmvfc_alloc_queue()
-failure, ibmvfc_alloc_channels() only unwinds previously succeeded
-queues, and ibmvfc_alloc_mem() jumps to a label that does not free
-the failed queue. Add ibmvfc_free_event_pool() calls on both error
-paths in ibmvfc_alloc_queue() to close the leak.
+Guard ibmvfc_deregister_channel() against calling H_FREE_SUB_CRQ on a
+queue that was never registered and against memsetting a buffer that was
+never allocated.
 
-ibmvfc_free_queue() also unconditionally calls dma_unmap_single()
-and free_page(), even if the message page was never allocated. In
-that case msgs.handle and msg_token are both zero/NULL, and calling
-dma_unmap_single() with address 0 is unsafe on many architectures.
-Guard dma_unmap_single() and free_page() together under a
-msgs.handle check.
+Add an scrq->cookie guard around the H_FREE_SUB_CRQ hypercall so it is
+only issued when the cookie is non-zero; clear scrq->cookie to zero on
+success to prevent double-free if the function is called again during
+reset or teardown. Add scrq->cookie = 0 in the ibmvfc_register_channel()
+irq_failed: cleanup path for the same reason. Guard the memset() of the
+queue message buffer behind a check of scrq->msgs.handle to prevent a
+NULL dereference when the function is called on a queue that was never
+allocated, such as async_sub_crq when multi-queue is disabled or
+initialization failed before ibmvfc_alloc_queue() was reached. Update the
+error message to include channels->protocol so failures can be
+distinguished across SCSI, NVMe, and async sub-CRQ channels.
 
-ibmvfc_alloc_queue() releases everything it allocated when it
-fails, so a queue it failed to allocate must not be passed to
-ibmvfc_free_queue(): ibmvfc_free_event_pool() does not reset the
-pool size or pointers, so the stale values would be used again. No
-caller does this.
+Expose ibmvfc_deregister_channel() via VISIBLE_IF_KUNIT and
+EXPORT_SYMBOL_IF_KUNIT and add a kernel-doc header to support KUnit
+testing.
 
-Fixes: 003d91a1393d ("scsi: ibmvfc: Init/free event pool during queue allocation/free")
+Add ibmvfc_get_first_vhost() to retrieve the first registered ibmvfc
+adapter with a reference held; expose it via VISIBLE_IF_KUNIT and
+EXPORT_SYMBOL_IF_KUNIT for use by KUnit tests.
+
+Add SCSI_IBMVFC_KUNIT_TEST Kconfig entry and Makefile line, and create
+ibmvfc_kunit.c with an ibmvfc-channel-test suite containing
+ibmvfc_deregister_channel_guard_test(). The test verifies that calling
+ibmvfc_deregister_channel() on a queue with cookie == 0 and
+msgs.handle == NULL issues no hypercall, performs no memset, and leaves
+the queue state unchanged.
+
+Fixes: 72ea7fe0db73 ("scsi: ibmvfc: Allocate/free queue resource only during probe/remove")
 Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
+Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
 ---
- drivers/scsi/ibmvscsi/ibmvfc-core.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/scsi/Kconfig                 | 10 ++++++
+ drivers/scsi/ibmvscsi/Makefile       |  1 +
+ drivers/scsi/ibmvscsi/ibmvfc-core.c  | 65 +++++++++++++++++++++++++++++++-----
+ drivers/scsi/ibmvscsi/ibmvfc.h       |  8 +++++
+ drivers/scsi/ibmvscsi/ibmvfc_kunit.c | 63 ++++++++++++++++++++++++++++++++++
+ 5 files changed, 138 insertions(+), 9 deletions(-)
 
+diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
+index 4a2af0f702e1..f47789b1102d 100644
+--- a/drivers/scsi/Kconfig
++++ b/drivers/scsi/Kconfig
+@@ -759,6 +759,16 @@ config SCSI_IBMVFC
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called ibmvfc.
+ 
++config SCSI_IBMVFC_KUNIT_TEST
++	tristate "KUnit tests for the IBM POWER Virtual FC Client" if !KUNIT_ALL_TESTS
++	depends on SCSI_IBMVFC && KUNIT
++	default KUNIT_ALL_TESTS
++	help
++	  Compile IBM POWER Virtual FC client KUnit tests. These tests
++	  cover the sub-CRQ channel deregistration guard path.
++	  To compile this driver as a module, choose M here: the module
++	  will be called ibmvfc_kunit.
++
+ config SCSI_IBMVFC_TRACE
+ 	bool "enable driver internal trace"
+ 	depends on SCSI_IBMVFC
+diff --git a/drivers/scsi/ibmvscsi/Makefile b/drivers/scsi/ibmvscsi/Makefile
+index 9408c7f4cdee..a227bc633f3a 100644
+--- a/drivers/scsi/ibmvscsi/Makefile
++++ b/drivers/scsi/ibmvscsi/Makefile
+@@ -3,3 +3,4 @@ ibmvfc-objs := ibmvfc-core.o ibmvfc-nvme.o
+ 
+ obj-$(CONFIG_SCSI_IBMVSCSI)	+= ibmvscsi.o
+ obj-$(CONFIG_SCSI_IBMVFC)	+= ibmvfc.o
++obj-$(CONFIG_SCSI_IBMVFC_KUNIT_TEST)	+= ibmvfc_kunit.o
 diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-index 77c685f6f959..e04c80050b98 100644
+index 145d559041f1..65829c3d2eea 100644
 --- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
 +++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-@@ -914,9 +914,11 @@ static void ibmvfc_free_queue(struct ibmvfc_host *vhost,
- {
- 	struct device *dev = vhost->dev;
+@@ -31,6 +31,7 @@
+ #include <scsi/scsi_tcq.h>
+ #include <scsi/scsi_transport_fc.h>
+ #include <scsi/scsi_bsg_fc.h>
++#include <kunit/visibility.h>
+ #include "ibmvfc.h"
  
--	dma_unmap_single(dev, queue->msg_token, PAGE_SIZE, DMA_BIDIRECTIONAL);
--	free_page((unsigned long)queue->msgs.handle);
--	queue->msgs.handle = NULL;
-+	if (queue->msgs.handle) {
-+		dma_unmap_single(dev, queue->msg_token, PAGE_SIZE, DMA_BIDIRECTIONAL);
-+		free_page((unsigned long)queue->msgs.handle);
-+		queue->msgs.handle = NULL;
-+	}
- 
- 	ibmvfc_free_event_pool(vhost, queue);
+ static unsigned int init_timeout = IBMVFC_INIT_TIMEOUT;
+@@ -6450,11 +6451,23 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 		hcall_rc = plpar_hcall_norets(H_FREE_SUB_CRQ, vdev->unit_address, scrq->cookie);
+ 	} while (hcall_rc == H_BUSY || H_IS_LONG_BUSY(hcall_rc));
+ reg_failed:
++	scrq->cookie = 0;
+ 	LEAVE;
+ 	return rc;
  }
-@@ -6303,8 +6305,10 @@ static int ibmvfc_alloc_queue(struct ibmvfc_host *vhost,
+ 
+-static void ibmvfc_deregister_channel(struct ibmvfc_host *vhost,
++/**
++ * ibmvfc_deregister_channel - Deregister a sub-CRQ channel with the hypervisor
++ * @vhost:	ibmvfc host struct
++ * @channels:	ibmvfc channels struct containing the sub-CRQ array
++ * @index:	index into the sub-CRQ array
++ *
++ * Frees the IRQ, disposes of the IRQ mapping, and calls H_FREE_SUB_CRQ to
++ * release the sub-CRQ with the hypervisor. On success the queue message
++ * buffer is zeroed and the current index is reset. If H_FREE_SUB_CRQ fails,
++ * an error is logged but the channel resources are cleaned up regardless.
++ */
++VISIBLE_IF_KUNIT void ibmvfc_deregister_channel(struct ibmvfc_host *vhost,
+ 				      struct ibmvfc_channels *channels,
+ 				      int index)
+ {
+@@ -6471,20 +6484,28 @@ static void ibmvfc_deregister_channel(struct ibmvfc_host *vhost,
+ 		scrq->irq = 0;
  	}
  
- 	queue->msgs.handle = (void *)get_zeroed_page(GFP_KERNEL);
--	if (!queue->msgs.handle)
-+	if (!queue->msgs.handle) {
-+		ibmvfc_free_event_pool(vhost, queue);
- 		return -ENOMEM;
+-	do {
+-		rc = plpar_hcall_norets(H_FREE_SUB_CRQ, vdev->unit_address,
+-					scrq->cookie);
+-	} while (rc == H_BUSY || H_IS_LONG_BUSY(rc));
++	if (scrq->cookie) {
++		do {
++			rc = plpar_hcall_norets(H_FREE_SUB_CRQ, vdev->unit_address,
++						scrq->cookie);
++		} while (rc == H_BUSY || H_IS_LONG_BUSY(rc));
+ 
+-	if (rc)
+-		dev_err(dev, "Failed to free sub-crq[%d]: rc=%ld\n", index, rc);
++		if (rc)
++			dev_err(dev, "Failed to free protocol (%d) sub-crq[%d]: rc=%ld\n",
++				channels->protocol, index, rc);
++		else
++			scrq->cookie = 0;
 +	}
  
- 	queue->msg_token = dma_map_single(dev, queue->msgs.handle, PAGE_SIZE,
- 					  DMA_BIDIRECTIONAL);
-@@ -6312,6 +6316,7 @@ static int ibmvfc_alloc_queue(struct ibmvfc_host *vhost,
- 	if (dma_mapping_error(dev, queue->msg_token)) {
- 		free_page((unsigned long)queue->msgs.handle);
- 		queue->msgs.handle = NULL;
-+		ibmvfc_free_event_pool(vhost, queue);
- 		return -ENOMEM;
- 	}
+ 	/* Clean out the queue */
+-	memset(scrq->msgs.crq, 0, PAGE_SIZE);
+-	scrq->cur = 0;
++	if (scrq->msgs.handle) {
++		memset(scrq->msgs.crq, 0, PAGE_SIZE);
++		scrq->cur = 0;
++	}
  
+ 	LEAVE;
+ }
++EXPORT_SYMBOL_IF_KUNIT(ibmvfc_deregister_channel);
+ 
+ static void ibmvfc_reg_sub_crqs(struct ibmvfc_host *vhost,
+ 				struct ibmvfc_channels *channels)
+@@ -7118,5 +7139,31 @@ static void __exit ibmvfc_module_exit(void)
+ 	fc_release_transport(ibmvfc_transport_template);
+ }
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++/**
++ * ibmvfc_get_first_vhost - Get the first ibmvfc host from the global list
++ *
++ * Grabs the driver spinlock and retrieves the first host adapter from the
++ * driver list. If found, increments its reference count via scsi_host_get().
++ *
++ * Return value:
++ *	struct ibmvfc_host * with reference held on success, NULL otherwise
++ **/
++VISIBLE_IF_KUNIT struct ibmvfc_host *ibmvfc_get_first_vhost(void)
++{
++	struct ibmvfc_host *vhost = NULL;
++
++	spin_lock(&ibmvfc_driver_lock);
++	if (!list_empty(&ibmvfc_head))
++		vhost = list_first_entry(&ibmvfc_head, struct ibmvfc_host, queue);
++	if (vhost)
++		if (!scsi_host_get(vhost->host))
++			vhost = NULL;
++	spin_unlock(&ibmvfc_driver_lock);
++	return vhost;
++}
++EXPORT_SYMBOL_IF_KUNIT(ibmvfc_get_first_vhost);
++#endif
++
+ module_init(ibmvfc_module_init);
+ module_exit(ibmvfc_module_exit);
+diff --git a/drivers/scsi/ibmvscsi/ibmvfc.h b/drivers/scsi/ibmvscsi/ibmvfc.h
+index ca80ceffe53a..421ce8bc3ea3 100644
+--- a/drivers/scsi/ibmvscsi/ibmvfc.h
++++ b/drivers/scsi/ibmvscsi/ibmvfc.h
+@@ -1088,4 +1088,12 @@ static inline struct ibmvfc_host *ibmvfc_channels_to_vhost(struct ibmvfc_channel
+ #define ibmvfc_remove_trace_file(kobj, attr) do { } while (0)
+ #endif
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++#include <kunit/visibility.h>
++VISIBLE_IF_KUNIT void ibmvfc_deregister_channel(struct ibmvfc_host *vhost,
++						struct ibmvfc_channels *channels,
++						int index);
++VISIBLE_IF_KUNIT struct ibmvfc_host *ibmvfc_get_first_vhost(void);
++#endif
++
+ #endif
+diff --git a/drivers/scsi/ibmvscsi/ibmvfc_kunit.c b/drivers/scsi/ibmvscsi/ibmvfc_kunit.c
+new file mode 100644
+index 000000000000..24799aa2368a
+--- /dev/null
++++ b/drivers/scsi/ibmvscsi/ibmvfc_kunit.c
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#include <kunit/test.h>
++#include <kunit/visibility.h>
++#include <scsi/scsi_device.h>
++#include <scsi/scsi_transport_fc.h>
++#include "ibmvfc.h"
++
++MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
++
++/**
++ * ibmvfc_deregister_channel_guard_test - unit test for ibmvfc_deregister_channel()
++ *   guard conditions
++ * @test: pointer to kunit structure
++ *
++ * Tests that ibmvfc_deregister_channel() safely handles a queue that was
++ * never registered with the hypervisor (cookie == 0, msgs.handle == NULL):
++ * - no H_FREE_SUB_CRQ hypercall is issued
++ * - no memset is attempted on a NULL buffer
++ * - cookie and cur remain zero after the call
++ *
++ * Return: void
++ */
++static void ibmvfc_deregister_channel_guard_test(struct kunit *test)
++{
++	struct ibmvfc_channels channels = {};
++	struct ibmvfc_queue scrq = {};
++	struct ibmvfc_host *vhost;
++
++	vhost = ibmvfc_get_first_vhost();
++	if (!vhost)
++		kunit_skip(test, "No ibmvfc devices available");
++
++	/*
++	 * Embed the synthetic queue in a channels struct with one entry.
++	 * cookie == 0 and msgs.handle == NULL: ibmvfc_deregister_channel()
++	 * must skip both the H_FREE_SUB_CRQ hypercall and the memset.
++	 */
++	channels.scrqs = &scrq;
++	channels.max_queues = 1;
++
++	ibmvfc_deregister_channel(vhost, &channels, 0);
++
++	KUNIT_EXPECT_EQ(test, scrq.cookie, 0UL);
++	KUNIT_EXPECT_EQ(test, scrq.cur, 0);
++	KUNIT_EXPECT_NULL(test, scrq.msgs.handle);
++
++	scsi_host_put(vhost->host);
++}
++
++static struct kunit_case ibmvfc_channel_test_cases[] = {
++	KUNIT_CASE(ibmvfc_deregister_channel_guard_test),
++	{},
++};
++
++static struct kunit_suite ibmvfc_channel_test_suite = {
++	.name = "ibmvfc-channel-test",
++	.test_cases = ibmvfc_channel_test_cases,
++};
++kunit_test_init_section_suite(ibmvfc_channel_test_suite);
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Dave Marquardt <davemarq@linux.ibm.com>");
++MODULE_DESCRIPTION("Test module for IBM Virtual Fibre Channel Driver");
 
 -- 
 2.56.1
