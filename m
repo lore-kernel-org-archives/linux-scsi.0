@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796232560;
-	b=m4Wf5WkpviYhu1NRKSIs9EUHW6WVgDTHxKVGMSNnzc635k5x2jbTb7sl4CMabdoRNTzH
-	 ors5Rd/p3R81eNsJwi3R/MKlp2N8WDBNTzoOYTeGrsK4ctcG17qJXJbJxg28kmEcP2voM
-	 feULD/84Ht7ob/cv9RK2CdXUueYtMZKr+LVlfvQ7SVXD+3G8uk1nPASbvWGUp9uI47HVe
-	 1pQdexUGyTR5vCYq9aUcSQGhrZZQvCW3z9Evbil07qUGZax36u/tYpCZi3quRAS1/mBEj
-	 obaw03yflDebHNld2onqGukSpdbYKk8biHTmoa4AzfisKOS2Eeiha2F5BO+lL8BXTeg==
+	t=1796232564;
+	b=bBDamaWBwtcFF5CDuVQp1jwfI2ikU3VcJ5d6Nw9YnuBv0RS+OXgK5Olgi0JBw+T6JK0l
+	 9vkTiGLnbaJ7CCE/we6NQIEyUkVXJJMu5ErU8F7n1nt6r7R8sHSEm+tS3qNJBSD5xZt68
+	 0H2kC/TZhgu0bRalQBREsbdKJ3d5IMI8KQZLcbnXGgXvNHzkk1HS8JVaxXoo05SBKzWaB
+	 RHggeBSFIgKZntaIHRP1f7zIBeJn/H4TvzHvxbdYjcgyKHaFYjxeS/os8375lVSC/F3Gr
+	 Xo6aBlug9JnH+Iu1GEinHHUPypChhW2oYt5D930yB4YKzHUlj8JM7A19bMXSZKnKcMA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232564;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4qFmhHQmc1wSMWM+pLZN9/AEyV2obUdQw+T85HLnWXM=;
-	b=s3Dxo1p1yjw5jthpQa7PaM+3ZZP36sJd3wZsUvg6uOhobK28T4e6CVytvVXzlv2wPUa5
-	 H/aEi09f+Tdaevf4EaI0I2J64KxDPfqEiC83KhLYRMPKQJQvfSrPGjyolcRJB7fP13vxM
-	 Wazo1dXAeDtbx1ce6Ia5LoIiQez2/PAqlSdPapDgDyfehklLw4RG7cJ3g8o04B1R9aUMl
-	 TDf6a+dNJt+UpASiNcbTq0LaaFJ4CBw0EbJVBgyrLn/B4cG8MvkN09ROn/4aWfdY7cuuk
-	 WUORZSXcMFPhPI53MR5M9z8Xv5pISlk7OKGA1oOGyFm/Yrf1gYPgZrgFduTYXyvkhqQ==
+	bh=6xbYzceAz9JSIDBnRqkLgcyjCdzeFNt/h2jgcYc3SGk=;
+	b=tKTB+EYLbhk7iq6cNB5LZykzAME0xJnJ6jLo0d8VYnwiox3SWKElb7USXsNBFqmzk+DZ
+	 Us+25/HKggw3vPFGQF4UXZwLki/46n4anPyCW/C/mFMpkvv2cYFSm0qqjwKXiAKJB/kN/
+	 oan6QwOnp9GT/PC7Ihm2pkRM67V+8KB6jhVgO6A3b41+H6jIR5qDwYx791IHhA9ha6Ywr
+	 VETlqaX/m4BEFRZKxcKvMjx0Z6nvEd2N1k92EhKv/HhwWkJp/7nURYj+sWAMW7dVNUBw6
+	 cI1m1J1EXiuFD46R1UhkYW2zk9FC0/jTYONYq9dvhmTC2SuHWA99KSK8FkzFbyIhCOA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/osaWYx";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksaIQ7YC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FD4606A696;
-	Wed,  2 Dec 2026 17:29:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6D3606A32C;
+	Wed,  2 Dec 2026 17:29:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/osaWYx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksaIQ7YC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796232559;
-	b=W3tytrCGNNr1i7/cwckCokuYGBgLmr9bWg+hzQd0rFN9+KvNcJfWxqfYEySSFoNLEPw+
-	 3b5fkr/rCiCS1We+jLtxYvCiTdMDDYvId0Ps2ODqwmm1tbZzsOIGKnjPlFw+1zJcGkfmV
-	 UAoUlaBsfOjroDZ1nPy5DS3qzmnfE2OSfUh+tkh0EB3aqLGJozID1WuqX4UQPvepqTIql
-	 6fzE9fwCI19a2wxIMifqSqeds+toH0f/YEWwTTZ13roGZEVStnd7WVmpmgoin/3oCGp4p
-	 hS4l3k1/xyk4pS2uiKgBQLpjTvQXGry9hhTt5viax0WV/kiOfM8+8VlL05QSH0UdVdQ==
+	t=1796232564;
+	b=mq1LVTgWKSXYVDne+YXNWaxF7V4eKeYgI+UKMbruZWlmjHCX8Jn30btCAVLyeMimuAEx
+	 7Tjjm0I+JxGizMxuDXkHfvfDNjg/IGg03Pu5jKQJ28G8sqgONy3wmoWjVJBBSMuw3GYsL
+	 ZDk+9PJcEb5pitedz8/S3lJSBSxiIROXAFBAEDNTCpA14VC1E/3el4eVnszmlaeO6efrQ
+	 Njtl3THV0UoowCrHrXnAAWiEbvPFsGE81oaTDG80rwZmH/o1EnhWxBXIb+Sm7e8n+BFzk
+	 W9zD07wQb9nKtcrh9XgOqnm6zvJDJIyBvldAo1p39rUyjMzpEQwNIVy+iedoJYJnlLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796232559;
+	c=relaxed/relaxed; t=1796232564;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4qFmhHQmc1wSMWM+pLZN9/AEyV2obUdQw+T85HLnWXM=;
-	b=N8CFzVGa6gJLwPObfLQYO41bIzQrCoeOUaNRve3utFrSjtgZVMN2B5u0lnemot30w/Vv
-	 c5fYVx8zIy8hoDlMp/E9ockspUNdzV1Xv+ZTSCFoEgyftWW1qDNWnYjG8ypipksFyb529
-	 K5zUWcaVYv2E4nv69jVnEBZg/MCFriBXzhktuyfTbc1scxTusWHpz8osYVZ3hc7CBE30K
-	 ULFgUxsM2wg8qiqPnxrIo0sCNE8EyMAgnGd/FWE6C6lyZg3Kp1EmrriGCum8SdrPbWhJH
-	 rDwBZXygueYg0xxGA/g7cMAQE6mrFuApHCbP6XFOk/QM5chqQR9liAKiNmqalFB6hMA==
+	bh=6xbYzceAz9JSIDBnRqkLgcyjCdzeFNt/h2jgcYc3SGk=;
+	b=opj8JO+xas4puZw6Zhl5SzHCzKsoC3hQGSgDyk2Z/FQOCxfFsHi04JsRr9F2Vt0ZE9TQ
+	 7jvvChGiG6MloUGCEgUrK+ym0lvXAJy/xFTfLhEolp/VVdOFH1ottbIeRi2cxt3wFazf6
+	 HTY65oTqKO9aREcWJs+/Em5hpQ4AvSZxrkUQ9s89P+eRap6Uy2h/llDqmpXgH2Mqy/noL
+	 poLwLnVtBHk2iqxj+xDBdcTjl+oNh82z/e6tLd6pSIGxu9QvhBZ0C+qip88lH/olDkZrI
+	 0mO1YUC3hyTZ6uREccVIdNHri8DBilJVgjw0yGlrjsfHsW8NODmtAElnJbJK5qiT8Rw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E62AA1F0093B;
-	Wed,  2 Dec 2026 17:29:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 81D551F00899;
+	Wed,  2 Dec 2026 17:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796232559;
-	bh=4qFmhHQmc1wSMWM+pLZN9/AEyV2obUdQw+T85HLnWXM=;
+	s=k20260515; t=1796232564;
+	bh=6xbYzceAz9JSIDBnRqkLgcyjCdzeFNt/h2jgcYc3SGk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M/osaWYx52pMzI46kZF1pJKhliVFjDCTm1w3KDShxGJRkT1AYCWztmoQ+20BjXX7O
-	 55bIFkXYLbiYX4QJDlbHqYQMVf9hVBaELBaV9kyqBmRZWRxq2B+ePgMYBAtXyZIM7O
-	 9GBfHT3aLXEm4I/8BQ3Gcgu2diwy1LuK8QlQaEW9/1N9rgm9pfTDkQYDSGPF1QbPAX
-	 EeeMgjzGkSNkrer1cxVXU4Y1nS6fqsVO8pcCMbpxZC2HKzJafu/sGBbcF+aWAEvW45
-	 0HBqDu2XVI2PDAa3pWPiZ5XxbQWg+qlbUfTOGSifn85qcUE11gjhXBhyYCLnrXllXD
-	 6yN+oXO56utKQ==
+	b=ksaIQ7YC8hc+HfG2gloRRG/Cz44MhwEceUpxMxTl35AJaG1DDsFp14Q4JhQoGjOO5
+	 Q0zXPqnTbTxIiqwDqX022LQI91DgGWGUOJoZ7jMWnmIbYx1jkwVEpX7g0835LU3Gr4
+	 QumzOZSSd5d5O4LyYYTGwRrbuKUuaY4M5De2bsUAWKrmiMnbPYlK0TbPQKi9W4Kzs8
+	 w1uVNGzFbQxbj52+NhydEWvscdBAxrP4LzBvoI4EET4dDYXXKmPlTKxDbDTmJ4Pxn9
+	 OL1aWMXSI/Hih2RQSUw9FJh0t70/H5o3x4UOOouMxJujB4TyVQRuu6nR4D7jg6d2nI
+	 X8Y0xpPFy+H+Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D0FAD4F573;
-	Wed,  2 Dec 2026 17:28:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 803504F582;
+	Wed,  2 Dec 2026 17:29:00 +0000 (UTC)
 From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
-Date: Wed, 02 Dec 2026 11:29:03 -0600
-Subject: [PATCH v21 09/13] scsi: ibmvfc: extend async event handlers for
- async sub-CRQ events
+Date: Wed, 02 Dec 2026 11:29:07 -0600
+Subject: [PATCH v21 13/13] scsi: ibmvfc: handle extended FPIN events
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-ibmvfc-fpin-support-v21-9-f678de2c7bb4@linux.ibm.com>
+Message-Id: <20261202-ibmvfc-fpin-support-v21-13-f678de2c7bb4@linux.ibm.com>
 References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
 In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
@@ -97,11 +96,11 @@ To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=27198;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=21548;
  i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
- bh=c/OyE59IGp7dc9p2pzUEGf/XrYaisBXLdCFbA/RPflI=;
- b=Ty8/W/bXhTfVwUrOx0kPtnbZJCODV2GSY45eIOvVji+OqddGWA5ZkKnQOZvgJX6Ya8Rj16gdK
- 82DKhrSFcuGB48J/d3iNsjkGZKIvCwsiM0u9qBiwNAXDi335X/PEuKZ
+ bh=khomXAxAOVeO5RIkKU4x7QrCURYWnRulyZt2xDylKL4=;
+ b=Mfz1IJlX5vNVackiwUn49/FXhq9CAwsr+/epCek6OsVtnQKFg1GM/KuiBtfCP0E6AWQbToSQ1
+ 9PsyVvUtTyVAShclncxp1SiNBNpPOvc4KhZzHg0sx+re/CbjH59zWbO
 X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
  pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
 X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
@@ -112,593 +111,453 @@ Content-Transfer-Encoding: 7bit
 
 From: Dave Marquardt <davemarq@linux.ibm.com>
 
-Refactor async event handling to support both traditional async CRQs and
-new asynchronous sub-queue CRQs.
+Implement support for extended FPIN messages received via the
+asynchronous sub-queue, completing full FPIN functionality.
 
-Introduce struct ibmvfc_async_crq_event, a tagged union that wraps
-either an ibmvfc_async_crq (main CRQ) or an ibmvfc_async_sub_crq
-(async sub-CRQ), with an enum ibmvfc_async_crq_type discriminator.
-Replace the ibmvfc_async_work bare union and is_subq bool with a
-single event field of this type.
+Extended FPIN messages provide more detailed information about fabric
+events compared to basic FPIN messages, including specific event types,
+modifiers, thresholds, event counts, and severity.
 
-Modify ibmvfc_handle_async() to accept a struct ibmvfc_async_crq_event *
-instead of a void * plus a bool flag. Update ibmvfc_process_async_work()
-to dispatch based on event.type.
+Add ibmvfc_ext_fpin_to_desc() to convert extended FPIN messages from
+async sub-queue format to fc_els_fpin structures with complete descriptor
+information. Thread detecting_wwpn (fc_host_port_name()) through
+ibmvfc_ext_fpin_to_desc() to ibmvfc_common_fpin_to_desc() consistent
+with ibmvfc_basic_fpin_to_desc() and ibmvfc_full_fpin_to_desc(). Update
+ibmvfc_process_async_work() to dispatch to ibmvfc_ext_fpin_to_desc() when
+the IBMVFC_ASYNC_IS_FPIN_EXT flag is set and the event passes validation.
+Build the descriptor in one place after target resolution, using the
+target's WWPN or 0 when there is none, so that host-scope
+LINK_CONGESTED and CONGESTION_CLEARED events (zero identifiers, or no
+matching target) are validated and converted the same way as events for a
+known target, instead of always using ibmvfc_full_fpin_to_desc().
 
-Add ibmvfc_full_fpin_to_desc() to convert full FPIN messages from async
-sub-queue format to fc_els_fpin structures. Thread detecting_wwpn
-(fc_host_port_name()) through ibmvfc_full_fpin_to_desc() to
-ibmvfc_common_fpin_to_desc() so that fc_fn_peer_congn_desc.detecting_wwpn
-and fc_fn_li_desc.detecting_wwpn are set to the local port WWPN rather
-than left as zero from kzalloc. Update FPIN processing logic to extract
-WWPN, node_name, and scsi_id from the appropriate union member based on
-event type. Extract fpin_status as a local u8 from either
-subq->fpin_status or crq->fpin_status so it is available for both paths.
+Extend ibmvfc_common_fpin_to_desc() with a severity parameter so that
+extended FPIN events can propagate the severity value from the VIOS when
+IBMVFC_FPIN_SEVERITY_VALID is set, rather than always defaulting to
+FPIN_CONGN_SEVERITY_WARNING. For IBMVFC_AE_FPIN_PORT_CLEARED and
+IBMVFC_AE_FPIN_CONGESTION_CLEARED, use severity 0 as the default in
+ibmvfc_basic_fpin_to_desc(), ibmvfc_full_fpin_to_desc() and
+ibmvfc_ext_fpin_to_desc(), since a cleared state carries no active
+severity level; these events were previously reported with
+FPIN_CONGN_SEVERITY_WARNING. An extended event that sets
+IBMVFC_FPIN_SEVERITY_VALID still supplies its own severity. Severity is
+only carried by the congestion descriptor used for
+IBMVFC_AE_FPIN_LINK_CONGESTED and IBMVFC_AE_FPIN_CONGESTION_CLEARED; the
+peer congestion and link integrity descriptors have no severity field, so
+a severity supplied for the other FPIN statuses is ignored.
 
-Add ibmvfc_find_target() for target lookup by scsi_id, wwpn, node_name,
-and assoc_id (all optional; 0 skips that field). When an async sub-CRQ
-event has IBMVFC_ASYNC_ID_IS_ASSOC_ID set, extract assoc_id from
-subq->id.assoc_id and pass it to ibmvfc_find_target() so NVMe targets
-with a shared wwpn are distinguished by their association ID rather than
-matched by wwpn alone. Propagate assoc_id into the ELS LOGO/PRLO/PLOGI
-target loops in ibmvfc_handle_async() for the same reason.
+Set the IBMVFC_CAN_HANDLE_FPIN_EXT capability bit (0x800) during login
+to inform the VIOS that the client can process extended FPIN messages.
+Add the IBMVFC_CAN_CLS_CRQ_PRE_DMP capability bit (0x400) definition
+for the intervening protocol-defined capability. Also add the
+IBMVFC_SUPPORT_FPIN_EXT response capability bit definition used to gate
+extended FPIN processing.
 
-ibmvfc_find_target() skips targets mid-teardown (rport == NULL and
-nvme_remote_port == NULL), so a LINK_CONGESTED or CONGESTION_CLEARED
-event with non-zero identifiers may still fail to find a target when
-the matching port is being torn down. Since those event types describe
-host-scope congestion that does not require a live rport, fall through
-to a host-scope descriptor (wwpn=0) via the existing send_fpin path
-rather than dropping the event with "Invalid target for FPIN".
-Likewise, when all identifiers are zero, use ibmvfc_basic_fpin_to_desc()
-for main CRQ events and ibmvfc_full_fpin_to_desc() for async sub-CRQ
-events, since the main CRQ pointer is NULL for the latter.
+In ibmvfc_process_async_work(), use goto to bypass the generic "FPIN
+event received, unable to process" error message when a more specific
+diagnostic has already been emitted for invalid or unsupported extended
+FPIN events.
 
-Update KUnit tests to use ibmvfc_run_async_work() with a single reused
-struct ibmvfc_async_crq_event rather than arrays at call sites.
+Add a KUnit test, ibmvfc_extended_fpin_test(), that sends extended FPIN
+events through ibmvfc_process_async_work() for each FPIN status with
+the event types valid for that status, setting only
+IBMVFC_FPIN_EVENT_TYPE_VALID, and checks that the matching fc_host or
+rport FPIN statistic is incremented. The test is skipped if no ibmvfc
+device, online target rport, or IBMVFC_SUPPORT_FPIN_EXT capability is
+available. It does not exercise the modifier, threshold, severity or
+event count fields, nor the error paths for a missing
+IBMVFC_FPIN_EVENT_TYPE_VALID flag or an unadvertised
+IBMVFC_SUPPORT_FPIN_EXT capability.
 
-Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
 Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
+Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
 ---
- drivers/scsi/ibmvscsi/ibmvfc-core.c  | 222 ++++++++++++++++++++++++++++-------
- drivers/scsi/ibmvscsi/ibmvfc.h       |  15 ++-
- drivers/scsi/ibmvscsi/ibmvfc_kunit.c | 189 ++++++++++++++++++++++++-----
- 3 files changed, 356 insertions(+), 70 deletions(-)
+ drivers/scsi/ibmvscsi/ibmvfc-core.c  | 121 +++++++++++++++++++++-------
+ drivers/scsi/ibmvscsi/ibmvfc.h       |  31 ++++++++
+ drivers/scsi/ibmvscsi/ibmvfc_kunit.c | 148 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 273 insertions(+), 27 deletions(-)
 
 diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-index ea3bfc010270..761d4b1638fc 100644
+index 0dd64b553a53..6e3a29b12b1c 100644
 --- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
 +++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-@@ -3446,19 +3446,62 @@ ibmvfc_basic_fpin_to_desc(struct ibmvfc_async_crq *crq, __be64 detecting_wwpn,
- 					  cpu_to_be32(1));
+@@ -1615,6 +1615,7 @@ static void ibmvfc_set_login_info(struct ibmvfc_host *vhost)
+ 		login_info->capabilities |= cpu_to_be64(IBMVFC_USE_ASYNC_SUBQ);
+ 		login_info->capabilities |= cpu_to_be64(IBMVFC_CAN_HANDLE_FPIN);
+ 		login_info->capabilities |= cpu_to_be64(IBMVFC_YES_SCSI);
++		login_info->capabilities |= cpu_to_be64(IBMVFC_CAN_HANDLE_FPIN_EXT);
+ 		if (vhost->nvme_enabled) {
+ 			login_info->capabilities |= cpu_to_be64(IBMVFC_YES_NVMEOF);
+ 			login_info->capabilities |= cpu_to_be64(IBMVFC_CAN_USE_WWPN_ALL);
+@@ -3350,6 +3351,11 @@ static size_t ibmvfc_fpin_size_helper(u8 fpin_status)
+  *			IBMVFC_AE_FPIN_PORT_DEGRADED only
+  * @event_count:	link integrity event count (big-endian); used for
+  *			IBMVFC_AE_FPIN_PORT_DEGRADED only
++ * @severity:		congestion severity value; stored in the congestion
++ *			descriptor for IBMVFC_AE_FPIN_LINK_CONGESTED and
++ *			IBMVFC_AE_FPIN_CONGESTION_CLEARED only. Ignored for
++ *			other statuses because their descriptors have no
++ *			severity field
+  *
+  * Return:
+  * NULL     - unable to allocate structure or unrecognised fpin_status
+@@ -3358,7 +3364,7 @@ static size_t ibmvfc_fpin_size_helper(u8 fpin_status)
+ static struct fc_els_fpin *
+ ibmvfc_common_fpin_to_desc(u8 fpin_status, __be64 detecting_wwpn, __be64 wwpn,
+ 			   __be16 type, __be16 modifier,
+-			   __be32 threshold, __be32 event_count)
++			   __be32 threshold, __be32 event_count, __u8 severity)
+ {
+ 	struct fc_fn_peer_congn_desc *pdesc;
+ 	struct fc_fn_congn_desc *cdesc;
+@@ -3386,7 +3392,7 @@ ibmvfc_common_fpin_to_desc(u8 fpin_status, __be64 detecting_wwpn, __be64 wwpn,
+ 		cdesc->event_type = type;
+ 		cdesc->event_modifier = modifier;
+ 		cdesc->event_period = cpu_to_be32(IBMVFC_FPIN_DEFAULT_EVENT_PERIOD);
+-		cdesc->severity = FPIN_CONGN_SEVERITY_WARNING;
++		cdesc->severity = severity;
+ 		break;
+ 	case IBMVFC_AE_FPIN_PORT_CONGESTED:
+ 	case IBMVFC_AE_FPIN_PORT_CLEARED:
+@@ -3450,6 +3456,7 @@ static struct fc_els_fpin *
+ ibmvfc_basic_fpin_to_desc(struct ibmvfc_async_crq *crq, __be64 detecting_wwpn,
+ 			  u64 wwpn)
+ {
++	__u8 severity = FPIN_CONGN_SEVERITY_WARNING;
+ 	__be16 type;
+ 
+ 	switch (crq->fpin_status) {
+@@ -3460,6 +3467,7 @@ ibmvfc_basic_fpin_to_desc(struct ibmvfc_async_crq *crq, __be64 detecting_wwpn,
+ 	case IBMVFC_AE_FPIN_PORT_CLEARED:
+ 	case IBMVFC_AE_FPIN_CONGESTION_CLEARED:
+ 		type = cpu_to_be16(FPIN_CONGN_CLEAR);
++		severity = 0;
+ 		break;
+ 	case IBMVFC_AE_FPIN_PORT_DEGRADED:
+ 		type = cpu_to_be16(FPIN_LI_UNKNOWN);
+@@ -3471,7 +3479,7 @@ ibmvfc_basic_fpin_to_desc(struct ibmvfc_async_crq *crq, __be64 detecting_wwpn,
+ 	return ibmvfc_common_fpin_to_desc(crq->fpin_status, detecting_wwpn,
+ 					  cpu_to_be64(wwpn), type, cpu_to_be16(0),
+ 					  cpu_to_be32(IBMVFC_FPIN_DEFAULT_EVENT_THRESHOLD),
+-					  cpu_to_be32(1));
++					  cpu_to_be32(1), severity);
  }
  
+ /**
+@@ -3492,6 +3500,7 @@ static struct fc_els_fpin *
+ ibmvfc_full_fpin_to_desc(struct ibmvfc_async_sub_crq *ibmvfc_fpin,
+ 			 __be64 detecting_wwpn, u64 wwpn)
+ {
++	__u8 severity = FPIN_CONGN_SEVERITY_WARNING;
+ 	__be16 type;
+ 
+ 	switch (ibmvfc_fpin->fpin_status) {
+@@ -3502,6 +3511,7 @@ ibmvfc_full_fpin_to_desc(struct ibmvfc_async_sub_crq *ibmvfc_fpin,
+ 	case IBMVFC_AE_FPIN_PORT_CLEARED:
+ 	case IBMVFC_AE_FPIN_CONGESTION_CLEARED:
+ 		type = cpu_to_be16(FPIN_CONGN_CLEAR);
++		severity = 0;
+ 		break;
+ 	case IBMVFC_AE_FPIN_PORT_DEGRADED:
+ 		type = cpu_to_be16(FPIN_LI_UNKNOWN);
+@@ -3513,7 +3523,51 @@ ibmvfc_full_fpin_to_desc(struct ibmvfc_async_sub_crq *ibmvfc_fpin,
+ 	return ibmvfc_common_fpin_to_desc(ibmvfc_fpin->fpin_status, detecting_wwpn,
+ 					  cpu_to_be64(wwpn), type, cpu_to_be16(0),
+ 					  cpu_to_be32(IBMVFC_FPIN_DEFAULT_EVENT_THRESHOLD),
+-					  cpu_to_be32(1));
++					  cpu_to_be32(1), severity);
++}
++
 +/**
-+ * ibmvfc_full_fpin_to_desc(): allocate and populate a struct fc_els_fpin struct
++ * ibmvfc_ext_fpin_to_desc(): allocate and populate a struct fc_els_fpin struct
 + * containing a descriptor.
 + * @ibmvfc_fpin:	Pointer to async subq FPIN data
 + * @detecting_wwpn:	WWPN of the local port that detected the event (big-endian)
 + * @wwpn:		attached port WWPN (host-endian)
 + *
 + * Allocate a struct fc_els_fpin containing a descriptor and populate
-+ * based on data from *ibmvfc_fpin.
++ * based on data from *ibmvfc_fpin. The caller must have verified that
++ * IBMVFC_FPIN_EVENT_TYPE_VALID is set in the FPIN data flags.
 + *
 + * Return:
 + * NULL     - unable to allocate structure
 + * non-NULL - pointer to populated struct fc_els_fpin
 + */
 +static struct fc_els_fpin *
-+ibmvfc_full_fpin_to_desc(struct ibmvfc_async_sub_crq *ibmvfc_fpin,
-+			 __be64 detecting_wwpn, u64 wwpn)
++ibmvfc_ext_fpin_to_desc(struct ibmvfc_async_subq_fpin *ibmvfc_fpin,
++			__be64 detecting_wwpn, u64 wwpn)
 +{
-+	__be16 type;
++	u8 flags = ibmvfc_fpin->fpin_data.flags;
++	__be32 threshold = cpu_to_be32(IBMVFC_FPIN_DEFAULT_EVENT_THRESHOLD);
++	__be16 modifier = 0;
++	__be32 count = cpu_to_be32(1);
++	__be16 type = ibmvfc_fpin->fpin_data.event_type;
++	__u8 severity = FPIN_CONGN_SEVERITY_WARNING;
 +
-+	switch (ibmvfc_fpin->fpin_status) {
-+	case IBMVFC_AE_FPIN_LINK_CONGESTED:
-+	case IBMVFC_AE_FPIN_PORT_CONGESTED:
-+		type = cpu_to_be16(FPIN_CONGN_DEVICE_SPEC);
-+		break;
-+	case IBMVFC_AE_FPIN_PORT_CLEARED:
-+	case IBMVFC_AE_FPIN_CONGESTION_CLEARED:
-+		type = cpu_to_be16(FPIN_CONGN_CLEAR);
-+		break;
-+	case IBMVFC_AE_FPIN_PORT_DEGRADED:
-+		type = cpu_to_be16(FPIN_LI_UNKNOWN);
-+		break;
-+	default:
-+		return NULL;
-+	}
++	if (ibmvfc_fpin->fpin_status == IBMVFC_AE_FPIN_PORT_CLEARED ||
++	    ibmvfc_fpin->fpin_status == IBMVFC_AE_FPIN_CONGESTION_CLEARED)
++		severity = 0;
++	if (flags & IBMVFC_FPIN_MODIFIER_VALID)
++		modifier = ibmvfc_fpin->fpin_data.event_type_modifier;
++	if (flags & IBMVFC_FPIN_THRESHOLD_VALID)
++		threshold = ibmvfc_fpin->fpin_data.event_threshold;
++	if (flags & IBMVFC_FPIN_EVENT_COUNT_VALID)
++		count = ibmvfc_fpin->fpin_data.event_data.event_count;
++	if (flags & IBMVFC_FPIN_SEVERITY_VALID)
++		severity = ibmvfc_fpin->fpin_data.event_data.severity;
 +
 +	return ibmvfc_common_fpin_to_desc(ibmvfc_fpin->fpin_status, detecting_wwpn,
-+					  cpu_to_be64(wwpn), type, cpu_to_be16(0),
-+					  cpu_to_be32(IBMVFC_FPIN_DEFAULT_EVENT_THRESHOLD),
-+					  cpu_to_be32(1));
-+}
++					  cpu_to_be64(wwpn), type,
++					  modifier, threshold, count,
++					  severity);
+ }
+ 
+ /**
+@@ -3550,6 +3604,11 @@ static struct ibmvfc_target *ibmvfc_find_target(struct list_head *target_list,
+ 	return NULL;
+ }
+ 
++static_assert(sizeof(struct ibmvfc_async_subq_fpin) ==
++	      sizeof(struct ibmvfc_async_sub_crq));
++static_assert(offsetof(struct ibmvfc_async_subq_fpin, fpin_data) ==
++	      offsetof(struct ibmvfc_async_sub_crq, nport_id));
 +
  /**
-  * ibmvfc_find_target - Search for a target in a target list
-  * @target_list: list head of targets to search
-  * @scsi_id: SCSI ID to match (0 to skip this check)
-  * @wwpn: WWPN to match (0 to skip this check)
-  * @node_name: Node name to match (0 to skip this check)
-+ * @assoc_id: Association ID to match (0 to skip this check)
-  *
-  * Returns:
-  * Pointer to matching target, or NULL if not found
-  **/
- static struct ibmvfc_target *ibmvfc_find_target(struct list_head *target_list,
- 						__be64 scsi_id, __be64 wwpn,
--						__be64 node_name)
-+						__be64 node_name, __be64 assoc_id)
- {
- 	struct ibmvfc_target *tgt;
- 
-@@ -3469,6 +3512,8 @@ static struct ibmvfc_target *ibmvfc_find_target(struct list_head *target_list,
- 			continue;
- 		if (node_name && tgt->ids.node_name != be64_to_cpu(node_name))
- 			continue;
-+		if (assoc_id && tgt->assoc_id != be64_to_cpu(assoc_id))
-+			continue;
- 		if (!tgt->rport && !tgt->nvme_remote_port)
- 			continue;
- 		return tgt;
-@@ -3483,33 +3528,64 @@ static struct ibmvfc_target *ibmvfc_find_target(struct list_head *target_list,
-  */
+  * ibmvfc_process_async_work - Process IBMVFC_AE_FPIN async CRQ from work queue
+  * @work: pointer to work_struct
+@@ -3557,6 +3616,7 @@ static struct ibmvfc_target *ibmvfc_find_target(struct list_head *target_list,
  VISIBLE_IF_KUNIT void ibmvfc_process_async_work(struct work_struct *work)
  {
-+	struct ibmvfc_async_sub_crq *subq = NULL;
+ 	struct ibmvfc_async_sub_crq *subq = NULL;
++	struct ibmvfc_async_subq_fpin *sqfpin;
  	struct ibmvfc_async_work *aw;
--	struct ibmvfc_async_crq *crq;
-+	struct ibmvfc_async_crq *crq = NULL;
+ 	struct ibmvfc_async_crq *crq = NULL;
  	struct ibmvfc_target *tgt = NULL;
- 	struct ibmvfc_host *vhost;
- 	struct fc_els_fpin *fpin = NULL;
- 	unsigned long flags;
-+	__be64 assoc_id;
-+	__be64 node_name;
-+	__be64 scsi_id;
-+	__be64 wwpn;
-+	u8 fpin_status;
+@@ -3567,6 +3627,7 @@ VISIBLE_IF_KUNIT void ibmvfc_process_async_work(struct work_struct *work)
+ 	__be64 node_name;
+ 	__be64 scsi_id;
+ 	__be64 wwpn;
++	u64 desc_wwpn = 0;
+ 	u8 fpin_status;
  
  	aw = container_of_const(work, struct ibmvfc_async_work, async_work_s);
- 	vhost = aw->vhost;
--	crq = &aw->crq;
--
--	if (!crq->scsi_id && !crq->wwpn && !crq->node_name) {
--		if (crq->fpin_status == IBMVFC_AE_FPIN_LINK_CONGESTED ||
--		    crq->fpin_status == IBMVFC_AE_FPIN_CONGESTION_CLEARED)
--			fpin = ibmvfc_basic_fpin_to_desc(crq,
--					cpu_to_be64(fc_host_port_name(vhost->host)), 0);
-+	if (aw->event.type == IBMVFC_ASYNC_CRQ_SUB) {
-+		subq = &aw->event.subq;
-+		scsi_id = 0;
-+		wwpn = subq->wwpn;
-+		fpin_status = subq->fpin_status;
-+		if (subq->flags & IBMVFC_ASYNC_ID_IS_ASSOC_ID) {
-+			node_name = 0;
-+			assoc_id = subq->id.assoc_id;
-+		} else if (subq->flags & IBMVFC_ASYNC_IS_FPIN_EXT) {
-+			node_name = 0;
-+			assoc_id = 0;
-+		} else {
-+			node_name = subq->id.node_name;
-+			assoc_id = 0;
-+		}
-+	} else {
-+		crq = &aw->event.async_crq;
-+		scsi_id = crq->scsi_id;
-+		wwpn = crq->wwpn;
-+		node_name = crq->node_name;
-+		fpin_status = crq->fpin_status;
-+		assoc_id = 0;
-+	}
-+
-+	if (!scsi_id && !wwpn && !node_name && !assoc_id) {
-+		if (fpin_status == IBMVFC_AE_FPIN_LINK_CONGESTED ||
-+		    fpin_status == IBMVFC_AE_FPIN_CONGESTION_CLEARED) {
-+			if (crq)
-+				fpin = ibmvfc_basic_fpin_to_desc(crq,
-+						cpu_to_be64(fc_host_port_name(vhost->host)), 0);
-+			else
-+				fpin = ibmvfc_full_fpin_to_desc(subq,
-+						cpu_to_be64(fc_host_port_name(vhost->host)), 0);
-+		}
+@@ -3597,14 +3658,8 @@ VISIBLE_IF_KUNIT void ibmvfc_process_async_work(struct work_struct *work)
+ 
+ 	if (!scsi_id && !wwpn && !node_name && !assoc_id) {
+ 		if (fpin_status == IBMVFC_AE_FPIN_LINK_CONGESTED ||
+-		    fpin_status == IBMVFC_AE_FPIN_CONGESTION_CLEARED) {
+-			if (crq)
+-				fpin = ibmvfc_basic_fpin_to_desc(crq,
+-						cpu_to_be64(fc_host_port_name(vhost->host)), 0);
+-			else
+-				fpin = ibmvfc_full_fpin_to_desc(subq,
+-						cpu_to_be64(fc_host_port_name(vhost->host)), 0);
+-		}
++		    fpin_status == IBMVFC_AE_FPIN_CONGESTION_CLEARED)
++			goto build_fpin;
  		goto send_fpin;
  	}
  
- 	spin_lock_irqsave(&vhost->host->host_lock, flags);
--	tgt = ibmvfc_find_target(&vhost->scsi_scrqs.targets, crq->scsi_id,
--				 crq->wwpn, crq->node_name);
-+	tgt = ibmvfc_find_target(&vhost->scsi_scrqs.targets, scsi_id, wwpn, node_name, assoc_id);
-+
- 	if (!tgt) {
- 		/* Target not found in scsi_scrqs, search nvme_scrqs */
--		tgt = ibmvfc_find_target(&vhost->nvme_scrqs.targets,
--					 crq->scsi_id, crq->wwpn,
--					 crq->node_name);
-+		tgt = ibmvfc_find_target(&vhost->nvme_scrqs.targets, scsi_id, wwpn, node_name, assoc_id);
- 	}
+@@ -3618,31 +3673,42 @@ VISIBLE_IF_KUNIT void ibmvfc_process_async_work(struct work_struct *work)
  
  	if (tgt) {
-@@ -3517,13 +3593,29 @@ VISIBLE_IF_KUNIT void ibmvfc_process_async_work(struct work_struct *work)
+ 		kref_get(&tgt->kref);
++		desc_wwpn = tgt->wwpn;
  		spin_unlock_irqrestore(&vhost->host->host_lock, flags);
  	} else {
  		spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-+		if (fpin_status == IBMVFC_AE_FPIN_LINK_CONGESTED ||
-+		    fpin_status == IBMVFC_AE_FPIN_CONGESTION_CLEARED) {
-+			if (crq)
-+				fpin = ibmvfc_basic_fpin_to_desc(crq,
-+						cpu_to_be64(fc_host_port_name(vhost->host)), 0);
-+			else
-+				fpin = ibmvfc_full_fpin_to_desc(subq,
-+						cpu_to_be64(fc_host_port_name(vhost->host)), 0);
-+			goto send_fpin;
-+		}
+ 		if (fpin_status == IBMVFC_AE_FPIN_LINK_CONGESTED ||
+-		    fpin_status == IBMVFC_AE_FPIN_CONGESTION_CLEARED) {
+-			if (crq)
+-				fpin = ibmvfc_basic_fpin_to_desc(crq,
+-						cpu_to_be64(fc_host_port_name(vhost->host)), 0);
+-			else
+-				fpin = ibmvfc_full_fpin_to_desc(subq,
+-						cpu_to_be64(fc_host_port_name(vhost->host)), 0);
+-			goto send_fpin;
+-		}
++		    fpin_status == IBMVFC_AE_FPIN_CONGESTION_CLEARED)
++			goto build_fpin;
  		dev_err_ratelimited(vhost->dev, "Invalid target for FPIN\n");
  		goto free;
  	}
  
--	fpin = ibmvfc_basic_fpin_to_desc(crq,
-+	if (crq)
-+		fpin = ibmvfc_basic_fpin_to_desc(crq,
+-	if (crq)
++build_fpin:
++	if (crq) {
+ 		fpin = ibmvfc_basic_fpin_to_desc(crq,
  				cpu_to_be64(fc_host_port_name(vhost->host)),
- 				tgt->wwpn);
-+	else
-+		fpin = ibmvfc_full_fpin_to_desc(subq,
-+				cpu_to_be64(fc_host_port_name(vhost->host)),
-+				tgt->wwpn);
-+
+-				tgt->wwpn);
+-	else
+-		fpin = ibmvfc_full_fpin_to_desc(subq,
+-				cpu_to_be64(fc_host_port_name(vhost->host)),
+-				tgt->wwpn);
++				desc_wwpn);
++	} else {
++		sqfpin = (struct ibmvfc_async_subq_fpin *)subq;
++		if ((subq->flags & IBMVFC_ASYNC_IS_FPIN_EXT) == 0) {
++			fpin = ibmvfc_full_fpin_to_desc(subq,
++					cpu_to_be64(fc_host_port_name(vhost->host)),
++					desc_wwpn);
++		} else if (!(sqfpin->fpin_data.flags & IBMVFC_FPIN_EVENT_TYPE_VALID)) {
++			dev_err_ratelimited(vhost->dev,
++					    "Invalid extended FPIN event received\n");
++			goto skip_generic_error;
++		} else if (!ibmvfc_check_caps(vhost, IBMVFC_SUPPORT_FPIN_EXT)) {
++			dev_err_ratelimited(vhost->dev,
++					    "Unexpected extended FPIN event received\n");
++			goto skip_generic_error;
++		} else {
++			fpin = ibmvfc_ext_fpin_to_desc(sqfpin,
++					cpu_to_be64(fc_host_port_name(vhost->host)),
++					desc_wwpn);
++		}
++	}
+ 
  send_fpin:
  	if (fpin) {
- 		fc_host_fpin_rcv(vhost->host,
-@@ -3543,25 +3635,62 @@ EXPORT_SYMBOL_IF_KUNIT(ibmvfc_process_async_work);
+@@ -3653,6 +3719,7 @@ VISIBLE_IF_KUNIT void ibmvfc_process_async_work(struct work_struct *work)
+ 	} else
+ 		dev_err_ratelimited(vhost->dev, "FPIN event received, unable to process\n");
  
- /**
-  * ibmvfc_handle_async - Handle an async event from the adapter
-- * @crq:	crq to process
-+ * @ae:		tagged union wrapping either an ibmvfc_async_crq (main CRQ) or an
-+ *		ibmvfc_async_sub_crq (async sub-CRQ); the type field identifies which
-  * @vhost:	ibmvfc host struct
-  *
-  **/
--static void ibmvfc_handle_async(struct ibmvfc_async_crq *crq,
-+static void ibmvfc_handle_async(struct ibmvfc_async_crq_event *ae,
- 				struct ibmvfc_host *vhost)
- {
--	const struct ibmvfc_async_desc *desc = ibmvfc_get_ae_desc(be64_to_cpu(crq->event));
-+	struct ibmvfc_async_crq *async_crq = NULL;
-+	struct ibmvfc_async_sub_crq *subq = NULL;
-+	const struct ibmvfc_async_desc *desc;
- 	struct ibmvfc_async_work *aw;
- 	struct ibmvfc_target *tgt;
--
--	ibmvfc_log(vhost, desc->log_level, "%s event received. scsi_id: %llx, wwpn: %llx,"
--		   " node_name: %llx%s\n", desc->desc, be64_to_cpu(crq->scsi_id),
--		   be64_to_cpu(crq->wwpn), be64_to_cpu(crq->node_name),
--		   ibmvfc_get_link_state(crq->link_state));
--
--	switch (be64_to_cpu(crq->event)) {
-+	__be64 assoc_id;
-+	__be64 node_name;
-+	__be64 scsi_id;
-+	u8 link_state;
-+	__be64 wwpn;
-+	u64 event;
-+
-+	if (ae->type == IBMVFC_ASYNC_CRQ_SUB) {
-+		subq = &ae->subq;
-+		event = (u64)be16_to_cpu(subq->event);
-+		link_state = subq->link_state;
-+		scsi_id = 0;
-+		wwpn = subq->wwpn;
-+		if (subq->flags & IBMVFC_ASYNC_ID_IS_ASSOC_ID) {
-+			node_name = 0;
-+			assoc_id = subq->id.assoc_id;
-+		} else if (subq->flags & IBMVFC_ASYNC_IS_FPIN_EXT) {
-+			node_name = 0;
-+			assoc_id = 0;
-+		} else {
-+			node_name = subq->id.node_name;
-+			assoc_id = 0;
-+		}
-+	} else {
-+		async_crq = &ae->async_crq;
-+		event = be64_to_cpu(async_crq->event);
-+		link_state = async_crq->link_state;
-+		scsi_id = async_crq->scsi_id;
-+		wwpn = async_crq->wwpn;
-+		node_name = async_crq->node_name;
-+		assoc_id = 0;
-+	}
-+
-+	desc = ibmvfc_get_ae_desc(event);
-+	ibmvfc_log(vhost, desc->log_level,
-+		   "%s event received. scsi_id: %llx, wwpn: %llx, node_name: %llx, event %llx%s\n",
-+		   desc->desc, be64_to_cpu(scsi_id),
-+		   be64_to_cpu(wwpn), be64_to_cpu(node_name), event,
-+		   ibmvfc_get_link_state(link_state));
-+
-+	switch (event) {
- 	case IBMVFC_AE_RESUME:
--		switch (crq->link_state) {
-+		switch (link_state) {
- 		case IBMVFC_AE_LS_LINK_DOWN:
- 			ibmvfc_link_down(vhost, IBMVFC_LINK_DOWN);
- 			break;
-@@ -3600,33 +3729,37 @@ static void ibmvfc_handle_async(struct ibmvfc_async_crq *crq,
- 	case IBMVFC_AE_ELS_PRLO:
- 	case IBMVFC_AE_ELS_PLOGI:
- 		list_for_each_entry(tgt, &vhost->scsi_scrqs.targets, queue) {
--			if (!crq->scsi_id && !crq->wwpn && !crq->node_name)
-+			if (!scsi_id && !wwpn && !node_name && !assoc_id)
- 				break;
--			if (crq->scsi_id && cpu_to_be64(tgt->scsi_id) != crq->scsi_id)
-+			if (scsi_id && cpu_to_be64(tgt->scsi_id) != scsi_id)
-+				continue;
-+			if (wwpn && cpu_to_be64(tgt->ids.port_name) != wwpn)
- 				continue;
--			if (crq->wwpn && cpu_to_be64(tgt->ids.port_name) != crq->wwpn)
-+			if (node_name && cpu_to_be64(tgt->ids.node_name) != node_name)
- 				continue;
--			if (crq->node_name && cpu_to_be64(tgt->ids.node_name) != crq->node_name)
-+			if (assoc_id && cpu_to_be64(tgt->assoc_id) != assoc_id)
- 				continue;
--			if (tgt->need_login && be64_to_cpu(crq->event) == IBMVFC_AE_ELS_LOGO)
-+			if (tgt->need_login && event == IBMVFC_AE_ELS_LOGO)
- 				tgt->logo_rcvd = 1;
--			if (!tgt->need_login || be64_to_cpu(crq->event) == IBMVFC_AE_ELS_PLOGI) {
-+			if (!tgt->need_login || event == IBMVFC_AE_ELS_PLOGI) {
- 				ibmvfc_del_tgt(tgt);
- 				ibmvfc_reinit_host(vhost);
- 			}
- 		}
- 		list_for_each_entry(tgt, &vhost->nvme_scrqs.targets, queue) {
--			if (!crq->scsi_id && !crq->wwpn && !crq->node_name)
-+			if (!scsi_id && !wwpn && !node_name && !assoc_id)
- 				break;
--			if (crq->scsi_id && cpu_to_be64(tgt->scsi_id) != crq->scsi_id)
-+			if (scsi_id && cpu_to_be64(tgt->scsi_id) != scsi_id)
-+				continue;
-+			if (wwpn && cpu_to_be64(tgt->ids.port_name) != wwpn)
- 				continue;
--			if (crq->wwpn && cpu_to_be64(tgt->ids.port_name) != crq->wwpn)
-+			if (node_name && cpu_to_be64(tgt->ids.node_name) != node_name)
- 				continue;
--			if (crq->node_name && cpu_to_be64(tgt->ids.node_name) != crq->node_name)
-+			if (assoc_id && cpu_to_be64(tgt->assoc_id) != assoc_id)
- 				continue;
--			if (tgt->need_login && be64_to_cpu(crq->event) == IBMVFC_AE_ELS_LOGO)
-+			if (tgt->need_login && event == IBMVFC_AE_ELS_LOGO)
- 				tgt->logo_rcvd = 1;
--			if (!tgt->need_login || be64_to_cpu(crq->event) == IBMVFC_AE_ELS_PLOGI) {
-+			if (!tgt->need_login || event == IBMVFC_AE_ELS_PLOGI) {
- 				ibmvfc_del_tgt(tgt);
- 				ibmvfc_reinit_host(vhost);
- 			}
-@@ -3653,14 +3786,14 @@ static void ibmvfc_handle_async(struct ibmvfc_async_crq *crq,
- 			}
- 			INIT_WORK(&aw->async_work_s, ibmvfc_process_async_work);
- 			aw->vhost = vhost;
--			aw->crq = *crq;
-+			aw->event = *ae;
- 			queue_work(vhost->fpin_workq, &aw->async_work_s);
- 		} else
- 			dev_err_ratelimited(vhost->dev,
- 					    "can't offload async CRQ to work queue\n");
- 		break;
- 	default:
--		dev_err(vhost->dev, "Unknown async event received: %lld\n", crq->event);
-+		dev_err(vhost->dev, "Unknown async event received: %llu\n", event);
- 		break;
- 	}
- }
-@@ -4188,6 +4321,9 @@ static void ibmvfc_tasklet(void *data)
- {
- 	struct ibmvfc_host *vhost = data;
- 	struct vio_dev *vdev = to_vio_dev(vhost->dev);
-+	struct ibmvfc_async_crq_event ae = {
-+		.type = IBMVFC_ASYNC_CRQ_MAIN,
-+	};
- 	struct ibmvfc_crq *crq;
- 	struct ibmvfc_async_crq *async;
- 	struct ibmvfc_event *evt, *temp;
-@@ -4200,7 +4336,8 @@ static void ibmvfc_tasklet(void *data)
- 	while (!done) {
- 		/* Pull all the valid messages off the async CRQ */
- 		while ((async = ibmvfc_next_async_crq(vhost)) != NULL) {
--			ibmvfc_handle_async(async, vhost);
-+			ae.async_crq = *async;
-+			ibmvfc_handle_async(&ae, vhost);
- 			async->valid = 0;
- 			wmb();
- 		}
-@@ -4214,8 +4351,9 @@ static void ibmvfc_tasklet(void *data)
- 
- 		vio_enable_interrupts(vdev);
- 		if ((async = ibmvfc_next_async_crq(vhost)) != NULL) {
-+			ae.async_crq = *async;
- 			vio_disable_interrupts(vdev);
--			ibmvfc_handle_async(async, vhost);
-+			ibmvfc_handle_async(&ae, vhost);
- 			async->valid = 0;
- 			wmb();
- 		} else if ((crq = ibmvfc_next_crq(vhost)) != NULL) {
++ skip_generic_error:
+ 	if (tgt)
+ 		kref_put(&tgt->kref, ibmvfc_release_tgt);
+  free:
 diff --git a/drivers/scsi/ibmvscsi/ibmvfc.h b/drivers/scsi/ibmvscsi/ibmvfc.h
-index 2ecd60138d58..86b600ec57c7 100644
+index f77966c85b0e..6c9ff5a93b9e 100644
 --- a/drivers/scsi/ibmvscsi/ibmvfc.h
 +++ b/drivers/scsi/ibmvscsi/ibmvfc.h
-@@ -786,9 +786,22 @@ struct ibmvfc_async_sub_crq {
+@@ -210,6 +210,8 @@ struct ibmvfc_npiv_login {
+ #define IBMVFC_CAN_USE_WWPN_ALL		0x080
+ #define IBMVFC_USE_ASYNC_SUBQ		0x100
+ #define IBMVFC_CAN_USE_NOOP_CMD		0x200
++#define IBMVFC_CAN_CLS_CRQ_PRE_DMP	0x400
++#define IBMVFC_CAN_HANDLE_FPIN_EXT	0x800
+ 	__be64 node_name;
+ 	struct srp_direct_buf async;
+ 	u8 partition_name[IBMVFC_MAX_NAME];
+@@ -261,6 +263,7 @@ struct ibmvfc_npiv_login_resp {
+ #define IBMVFC_SUPPORT_WWPN_ALL		0x0400
+ #define IBMVFC_ASYNC_SUBQ		0x0800
+ #define IBMVFC_SUPPORT_NOOP_CMD		0x1000
++#define IBMVFC_SUPPORT_FPIN_EXT		0x2000
+ 	__be32 max_cmds;
+ 	__be32 scsi_id_sz;
+ 	__be64 max_dma_len;
+@@ -786,6 +789,34 @@ struct ibmvfc_async_sub_crq {
  	} id;
  } __packed __aligned(8);
  
-+enum ibmvfc_async_crq_type {
-+	IBMVFC_ASYNC_CRQ_MAIN = 0,
-+	IBMVFC_ASYNC_CRQ_SUB,
-+};
-+
-+struct ibmvfc_async_crq_event {
-+	enum ibmvfc_async_crq_type type;
++struct ibmvfc_fpin_data {
++#define IBMVFC_FPIN_EVENT_TYPE_VALID	0x01
++#define IBMVFC_FPIN_MODIFIER_VALID	0x02
++#define IBMVFC_FPIN_THRESHOLD_VALID	0x04
++#define IBMVFC_FPIN_SEVERITY_VALID	0x08
++#define IBMVFC_FPIN_EVENT_COUNT_VALID	0x10
++	u8 flags;
++	u8 reserved[3];
++	__be16 event_type;
++	__be16 event_type_modifier;
++	__be32 event_threshold;
 +	union {
-+		struct ibmvfc_async_crq async_crq;
-+		struct ibmvfc_async_sub_crq subq;
-+	};
-+};
++		u8 severity;
++		__be32 event_count;
++	} event_data;
++} __packed __aligned(8);
 +
- struct ibmvfc_async_work {
- 	struct ibmvfc_host *vhost;
--	struct ibmvfc_async_crq crq;
-+	struct ibmvfc_async_crq_event event;
- 	struct work_struct async_work_s;
- };
- 
++struct ibmvfc_async_subq_fpin {
++	u8 valid;
++	u8 flags;
++	u8 link_state;
++	u8 fpin_status;
++	__be16 event;
++	__be16 pad;
++	__be64 wwpn;
++	struct ibmvfc_fpin_data fpin_data;
++} __packed __aligned(8);
++
+ enum ibmvfc_async_crq_type {
+ 	IBMVFC_ASYNC_CRQ_MAIN = 0,
+ 	IBMVFC_ASYNC_CRQ_SUB,
 diff --git a/drivers/scsi/ibmvscsi/ibmvfc_kunit.c b/drivers/scsi/ibmvscsi/ibmvfc_kunit.c
-index 9d0675c33d42..71fbe779b0f2 100644
+index 71fbe779b0f2..954e5b451990 100644
 --- a/drivers/scsi/ibmvscsi/ibmvfc_kunit.c
 +++ b/drivers/scsi/ibmvscsi/ibmvfc_kunit.c
-@@ -3,7 +3,6 @@
+@@ -3,6 +3,7 @@
  #include <kunit/visibility.h>
  #include <scsi/scsi_device.h>
  #include <scsi/scsi_transport_fc.h>
--#include <scsi/fc/fc_els.h>
++#include <scsi/fc/fc_els.h>
  #include <linux/list.h>
  #include <linux/delay.h>
  #include "ibmvfc.h"
-@@ -25,7 +24,7 @@ MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-  */
- static void ibmvfc_run_async_work(struct workqueue_struct *wq,
- 				  struct ibmvfc_host *vhost,
--				  struct ibmvfc_async_crq *ae)
-+				  struct ibmvfc_async_crq_event *ae)
- {
- 	struct ibmvfc_async_work *aw;
- 
-@@ -38,7 +37,7 @@ static void ibmvfc_run_async_work(struct workqueue_struct *wq,
- 	}
- 	INIT_WORK(&aw->async_work_s, ibmvfc_process_async_work);
- 	aw->vhost = vhost;
--	aw->crq = *ae;
-+	aw->event = *ae;
- 	queue_work(wq, &aw->async_work_s);
- 	flush_workqueue(wq);
+@@ -419,9 +420,156 @@ static void ibmvfc_full_fpin_test(struct kunit *test)
+ 	scsi_host_put(vhost->host);
  }
-@@ -60,7 +59,7 @@ static void ibmvfc_async_fpin_test(struct kunit *test)
- {
- 	u64 post[IBMVFC_AE_FPIN_CONGESTION_CLEARED + 1];
- 	u64 pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED + 1];
--	struct ibmvfc_async_crq ae = {};
-+	struct ibmvfc_async_crq_event ae = { .type = IBMVFC_ASYNC_CRQ_MAIN };
- 	enum ibmvfc_ae_fpin_status fs;
- 	struct workqueue_struct *wq;
- 	struct fc_host_attrs *fc_host;
-@@ -115,13 +114,13 @@ static void ibmvfc_async_fpin_test(struct kunit *test)
- 	pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED] = READ_ONCE(fc_host->fpin_stats.cn_clear);
  
- 	for (fs = IBMVFC_AE_FPIN_LINK_CONGESTED; fs <= IBMVFC_AE_FPIN_CONGESTION_CLEARED; fs++) {
--		ae.valid = 0x80;
--		ae.link_state = IBMVFC_AE_LS_LINK_UP;
--		ae.fpin_status = fs;
--		ae.event = cpu_to_be64(IBMVFC_AE_FPIN);
--		ae.scsi_id = cpu_to_be64(tgt->scsi_id);
--		ae.wwpn = cpu_to_be64(tgt->wwpn);
--		ae.node_name = cpu_to_be64(tgt->ids.node_name);
-+		ae.async_crq.valid = 0x80;
-+		ae.async_crq.link_state = IBMVFC_AE_LS_LINK_UP;
-+		ae.async_crq.fpin_status = fs;
-+		ae.async_crq.event = cpu_to_be64(IBMVFC_AE_FPIN);
-+		ae.async_crq.scsi_id = cpu_to_be64(tgt->scsi_id);
-+		ae.async_crq.wwpn = cpu_to_be64(tgt->wwpn);
-+		ae.async_crq.node_name = cpu_to_be64(tgt->ids.node_name);
- 		ibmvfc_run_async_work(wq, vhost, &ae);
- 	}
- 
-@@ -149,13 +148,13 @@ static void ibmvfc_async_fpin_test(struct kunit *test)
- 	pre[IBMVFC_AE_FPIN_PORT_DEGRADED] = READ_ONCE(rport->fpin_stats.li_failure_unknown);
- 	pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED] = READ_ONCE(fc_host->fpin_stats.cn_clear);
- 
--	ae.valid = 0x80;
--	ae.link_state = IBMVFC_AE_LS_LINK_UP;
--	ae.fpin_status = 0; /* bad value */
--	ae.event = cpu_to_be64(IBMVFC_AE_FPIN);
--	ae.scsi_id = cpu_to_be64(tgt->scsi_id);
--	ae.wwpn = cpu_to_be64(tgt->wwpn);
--	ae.node_name = cpu_to_be64(tgt->ids.node_name);
-+	ae.async_crq.valid = 0x80;
-+	ae.async_crq.link_state = IBMVFC_AE_LS_LINK_UP;
-+	ae.async_crq.fpin_status = 0; /* bad value */
-+	ae.async_crq.event = cpu_to_be64(IBMVFC_AE_FPIN);
-+	ae.async_crq.scsi_id = cpu_to_be64(tgt->scsi_id);
-+	ae.async_crq.wwpn = cpu_to_be64(tgt->wwpn);
-+	ae.async_crq.node_name = cpu_to_be64(tgt->ids.node_name);
- 	ibmvfc_run_async_work(wq, vhost, &ae);
- 
- 	post[IBMVFC_AE_FPIN_LINK_CONGESTED] = READ_ONCE(fc_host->fpin_stats.cn_device_specific);
-@@ -183,17 +182,17 @@ static void ibmvfc_async_fpin_test(struct kunit *test)
- 	pre[IBMVFC_AE_FPIN_LINK_CONGESTED] = READ_ONCE(fc_host->fpin_stats.cn_device_specific);
- 	pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED] = READ_ONCE(fc_host->fpin_stats.cn_clear);
- 
--	ae.valid = 0x80;
--	ae.link_state = IBMVFC_AE_LS_LINK_UP;
--	ae.event = cpu_to_be64(IBMVFC_AE_FPIN);
--	ae.scsi_id = 0;
--	ae.wwpn = 0;
--	ae.node_name = 0;
-+	ae.async_crq.valid = 0x80;
-+	ae.async_crq.link_state = IBMVFC_AE_LS_LINK_UP;
-+	ae.async_crq.event = cpu_to_be64(IBMVFC_AE_FPIN);
-+	ae.async_crq.scsi_id = 0;
-+	ae.async_crq.wwpn = 0;
-+	ae.async_crq.node_name = 0;
- 
--	ae.fpin_status = IBMVFC_AE_FPIN_LINK_CONGESTED;
-+	ae.async_crq.fpin_status = IBMVFC_AE_FPIN_LINK_CONGESTED;
- 	ibmvfc_run_async_work(wq, vhost, &ae);
- 
--	ae.fpin_status = IBMVFC_AE_FPIN_CONGESTION_CLEARED;
-+	ae.async_crq.fpin_status = IBMVFC_AE_FPIN_CONGESTION_CLEARED;
- 	ibmvfc_run_async_work(wq, vhost, &ae);
- 
- 	post[IBMVFC_AE_FPIN_LINK_CONGESTED] = READ_ONCE(fc_host->fpin_stats.cn_device_specific);
-@@ -214,7 +213,7 @@ static void ibmvfc_async_fpin_test(struct kunit *test)
- 	pre[IBMVFC_AE_FPIN_PORT_CONGESTED] = READ_ONCE(rport->fpin_stats.cn_device_specific);
- 	pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED] = READ_ONCE(fc_host->fpin_stats.cn_clear);
- 
--	ae.fpin_status = IBMVFC_AE_FPIN_PORT_CONGESTED;
-+	ae.async_crq.fpin_status = IBMVFC_AE_FPIN_PORT_CONGESTED;
- 	ibmvfc_run_async_work(wq, vhost, &ae);
- 
- 	post[IBMVFC_AE_FPIN_LINK_CONGESTED] = READ_ONCE(fc_host->fpin_stats.cn_device_specific);
-@@ -285,8 +284,144 @@ static struct kunit_suite ibmvfc_channel_test_suite = {
- };
- kunit_test_init_section_suite(ibmvfc_channel_test_suite);
- 
++#define IBMVFC_TEST_FPIN_EXT_TARGET(fs, ev, stat) do {				\
++	struct ibmvfc_async_crq_event ae = { .type = IBMVFC_ASYNC_CRQ_SUB };	\
++	memset(&crq, 0, sizeof(crq));						\
++	crq.valid = 0x80;							\
++	crq.flags = IBMVFC_ASYNC_IS_FPIN_EXT;					\
++	crq.link_state = IBMVFC_AE_LS_LINK_UP;					\
++	crq.fpin_status = (fs);							\
++	crq.event = cpu_to_be16(IBMVFC_AE_FPIN);				\
++	crq.wwpn = cpu_to_be64(tgt->wwpn);					\
++	crq.fpin_data.flags = IBMVFC_FPIN_EVENT_TYPE_VALID;			\
++	crq.fpin_data.event_type = cpu_to_be16((ev));				\
++	ae.subq = *(struct ibmvfc_async_sub_crq *)&crq;				\
++	pre = READ_ONCE(rport->fpin_stats.stat);				\
++	ibmvfc_run_async_work(wq, vhost, &ae);					\
++	post = READ_ONCE(rport->fpin_stats.stat);				\
++	KUNIT_EXPECT_GT(test, post, pre);					\
++} while (0)
++
++#define IBMVFC_TEST_FPIN_EXT_HOST(fs, ev, stat) do {				\
++	struct ibmvfc_async_crq_event ae = { .type = IBMVFC_ASYNC_CRQ_SUB };	\
++	memset(&crq, 0, sizeof(crq));						\
++	crq.valid = 0x80;							\
++	crq.flags = IBMVFC_ASYNC_IS_FPIN_EXT;					\
++	crq.link_state = IBMVFC_AE_LS_LINK_UP;					\
++	crq.fpin_status = (fs);							\
++	crq.event = cpu_to_be16(IBMVFC_AE_FPIN);				\
++	crq.wwpn = cpu_to_be64(tgt->wwpn);					\
++	crq.fpin_data.flags = IBMVFC_FPIN_EVENT_TYPE_VALID;			\
++	crq.fpin_data.event_type = cpu_to_be16((ev));				\
++	ae.subq = *(struct ibmvfc_async_sub_crq *)&crq;				\
++	pre = READ_ONCE(fc_host->fpin_stats.stat);				\
++	ibmvfc_run_async_work(wq, vhost, &ae);					\
++	post = READ_ONCE(fc_host->fpin_stats.stat);				\
++	KUNIT_EXPECT_GT(test, post, pre);					\
++} while (0)
 +
 +/**
-+ * ibmvfc_full_fpin_test - unit test for sub-CRQ FPIN handling via
-+ * ibmvfc_process_async_work
++ * ibmvfc_extended_fpin_test - unit test for extended FPIN events
 + * @test: pointer to kunit structure
-+ *
-+ * Tests
-+ * - statistics updates on valid FPIN status values
-+ * - statistics unchanged on invalid FPIN status value
 + *
 + * Return: void
 + */
-+static void ibmvfc_full_fpin_test(struct kunit *test)
++static void ibmvfc_extended_fpin_test(struct kunit *test)
 +{
-+	u64 post[IBMVFC_AE_FPIN_CONGESTION_CLEARED + 1];
-+	u64 pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED + 1];
-+	struct ibmvfc_async_crq_event ae = { .type = IBMVFC_ASYNC_CRQ_SUB };
 +	enum ibmvfc_ae_fpin_status fs;
++	struct ibmvfc_async_subq_fpin crq;
 +	struct workqueue_struct *wq;
-+	struct fc_host_attrs *fc_host;
 +	struct ibmvfc_target *tgt;
 +	struct ibmvfc_host *vhost;
++	struct fc_host_attrs *fc_host;
 +	struct fc_rport *rport;
 +	unsigned long flags;
++	u64 pre, post;
 +
 +	vhost = ibmvfc_get_first_vhost();
 +	if (!vhost)
 +		kunit_skip(test, "No ibmvfc devices available");
++
++	if (!ibmvfc_check_caps(vhost, IBMVFC_SUPPORT_FPIN_EXT)) {
++		scsi_host_put(vhost->host);
++		kunit_skip(test, "Extended FPIN not supported");
++	}
 +
 +	wq = alloc_ordered_workqueue("ibmvfc-kunit-fpin", 0);
 +	if (!wq) {
@@ -735,70 +594,47 @@ index 9d0675c33d42..71fbe779b0f2 100644
 +
 +	fc_host = shost_to_fc_host(vhost->host);
 +
-+	pre[IBMVFC_AE_FPIN_LINK_CONGESTED] = READ_ONCE(fc_host->fpin_stats.cn_device_specific);
-+	pre[IBMVFC_AE_FPIN_PORT_CONGESTED] = READ_ONCE(rport->fpin_stats.cn_device_specific);
-+	pre[IBMVFC_AE_FPIN_PORT_CLEARED] = READ_ONCE(rport->fpin_stats.cn_clear);
-+	pre[IBMVFC_AE_FPIN_PORT_DEGRADED] = READ_ONCE(rport->fpin_stats.li_failure_unknown);
-+	pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED] = READ_ONCE(fc_host->fpin_stats.cn_clear);
-+
 +	for (fs = IBMVFC_AE_FPIN_LINK_CONGESTED; fs <= IBMVFC_AE_FPIN_CONGESTION_CLEARED; fs++) {
-+		ae.subq.valid = 0x80;
-+		ae.subq.link_state = IBMVFC_AE_LS_LINK_UP;
-+		ae.subq.fpin_status = fs;
-+		ae.subq.event = cpu_to_be16(IBMVFC_AE_FPIN);
-+		ae.subq.wwpn = cpu_to_be64(tgt->wwpn);
-+		ae.subq.id.node_name = cpu_to_be64(tgt->ids.node_name);
-+		ibmvfc_run_async_work(wq, vhost, &ae);
++		switch (fs) {
++		case IBMVFC_AE_FPIN_LINK_CONGESTED:
++			IBMVFC_TEST_FPIN_EXT_HOST(fs, FPIN_CONGN_CLEAR, cn_clear);
++			IBMVFC_TEST_FPIN_EXT_HOST(fs, FPIN_CONGN_LOST_CREDIT, cn_lost_credit);
++			IBMVFC_TEST_FPIN_EXT_HOST(fs, FPIN_CONGN_CREDIT_STALL, cn_credit_stall);
++			IBMVFC_TEST_FPIN_EXT_HOST(fs, FPIN_CONGN_OVERSUBSCRIPTION,
++						  cn_oversubscription);
++			IBMVFC_TEST_FPIN_EXT_HOST(fs, FPIN_CONGN_DEVICE_SPEC, cn_device_specific);
++			break;
++		case IBMVFC_AE_FPIN_PORT_CONGESTED:
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_CONGN_CLEAR, cn_clear);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_CONGN_LOST_CREDIT, cn_lost_credit);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_CONGN_CREDIT_STALL, cn_credit_stall);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_CONGN_OVERSUBSCRIPTION,
++						    cn_oversubscription);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_CONGN_DEVICE_SPEC, cn_device_specific);
++			break;
++		case IBMVFC_AE_FPIN_PORT_CLEARED:
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_CONGN_CLEAR, cn_clear);
++			break;
++		case IBMVFC_AE_FPIN_CONGESTION_CLEARED:
++			IBMVFC_TEST_FPIN_EXT_HOST(fs, FPIN_CONGN_CLEAR, cn_clear);
++			break;
++		case IBMVFC_AE_FPIN_PORT_DEGRADED:
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_LI_UNKNOWN, li_failure_unknown);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_LI_LINK_FAILURE,
++						    li_link_failure_count);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_LI_LOSS_OF_SYNC,
++						    li_loss_of_sync_count);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_LI_LOSS_OF_SIG,
++						    li_loss_of_signals_count);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_LI_PRIM_SEQ_ERR,
++						    li_prim_seq_err_count);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_LI_INVALID_TX_WD,
++						    li_invalid_tx_word_count);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_LI_INVALID_CRC, li_invalid_crc_count);
++			IBMVFC_TEST_FPIN_EXT_TARGET(fs, FPIN_LI_DEVICE_SPEC, li_device_specific);
++			break;
++		}
 +	}
-+
-+	post[IBMVFC_AE_FPIN_LINK_CONGESTED] = READ_ONCE(fc_host->fpin_stats.cn_device_specific);
-+	post[IBMVFC_AE_FPIN_PORT_CONGESTED] = READ_ONCE(rport->fpin_stats.cn_device_specific);
-+	post[IBMVFC_AE_FPIN_PORT_CLEARED] = READ_ONCE(rport->fpin_stats.cn_clear);
-+	post[IBMVFC_AE_FPIN_PORT_DEGRADED] = READ_ONCE(rport->fpin_stats.li_failure_unknown);
-+	post[IBMVFC_AE_FPIN_CONGESTION_CLEARED] = READ_ONCE(fc_host->fpin_stats.cn_clear);
-+
-+	KUNIT_EXPECT_GE(test, post[IBMVFC_AE_FPIN_LINK_CONGESTED],
-+			pre[IBMVFC_AE_FPIN_LINK_CONGESTED]+1);
-+	KUNIT_EXPECT_GE(test, post[IBMVFC_AE_FPIN_PORT_CONGESTED],
-+			pre[IBMVFC_AE_FPIN_PORT_CONGESTED]+1);
-+	KUNIT_EXPECT_GE(test, post[IBMVFC_AE_FPIN_PORT_CLEARED],
-+			pre[IBMVFC_AE_FPIN_PORT_CLEARED]+1);
-+	KUNIT_EXPECT_GE(test, post[IBMVFC_AE_FPIN_PORT_DEGRADED],
-+			pre[IBMVFC_AE_FPIN_PORT_DEGRADED]+1);
-+	KUNIT_EXPECT_GE(test, post[IBMVFC_AE_FPIN_CONGESTION_CLEARED],
-+			pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED]+1);
-+
-+	/* bad path */
-+	pre[IBMVFC_AE_FPIN_LINK_CONGESTED] = READ_ONCE(fc_host->fpin_stats.cn_device_specific);
-+	pre[IBMVFC_AE_FPIN_PORT_CONGESTED] = READ_ONCE(rport->fpin_stats.cn_device_specific);
-+	pre[IBMVFC_AE_FPIN_PORT_CLEARED] = READ_ONCE(rport->fpin_stats.cn_clear);
-+	pre[IBMVFC_AE_FPIN_PORT_DEGRADED] = READ_ONCE(rport->fpin_stats.li_failure_unknown);
-+	pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED] = READ_ONCE(fc_host->fpin_stats.cn_clear);
-+
-+	ae.subq.valid = 0x80;
-+	ae.subq.link_state = IBMVFC_AE_LS_LINK_UP;
-+	ae.subq.fpin_status = 0; /* bad value */
-+	ae.subq.event = cpu_to_be16(IBMVFC_AE_FPIN);
-+	ae.subq.wwpn = cpu_to_be64(tgt->wwpn);
-+	ae.subq.id.node_name = cpu_to_be64(tgt->ids.node_name);
-+	ibmvfc_run_async_work(wq, vhost, &ae);
-+
-+	post[IBMVFC_AE_FPIN_LINK_CONGESTED] = READ_ONCE(fc_host->fpin_stats.cn_device_specific);
-+	post[IBMVFC_AE_FPIN_PORT_CONGESTED] = READ_ONCE(rport->fpin_stats.cn_device_specific);
-+	post[IBMVFC_AE_FPIN_PORT_CLEARED] = READ_ONCE(rport->fpin_stats.cn_clear);
-+	post[IBMVFC_AE_FPIN_PORT_DEGRADED] = READ_ONCE(rport->fpin_stats.li_failure_unknown);
-+	post[IBMVFC_AE_FPIN_CONGESTION_CLEARED] = READ_ONCE(fc_host->fpin_stats.cn_clear);
-+
-+	KUNIT_EXPECT_EQ(test, pre[IBMVFC_AE_FPIN_LINK_CONGESTED],
-+			post[IBMVFC_AE_FPIN_LINK_CONGESTED]);
-+	KUNIT_EXPECT_EQ(test, pre[IBMVFC_AE_FPIN_PORT_CONGESTED],
-+			post[IBMVFC_AE_FPIN_PORT_CONGESTED]);
-+	KUNIT_EXPECT_EQ(test, pre[IBMVFC_AE_FPIN_PORT_CLEARED],
-+			post[IBMVFC_AE_FPIN_PORT_CLEARED]);
-+	KUNIT_EXPECT_EQ(test, pre[IBMVFC_AE_FPIN_PORT_DEGRADED],
-+			post[IBMVFC_AE_FPIN_PORT_DEGRADED]);
-+	KUNIT_EXPECT_EQ(test, pre[IBMVFC_AE_FPIN_CONGESTION_CLEARED],
-+			post[IBMVFC_AE_FPIN_CONGESTION_CLEARED]);
 +
 +	destroy_workqueue(wq);
 +	put_device(&rport->dev);
@@ -808,7 +644,8 @@ index 9d0675c33d42..71fbe779b0f2 100644
 +
  static struct kunit_case ibmvfc_fpin_test_cases[] = {
  	KUNIT_CASE(ibmvfc_async_fpin_test),
-+	KUNIT_CASE(ibmvfc_full_fpin_test),
+ 	KUNIT_CASE(ibmvfc_full_fpin_test),
++	KUNIT_CASE(ibmvfc_extended_fpin_test),
  	{},
  };
  
