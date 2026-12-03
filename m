@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306137;
-	b=YX9GT8pDA8vDxjfDNWW1UVwgv77TmYo2oTG9QTxbQhDpOXX2w2dDzd73Cxs/Yt/JeVwJ
-	 4V+aTbZhI4+/z7Abu7JNzH9DfxrI1ccxPF1nSPKcCqsximh1/GpQywZSCAQuUPLTNI8a2
-	 WAW3ezLhWqMCbrNHmM0WYSx5ShnvhdBhdOE8UZB3btiXLl8UHCvExZoh5QNr9gORNG44j
-	 YD+9gG6sOLAHE6XIs7st8pyHx+V+J46FMQwudlHx4QLWgwNBzXoymJ1eZGQ1bwTrBS19X
-	 MmwgiAd12w8dhQhbB7/MJI8AKkLzh5Zo13g8J5jK8xfsJEMLbP2k0qv3bqP67DWC0QA==
+	t=1796306134;
+	b=kmPOSfNscF8sKv21zlnwvx6Tb2cuw3jiWLxcoaMNeq7X4TEtRkNKknucW8v8c8ttnfNd
+	 YSKR+zClZPjIkkAW9DLI9/0F2tuE2fuk7rsWBMizMSfrp132YQucx818yq2NU7xhZdBnB
+	 7A9qC1pf+DRmXZ/BJSlDYUJeAO1g2OB5JrhGXJHEFUI9NkyAyAU7fMnegAX7KCBwpr9ne
+	 Sd5ybAD7xK09kYu7Vh/wrlapvUmJLKXk0xI3mh/cEhJUASKyc0GuwzCFSfZ8dkQ5UiEg6
+	 40Y+mbMlXr4aOAjz3PkZ7HG/Or1j+7Iiq04l3duASfKzlWPWkpQRliGzoXoOZ7aE0Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0hbH/EujRFIITEXdcbEyi8mlbHG7q1cGfTJDmzhiOv0=;
-	b=h2T/TcLl6/7+xeYakRfAGWhb7W2J8m5MJLXFezsoy4W2yKJ33aT4bDfFvGklTDounskd
-	 Pg1PFZAU+xk/f4ctoOapNXl0yXDFjpyRY15eKozO6iSHOjTutktirjEJm4OwYIEgtxMuA
-	 63GES4WdYEXBnmUQB9SGr4Ebw10ICjx4HM+vL+FaGbSk9ctkQGDsCXMxNtreRGhdNtAGM
-	 tkXVpu18OPzaoHaYsxWElel3VzpABkfurYbyzPMXnkbriohFaQU9+sk8yyu0eOzw3rraP
-	 k4Fw5vwxy3nuKbRNeWwhGRQj5jkcCWfAbjWKDZ2ZO5qehNtEbn5VJdry/OkJ35flJOw==
+	bh=QuoDaokpp6BPlWF32mB+PJXXU8fHU45tavz53FVGv2w=;
+	b=co5f5tO0vaGSO5AB3qoOO5NfD0PHFv8IRGalkzUSEluifVV9EnUHtaxb2yqlRRRJxj+f
+	 UxB9+dlFtNw5pAxMAqg3t9YyyXLbCoinv9Y59ixs7Z4rZQrG6msLNdTUWuu1ifwDRgyVd
+	 VVQWG2c7gJqeWeajZvll/cFfO2vkXphNChd0eGhptGX+DSmzLUGFJfv6pSTqs6WfXDg8q
+	 940mn38x1zeMYdIP566LX7807Xp850rMLgzwbj1OzzfXqTvKKZvlTAGe/j/RtbAD7+6RI
+	 F0o9CQ6/8YrtS5a4rPJUVpMTeCZ0KacRBya0sGOZvrdH656e4zIuF78zEQ6ZRZqGgPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="N4lVTe/l";
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTnVH3Nr;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A21606A699
-	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 13:55:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A21606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A253606A683
+	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 13:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A253606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4lVTe/l
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso5305837a12.1
-        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 05:55:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTnVH3Nr
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b2382bf051so7523635b3a.3
+        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 05:55:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796306136; x=1796910936; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796306133; x=1796910933; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0hbH/EujRFIITEXdcbEyi8mlbHG7q1cGfTJDmzhiOv0=;
-        b=N4lVTe/lAr8gJn90NoS5R258j2DILQ8bM57MwHMJ7uU1o+pdEj45I+fFYL8lOQ/T4U
-         KMQufShazoBAJc5oS7VO21oVqeXtRlGZ/veaS7FRulKIoJEQJCDbjUHsAbbSgDyc3F3Z
-         7IQCZMOUQsjYISeXlSmEeXVtqa/GoEQaFuIa2AEhDnG75RYedJr3FDjt0rxxBfhgHJki
-         t7y/uxz7fzC2bPrf9Po5TGGbCTFZP+L7XvW6YC9dD5qyLEbdsPS1rDvl3WYmjeqeRIjr
-         ur0q8LLpHFWxI8LZkSpRO4nyixlAs2aMm16VZa2sNnHFMcEB4hn/Rh5PkLQER5ilzPhR
-         RFQA==
+        bh=QuoDaokpp6BPlWF32mB+PJXXU8fHU45tavz53FVGv2w=;
+        b=mTnVH3Nrn9h7CpF+U2igtrbAcxT9D1RQldwRywytebOj1YhEMQx2g1CYHVoR+LzYLp
+         m5cIsCrkjYDezbYDYLgO2SGAo1hhNg6HEr79Zac2BPvdm5Y1yKR5p3Z30V6WNaoVCcTA
+         U/U8kwCptt+6G28HDst2Q0UNA5bruhwr7XOWpbxPAt85PgxRgXOGqM44F5uF27QHvw+y
+         4cuSUGA76KOK4DiKFXnd/YGFj7D5ZeAN0CiqwUz7RJN3hKsE+7yzM8Re+hiO8D6Nw1yB
+         IYLfM9VLRyKJOyrAjF5nQOVhiwBOwu06hFp5r66PPRtgws4tszDxxvGJJwang3wctlVI
+         S+CQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306136; x=1796910936;
+        d=1e100.net; s=20260707; t=1796306133; x=1796910933;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0hbH/EujRFIITEXdcbEyi8mlbHG7q1cGfTJDmzhiOv0=;
-        b=sbdLcKvy6CZoNzwrQd2BoZNfIalFPXIFsKV+Jq3I5gn3mO2dHfaRX2nBmWQ0fJ7K2m
-         WzLCk9ugdgqE4BfLOM0frOmQRyJyFwFARuoG077Eqce7Q5jqaIsu15f1vqXv4YokRIg5
-         U4t6x8hXSd4Qe5B3zO9VUfml4u7zuKoABhWrTyydb97mgwLNFI2AAfRI0RMOZYNRPEj4
-         6auz8OR8kGio3NX1Og0yU+YucAybdK+q+BE0vqnGGB5+D9II5RzOd8mLV2LFjBEjRhbf
-         TVLITzB+UEKk2Zc+w2aAW2Xo6DUD+1l+giOirUxBOkV9KEZio2uvKKSNAsKmu6PW1Ie3
-         ciRw==
-X-Forwarded-Encrypted: i=1; AL+hErH7gMC4/Euq5K/JiQ5t69/0RQ88BmNYjUxLwwKteC17hCz4cq3CY6vjIcCBtPelD3fkJ4ntGLg4InI+@vger.kernel.org
-X-Gm-Message-State: APuU4Z9D7uzkmhk7i98j0TP1JRij/F/LtTkzQMSUSLMJnERuFUP0I5Xd
-	3QbyMWJ6CzDW3a+Yel+qkAAVX4SiYVVGniAsPLWYBmsE9s4LmoFpbLAU
-X-Gm-Gg: AZFdTZe3V/Rd454+NRv0Jg8TN11liacAT6B9IjqODDHFh7P16xWnFS6aomI3+5x2WTj
-	R/XjuReUSAa8n5JItJ8Z9JrfiddAQ8fndZTY5DaZorg3O5XY4ZFaGWOPSL+dqBy7ugurfULF536
-	PaEByovAJmzxbZAYH5f/1SF7e1IcTILUbi9rD5PB3DzaiuvRMpooEy2tJjdFBx/iWOLA7g9JAkv
-	bAn/7dqaSYKFptPwBbA14wzByHDEXWATQGCNtaqGitKrUdgu0L4kCh0yPcxm2fKTnyHC21wM/5F
-	4Z9ZgCefPeP+Wi0T5xYxcB9IPD+PTWd3L8BfdZ3YO2cHgIa8iuyHS+3IO/DRoHrBMFvSggWNWS0
-	Jo2FjCYBQahfZhknJLtixssed8T6lTEI4IsI66LlVil69dxmLLL/OFT9qKmV3S24T8tAMCpj5fp
-	ZkepkSrVKZCjuHqfyHC5Xf3T0/tNP44NjDpTStjPzBw6w28/V6AvC6f5ToJXCC5lAzdM4+iTFWJ
-	QvKZHj378gLi3sRiH35wmSmaYI0dMje1xkpM5l/qebeNqb/eel7XF1ufydhEOQrqll9KrgRtSgG
-	rPIm/aRZIBF59iay8M7hffsDBbGncY9X81SBgidOO8T8Y138yA==
-X-Received: by 2002:a05:6a20:c791:b0:3e2:7c10:d47a with SMTP id adf61e73a8af0-4014c7554b8mr44956811637.15.1796306135804;
-        Thu, 03 Dec 2026 05:55:35 -0800 (PST)
+        bh=QuoDaokpp6BPlWF32mB+PJXXU8fHU45tavz53FVGv2w=;
+        b=XpXPybGzYB9fFUR+JFinG+RFIm5Q0IgHxuj6R8B/NK9f8/lsdbG+2iCs0NkLFa79Dd
+         /IGSQWDbnTOypU7lH95opBN/ivsH+iWtNfYe9AZ83tvYixkwLfx+1yUuYjZuBua3pEK4
+         UvPnylkMU1eil6Cov2dr1XUVZeqdzefseu1hMprDbVMAqVlloW0ciIKUjDP+KFdwOlmu
+         f+O8kqDrLu9lqIO9VjBrW2ihbKMomxx19bN+k5zpPk+r/O4697cFveqzCMJ8Iue6gOcS
+         SW9oCcyirv1GhM+1hiiP5WWBN2SldBl+NL/SX5/7LJM50sSkMP8n576A/uigSAUryD9o
+         /9EQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLRNaEIHdN9zGPq/gH5A4vV6iiLmFteoSOk/4wDJJDGNoxe8QBGCbzolrn080sqhMgU6D01efar6Jr@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tt77Fc85TazfyNwsMwOYYrbCVQt75g9JRKwiVBwxiK/FlwyTw
+	gTDrWIiiG6phDjhXHPBR6x9xhxMHNIuU3q3QrQMlgeBRHYoA+ntRSXfe
+X-Gm-Gg: AZFdTZdaLhp6EG55BgWAhitETZaZJXj32zuW+qHp3bKHIgLTe8SGy7BlJ7GHy/oxk+q
+	yDVvyqogdWozpWgUvzAJSiO+ck6x4yDhNl7VVimwpbRL2RebIMmciroA2OwMJYtZpf91Fuxnghd
+	ttULd5smYmQOpaKdfV+tvGTO0b/ozfxaff6Fvo6RaLOd1sBIBk7N6k26/XzgvfhOc7UNBoH6Bvt
+	IYDHN7amNzNjxQ9TIMOzI9hNV2a5oVUQgjzl8dLCjsmHPoveR9PsmgbgnFYZe9iDB7jRkBqSCqd
+	qkrBSs/k2YeM6O2CXs1xHoMyayhbXfdQ5oJUnsFumx5t5/d3UyyA5oDWjPZgbPIfcxk3itLc2uv
+	fjxe7O/ZD3IcmAz1t9RSi5Wck5J37Oly+0pPUaO31lrJj/djM8C8/BxhGGga9YA9dxsLoC7wKcD
+	RUiEePNOBofACaa/hiyIYoWUtc4ZMrUA8Zz7yU05lv82DepMASgrOVKI8LaE4psWicHDunWtj9J
+	tq5CEfMdrMD/lxejazEgGHmnYLDVuEwZR+kNCXbkM8dmZMV3dhl/HoLdY26CEGXBkjpDjraCFv7
+	4Kr4nsQVuZ+3aLJ7ANNZZBiwbpAzRF5zkaSXKFBxLdAHzasEUA==
+X-Received: by 2002:a05:6a21:e086:b0:3e2:1787:da07 with SMTP id adf61e73a8af0-4014c94ca52mr48180960637.56.1796306133441;
+        Thu, 03 Dec 2026 05:55:33 -0800 (PST)
 Received: from localhost.localdomain ([112.170.44.210])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b27900sm24044794b3a.47.2026.12.03.05.55.33
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b27900sm24044794b3a.47.2026.12.03.05.55.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:55:35 -0800 (PST)
+        Thu, 03 Dec 2026 05:55:32 -0800 (PST)
 From: Junyoung Jang <graypanda.inzag@gmail.com>
 To: Bradley Grove <linuxdrivers@attotech.com>
 Cc: Junyoung Jang <graypanda.inzag@gmail.com>,
@@ -86,9 +86,9 @@ Cc: Junyoung Jang <graypanda.inzag@gmail.com>,
 	Gwanhyun Lee <gwanhyunlee@gmail.com>,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] scsi: esas2r: bound owner-only binary sysfs reads
-Date: Thu,  3 Dec 2026 22:55:24 +0900
-Message-ID: <20261203135526.1026638-3-graypanda.inzag@gmail.com>
+Subject: [PATCH 1/2] scsi: esas2r: bound default_nvram reads to the requested count
+Date: Thu,  3 Dec 2026 22:55:23 +0900
+Message-ID: <20261203135526.1026638-2-graypanda.inzag@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203135526.1026638-1-graypanda.inzag@gmail.com>
 References: <20261203135526.1026638-1-graypanda.inzag@gmail.com>
@@ -103,15 +103,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The live_nvram and hw binary sysfs attributes have mode 0600. Their
-read callbacks ignore count and copy a fixed amount into the kernfs
-buffer. A short read allocates a smaller buffer, so either copy can
-write past it when the callback succeeds.
+The default_nvram sysfs binary attribute is readable by all users.
+For a one-byte read, kernfs requests a one-byte heap allocation and
+passes count=1 to read_default_nvram(). The callback ignores count
+and off. esas2r_nvram_get_defaults() writes the entire 256-byte NVRAM
+structure into that buffer, corrupting memory beyond the allocation.
 
-Bound both copies by count. Because both attributes declare size 0 and
-have always ignored off, keep ignoring off so write-then-read exchanges
-on the same fd, such as hw commands, continue to work without a seek,
-and leave read_hw()'s per-read HBA command execution unchanged.
+Reproduced in QEMU without physical ATTO hardware by registering
+bin_attr_default_nvram on a dummy SCSI host. A 1-byte read as UID 1000
+triggered a 256-byte KASAN slab-out-of-bounds write in
+esas2r_nvram_get_defaults().
+
+Build the defaults in a zero-initialized local structure and use
+memory_read_from_buffer() to return only the requested bytes at the
+requested offset.
 
 An in-house LLM-based agent assisted with discovery and patch
 preparation.
@@ -122,41 +127,36 @@ Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
 Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
 Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
 ---
- drivers/scsi/esas2r/esas2r_main.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/scsi/esas2r/esas2r_main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/scsi/esas2r/esas2r_main.c b/drivers/scsi/esas2r/esas2r_main.c
-index ad5de07d1e14..d462b2fde10e 100644
+index ada278c24c51..ad5de07d1e14 100644
 --- a/drivers/scsi/esas2r/esas2r_main.c
 +++ b/drivers/scsi/esas2r/esas2r_main.c
-@@ -133,7 +133,7 @@ static ssize_t read_live_nvram(struct file *file, struct kobject *kobj,
- 			       char *buf, loff_t off, size_t count)
+@@ -41,6 +41,8 @@
+  * USA.
+  */
+ 
++#include <linux/string.h>
++
+ #include "esas2r.h"
+ 
+ MODULE_DESCRIPTION(ESAS2R_DRVR_NAME ": " ESAS2R_LONGNAME " driver");
+@@ -162,10 +164,11 @@ static ssize_t read_default_nvram(struct file *file, struct kobject *kobj,
+ 				  char *buf, loff_t off, size_t count)
  {
  	struct esas2r_adapter *a = esas2r_adapter_from_kobj(kobj);
--	int length = min_t(size_t, sizeof(struct esas2r_sas_nvram), PAGE_SIZE);
-+	size_t length = min(sizeof(*a->nvram), count);
++	struct esas2r_sas_nvram nvram = {};
  
- 	memcpy(buf, a->nvram, length);
- 	return length;
-@@ -176,7 +176,7 @@ static ssize_t read_hw(struct file *file, struct kobject *kobj,
- 		       char *buf, loff_t off, size_t count)
- {
- 	struct esas2r_adapter *a = esas2r_adapter_from_kobj(kobj);
--	int length = min_t(size_t, sizeof(struct atto_ioctl), PAGE_SIZE);
-+	size_t length = min_t(size_t, sizeof(struct atto_ioctl), PAGE_SIZE);
+-	esas2r_nvram_get_defaults(a, (struct esas2r_sas_nvram *)buf);
++	esas2r_nvram_get_defaults(a, &nvram);
  
- 	if (!a->local_atto_ioctl)
- 		return -ENOMEM;
-@@ -184,8 +184,8 @@ static ssize_t read_hw(struct file *file, struct kobject *kobj,
- 	if (handle_hba_ioctl(a, a->local_atto_ioctl) != IOCTL_SUCCESS)
- 		return -ENOMEM;
- 
-+	length = min(length, count);
- 	memcpy(buf, a->local_atto_ioctl, length);
--
- 	return length;
+-	return sizeof(struct esas2r_sas_nvram);
++	return memory_read_from_buffer(buf, count, &off, &nvram, sizeof(nvram));
  }
  
+ static ssize_t read_hw(struct file *file, struct kobject *kobj,
 -- 
 2.43.0
 
