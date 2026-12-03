@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291151;
-	b=EP/9vxVNuQ8SmbjCxD0SJqGQU2gpZyJNWY5nFmFY9+wdIZQr1rg8zLcgYzJbV97gV3+7
-	 QhPTNJNJ93pwdkWX1+1WGymcCxdlzXqt/46uzv6bALOFhKPgkVUVOzG9q8KKyNL+1yoUd
-	 i5Z7CR8d0J1gbK441OnzPUCC5B1UJxmhwi77H61tQSrdyLCALfwY8rERVBJsgOi81+WM9
-	 AF4BwcIw2o6tMI5Mbm6QoOjks3SZjIObzsFmAJUIAlOr7fQt6hexg/yLdTFTJMlcd7QS3
-	 RzVba3mRlJvGtfTl3UGT00lOFtuN5B0C8GkXLyNfBSQvstTA/Jt/5hgEtUtehDHLVbQ==
+	t=1796294609;
+	b=5nGzgOIDSlxNHmQSwVUpl0etQJ/HE8Xpf6yeqeTWxDlr9Em5O6/J/qx4tP6LQBlmg1oH
+	 89XbYdZYp3C6hh0Mg7lUhf04JBQwDeOOl2wWSrVRq8Kv/mhMImOaBOKt3+xeP6oWtCsGF
+	 Y0EiXb6sYZ8hh0C+bLXfQoLP/7KXXd7L77YvIbNFFXXEs1GNOv+ij/rTfKi7vae7oSN+7
+	 QwB3zr8eZ6I1ndAbAJjjc3PNohCwmj+qRVFhNdozCNujaTIyyzBaUm1NtcozXo9yaFSE2
+	 mKo7ePkqziMIGsz24iCwO3Mx5Qk4P11/7RWot/s01awRvNIKoJx7ETcDOhuwuLGoZ3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291151;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0Ck7oM+lUo7pQVv8D3ovHf3hraFUknpm4Zflp4lIVkc=;
-	b=v9jFmtcbDyIUbXKkPX9bN+GJ7hpOKnlDrhFpIr7sudW6ujVsAh+jOxt5UUiricSF5AUr
-	 1vnafiKxya8/nA3fAsWJPt0IPqwVQUpqP/57zXNb+15qMqtL8hI5iwtv2g3BKYVD5mH6i
-	 tG/rvohCfMd2jM3DOovrG1prAjJSCF07eQ+S9aY9CD0A3IphvYA7YeplHjaL2S8Dn7tyT
-	 s309MBo+dBMwcD0HbvoZXRFpRlegt5GosjMIvvSkTGWLq7TGk/oNoBPKDvMg4jS3ic0uL
-	 WX9miqjlrrbzN7WWJuQKE8GPrOOah8vBV9TnBLn+sQuRp8BJSXAUSQiGM4isaXeDt9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294609;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DW9gM+gtKVHSCBIqXimRJjK7iVWnUX/DftZfWWaSW2o=;
+	b=eQJ/SI4R6YQQlHHwfOBoB2fk3yObvo8Fmn72N4cmo+/PKgOcCxvZMJjkQRdy+Dt0ovrr
+	 cp0QS2plHbsoN5yBAVCGV2R29GNKxqrpuS8XPHiYJiY8w/azE6cjpm0ahMN3ELFue7JjF
+	 LCBHnp0dHpcrvE7ZUQ18SNtJa2o/S4CzBI2lDnIsCvGsti6hzZsRwAs3SlxYQvGd1wfOt
+	 6zkuuJKmtpCZbuyOVnYMTG16VXuxXo4LI7ffIh+rga4/cLjsRD4ryJj3S962CYEoudod7
+	 xNktpTt9M+NpY7g7c2sFrA7dyzPfLYw/rUn34wpLOXLmLIjrmJeCizXtJPJ+F4buOlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMa7EkHx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bz+s4gcV;
+	arc=none smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD7D606A322
-	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 09:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E05606A330
+	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 10:43:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E05606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMa7EkHx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BFE71F000C1;
-	Thu,  3 Dec 2026 09:45:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291151;
-	bh=0Ck7oM+lUo7pQVv8D3ovHf3hraFUknpm4Zflp4lIVkc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hMa7EkHxfrmAAnU+Fk3Yc5hgYLpjJNSgS/QsgtyriCj+oiCGankE5EggmjADe2dAG
-	 Lnfw4UZSPK3z40fLtsRI8DNSMXIKcXs+iIsYMrSpDcRb3q3RCBB1Q5A8lY5sBN/AW+
-	 tGIJ34ihQC/n2MDAYZmAwEtFJMifb6d/zSxwbDzlDs3Xndlg+UVegUtDZlHXTxNEAl
-	 ARmeWtgi2UAFbDE64S19AtGpVvlxzi0XbU/JOGL8G4FObjCWzubr1WOBltQwc++YsA
-	 xsZIqntxvaqNH0ArqlzEwQKJyMFA3iNRJg1WWJP10HnmElzbEpUP4g3Tfb/p0TskVh
-	 4ITQ9AC668U8g==
-Message-ID: <sashiko-outbox-247495@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] lib/sbitmap: test that free() clears alloc_hint and
- ws
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wang Yibo" <wangyibo@kylinos.cn>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261203093139.283431-1-wangyibo@kylinos.cn>
-References: <20261203083549.257985-1-wangyibo@kylinos.cn>
- <20261203093139.283431-1-wangyibo@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:45:50 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bz+s4gcV
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3adfe7a31dfso10068671fa.3
+        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 02:43:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796294607; x=1796899407; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DW9gM+gtKVHSCBIqXimRJjK7iVWnUX/DftZfWWaSW2o=;
+        b=Bz+s4gcVNkcUxap/PcSiye7YuCOzukmlPvilYC5eWfU/I9yEnn6yn32UVXXe3iRDzX
+         mHH0sbkUWMbOCLdR9MOAyZFUeMqMO+upIbz2IFozE9FnMSgHtdYdcXGjLFpK+j2RTFP8
+         DvpaE7QuvWZ820QkO+m9Wra7DjNKKl4ORchROj2JEhnxBk2vljsRX4hKEhjIrxhrsmH3
+         oWgyf1Ks0Hc1USskHUwdlvGEyOXIta7jX8mmMad6Ykq/2+Wdwrnb0CLWC/RtgSjNP94b
+         yWcV+13VSh2rYJnAvZbEAejJ6TnFsaX5NBUIU8qsnFpWaYR+JaHtqQJRJ/+nzew+D7ML
+         t8nA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796294607; x=1796899407;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DW9gM+gtKVHSCBIqXimRJjK7iVWnUX/DftZfWWaSW2o=;
+        b=jdFuWKEsb6UkffZ7vdvsmUVbkZshmEHWLgGD/D9oHk59g6yPYz+tgEA2yvmS6EC36q
+         OYzq6R/s8kSFim9/mgxzYAZNiyWSCxlMiIwmj8ugoVLogN436ed/aRTeCIpMyB39Cf0B
+         +kLEhTMZOmXs6N04OxMOLfOK9G2YqGdZWNOZx4bNyGsC/0o4ot23CbaGDyGrernlFOdn
+         sJkqMAU1nkwzdnOYhJmBWIInmVMnZDc387TkjRHIWegRr+6URJ7tExHnPLOL+miIJSi0
+         bijpUohbtFGYxZTc511p6mHXTY0soi9t9ij2ZvXYmwvGEX+eEKBofWUnGyVXt0SF+Dlc
+         3lnw==
+X-Forwarded-Encrypted: i=1; AL+hErESuwql9AjQnfO8Vo0uF3cZTKWBZL0BEDLfONAbYjGIl4Jw+u4//WwiJHkwBUiGt3pLqT+lHaNAADwF@vger.kernel.org
+X-Gm-Message-State: APuU4Z/r+mTNG8tjfrc0zggyCsPncbqSUzvr2+jFB8kW3H0em7jv1X4l
+	BkzwxJu7tTPLgR6j36MHjGDurRirPryhKEGuplxaPNOgv2VphpvFQkyaoN85fpalbhU=
+X-Gm-Gg: AZFdTZcVI4WdYsoISFN+FpoOpYBJFlhSdN0qzgeQPx9p+DPvYfeuCHrQCcDvvCc2kML
+	Dn6HpOTFZhqXFqAWppeOuX71tQL0pRSwtal6/YrVRoDTXACQ6WiRWU6VE/28iuGY10JrJutHRa+
+	MfQIYR1FI8Bq+5+VtImuszXrMT7JX8oZKrgnlMp7uygTQ9KanHqFcchdIWVLfs5duFLCVqv4/Wf
+	YpEDmRI8Wpzr39wZxnm0fBB8EuUrs1PkobTY3277TcmtPRFzHxAYMMBTbB1xUKOiBut+x0RnXkh
+	t/CFOJ15Lag8Mat5uoDuP/mBa8R+GF5K6EQL8636c8Osg8StotipNXenrKmAAd4rO30z534xt5Q
+	mOlIZwPspGhlukkON0LFLJZgwgnh3DUfzrWFsgUczaT04elalV7EzE4bvmRb4gXZjAglFao+jZh
+	rH8eY4U6Lnhjv4gtBoa7PQpYobNqz/gqY92uBQpaLygzKqRLiJCclkE75xKjPrWGHhIh6u+XHo+
+	G2r0q4D5adu3xMUiQTL7IV3JTTkj3ikptZJ+tvZ4OnrvAXsTS6sYTn+SUU+YXB7HbW7Augspl8r
+	PzZTkPyPaQzpFGD145wFiha5l27A13PZpN7lrs9oVLdVumOrCrj4inoFCvCGlK7KiMpFAC0=
+X-Received: by 2002:a05:6512:3991:b0:5c3:3a8b:9e9 with SMTP id 2adb3069b0e04-5c37b3181f3mr538754e87.4.1796294607109;
+        Thu, 03 Dec 2026 02:43:27 -0800 (PST)
+Received: from thyme (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf3392fsm10638938e87.9.2026.12.03.02.43.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:43:26 -0800 (PST)
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: Bart Van Assche <bvanassche@acm.org>,
+	Nitin Rawat <quic_nitirawa@quicinc.com>,
+	Can Guo <quic_cang@quicinc.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-scsi@vger.kernel.org
+Subject: [PATCH] scsi: ufs: qcom: Keep the PHY powered while the link is active
+Date: Thu,  3 Dec 2026 12:43:15 +0200
+Message-ID: <20261203104315.1658784-1-vladimir.zapolskiy@linaro.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,97 +99,64 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] lib/sbitmap: KUnit tests fail without prerequisite commit
-  ddca9a368588
---
+Since commit 77d2fa54a945 ("scsi: ufs: qcom : Refactor phy_power_on/off
+calls"), ufs_qcom_setup_clocks() powers the PHY off whenever the host
+clocks are turned off. With the PM levels that keep the link active
+(rpm_lvl and spm_lvl 0 and 2), ufshcd_suspend() turns the clocks off
+after the W-LUN suspended with the link still active, so the link is
+lost. On SM8650 no request completes after the next resume until the
+host is reset, and every access after a runtime suspend stalls for
+8 to 11 seconds.
 
-commit 44070cee85e0c098e00fe8a98688018abe397d58
-Author: Wang Yibo <wangyibo@kylinos.cn>
+Power the PHY off and on only when the link is not active, as it is
+already done for the device reference clock.
 
-lib/sbitmap: test that free() clears alloc_hint and ws
+Fixes: 77d2fa54a945 ("scsi: ufs: qcom : Refactor phy_power_on/off calls")
+Signed-off-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+---
+ drivers/ufs/host/ufs-qcom.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-This commit extends the sbitmap KUnit suite to check that sbitmap_free()
-clears alloc_hint, sbitmap_queue_free() clears ws, and repeated free
-calls are safe.
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 6afb8498b8c2..cdde7a363d64 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -1499,21 +1499,23 @@ static int ufs_qcom_setup_clocks(struct ufs_hba *hba, bool on,
+ 			if (!ufs_qcom_is_link_active(hba)) {
+ 				/* disable device ref_clk */
+ 				ufs_qcom_dev_ref_clk_ctrl(host, false);
+-			}
+ 
+-			err = phy_power_off(phy);
+-			if (err) {
+-				dev_err(hba->dev, "phy power off failed, ret=%d\n", err);
+-				return err;
++				err = phy_power_off(phy);
++				if (err) {
++					dev_err(hba->dev, "phy power off failed, ret=%d\n", err);
++					return err;
++				}
+ 			}
+ 		}
+ 		break;
+ 	case POST_CHANGE:
+ 		if (on) {
+-			err = phy_power_on(phy);
+-			if (err) {
+-				dev_err(hba->dev, "phy power on failed, ret = %d\n", err);
+-				return err;
++			if (!ufs_qcom_is_link_active(hba)) {
++				err = phy_power_on(phy);
++				if (err) {
++					dev_err(hba->dev, "phy power on failed, ret = %d\n", err);
++					return err;
++				}
+ 			}
+ 
+ 			/* enable the device ref clock for HS mode*/
+-- 
+2.53.0
 
-Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@lin=
-ux-foundation.org
-
-> diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
-> index 284dcb5d7188b..98a544e4898a2 100644
-> --- a/lib/tests/sbitmap_kunit.c
-> +++ b/lib/tests/sbitmap_kunit.c
-> @@ -45,6 +45,7 @@ static void sbitmap_test_init(struct kunit *test)
->  	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
->  	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
->  	sbitmap_free(&sb);
-> +	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
-> =20
->  	/* An explicitly requested shift is honoured. */
->  	ret =3D sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
-> @@ -285,6 +286,47 @@ static void sbitmap_test_iterate_set(struct kunit *t=
-est)
->  	sbitmap_free(&sb);
->  }
-> =20
-> +static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
-> +{
-> +	struct sbitmap sb;
-> +
-> +	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
-> +						GFP_KERNEL, NUMA_NO_NODE,
-> +						false, true), 0);
-> +	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
-> +
-> +	sbitmap_free(&sb);
-> +
-> +	/*
-> +	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
-> +	 * sbitmap_test_init().  Clearing it makes repeated teardown safe,
-> +	 * which is what the scsi error-cleanup path relies on.  Assert
-> +	 * before freeing again: EXPECT would continue on failure and pass
-> +	 * the stale alloc_hint to free_percpu() on a tree without
-> +	 * ddca9a368588.
-> +	 */
-> +	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
-> +	sbitmap_free(&sb);
-> +	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
-> +}
-> +
-> +static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
-> +{
-> +	struct sbitmap_queue sbq;
-> +
-> +	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
-> +						      false, GFP_KERNEL,
-> +						      NUMA_NO_NODE), 0);
-> +	KUNIT_EXPECT_TRUE(test, sbq.ws);
-> +
-> +	sbitmap_queue_free(&sbq);
-> +
-> +	/* Assert before freeing again so a stale ws never reaches kfree(). */
-> +	KUNIT_ASSERT_NULL(test, sbq.ws);
-> +	sbitmap_queue_free(&sbq);
-> +	KUNIT_EXPECT_NULL(test, sbq.ws);
-> +}
-
-[Severity: Medium]
-Will these KUnit tests fail in this tree because prerequisite commit
-ddca9a368588 ("sbitmap: Clear alloc_hint and ws pointers after freeing")
-is not present?
-
-In include/linux/sbitmap.h, sbitmap_free() does not clear sb->alloc_hint
-and sbitmap_queue_free() does not clear sbq->ws yet.  Running the suite
-fails all three tests, breaking KUnit runs (enabled via KUNIT_ALL_TESTS)
-and git bisect until this is queued on top of that prerequisite.
-
-Also, the comment in sbitmap_test_free_clears_alloc_hint() hardcodes the
-unmerged commit hash, which can go stale if that commit is rebased and
-is unnecessary once this patch is ordered after it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203093139.2834=
-31-1-wangyibo@kylinos.cn?part=3D1
