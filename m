@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310115;
-	b=TpQR42LbI4HCaySn4U/VzmAIF67odwwBQKHiVW2c7HdShAx8/zRHLVk+naSF6dDKJyej
-	 7hYEPe0iG05LQnFmrYGWPEO9x+I7PqapI1vHJYGSENuc4UjLkHeHK/nmVOHdD90Sp3tt2
-	 RWC/Zih1KYfXSp3b6k7+ky/w8XlXajJkLyWkYY8leWXVmiG/Q6zyje1mIQyUl3xBtePi1
-	 tGaCA2gBA3v9vLqIhf/DT+SBNlLHpL8rPEbGZRP7wb8hr305RcFzbgbntJQOwvP2OLBwd
-	 dcWHbEM8D1NEk+Xs1VAUAqNTuaOeod0mWmA2sMUKqdmG8s8a1qHtvA5lh4QdupxZbDw==
+	t=1796316557;
+	b=PmiU0z5jht9xMVEJtDY/BcQKHbUZPib7jzFZf1fL0bGke86UgvtWMssMWFsxk4ZYv8IX
+	 RSYNwg6sO4ioMU8ZXHdhiMK8W8/1SJLlJRw61YVupK/mCHRziZpT0ckwp95iaa4Ni/ec7
+	 PNdJ5fD+GsVTBXujwhCrCrOkqjGMRvwZ0FYrwf3xx9UxmFsAlpiTkHbb+dcy3XEnP1WtA
+	 PvrCjVgO0bMLaBVAc+l30JJcNtKl0YR31CIB11ezj0hOMbixl3w6yOxckrk+WVxCXIEbm
+	 /eXa9htjVBgnL61nq3gv0L91mwtqpBpb1r8KcMkVEHNJcPj63HSd2Cz4lVbrCP4eQ3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310115;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qIRhhz41xhS87sx+punWlJNRGpMMZOmC9id8epawlS8=;
-	b=wyANeeof6dtu78X0MXRNg3QSzY1lJS5As3kWOHNliu6rF/I7bALrVdNi4z+yrkPa2Lrw
-	 G+g2cEd9R7xtVIy2aX2VJNk7A1VoH3UA1qUevSwBMyBxlYooQ7d4pno1L/U+pM9e7huH7
-	 s3tve9ozeGLFYCAZLDDKkVUmngFX79Cxzb1Ns1OVnNE0kSImJNKBJA9gd/Hiz6P98uGK3
-	 k9CLSvaUJxf77agSSWreBiju1F+6J9OEApx0OASmvwWZZDkd4g+sbZ9OTf2keGZA/yMJi
-	 vHb5y6l6CcFMju2BTgk3OAS65OiY3I+2a+yBT4/QI3wo8B14UU+w7eqRRB9JUf2i91A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316557;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=71MfyBiOWh9TLou/gYzmqRe+pJLwKKMKIT7qT1argm0=;
+	b=lsQzRQSJ4Tav5M3QdycZDCG+afQMNnYGKWaSK4rnuV76WnT0enEpIxQrQHFZLgw4oah7
+	 7dOGUv9+Fl6wMAiUB3A+/fku3sRIwVUU7IKC7sZho0d/PK4SURAWHyoi8lEFc7FXq/Ksd
+	 6F21NSyr3ewNZyh0aZzKpgy/CM1YLrgivJe1qnt3Elw5WGzCPsJw+3D80olFd8pEncPkm
+	 vljtEobEl0J2Zb8cP6Iy3pJIIogo/Rjg7nwsqD/cPZUkVu1IjgVOAzFghhy2t+KnpbtqW
+	 PsnrdsjgsRPZK4JKd1O3oIQqZKgd3um4JOYw2QSTfkrSo//FRU/oSRjJo+ADTK13dFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHVfFWut;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KEkD7DjB;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735E5606A33E;
-	Thu,  3 Dec 2026 15:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE5C606A32C
+	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 16:49:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE5C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHVfFWut
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2FC1F0089B;
-	Thu,  3 Dec 2026 15:01:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310115;
-	bh=qIRhhz41xhS87sx+punWlJNRGpMMZOmC9id8epawlS8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RHVfFWutF6y53JwtP2JUzYnoJKwjJX7zPF3cj1UHXfjTiMglxTZ3f2PmB67JHlBHi
-	 X0i6JJSrVd5bLyZXJ3CDYL+Sfc61h4+SAJIu2GiPPRw86nqYv+xadScNQT28C7owg9
-	 XclZirwZbue8z1hsxvNzOA+w47s0m9R79lDASm7GZlqjeGwT91E5tgmmk9RI9HQmJ1
-	 z1TKY5p48Pdmn2dfGxM7C/ZUej+tbQs4vJD9ZsoWsNsxg4kcMc9Ab711Ia/5VYjD7W
-	 xDuwnvoEbrsztqizxF9HI24a9E+0SVrgdBWaqL/2D/BxUH3Yez3pPF88b2xTNp51pR
-	 Oxr/Z3PVvCP9A==
-Message-ID: <7f0a9c6c-a730-4909-8634-5b0333e1bf38@kernel.org>
-Date: Thu, 3 Dec 2026 16:01:48 +0100
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KEkD7DjB
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-92134c4592dso439836d6.0
+        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 08:49:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796316556; x=1796921356; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=71MfyBiOWh9TLou/gYzmqRe+pJLwKKMKIT7qT1argm0=;
+        b=KEkD7DjBnLP8+wwMMZwBax/tB7OGd0NjMzaZalgsmZ85Wxz97ScQ5kiqZAD5kQmfxp
+         JSvEztFlrNpAVde9oJX7J3lb572zH9N+Ki82fO+gL31zIZY/yIjmwvKs/JuoO65fecIF
+         3C1cfRY9cOH5He5cbvTDx7luqTkS0sgSgYoDljpJ1WJwrP3dfGXrjIllclHZ5x5+QJRi
+         maeef3MCcgITF6zdeAEdsWeWyW9NkVQEDWmNNvAHXAaT+wYUuG2DfbyUe2m1LLf4oqRu
+         SUXKctOW39IKB4UwxRj1ayGsNrPlTcToXTG/RJNr358pNNGZkhHZdmk0kYeuyPRlDn5S
+         4GCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796316556; x=1796921356;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=71MfyBiOWh9TLou/gYzmqRe+pJLwKKMKIT7qT1argm0=;
+        b=NF7WxsnhmtkJxhGAE1x+VUbhWwOJy67EM5HVdU056ymFcH6MW/Y2Ck2ZWWOwTNr64+
+         80d059kqmVsHwcGdLAYRt52GDqJly4mxpGueOL66RDdOLBS6mr5R3svVmXz+8g6v8t9W
+         y5HMl6wdEg2cs2JEJzH6Ry+lbKMc6oISosVdL31/4b4ogPhxVFEPQjkgW3vQSiItOMI2
+         alBUz5s/4dgS2lfxrV7oHcRIOZPSodNp6YPEUWW1hlTh0/gITcsq1Mga7t8GqsCC27p6
+         jrPie8aUA0SdTNOD9Q4s3Oiu5NrEjTEUpUTBbgaMt2kbgUTB8buQoz1Rvl93wKnzzCXG
+         /u4w==
+X-Forwarded-Encrypted: i=1; AL+hErFKlFa0eojD6jtOOOJh7AcL+rXQJPyul9CMLxknLWh0PYm6n4dAkc3lGmAuyvy41Kyb3IxsUy8ypV9Y@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Jur9dofWvF5R/iJOov+lopQpdaft2Gr8tDQ4HTtiv6s7a6Q5u
+	NUp/I81fZwGwlm9sYPBNsD3fIVB+N0PpsMmACV1H88CaiKxPknWEoUlRVIbzDcwXJuI=
+X-Gm-Gg: AZFdTZc7XgtJ6WosX0wTS2FWay4TitNpaj6h6yU8zFB4xs70LxIKZ/DBguhzTsEzPeS
+	CeNo12/3V/p5n3fZnH5/hhFuoZrdnMkdqqUynAmKWLcw3jvBoLtNev4lGFyZmryWAyzNHDEkiJk
+	x7GQ0xeDOaIv28EX+cpcYajMJHUXOLSpjemzOuIjj87YwOyD+2dkWkbXyRbNESQ0cKdLaytqOFe
+	VNEUjQeLOvQds05qWIXto5utEPEfaxqdgtkfl5xjSlESsiHtDRBqw/jCe6/ea8pE5QOh+CDXRP9
+	iJBPU7cSf+P/16tFJ5oN3UkmHBz4D9yd9mKEc4l5XjJ2ELl9tOLfp9JAYswZPmztFU77WKuyeEK
+	aqpwO9oSsNwkkheRSQ0fHaZcdUMrUlKxNmXOL89V3nfxaUUIz8jiovTWMkBGhlfzT7S7JxD2bm7
+	vKL0y5v7orVM7BDhc2M8YYLZInLGpyjiL9RVe5hARzH9LSXZQYcHe0ljnEMHCPB2lQZcG5xYf52
+	1jigMTkBxXC738yoVOKQArzN5CoSPvaOTpTZORWo+Qa4e2q+FEqwtAgmF3fqBxSC5hoaFnSGdLw
+	0U8Fgw853SIQkctm4I50hd/O8WMRHFcD8L7RWH1wkiYf+ef/G6nqgOWJnT1+918mbFzCmftjo1u
+	b0w==
+X-Received: by 2002:ad4:5d67:0:b0:91f:10c3:1bfc with SMTP id 6a1803df08f44-92134ac6dbemr857810176d6.48.1796316555909;
+        Thu, 03 Dec 2026 08:49:15 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:c810:be07:df67:ac94])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b50besm376898666d6.9.2026.12.03.08.49.14
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 08:49:14 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Mike Christie <michael.christie@oracle.com>,
+	Dmitry Bogdanov <d.bogdanov@yadro.com>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org
+Subject: [PATCH] scsi: target: iscsi: Fix Data SNACK PDU sequence lookup
+Date: Thu,  3 Dec 2026 11:49:13 -0500
+Message-ID: <20261203164913.83242-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -51,76 +97,51 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] scsi: ufs: qcom: dt-bindings: document the Seca UFS
- controller
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20261127-seca-scsi-ufs-v1-1-4af7bb40c4aa@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261127-seca-scsi-ufs-v1-1-4af7bb40c4aa@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 27/11/2026 12:43, Bartosz Golaszewski wrote:
-> Document the UFS Host controller on Seca SoC. Seca uses the same
-> IP as Nord.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/ufs/qcom,sm8650-ufshc.yaml | 3 +++
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+With DataSequenceInOrder=Yes and DataPDUInOrder=No,
+iscsit_create_recovery_datain_values_datasequenceinorder_yes() sets
+cmd->seq_no to the sequence that contains BegRun, but
+iscsit_get_pdu_holder_for_seq() treats cmd->seq_no as the sequence after
+the one it scans. In a 32-PDU read sent as four bursts, Data SNACKs for
+DataSN 7, 15 and 23 got Data-In with the next burst's offset and the
+wrong payload, and a Data SNACK with BegRun 31 and RunLength 0 caused a
+KASAN slab-out-of-bounds read in iscsit_get_pdu_holder_for_seq(). Set
+cmd->seq_no to the following sequence so the retransmitted PDUs are the
+ones requested.
 
-Best regards,
-Krzysztof
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+Tested with this patch alone on Linux 7.4-rc5 in an arm64 QEMU guest
+with KASAN, ERL=1, DataSequenceInOrder=Yes, DataPDUInOrder=No and
+MaxBurstLength=4096: Data SNACKs with RunLength 1 and BegRun 0, 7, 8,
+15, 16, 23, 24 and 30, and with RunLength 0 and BegRun 7 and 31,
+returned the requested PDUs at the requested offsets with the expected
+payload and no KASAN report.
+
+Found with Quality Playbook (https://github.com/andrewstellman/quality-playbook) running Claude Opus 5.5; the fix was drafted with OpenAI GPT-6 (Codex).
+
+A reproducer is available on request.
+
+ drivers/target/iscsi/iscsi_target_erl1.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
+index 44b851e4a602..b3b6ec1c28f0 100644
+--- a/drivers/target/iscsi/iscsi_target_erl1.c
++++ b/drivers/target/iscsi/iscsi_target_erl1.c
+@@ -196,7 +196,7 @@ int iscsit_create_recovery_datain_values_datasequenceinorder_yes(
+ 	}
+ 
+ 	if (!conn->sess->sess_ops->DataPDUInOrder) {
+-		cmd->seq_no = seq_no;
++		cmd->seq_no = seq_no + 1;
+ 		cmd->pdu_start = pdu_start;
+ 		cmd->pdu_send_order = data_sn_count;
+ 	}
+-- 
+2.53.0
+
