@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290311;
-	b=WueYtERtgkd9R1zEMq8K+9OG7MUIKe7eWcO3ljeeyV4DCiCA1qDmcpndiiHKT588Ul1u
-	 oZ9v1MhBp18VRZoHGv1QD3BN1zhIZjpIFC3dyT5emU2+uNMCpQRnr5ZbOoai+gN+o6VLV
-	 Sm8rlAtCXwJWNe9OMwpj5xEsA8PuZkk0bTARSWGnGt8T7jhk0Qn5WIs7kG/ld5MKhJ9dG
-	 WowiCg9Vp05z5iV0kyI7ZK9vo8C4qzPkI/LBUA5PFDbjuK/ytu9wPLFzbM2oE6lnyqS93
-	 S24hRqpRjLEMjsYQRyO+6rgmcftJTj74I6xCvwiJe5lp6RgNnEwSFyLgBznhhMehb3A==
+	t=1796290860;
+	b=JL5ubpb93jksN+5/O1xw6vwdoXeXTSb2H76Gv6OOufFnWNpSAHCUiSo0888sw1qNAaVp
+	 rS/MkTrBu0htUWdazs9cPs5P3Uwl2KeAxEQZbIaHN8doFfXLfF4U6Ekx+bVzJ3SVr584t
+	 5VOK1cEdOl2IgNP5ol2RqqKzeyl/TUOjWLTL1xROOpVWsOpytQy+2/iM4vuUZoWHoq24G
+	 M9ZrYQOGAWnREq2AzrLmnN8ji7qvX1z0P/1uJyyi1TpIqKkIH71pofKSGnq6sWD9xc0+n
+	 sNJN6I9mOouWjoMMHxjqrLZ3zkchrQgdM8B6wVPRzDIqUlOCo9Y2fcddtacEIO6n1rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290311;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Tc8BWQTLzW61UEX2DNKeL04Z9FnCN127u7TjISEcdZ4=;
-	b=vBIqk/OfnHiGVfhhHYH7AhOVmkIg+rSSAw9fYkBvPWyWB1j2xT0fR4yY6pQ5Kn2LCe66
-	 bUnTSUNjLOZelq2x0maXNFV2E2aJ+ygg0FQE/oeVtmCBOE9MWoFSWduHf0PFnWmhcKCiZ
-	 SqaNbWj5VaWlSnXd7SmnAImPwclRSCuSm0wQwjUcJJZUBh19ruH0ffv5G7CbHDtaTAsi+
-	 wG0RO3TbzodY0jTcMZB5YMD0z/31dK4aeirkfnxPTuNwacIdejg0gzFgkz9RSMXiCg7/s
-	 vXKSbtA5LLI8tZTNgLmf9W3gm+TKLuFCRE5Uc+42xVI/JsKFes5iuGF6oBOusrRPJWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290860;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=yKd23z9Z4o3ryuqQtf764ToacR+Ol3MLllFvoT7RdW8=;
+	b=f2wIyiRjvoDrAd3zx6zm+Ph242JwVkYfwsnt41GdeQKZuLWr9bRPFIAh2IqSk+BMUmDj
+	 ipvyFWYTo06dXGGifeT2+UrAAym0qtzRmRneG2aK8uYawyc0gtjVV5FmY+MmEnjkyvEAU
+	 7m2ouYyo11pAawWqFZ8h6N2gIb/ulYhqG0TCxtcTzLbXGFRbk4W84Whvqj7W78BayqSy3
+	 eFthuLSNODKNbl/YrzVPkBUvbdu3bTXpsiASTi/svLNKsP/1sD0xo3XhzRC0Ro2wimMHX
+	 aGC+tqxKUDlB350P4LNIEjnWphCB8cTAjIDXsChIBPm6Ivhj5ZMO9mylYicgJxx8dAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9bBEspO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E387606A334;
-	Thu,  3 Dec 2026 09:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E387606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 58f49adeeefc11f19a56ed5b684f684d-20261203
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:b56f4185-0f1b-45f2-af9b-152d750245f0,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:35d4ace81840a785ddcda3dfee8ed52f,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:5,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 58f49adeeefc11f19a56ed5b684f684d-20261203
-X-User: wangyibo@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <wangyibo@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1160081633; Thu, 03 Dec 2026 17:31:41 +0800
-From: Wang Yibo <wangyibo@kylinos.cn>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Ming Lei <ming.lei@redhat.com>,
-	David Gow <david@davidgow.net>,
-	Keith Teeple <keithrteeple@gmail.com>,
-	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] lib/sbitmap: test that free() clears alloc_hint and ws
-Date: Thu,  3 Dec 2026 17:31:39 +0800
-Message-Id: <20261203093139.283431-1-wangyibo@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261203083549.257985-1-wangyibo@kylinos.cn>
-References: <20261203083549.257985-1-wangyibo@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE714606A322
+	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 09:41:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9bBEspO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6336A1F000C1;
+	Thu,  3 Dec 2026 09:41:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290860;
+	bh=yKd23z9Z4o3ryuqQtf764ToacR+Ol3MLllFvoT7RdW8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R9bBEspO28VtD1ntJfj8WOOI5MwQw0NIL+W6n89EX59QF78SjxrBZZC0iEfFhjc+u
+	 j9jaNkOP5iEn8Y2tmgM90MGPmUp0gCuCk0KldC2ethucfdlVaYUCiWDSmSkbaSX7Rb
+	 VTDE9SlwswHh2ayNUBspU3dIhcCGUJCBOKZaGrlPNPr+uJUnh1uR0Nc83bX4FOGUaJ
+	 i4QD2vakOoGZvTxWjpvW9jp0NeYVhUyzIrA7g9q2xSKWN0Z5gBZHmbv+RuneneEotN
+	 ey5WPep3KR0UohlFW0kWdOkFfrjyw7+uKztC0VKfV6mKpOgY5yPvik58k6DtPZ+pvU
+	 DpMqHT8XweVCw==
+Message-ID: <sashiko-outbox-247490@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: qla2xxx: Take the port from ISP control/status
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nilesh Javali" <njavali@marvell.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <20261203091740.6044-1-njavali@marvell.com>
+References: <20261203091740.6044-1-njavali@marvell.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 09:40:59 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -75,97 +58,133 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Bart Van Assche's commit ddca9a368588 ("sbitmap: Clear alloc_hint and
-ws pointers after freeing") made sbitmap_free() and sbitmap_queue_free()
-clear the pointers they free, so that repeated teardown is safe.  Andrew
-Morton asked for the sbitmap KUnit suite to be updated to cover this.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] scsi: qla2xxx: qla2x00_port_no_from_csrx() sets wrong portnum
+  on ISP8031
+- [Medium] scsi: qla2xxx: PCI_FUNC() gate in qla2x00_port_no_from_csrx()
+  breaks VFIO
+- [Low] scsi: qla2xxx: missing ISP_REG_DISCONNECT check in
+  qla2x00_port_no_from_csrx()
+- [Low] scsi: qla2xxx: reused ql_log message IDs in
+  qla2x00_port_no_from_csrx()
+--
 
-Extend the suite to check that sbitmap_free() clears alloc_hint and that
-sbitmap_queue_free() clears ws, including a second free of each object
-to pin down the idempotency that the scsi error-cleanup path relies on.
+commit 4028d2e2495092c9c8d80dc38a6aef6e800678b4
+Author: Nilesh Javali <njavali@marvell.com>
 
-This patch requires ddca9a368588 to be present in the tree.  The
-assertions before the second free make a missing dependency fail cleanly
-rather than passing a stale pointer to free_percpu()/kfree().
+scsi: qla2xxx: Take the port from ISP control/status
 
-Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org
-Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
----
- lib/tests/sbitmap_kunit.c | 44 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+This commit adds qla2x00_port_no_from_csrx() to derive ha->port_no from
+the ISP ctrl_status register after iospace_config() when PCI_INTERRUPT_PIN
+and PCI_FUNC() are both zero, and drops the unused ha->portnum assignment
+for 27xx/28xx/29xx.
 
-diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
-index 284dcb5..98a544e 100644
---- a/lib/tests/sbitmap_kunit.c
-+++ b/lib/tests/sbitmap_kunit.c
-@@ -45,6 +45,7 @@ static void sbitmap_test_init(struct kunit *test)
- 	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
- 	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
- 	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
- 
- 	/* An explicitly requested shift is honoured. */
- 	ret = sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
-@@ -285,6 +286,47 @@ static void sbitmap_test_iterate_set(struct kunit *test)
- 	sbitmap_free(&sb);
- }
- 
-+static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
-+{
-+	struct sbitmap sb;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
-+						GFP_KERNEL, NUMA_NO_NODE,
-+						false, true), 0);
-+	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
-+
-+	sbitmap_free(&sb);
-+
-+	/*
-+	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
-+	 * sbitmap_test_init().  Clearing it makes repeated teardown safe,
-+	 * which is what the scsi error-cleanup path relies on.  Assert
-+	 * before freeing again: EXPECT would continue on failure and pass
-+	 * the stale alloc_hint to free_percpu() on a tree without
-+	 * ddca9a368588.
-+	 */
-+	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
-+	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
-+}
-+
-+static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
-+{
-+	struct sbitmap_queue sbq;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
-+						      false, GFP_KERNEL,
-+						      NUMA_NO_NODE), 0);
-+	KUNIT_EXPECT_TRUE(test, sbq.ws);
-+
-+	sbitmap_queue_free(&sbq);
-+
-+	/* Assert before freeing again so a stale ws never reaches kfree(). */
-+	KUNIT_ASSERT_NULL(test, sbq.ws);
-+	sbitmap_queue_free(&sbq);
-+	KUNIT_EXPECT_NULL(test, sbq.ws);
-+}
-+
- static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_init),
- 	KUNIT_CASE(sbitmap_test_calculate_shift),
-@@ -294,6 +336,8 @@ static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_resize),
- 	KUNIT_CASE(sbitmap_test_set_clear_bit),
- 	KUNIT_CASE(sbitmap_test_iterate_set),
-+	KUNIT_CASE(sbitmap_test_free_clears_alloc_hint),
-+	KUNIT_CASE(sbitmap_test_queue_free_clears_ws),
- 	{}
- };
- 
--- 
-2.25.1
+> diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
+> index 3c412c7fb6fe7..4ca54bc09c58c 100644
+> --- a/drivers/scsi/qla2xxx/qla_os.c
+> +++ b/drivers/scsi/qla2xxx/qla_os.c
+> @@ -2704,6 +2704,66 @@ static struct isp_operations qla29xx_isp_ops =3D {
+[ ... ]
+> +static void
+> +qla2x00_port_no_from_csrx(struct qla_hw_data *ha)
+> +{
+> +	struct device_reg_24xx __iomem *reg;
+> +	u32 csr, port;
+> +	u8 pin =3D 0;
+> +
+> +	if (!IS_FWI2_CAPABLE(ha) || IS_P3P_TYPE(ha) || !ha->iobase)
+> +		return;
+> +
+> +	pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &pin);
+> +	if (pin || PCI_FUNC(ha->pdev->devfn))
+> +		return;
 
+[Severity: Medium]
+Can gating on PCI_FUNC(ha->pdev->devfn) cause port_no collisions under
+multi-function VFIO passthrough?
+
+When vfio_config_init() virtualizes PCI_INTERRUPT_PIN to 0, guest function
+0 reads ctrl_status here while non-zero guest functions keep the virtual
+PCI_FUNC() assigned in qla2x00_set_isp_flags().
+
+If physical ports 1 and 0 are passed as guest .0 and .1, both get
+ha->port_no =3D=3D 1, read the same NVRAM/VPD, and log in with duplicate
+WWPNs.  On ISP8031 FCoE functions (2 and 3), keeping PCI_FUNC() misses
+FLT_REG_FCOE_NVRAM_0/1 in qla2xxx_get_flt_info().
+
+Bare-metal adapters have a non-zero PCI_INTERRUPT_PIN, so checking only
+if (pin) would preserve bare metal while resolving all VFIO functions from
+ctrl_status consistently.
+
+> +
+> +	reg =3D &ha->iobase->isp24;
+> +	csr =3D rd_reg_dword(&reg->ctrl_status);
+
+[Severity: Low]
+Should csr be checked against ISP_REG_DISCONNECT (0xffffffffU) before
+decoding the port bits?
+
+Under Hyper-V DDA, hv_pci_read_config() emulates PCI_INTERRUPT_PIN as 0,
+so probe reaches rd_reg_dword(&reg->ctrl_status) even on a disconnected
+link.  27xx/28xx/29xx reject 0xffffffffU as out of range, but other FWI2
+adapters see CSRX_FUNCTION set and silently set ha->port_no/portnum to 1.
+
+> +
+> +	if (IS_QLA27XX(ha) || IS_QLA28XX(ha) || IS_QLA29XX(ha)) {
+> +		port =3D (csr & CSRX_PORT_MASK) >> CSRX_PORT_SHIFT;
+> +		if (port > 3) {
+> +			ql_log_pci(ql_log_warn, ha->pdev, 0x00e2,
+> +			    "port %u from ctrl_status=3D0x%x is out of range.\n",
+> +			    port, csr);
+> +			return;
+> +		}
+> +		ha->port_no =3D port;
+> +		ql_log_pci(ql_log_info, ha->pdev, 0x00e1,
+> +		    "port %u ctrl_status=3D0x%x replaces the INTx pin.\n",
+> +		    port, csr);
+> +		return;
+> +	}
+> +
+> +	ha->port_no =3D (csr & CSRX_FUNCTION) ? 1 : 0;
+> +	ha->portnum =3D ha->port_no;
+
+[Severity: Medium]
+Can setting ha->portnum =3D ha->port_no corrupt shared IDC state on ISP8031?
+
+On ISP8031 CNAs, ha->portnum is the physical PCI function ID, not the 0/1
+FCoE port index: functions 0 and 1 are NIC functions (qlcnic), while FCoE
+uses higher functions in QLA83XX_DEV_PARTINFO1/2.  Setting ha->portnum =3D 1
+collides with NIC function 1 in shared IDC presence and lock registers.
+
+When both FCoE ports are passed through without NIC drivers, bits 0 and 1
+are set in QLA83XX_IDC_DRV_PRESENCE while qla83xx_reset_ownership() masks
+only ha->portnum and the real FCoE function, so neither port becomes
+nic_core_reset_owner and NIC core reset times out into QLA8XXX_DEV_FAILED.
+
+Only IS_QLA2031(ha) maps FC ports 0 and 1 to PCI functions 0 and 1, so
+this assignment should exclude IS_QLA8031(ha).
+
+> +	if (IS_QLA25XX(ha))
+> +		ql_log_pci(ql_log_info, ha->pdev, 0x00e1,
+> +		    "25xx port %u ctrl_status=3D0x%x replaces the INTx pin.\n",
+> +		    ha->port_no, csr);
+> +	else
+> +		ql_log_pci(ql_log_info, ha->pdev, 0x00e1,
+> +		    "pin and function are 0; ctrl_status=3D0x%x port=3D%u.\n",
+> +		    csr, ha->port_no);
+> +}
+
+[Severity: Low]
+Do these ql_log_pci() calls reuse already-allocated message IDs 0x00e1 and
+0x00e2?
+
+Both IDs are already used in drivers/scsi/qla2xxx/qla_mid.c
+(qla25xx_create_rsp_que()), and the Module Init and Probe table in
+drivers/scsi/qla2xxx/qla_dbg.c is allocated through 0x0199.  New probe
+messages should use fresh IDs past 0x0199 and update that table.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203091740.6044=
+-1-njavali@marvell.com?part=3D1
