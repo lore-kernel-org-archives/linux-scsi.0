@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267862;
-	b=m4Ue2kAscqMjbbC8n/VE4KV3XZFPvOr9DmaPYMrmiTRQgUtreZd8omnkm7BBBmoi23U/
-	 rp5YyR0NRoSG7GipP8/21R7/XUkEuWFQSiquf7/xUlhorDOqPrax3iQmSa3YhGnsp1ni+
-	 Us9LymZTt7QmAIqvTvn3SQkQ6WFYs03si7X+BbxgCJKetJb8vpl3IynDXn6BpbzxFm/G8
-	 cnFpGf2Cmvb0WSiCGik+HBis1Q+U33ckZw4KSoFIYBFymVt6T1VgJ5Rl9OL06axTkU74O
-	 JykkL3PRyYtD2QUAORxH2uG+pl6nR/SOkOtgZ8F/4NufQCKMVKlrhNYL8XSPwtIXTGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267862;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=gVNoKX+2bAQmHSZCBBTwe7fLHBuvPWla2Kx3SOKo1Dc=;
-	b=pGSGlP523avFUGvS6sZuv8xWMf7sEUSHBUZoXf4W5Zgfe7519o5FV+YdZpHyexy7/F3Z
-	 ndZTEvF/0albQoxX2oTFwys/mjVD+hFw2wms3XNQXQoQXFKJ6OL1FJnkiuD32nhKt5Edc
-	 iLvPwEpFgSM1aDK2Mir/JtAGbj4ytXSxZ3A4wdYzZh1MSrqFz2+9hHXHzmU+xU8Czoodc
-	 SCH5OIMWoH8NGydvT77HbHpLCmLqU4lX/9Uk6O3oPy+6t3jqPrgqH+JjFYGGAeaM/6nhw
-	 v5Z20/SZ4rAiC4PrwiOtbwTy66/UBEL//rwMIkXdSXP+5F+RLBYdmyTQn+0Sl+sFq3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFj9yAGj;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796269264;
+	b=LUI4+9tUBogKumt5+jCeBOXIr3LRG59QV8dOCiVp/6nAZ6h/lUjFoOqSEJ/AKgmpyMiD
+	 7eO9zxVLTv1GBOQtLysrcZMI5ovD5HdLc2SsziQE9cjwIOL262csvg2IcuGayX1tps+V+
+	 gKPPghi1WjgMc7iQFUflJOT7+2wBjoj4eP3X9GHVVVPwRfNbcVx2XoHXEDAYL0c4vF/Up
+	 L5wemRwLqx+c9P4jljBeiys/TaI8qcYqqSAKQFEm3H2b8DQs+Rq1wO9T16aUVpcXnwNbe
+	 8ZvKOZDgfBPRq8gS/K858V8dAacK1EfJm5bsbdRg8shmhR4/E+obWkoPsFNYfQ/sVGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269264;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eLxvJEQiXfyVwqQXYD9vRm4pZqQLH0ngyrR4eahOkSw=;
+	b=iv8drCTwm1UmAcPaKxUukGxzkU65sOksLH0iwXZAbFGaRLZ8tBC8D4wedapTZ3yjRCeX
+	 3id+q6H9EvTNoZbuhy9KjaNN0P+XXkZoe7fzw+Aha2ohMZrME2MzPt+4rMWX7dCJ6F2mt
+	 YzVlhnCu8HE9BPiLUfExxRlvulKMdgc8kXukHVuXCE28UxkyYLRHPqNptcTkPGKg2WUB0
+	 YtHqAe5Gyy/zSOxKCeATeRSVF5lO57QqiPp2lShBrWqQHqPVlrPHkP3J9YbRiQSh0u7Gf
+	 N3TUPM0kgRziE5jxSRsR0yqS5z80WilRwO/umBha9JYP97m/CahYk+spYA74k0h0Qrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUv1rSMl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383C0606A322
-	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 03:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C95606A330;
+	Thu,  3 Dec 2026 03:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFj9yAGj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF8A81F000C1;
-	Thu,  3 Dec 2026 03:17:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUv1rSMl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796269263;
+	b=HoWhl5Cp7mssElm8SxRNVeLdAVO/hwXh+V5zqDNXWfskjGtMcT03df1rTAHjbK6bachT
+	 K5n7Ij8cMlx7839ZEMQVBM+AoQVUITuZ+5Gu4oJ5DcTFBzYKlAyzvlqwlSdLf26U4Ye0C
+	 udQDS90nfz4hXgFrPJaqBOaWQFlGD+VB1c36sjm1IMjcFin/SKHQTttC1tZHtQ5dMdpSs
+	 c6SwMUO+uHesPLZ5bPZ9AbMVEgnxsBV+e4Kg2c+SCfyrYJhB6aiIp9ut2oIThid77X0M9
+	 S6cLmpwC6Q58jBIN/dA/Ocx2M1OiuRe2FO9MnUGY5sakTz8i9+YSBmVgXwlS4ekLG4A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796269263;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eLxvJEQiXfyVwqQXYD9vRm4pZqQLH0ngyrR4eahOkSw=;
+	b=kn3MClMbN0xCmhk5RwIu3YuNoaZeHsy/PxgxKu3Jnaas8J6qG8t9/qzmMYk83rfbpBEs
+	 tpw4PgtiYosgTmcgnypPnm4zSGX0iNoXdaxWflmOfX1Iz5/jbvy64mtHSq1WJyUYqpbbz
+	 6Ma2eNPJwaTgwNYthLX9kiNc/Veg3fiuazSoPBWEI4fmpeq2IDKWbY2q3oxRJteSwxISG
+	 cQN/YNoXL1FEat5hiuRnoXFJrMSQEGldhaaSRZ/He52/eec5lWodbVmLBA2J7K7kBLLvX
+	 Yl2vLWii4+xxcTEJ+kro24rQh3Clmq+nui8lyUSqnMO7jRC7tlIhjYS2Q0JiqwDmHnw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C1D4F1F00896;
+	Thu,  3 Dec 2026 03:41:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267862;
-	bh=gVNoKX+2bAQmHSZCBBTwe7fLHBuvPWla2Kx3SOKo1Dc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZFj9yAGjpVlvEUbzchugP+UYjfJlH3CRtSzLG7NQQL7FUeUhLoY8odlrQuEniwHyl
-	 9SwXl7GGyj09OO8PR5ByvGKVEH0THZ4/BcW/lYxIHxheDiyEbFhfJctBhvcEn3HMmD
-	 rPKEkgENs9CW2zdDmsqPFB9n8lxwTaY9NorAEphpJZa3lx5EHSZYB/0yHusopVLbVc
-	 CTsAClj2qEqvm2EutHFiwiMS6fbKjB4MFc5q7rP2625Fopemifn+9NvsjzNrBdDD3s
-	 Vz0XLrOdR/VipQf+8DAoiILehbJ45dkeqpLMCw/b70aC7nJMQdhs3GPrwwWjFPbd2Q
-	 GoG6brpJMtjUA==
-Message-ID: <sashiko-outbox-247073@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 01/13] scsi: core: Add dma_boundary_page for
- page-size DMA boundaries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Curtin" <ericcurtin17@gmail.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261202031647.1690622-2-ericcurtin17@gmail.com>
-References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
- <20261202031647.1690622-2-ericcurtin17@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 03:17:41 +0000
+	s=k20260515; t=1796269263;
+	bh=eLxvJEQiXfyVwqQXYD9vRm4pZqQLH0ngyrR4eahOkSw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HUv1rSMl88GQybTg/XlhItAPLpCuTRss+tZ4B6y0gblm6QjDdDHxbcjDgc8snBd69
+	 zZSXlBDyJhBLhHquo0NtXG+FJpc6z0nxaKDmDCz6IxOSUfvMhPaQ5FpLvqjmzdZcPI
+	 s7T3VHf1IGSTyjSYfBkNMpRCMZu3maC/LcdWEDJFzXEZLQnFsWp/m4ADO9ZEA/UFhY
+	 HvJlt9sBmMzVRkVOKm+DJydoN8OAhhQFANtQLcDK5XEOOC1GBPbFtCOxuyF5/4pqA7
+	 VNJQhX3mgTvsE/cyEXAnF4uUFPmuXS3//ILTXVHh//xcxAw8A/bZpdPWnDzvQhEfl/
+	 Ck4AsuifZqR2w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 40B2D4F7A0;
+	Thu,  3 Dec 2026 03:41:02 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 21:41:02 -0600
+Subject: [PATCH] scsi: lpfc: Zero the RAS firmware log buffer before
+ copying it out
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,150 +82,78 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-kbug-l979-v1-1-a100dc314740@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAM3kEGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKGbnVSarptjaW6pa25immxgmpiYmpxopgRUX1CUmpZZATYrOhbCLy5
+ NykpNLgEZoFRbCwC8wK34bQAAAA==
+X-Change-ID: 20261202-kbug-l979-745c05aaeca6
+To: Justin Tee <justin.tee@broadcom.com>, Paul Ely <paul.ely@broadcom.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Dick Kennedy <dick.kennedy@broadcom.com>, 
+ James Smart <jsmart2021@gmail.com>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796269262; l=1500;
+ i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
+ bh=0fYJ2ouElYmZj+Q8aAcuZE0VSpiFaHFHgSXIhOfzdBk=;
+ b=Ry4RgtKTUhYezYdKU85N/Jzvz6wlWmtDwoJpl/iGPmyBh5X8Q73Ax20LIbZYZZ/tU+k2hepAQ
+ iAy77vm4SWHAXHxPE5zEaNfLPo+4m+b9M0AWaEZ7ys5KlcTejLkWj7h
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
+ auth_id=1645
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] scsi: undeclared PAGE_SIZE_MIN/MAX and PAGE_SHIFT_MIN/MAX break
-  build
-- [Medium] scsi: uas and tcm_loop not converted to dma_boundary_page
---
+From: Zijie Zhao <zzjas98@gmail.com>
 
-commit 2dbf3d01cd25f3d099e02178bfbeccd9315ec05b
-Author: Eric Curtin <eric.curtin@docker.com>
+lpfc_bsg_get_ras_fwlog() allocates fwlog_buff with vmalloc() and fills
+it from the firmware log entry selected by read_offset. If no entry is
+found, the reply is copied from the uninitialized buffer, leaking
+kernel memory to user space.
 
-scsi: core: Add dma_boundary_page for page-size DMA boundaries
+Allocate the buffer with vzalloc() instead.
 
-This commit adds a dma_boundary_page flag to struct scsi_host_template so
-drivers can request a PAGE_SIZE - 1 DMA boundary without using PAGE_SIZE in
-static initializers, and updates several SCSI drivers to avoid compile-time
-PAGE_SIZE and PAGE_SHIFT assumptions.
+Found by a static analysis tool.
 
-> Add a dma_boundary_page flag to struct scsi_host_template. When set,
-> scsi_host_alloc() uses PAGE_SIZE - 1 as the DMA boundary, taking
-> precedence over .dma_boundary. Convert the drivers that used PAGE_SIZE -
-> 1 (aha152x, cxgb3i, cxgb4i, dc395x, dmx3191d, fdomain, g_NCR5380,
-> iscsi_tcp, mvumi, nsp32, nsp_cs, qlogic_stub, qlogicfas, stex and uas)
-> to use the flag.
+Fixes: d2cc9bcd7fa3 ("scsi: lpfc: add support to retrieve firmware logs")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-[Severity: Medium]
-The commit message lists uas as converted, but uas_host_template in
-drivers/usb/storage/uas.c still sets .dma_boundary =3D PAGE_SIZE - 1 (as do=
-es
-tcm_loop_driver_template in drivers/target/loopback/tcm_loop.c).  Should
-both templates be converted to .dma_boundary_page =3D 1 as well so they bui=
-ld
-when PAGE_SIZE is not a compile-time constant?
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/scsi/lpfc/lpfc_bsg.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/scsi/lpfc/lpfc_bsg.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[ ... ]
+diff --git a/drivers/scsi/lpfc/lpfc_bsg.c b/drivers/scsi/lpfc/lpfc_bsg.c
+index 7354ae9ba8e5..511a968c47eb 100644
+--- a/drivers/scsi/lpfc/lpfc_bsg.c
++++ b/drivers/scsi/lpfc/lpfc_bsg.c
+@@ -5489,7 +5489,7 @@ lpfc_bsg_get_ras_fwlog(struct bsg_job *job)
+ 	rd_offset = ras_req->read_offset;
+ 
+ 	/* Allocate memory to read fw log*/
+-	fwlog_buff = vmalloc(ras_req->read_size);
++	fwlog_buff = vzalloc(ras_req->read_size);
+ 	if (!fwlog_buff) {
+ 		rc = -ENOMEM;
+ 		goto ras_job_error;
 
-> diff --git a/drivers/scsi/ncr53c8xx.c b/drivers/scsi/ncr53c8xx.c
-> index 5369ca3fe4fd3..dc010e65fe736 100644
-> --- a/drivers/scsi/ncr53c8xx.c
-> +++ b/drivers/scsi/ncr53c8xx.c
-> @@ -184,7 +184,7 @@ static inline struct list_head *ncr_list_pop(struct l=
-ist_head *head)
->  */
-> =20
->  #define MEMO_SHIFT	4	/* 16 bytes minimum memory chunk */
-> -#if PAGE_SIZE >=3D 8192
-> +#if PAGE_SIZE_MIN >=3D 8192
->  #define MEMO_PAGE_ORDER	0	/* 1 PAGE  maximum */
->  #else
->  #define MEMO_PAGE_ORDER	1	/* 2 PAGES maximum */
-> @@ -221,7 +221,7 @@ typedef struct m_pool {		/* Memory pool of a given ki=
-nd */
->  	int nump;
->  	m_vtob_s *(vtob[VTOB_HASH_SIZE]);
->  	struct m_pool *next;
-> -	struct m_link h[PAGE_SHIFT-MEMO_SHIFT+MEMO_PAGE_ORDER+1];
-> +	struct m_link h[PAGE_SHIFT_MAX-MEMO_SHIFT+MEMO_PAGE_ORDER+1];
->  } m_pool_s;
-> =20
->  static void *___m_alloc(m_pool_s *mp, int size)
+---
+base-commit: 4be084ac36f95f95e21a1e39207e87326967a73d
+change-id: 20261202-kbug-l979-745c05aaeca6
 
-[ ... ]
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
 
-> diff --git a/drivers/scsi/sym53c8xx_2/sym_hipd.h b/drivers/scsi/sym53c8xx=
-_2/sym_hipd.h
-> index aa365e8ba66fc..4f17d91215cbf 100644
-> --- a/drivers/scsi/sym53c8xx_2/sym_hipd.h
-> +++ b/drivers/scsi/sym53c8xx_2/sym_hipd.h
-> @@ -142,6 +142,8 @@
-> =20
->  #define SYM_MEM_PAGE_ORDER 0	/* 1 PAGE  maximum */
->  #define SYM_MEM_CLUSTER_SHIFT	(PAGE_SHIFT+SYM_MEM_PAGE_ORDER)
-> +#define SYM_MEM_CLUSTER_SHIFT_MIN	(PAGE_SHIFT_MIN+SYM_MEM_PAGE_ORDER)
-> +#define SYM_MEM_CLUSTER_SHIFT_MAX	(PAGE_SHIFT_MAX+SYM_MEM_PAGE_ORDER)
->  #define SYM_MEM_FREE_UNUSED	/* Free unused pages immediately */
->  /*
->   *  Shortest memory chunk is (1<<SYM_MEM_SHIFT), currently 16.
-> @@ -165,9 +167,10 @@
->  #define	SYM_CONF_MAX_START (SYM_CONF_MAX_QUEUE-2)
->  #endif
-> =20
-> -#if	SYM_CONF_MAX_QUEUE > SYM_MEM_CLUSTER_SIZE/8
-> +#define SYM_MEM_CLUSTER_SIZE_MIN	(1UL << SYM_MEM_CLUSTER_SHIFT_MIN)
-> +#if	SYM_CONF_MAX_QUEUE > SYM_MEM_CLUSTER_SIZE_MIN/8
->  #undef	SYM_CONF_MAX_QUEUE
-> -#define	SYM_CONF_MAX_QUEUE (SYM_MEM_CLUSTER_SIZE/8)
-> +#define	SYM_CONF_MAX_QUEUE (SYM_MEM_CLUSTER_SIZE_MIN/8)
->  #undef	SYM_CONF_MAX_START
->  #define	SYM_CONF_MAX_START (SYM_CONF_MAX_QUEUE-2)
->  #endif
-> @@ -1158,7 +1161,7 @@ typedef struct sym_m_pool {
->  	int nump;
->  	m_vtob_p vtob[VTOB_HASH_SIZE];
->  	struct sym_m_pool *next;
-> -	struct sym_m_link h[SYM_MEM_CLUSTER_SHIFT - SYM_MEM_SHIFT + 1];
-> +	struct sym_m_link h[SYM_MEM_CLUSTER_SHIFT_MAX - SYM_MEM_SHIFT + 1];
->  } *m_pool_p;
-> =20
->  /*
-> diff --git a/drivers/scsi/xen-scsifront.c b/drivers/scsi/xen-scsifront.c
-> index b376579532452..d003066707340 100644
-> --- a/drivers/scsi/xen-scsifront.c
-> +++ b/drivers/scsi/xen-scsifront.c
-> @@ -68,10 +68,14 @@
->  #define VSCSIIF_MAX_LUN             255
-> =20
->  #define VSCSIIF_RING_SIZE	__CONST_RING_SIZE(vscsiif, PAGE_SIZE)
-> +#define VSCSIIF_RING_SIZE_MAX	__CONST_RING_SIZE(vscsiif, PAGE_SIZE_MAX)
->  #define VSCSIIF_MAX_REQS	VSCSIIF_RING_SIZE
-> +#define VSCSIIF_MAX_REQS_MAX	VSCSIIF_RING_SIZE_MAX
-> =20
->  #define vscsiif_grants_sg(_sg)	(PFN_UP((_sg) *		\
->  				sizeof(struct scsiif_request_segment)))
-> +#define vscsiif_grants_sg_max(_sg)				\
-> +	DIV_ROUND_UP((_sg) * sizeof(struct scsiif_request_segment), PAGE_SIZE_M=
-IN)
-> =20
->  struct vscsifrnt_shadow {
->  	/* command between backend and frontend */
-> @@ -96,7 +100,7 @@ struct vscsifrnt_shadow {
-> =20
->  	/* Requested struct scsi_cmnd is stored from kernel. */
->  	struct scsi_cmnd *sc;
-> -	int gref[vscsiif_grants_sg(SG_ALL) + SG_ALL];
-> +	int gref[vscsiif_grants_sg_max(SG_ALL) + SG_ALL];
->  };
-> =20
->  struct vscsifrnt_info {
-> @@ -117,8 +121,8 @@ struct vscsifrnt_info {
->  	struct vscsiif_response	ring_rsp;
-> =20
->  	spinlock_t shadow_lock;
-> -	DECLARE_BITMAP(shadow_free_bitmap, VSCSIIF_MAX_REQS);
-> -	struct vscsifrnt_shadow *shadow[VSCSIIF_MAX_REQS];
-> +	DECLARE_BITMAP(shadow_free_bitmap, VSCSIIF_MAX_REQS_MAX);
-> +	struct vscsifrnt_shadow *shadow[VSCSIIF_MAX_REQS_MAX];
 
-[Severity: High]
-Where are PAGE_SIZE_MIN, PAGE_SIZE_MAX, PAGE_SHIFT_MIN, and PAGE_SHIFT_MAX
-defined?  None of these macros exist in the tree, so ncr53c8xx,
-sym53c8xx_2, and xen-scsifront fail to compile with undeclared identifier
-errors (and the #if checks in ncr53c8xx.c and sym_hipd.h evaluate the
-undefined identifiers as 0).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202031647.1690=
-622-1-ericcurtin17@gmail.com?part=3D1
