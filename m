@@ -1,93 +1,215 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316557;
-	b=PmiU0z5jht9xMVEJtDY/BcQKHbUZPib7jzFZf1fL0bGke86UgvtWMssMWFsxk4ZYv8IX
-	 RSYNwg6sO4ioMU8ZXHdhiMK8W8/1SJLlJRw61YVupK/mCHRziZpT0ckwp95iaa4Ni/ec7
-	 PNdJ5fD+GsVTBXujwhCrCrOkqjGMRvwZ0FYrwf3xx9UxmFsAlpiTkHbb+dcy3XEnP1WtA
-	 PvrCjVgO0bMLaBVAc+l30JJcNtKl0YR31CIB11ezj0hOMbixl3w6yOxckrk+WVxCXIEbm
-	 /eXa9htjVBgnL61nq3gv0L91mwtqpBpb1r8KcMkVEHNJcPj63HSd2Cz4lVbrCP4eQ3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316557;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=71MfyBiOWh9TLou/gYzmqRe+pJLwKKMKIT7qT1argm0=;
-	b=lsQzRQSJ4Tav5M3QdycZDCG+afQMNnYGKWaSK4rnuV76WnT0enEpIxQrQHFZLgw4oah7
-	 7dOGUv9+Fl6wMAiUB3A+/fku3sRIwVUU7IKC7sZho0d/PK4SURAWHyoi8lEFc7FXq/Ksd
-	 6F21NSyr3ewNZyh0aZzKpgy/CM1YLrgivJe1qnt3Elw5WGzCPsJw+3D80olFd8pEncPkm
-	 vljtEobEl0J2Zb8cP6Iy3pJIIogo/Rjg7nwsqD/cPZUkVu1IjgVOAzFghhy2t+KnpbtqW
-	 PsnrdsjgsRPZK4JKd1O3oIQqZKgd3um4JOYw2QSTfkrSo//FRU/oSRjJo+ADTK13dFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KEkD7DjB;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=173.37.142.91
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796335435;
+	b=wMUkDtm5fX4/T2lZ1HcVuDAdA1J0zTc9zi0Ooh8ZK1CSeVu9Eubt73YeZG+xE2yhs0kJ
+	 v7FpAAOdcsg7/H05Uh3SjlvZUxsCP9klKVIBveyQkzIH/6dz5pBQrbCTKar6YkpJUU9+0
+	 WNtTN5mbPzNKc0GBcUdWRil2BxDtqcCwJXmqaOsYrNh+Je+9C1FXM8KlUFa6oekRt+0n0
+	 VxxRpskBxILQVnhmOpcSlMb6YnRQPl4hxc/x0LrAtlbNiSBRiCdCyQSzodbXt7s50vE9z
+	 dIdVNnEtOkYcdp/clow7pUsndwhT9HS3lFMD7aVOfn1WE3MrJAnhzxQtmF9WARPLvvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335435;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IPAS-Result:IronPort-PHdr:IronPort-Data:IronPort-HdrOrdr:
+	 X-Talos-CUID:X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:Received:
+	 Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Outbound-Client-TLS:X-Outbound-SMTP-Client:X-Outbound-Node;
+	bh=1WQpq+lAxKAdPBcKFtbFaW7Fpf6pc71HTtjpIXprb2g=;
+	b=CQ1kERVw8gNHhs5e7f7v6RILE1iC11eRIMe7kPwoHidXR+ruv56sMabBJQ4GBAsM6Y+A
+	 WNLEIXGUNPg2H4rCXebSViHMl5VN5a22T9rrTGNutOPheNCNGtnhkW/1bZVXyKLYUyQ+H
+	 TppzqS77YzmuSY/OB8KcYr3RxlJs6tVN2vrO0lAYIDvti9llCbgWovQhBflUgXTXyOpSX
+	 aDWtQCw+MncoW6N57ktkEBcsJqtn6L3P00Zt/vl6T53Pyi/kmkFvUn01zPU+XcqVxwptf
+	 vMLcbbJFvCCogAVfxRM2jz8ZbaR49cBY4hQyn576GGqHgDNZ7pPhexyYUUlu3fk+Ccg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cisco.com;
+	spf=pass smtp.mailfrom=cisco.com;
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=Cs66Jml9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=173.37.142.91
+Received: from alln-iport-4.cisco.com (alln-iport-4.cisco.com [173.37.142.91])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE5C606A32C
-	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 16:49:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE5C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD60606A334;
+	Thu,  3 Dec 2026 22:03:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD60606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KEkD7DjB
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-92134c4592dso439836d6.0
-        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 08:49:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=Cs66Jml9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796316556; x=1796921356; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=71MfyBiOWh9TLou/gYzmqRe+pJLwKKMKIT7qT1argm0=;
-        b=KEkD7DjBnLP8+wwMMZwBax/tB7OGd0NjMzaZalgsmZ85Wxz97ScQ5kiqZAD5kQmfxp
-         JSvEztFlrNpAVde9oJX7J3lb572zH9N+Ki82fO+gL31zIZY/yIjmwvKs/JuoO65fecIF
-         3C1cfRY9cOH5He5cbvTDx7luqTkS0sgSgYoDljpJ1WJwrP3dfGXrjIllclHZ5x5+QJRi
-         maeef3MCcgITF6zdeAEdsWeWyW9NkVQEDWmNNvAHXAaT+wYUuG2DfbyUe2m1LLf4oqRu
-         SUXKctOW39IKB4UwxRj1ayGsNrPlTcToXTG/RJNr358pNNGZkhHZdmk0kYeuyPRlDn5S
-         4GCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316556; x=1796921356;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=71MfyBiOWh9TLou/gYzmqRe+pJLwKKMKIT7qT1argm0=;
-        b=NF7WxsnhmtkJxhGAE1x+VUbhWwOJy67EM5HVdU056ymFcH6MW/Y2Ck2ZWWOwTNr64+
-         80d059kqmVsHwcGdLAYRt52GDqJly4mxpGueOL66RDdOLBS6mr5R3svVmXz+8g6v8t9W
-         y5HMl6wdEg2cs2JEJzH6Ry+lbKMc6oISosVdL31/4b4ogPhxVFEPQjkgW3vQSiItOMI2
-         alBUz5s/4dgS2lfxrV7oHcRIOZPSodNp6YPEUWW1hlTh0/gITcsq1Mga7t8GqsCC27p6
-         jrPie8aUA0SdTNOD9Q4s3Oiu5NrEjTEUpUTBbgaMt2kbgUTB8buQoz1Rvl93wKnzzCXG
-         /u4w==
-X-Forwarded-Encrypted: i=1; AL+hErFKlFa0eojD6jtOOOJh7AcL+rXQJPyul9CMLxknLWh0PYm6n4dAkc3lGmAuyvy41Kyb3IxsUy8ypV9Y@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Jur9dofWvF5R/iJOov+lopQpdaft2Gr8tDQ4HTtiv6s7a6Q5u
-	NUp/I81fZwGwlm9sYPBNsD3fIVB+N0PpsMmACV1H88CaiKxPknWEoUlRVIbzDcwXJuI=
-X-Gm-Gg: AZFdTZc7XgtJ6WosX0wTS2FWay4TitNpaj6h6yU8zFB4xs70LxIKZ/DBguhzTsEzPeS
-	CeNo12/3V/p5n3fZnH5/hhFuoZrdnMkdqqUynAmKWLcw3jvBoLtNev4lGFyZmryWAyzNHDEkiJk
-	x7GQ0xeDOaIv28EX+cpcYajMJHUXOLSpjemzOuIjj87YwOyD+2dkWkbXyRbNESQ0cKdLaytqOFe
-	VNEUjQeLOvQds05qWIXto5utEPEfaxqdgtkfl5xjSlESsiHtDRBqw/jCe6/ea8pE5QOh+CDXRP9
-	iJBPU7cSf+P/16tFJ5oN3UkmHBz4D9yd9mKEc4l5XjJ2ELl9tOLfp9JAYswZPmztFU77WKuyeEK
-	aqpwO9oSsNwkkheRSQ0fHaZcdUMrUlKxNmXOL89V3nfxaUUIz8jiovTWMkBGhlfzT7S7JxD2bm7
-	vKL0y5v7orVM7BDhc2M8YYLZInLGpyjiL9RVe5hARzH9LSXZQYcHe0ljnEMHCPB2lQZcG5xYf52
-	1jigMTkBxXC738yoVOKQArzN5CoSPvaOTpTZORWo+Qa4e2q+FEqwtAgmF3fqBxSC5hoaFnSGdLw
-	0U8Fgw853SIQkctm4I50hd/O8WMRHFcD8L7RWH1wkiYf+ef/G6nqgOWJnT1+918mbFzCmftjo1u
-	b0w==
-X-Received: by 2002:ad4:5d67:0:b0:91f:10c3:1bfc with SMTP id 6a1803df08f44-92134ac6dbemr857810176d6.48.1796316555909;
-        Thu, 03 Dec 2026 08:49:15 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:c810:be07:df67:ac94])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b50besm376898666d6.9.2026.12.03.08.49.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 08:49:14 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Mike Christie <michael.christie@oracle.com>,
-	Dmitry Bogdanov <d.bogdanov@yadro.com>,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org
-Subject: [PATCH] scsi: target: iscsi: Fix Data SNACK PDU sequence lookup
-Date: Thu,  3 Dec 2026 11:49:13 -0500
-Message-ID: <20261203164913.83242-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+  d=cisco.com; i=@cisco.com; l=2526; q=dns/txt;
+  s=iport01; t=1796335434; x=1797545034;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=1WQpq+lAxKAdPBcKFtbFaW7Fpf6pc71HTtjpIXprb2g=;
+  b=Cs66Jml9MAv/t0FEBUBIkvkuflLMWRl68K5hNkygOr1tQLXDCNrfnNFo
+   rRwXk+P11Vw2OQ/Ai+kr+Wm07pxq5XbeH9bwJnZydEJc08u2ET/80RsHq
+   FHr+cA/kosZX092B2/1Ep7SfcJN+LVNYg24zdBxZT7arORoEIARpn1lOu
+   Ts1VuUgUUwbDHU/FwhOTe/Nd0NF8xnUNe81ghjcgyfKlva7baiao2LGxV
+   lk3MND3sURAyi1UMhYoRB3azvb7QRKGQ4g43fhzZ/bCbzyTj0E4st36iT
+   yGXNJeIP35ymIzXoTLs+4uPtZT7rsCj5VuTcpnKW7OloBBayLEXMZwGhW
+   w==;
+X-CSE-ConnectionGUID: HQY7Xzd1SdOzorhqLsClwQ==
+X-CSE-MsgGUID: mp9Gm9S3TcK5U0jHKmuywQ==
+X-IPAS-Result: =?us-ascii?q?A0BtAgD75RFr/5MQJK1aHgEBCxIMZYEgC4FuUxZzgRMSS?=
+ =?us-ascii?q?YglA4UriHoDi2aSRIF+DwEBAQ9RBAEBhQUCjiQCJjQJDgECBAMCAwEBAQEBA?=
+ =?us-ascii?q?QEBAQEBAQoBAQUBAQECAQcFgQ4ThlyQEgEBAQEDEhVSEAIBCA4DBAEBLyARH?=
+ =?us-ascii?q?QgCBAENBQgahRsDNwMBAq03cwKKHXiBATOBAd1KDYJaAQsUAYE4hUKDAB8BA?=
+ =?us-ascii?q?YQ/gSQZhH4nG4FJRIEVQoI5MT6CH4FrOQKEFIIwBIMujmUBAYFIiUxSeHgsA?=
+ =?us-ascii?q?VUTFwsHBYElQwOBBiMPPAUtHYEjEikXER5YGwYFEiAqQENbgRKBA1uBKyZdA?=
+ =?us-ascii?q?QIfRC0VgXYCglGBI10CAUZBDgdFUwkWDz4FEkckIggSCQETGiwKgRo1PAkmP?=
+ =?us-ascii?q?xUMWwwLGgUaRwgCCwIMcigREBMdHCQvBRcmPBsHgQwnHRsXDgIoBhUhC4ELG?=
+ =?us-ascii?q?gUHM209NxUZAwSBNQWUbIMfFkMiE4JFYaQ7oQxxCoQim2SGMheqc5kII5Fzl?=
+ =?us-ascii?q?wgCBAIEBQIRAQEGgWg8gVlwFYMiUxkPji4W0Vd6PQIHAgcOAwuRaIIAAQE?=
+IronPort-PHdr: A9a23:F4KxoBSk4hRjTTwRlijtebNQatpso47LVj580XJvo7tKdqLm+IztI
+ wmEo/5sl1TOG47c7qEMh+nXtvX4UHcbqdaasX8EeYBRTRJNl8gMngIhDcLEQU32JfLndWo7S
+ exJVURu+DewNk09JQ==
+IronPort-Data: A9a23:2St7NK/Tw3DglkX8gPChDrUD6X+TJUtcMsCJ2f8bNWPcYEJGY0x3n
+ 2ccWGnUa6rYZTfyftoga4219kwO6p/Wx4dqQVE6+ylEQiMRo6IpJzg2wmQcns+2BpeeJK6yx
+ 5xGMrEsFOhtEDmB4E/rYuK8xZVF/fngbqLmD+LZMTxGSwZhSSMw4TpugOdRbrRA2bBVOCvT/
+ 4mjyyHjEAX9gWAtaDpPs/jrRC5H5ZwehhtJ5jTSWtgT1LPuvyF9JI4SI6i3M0z5TuF8dsamR
+ /zOxa2O5WjQ+REgELuNyt4XpWVTH9Y+lSDX4pZnc/DKbipq/0Te4Y5nXBYoUnq7vh3S9zxHJ
+ HqhgrTrIeshFvWkdO3wyHC0GQkmVUFN0OevzXRSLaV/wmWeG0YAzcmCA2kWBLxHyvR7WFpC0
+ u4fMjAUSguog/2PlefTpulE3qzPLeHiOIcZ/3UlxjbDALN/GdbIQr7B4plT2zJYasJmRKmFI
+ ZFHL2MxKk2cPHWjOX9PYH46tOGtm2L+dTxwo1OOrq1x6G/WpOB0+Om0boSJI4HTGa25mG6dv
+ jPp+jXCWS0RF4GikTil0Xexl/D2yHaTtIU6UefQGuRRqFmSwHEDTR4bT122pdGnhUOkHdFSM
+ UoZ/mwpt6da3EiqSMTtGgazu3+soBERQZxTHvc85QXLzbDbizt1HUANSjpHLdhjv8gsSHlzj
+ hmCnsjiAnpkt7j9pW+hy4p4ZAiaYEA9BWQDfiQDCwAC5rHeTEsb0Hojkv4L/HaJs+DI
+IronPort-HdrOrdr: A9a23:XbRKf6Cexpd3k37lHeiqsseALOsnbusQ8zAXPh9KOH9om52j9/
+ xGws576fatskduZJhBo7y90KnpewK7yXcH2/hhAV7EZniphILIFvAs0WKM+UybJ8STzJ846U
+ 4kSdkANDSSNyk6sS+Z2njELz9I+rDum87Y55a6854ud3AXV0gK1XYBNu/vKDwMeOAwP+tAKH
+ Pz3LshmxOQPV4sQoCQAH4DU+Lfp9vNuq7HTHc9bSIP2U2ltx/tzKT1PSS5834lPg9n8PMP4G
+ LFmwv26uGZte2nyhjT7mnX755HstrswNlOCaW3+4gowzPX5TqAVcBEYfmvrTo1qOag5BIBi9
+ /XuSotOMx19jf4Yny1iQGF4Xij7B8er1vZjXOIi3rqpsL0ABggDdBauI5fehzFr2I9odBH1r
+ 5R1W7xjesTMfqAplW42zH7bWAtqqOGmwt6rQfVtQ0GbWIqUs4XkWXYxjIPLH5PJlOh1GltKp
+ gfMCiV3ockTbrdVQGbgkBfhPqxQ380AhCKBmIGusCTznxquUoR9TpE+CTa9U1wq67UjPJ/lr
+ j52qgErsA9cuYGKa16H+sPWs2xFyjERg/NKnubJRD9GLgAIG+lke+83FwZ3pDjRHUz9up4pL
+ 3RFFdD8WIicUPnDsODmJVN7xDWWW24GTDg0NtX6ZR1sqD1AOODC1zOdHk+18+75/kPCMzSXP
+ i+fJpQHv/4NGPrXYJExRf3VZVeIWQXFMcVptE4UVSTpd+jEPymisXLNPLIYLb9GzctXW3yRn
+ MFQTjoPc1FqlumX3fp6SKhEk8FunaPi66YPJKqiNT7krJ9Q7GkmjJl/WiE2g==
+X-Talos-CUID: =?us-ascii?q?9a23=3AcFpLG2mqpZMbkiAQRfl+Za9wUGHXOV3k/SjgMUP?=
+ =?us-ascii?q?hMmpOWrqPSUa044hgjPM7zg=3D=3D?=
+X-Talos-MUID: 9a23:pQ2RRglE52PHKPEnfggPdnpnLJZH5vWVU3wGssg748ukFiltKiik2WE=
+X-IronPort-Anti-Spam-Filtered: true
+Received: from alln-l-core-10.cisco.com ([173.36.16.147])
+  by alln-iport-4.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 03 Dec 2026 22:03:47 +0000
+Received: from alln-opgw-3.cisco.com (alln-opgw-3.cisco.com [173.37.147.251])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by alln-l-core-10.cisco.com (Postfix) with ESMTPS id 952131800015C;
+	Thu,  3 Dec 2026 22:03:47 +0000 (GMT)
+X-CSE-ConnectionGUID: sEJULYWhR2OtUYLR1xrNtA==
+X-CSE-MsgGUID: G9jcpYzQRt+r7UEUT2wgrw==
+Authentication-Results: alln-opgw-3.cisco.com; dkim=pass (signature verified) header.i=@cisco.com
+X-IronPort-AV: E=Sophos;i="6.29,77,1794873600"; 
+   d="scan'208";a="73062618"
+Received: from mail-westus2azon11012028.outbound.protection.outlook.com (HELO MW6PR02CU001.outbound.protection.outlook.com) ([52.101.48.28])
+  by alln-opgw-3.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 03 Dec 2026 22:03:47 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vaBMvWNtI1vaRssRnXhEXg4Z/k/WRvsygnOI5KtoVPmlZzjAvKeH/ByMiAVlBIG/Qaq9t71A+9MJKGKkEoMN85J6DegsLORA1LE0datALVEo4IAj28VpVQ2tvIaPOqqsO5s76765E/i+JTDFjfVXFe92OTBtTM3ErNDX7dwFhTLE1nWFmAQe8cPGXrXTupDXW5wqCGA3CaFjpwLV/HkWiNPGvzPa5GTMSrqw2hJV5oqPyfJtILKw1+T5iFkWswzaGPvIRt3H1yNjiK6dcZjJQk1q3cBVIhuO3nPGC68jcR3oE0YWnvsZZjPa+dP2jBS+vT0JvwT6cF74hP/W+3WZYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1WQpq+lAxKAdPBcKFtbFaW7Fpf6pc71HTtjpIXprb2g=;
+ b=cXwouOrwfstQ/uF6ljrJPrPjloQEkuSFOLjnRpC+5PSm1ae4mJCIKWnqX8rVnwwr+phxgmk7/mOQ1L9PXBDlGDRIkqOhnA3SWFjnKDZu9OESjRrGuW34p9GvQpp10JRniGEmfEWmtPuCX/WPje+NmklzRnojf+cJcH9qiQCsTLm6Ou9gX5fIQb4vDepZOuErKvBZzUU5oS+/M+CTcFAjvU2iglssCXQ/4SKVoC2lltDEaD0GJCAdDr0zkoZYRaBXdU/QO7Fp5z+hDhd+W13yKqKHZ7UV/sCiHGNoyQhQOGsQazWa4ha3CMCNFOMVKWoYs9D1Tkcx6Z5tbyFJFX5bKA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=cisco.com; dmarc=pass action=none header.from=cisco.com;
+ dkim=pass header.d=cisco.com; arc=none
+Received: from LV2PR11MB716723.namprd11.prod.outlook.com
+ (2603:10b6:408:3ad::19) by SJ1PR11MB6228.namprd11.prod.outlook.com
+ (2603:10b6:a03:459::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 22:03:44 +0000
+Received: from LV2PR11MB716723.namprd11.prod.outlook.com
+ ([fe80::3d53:51a0:aea7:61e4]) by LV2PR11MB716723.namprd11.prod.outlook.com
+ ([fe80::3d53:51a0:aea7:61e4%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 22:03:44 +0000
+From: "Narsimhulu Musini (nmusini)" <nmusini@cisco.com>
+To: Yuho Choi <oss.patchbox@gmail.com>, "Karan Tilak Kumar (kartilak)"
+	<kartilak@cisco.com>, "Sesidhar Baddela (sebaddel)" <sebaddel@cisco.com>
+CC: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K.
+ Petersen" <mkp@kernel.org>, "linux-scsi@vger.kernel.org"
+	<linux-scsi@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] scsi: snic: Disable the devcmd2 WQ before freeing its
+ results ring
+Thread-Topic: [PATCH] scsi: snic: Disable the devcmd2 WQ before freeing its
+ results ring
+Thread-Index: AQHdfD4M+l+uA5p0gU+h3vK3mE3TGbdL60sH
+Date: Thu, 3 Dec 2026 22:03:44 +0000
+Message-ID:
+ <LV2PR11MB716723AB425744D598732C9409AB4B2@LV2PR11MB716723.namprd11.prod.outlook.com>
+References: <20261124180234.400564-2-oss.patchbox@gmail.com>
+In-Reply-To: <20261124180234.400564-2-oss.patchbox@gmail.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-GB
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: LV2PR11MB716723:EE_|SJ1PR11MB6228:EE_
+x-ms-office365-filtering-correlation-id: 9b2a72b9-5711-45dc-3ee0-08df51894c79
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|376014|10070799003|366016|38070700021|261021135927099003|10067099003|56012099006|261021121427099003|261022075727099003|261021123027099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
+x-microsoft-antispam-message-info:
+ onwCBRWjJdh7igAlSZUBuIVVT2IHku3b1GRQYweIzF0jJ9dVPOE7wBUSqmdJ1Qdzc/A6bhx9yBpKor5HBRXiHIv7e2jrOpNg11pFDK9u1QFDXfY7vdGZUuk0GShI9oAwax+m/AdknV3KKSEcJeF/yoUlky7EyAE1NG3TqqtM+K/Aji7Kuk4Y6SngMDCEvXY/SM8rusVQszJyR7N32eTFPtUHsGKVhG1DSmbHO1I49Djt8FcThvkhNLBi4bwPo97taaY5aR530RFarwTL/KzrAR+gBlWsX5xF8oxrp8HSoOmEPiQXeCl6YqzGuCuuNAab2k8dedJY8PNR3VcYenv7nXs42y+O/NUebfmRMZBZH34LJ1EUaa3mWr7dPqvbyel+zabg3J4tSlTtoPiIn8wiwZM+wMp2regP6JGNro2X7eUkePMz6VFHd1UIOvVxT4pmnUw3BIe5h64Y9egPbHf6kuL8HAMxRV32/cXCmTxokF4nc0aEhPCkVZl8gUQoN+3D4nYbXwL/NH+GSJgWPzHQl4XizTwVTJbvJiGS4xOw4jBVVhj9eI+wCA9V1ZaYoz3yX8vZdGfYgjJumwWEan7qOj/ttjrNJskEczA1w8XRbKMfI5Mr6xdt+fCBz7GkdSd/5ysqc7i7HtJt/kjMzDv/3YZElaJUmvXgOr3jpvi+8+pe4lZN0VGG/4f+lGbRps9HrDcPF7VR15PY5igtkEMbPg==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB716723.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(10070799003)(366016)(38070700021)(261021135927099003)(10067099003)(56012099006)(261021121427099003)(261022075727099003)(261021123027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?A5FXw8Qf+hXaPwgLqY9KJvuP9c/BWyUh1JxlZkjzgPZv2egO2xjhqk/xbB?=
+ =?iso-8859-1?Q?xk8r0/5i3DpLls1AFre5QzL5AbPO3gD5NDlfldUzrge51MC83TFLikfRKS?=
+ =?iso-8859-1?Q?s9Rv0jdfqhgcYYK7bUrPbhiPgaQri/yXB1h/9yvZq8gYsgOF+dc4yxELKt?=
+ =?iso-8859-1?Q?eMk3YLDIu/+ahUH0oku9JHDdgWTaKlfHfU/D2R5gE+RUOgd/02ScY21jUt?=
+ =?iso-8859-1?Q?U4qx44fBHxikbiDZJR5xKvvtoNukJI/0RtKyDnAFtz4A7cRxmSBB6kZv5t?=
+ =?iso-8859-1?Q?nZqIN8GHsf9jRMfQgKCJuBuG3JFpwMS6IiHs0PGKFsswEjz4PAxk9j7TYA?=
+ =?iso-8859-1?Q?iHQsUauGF6mBF3iGfZgjU47Ub6M/fDOMoAgRxkxo+5xqtUsv99zxK5Ij+5?=
+ =?iso-8859-1?Q?0dPAPyGsW6cCtsWqx3tZY4KDoQ5Y1eJz3NsOPxabCgN/zdeNsY8OOM+iQc?=
+ =?iso-8859-1?Q?UUnwJ6OXOwqTizxv9YfxdPonUIxGnuVgYrD8SK1AilOCwjKInK0zPLWfWr?=
+ =?iso-8859-1?Q?3kxBJvrOMEWK9IUvDb7BkOxCrFSolmn/10ZsXluVqPuqY8j3mBkuXfSyaO?=
+ =?iso-8859-1?Q?E+gPhwoiu+NGCcIGV+/HefPCC9mPRA4YLkjiyUkim0KHs8TnGkxNofUuvz?=
+ =?iso-8859-1?Q?2shPtCRo+GZq4O6cW2OTolmzxFlES64hRwsAiujM5TbBzQadMVUKNR0T7m?=
+ =?iso-8859-1?Q?1SFbIdGEjU4PpwKPYa5ZNlpMaayIVbexQZxl+vWY+lxM+87WHlU/oCfnkz?=
+ =?iso-8859-1?Q?yAhegyu5fPHO6ctZZhp6L5OEJAt2uG8D1pBAS28eiulnRWtYmlcP48Zl/Y?=
+ =?iso-8859-1?Q?GJZOFbYzTuZdFF7+mJ+P0u6RtqozjLIeqIiUuIGiiaLSSYV2ItHP2Ap66p?=
+ =?iso-8859-1?Q?V/0afF0f0r94Yfiv1IMCpyou58ecWnVtb7fS7JZYV53paTxRWok5dCPIYC?=
+ =?iso-8859-1?Q?uwg2gzMwCL9vD1Y/ltymd0zu+mNA8JSEMXfGlgxWepRptUe+vS1b9Qw3JL?=
+ =?iso-8859-1?Q?+kIFxorh0XS1gTdUf7X76B8P+LM+b2ImLsaT8fSFlcY9DH4UdLXCiQYeuB?=
+ =?iso-8859-1?Q?+Y3F0xcH1PJlJ1YKD7FmAObFb+uVtKGmmK+ZUWcl0l+MwZSLHl7CCTbvED?=
+ =?iso-8859-1?Q?mnYJ7ARX3kIYvGNMhyp8upinM6MRQt2IbovSDhZfbq5f4iuqc/z1djxaLs?=
+ =?iso-8859-1?Q?EaVtI5RS2x/eyBQDsIl/GS3KiHlpgN6TG/fYZ5cW3367sePQDoniSg4kXZ?=
+ =?iso-8859-1?Q?ESBACZnDbOMcKx0hHOA05a9pYmst6GX2hVyUWczh3oT927W6yURFIUwyvx?=
+ =?iso-8859-1?Q?7b7h2WNRmWZchUp+CYuslbDUnaL82XMAUxOqQQUglR/Pznpz++b1vAHVI3?=
+ =?iso-8859-1?Q?u4y97vHPVP3z/k303yq+UHH/TMsG/iKQYXbmRp+3v+hcyFuvT5UnhG8OYE?=
+ =?iso-8859-1?Q?XDgKSPKW51VykqAN6RRuhKWqZzgJZ93IgoOm2H2oKXmpitmDWzoc6v89Tg?=
+ =?iso-8859-1?Q?IwjpWjc5lLe1vyKfyvPWhpqGT5lteTHt09mZPu7DNY0fIhXGbx4iPNpObH?=
+ =?iso-8859-1?Q?Kj1gEpkNwM1UuL4Bt0q73Iv+EO0hC+3+QRlgBzrxxwxEdD1tWZB9q/i0s1?=
+ =?iso-8859-1?Q?KxGHLMvbgtEStXHH/dtuQBpHJ9S0XSZjZ2swg0wnqwZE8MnLeW7iaLyMow?=
+ =?iso-8859-1?Q?xBejmcxR19hGLAUEZBx87NtS+mBkfQ3nklgAsI5drrYuHswLtOd7vuzHCX?=
+ =?iso-8859-1?Q?PUD7Ep9gtt8alNZ5L/wc9cDCybLfm6CbGXa6E7sm4ftvK9o6bhJTz7tt3t?=
+ =?iso-8859-1?Q?TFDQT2rxM7E91YP0QhXCu8Yk55+dpdyK2eG9Uhmo3FwyYSbrT1MB?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -97,51 +219,75 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked:
+	iaU+QYEdmVIz3dNj+0+xArNlPHxTbpAndTzdAi+Fy2ettmo+fJz7NWt1/GWjvrdPLfN6Aq/BkfgGnFI/uyABTM0t1RG2KugI1cz01ontKdPSV/KLMSvIUsa3XddxcYh89JEjEVaALUxfzThHFseL5X+pclbAtAM/TLHqXxut09cYYkLsvrViavUyHTv9SLCxUSem9SV8vWZEwEzZ9uJHukbRkwO72M66Rt+y2fmihkC2d9g4mVkeAd6R++a92DvRmOhwxYQdhnJNg3IpHXZCTT7A4/KhHOfcMWem687uFa+mx9anubrhivuIz7sNClqL/20cpCnWFxmk7RhlAkj/og==
+X-OriginatorOrg: cisco.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB716723.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b2a72b9-5711-45dc-3ee0-08df51894c79
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 22:03:44.4707
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5ae1af62-9505-4097-a69a-c1553ef7840e
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: b+Z7vpn8CHiQXFUXWv0FfWeImbcwt2+wwlBqyGYjkOZ8KWPqZ+77BbDJ4HsNBZdjKQ2PQBnSsb5vsj8hAoURIQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR11MB6228
+X-Outbound-Client-TLS: ANONYMOUS;alln-opgw-3.cisco.com [173.37.147.251];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 173.37.147.251, alln-opgw-3.cisco.com
+X-Outbound-Node: alln-l-core-10.cisco.com
 
-From: Andrew Stellman <astellman@stellman-greene.com>
-
-With DataSequenceInOrder=Yes and DataPDUInOrder=No,
-iscsit_create_recovery_datain_values_datasequenceinorder_yes() sets
-cmd->seq_no to the sequence that contains BegRun, but
-iscsit_get_pdu_holder_for_seq() treats cmd->seq_no as the sequence after
-the one it scans. In a 32-PDU read sent as four bursts, Data SNACKs for
-DataSN 7, 15 and 23 got Data-In with the next burst's offset and the
-wrong payload, and a Data SNACK with BegRun 31 and RunLength 0 caused a
-KASAN slab-out-of-bounds read in iscsit_get_pdu_holder_for_seq(). Set
-cmd->seq_no to the following sequence so the retransmitted PDUs are the
-ones requested.
-
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested with this patch alone on Linux 7.4-rc5 in an arm64 QEMU guest
-with KASAN, ERL=1, DataSequenceInOrder=Yes, DataPDUInOrder=No and
-MaxBurstLength=4096: Data SNACKs with RunLength 1 and BegRun 0, 7, 8,
-15, 16, 23, 24 and 30, and with RunLength 0 and BegRun 7 and 31,
-returned the requested PDUs at the requested offsets with the expected
-payload and no KASAN report.
-
-Found with Quality Playbook (https://github.com/andrewstellman/quality-playbook) running Claude Opus 5.5; the fix was drafted with OpenAI GPT-6 (Codex).
-
-A reproducer is available on request.
-
- drivers/target/iscsi/iscsi_target_erl1.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
-index 44b851e4a602..b3b6ec1c28f0 100644
---- a/drivers/target/iscsi/iscsi_target_erl1.c
-+++ b/drivers/target/iscsi/iscsi_target_erl1.c
-@@ -196,7 +196,7 @@ int iscsit_create_recovery_datain_values_datasequenceinorder_yes(
- 	}
- 
- 	if (!conn->sess->sess_ops->DataPDUInOrder) {
--		cmd->seq_no = seq_no;
-+		cmd->seq_no = seq_no + 1;
- 		cmd->pdu_start = pdu_start;
- 		cmd->pdu_send_order = data_sn_count;
- 	}
--- 
-2.53.0
-
+=0A=
+=0A=
+________________________________________=0A=
+From: Yuho Choi <oss.patchbox@gmail.com>=0A=
+Sent: 24 November 2026 10:02 AM=0A=
+To: Karan Tilak Kumar (kartilak) <kartilak@cisco.com>; Sesidhar Baddela (se=
+baddel) <sebaddel@cisco.com>; Narsimhulu Musini (nmusini) <nmusini@cisco.co=
+m>=0A=
+Cc: James E.J. Bottomley <James.Bottomley@HansenPartnership.com>; Martin K.=
+ Petersen <mkp@kernel.org>; linux-scsi@vger.kernel.org <linux-scsi@vger.ker=
+nel.org>; linux-kernel@vger.kernel.org <linux-kernel@vger.kernel.org>; Yuho=
+ Choi <oss.patchbox@gmail.com>=0A=
+Subject: [PATCH] scsi: snic: Disable the devcmd2 WQ before freeing its resu=
+lts ring=0A=
+=A0=0A=
+vnic_dev_deinit_devcmd2() frees the devcmd2 results ring before it=0A=
+disables the devcmd2 WQ. The adapter writes the result of each devcmd2=0A=
+command into that ring. When a command times out in _svnic_dev_cmd2(),=0A=
+its descriptor stays posted on the WQ, and snic_remove() ignores the=0A=
+error from svnic_dev_close(), so the adapter can still complete the=0A=
+command and write its result after the ring has been freed.=0A=
+=0A=
+Disable the WQ first, so that the adapter has acknowledged stopping the=0A=
+queue before the results ring is freed.=0A=
+=0A=
+Fixes: c8806b6c9e82 ("snic: driver for Cisco SCSI HBA")=0A=
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>=0A=
+Acked-by: Narsimhulu Musini <nmusini@cisco.com>=0A=
+---=0A=
+Compile-tested only (x86_64, SCSI_SNIC=3Dm, W=3D1). I have no Cisco VIC=0A=
+adapter, and the late write would come from the adapter, so I could not=0A=
+reproduce it.=0A=
+=0A=
+=A0drivers/scsi/snic/vnic_dev.c | 2 +-=0A=
+=A01 file changed, 1 insertion(+), 1 deletion(-)=0A=
+=0A=
+diff --git a/drivers/scsi/snic/vnic_dev.c b/drivers/scsi/snic/vnic_dev.c=0A=
+index 22303f827583..44a2cc59821c 100644=0A=
+--- a/drivers/scsi/snic/vnic_dev.c=0A=
++++ b/drivers/scsi/snic/vnic_dev.c=0A=
+@@ -421,8 +421,8 @@ static void vnic_dev_deinit_devcmd2(struct vnic_dev *vd=
+ev)=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0 vdev->devcmd2 =3D NULL;=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0 vdev->devcmd_rtn =3D NULL;=0A=
+=A0=0A=
+-=A0=A0=A0=A0=A0=A0 svnic_dev_free_desc_ring(vdev, &dc2c->results_ring);=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0 svnic_wq_disable(&dc2c->wq);=0A=
++=A0=A0=A0=A0=A0=A0 svnic_dev_free_desc_ring(vdev, &dc2c->results_ring);=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0 svnic_wq_free(&dc2c->wq);=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0 kfree(dc2c);=0A=
+=A0}=0A=
+=0A=
+base-commit: 8dac6df92a2e66e2098bbc69061964cfe7e8375b=0A=
+--=0A=
+2.56.1=0A=
