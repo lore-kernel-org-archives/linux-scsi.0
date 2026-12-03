@@ -1,45 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305040;
-	b=36cj9ypCymH5i+WeHStoCMT4sufGBZO9iMbXUpRL+XqJFaquQusIMLYvoJIiKd0wHelY
-	 1AhzNxcpXX/OpKtMss11gdLOhktKk1sKBZL4p6gMhQ4DM4UxhXoq66gp6P1le4wxfV9wV
-	 QxWY8fzVEFED4NPCbul1oBTgfps6WIIK3WU/hZsOPijwk/p0ljxaX/0B+Fz7XUbVT0Eb/
-	 mMe6SswvcRxiB0HzxO1MHSVjAJyoUk3k4LKbyOR0y1cUEUfrzoq7AKhhS/gbbjj5EOWN3
-	 BtgGJwXBgZWM0I+d77jU2nCUSxlueo6rP5roByPlf/p6zJa+szirX7tI0gnaZROE8Aw==
+	t=1796305677;
+	b=vjXT9LFMJI+vrFN5XTnyvF7qF3zeAYW3BzlKS9WLBTeNCYmIHTYWkT+hpPVxihmktCjd
+	 X1uleVgXq4gsZ9cyil2D4J8sH879P1w/ozCrv+HZndzL7GMY596DmZxU+PCDyG+Bs9u/4
+	 i0867k7cKNquWw/CO/Zgx+yS6JfW33Oyg7mp0OgQlGRSIrbRGuG9wKZUAkxi9Nq2XxjjB
+	 hNplkEfGC6CdjMvU1QaagKBuPj7pmhmn0fhWuZILlo7cMWlZtIMz3bJ4pkXqXMt708wck
+	 kJE8MRlYMJoBWFXnlnbv57bv+wglKeOvwp51qf+8bheLSugHg3zEoa+LxrSdd7lQCfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305040;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=rO0xHc+JAI0FiG5G77erRG2/PuAduoOR9dc0LmCqhGE=;
-	b=MpGrtsIWZatdfSd8ogl5igvI/lNcOlRCa5o/vHwfIR52F6/fTHiDeFsco3qIir9oBb/r
-	 y7fZldCEI+NsoaqwqTte+yN6Qi6eCwSlnTN8PIm5N+wqWhnrQvM4FXTu2QUeFpmxy979G
-	 OYjx9ImarP5tl1wV+CbP/WkJw0z32+24Q9HOUKvtq6qsORzD72D/ScXuy55axwzs6wSU6
-	 ZBHc1sWUAClEnCSu4Iv5AI9oV6fdKI6SaGBN8hS9JrBQJrfudMGIR/CmvOZqb+dpsEzix
-	 FwwGNtY2ZgEZpx9dOjX5yqGS9H5TzNv77I0RBt+f4U6D2Aao1jCmxxHZH23lwwqiCqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305677;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wLkcfjnctMJwQA0s/JUwHl6jnHg4JGWvmfDkdhv/tgA=;
+	b=lfJXeh2birgprHi7cqofSSdagYDFgydYk++Gef4PZJOav1lTrrtj24XPXCVG+cthi7id
+	 6ZW6Mqo9Uk2YmRAGgqGxA9mT0Wea7qPk132Vd0OxFmoTVlvicwIG52tBoNoSR+jK+w9yn
+	 phlxtVH/t4GtXMAROW61ctt0UiaByj7PMBltwX7S/QUZODWC/uIlyPENnfvibLu+Bt5qX
+	 MfJ6K+xRDilApWIHoAXPMhGv3WOWuHAgROBN4mR8klhpuSgLOXjFSy60CNeh3UmT2v6qZ
+	 +uMRK2zabI1qfSV2pEJMjsuhXq90MR9R80e3+tUqVSA42YVkJGKcFR1wAECoePcYDEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TejFdNct;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtdDQScT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4180A606A32D;
-	Thu,  3 Dec 2026 13:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD063606A322;
+	Thu,  3 Dec 2026 13:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TejFdNct
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D657A1F000C1;
-	Thu,  3 Dec 2026 13:37:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtdDQScT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887041F000C1;
+	Thu,  3 Dec 2026 13:47:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305039;
-	bh=rO0xHc+JAI0FiG5G77erRG2/PuAduoOR9dc0LmCqhGE=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=TejFdNct1L2b/jRXDdjNDJ/cFHlJ2qySiNQWzX/o8PRT1y+4XrEE35fr1d/7ty8UT
-	 Omr2bl/+3cVJdeibdiYGUHlGe0HZtnM9JS3/0kkZuF61hzlIoAJsR84hcOECZeeqSm
-	 +x3dZIY7CKqCqft4YAWqUf5arcYHg7wYIC2XCD6KbfiuIZu9GvLoNPDOBnEOx8KbYN
-	 QVBJl9OY3plQ86ds5zu8ne/gyMZxziucyfTW7Tf95ZKdgzXnMB1deQW5VQ12cpbapH
-	 EcLRKTnu4+UCBiyEldp5MrTYhwXKr7zY1ibXG6kVBcuFotmqGiPq/RlScmJQoFiIHj
-	 85kQeT4sqNl/Q==
+	s=k20260515; t=1796305677;
+	bh=wLkcfjnctMJwQA0s/JUwHl6jnHg4JGWvmfDkdhv/tgA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GtdDQScTlyukYZ0GJnjQSzl9+uYMjRjHIg+sI6QkJMkOJQ9NEB0ghP6PtqYmxkDeG
+	 tsnsOpki+3QxsdTnwEtXfH8dW/JopzhLdNjKLbslH7LSiDxOTUYhfOEYp/K+eCCKpT
+	 VdWRgDb30DPr1OobcKhYg9+P674/T6iZXK6M3T2S0VvwWPTiVkj/bU0asIzChlfgT4
+	 /+aIA6vaTqksCbZ3+rVvoHMR3JnsKm7J5Ax15g9EVEMDvEtvrDQilY5eMaz/OFfhZL
+	 T6r2gDIR8QN8SOJJOzagH2l7eB1RPa0dDA7i7G6gvAWqIV7XfFvu2T/UHPvXWMu0OZ
+	 HqK7CxmFNqMNQ==
+From: Sasha Levin <sashal@kernel.org>
+To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Carlos Bilbao <carlos.bilbao@kernel.org>,
+	Dmitry Bogdanov <d.bogdanov@yadro.com>,
+	"Martin K. Petersen" <martin.petersen@oracle.com>,
+	"target-devel@vger.kernel.org" <target-devel@vger.kernel.org>,
+	"linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>,
+	James Sawyer <jamessawyer@outlook.com>
+Subject: Re: Request: 2f3835771dff ("scsi: target: iscsi: reject invalid size Extended CDB AHS") for 6.12.y and 6.18.y
+Date: Thu,  3 Dec 2026 08:47:31 -0500
+Message-ID: <2026-12-03-1-daily-reply-0003@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <DU4P194MB2971C69E19F58BC6E04576E9A74C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References: <DU4P194MB2971C69E19F58BC6E04576E9A74C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -49,50 +63,13 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] scsi: ufs: dt-bindings: Add compatible for SecaAU
- UFS Host Controller
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
- linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <2e02682435560e91d7e47ef5851054854e823249.1796217713.git.yadu.mg@oss.qualcomm.com>
-References: <2e02682435560e91d7e47ef5851054854e823249.1796217713.git.yadu.mg@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 14:37:15 +0100
-Message-Id: <179630503598.127483.12680340610308356135.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-02 18:51 +0530, Yadu M G wrote:
-> Seca's platform firmware implements an SCMI server that manages UFS
-> resources such as the PHY, clocks, regulators and resets via the SCMI
-> power protocol, like SA8255P. As a result, the OS-visible DT only
-> describes the controller's MMIO, interrupt, IOMMU and power-domain
-> interfaces, making SA8255P the appropriate fallback compatible.
-> 
-> On the Seca automotive (SecaAU) variant this controller is managed by
-> firmware over SCMI, so it uses the qcom,secaau- prefix. Blocks managed
-> by Linux on Seca use the qcom,seca- prefix.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> ---
-> Seca is a Qualcomm automotive SoC.
-> 
-> The Seca SoC device tree using this compatible will be posted
-> separately, once the bindings are in place.
+> Please consider 2f3835771dff ("scsi: target: iscsi: reject invalid size
+> Extended CDB AHS") for 6.12.y and 6.18.y.
 
-No, why?
-
-Or since when?
-
-Best regards,
-Krzysztof
+Queued for 6.18, 6.12, 6.6 and 6.1, thanks.
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Thanks,
+Sasha
