@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299144;
-	b=2iH7rJ0PYv8hzyNojtZny8nTq+X2UvDetzNz0qgZAdShVwiHTn1kIpqKygHb02sHSGQW
-	 0i4igTyYyNNbVbk+yKwrbKE6nqpUFDosajI1IZGvCGRjhZ+IdsU19akxpAXAfI50314wi
-	 Y9J4ASr00e/NcTLxE39gD7Hl4K8zM1mckLSUxn0xqUEc8b99epDI626zJgJPZTUMZ8r0v
-	 tuH7ty3wnUJJoe1Nr0xP+aIgpLldpHbc8LDEBl48rz2xzDGfsS7ImNJwt7LFRa3hR1SnA
-	 lSSPcKtGw1rRGI9V1Duwlr2nj23a7b7w6+F1hrfjBcKGKHArXkhFd8YNbmIBXFEb+Vg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299144;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=2AHtiiMzWKMBfGMFsrUaO56FxgYw2AJl3FUb/nx38jo=;
-	b=dNRTWFqUEYQD+nwAhJgVW0l/IYuJS6dHNf1WW4MU1TVl2OL+rlbBR8vPCbOBaMns9rex
-	 mF1eUi4nbs490r6gCHWqy17uib3syxMZgtmnSZAtScZkpWfPygToQlqhozxc/DuW88RLD
-	 cl3bIiqy3E2pJShGKKFZxPYoYG93TP+qpREUly13vwd0vjSjCMOi8qpD5qzuLwF+LN/5Y
-	 mS+naUgRPG0L/8cDmbURVXo1udJBF4oGkRyzxC9eFSbcsESx9mRtZIXSULLAV/GzcbGwP
-	 2+O7lhzB8JgP8hOiqbNnptxb74RyKHn/Sk06xac1vF3qGpGt8Ng65zCK7tap1W8UlmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YHfmGqwi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dh95Mfo+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796299173;
+	b=NMucckxrQZdZdgo76Bl0/a8OsrMuoEvSqhKfGykYmMx1Zsy4RIaRF6R/vJ+plWznIXfF
+	 6/at7ZysdKRPEcDP2cjdeIzYkR/tvg/R4HXr2Vn88gUduD1m91+S382ZCfnPYGKdJSOzC
+	 3TGcgtkfrOB81chKn1PlGZcxcY39xTMXtYEjWJXyvo1TAtXukhgDtbUxk73i64agoqlP3
+	 cU0hw1j+Wt9TP0HP+twYXvkxauQofMPDVJi+wji9dLCHphcm+nx6DDJasj/mF1lJgmHXP
+	 qmx6SWrBHXfENiMG76OzW2W3a3Asy7461S68XJH3XwojdbNiZ6VKsbX+KTmUv4SOI6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299173;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
+	b=aK9AjMJVyIKVXhC9xSkJZpyCZ7laseAHcnMOuKXQPwOhq0xq/WrKRBmg2dZ6xPu+xd9t
+	 sQeJ1uh/Qv1IxoKIgHf2mQYrcuHYLVJ0RsH/MX1ya0uCpZ40Vws+b05xySFURPhn3gv2E
+	 egO7j0e1K7u3BLvHB0kfVv20S0e88fi/rXD0FVWl7MGRPTo6LW2AyIxJtOTx7rhm3z0lE
+	 +AOF4zAM0ckk0kyt+8tKtyQMsT1dm146L8Qa048M7Cs7WtWrrzOXx/tEsQWjhDeVOocot
+	 y12RzKphd1s2/ibG39/M9+655xOY3aSN2KIz6P57RWzHGT99f85j7RVy96Ill31Fe0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MddxUw0B;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E41606A322;
+	Thu,  3 Dec 2026 11:59:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MddxUw0B
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796299173;
+	b=Cnm22XkWat1XVqfYrWh2PIhSzM8ScuW4aN+zntGUUg3vRV0KgNTI7lgb+lA9uSbzJLwK
+	 Tdg7rVnbu8I6NZYWB3CFn9auiFeIO0I2PYDtjn0rmROEH9PkHv0NfaD7nZ99cFwepyzE7
+	 ugTVa718XaKB8JhOWXg2eywU+TqNt3dY9da5OY7A5a14Oye1PCaRKMfKoNcbQcPCdTMuE
+	 dbcwpne6oLn8H8I5UrFogJvNUosMNmUe83UopuoX7+NNtxaRrJ2Py36oQjXQgdb1htZZ9
+	 3KqQwxv0HX9OWZHbuRM0UIIdJllzKpnlxB/O1OYEZkhIO+aC9THeWlPHxvAcQBTH2OA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796299173;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
+	b=kFqQGIS6UTYbRDdZtfL/miXAHSMPPPVZWmrUE4G28L+oPlmfShZaGmnsYMVw+f+pvNfo
+	 VAIQVmGduy6jRLS80miTRptQnllaFa6+I5BaPCd9DGIU8nb/tF0dx9BURrfg4KM7rdOS2
+	 pU4NYoa9iQPF32X25/P8OE287N0jvc9JoNtezaOfcY1EdS9DM9shrT+jdmWMaFAifkvcX
+	 /O1n2FENWNNULi8jLWCLzemjerF6ipknNO/iEHC5Dq4cBTNiem+XU0AfLgaN2BSp49R8O
+	 SpB92JWTppmIVVwtHPcPwYKnxE7eMnA+g6nstCNUG4peEFhT5kUJ/x+8UMmJylL0tIA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DEC606A332
-	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 11:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80DEC606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YHfmGqwi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dh95Mfo+
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGGs13707640
-	for <linux-scsi@vger.kernel.org>; Thu, 3 Dec 2026 11:59:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2AHtiiMzWKMBfGMFsrUaO56FxgYw2AJl3FUb/nx38jo=; b=YHfmGqwiN2gRV5EC
-	KmqzQCFESACvgfSeYRa6tkI42VptVZw4e19diGv8yZlbVhYbq2Hz912k/ZW5bC6n
-	ELhVwrYTbAgdJvliZe6XGrlLfTZW90MjvQYpPiqX79Sze+DWRyJACyd5lIrUKjPE
-	nZ7a/87lUEpd8MbmB5MNZqPXo94nXi95o9yJcSUHXQx1R80CDDUuxpMzb51s9Wx+
-	/gUzOng7PxuEPs+SnGq7kKZZwv1N/V/mPDeOSs5lGnamGPyZMqfv3PPA8Qpr1I5w
-	wFe0SR+ZsHA1X7gHH48wkDP65IJXj68vJ/NzcN88OdClyNInefR81hOSLXjZSDdX
-	uZ29xQ==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb5q5rpdj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 11:59:02 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-53635fe2335so21568461cf.3
-        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 03:59:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796299142; x=1796903942; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2AHtiiMzWKMBfGMFsrUaO56FxgYw2AJl3FUb/nx38jo=;
-        b=dh95Mfo+KG76Udh0vu2VKMnWm9P01u3PXu0ablyvoxi+KD6mHbphgoddd1A8KTwVfO
-         UgKGSJi5oB6GG5OsMkrw29jCQImvYB6hzOL+yYA+izZCD8bcXKblpwhb4TU5e7VtFEfP
-         FhVnTVetgwDzuFdJp//SIpMhP0RluTBNSShFswIdqEKzM+PiwjZhcCwdiASa+onWDY3Y
-         PqqGcY41+diXwY5fGja56AXxvF9FQSJt6ON9BOPzUOvKYg0nMRTwwG7DRGB9vKB1QL2N
-         Mx0JeTJtANPjVUL0admQv2ytEkk0jR9VXqHkRmWZMjW+//dyFJbKp0PpSwU8saBS5hob
-         DoWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299142; x=1796903942;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2AHtiiMzWKMBfGMFsrUaO56FxgYw2AJl3FUb/nx38jo=;
-        b=bT99ytHiJVk3qJ7DIYMabq5NTOUh7SxLAvrs8B9LKdwsRd/e/+jAofO9HzHyXvRK0I
-         i3HKVOdtNRREd/ocDgFAwvZsTV9Bmmw+WN2RKMB0KkK7TkRlJIiqP+yjch4VxPwnkeQS
-         cKZvMKIs/pFJ4Bl7C2L3RN599dUqnChRY/wc83HN0OtK7Xsl37tcGRVQ83fh6/Ft8U1a
-         Mk3J8vGhO3Jbbbk0rBSDTbv29xXV6hUnwGQ4JX8xECZZBhCX/58aFHHYcZprOPbvuiD7
-         zHtFPZeX2X3f9m68I+4By9E7nMDc33AMs02oT9R+Hpjg5UTYCMIU+ma8xQxYt8tCFzED
-         l5eQ==
-X-Forwarded-Encrypted: i=1; AL+hErGAsvjqavilSNMrQw/Hf/xSw0zOYQ49WNdxkWfYDlcsdhkfOsHGLNBiApejfNnUiBCs9SFkCADSksvr@vger.kernel.org
-X-Gm-Message-State: APuU4Z9M3SejGpWmjj/s8Uv/k88flSMmoWwu9T/snNNUb0fVYonMBDoV
-	UEPsxE4FztnoD0cXK/5R0Ny1GO8vRkfhEE184Pk74/PNy9O40fxl7dcoNLCOGa2hzzfn5+WR1Mu
-	1xk9E8tSLStGAle5LI+nk3EOM3aJ1QxCE+rBt5j9hag6gt+LwdvPPQkrS6tzKVqaZ
-X-Gm-Gg: AZFdTZdqO7qaFdEYCsMzK4tXEa1u2nXd+1EUCZYMLNbwxS4m69TgjHPzzyT3YAqHuPM
-	nIx4KhVOhK/aVim9ovwfos1M6JGlCwSrRED4QRknXWWK3DaIWs46U5+cXOepss8meruDhsBU/uQ
-	TqyW2+qlGhEG/NLvVz2oayF5vPq3AD854qTzgMC4of/pOIiz4Yh+XdCx6FpicblSapJam57MLpY
-	7bt6apsG11eCzFdCFMtZ2zNOiDhs07h+4z+Hb9EczlvsReIzKsbeI/769Fwa99V4x9GZwj7D6Sr
-	8mrni8KyPF/hhOZLYxIV1eUyzexJz0YHLVNqb6Pio7p53RhuBsnK1jd2EG0WZBNh47IWn+qkMTe
-	DHJZO7nj5jnCzBOTbJumkmDzn9cj2y3jgnuEeVelge17vUyE8nn1mt6OkE2EpW310HpS0CA==
-X-Received: by 2002:a05:622a:e31a:10b0:536:61d4:cc80 with SMTP id d75a77b69052e-55e2ab58127mr16847361cf.5.1796299141775;
-        Thu, 03 Dec 2026 03:59:01 -0800 (PST)
-X-Received: by 2002:a05:622a:e31a:10b0:536:61d4:cc80 with SMTP id d75a77b69052e-55e2ab58127mr16847141cf.5.1796299141295;
-        Thu, 03 Dec 2026 03:59:01 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae661b3sm1447819166b.16.2026.12.03.03.58.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 03:59:00 -0800 (PST)
-Message-ID: <1e91ce1c-3774-4d47-9792-a483a95413c2@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 12:58:58 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id F0B3D1F0089B;
+	Thu,  3 Dec 2026 11:59:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796299173;
+	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MddxUw0BV6sGMV9y3ou2jSisMNhXIda18w/CyrSaY6o3w6TwrEGhFHZGp+/OeMny5
+	 GNsiYoM4b9Q+07dyBf1xN4YMPdA0u81LKkyoGE034AtTCPx/KNSLjmf2J5ZqeJUO6Q
+	 vE8CccLqUiGU9VsZz103D0OcLVGHQ3C2qNM0FpnINoHiuu1JcfZC+1QiKvNV4co2+Q
+	 2jo0LVtYZPBwsdQ48H2WGmh4eCr0L7I7LHOqrei+wtvJvLku1rp1FPhxkIHCRXMuTb
+	 DWDSfXgUnV3D1ipohh0sUZHj0jfqsPOi3tVBMk64fT/jqpydr+tMjmW7+/wUWIO/KV
+	 RMeTyafoJPj1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 823CC4F935;
+	Thu,  3 Dec 2026 11:59:32 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 03 Dec 2026 11:59:24 +0000
+Subject: [PATCH] scsi: target: iscsi: do not re-add a listed command on
+ Text continuation
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -115,90 +83,103 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] mmc: sdhci-msm: Enable ICE before enabling crypto
- support
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-        Eric Biggers <ebiggers@kernel.org>
-Cc: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-        "Martin K. Petersen" <mkp@kernel.org>,
-        Bjorn Andersson
- <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, linux-mmc@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-scsi@vger.kernel.org, linux-crypto@vger.kernel.org
-References: <20261022-qcom_ice_pm_enable-v1-0-f7a84086c651@oss.qualcomm.com>
- <20261022-qcom_ice_pm_enable-v1-1-f7a84086c651@oss.qualcomm.com>
- <20261024182904.GD2553@quark>
- <172229a8-a4c5-4103-a38b-e4cce3f18718@oss.qualcomm.com>
- <20261113035858.GD1742@sol>
- <304e72a9-2def-40c0-9314-0b7413e45e17@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <304e72a9-2def-40c0-9314-0b7413e45e17@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-iscsi-text-double-listadd-v1-1-dff966a10cf0@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqEMAyF4VeRrA3UCl7mVcSFNlEziEpTRRDff
+ eq4/Dic/wJlL6zwSS7wfIjKukRkaQJu6paRUSgarLFFZk2Ook4FA58Bad37mXEWDR0RxtVQbaq
+ yrgqI/83zIOe/3bSvde+/7MIThPv+AQUttRx9AAAA
+X-Change-ID: 20261203-iscsi-text-double-listadd-2030d9087986
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, security@kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299172; l=3320;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=2wN0amuf+/CaIhqKuSBECMgTwMVxwXpZQ2gbFga8oA8=;
+ b=cNWXx3pbvdD9VwH7Dksvax5n6Mjbhy03DfK8fP9jfAErfqtvVv9rH1H3cTqBwDzTjgRDC7kub
+ NtEIhTvYUOQADW6bjMneZr4MBGolD9Zx1rfdNNxUVnqx4zTDUBkEL+s
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: m08IVpxL0MG0Z3SPHNYUnV7iEvB3S6pa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NyBTYWx0ZWRfX9UBLJL5PLly+
- jUOxYox5uVrzzUZV1iDSlSvHnzL8ymA3t+g0wzimcSBGpqnReqe6Zh9/wv64bDduYiGZOKLwwgy
- O5OKNGj4+qj0bzBUdiPpZKu6v7bPZG8UQCDB0IBiYaPMxgMhq90h0qPuJoMshrbJeM9ogg0OzZ2
- 3irBlKuVt8bOcNkY2P3iohThSOHC7rBb+YoZMRg1EyjP9q2r/spqn+FF/7cGjIeYjxuksyNlahQ
- ZvnvFrYVseCTofy8T9jFjhnfUv3uYyqvhOu+6StUQ7MkhqdEdn/BzjhVI37cJYN2iQuP95DW18D
- jJNwJpub/hr8ufEOgeZYUD8Jnd4aDZG70sF514EK9U40mN/92tljR+CXtbt+pfGIvO2MNo5lK4i
- cgRHKQeEqpgGYVhic380b9mElX/OpziBb+RmLqBJkjMRLkqCZR9iZWogFL5aeDr0ub4Mr3qmLNS
- OTwcLDdWVkOyN9Qy74Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NyBTYWx0ZWRfX1SfOVmsQx5hd
- h329nXUuPbM/wYZt/Cg5CaXKNcr+DTQQEVY/dKni0DpQmKomcqYOOK6aP3EivDAddLnA9pg0BZ/
- VVwd4ZTKEsQH72lCRIwhi0NlulvW0SY=
-X-Proofpoint-ORIG-GUID: m08IVpxL0MG0Z3SPHNYUnV7iEvB3S6pa
-X-Authority-Analysis: v=2.4 cv=Sa5i5fRu c=1 sm=1 tr=0 ts=6b115986 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=xHN5GHsA1Xz9UORGGKQA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
- impostorscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030047
 
-On 11/16/26 7:57 AM, Kuldeep Singh wrote:
-> On 13-11-2026 09:28, Eric Biggers wrote:
->> On Thu, Nov 12, 2026 at 05:00:56PM +0530, Kuldeep Singh wrote:
->>> On 24-10-2026 23:59, Eric Biggers wrote:
->>>> On Thu, Oct 22, 2026 at 03:21:50PM +0530, Kuldeep Singh wrote:
->>>>> Remove ICE enable call from CQE path, since ICE is now enabled
->>>>> during SDHCI crypto initialization only.
->>>
->>> Sorry for delayed response as I was away on vacation for more than
->>> 2weeks and hence couldn't catchup on the thread!!
->>>
->>>>
->>>> This change makes the low-power and "optimization" settings in
->>>> QCOM_ICE_REG_ADVANCED_CONTROL be set only once, during probe.  Is that
->>>> correct?  Those settings never get lost at runtime?
->>>
->>> Yes, the low-power and optimization settings are set once and are
->>> retained over suspend/resume cycle.
->>
->> What about hibernation?  We recently went through this for keyslot
->> reprogramming, and it was established that keyslots need to be
->> reprogrammed after a hibernation image is restored.  See the commit
->> https://git.kernel.org/linus/8b190e9c0b36aac5
->> Doesn't the same apply to qcom_ice_enable()?  If so, this commit breaks
->> ICE upon restoring a hibernation image.
-> 
-> Ok, I didn't verify hibernation with this change.
-> Let me verify and get back with results.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-FYI hibernation on qcom is at best a PoC at the moment at the
-current ToT
+A Text Request with TTT != 0xFFFFFFFF reuses the command found by ITT
+through iscsit_find_cmd_from_itt(), which walks conn->conn_cmd_list, so
+that command is already linked there. If the PDU carries a
+"SendTargets=" payload, iscsit_process_text_cmd() calls
+list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list) on it again.
 
-Konrad
+A Text command stays on conn_cmd_list until the initiator's ExpStatSN
+acknowledges it, so the initiator controls whether it is still listed.
+Discovery sessions accept Text Requests and do not require
+authentication by default (iscsit_load_discovery_tpg()).
+
+With another command after it (H -> X -> Y), re-adding X passes the
+CONFIG_LIST_HARDENED checks and leaves H->next == X, X->next == H,
+X->prev == Y. When X is later acknowledged and freed, list_del_init(X)
+also passes the checks and H->next still points to the freed command,
+so the next walk of conn_cmd_list uses freed memory. If X is the tail,
+hardened kernels warn and skip the add; others create a self-loop.
+
+Only link the command if it is not already on the list. i_conn_node is
+initialised in iscsit_allocate_cmd() and every removal uses
+list_del_init(), so list_empty() is a valid test. This covers
+iscsi_target, isert and cxgbit, which all reach this function.
+
+Found by source review only; no reproducer was built. The fix was
+compile-tested only: built with W=1 (drivers/target/iscsi/iscsi_target.o)
+on v7.4-rc1 without warnings; no iSCSI traffic was run.
+
+This issue was found and the fix written with AI assistance.
+
+Fixes: e4f4e8016e68 ("iscsi/iser-target: Support multi-sequence sendtargets text response")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+Notes for reviewers (not for the commit):
+- Found by source review with AI assistance and not reproduced: I did not
+  build a trigger. The fix is compile-tested only. Please treat the list
+  analysis in the commit message as reasoning, not observation.
+- Related point I have not analysed: in a logged-in session the same
+  ITT lookup can return a non-Text command (e.g. SCSI), which
+  iscsit_setup_text_cmd() then re-initialises. Rejecting the PDU unless
+  cmd->iscsi_opcode == ISCSI_OP_TEXT in the TTT != 0xFFFFFFFF branch
+  (iscsi_target, isert, cxgbit) would close that too.
+---
+ drivers/target/iscsi/iscsi_target.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 124ff269b8e7..1cbec5f1447f 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -2226,8 +2226,13 @@ iscsit_process_text_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 		goto reject;
+ 	}
+ 
++	/*
++	 * A Text Request with TTT != 0xFFFFFFFF reuses the command found by
++	 * ITT, which is already on conn_cmd_list. Only link new commands.
++	 */
+ 	spin_lock_bh(&conn->cmd_lock);
+-	list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list);
++	if (list_empty(&cmd->i_conn_node))
++		list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list);
+ 	spin_unlock_bh(&conn->cmd_lock);
+ 
+ empty_sendtargets:
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261203-iscsi-text-double-listadd-2030d9087986
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
+
