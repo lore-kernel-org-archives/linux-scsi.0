@@ -1,104 +1,104 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283299;
-	b=1LI6OxmWT6C59Kf8zgPlfLYot+PH/L6lM4/oQSdgrj5CkpbhRyE94e9rbVdqP0ShuCal
-	 dQDmO2tCt7VcgZmiK9bM6PggtpHTwLfq38/zyJ0c76KbLS82AbZGTHIDdY5YiHnOxQtU5
-	 KTFNwyWjRd2jlYXJQWv7Fk1azg8u/PLGwX+0duoueJslthP5Rt6ufC1DmlLi1pTNmW0W7
-	 ehAI/wgT1ZAZnbZ5xq3XFQllsfutgbcjOoxJspcqJBRagtEdiQd7BWwV6vfqlEbKtzbPQ
-	 1elGIgV20yogN9BzDtPv2NToQ0st2QZhA3jEABwl2U8k8728jMTuCqsQKedYLFK1HWA==
+	t=1796283766;
+	b=AsKRkTOZd2dJLgMS2TGKOPSZx5LiIAQCe5f6pkyneUa/bG7uo4ywU1aOCm1/oVH8ADwV
+	 v+ClfJk59d9q+cMnDQED6g0fBZPyoTaDlYv8cgv6yU9Zj6t56onARmJWpa9klFFAI5WKy
+	 53lo5oKrIRlhpVzAkOe7jJldAKm+ZaV8hXTeh9a1Fh54XzFK/dsecR5QOHqyA/JE6Qfeo
+	 9UiLF6Ce1Qw9IfYE7IYOt5vP0JXYCo8ZfLtkdAHFyl/jabNuMmu7eOZyoOTgJO7zc8yJj
+	 8TBAuuiMsUA5zD+swmQpLTQ4y+lr1Sfrk6GcpmpD3l1BeAjnu1E502QVyBLGqDGUBEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283766;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
 	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
 	 X-Spam-Score;
-	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
-	b=NFwCr/MoypxCbRrL6Iov7jamjnB4sHGQgP0pyvEZpgEJN4ApGVhjM16NisjJdog7cVwm
-	 obdfDk8rF1JkAFVZtcAetjAV7c0qStH4K2dAGl25hnV7i+PLnnawB2cbcomw4cN4HxB6L
-	 d0yGUKRa9Ub0nUjote/MRoZne6aHNO22TKpk4BEV6Ty3X9/qsskv988YfFf9jNJq/uhy2
-	 PWVxybOsIL8wpjAv70WUTPYa1xMJ5SsQK0uTV1zNgjddKRgmPM8bQGjRZuB0N5foHbspo
-	 pCn4pGNEY+d73LvOeu8Eu2owzz/QFbgW3ISVsbqrTsM8zjEDtfP2vGcmS18oxuQCyNA==
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=waSzN6pU40tXB9FV5nzbHwx8m9J6O2SQ9wSfnjAyD+GXfUrneFzA5V8jJGUN4cI12bOS
+	 Ddoelh3+TV/n4V3RiBYYngImdrRI5pHQm6G6jj6fFomDUplMNrz8jP6M4iarryIQakA6o
+	 bvAxBXcAy29R8BVGOSYZAEoKHaBlQUvz49N4rL3lb5ulFupAaLOuSOYG1McEHBGJyldaK
+	 DOVkKnQpYOMkogwS9NtThMPy6FAdw66lvrgUFlOZQN0FlLSd2B6oiz+QJihGweaTmwT4W
+	 WF+nkTVzrKJwqmpGyEmudZXE/4GQZ/VEn3+R72X13cFE0Inxe/FNFSTaJOCzR/p1OQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DIkIktUD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=f+VXVrOZ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DlhkETBt;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=azmhb4Dv;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F228606A32C;
-	Thu,  3 Dec 2026 07:34:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F228606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE955606A32D;
+	Thu,  3 Dec 2026 07:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE955606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DIkIktUD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=f+VXVrOZ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DlhkETBt;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=azmhb4Dv
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9671A34C1A;
-	Thu,  3 Dec 2026 07:34:56 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5A06534C58;
+	Thu,  3 Dec 2026 07:42:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796283296; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796283763; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
-	b=YsV67y2y4gkIAYEi0DGGCpWUFSxBOKOlUdf+cP3tVCFs5kiSguPsiPqjhVzK9ki+PqYMXe
-	WcOXX1m6OYipJ7+9vwNz3POE09Ub2v2oyYShJvuDuLfbW2wmeIPFqxw/Wmd231oEc45Nzz
-	Rw+FGfgU+c7Lar4NgPIj3zvMHyTVkkY=
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=DIkIktUD7Fvm2kl0mSLEbv2mSN9IOrHcR/5l/Du007aO1KcZ6imlrdbr/X8iluamCEiyML
+	oLHajC3RgIL8j4pou4c4CqtueVdnkEQI25ratk4/XLlJXGeYqqPCh3ssdU6UKOPsckYHLw
+	mETlX1O8RmnRP2vFyrDQNcoM57nK3jc=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796283296;
+	s=susede2_ed25519; t=1796283763;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
-	b=q2mGdFdG3f4hEnlmoUvOk3nlxGIMmNEprp6HiVZMtMGlqULUiWzlrn0NJrMuMaPmEI0dA2
-	SG8rQtHyZwDEfuDA==
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=f+VXVrOZOBac4pLSqKCsgSIex7dlSf7FA7g9SNsLPxkDfTeUlbwj3cDiocTxyQOVOpO2mm
+	Gf8EPNjhjpHF6YCQ==
 Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=YsV67y2y;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=q2mGdFdG
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=DlhkETBt;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=azmhb4Dv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796283296; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796283762; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
-	b=YsV67y2y4gkIAYEi0DGGCpWUFSxBOKOlUdf+cP3tVCFs5kiSguPsiPqjhVzK9ki+PqYMXe
-	WcOXX1m6OYipJ7+9vwNz3POE09Ub2v2oyYShJvuDuLfbW2wmeIPFqxw/Wmd231oEc45Nzz
-	Rw+FGfgU+c7Lar4NgPIj3zvMHyTVkkY=
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=DlhkETBtt404cSsk0HFLV2xQrJpq3FiaiBFCNxXCGOeyXAquJpOyOwHgiNn/tZVSx+ZmWQ
+	Bs47ujsmkoJ2NHplCiLHeV14mZb0ZvGpFP2HDTzif/tfi5ABFQJT4MdIS9twOJ8J6IVvO/
+	ZVpcoFS32KdQh2mH7F7NQAzeIbJw/BA=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796283296;
+	s=susede2_ed25519; t=1796283762;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
-	b=q2mGdFdG3f4hEnlmoUvOk3nlxGIMmNEprp6HiVZMtMGlqULUiWzlrn0NJrMuMaPmEI0dA2
-	SG8rQtHyZwDEfuDA==
+	bh=WyV2jSdvHTmACbWNUdMQ6/kKcVo0c7x8Onhu7XaD3ro=;
+	b=azmhb4DvWuJlw+UCZMoirCQMQlKLwpT3E/INcepccO9CXUw2771bVKM5xKN6tFZDLN8T8C
+	4ta0soBTe/r3PXCw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2B3B91348F;
-	Thu,  3 Dec 2026 07:34:55 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 412B41348F;
+	Thu,  3 Dec 2026 07:42:41 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xD0cAZ8bEWuzaQAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:34:55 +0000
-Message-ID: <b8729f7f-a273-4f53-bd46-c69aa8e5d72e@suse.de>
-Date: Thu, 3 Dec 2026 08:34:54 +0100
+	id 1uENBnEdEWtocQAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:42:41 +0000
+Message-ID: <81bc8c2e-8b96-40b3-8439-02100a330243@suse.de>
+Date: Thu, 3 Dec 2026 08:42:40 +0100
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -109,8 +109,8 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
- isolcpus= boot parameter parser
+Subject: Re: [PATCH v17 05/10] blk-mq: use hk cpus only when
+ isolcpus=managed_irq is enabled
 To: Aaron Tomlin <atomlin@atomlin.com>, axboe@kernel.dk, tglx@kernel.org,
  aacraid@microsemi.com, James.Bottomley@HansenPartnership.com,
  mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de,
@@ -127,13 +127,13 @@ Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com,
  linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev,
  linux-kernel@vger.kernel.org
 References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129045436.255364-5-atomlin@atomlin.com>
+ <20261129045436.255364-6-atomlin@atomlin.com>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261129045436.255364-5-atomlin@atomlin.com>
+In-Reply-To: <20261129045436.255364-6-atomlin@atomlin.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 9671A34C1A
+X-Rspamd-Queue-Id: 5A06534C58
 X-Spam-Level: 
 X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
 X-Rspamd-Action: no action
@@ -168,58 +168,153 @@ X-Spamd-Result: default: False [-12.00 / 50.00];
 	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
 	R_RATELIMIT(0.00)[to_ip_from(RLa69n94r1o5e7q6w56nwf4kxm)];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,windriver.com:email,suse.de:dkim,suse.de:email,atomlin.com:email]
 X-Spam-Score: -12.00
 
 On 11/29/26 5:54 AM, Aaron Tomlin wrote:
-> The "isolcpus=" boot parameter parser in housekeeping_isolcpus_setup()
-> contains an out-of-bounds memory read bug when handling unterminated
-> flags.
+> From: Daniel Wagner <wagi@kernel.org>
 > 
-> When parsing the boot parameter string, the logic expects flags to be
-> comma-separated. If a user passes an unrecognised or legitimate flag
-> at the very end of the string without a trailing comma (e.g.,
-> "isolcpus=unknown"), the strict strncmp() checks will fail.
+> Extend the capabilities of the generic CPU to hardware queue (hctx)
+> mapping code, so it maps housekeeping CPUs and isolated CPUs to the
+> hardware queues evenly.
 > 
-> The execution then falls through to a fallback for loop designed to
-> skip the unknown sub-parameter. This inner loop consumes characters until
-> it encounters either a comma or the NULL terminator ('\0'). When the loop
-> terminates due to hitting the end of the string, the str pointer rests
-> exactly on the NULL terminator.
+> Example mapping result:
 > 
-> However, immediately following this inner loop, the code unconditionally
-> executes str++. This advances the pointer past the end of the string
-> and into uninitialised memory. The outer while (isalpha(*str)) loop
-> subsequently evaluates this out-of-bounds memory. If the adjacent byte
-> happens to be alphabetical, the parser will continue reading garbage
-> data, potentially leading to undefined behavior or boot anomalies.
+>      16 online CPUs
 > 
-> Fix this by adding a bounds check immediately before the pointer
-> increment. This ensures the parsing loop cleanly terminates when
-> reaching the end of the boot parameter string.
+>      isolcpus=managed_irq,2-3,6-7,12-13
 > 
-> Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=" to skip unknown sub-parameters")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+>          Queue mapping:
+>                  hctx0: default 0 2
+>                  hctx1: default 1 3
+>                  hctx2: default 4 6
+>                  hctx3: default 5 7
+>                  hctx4: default 8 12
+>                  hctx5: default 9 13
+>                  hctx6: default 10
+>                  hctx7: default 11
+>                  hctx8: default 14
+>                  hctx9: default 15
+> 
+>          IRQ mapping:
+>                  irq 42 affinity 0 effective 0  nvme0q0
+>                  irq 43 affinity 0 effective 0  nvme0q1
+>                  irq 44 affinity 1 effective 1  nvme0q2
+>                  irq 45 affinity 4 effective 4  nvme0q3
+>                  irq 46 affinity 5 effective 5  nvme0q4
+>                  irq 47 affinity 8 effective 8  nvme0q5
+>                  irq 48 affinity 9 effective 9  nvme0q6
+>                  irq 49 affinity 10 effective 10  nvme0q7
+>                  irq 50 affinity 11 effective 11  nvme0q8
+>                  irq 51 affinity 14 effective 14  nvme0q9
+>                  irq 52 affinity 15 effective 15  nvme0q10
+> 
+> In this scenario, the system has 16 online CPUs with 6 isolated cores
+> (2, 3, 6, 7, 12, and 13) and 10 housekeeping cores (0, 1, 4, 5, 8, 9,
+> 10, 11, 14, and 15):
+> 
+>      1.  Queue allocation and ownership
+> 
+>          Rather than allocating 16 hardware queues, the block layer
+>          allocates only 10 hardware contexts (hctx0 to hctx9),
+>          corresponding strictly to the 10 housekeeping CPUs. The 6
+>          isolated CPUs do not own dedicated hardware queues; instead,
+>          they are mapped across the existing active housekeeping queues
+>          (e.g. isolated CPU 2 shares hctx0 with CPU 0). This ensures
+>          tasks running on isolated CPUs can still issue I/O without
+>          restriction.
+> 
+>      2.  Interrupt routing
+> 
+>          All device interrupts, including the NVMe admin queue (irq 42)
+>          and the 10 I/O completion queues (irq 43 to 52), target
+>          housekeeping CPUs exclusively. When a task on isolated CPU 2
+>          issues I/O via hctx0, the resulting completion interrupt (irq
+>          43) fires on housekeeping CPU 0. Consequently, isolated CPUs are
+>          never interrupted by device hardware, guaranteeing zero latency
+>          disturbance for isolated workloads.
+> 
+> A corner case is when the number of online CPUs and present CPUs
+> differ and the driver asks for less queues than online CPUs, e.g.
+> 
+>      8 online CPUs, 16 possible CPUs
+> 
+>      isolcpus=managed_irq,2-3,6-7,12-13
+>      virtio_blk.num_request_queues=2
+> 
+>          Queue mapping:
+>                  hctx0: default 0 1 2 3 4 5 6 7 8 12 13
+>                  hctx1: default 9 10 11 14 15
+> 
+>          IRQ mapping
+>                  irq 27 affinity 0 effective 0 virtio0-config
+>                  irq 28 affinity 0-1,4-5,8 effective 5 virtio0-req.0
+>                  irq 29 affinity 9-11,14-15 effective 0 virtio0-req.1
+> 
+> This corner case demonstrates behaviour when hardware queue counts are
+> constrained (only 2 request queues) on a system with CPU hotplug (8
+> CPUs online out of 16 possible):
+> 
+>      1.  Coarse queue grouping
+> 
+>          Because the driver requests only 2 queues, the 10 possible
+>          housekeeping CPUs are partitioned into two groups: hctx0
+>          receives CPUs 0-1, 4-5, and 8, while hctx1 receives CPUs 9-11
+>          and 14-15. All isolated CPUs (both online cores 2-3, 6-7 and
+>          offline cores 12-13) are mapped to hctx0 to share submission
+>          capacity without allocating excess queues.
+> 
+>      2.  Isolation and hotplug protection in interrupt affinity
+> 
+>          Although hctx0 serves both housekeeping and isolated CPUs, the
+>          resulting interrupt affinity mask for irq 28 (affinity
+>          0-1,4-5,8) strictly includes only the housekeeping cores,
+>          completely excluding isolated cores 2-3, 6-7, and 12-13.
+>          Furthermore, for hctx1 (irq 29), whose assigned housekeeping
+>          CPUs (9-11, 14-15) are currently offline, the kernel routes the
+>          effective interrupt to an available online housekeeping core
+>          (CPU 0), guaranteeing that interrupts never spill onto isolated
+>          cores under any hotplug state.
+> 
+> Noteworthy is that for the normal/default configuration (without
+> isolcpus=) the mapping will change for systems which have non
+> hyperthreading CPUs. The main assignment loop will completely rely that
+> group_mask_cpus_evenly to do the right thing. The old code would
+> distribute the CPUs linearly over the hardware context:
+> 
+>      queue mapping for /dev/nvme0n1
+>              hctx0: default 0 8
+>              hctx1: default 1 9
+>              hctx2: default 2 10
+>              hctx3: default 3 11
+>              hctx4: default 4 12
+>              hctx5: default 5 13
+>              hctx6: default 6 14
+>              hctx7: default 7 15
+> 
+> The assign each hardware context the map generated by the
+> group_mask_cpus_evenly function:
+> 
+>      queue mapping for /dev/nvme0n1
+>              hctx0: default 0 1
+>              hctx1: default 2 3
+>              hctx2: default 4 5
+>              hctx3: default 6 7
+>              hctx4: default 8 9
+>              hctx5: default 10 11
+>              hctx6: default 12 13
+>              hctx7: default 14 15
+> 
+> In case of hyperthreading CPUs, the resulting map stays the same.
+> 
+> Signed-off-by: Daniel Wagner <wagi@kernel.org>
+> Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
+> Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
 > Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 > ---
->   kernel/sched/isolation.c | 2 ++
->   1 file changed, 2 insertions(+)
+>   block/blk-mq-cpumap.c | 184 +++++++++++++++++++++++++++++++++++++-----
+>   1 file changed, 166 insertions(+), 18 deletions(-)
 > 
-> diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
-> index c0c8b8862cbd..9198f6dbdadb 100644
-> --- a/kernel/sched/isolation.c
-> +++ b/kernel/sched/isolation.c
-> @@ -380,6 +380,8 @@ static int __init housekeeping_isolcpus_setup(char *str)
->   		}
->   
->   		pr_info("isolcpus: Skipped unknown flag %.*s\n", len, par);
-> +		if (!*str)
-> +			break;
->   		str++;
->   	}
->   
-
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
 Cheers,
