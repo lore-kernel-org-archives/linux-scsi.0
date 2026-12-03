@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306134;
-	b=kmPOSfNscF8sKv21zlnwvx6Tb2cuw3jiWLxcoaMNeq7X4TEtRkNKknucW8v8c8ttnfNd
-	 YSKR+zClZPjIkkAW9DLI9/0F2tuE2fuk7rsWBMizMSfrp132YQucx818yq2NU7xhZdBnB
-	 7A9qC1pf+DRmXZ/BJSlDYUJeAO1g2OB5JrhGXJHEFUI9NkyAyAU7fMnegAX7KCBwpr9ne
-	 Sd5ybAD7xK09kYu7Vh/wrlapvUmJLKXk0xI3mh/cEhJUASKyc0GuwzCFSfZ8dkQ5UiEg6
-	 40Y+mbMlXr4aOAjz3PkZ7HG/Or1j+7Iiq04l3duASfKzlWPWkpQRliGzoXoOZ7aE0Ww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306134;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QuoDaokpp6BPlWF32mB+PJXXU8fHU45tavz53FVGv2w=;
-	b=co5f5tO0vaGSO5AB3qoOO5NfD0PHFv8IRGalkzUSEluifVV9EnUHtaxb2yqlRRRJxj+f
-	 UxB9+dlFtNw5pAxMAqg3t9YyyXLbCoinv9Y59ixs7Z4rZQrG6msLNdTUWuu1ifwDRgyVd
-	 VVQWG2c7gJqeWeajZvll/cFfO2vkXphNChd0eGhptGX+DSmzLUGFJfv6pSTqs6WfXDg8q
-	 940mn38x1zeMYdIP566LX7807Xp850rMLgzwbj1OzzfXqTvKKZvlTAGe/j/RtbAD7+6RI
-	 F0o9CQ6/8YrtS5a4rPJUVpMTeCZ0KacRBya0sGOZvrdH656e4zIuF78zEQ6ZRZqGgPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTnVH3Nr;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796306575;
+	b=LeGfnFo7lV8T8/EiBxbxBrbuEzHbHvDdnpezYJGgQjjFoaN9+ymRvbgeHDYDLBfGPOs9
+	 8RdnHV9e+NKswHSZJSZzmeLVWPttC49d34gGgLGC1H970OH0XvzGXbU90rH0OeXVPdhmF
+	 AE1Tw2FXgBIhRvaepKs6wkn3XON8L9dU6daFnaFvhNtRqK+PcFi5BFtDSnbQwx21CYukQ
+	 iO9sq9wUD6DWkERucz38vYPAD+RkVrGPf0rZcjJsG2cRQv+WUwtxwjtG9D5cS6mXp02WV
+	 /sBc+lg7QnahlAQ9683KOuoOTV1F79HD6DOaPsYhtY+SWG6yr/1qEt2lCTyQE27DiOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306575;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iEJ4J1H5VozlPoLC8YvizOXx8XkhbWcJ93ErLET65JA=;
+	b=5OWJ1l2nbF6kDKJGDMQmbWKx2QOPdvcsgKLqUyHkielppmdblogAWsTrjnmwVHAlLeyr
+	 vpyDM9jedzXlsGnNP20HUgyo1MJV9yQRakAVytpb+mmju6BfUfsFbzk8WXV5nSnKrzG4J
+	 4HLE1Btgxlu0VXG2d/P5zfJTTf1DPLPuAQYdMV3Ufbhf4u2KFv41R0ntAvrOL4TW+qzJV
+	 45Ul08I1rn6QrxFwsUnhzEU9hLX2C/OD6yFFAM4GtJ/k7dazH6w96EbEPMoBxITydVdxN
+	 JQy3Wmn0gWYg2wty8nN5piPADvYU4RBuuVGap6KSN3PJOUb7WQxoB/Nojbe6sqVUeSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/xccgSO";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B947606A32D;
+	Thu,  3 Dec 2026 14:02:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/xccgSO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796306574;
+	b=pWyQw1F/6svJMRNJwizmrL1KRR4Hwf1M4E0hMSg44GOerafEsK//d/mga//E0O70+Zkx
+	 +sUgteueOqRAkfY/oUgkb7YcplWmCKZ190nY0V3irZpHkFLaJEIlTMFrb6fbqEnS0uQJZ
+	 B0qipa6Kqov3+sDGW23akkiYQqgoRUSzVWpJs4I7Sm1PIlgL5ms7QB0jWo9Q4tZ+cSoOv
+	 eeM6lvYCP0HrLelQLCWpnKftHSm6uuXTiLf1tL8lK3Densct73tnXC/7x8HLxY4LdhYqv
+	 ysVabJZrRUJAqqgxbz68S8QDqakcauKyNfVTsrsY+Yz7r0QLvcIFuI1lINcRorf2crw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796306574;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iEJ4J1H5VozlPoLC8YvizOXx8XkhbWcJ93ErLET65JA=;
+	b=u8ZceRIiE25ifMm4IsAEg6ejrNTdBP2gowNd7l6CP0N465cL+z7JqfBRQ/AnoEa3wCpb
+	 nrxuI/FASo6IRrzePneOVB6u3Mv55FVDZSC8kydWhSPRN8ugOoH4BdpxDxLxRDdM/d0Ri
+	 dC9soZbR6nmX10WDiBz/RHIHsNNE8ZgrtP5DYI1JUD4DEBlvxgKEUV2Zdo1RxY/PSjegs
+	 qbkgbH9xBTF1ics4po4eUDkbHneCXHscx9MrxTKP83kBPQ9pfwT4fqY0gIbw5xWnBrTLz
+	 e50222u/Av4Rcw8+4G3JF07cLXF+FcY2rFIJn1R6/HAqp6FmCQAGuaIWI0SnvRm71hg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A253606A683
-	for <linux-scsi@vger.kernel.org>; Thu,  3 Dec 2026 13:55:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A253606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTnVH3Nr
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b2382bf051so7523635b3a.3
-        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 05:55:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796306133; x=1796910933; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QuoDaokpp6BPlWF32mB+PJXXU8fHU45tavz53FVGv2w=;
-        b=mTnVH3Nrn9h7CpF+U2igtrbAcxT9D1RQldwRywytebOj1YhEMQx2g1CYHVoR+LzYLp
-         m5cIsCrkjYDezbYDYLgO2SGAo1hhNg6HEr79Zac2BPvdm5Y1yKR5p3Z30V6WNaoVCcTA
-         U/U8kwCptt+6G28HDst2Q0UNA5bruhwr7XOWpbxPAt85PgxRgXOGqM44F5uF27QHvw+y
-         4cuSUGA76KOK4DiKFXnd/YGFj7D5ZeAN0CiqwUz7RJN3hKsE+7yzM8Re+hiO8D6Nw1yB
-         IYLfM9VLRyKJOyrAjF5nQOVhiwBOwu06hFp5r66PPRtgws4tszDxxvGJJwang3wctlVI
-         S+CQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306133; x=1796910933;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QuoDaokpp6BPlWF32mB+PJXXU8fHU45tavz53FVGv2w=;
-        b=XpXPybGzYB9fFUR+JFinG+RFIm5Q0IgHxuj6R8B/NK9f8/lsdbG+2iCs0NkLFa79Dd
-         /IGSQWDbnTOypU7lH95opBN/ivsH+iWtNfYe9AZ83tvYixkwLfx+1yUuYjZuBua3pEK4
-         UvPnylkMU1eil6Cov2dr1XUVZeqdzefseu1hMprDbVMAqVlloW0ciIKUjDP+KFdwOlmu
-         f+O8kqDrLu9lqIO9VjBrW2ihbKMomxx19bN+k5zpPk+r/O4697cFveqzCMJ8Iue6gOcS
-         SW9oCcyirv1GhM+1hiiP5WWBN2SldBl+NL/SX5/7LJM50sSkMP8n576A/uigSAUryD9o
-         /9EQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLRNaEIHdN9zGPq/gH5A4vV6iiLmFteoSOk/4wDJJDGNoxe8QBGCbzolrn080sqhMgU6D01efar6Jr@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tt77Fc85TazfyNwsMwOYYrbCVQt75g9JRKwiVBwxiK/FlwyTw
-	gTDrWIiiG6phDjhXHPBR6x9xhxMHNIuU3q3QrQMlgeBRHYoA+ntRSXfe
-X-Gm-Gg: AZFdTZdaLhp6EG55BgWAhitETZaZJXj32zuW+qHp3bKHIgLTe8SGy7BlJ7GHy/oxk+q
-	yDVvyqogdWozpWgUvzAJSiO+ck6x4yDhNl7VVimwpbRL2RebIMmciroA2OwMJYtZpf91Fuxnghd
-	ttULd5smYmQOpaKdfV+tvGTO0b/ozfxaff6Fvo6RaLOd1sBIBk7N6k26/XzgvfhOc7UNBoH6Bvt
-	IYDHN7amNzNjxQ9TIMOzI9hNV2a5oVUQgjzl8dLCjsmHPoveR9PsmgbgnFYZe9iDB7jRkBqSCqd
-	qkrBSs/k2YeM6O2CXs1xHoMyayhbXfdQ5oJUnsFumx5t5/d3UyyA5oDWjPZgbPIfcxk3itLc2uv
-	fjxe7O/ZD3IcmAz1t9RSi5Wck5J37Oly+0pPUaO31lrJj/djM8C8/BxhGGga9YA9dxsLoC7wKcD
-	RUiEePNOBofACaa/hiyIYoWUtc4ZMrUA8Zz7yU05lv82DepMASgrOVKI8LaE4psWicHDunWtj9J
-	tq5CEfMdrMD/lxejazEgGHmnYLDVuEwZR+kNCXbkM8dmZMV3dhl/HoLdY26CEGXBkjpDjraCFv7
-	4Kr4nsQVuZ+3aLJ7ANNZZBiwbpAzRF5zkaSXKFBxLdAHzasEUA==
-X-Received: by 2002:a05:6a21:e086:b0:3e2:1787:da07 with SMTP id adf61e73a8af0-4014c94ca52mr48180960637.56.1796306133441;
-        Thu, 03 Dec 2026 05:55:33 -0800 (PST)
-Received: from localhost.localdomain ([112.170.44.210])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b27900sm24044794b3a.47.2026.12.03.05.55.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:55:32 -0800 (PST)
-From: Junyoung Jang <graypanda.inzag@gmail.com>
-To: Bradley Grove <linuxdrivers@attotech.com>
-Cc: Junyoung Jang <graypanda.inzag@gmail.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] scsi: esas2r: bound default_nvram reads to the requested count
-Date: Thu,  3 Dec 2026 22:55:23 +0900
-Message-ID: <20261203135526.1026638-2-graypanda.inzag@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203135526.1026638-1-graypanda.inzag@gmail.com>
-References: <20261203135526.1026638-1-graypanda.inzag@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5D1FD1F00893;
+	Thu,  3 Dec 2026 14:02:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796306574;
+	bh=iEJ4J1H5VozlPoLC8YvizOXx8XkhbWcJ93ErLET65JA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=V/xccgSO87rGJyhxyohfulFZZz24o3ZMLWBjRn+w8l5b2hN5RL5Oa/DvWRjDQ0yb3
+	 +emo/+ZC5m6DX/zTAQvqKMrPdaPr9I9lC0GY+1FYzybcrsiWZo8zu4ud0ds6KXzlNU
+	 bC8uQo5F8D5tFqeUayOni0OCVNbzy4W7TFQLfruinEaHUoA7sWMA9fAPihpVqfE9dc
+	 6VLRItTg8M995PJx+VAMbTgIwxQi9bKsRmlN1DKBMnAmNSy4ydY2t03f1JsN0Ee+zU
+	 wVL4I/sK5oyMi9W0NGlqv0F/p0oGQYvGmtHii6ZhcgL2QRLwAKvZb6daASV6qWc7UZ
+	 KoE0DOaCoJQFg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B3B474F9C5;
+	Thu,  3 Dec 2026 14:02:53 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 03 Dec 2026 14:02:44 +0000
+Subject: [PATCH v3] scsi: target: iscsi: reject Text data on a continuation
+ request
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -101,62 +83,126 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-iscsi-text-double-listadd-v3-1-75dd3ef9ce30@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBREr2K6tqQtWsCV9zAuSvsrRQTTDxVCu
+ LsFty5YvszMm5kgeAdILoeZeAgOXddGSI8HoivVPoA6E5kIJiQXLKUONTraw9hT0w1lA7Rx2Ct
+ jaEyZKVieFbkkcf/2YN24uW/3H+NQ1qD7Vbg2qrjs/LSdB7729vwETjk11hZSKs60ZddavQBRf
+ Sbwie6S4UnWvyB2G0U0phJKgOwkz5n5Z1yW5QuHEFaOLgEAAA==
+X-Change-ID: 20261203-iscsi-text-double-listadd-2030d9087986
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, security@kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796306573; l=4810;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=UYXaFUJDXjx1NKqBco1RCg9oNtsNzpdWxeOvrKDtdFo=;
+ b=j8wIaTjL/SyNXoS9Aw6K8w+S0VSyTzb16hNV3WS5W5qafPZWAfXKWKXwv/kZg1MLMDdc6WQkt
+ UE+cqsfJe1wDRsoYRn8JfR4Jfq7oAF66Qlx64xDS+vFxVowkKgcoU5+
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-The default_nvram sysfs binary attribute is readable by all users.
-For a one-byte read, kernfs requests a one-byte heap allocation and
-passes count=1 to read_default_nvram(). The callback ignores count
-and off. esas2r_nvram_get_defaults() writes the entire 256-byte NVRAM
-structure into that buffer, corrupting memory beyond the allocation.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Reproduced in QEMU without physical ATTO hardware by registering
-bin_attr_default_nvram on a dummy SCSI host. A 1-byte read as UID 1000
-triggered a 256-byte KASAN slab-out-of-bounds write in
-esas2r_nvram_get_defaults().
+A Text Request with TTT != 0xFFFFFFFF continues an earlier multi-PDU
+SendTargets response. iscsit_find_cmd_from_itt() looks the command up by
+ITT on conn->conn_cmd_list, so it returns a command that is already
+linked there. Such a continuation is only valid when it is empty. If it
+carries a "SendTargets=" payload, iscsit_process_text_cmd() runs a new
+request on the reused command and calls list_add_tail(&cmd->i_conn_node,
+&conn->conn_cmd_list) on it a second time.
 
-Build the defaults in a zero-initialized local structure and use
-memory_read_from_buffer() to return only the requested bytes at the
-requested offset.
+A Text command stays on conn_cmd_list until the initiator's ExpStatSN
+acknowledges it, so the initiator controls whether it is still listed,
+and discovery sessions accept Text Requests without authentication by
+default (iscsit_load_discovery_tpg()).
 
-An in-house LLM-based agent assisted with discovery and patch
-preparation.
+With another command after it (H -> X -> Y), re-adding X passes the
+CONFIG_LIST_HARDENED checks and leaves H->next == X, X->next == H,
+X->prev == Y. When X is later acknowledged and freed, list_del_init(X)
+also passes the checks and H->next still points to the freed command,
+so the next walk of conn_cmd_list uses freed memory. If X is the tail,
+hardened kernels warn and skip the add; others create a self-loop.
 
-Fixes: 26780d9e12ed ("[SCSI] esas2r: ATTO Technology ExpressSAS 6G SAS/SATA RAID Adapter Driver")
-Cc: stable@vger.kernel.org
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
+Reject a data-carrying continuation in iscsit_setup_text_cmd(), before
+the looked-up command is mutated, next to the existing Text rejects and
+using the same mechanism. This covers iscsi_target, isert and cxgbit,
+which all call iscsit_setup_text_cmd() before iscsit_process_text_cmd().
+
+Found by source review only; no reproducer was built. Compile-tested
+only (W=1, drivers/target/iscsi/iscsi_target.o, v7.4-rc1, no warnings);
+no iSCSI traffic was run.
+
+This issue was found and the fix written with AI assistance.
+
+Fixes: e4f4e8016e68 ("iscsi/iser-target: Support multi-sequence sendtargets text response")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- drivers/scsi/esas2r/esas2r_main.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Notes for reviewers (not for the commit):
+- Found by source review with AI assistance; not reproduced, compile-tested only.
+- The looked-up command for a TTT != 0xFFFFFFFF continuation may still be
+  in flight on the TX thread and may even be a non-Text command (the ITT
+  lookup has no type check). This patch rejects before iscsit_setup_text_cmd()
+  mutates it, via the existing iscsit_reject_cmd() path already used for the
+  other Text rejects. The broader question of whether that reject path is
+  itself safe on an in-flight or non-Text command is pre-existing and not
+  addressed here; happy to follow up if you want it handled.
 
-diff --git a/drivers/scsi/esas2r/esas2r_main.c b/drivers/scsi/esas2r/esas2r_main.c
-index ada278c24c51..ad5de07d1e14 100644
---- a/drivers/scsi/esas2r/esas2r_main.c
-+++ b/drivers/scsi/esas2r/esas2r_main.c
-@@ -41,6 +41,8 @@
-  * USA.
-  */
+Changes in v3:
+- v2 rejected the continuation in iscsit_process_text_cmd(), AFTER
+  iscsit_setup_text_cmd() had already mutated the looked-up command and
+  freed its text_in_ptr, then repurposed that command through
+  iscsit_reject_cmd(). As the Sashiko review of v2 noted, that is unsafe:
+  the command may be in flight, iscsit_add_reject_from_cmd() overwrites
+  cmd->buf_ptr without freeing the prior buffer, and it drops a
+  target_put_sess_cmd() reference if the ITT matched a SCSI/TMR command.
+- v3 rejects in iscsit_setup_text_cmd() before any mutation, so the
+  looked-up command is left untouched. The list_add_tail() guard from v1
+  is no longer needed and is dropped.
+- v1: https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v1-1-dff966a10cf0@jamessawyer.co.uk
+- v2: https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v2-1-36ebee74657d@jamessawyer.co.uk
+---
+ drivers/target/iscsi/iscsi_target.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 124ff269b8e7..d33b563ee83e 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -2172,6 +2172,20 @@ iscsit_setup_text_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 					(unsigned char *)hdr);
+ 	}
  
-+#include <linux/string.h>
++	/*
++	 * A Text Request with TTT != 0xFFFFFFFF continues an earlier
++	 * SendTargets response and reuses the command found by ITT, which is
++	 * still linked on conn_cmd_list. Such a continuation must be empty.
++	 * Reject one that carries data here, before the looked-up command is
++	 * mutated, rather than process a new request on it.
++	 */
++	if (hdr->ttt != cpu_to_be32(0xFFFFFFFF) && payload_length) {
++		pr_err("Text data on a continuation request is not supported, TTT: 0x%08x\n",
++		       be32_to_cpu(hdr->ttt));
++		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR,
++					 (unsigned char *)hdr);
++	}
 +
- #include "esas2r.h"
- 
- MODULE_DESCRIPTION(ESAS2R_DRVR_NAME ": " ESAS2R_LONGNAME " driver");
-@@ -162,10 +164,11 @@ static ssize_t read_default_nvram(struct file *file, struct kobject *kobj,
- 				  char *buf, loff_t off, size_t count)
- {
- 	struct esas2r_adapter *a = esas2r_adapter_from_kobj(kobj);
-+	struct esas2r_sas_nvram nvram = {};
- 
--	esas2r_nvram_get_defaults(a, (struct esas2r_sas_nvram *)buf);
-+	esas2r_nvram_get_defaults(a, &nvram);
- 
--	return sizeof(struct esas2r_sas_nvram);
-+	return memory_read_from_buffer(buf, count, &off, &nvram, sizeof(nvram));
- }
- 
- static ssize_t read_hw(struct file *file, struct kobject *kobj,
--- 
-2.43.0
+ 	pr_debug("Got Text Request: ITT: 0x%08x, CmdSN: 0x%08x,"
+ 		" ExpStatSN: 0x%08x, Length: %u\n", hdr->itt, hdr->cmdsn,
+ 		hdr->exp_statsn, payload_length);
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261203-iscsi-text-double-listadd-2030d9087986
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
 
