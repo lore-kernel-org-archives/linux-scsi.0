@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414201;
-	b=YGaP3yXUvc/sVt/nZSHAfxX54w3/AbvgYrVsLb4ady3DK6NhKkOO/Io+J6uKj3AuzASa
-	 LndjaqO3d7BvB42PKR8sB0OHQXq0efZpkJ3HVdci2mxqnsLhXE3M13L/7ZvfRJFSdg3UY
-	 qEOjYRMtFBADgA8wwteAk6naQ3c066mazw/K6VSeX0om3YCHlEqU+BQgAUJ7BpkpKetN/
-	 KaX81GqhJFvMTGsatZuIW9eoRrbMhbRonTm8b32q9o4WGULjaOorN1Qom+gkjB6SKXu4T
-	 Av0aQ2JkMVUVZfN8tspbb3mJlbhATL8zhsa4vKJOvkqWr5WCamRPP7dV673y36PJWvA==
+	t=1796427497;
+	b=Y0813XcWjQEpnPH/KuS1oxtd0CO8FtLOmUKMQxdMyYudl2NaPZSKySC5lRyTh564Z6Cp
+	 3UilU6FTrKbcO2QGbtd8gviDm5mw77iYXHd+B+kaB2O+fHM6rTgFLdRVqlpVttwfTNGO9
+	 Z9wAV7WGjisRnkfEJdoYezWW7SNE5BgAQfKJ0gaYMdRlQUNRdT+OW+W8unkoVk7tvpCdU
+	 Q/i9J0dd34P6zNpnnQeBDY++mojIiN0t0uzdNHloDEA54XgZkzarJsYXyWxsrxrV46E7U
+	 TBEQG8agBiivcELLP+JsChvwfDKW3mdXEfTYdO5Wv031dzYrgJz8s7hlCrrzGjKZqYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414201;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=P0ufok2XSR0/XKm6BtO+3IIFaouI7G9bXeaE9WqGj1E=;
-	b=4QZ52Ps4004Z608yCt1dRf1lcGowHZ6Jq5wpBaJI2MfJx0E45YMfCwFLr/z4eeiApRP8
-	 t8nnYffbSYJ1Xfbdpo2YcguzScOHUJ2MOITnVc3DKh5i4bnspxPKt1+HS4a5yWGSMa3Xo
-	 Bps+yrXXSnWZRnPw7kgyfHXcZ0E/A3e2PF0BvWzdw/LT0Cj8FUwvRfwZioImSKvuayo7U
-	 6a2w+tk5S1uRxlxkBglLhkIMIrHzrf9xBPXXrQK4pzNrCos1LnY7efF1W8TVXDJe8qJwz
-	 ifO7AJJioVNcbVL/ErRj36f5psGmy5rFMgv+KXzn37IPdR9F/ZvOnVYczcT9pG2QWHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427497;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:X-QQ-mid;
+	bh=EbNP14hksKIgWMvAcqCtXDxNXomCmzNQRnQ4zsPNLkc=;
+	b=OFoxP1tO3LCjGqUrSYmuRxg+Urf4dc4yVmc5jFUZW4k64nknQ39zKz9Xc6pUsDJQQqf7
+	 9Ng4JHjzjt/HkDlKNcbmSPHc9OfyuHRISn5oG6mgd0bskNtWF7o2Uo6lve0BFkOUINf3K
+	 GIFuX1ZrP724AvNmJ5C9fe6DiHvMKivUX+SNc1mEqhTtCU51teiyVJTnF/o1GX93vvzfl
+	 P/aQxES283Sa0JZ6lpC42digrB1scSwMDUm1keDlZ1iVgTajG5Lol81+FSZIKH9A3rGO2
+	 YtkL/NjNrm6WYcMMbfDwa44icU07OClSV06BW7SOioAQhnrnilb5KTWxkVGv7O1WL+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT2qA5Cc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=KQSIdIxx;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8F3606A322;
-	Fri,  4 Dec 2026 19:56:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC16606A6BE
+	for <linux-scsi@vger.kernel.org>; Fri,  4 Dec 2026 23:38:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EC16606A6BE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT2qA5Cc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD911F0093B;
-	Fri,  4 Dec 2026 19:56:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414201;
-	bh=P0ufok2XSR0/XKm6BtO+3IIFaouI7G9bXeaE9WqGj1E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LT2qA5Ccz9DdwstYlKmq1e8HnQ1tgL+Z9Ny/gKYmszwKxa3zdgcoslmMfLJZvUklP
-	 rLpqxjdgCPBLkJUqj3TNI+5d8y3J7IGACWJzZ7lWTZE8wErEc1XGEteWimEqFMTA7W
-	 XWAWfS57hSwQwwEPTvc4FomiBdMlIL+zhE6FJ8mSh2vD6LS/sOgVa5McyNevW3/Emy
-	 CmoOFvqL4UDAlZChcziwXlc2lJDtyEcT6U2P7iU/U78EP50Abe/IqZinV3qC/bY8wz
-	 UH9HJqi8T2WwM8N9LxdfVsc5Z9KPI6ufbHNCr8hAke8S+hl48nAwRD3RDxyAkkn360
-	 b2/Dg8tm7W11w==
-Message-ID: <sashiko-outbox-250578@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 scsi-fixes 3/3] scsi: target: iscsi: Bound Status
- SNACKs to unacknowledged StatSNs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261204184320.71059-4-bugs@stellman-greene.com>
-References: <20261204184320.71059-1-bugs@stellman-greene.com>
- <20261204184320.71059-4-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 19:56:40 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=KQSIdIxx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796427490;
+	bh=EbNP14hksKIgWMvAcqCtXDxNXomCmzNQRnQ4zsPNLkc=;
+	h=From:To:Subject:Date;
+	b=KQSIdIxx4gJR62O/rUdUEfJEs0g+5c6aj+5/Bb8slCDsfSRn1hLzlQdwwtmb6rxx7
+	 vDURj8PgqE0khs9BwcQ/vtT3eRy0QwP0y1+dP+uC3a2WZzCMAEddp9OLbUFCRE3YkP
+	 Yz2pmqwvdeQadBL0yD6vayBQ+pRi8cb5d794nSuE=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-XMAILINFO: N+emlvm0gk1XPr+zpLkTHAb0lk1DJAZ1d+bcb770o8lxPUSBl1uh7U0zjCkfql
+	 MMIl3uebXG3TIFzZGX0dNPIoW1f+hpu3QDKFFoCGGmRqnDzLhLzAxASOrblHhKDMYPwbKI7MupeEg
+	 GfZOdGRXhWcrEd1otYoVUgsyQAy63IWWB3Q76+vOVkIBBswOtcGoawrEC8hsInIofClNVjniQUWaC
+	 XJKe8tclcCdlX++0Y5znL5zlOTk8kkfKliIThQcQZOE8VFleqHuetXLiO09Jol04aPhTzhvcO1Xvn
+	 mMN5WwEzqB0jWtnLCZe37pg9aF8u6zFp7p7odjSge5uECIRebbaOkoHVPTtrXI3KC5EHajAy/MvBn
+	 7qUb6eN1doXeONAtmRh08lwVLGelbRwOjn9LRBJjWZSocGE7G0qBGwA+yj9HSUYfqYZH0fq7SUvVE
+	 m+33tSIKToQT9CHSgBjtaotPRA4pQlMDft1Fo0Feb7aNocAF1GNvTCAugpkVwvEAWO+VqI/zwYDQf
+	 c0v4waDdjnpAWVDyZjaQS1WjhhId+dlVlumtDKLc3WNx4xkIz2rFbU6dwEwTHTkPE/0G8YPX0Ldrh
+	 FXG5rn/x7pUlZILxWXrXO7XWRJe9ZGSr5KvzRqLDfqfB+gh5XpRaRxWi+Bwh5MYXuAvjvzelUROTu
+	 7pybV7qmoXfOXJqxLviW++FHM5TuLoixp8tMbFrdH5h2My1PKRYFD72kYq0lkJibnuoS3C7MS7rbx
+	 eoD8aP3noJDm6/CzM4Ex9VQYTpObXPjgjysUIy7V7NUcWaVRlUBDS4eNCfATlYr/zioUsxQn6cNZW
+	 tRtAcgcVexuVYzjceOC01RMIqzFWz6hY70PLOOqASGFVch0sQKjd5PX1TnJqcQojaL9a159q7memk
+	 9ZjLK2ANR4vfLPkNPaQuQOZq38h6fPoyGoshXAw8lEbVZH/yn/WgGSee+7Nxb9xTrloQMfb57AjId
+	 lc1DD5zLHkK0tu/ikW2TarkrhgAidONSguKL0fYmhtGnmmM8T01pv47W1BfQK8McFus/NBfv7N6fb
+	 8Usf6NAm9eiu3FVGtB3ygRSmMdkBybtT42bPk611jM8uqGdc=
+From: "=?utf-8?B?Sm9ybg==?=" <x83669755@foxmail.com>
+To: "=?utf-8?B?bGludXgtc2NzaQ==?=" <linux-scsi@vger.kernel.org>
+Subject: 5.10 SMR disk: REPORT ZONES fails, capacity drops to 0 then recovers, two sd_print_capacity prints from same error handling thread
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,223 +66,52 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Sat, 5 Dec 2026 07:38:09 +0800
+X-Priority: 3
+Message-ID: <tencent_5CD9DDF9734B491DE5A802C8D5B9960A220A@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+X-QQ-mid: xmseua11-0t1796427489tb6gcjxsz
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] scsi: target: iscsi: Status SNACK count unbounded via reused
-  Text cmds
-- [Medium] scsi: target: iscsi: premature loop break in
-  iscsit_handle_status_snack()
-- [Medium] scsi: target: iscsi: iscsit_handle_status_snack() skips
-  in-flight status
-- [Medium] scsi: target: iscsi: iscsit_handle_status_snack() rejects
-  BegRun =3D=3D stat_sn
-- [Low] scsi: target: iscsi: missing WRITE_ONCE() on TX conn->stat_sn
-  increments
---
+U3ViamVjdDogNS4xMCBTTVIgZGlzazogUkVQT1JUIFpPTkVTIGZhaWxzLCBjYXBhY2l0eSBk
+cm9wcyB0byAwIHRoZW4gcmVjb3ZlcnMsIHR3byBzZF9wcmludF9jYXBhY2l0eSBwcmludHMg
+ZnJvbSBzYW1lIGVycm9yIGhhbmRsaW5nIHRocmVhZAoKVG86IGxpbnV4LXNjc2lAdmdlci5r
+ZXJuZWwub3JnCkNjOiBEYW1pZW4gTGUgTW9hbCA8ZGFtaWVuLmxlbW9hbEBvcGVuc291cmNl
+LndkYy5jb20+CgpIaSwKCkknbSBkZWJ1Z2dpbmcgYW4gU01SIGRpc2sgaXNzdWUgb24gNS4x
+MC55IGFuZCBuZWVkIGhlbHAgY29uZmlybWluZyB3aGF0IHRyaWdnZXJzIGEgc2Vjb25kIGBz
+ZF9yZXZhbGlkYXRlX2Rpc2soKWAgZXhlY3V0aW9uLiBObyBkZXYgYm9hcmQgYXZhaWxhYmxl
+IG5vdywgc28gSSBjYW4ndCBjYXB0dXJlIGEgc3RhY2sgdHJhY2UuCgpTZXR1cAotIFN0YW5k
+YXJkIEFIQ0kgY29udHJvbGxlciwgaG9zdC1tYW5hZ2VkIFNNUiBkaXNrICg1MTItYnl0ZSBs
+b2dpY2FsIC8gNDA5Ni1ieXRlIHBoeXNpY2FsIGJsb2NrcykKLSBLZXJuZWwgNS4xMC55CgpP
+YnNlcnZlZAoxLiBgUkVQT1JUIFpPTkVTIHN0YXJ0IGxiYSAwYCBmYWlscy4KMi4gYGJsa19y
+ZXZhbGlkYXRlX2Rpc2tfem9uZXMoKWAgZmFpbHMgaW4gYHNkX3piY19yZXZhbGlkYXRlX3pv
+bmVzKClgLCB3aGljaCBzZXRzIGBzZGtwLT5jYXBhY2l0eSA9IDBgLgozLiBgc2RfcHJpbnRf
+Y2FwYWNpdHkoKWAgcHJpbnRzIHR3aWNlIGZyb20gdGhlIHNhbWUga2VybmVsIHRocmVhZDoK
+wqAgwqAtIGZpcnN0IHByaW50IHNob3dzIGNhcGFjaXR5IGRyb3BwaW5nIHRvIDAsCsKgIMKg
+LSBzZWNvbmQgcHJpbnQgc2hvd3MgY2FwYWNpdHkgcmVjb3ZlcmluZyB0byBub3JtYWwgYW5k
+IGluY2x1ZGVzIGA0MDk2LWJ5dGUgcGh5c2ljYWwgYmxvY2tzYC4KwqAgwqBCbG9jayBsYXll
+ciBhbHNvIGxvZ3MgYGRldGVjdGVkIGNhcGFjaXR5IGNoYW5nZSBmcm9tIDxub3JtYWw+IHRv
+IDBgIHRoZW4gYGZyb20gMCB0byA8bm9ybWFsPmAuCjQuIEFub3RoZXIgdGhyZWFkIGxvZ3Mg
+YGFjY2VzcyBiZXlvbmQgZW5kIG9mIGRldmljZWAgd2hpbGUgY2FwYWNpdHkgd2FzIDAuCjUu
+IEkgYmVsaWV2ZSBgc2NzaV9lcnJvcl9oYW5kbGVyYCB3YXMgd29rZW4gb25seSBvbmNlLgoK
+Q29uZmlybWVkIGZyb20gc291cmNlCi0gYHNjc2lfZXJyb3JfaGFuZGxlcmAgLyBgc2NzaV9y
+ZXN0YXJ0X29wZXJhdGlvbnMoKWAgZG9uJ3QgY2FsbCBgc2RfcmV2YWxpZGF0ZV9kaXNrKClg
+OyBuZWl0aGVyIGRvZXMgYHNkX2VoX2FjdGlvbigpYC4KLSBgYTNkOGEyNTczNjg3YCBwdXRz
+IGBzZF96YmNfcmV2YWxpZGF0ZV96b25lcygpYCBhdCB0aGUgZW5kIG9mIGBzZF9yZXZhbGlk
+YXRlX2Rpc2soKWAgc28gYSBzZWNvbmQgcnVuIGdpdmVzIHpvbmVzIHJldmFsaWRhdGlvbiBh
+bm90aGVyIGNoYW5jZSwgYnV0IGRvZXNuJ3Qgc3BlY2lmeSB3aGF0IHRyaWdnZXJzIHRoYXQg
+c2Vjb25kIHJ1bi4KLSBLbm93biBjYWxsZXJzOiBgc2RfcHJvYmVfYXN5bmNgLCBgc2Rfb3Bl
+bmAgKHZpYSBgc2RfbmVlZF9yZXZhbGlkYXRlYCksIGBzZF9yZXNjYW5gLCBgQkxLUlJQQVJU
+YC4gTm9uZSBvYnZpb3VzbHkgbWF0Y2hlcyAiZGV2aWNlIGFscmVhZHkgb3Blbiwgd3JpdGUg
+ZXJyb3IgaW4gRUggdGhyZWFkIGNvbnRleHQiLgoKUXVlc3Rpb24KV2hhdCBpcyB0aGUgZXhw
+ZWN0ZWQgdHJpZ2dlciBmb3IgdGhlIHNlY29uZCBgc2RfcmV2YWxpZGF0ZV9kaXNrKClgIGhl
+cmU/IElzIGl0IGZyb20gYHNjc2lfZWhfZmx1c2hfZG9uZV9xKClgIHJlcXVldWUsIGEgYmxv
+Y2stbGF5ZXIgcmV2YWxpZGF0ZSBvbiBjYXBhY2l0eSBjaGFuZ2UsIGEgdWRldiByZXNjYW4g
+YWZ0ZXIgYEtPQkpfQ0hBTkdFYCwgb3IgZWxzZXdoZXJlPyBBbnkgcG9pbnRlciB0byB0aGUg
+ZXhhY3QgY2FsbGVyIHdvdWxkIGhlbHAuCgpUaGFua3MsCkpvcm4=
 
-commit b28038ae70262f93815219794ab32a2dc9108ee1
-Author: Andrew Stellman <astellman@stellman-greene.com>
-
-scsi: target: iscsi: Bound Status SNACKs to unacknowledged StatSNs
-
-This commit initializes conn->exp_statsn at login completion, validates
-ExpStatSN updates against the sent StatSN window, bounds Status SNACK
-ranges to unacknowledged StatSNs, and holds conn->cmd_lock while
-requeueing sent statuses for recovery.
-
-> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
-scsi_target.c
-> index 2b4956f46c132..5e46c6e2dc2dd 100644
-> --- a/drivers/target/iscsi/iscsi_target.c
-> +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -951,6 +951,9 @@ static void iscsit_ack_from_expstatsn(struct iscsit_c=
-onn *conn, u32 exp_statsn)
->  	LIST_HEAD(ack_list);
->  	struct iscsit_cmd *cmd, *cmd_p;
-> =20
-> +	if (iscsi_sna_lt(exp_statsn, conn->exp_statsn) ||
-> +	    iscsi_sna_gt(exp_statsn, READ_ONCE(conn->stat_sn)))
-> +		return;
->  	conn->exp_statsn =3D exp_statsn;
-
-[Severity: Low]
-Should the TX-side increments of conn->stat_sn also use WRITE_ONCE()?
-
-This patch adds lockless READ_ONCE(conn->stat_sn) on the RX thread here
-and in iscsit_handle_status_snack(), while the concurrent TX-thread
-increments in iscsit_build_rsp_pdu() (and the other response builders in
-iscsi_target.c and cxgbit_tx_datain_iso()) still do plain conn->stat_sn++.
-That leaves a KCSAN data race on the RX/TX hot path.
-
-[ ... ]
-
-> diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
-csi/iscsi_target_erl1.c
-> index 5d59f409b2256..b4502bdafa0df 100644
-> --- a/drivers/target/iscsi/iscsi_target_erl1.c
-> +++ b/drivers/target/iscsi/iscsi_target_erl1.c
-> @@ -468,28 +468,32 @@ int iscsit_handle_recovery_datain_or_r2t(
->  /* #warning FIXME: Status SNACK needs to be dependent on OPCODE!!! */
->  int iscsit_handle_status_snack(
->  	struct iscsit_conn *conn,
-> +	unsigned char *buf,
->  	itt_t init_task_tag,
->  	u32 targ_xfer_tag,
->  	u32 begrun,
->  	u32 runlength)
->  {
->  	struct iscsit_cmd *cmd =3D NULL;
-> -	u32 last_statsn;
-> -	int found_cmd;
-> -
-> -	if (!begrun) {
-> -		begrun =3D conn->exp_statsn;
-> -	} else if (conn->exp_statsn > begrun) {
-> -		pr_err("Got Status SNACK Begrun: 0x%08x, RunLength:"
-> -			" 0x%08x but already got ExpStatSN: 0x%08x on CID:"
-> -			" %hu.\n", begrun, runlength, conn->exp_statsn,
-> -			conn->cid);
-> -		return 0;
-> +	u32 next_statsn =3D READ_ONCE(conn->stat_sn);
-> +	u32 exp_statsn =3D READ_ONCE(conn->exp_statsn);
-> +	u32 sent, offset, count;
-> +	int found_cmd, ret;
-> +
-> +	if (!begrun && !runlength) {
-> +		if (exp_statsn =3D=3D next_statsn)
-> +			return 0;
-> +		begrun =3D exp_statsn;
->  	}
-> +	sent =3D next_statsn - exp_statsn;
-> +	offset =3D begrun - exp_statsn;
-> +	if (offset >=3D sent || (runlength && runlength > sent - offset))
-> +		return iscsit_add_reject(conn,
-> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
-
-[Severity: Medium]
-Can offset >=3D sent reject a valid Status SNACK when begrun equals
-next_statsn and runlength is 0?
-
-Because conn->stat_sn is randomly seeded, an initiator sending an
-explicit BegRun =3D ExpStatSN (equal to conn->stat_sn) with RunLength =3D 0
-when no unacknowledged statuses exist skips the !begrun && !runlength
-branch and hits offset =3D=3D sent.  iscsit_add_reject() then returns -1 and
-iscsit_get_rx_pdu() tears down the connection instead of returning 0 with
-nothing to resend.
-
-Changing offset >=3D sent to offset > sent allows offset =3D=3D sent with
-runlength =3D=3D 0 to produce count =3D=3D 0 (while still rejecting nonzero
-runlength) and removes the need for the exp_statsn =3D=3D next_statsn check.
-
-> -	last_statsn =3D (!runlength) ? conn->stat_sn : (begrun + runlength);
-> +	count =3D runlength ? runlength : sent - offset;
-> =20
-> -	while (begrun < last_statsn) {
-> +	while (count--) {
-
-[Severity: High]
-Can a remote initiator still make count arbitrarily large by reusing a
-Text command?
-
-In iscsi_target_rx_opcode(), an immediate empty ISCSI_OP_TEXT PDU with
-ttt !=3D 0xFFFFFFFF reuses an existing iscsit_cmd on conn->conn_cmd_list
-without consuming a session tag, and iscsit_build_text_rsp() increments
-conn->stat_sn++ on each response while overwriting cmd->stat_sn.  With
-ExpStatSN held fixed, next_statsn - exp_statsn can grow well past the
-command depth.
-
-A single 48-byte Status SNACK with BegRun =3D 0 and RunLength =3D 0 then ru=
-ns
-count iterations scanning conn->conn_cmd_list under
-spin_lock_bh(&conn->cmd_lock) with no cond_resched() and prints an
-unratelimited pr_err() for every missing StatSN, repeatable on each
-subsequent SNACK to starve CPU and flood the kernel log.  Scanning
-conn->conn_cmd_list once for StatSNs in [begrun, begrun + count) (or
-capping count and ratelimiting pr_err()) would avoid this.
-
-Separately, the new iscsi_sna_gt() check in iscsit_ack_from_expstatsn()
-also wraps and drops valid ExpStatSN updates if conn->stat_sn advances
-more than 2^31 + 1 ahead of conn->exp_statsn.
-
->  		found_cmd =3D 0;
-> =20
->  		spin_lock_bh(&conn->cmd_lock);
-> @@ -499,9 +503,9 @@ int iscsit_handle_status_snack(
->  				break;
->  			}
->  		}
-> -		spin_unlock_bh(&conn->cmd_lock);
-> =20
->  		if (!found_cmd) {
-> +			spin_unlock_bh(&conn->cmd_lock);
->  			pr_err("Unable to find StatSN: 0x%08x for"
->  				" a Status SNACK, assuming this was a"
->  				" protactic SNACK for an untransmitted"
-> @@ -510,20 +514,22 @@ int iscsit_handle_status_snack(
->  			continue;
->  		}
-> =20
-> -		spin_lock_bh(&cmd->istate_lock);
-> -		if (cmd->i_state =3D=3D ISTATE_SEND_DATAIN) {
-> -			spin_unlock_bh(&cmd->istate_lock);
-> -			pr_err("Ignoring Status SNACK for BegRun:"
-> -				" 0x%08x, RunLength: 0x%08x, assuming this was"
-> -				" a protactic SNACK for an untransmitted"
-> -				" StatSN\n", begrun, runlength);
-> +		spin_lock(&cmd->istate_lock);
-> +		if (cmd->i_state !=3D ISTATE_SENT_STATUS) {
-> +			spin_unlock(&cmd->istate_lock);
-> +			spin_unlock_bh(&conn->cmd_lock);
->  			begrun++;
->  			continue;
->  		}
-
-[Severity: Medium]
-Can breaking out of the conn->conn_cmd_list scan before checking
-cmd->i_state skip a valid StatSN?
-
-An earlier in-flight command allocated by iscsit_allocate_cmd() has
-cmd->stat_sn =3D=3D 0 until status transmission, and an unsolicited NOP-In
-keepalive in ISTATE_SENT_NOPIN_WANT_RESPONSE copies conn->stat_sn in
-iscsit_build_nopin_rsp() without incrementing it.  In either case the
-loop breaks on the non-ISTATE_SENT_STATUS entry, skips begrun, and
-silently fails to retransmit the later command's status, stalling
-initiator error recovery.
-
-Reading cmd->stat_sn before taking cmd->istate_lock also races with
-concurrent TX-thread assignment of cmd->stat_sn.  Acquiring
-cmd->istate_lock inside the list_for_each_entry() loop and matching
-cmd->i_state =3D=3D ISTATE_SENT_STATUS && cmd->stat_sn =3D=3D begrun (as
-iscsit_ack_from_expstatsn() does) avoids both problems.
-
-[Severity: Medium]
-Can checking cmd->i_state !=3D ISTATE_SENT_STATUS silently drop a Status
-SNACK for an already-transmitted status PDU?
-
-The TX thread advances conn->stat_sn and transmits the status PDU before
-updating cmd->i_state to ISTATE_SENT_STATUS:
-
-TX thread                         RX thread
-iscsit_response_queue()
-  iscsit_send_response()
-    iscsit_build_rsp_pdu()
-      cmd->stat_sn =3D conn->stat_sn++
-    iscsit_xmit_pdu()
-                                  iscsit_handle_status_snack()
-                                    next_statsn =3D READ_ONCE(conn->stat_sn)
-                                    ...
-                                    cmd->i_state !=3D ISTATE_SENT_STATUS
-                                      <-- skips status, returns 0
-  spin_lock_bh(&cmd->istate_lock)
-  cmd->i_state =3D ISTATE_SENT_STATUS
-  spin_unlock_bh(&cmd->istate_lock)
-
-If the initiator sees a digest error on that PDU and its Status SNACK
-arrives in this window, iscsit_handle_status_snack() accepts the range
-but skips cmd while it is still in ISTATE_SEND_STATUS.  The SNACK is then
-lost and recovery stalls until a command timeout or connection recovery.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204184320.7105=
-9-1-bugs@stellman-greene.com?part=3D3
