@@ -1,74 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384578;
-	b=2gCn/hWSJKTNT4WNB2I4vLcJY2hjQNYhwDWos19JP30Z0BpjipWv4cYm+ERixGc6KuTP
-	 h9Q/UUoj1rGmZUPuACLBjMcyo+zn49gKY0ZA4uUcO9Wyfg6cqNauLT3h9obLB8giutLNO
-	 lSF3olyi02l3VQy/IKBnbEjnC71P9Nx4TWOze+TQx89O72T3FkcyrDfdP+VmKS9KuK+kY
-	 YOYwTp5N/BC2Zl6AgD90wolhQfXI7V8MwWzVyifyqVWPb9Bn7qGioUnShs2ssVJTILy1d
-	 tcyEc/ZW9sN+CQ+vjR/e6lJVmOyBmZ4U7z3B53TibnTwShae+sg/B+dkKzKnorqH1SQ==
+	t=1796393862;
+	b=o2cCDoFPGB2bWH+NOw9pZ2LPoDiuBan7fUtIvIsW0ZGMXwwWVxU3fiWUo2LtRqJbbJul
+	 2qakfhnfh86Esw9v6zVs4Th5SsYQUDk0oMbL0n9PAEwRXtt9BYYkBzNWvnC/qiqVso4gl
+	 4Vs1LJj1UOCEAl2MaWjvvK9dy+t6fLHSpWW5hdTEgMEQM0bBYfpD8V7rhHZMqyLyfGBVQ
+	 1vnhrct4X1ikhJ2CBl8qvV8+ROR5IWLAIX/esF0AxmXMXOAmWTThnK2R+owxkJ1Bkaok+
+	 /2s8WcjmUVT6gYNJSpyka3iuiFo4q68Z6t0KD/gSLjPkSQ8jLh4pHAu/BlyB5r/MiwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=jeZ924F9/iowkDH3NRqPyyCqcpCGmndIFT6KCEMhLI8=;
-	b=Pf4FNNee2CGIMxQ9dj7QTWz1rIRg6zC7VfYQIuh8vPbhf39VCSOUTMh/25bIiMgy5nV1
-	 42Icupe6+48MqQfBWKQMSVYLkxUaJHj54OkrRfh1gPFDFkPTP7b5E2W9lQwwlU6vvPOmX
-	 GzELgS6uWfgPuQmFmCehy/UF2HC3pRbMO5RfhmcN0EgZbgcbo94THoT5ErmakacvbmWDV
-	 y5ecXHSSYHb4FGohy+FoewXB1EthmP/O6HTpV4Q+vkkgJBLGFLPtCsp8Rnf5+jWKvgYKJ
-	 dnqbQ555QJcfbsFc9xl/yOTX6Vbzd7v+/t/hSHJoP75BcrkkdDGNsI30HeVbE0i/sKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393862;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
+	b=k+aguI/7/q0EtiJ4K5StI+NiGVU1GGa9fODrra5oPtrDhUG2ke3xHqLqaHGZ386jq/ne
+	 JJFBb6utAU95DhRHXzJuEAp14HaN3ZaSsm/n5RH63k7pfzfV8gCylujeuZbdXKKKBlL0p
+	 Ox+emK4N1dgHvTdaX3NEmQU0VAsJeGPV6IuuPLdzgLwslG9+Wdo4AFmimHx+9V/6+dwut
+	 817CD/aEPyv2UNmyghlJOeN4o+TTVkhUVPUa9/113xA0hcdyMWbJNXo7RcdmhenyEiRyG
+	 PkJmiiVGvgh5rwTg+54vHNcDz3mvTK/GcVA6uNCedVcdEIYpuxgCAL9Ri+r0oEPnGrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k1wtPFqi;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WE9pVyBg;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="TbNe2/zt";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE9B606A68B
-	for <linux-scsi@vger.kernel.org>; Fri,  4 Dec 2026 11:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE9B606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDE0606A322
+	for <linux-scsi@vger.kernel.org>; Fri,  4 Dec 2026 14:17:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EDE0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k1wtPFqi
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so527574a12.1
-        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 03:42:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WE9pVyBg;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TbNe2/zt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796393861;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
+	b=WE9pVyBgJtO+ciYE+lwtxPNhbTHj8y1cQU4GarfktJ7WPQSENKx3ovb7ylP20JGx539a7N
+	vLkxyaUfXoHc3qGqsoMhxDAsSgFaZpoNjy7238La4twXLbVqGOYePb6kgqdTSZ6hD1itC/
+	aMap2hMe3bShxF6qa3u64cFJzHVVTh0=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-126-Uaow4iNhNxSL3NHNgXgUog-1; Fri, 4 Dec 2026 14:17:38 +0000
+X-MC-Unique: Uaow4iNhNxSL3NHNgXgUog-1
+X-Mimecast-MFC-AGG-ID: Uaow4iNhNxSL3NHNgXgUog_1796393857
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb67b2c00cso13160925e9.1
+        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 06:17:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796384577; x=1796989377; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jeZ924F9/iowkDH3NRqPyyCqcpCGmndIFT6KCEMhLI8=;
-        b=k1wtPFqiKiSQEKgk4Aj5vY9DOqXw2QqEm2Lg/nzR17OLlEkG6gajVzFMQnLr/zY9QD
-         g/FrT8aDQfhIOkpfb2pnxe6zc5Sz7kLctPUzvKxqe4d4mYS/RNXouWo5uMIvENJE9TQ3
-         87mzLy6LB28Udkwzs9oDBmAHoaauiER1Tm3RlsXSay6DxGYj1xM93xoV/+kadKByoKjK
-         kHtK0+9ahg37zZoRXjAiYZ8vKLnHybcSfV2A0227sn7rb6wQB/2QKugLCGY0pyuhlL4P
-         0BeWy+DDEf/W4xQ74ZeAF4N3WJqDT3Kg1T+OH4pBfTURidFXu+3/zGdTE5gE/ZVEZJUP
-         DAtg==
+        d=redhat.com; s=google; t=1796393857; x=1796998657; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
+        b=TbNe2/ztFbPQpVURj+SL6K6p/H69GGEw5vFD3I2dd5A1VT19apM7Be3LU0IYGOcCg7
+         vle7h5DtY39Dn8igtdRgoo78qcEeqoUWM+voeJJJGVMKLgv4/vEijjZ5wdbsyLWLZomS
+         55VQv7P50xq8ol5FL6gG1Bwl2JBhxW6YjWFI8LRs2n3l8ckp8wJ5824ysTFJwVimnNsk
+         pDEatKEr1n4dGPqYLRGr63lTYFt9wElPbJKj5+VM+2cJgxDkCPwA/VknrFJDMaHlIGSr
+         8kM+Nk0MkNmebZbTsczSTH3TBJV8R2Ggo45XIzQOk7EP3M2ShLkXM5eXeox4ZtuFUdeQ
+         wCfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796384577; x=1796989377;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796393857; x=1796998657;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jeZ924F9/iowkDH3NRqPyyCqcpCGmndIFT6KCEMhLI8=;
-        b=nzr7bIGAg8V5czWYjq51ZpN7ySHqLCNM6hKOqg7q4SP162UCNIM30C3sh/E2O/JM4j
-         gwJqTdcsk9BiAVEfg8yvs7wGOJW3epNlFXRPBmwXV17ePrfzVn00H4tuoHkKe7x4070G
-         dseNEWTZinaSXnFW+ZujUAyPD6EztpVvevCYrpoNM071/29TFnKqFjnp+K87EaB2z3SJ
-         +zkye2QfydPYB/7XF52JlaXJHTQGU9zoY2KMJqvUEGfYsOv+ml4Sge+gE92g2BMz3qpX
-         kTdgQDuRtwdJg+RVsITmMCuR1LNxDjy+jRFvoxdxV6aTu70Cg9L8jlH4J6oIWkrQbLEJ
-         nLzw==
-X-Gm-Message-State: AB4q+uGfpQqPoGecZzYQsPUHi0QM+fsNwjWeNo9PFj/IVu7g72BTJBYA
-	kXO1q2k+Yb1xsrnDnMfyRV0aBalVOhKLGq0pYnDBdjsLEfkPRf8H1EWfn5RwuiI4gd4USCSnbzA
-	pKcn1yBI/sQWqly5aoIqAoBF+XgFwdDVLAEEa5ntQoizGcnZE/rpL/ivtOT7jfEQ1+8UztcoY3C
-	uzSJbD9SM0RcnKsIqvvUEV/T9B5Q+OGAnOAnLY8iewWILDtOEO4miv
-X-Received: from pgbx21-n1.prod.google.com ([2002:a05:6a02:63d5:10b0:cde:baf2:b184])
- (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:e90:b0:3eb:b2ce:7b4f with SMTP id adf61e73a8af0-41562b1649emr1768188637.68.1796384576928;
- Fri, 04 Dec 2026 03:42:56 -0800 (PST)
-Date: Fri,  4 Dec 2026 19:42:49 +0800
-In-Reply-To: <20261204114249.2115343-1-powenkao@google.com>
+        bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
+        b=CXEVbBpRYyqIS0kWWGWO0ywyCiD94AoUTI5DyVBoKXsES1io8cfxDKl2UD+YPVE7Xg
+         UywUt83HXeJU+lOXF69w6Fyf7V3tsYD/bsFvVwUpdlppu6clGGTgvTVnzuDVXLaII/Zv
+         EJkfbwO+QI4xX10tZ+S+xg2FDGItjXWIMSC0Ss8WOq2rN8WRMVVSpvORxwDPbJdCMZF7
+         6qszUVXp+0pfCV8La+3qNiRg0hnXA4EocP+MVMvQ3bCm9EiafbRe/fBd4Q1j4wPhFZNs
+         FtXzzknu2Jp0d5fAqX+LOy7hiZt0UVNkUitP4gIUxIFC9rsboWEtkK6T3FOgUWMc7/Yp
+         E1ew==
+X-Forwarded-Encrypted: i=1; AL+hErHaBRchp3rig3Xjv0kQD2RalrSqLNcVbD0aUE4TEq8hn7dmL2b5s2EsTWEu4Q9jnb5l2Hc6WSQ0M4JK@vger.kernel.org
+X-Gm-Message-State: APuU4Z90XQalpoPAUk0IBeBKr17sSsW8AuA11MueKL6RFWgoB1IzYtjf
+	oPk/3PWjhzZtYGDzhywqTQe8GCjA+oLynY1d7IQ81V+Zq7au/cE2dK/lb0BsggMWCcuK11M6Xy+
+	EnydBzgBBv0PId9ysyO9ffBuuBZ+3cAJOXgp5yOZ+CiC99mxxRe4FBdqnjpjg2Aw=
+X-Gm-Gg: AZFdTZfRaOeYS1tcF/mrGj3ZoSHskArHv8OvPDAmPRA7vtLwJWlF18Y+ESPNHbQlR+l
+	Op0kQx8q7sd+283/RqCKLoHi3L+Bepe4O9DZMK/fJOxVqKhFoc3jLITRsUi3AG+/g+HUDGx2XJN
+	W6qA2PNbnP4kVgF+xI8H3ViPkzvQxHiBRhcmWpgKlgyWnDPRqNSHtHkwwvK+vlHGwfgwr806o82
+	HBEs/f8IlBoKmZUS6ceTQn44LjmepBOKCoFQyCWhreUknR9lkDbFcX4IgkQq4xJH3OJCjrutxSq
+	fvsiGIFCEltU3nJYV7D+EkLtoOTYziZ415iNWPI39NHxtyarqYVEFmj/dugGaS3CRY8LM51lBi9
+	7cFF8RHqfVqMaLgVDXOAe58lPh0va41rK+KoEMb3NhHyo7ACJFU6AiQVuKJNlOMTv
+X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr48778935e9.2.1796393857232;
+        Fri, 04 Dec 2026 06:17:37 -0800 (PST)
+X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr48778285e9.2.1796393856802;
+        Fri, 04 Dec 2026 06:17:36 -0800 (PST)
+Received: from trufa.redhat.corp (mx0.herbolt.com. [5.59.97.199])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm170680465e9.9.2026.12.04.06.17.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:17:36 -0800 (PST)
+From: Lukas Herbolt <lherbolt@redhat.com>
+To: martin.petersen@oracle.com
+Cc: target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	michael.christie@oracle.com
+Subject: [PATCH] scsi: target: Keep Block Limits VPD page 64 bytes without atomic writes
+Date: Fri,  4 Dec 2026 15:17:31 +0100
+Message-ID: <20261204141731.1482104-1-lherbolt@redhat.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -77,365 +113,69 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204114249.2115343-1-powenkao@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204114249.2115343-3-powenkao@google.com>
-Subject: [PATCH 2/2] scsi: ufs: core: Support multi-run FOM averaging during
- TX EQTR
-From: Po-Wen Kao <powenkao@google.com>
-To: linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
-	Brian Kao <powenkao@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
-	Stanley Jhu <stanleyjhu@google.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, 
-	Peter Wang <peter.wang@mediatek.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Brian Kao <powenkao@google.com>
+Commit 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
+changed the Block Limits VPD page (0xb0) length reported by LIO from
+0x3c (64 bytes including the 4-byte header) to 40 (44 bytes total) when
+thin provisioning is enabled and the backend does not support atomic
+writes, which is always the case for fileio.
 
-Single-shot RX FOM measurements during UFS TX EQTR can exhibit
-run-to-run jitter, causing suboptimal preset selection when nearby
-presets have similar eye margins.
+The SCSI disk driver only reads the thin provisioning fields of the
+Block Limits VPD page when the page is at least 64 bytes long (see
+sd_read_block_limits() in drivers/scsi/sd.c; this requirement dates
+back to the original "buffer[3] == 0x3c" check added in 2011).  With a
+44-byte page the MAXIMUM UNMAP LBA COUNT, MAXIMUM UNMAP BLOCK
+DESCRIPTOR COUNT, OPTIMAL UNMAP GRANULARITY and MAXIMUM WRITE SAME
+LENGTH fields are ignored by the initiator and sdkp->max_ws_blocks and
+sdkp->max_unmap_blocks remain zero.
 
-Add a txeq_meas_loops module parameter (default: 1, range: 1-100) to
-repeat per-preset TX EQTR measurements and average the results:
+As a result, for LIO fileio LUNs (and iblock LUNs whose backing device
+does not support atomic writes) the SCSI disk driver falls back to
+SD_MAX_WS16_BLOCKS and advertises a discard limit of 4 GiB - 512 bytes
+instead of the max_write_same_len-based limit of the target, so WRITE
+SAME based discards larger than max_write_same_len fail with
+TCM_INVALID_CDB_FIELD:
 
-- Accumulate raw FOM values and pre-coding votes across iterations per
-  lane, snapshotting txeq_meas_loops once per __ufshcd_tx_eqtr() call
-  so concurrent runtime updates cannot mix loop counts across presets.
-- Rank presets by accumulated fom_sum to preserve sub-LSB resolution
-  lost to integer division, while storing the averaged FOM and
-  majority-vote pre-coding bit back in RX_FOM format for
-  ufshcd_tx_eqtr_data and debugfs. Pre-coding is enabled when requested
-  in at least half of the runs.
-- Count failed RX_FOM DME reads as 0 against the fixed meas_loops
-  divisor so presets with unreliable readbacks are penalized rather
-  than promoted on fewer samples.
+  WRITE_SAME sectors: 4097 exceeds max_write_same_len: 4096
 
-At the default txeq_meas_loops=1, preset selection is unchanged.
+Discards are also silently disabled for LUNs that only advertise
+emulate_tpu, because sd_discard_mode() requires max_unmap_blocks to be
+non-zero to select UNMAP mode.
 
-Verified module parameter bounds in QEMU UFS and multi-run HS-G6 TX
-EQTR on hardware with txeq_meas_loops=1 and 20.
+Restore the pre-710ad826e300 behavior and keep declaring a 60-byte
+(64 bytes total) page when thin provisioning is enabled, with the
+atomic write fields left zero-filled.  The buffer is allocated with
+kzalloc() in spc_emulate_inquiry(), so no explicit zeroing is needed.
 
-Signed-off-by: Brian Kao <powenkao@google.com>
+Fixes: 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
+Signed-off-by: Lukas Herbolt <lherbolt@redhat.com>
 ---
- drivers/ufs/core/ufs-txeq.c | 184 ++++++++++++++++++++++++++++--------
- 1 file changed, 146 insertions(+), 38 deletions(-)
+ drivers/target/target_core_spc.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ufs/core/ufs-txeq.c b/drivers/ufs/core/ufs-txeq.c
-index cf1b84ae4f25..d94616bdf496 100644
---- a/drivers/ufs/core/ufs-txeq.c
-+++ b/drivers/ufs/core/ufs-txeq.c
-@@ -17,6 +17,7 @@
+diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
+index f20bc6ea019b..87ae50eed7bc 100644
+--- a/drivers/target/target_core_spc.c
++++ b/drivers/target/target_core_spc.c
+@@ -597,7 +597,15 @@ spc_emulate_evpd_b0(struct se_cmd *cmd, unsigned char *buf)
+ 	 */
+ 	put_unaligned_be64(dev->dev_attrib.max_write_same_len, &buf[36]);
  
- #define TX_EQ_SETTING_MASK		0x7
- #define TX_EQ_SETTINGS_VALID_BIT	BIT(15)
-+#define TX_EQTR_MEAS_LOOPS_MAX		100
+-	put_unaligned_be16(40, &buf[2]);
++	/*
++	 * The thin provisioning fields end at byte 43, but the SCSI disk
++	 * driver only reads them if the page is at least 64 bytes long
++	 * (see sd_read_block_limits()). Keep declaring the full page
++	 * length including the (zeroed) atomic write fields when atomic
++	 * writes are not supported, as was done before atomic write
++	 * support was added.
++	 */
++	put_unaligned_be16(60, &buf[2]);
  
- static bool use_adaptive_txeq;
- module_param(use_adaptive_txeq, bool, 0644);
-@@ -66,6 +67,20 @@ static bool store_txeq_setting = true;
- module_param(store_txeq_setting, bool, 0644);
- MODULE_PARM_DESC(store_txeq_setting, "Store the optimal TX Equalization settings to qTxEQGnSettings and wTxEQGnSettingsExt Attributes (default: true)");
- 
-+static int txeq_meas_loops_set(const char *val, const struct kernel_param *kp)
-+{
-+	return param_set_uint_minmax(val, kp, 1, TX_EQTR_MEAS_LOOPS_MAX);
-+}
-+
-+static const struct kernel_param_ops txeq_meas_loops_ops = {
-+	.set = txeq_meas_loops_set,
-+	.get = param_get_uint,
-+};
-+
-+static unsigned int txeq_meas_loops = 1;
-+module_param_cb(txeq_meas_loops, &txeq_meas_loops_ops, &txeq_meas_loops, 0644);
-+MODULE_PARM_DESC(txeq_meas_loops, "Number of measurement iterations per preset during TX EQTR (default: 1, range: 1-100)");
-+
- /*
-  * ufs_tx_eq_preset - Table of minimum required list of presets.
-  *
-@@ -410,6 +425,30 @@ int ufshcd_apply_tx_eq_settings(struct ufs_hba *hba,
- }
- EXPORT_SYMBOL_GPL(ufshcd_apply_tx_eq_settings);
- 
-+/**
-+ * struct tx_eqtr_fom_accum - Figure-of-Merit measurement accumulator
-+ * @fom_sum: Sum of FOM values accumulated across measurement loops
-+ * @precode_cnt: Count of iterations voting for pre-coding enabled
-+ */
-+struct tx_eqtr_fom_accum {
-+	u32 fom_sum[UFS_MAX_LANES];
-+	u32 precode_cnt[UFS_MAX_LANES];
-+};
-+
-+/**
-+ * struct tx_eqtr_fom_ctx - Per-sweep TX EQTR FOM accumulation context
-+ * @host: Host TX FOM accumulator for the current preset
-+ * @device: Device TX FOM accumulator for the current preset
-+ * @best_host_fom_sum: Highest accumulated FOM sum per host TX lane
-+ * @best_device_fom_sum: Highest accumulated FOM sum per device TX lane
-+ */
-+struct tx_eqtr_fom_ctx {
-+	struct tx_eqtr_fom_accum host;
-+	struct tx_eqtr_fom_accum device;
-+	u32 best_host_fom_sum[UFS_MAX_LANES];
-+	u32 best_device_fom_sum[UFS_MAX_LANES];
-+};
-+
- /**
-  * ufshcd_evaluate_tx_eqtr_fom - Evaluate TX EQTR FOM results
-  * @hba: per adapter instance
-@@ -417,22 +456,26 @@ EXPORT_SYMBOL_GPL(ufshcd_apply_tx_eq_settings);
-  * @eqtr_data: TX EQTR data structure
-  * @h_iter: host TX EQTR iterator data structure
-  * @d_iter: device TX EQTR iterator data structure
-+ * @fom_ctx: TX EQTR FOM accumulation context
-  *
-- * Evaluate TX EQTR FOM results, update host and device TX EQTR data accordingy
-- * if FOM have been improved compared to previous iteration, and record TX EQTR
-- * FOM results.
-+ * Evaluate TX EQTR FOM results, update host and device TX EQTR data when a
-+ * preset achieves a higher accumulated FOM sum in @fom_ctx with a non-zero
-+ * averaged FOM, and record TX EQTR FOM results.
-  */
- static void ufshcd_evaluate_tx_eqtr_fom(struct ufs_hba *hba,
- 					struct ufs_pa_layer_attr *pwr_mode,
- 					struct ufshcd_tx_eqtr_data *eqtr_data,
- 					struct tx_eqtr_iter *h_iter,
--					struct tx_eqtr_iter *d_iter)
-+					struct tx_eqtr_iter *d_iter,
-+					struct tx_eqtr_fom_ctx *fom_ctx)
- {
- 	u8 preshoot, deemphasis, fom_value;
- 	bool precode_en;
- 	int lane;
- 
- 	for (lane = 0; h_iter->is_updated && lane < pwr_mode->lane_tx; lane++) {
-+		u32 fom_sum = fom_ctx->host.fom_sum[lane];
-+
- 		preshoot = h_iter->preshoot;
- 		deemphasis = h_iter->deemphasis;
- 		fom_value = h_iter->fom[lane] & RX_FOM_VALUE_MASK;
-@@ -442,18 +485,21 @@ static void ufshcd_evaluate_tx_eqtr_fom(struct ufs_hba *hba,
- 		eqtr_data->host_fom[lane][preshoot][deemphasis] = h_iter->fom[lane];
- 
- 		/* Check if FOM has been improved for host's TX Lanes */
--		if (fom_value > eqtr_data->host[lane].fom_val) {
-+		if (fom_value && fom_sum > fom_ctx->best_host_fom_sum[lane]) {
-+			fom_ctx->best_host_fom_sum[lane] = fom_sum;
- 			eqtr_data->host[lane].preshoot = preshoot;
- 			eqtr_data->host[lane].deemphasis = deemphasis;
- 			eqtr_data->host[lane].fom_val = fom_value;
- 			eqtr_data->host[lane].precode_en = precode_en;
- 		}
- 
--		dev_dbg(hba->dev, "TX EQTR: Host TX Lane %d: PreShoot %u, DeEmphasis %u, FOM value %u, PreCodeEn %d\n",
--			lane, preshoot, deemphasis, fom_value, precode_en);
-+		dev_dbg(hba->dev, "TX EQTR: Host TX Lane %d: PreShoot %u, DeEmphasis %u, FOM sum %u, FOM value %u, PreCodeEn %d\n",
-+			lane, preshoot, deemphasis, fom_sum, fom_value, precode_en);
- 	}
- 
- 	for (lane = 0; d_iter->is_updated && lane < pwr_mode->lane_rx; lane++) {
-+		u32 fom_sum = fom_ctx->device.fom_sum[lane];
-+
- 		preshoot = d_iter->preshoot;
- 		deemphasis = d_iter->deemphasis;
- 		fom_value = d_iter->fom[lane] & RX_FOM_VALUE_MASK;
-@@ -463,15 +509,16 @@ static void ufshcd_evaluate_tx_eqtr_fom(struct ufs_hba *hba,
- 		eqtr_data->device_fom[lane][preshoot][deemphasis] = d_iter->fom[lane];
- 
- 		/* Check if FOM has been improved for Device's TX Lanes */
--		if (fom_value > eqtr_data->device[lane].fom_val) {
-+		if (fom_value && fom_sum > fom_ctx->best_device_fom_sum[lane]) {
-+			fom_ctx->best_device_fom_sum[lane] = fom_sum;
- 			eqtr_data->device[lane].preshoot = preshoot;
- 			eqtr_data->device[lane].deemphasis = deemphasis;
- 			eqtr_data->device[lane].fom_val = fom_value;
- 			eqtr_data->device[lane].precode_en = precode_en;
- 		}
- 
--		dev_dbg(hba->dev, "TX EQTR: Device TX Lane %d: PreShoot %u, DeEmphasis %u, FOM value %u, PreCodeEn %d\n",
--			lane, preshoot, deemphasis, fom_value, precode_en);
-+		dev_dbg(hba->dev, "TX EQTR: Device TX Lane %d: PreShoot %u, DeEmphasis %u, FOM sum %u, FOM value %u, PreCodeEn %d\n",
-+			lane, preshoot, deemphasis, fom_sum, fom_value, precode_en);
- 	}
- }
- 
-@@ -1055,52 +1102,109 @@ ufshcd_update_tx_eq_params(struct ufshcd_tx_eq_params *params,
- 	rec->last_record_index++;
- }
- 
-+static void ufshcd_accumulate_tx_eqtr_fom(struct tx_eqtr_iter *iter,
-+					  struct tx_eqtr_fom_accum *accum,
-+					  int num_lanes)
-+{
-+	int lane;
-+
-+	if (!iter->is_updated)
-+		return;
-+
-+	for (lane = 0; lane < num_lanes; lane++) {
-+		accum->fom_sum[lane] += iter->fom[lane] & RX_FOM_VALUE_MASK;
-+		if (iter->fom[lane] & RX_FOM_PRECODING_EN_BIT)
-+			accum->precode_cnt[lane]++;
-+	}
-+}
-+
-+static void ufshcd_finalize_tx_eqtr_fom(struct tx_eqtr_iter *iter,
-+					const struct tx_eqtr_fom_accum *accum,
-+					int num_lanes, unsigned int meas_loops)
-+{
-+	int lane;
-+
-+	if (!iter->is_updated)
-+		return;
-+
-+	for (lane = 0; lane < num_lanes; lane++) {
-+		/*
-+		 * Resolve 50/50 ties to pre-coding enabled to better protect
-+		 * marginal links against DFE burst-error propagation. Ties
-+		 * cannot occur when meas_loops is odd.
-+		 */
-+		bool precode_en = accum->precode_cnt[lane] * 2 >= meas_loops;
-+		u8 avg_fom = (u8)(accum->fom_sum[lane] / meas_loops);
-+
-+		iter->fom[lane] = (avg_fom & RX_FOM_VALUE_MASK) |
-+				  (precode_en ? RX_FOM_PRECODING_EN_BIT : 0);
-+	}
-+}
-+
- /**
-- * ufshcd_measure_tx_eqtr_fom - Measure TX EQTR FOM for a preset
-+ * ufshcd_measure_tx_eqtr_fom - Measure and average TX EQTR FOM for a preset
-  * @hba: per adapter instance
-  * @pwr_mode: target power mode containing gear and rate information
-+ * @meas_loops: number of measurement iterations to accumulate
-  * @h_iter: host TX EQTR iterator data structure
-  * @d_iter: device TX EQTR iterator data structure
-+ * @fom_ctx: TX EQTR FOM accumulation context
-  *
-- * Execute TX EQTR steps 3-5 (apply settings, trigger UIC TX EQTR, read RX_FOM)
-- * for the current preset in @h_iter and @d_iter.
-+ * Repeat TX EQTR steps 3-5 (apply settings, trigger UIC TX EQTR, read RX_FOM)
-+ * @meas_loops times for the current preset, accumulating raw FOM sums and
-+ * pre-coding votes in @fom_ctx and writing the averaged FOM back to @h_iter
-+ * and @d_iter.
-  *
-  * Returns 0 on success, negative error code otherwise
-  */
- static int ufshcd_measure_tx_eqtr_fom(struct ufs_hba *hba,
- 				      struct ufs_pa_layer_attr *pwr_mode,
-+				      unsigned int meas_loops,
- 				      struct tx_eqtr_iter *h_iter,
--				      struct tx_eqtr_iter *d_iter)
-+				      struct tx_eqtr_iter *d_iter,
-+				      struct tx_eqtr_fom_ctx *fom_ctx)
- {
- 	u8 preshoot = h_iter->is_updated ? h_iter->preshoot : d_iter->preshoot;
- 	u8 deemphasis = h_iter->is_updated ? h_iter->deemphasis : d_iter->deemphasis;
- 	u32 gear = pwr_mode->gear_tx;
-+	u32 run;
- 	int ret;
- 
--	/* Step 3 - Apply TX EQTR settings */
--	ret = ufshcd_apply_tx_eqtr_settings(hba, pwr_mode, h_iter, d_iter);
--	if (ret) {
--		dev_err(hba->dev, "Failed to apply TX EQTR settings (PreShoot %u, DeEmphasis %u): %d\n",
--			preshoot, deemphasis, ret);
--		return ret;
--	}
-+	memset(&fom_ctx->host, 0, sizeof(fom_ctx->host));
-+	memset(&fom_ctx->device, 0, sizeof(fom_ctx->device));
- 
--	/* Step 4 - Trigger UIC TX EQTR */
--	ret = ufshcd_uic_tx_eqtr(hba, gear);
--	if (ret) {
--		dev_err(hba->dev, "Failed to trigger UIC TX EQTR for target gear %u: %d\n",
--			gear, ret);
--		return ret;
--	}
-+	for (run = 0; run < meas_loops; run++) {
-+		/* Step 3 - Apply TX EQTR settings */
-+		ret = ufshcd_apply_tx_eqtr_settings(hba, pwr_mode, h_iter, d_iter);
-+		if (ret) {
-+			dev_err(hba->dev, "Failed to apply TX EQTR settings (PreShoot %u, DeEmphasis %u, run %u): %d\n",
-+				preshoot, deemphasis, run, ret);
-+			return ret;
-+		}
- 
--	/* Step 5 - Get FOM */
--	ret = ufshcd_get_rx_fom(hba, pwr_mode, h_iter, d_iter);
--	if (ret) {
--		dev_err(hba->dev, "Failed to get RX_FOM: %d\n",
--			ret);
--		return ret;
-+		/* Step 4 - Trigger UIC TX EQTR */
-+		ret = ufshcd_uic_tx_eqtr(hba, gear);
-+		if (ret) {
-+			dev_err(hba->dev, "Failed to trigger UIC TX EQTR for target gear %u (run %u): %d\n",
-+				gear, run, ret);
-+			return ret;
-+		}
-+
-+		/* Step 5 - Get FOM */
-+		ret = ufshcd_get_rx_fom(hba, pwr_mode, h_iter, d_iter);
-+		if (ret) {
-+			dev_err(hba->dev, "Failed to get RX_FOM (run %u): %d\n",
-+				run, ret);
-+			return ret;
-+		}
-+
-+		ufshcd_accumulate_tx_eqtr_fom(h_iter, &fom_ctx->host, pwr_mode->lane_tx);
-+		ufshcd_accumulate_tx_eqtr_fom(d_iter, &fom_ctx->device, pwr_mode->lane_rx);
- 	}
- 
-+	ufshcd_finalize_tx_eqtr_fom(h_iter, &fom_ctx->host, pwr_mode->lane_tx, meas_loops);
-+	ufshcd_finalize_tx_eqtr_fom(d_iter, &fom_ctx->device, pwr_mode->lane_rx, meas_loops);
-+
- 	return 0;
- }
- 
-@@ -1123,6 +1227,8 @@ static int __ufshcd_tx_eqtr(struct ufs_hba *hba,
- {
- 	struct ufshcd_tx_eqtr_data *eqtr_data  __free(kfree) =
- 		kzalloc_obj(*eqtr_data);
-+	unsigned int meas_loops = READ_ONCE(txeq_meas_loops);
-+	struct tx_eqtr_fom_ctx fom_ctx = {};
- 	struct tx_eqtr_iter h_iter = {};
- 	struct tx_eqtr_iter d_iter = {};
- 	u32 gear = pwr_mode->gear_tx;
-@@ -1133,9 +1239,9 @@ static int __ufshcd_tx_eqtr(struct ufs_hba *hba,
- 	if (!eqtr_data)
- 		return -ENOMEM;
- 
--	dev_info(hba->dev, "Start TX EQTR procedure for HS-G%u, Rate-%s, RX Lanes: %u, TX Lanes: %u\n",
-+	dev_info(hba->dev, "Start TX EQTR procedure for HS-G%u, Rate-%s, RX Lanes: %u, TX Lanes: %u, Loops: %u\n",
- 		 gear, ufs_hs_rate_to_str(pwr_mode->hs_rate),
--		 pwr_mode->lane_rx, pwr_mode->lane_tx);
-+		 pwr_mode->lane_rx, pwr_mode->lane_tx, meas_loops);
- 
- 	start = ktime_get();
- 
-@@ -1159,11 +1265,13 @@ static int __ufshcd_tx_eqtr(struct ufs_hba *hba,
- 			if (!tx_eqtr_iter_update(preshoot, deemphasis, &h_iter, &d_iter))
- 				continue;
- 
--			ret = ufshcd_measure_tx_eqtr_fom(hba, pwr_mode, &h_iter, &d_iter);
-+			ret = ufshcd_measure_tx_eqtr_fom(hba, pwr_mode, meas_loops,
-+							 &h_iter, &d_iter, &fom_ctx);
- 			if (ret)
- 				return ret;
- 
--			ufshcd_evaluate_tx_eqtr_fom(hba, pwr_mode, eqtr_data, &h_iter, &d_iter);
-+			ufshcd_evaluate_tx_eqtr_fom(hba, pwr_mode, eqtr_data,
-+						    &h_iter, &d_iter, &fom_ctx);
- 		}
- 	}
- 
+ try_atomic:
+ 	/*
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.0
 
