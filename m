@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364398;
-	b=RMb984zFHjcJNLuU66sX+7KQoikg4gCbdtaei/WlmraV972jdxkA4iAoLv1RHM71oML3
-	 FCp6VU1GzQOONFPmXZ+vqOaaYShmu+hsBugy0mtJ/R3hPK55ehLRzPd/MUsL/TSY7I7wD
-	 nboaNrGyAmL25Z+ci3T/CSE5Qc33IGP08nfXAeZR28uOvjNCuK8Nne7ZGyXg+jTuTZJBF
-	 1GMaLkYfDRAavSoW6/87mbTO3K/z6eBceyXD92YhlGfeEpvwIvl7pMAfM3WOtX0SFmax3
-	 UCxr6qooDdfGmSxvQzreGoF8Q/B2L1ej3q30nW6G+F583mYcz34oEMOzSOKXJYd83gg==
+	t=1796364467;
+	b=AMP1A1R1QSw4gdM2XFP3qIVLqz6dYS5whBybE/zkMy9Qo+kx51RMl5mSXSYnwlz5qDe3
+	 8qt94kxrm6Zz3HNj0IFsrtWDgkhneFQxsw8er9Yf+Ta/SzwR73Dm/zDKx10EusokL+UFK
+	 Lt0gtsGhl24S9m5r4TscKqSOZnj3EaYEdoi7/wguNTRWSvFWvu9o8he86UyVGNLBNZVu/
+	 IPi0a+/CIrNEyR2CdFnETg0RiXqQpVxeCZVG6S4JJqtNGD41ykoIR9ghDGl0JwkHSjGno
+	 CNdDWpWfwEdz+DdKJz8H97RY9DuHGqQuMzS8ymgwnlv5FQXhiX74u18CTrPGULfSlxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364467;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=uy/1lcVQpL4NF+sulaoF3Ril9dH3/0ROqsKyge8ZtI0=;
-	b=dW9M5BVfYS8s3UgBxzCi4jbsjURkOchyTQkkTilDgEmcebEVe7nbyTm6ByJa4A1AqTHU
-	 io/CrYJ1Du1h8JxSfGQxJsYt7nhHEjvrh4o5I/vvy7qOZoyidpXbeq9lC421KVYcm5DYU
-	 rOtTC3PAnnWeR7W+j8Pr3Irq8CBfXBcC/dgL/wIv1wOjf34nx3kiIL7gvyT+ugIFzLD+G
-	 GxX1hpMutPcep/yfMiVkniFOzQ84BSpMcB8tvjqr7vMO02wNuQPzkZSuRAPgCWWPYtLqc
-	 J1a4kDXrRAUSbEVYmil5RWl58d0taRIO6dG/frond0pieGKK2rdFV+1/tPGxKDefYKg==
+	bh=uECx6AqESYObZ8Dx810CCXKX6Dy4xPo589Zi/vPCaNI=;
+	b=P0O7s1AHbAN8hjFnspcJ32Fpss6k7T7HTxg1zJFrsGobRotz72/7ScGtrh+tvjG05xY2
+	 Kaf207ajnitUJwfM2gC98p0u5KtZ/Ka+YM6kHWhR13qx200pRpeTdbp/VlUrfg46EHRvY
+	 mOkp5z7UAmMkmUXosOjpGZVwBnM6/JPmr5kTs+kqNKs2VdiO5iuncfH45+P08X497N2XU
+	 VB38jU35JjtTrkYqaiBEpIX3ux/rTgr2QQRRQ+ixjDE3SI+c3i//+h00oCrcSHH84gtNy
+	 EHKYQDlBFW84srrVR3oilfSrCliQo5L3lQ6jDxRkniK80DihYhbQmCbtGcgQalxP9GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xq8i96eb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4Szz7i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B1B606A684;
-	Fri,  4 Dec 2026 06:06:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89F8606A32C;
+	Fri,  4 Dec 2026 06:07:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xq8i96eb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3988D1F00A10;
-	Fri,  4 Dec 2026 06:06:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4Szz7i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4130F1F000C2;
+	Fri,  4 Dec 2026 06:07:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364398;
-	bh=uy/1lcVQpL4NF+sulaoF3Ril9dH3/0ROqsKyge8ZtI0=;
+	s=k20260515; t=1796364467;
+	bh=uECx6AqESYObZ8Dx810CCXKX6Dy4xPo589Zi/vPCaNI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xq8i96ebYix9O+Na1ycA4nUTZ+dnzTmr51+Dd/arEOWf7uyimF0I+wGkO+460cmFX
-	 y8muigEiuFoSUxwYZ3yFfzN064RoSZZBc2KWMYtgwQDJDzvVfZaBi/pBLSYcBMj/qv
-	 AMeZW9rR8XhXFBW6H0D1uo7VyZIWGB/f13rEuFcVXQzeRFv6o+tX0fBf5XRq6QsJA7
-	 G6H3QAezaA8OPXONUZ1j1+89VPYknxi6ZZkwhpz6S6bTT4OMkjpPaPOzmpvJsFke3U
-	 TILCjYH7kukGKd9S7EkgSramUpifZJDGXcJ2fNg3+K2pb7unTIA50AXUee3mVbOFWq
-	 1tYpzZ08N29hg==
-Message-ID: <sashiko-outbox-249183@kernel.org>
+	b=Vb4Szz7iEJuAnjb0ZzOg0h/GLOci+jndJooFpcItHmfwV63YUpfGRiAhtAa1BEOcC
+	 ZdqDnP1g/Z4S4/qxGeMVTRfR7sP9tuiMgdAS/3e/V81txc6dTyEhNDV9nw6+eL7Xig
+	 mK05cAaTGD2ZRd0wbp68Wy6koSnY6Cj2xbAo/PgsvWlVbSDVD32jkpflZPiO6EcUim
+	 1zBxwV0hvdzuDmcT4eYH1oMjB+qR2v93bldIcQ0zZimH1EmJxThlJtmmkYcAWurkh7
+	 3+cYqBr41i+5+uMr310rktTxuws2p0HQXOGh7FE4qmoZksbKIW+6vTTvkmOaAjG+CV
+	 Wwt+Qktfhdueg==
+Message-ID: <sashiko-outbox-249185@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 scsi-fixes 2/3] scsi: target: iscsi: Check Data and
- R2T SNACK ranges without wrap
+Subject: Re: [PATCH v2 2/2] scsi: target: iscsi: Reject SendTargets=All on
+ Normal sessions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrew Stellman" <bugs@stellman-greene.com>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261204054748.45560-3-bugs@stellman-greene.com>
-References: <20261204054748.45560-1-bugs@stellman-greene.com>
- <20261204054748.45560-3-bugs@stellman-greene.com>
+In-Reply-To: <20261204054735.45435-3-bugs@stellman-greene.com>
+References: <20261204054735.45435-1-bugs@stellman-greene.com>
+ <20261204054735.45435-3-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:06:37 +0000
+Date: Fri, 04 Dec 2026 06:07:46 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,81 +61,59 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] scsi: target: iscsi: uninitialized ITT 0 collision in
-  iscsit_add_reject_common()
-- [Medium] scsi: target: iscsi: ignored -ENOMEM leaks Reject cmd in
-  iscsit_add_reject_common()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: target: iscsi: empty Text PDU bypasses Normal-session
+  SendTargets check
 --
 
-commit f16fa2dff107b9597ae68bb5108303bdbef252b0
+commit 716dd73bbcd2e3457f8206ab625d6269131c3acb
 Author: Andrew Stellman <astellman@stellman-greene.com>
 
-scsi: target: iscsi: Check Data and R2T SNACK ranges without wrap
+scsi: target: iscsi: Reject SendTargets=3DAll on Normal sessions
 
-This commit widens the BegRun + RunLength range checks in
-iscsit_handle_r2t_snack() and iscsit_handle_recovery_datain() to u64 so that
-wrapping sums are rejected as Bookmark Invalid instead of bypassing the che=
-ck.
+This commit rejects SendTargets=3DAll text requests in
+iscsit_process_text_cmd() when the session is a Normal session
+(SessionType =3D=3D 0), rather than returning visible target names.
 
-> diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
-csi/iscsi_target_erl1.c
-> index 312e0502b9f0e..3562e9ad5e4c8 100644
-> --- a/drivers/target/iscsi/iscsi_target_erl1.c
-> +++ b/drivers/target/iscsi/iscsi_target_erl1.c
-> @@ -134,7 +134,7 @@ static int iscsit_handle_r2t_snack(
->  	}
-> =20
->  	if (runlength) {
-> -		if ((begrun + runlength) > cmd->r2t_sn) {
-> +		if ((u64)begrun + runlength > cmd->r2t_sn) {
->  			pr_err("Command ITT: 0x%08x received R2T SNACK"
->  			" with BegRun: 0x%08x, RunLength: 0x%08x, exceeds"
->  			" current R2TSN: 0x%08x, protocol error.\n",
-
-[Severity: Critical]
-Can this Reject path (and the matching check in
-iscsit_handle_recovery_datain()) leave an uninitialized init_task_tag of 0 =
-on
-conn->conn_cmd_list and corrupt the list when a later PDU uses ITT 0?
-
-Both range checks call iscsit_add_reject_keep_conn() ->
-iscsit_add_reject_common(..., true) from commit "scsi: target: iscsi: Don't
-drop live command refs on SNACK Reject".  iscsit_allocate_cmd() zeroes cmd,
-and iscsit_add_reject_common() never sets cmd->init_task_tag =3D RESERVED_I=
-TT.
-
-Until the initiator advances ExpStatSN past the Reject's StatSN,
-iscsit_find_cmd_from_itt() matches the Reject cmd for any PDU with ITT 0.  =
-An
-ISCSI_OP_TEXT PDU with ITT 0 and TTT !=3D 0xffffffff then double-adds
-cmd->i_conn_node in iscsit_process_text_cmd(), corrupting conn->conn_cmd_li=
-st.
-
-The same path also overwrites cmd->buf_ptr in
-iscsit_build_sendtargets_response() without freeing the Reject header, raci=
-ng
-with iscsit_send_reject().  Setting cmd->init_task_tag =3D RESERVED_ITT in
-iscsit_add_reject_common() avoids ITT 0 collisions.
+> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
+scsi_target.c
+> index 7bf4a3b0998fb..eaaf0a4177b04 100644
+> --- a/drivers/target/iscsi/iscsi_target.c
+> +++ b/drivers/target/iscsi/iscsi_target.c
+> @@ -2197,6 +2197,8 @@ iscsit_process_text_cmd(struct iscsit_conn *conn, s=
+truct iscsit_cmd *cmd,
+>  	text_ptr =3D strchr(text_in, '=3D');
+>  	BUG_ON(!text_ptr);
+>  	if (!strncmp("=3DAll", text_ptr, 5)) {
+> +		if (!conn->sess->sess_ops->SessionType)
+> +			goto reject;
+>  		cmd->cmd_flags |=3D ICF_SENDTARGETS_ALL;
+>  	} else if (!strncmp("=3Diqn.", text_ptr, 5) ||
+>  		   !strncmp("=3Deui.", text_ptr, 5)) {
 
 [Severity: Medium]
-Does iscsit_add_reject_common() leak the Reject iscsit_cmd, its sess_tag_po=
-ol
-tag, and cmd->buf_ptr when iscsit_add_cmd_to_response_queue() returns -ENOM=
-EM?
+Can an empty Text PDU on a Normal session bypass this SessionType check and
+still enumerate all visible targets?
 
-iscsit_add_reject_common() ignores the return value of
-iscsit_add_cmd_to_response_queue(), which allocates a struct iscsi_queue_req
-with GFP_ATOMIC and can fail with -ENOMEM.  When keep_conn is true, it still
-returns 0 and leaves cmd linked on conn->conn_cmd_list in ISTATE_SEND_REJEC=
-T.
+On a Normal session, an initiator can send an immediate ISCSI_OP_NOOP_OUT
+with ITT=3DX and TTT=3D0xffffffff (which stays on conn->conn_cmd_list with
+cmd_flags =3D=3D 0), followed by an empty ISCSI_OP_TEXT PDU (dlength=3D0,
+ISCSI_FLAG_CMD_FINAL set) using the same ITT=3DX and any TTT !=3D 0xfffffff=
+f.
 
-Because cmd is never queued to the TX thread, it never reaches
-ISTATE_SENT_STATUS, so iscsit_ack_from_expstatsn() cannot reclaim it until
-the connection closes.  Unlinking cmd, calling iscsit_free_cmd(cmd, false),
-and returning -1 on error avoids stranding it.
+iscsi_target_rx_opcode() looks up that command solely by ITT via
+iscsit_find_cmd_from_itt() without checking that it is a Text command.
+iscsit_setup_text_cmd() then sets cmd->text_in_ptr to NULL, so
+iscsit_process_text_cmd() jumps to empty_sendtargets and skips this check.
+
+Because iscsit_build_sendtargets_response() only filters g_tiqn_list when
+ICF_SENDTARGETS_SINGLE is set and never checks ICF_SENDTARGETS_ALL or
+SessionType, it returns every target visible to the Normal session's ACL.
+
+Guarding the !text_in path on Normal sessions when ICF_SENDTARGETS_SINGLE
+is not set would close this bypass.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204054748.4556=
-0-1-bugs@stellman-greene.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204054735.4543=
+5-1-bugs@stellman-greene.com?part=3D2
