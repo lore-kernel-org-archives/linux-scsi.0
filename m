@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364467;
-	b=AMP1A1R1QSw4gdM2XFP3qIVLqz6dYS5whBybE/zkMy9Qo+kx51RMl5mSXSYnwlz5qDe3
-	 8qt94kxrm6Zz3HNj0IFsrtWDgkhneFQxsw8er9Yf+Ta/SzwR73Dm/zDKx10EusokL+UFK
-	 Lt0gtsGhl24S9m5r4TscKqSOZnj3EaYEdoi7/wguNTRWSvFWvu9o8he86UyVGNLBNZVu/
-	 IPi0a+/CIrNEyR2CdFnETg0RiXqQpVxeCZVG6S4JJqtNGD41ykoIR9ghDGl0JwkHSjGno
-	 CNdDWpWfwEdz+DdKJz8H97RY9DuHGqQuMzS8ymgwnlv5FQXhiX74u18CTrPGULfSlxA==
+	t=1796364658;
+	b=NhI4PSIJvzgpTpjdnUXVTM+vwn2V1Pc6kGK/3pqapQcKOty5Qoq+FpiJU7bTWG0+AUur
+	 fDBauJtET8Rf4DeTPf03lDkYO9UdqdEkGQ4CzK84ESKiKg/WmB8uC3BNHkdShoEJZoSY0
+	 ViebV+T7ZfLnE1zaHUF9k25pSDzwFP1mWdXmBHpHolEgRSMjXu7+4Jrsy9mBMz4yjYopc
+	 WNcdFov4+T9ua5nsKq9K7DQmNKeQ5iSC2+b8Cfn26lRH0rSOFdooez9237ouE7hwa6Tj+
+	 IqOHuiFS+sZfZ/h/XBgivGUl4mf+HYtExJgOAZJAfRD9PBW2PFuo8e3pk9Arwx2x5wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364658;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=uECx6AqESYObZ8Dx810CCXKX6Dy4xPo589Zi/vPCaNI=;
-	b=P0O7s1AHbAN8hjFnspcJ32Fpss6k7T7HTxg1zJFrsGobRotz72/7ScGtrh+tvjG05xY2
-	 Kaf207ajnitUJwfM2gC98p0u5KtZ/Ka+YM6kHWhR13qx200pRpeTdbp/VlUrfg46EHRvY
-	 mOkp5z7UAmMkmUXosOjpGZVwBnM6/JPmr5kTs+kqNKs2VdiO5iuncfH45+P08X497N2XU
-	 VB38jU35JjtTrkYqaiBEpIX3ux/rTgr2QQRRQ+ixjDE3SI+c3i//+h00oCrcSHH84gtNy
-	 EHKYQDlBFW84srrVR3oilfSrCliQo5L3lQ6jDxRkniK80DihYhbQmCbtGcgQalxP9GA==
+	bh=k12h8wEaVwRvODKHg0AcgJMQf2YdUdIBGDH5V2onhsU=;
+	b=Rq/cvbM1Q6KERqU76Gsgr0rJG8sndXpshW4GrDsgSuEC09lrRX22jMRcSlua7HpGm7IL
+	 gat4soyoMgWoftBTEbTS0Optct7OnMwHR186TwZ+suur+6f4DroXTDNoAowE04aOf6MG0
+	 6PdoIUyEKD1KGoTEue3BZCTy8fJjlmAF9KMGpl21SNIKie5CvslZzwxoA3vI+NzeBHjur
+	 Z93xt4MBPEciUdGkiE934GTBdi3yUZ8xQCuVE1x7+DZjRIalLuCYj9lSEb4EzAXFYZZT9
+	 C2R5yKRNP6AzhWp6Yc/Xgxc0xqQT8K5AG727Qby+s4+jYDhuhBuGaaXTt3VPYRzyhUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4Szz7i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="THi2M/Eu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89F8606A32C;
-	Fri,  4 Dec 2026 06:07:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DEB606A322;
+	Fri,  4 Dec 2026 06:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4Szz7i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4130F1F000C2;
-	Fri,  4 Dec 2026 06:07:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THi2M/Eu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75DA1F000CE;
+	Fri,  4 Dec 2026 06:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364467;
-	bh=uECx6AqESYObZ8Dx810CCXKX6Dy4xPo589Zi/vPCaNI=;
+	s=k20260515; t=1796364658;
+	bh=k12h8wEaVwRvODKHg0AcgJMQf2YdUdIBGDH5V2onhsU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vb4Szz7iEJuAnjb0ZzOg0h/GLOci+jndJooFpcItHmfwV63YUpfGRiAhtAa1BEOcC
-	 ZdqDnP1g/Z4S4/qxGeMVTRfR7sP9tuiMgdAS/3e/V81txc6dTyEhNDV9nw6+eL7Xig
-	 mK05cAaTGD2ZRd0wbp68Wy6koSnY6Cj2xbAo/PgsvWlVbSDVD32jkpflZPiO6EcUim
-	 1zBxwV0hvdzuDmcT4eYH1oMjB+qR2v93bldIcQ0zZimH1EmJxThlJtmmkYcAWurkh7
-	 3+cYqBr41i+5+uMr310rktTxuws2p0HQXOGh7FE4qmoZksbKIW+6vTTvkmOaAjG+CV
-	 Wwt+Qktfhdueg==
-Message-ID: <sashiko-outbox-249185@kernel.org>
+	b=THi2M/EuWekbAEFCNjd2xPbqu/yvNHA+HvcDYGSrHljOQsSRPfAgGvy1S0k9L49iA
+	 ccsuV4toFBSpZ24b/F0ltHB6XfvlSHIkUnLSsFeqBPr3lwE9DXr+7nsO2zN1cqEW71
+	 iFxFvCViC8itm7r30nemNlTXMW8OWmYT+jFnheBsWSjs+OH1XCiITGXrLaaOT73kuR
+	 eRpwBZvIlXwLCTnh8n6QbEixMU1pZPdPAq0Wxl/Qxsyjzc4sDfZ+4mx3Pz19xLAn4B
+	 c9DB7JbFa3WiOw7iW539QHz0U4UmdoucVqgl5r+Fgxk1Jnn6Kv+UzISAnuLAjoT2ZC
+	 rthw8kgNUyFeg==
+Message-ID: <sashiko-outbox-249187@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] scsi: target: iscsi: Reject SendTargets=All on
- Normal sessions
+Subject: Re: [PATCH v3 scsi-fixes 1/3] scsi: target: iscsi: Don't drop live
+ command refs on SNACK Reject
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrew Stellman" <bugs@stellman-greene.com>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261204054735.45435-3-bugs@stellman-greene.com>
-References: <20261204054735.45435-1-bugs@stellman-greene.com>
- <20261204054735.45435-3-bugs@stellman-greene.com>
+In-Reply-To: <20261204054748.45560-2-bugs@stellman-greene.com>
+References: <20261204054748.45560-1-bugs@stellman-greene.com>
+ <20261204054748.45560-2-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:07:46 +0000
+Date: Fri, 04 Dec 2026 06:10:57 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,59 +61,153 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: target: iscsi: empty Text PDU bypasses Normal-session
-  SendTargets check
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Critical] scsi: target: iscsi: uninitialized ITT/TTT in
+  iscsit_add_reject_common()
+- [High] scsi: target: iscsi: iscsit_add_reject_keep_conn() can exhaust
+  tags for RX
+- [Medium] scsi: target: iscsi: uninitialized immediate_cmd on Reject
+  inflates MaxCmdSN
+- [Medium] scsi: target: iscsi: ignored response-queue error leaks
+  Reject cmd and tag
 --
 
-commit 716dd73bbcd2e3457f8206ab625d6269131c3acb
+commit ff2a609861eafe929213c6e748e480ac3ee02194
 Author: Andrew Stellman <astellman@stellman-greene.com>
 
-scsi: target: iscsi: Reject SendTargets=3DAll on Normal sessions
+scsi: target: iscsi: Don't drop live command refs on SNACK Reject
 
-This commit rejects SendTargets=3DAll text requests in
-iscsit_process_text_cmd() when the session is a Normal session
-(SessionType =3D=3D 0), rather than returning visible target names.
+This commit introduces iscsit_add_reject_keep_conn() so out-of-range Data
+and R2T SNACK errors send a Reject on a separate non-blocking command
+allocation while keeping the connection open, instead of rejecting the
+live SCSI command.
 
 > diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
 scsi_target.c
-> index 7bf4a3b0998fb..eaaf0a4177b04 100644
+> index 2b4956f46c132..ffa3432f595c8 100644
 > --- a/drivers/target/iscsi/iscsi_target.c
 > +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -2197,6 +2197,8 @@ iscsit_process_text_cmd(struct iscsit_conn *conn, s=
-truct iscsit_cmd *cmd,
->  	text_ptr =3D strchr(text_in, '=3D');
->  	BUG_ON(!text_ptr);
->  	if (!strncmp("=3DAll", text_ptr, 5)) {
-> +		if (!conn->sess->sess_ops->SessionType)
-> +			goto reject;
->  		cmd->cmd_flags |=3D ICF_SENDTARGETS_ALL;
->  	} else if (!strncmp("=3Diqn.", text_ptr, 5) ||
->  		   !strncmp("=3Deui.", text_ptr, 5)) {
+> @@ -784,14 +784,13 @@ static void __exit iscsi_target_cleanup_module(void)
+>  	kfree(iscsit_global);
+>  }
+> =20
+> -int iscsit_add_reject(
+> -	struct iscsit_conn *conn,
+> -	u8 reason,
+> -	unsigned char *buf)
+> +static int iscsit_add_reject_common(struct iscsit_conn *conn, u8 reason,
+> +				    unsigned char *buf, bool keep_conn)
+>  {
+>  	struct iscsit_cmd *cmd;
+> =20
+> -	cmd =3D iscsit_allocate_cmd(conn, TASK_INTERRUPTIBLE);
+> +	cmd =3D iscsit_allocate_cmd(conn, keep_conn ? TASK_RUNNING :
+> +					TASK_INTERRUPTIBLE);
+>  	if (!cmd)
+>  		return -1;
+
+[Severity: High]
+Can repeated bad SNACKs still deadlock iscsi_target_rx_thread even with
+TASK_RUNNING here?
+
+Passing TASK_RUNNING only closes the connection on the allocation after
+se_sess->sess_tag_pool is already empty.  Each transmitted Reject stays on
+conn->conn_cmd_list in ISTATE_SENT_STATUS holding its tag until
+iscsit_ack_from_expstatsn() runs on the RX thread, and iscsit_handle_snack()
+never calls it.
+
+If an initiator sends enough out-of-range Data or R2T SNACKs to consume the
+last free tag and then sends a normal PDU such as ISCSI_OP_SCSI_CMD,
+iscsi_target_rx_opcode() calls iscsit_allocate_cmd(conn, TASK_INTERRUPTIBLE)
+before the handler can call iscsit_ack_from_expstatsn().
+
+The RX thread then sleeps permanently in iscsit_wait_for_tag() waiting for a
+tag that only it can free.  When nopin_timer fires, iscsit_add_nopin() also
+fails tag allocation and returns without arming nopin_response_timer or
+re-arming nopin_timer, leaving the connection wedged.
+
+[ ... ]
+
+> @@ -812,10 +811,21 @@ int iscsit_add_reject(
+>  	cmd->i_state =3D ISTATE_SEND_REJECT;
+>  	iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
+> =20
+> -	return -1;
+> +	return keep_conn ? 0 : -1;
+> +}
+
+[Severity: Critical]
+Does leaving cmd->init_task_tag and cmd->targ_xfer_tag zeroed on a live
+Reject command allow a use-after-free and conn->conn_cmd_list corruption?
+
+Unlike iscsit_add_nopin(), which sets RESERVED_ITT and 0xFFFFFFFF,
+iscsit_add_reject_common() leaves both tags at 0 after iscsit_allocate_cmd(=
+).
+When keep_conn is true, the RX thread keeps reading PDUs while the Reject
+command stays on conn->conn_cmd_list:
+
+RX thread                         TX thread
+iscsit_add_reject_keep_conn()
+  list_add_tail(cmd, conn_cmd_list)
+  queue ISTATE_SEND_REJECT
+iscsit_process_nop_out(ttt=3D0)
+  iscsit_find_cmd_from_ttt(0)
+  queue ISTATE_REMOVE (immed)
+                                  iscsit_handle_immediate_queue()
+                                    list_del_init(cmd)
+                                    iscsit_free_cmd(cmd, false)
+                                      kfree(cmd->buf_ptr)
+                                      target_free_tag()
+                                  iscsit_handle_response_queue()
+                                    iscsit_send_reject(cmd)
+                                      xmit cmd->buf_ptr  <-- use-after-free
+
+Because iscsit_free_cmd() is called with shutdown=3Dfalse, the queued
+ISTATE_SEND_REJECT stays on conn->response_queue_list and iscsit_send_rejec=
+t()
+transmits 48 bytes from freed cmd->buf_ptr (and repeated NOP-Outs with ttt=
+=3D0
+can double free it).
+
+Because 0 is also a valid ITT, a Text PDU with itt=3D0 and ttt!=3D0xffffffff
+matches the Reject command in iscsi_target_rx_opcode() and
+iscsit_process_text_cmd() re-adds cmd->i_conn_node to conn->conn_cmd_list,
+corrupting the list.
+
+Initializing cmd->init_task_tag =3D RESERVED_ITT and cmd->targ_xfer_tag =3D
+0xFFFFFFFF before linking cmd onto conn->conn_cmd_list would avoid both.
 
 [Severity: Medium]
-Can an empty Text PDU on a Normal session bypass this SessionType check and
-still enumerate all visible targets?
+Can leaving cmd->immediate_cmd at 0 on a live Reject command inflate
+sess->max_cmd_sn beyond the session CmdSN window?
 
-On a Normal session, an initiator can send an immediate ISCSI_OP_NOOP_OUT
-with ITT=3DX and TTT=3D0xffffffff (which stays on conn->conn_cmd_list with
-cmd_flags =3D=3D 0), followed by an empty ISCSI_OP_TEXT PDU (dlength=3D0,
-ISCSI_FLAG_CMD_FINAL set) using the same ITT=3DX and any TTT !=3D 0xfffffff=
-f.
+A target-generated Reject never consumed an initiator CmdSN, yet
+iscsit_add_reject_common() leaves cmd->immediate_cmd and cmd->maxcmdsn_inc
+at 0.  If a Status SNACK matches the Reject's StatSN,
+iscsit_handle_status_snack() matches it without checking cmd->iscsi_opcode.
 
-iscsi_target_rx_opcode() looks up that command solely by ITT via
-iscsit_find_cmd_from_itt() without checking that it is a Text command.
-iscsit_setup_text_cmd() then sets cmd->text_in_ptr to NULL, so
-iscsit_process_text_cmd() jumps to empty_sendtargets and skips this check.
+That queues ISTATE_SEND_STATUS_RECOVERY, causing iscsit_build_rsp_pdu() to
+send a bogus ISCSI_OP_SCSI_CMD_RSP and call iscsit_increment_maxcmdsn().
+iscsit_release_commands_from_conn() also increments sess->max_cmd_sn for
+unacknowledged Rejects on connection teardown in a multi-connection session.
 
-Because iscsit_build_sendtargets_response() only filters g_tiqn_list when
-ICF_SENDTARGETS_SINGLE is set and never checks ICF_SENDTARGETS_ALL or
-SessionType, it returns every target visible to the Normal session's ACL.
+Setting cmd->immediate_cmd =3D 1 here and skipping ISCSI_OP_REJECT in
+iscsit_handle_status_snack() would prevent both.
 
-Guarding the !text_in path on Normal sessions when ICF_SENDTARGETS_SINGLE
-is not set would close this bypass.
+[Severity: Medium]
+If iscsit_add_cmd_to_response_queue() returns -ENOMEM when keep_conn is tru=
+e,
+does this leak cmd, cmd->buf_ptr, and the session tag?
+
+iscsit_add_cmd_to_response_queue() uses GFP_ATOMIC, which is already under
+pressure when iscsit_handle_recovery_datain() calls this after
+iscsit_allocate_datain_req() fails.  Ignoring -ENOMEM leaves cmd stranded on
+conn->conn_cmd_list in ISTATE_SEND_REJECT, never reaped until teardown.
+
+Checking the return value and unlinking and freeing cmd (returning -1) on
+failure would avoid silently dropping the Reject and leaking the tag.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204054735.4543=
-5-1-bugs@stellman-greene.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204054748.4556=
+0-1-bugs@stellman-greene.com?part=3D1
