@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350575;
-	b=A2+/JMxeDsgbZ4eRLEQKJjDpj5FVyXmAxExxvBY3PHxJkzXYnPch5ortcntS4hPycvG7
-	 cdg/1HpRdS+JqdBPu+uhr3K9GozsERVt4VoxRUaZJcuYE1TxmOp9hfqK52E93N5y62Nip
-	 H/c1U8BDI3Ad5IRcbip0uQShr3Lxeu1FwvA4qQur3U2zdaeiP2E0vLpBlrSq8zD6RN3O2
-	 VOg+JZJV5TdmXe3jn/X5Sk9I3PLAHR9EqzeLr3qb4EssOMSB09X+FmKBSGNjahCA5BfGw
-	 dRohEQ/32Y0ZObu+Nz3kdS3Sue8O8zdCLtKqB3zJkYBjGQFaXJCsravYzyG+AgYz7QA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350575;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=YIATkL3ShxUUxPxmLjaR6c2kkzpuVuSVrkNRgmGQjbg=;
-	b=xJO7Y9A14GTqnMg4iEV+x2kvVtDCJJ6LbNCnYnL/X8ZRsF31gs3pQTaIhacSDVhsgXoF
-	 GISdkK6MoYPsjHzIKU9F6G6BnKmr2qwBowE5y9DZCVx3jsijF06O3wRLPcT6TIsvTniwo
-	 Clq322cOlk6rXVoKD3dRz25h+YbRmKGxYjhnLJvkmCiEHMizu1JnAo+QvhqMqtiwDMpxh
-	 1U5VBOQVsYDKzgQs2YeRBNICOud7TdYiAex0u9FY7+GaTz2gNiLMBAIqBA9uc4tELyCfA
-	 4xvA71GcDcA4lfXre8HMT/mcIYoi4dyrE0OCNr0NH6SRorsCdsMpg8rDoAWFsCPFaQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E8AC606A32C;
-	Fri,  4 Dec 2026 02:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8AC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=YIATkL3ShxUUxPxmLjaR6c2kkzpuVuSVrk
-	NRgmGQjbg=; b=qFKcM0ERtS2nhRzF3YENHSW33HVoXiHkI+zVhEcz73ruoUH+IF
-	QXKqKeQWLXeh7kvQGAtJgyvc5JtLOSjpZMnutfLZpDa0GX3Bf+C9PyHOQV8co1b0
-	U46iSnSeY8W59bp10DrKFm9DS3DWwIpCoFJ14C7RGT0Alznh6lDneXD2E=
-Received: from q.localdomain (unknown [113.200.174.40])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDmCwJWIhJrLN+IAg--.23001S2;
-	Fri, 04 Dec 2026 10:15:58 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	linux-scsi@vger.kernel.org,
-	Ming Lei <tom.leiming@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH v2] scsi: core: Free the tag set after unregistering shost_dev
-Date: Fri,  4 Dec 2026 10:15:49 +0800
-Message-Id: <20261204021549.30623-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <9388782a-ac9b-48ab-ae76-095e4cb888cc@acm.org>
-References: <20261202120443.15341-1-23159100078@stu.xidian.edu.cn> <b47251c7-dcc1-41c4-81b0-db03f5e2fcc1@acm.org> <20261203024144.22289-1-23159100078@stu.xidian.edu.cn> <9388782a-ac9b-48ab-ae76-095e4cb888cc@acm.org>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796352853;
+	b=cL2yykxYb0UymiMJyQC3PuTbmPIgz+yh0VVbrMcR3ShIm3UHi+zMxldSjYV0At4TP3Tv
+	 0jCS/+0SOytbdSBJfkz7U9tsJ6jRtlmT177OhmsnujIUpSw/rnsG6gOf0uB3Su1ujwkUI
+	 lzLbgXGEUWH3r1HLX+Rwvmq7fk2zGDcLv5E8PTjflCFfwLaZuPTkGEfrXBCk2dkYcEyZh
+	 kI8aqVkQ2FZDCwZtv6Wc2IpbUro50w7UDsNzn1xNY2VYgouvHkqOGbeB9EqGUnkitKDRp
+	 pSPzrq8Zt45WO2QdAspOXDHWn5OkkbcbU/wiuYdYvJSDoKTOKcjwjy9HeNZKN50dFYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352853;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FcUPCh2zeC07k5siAXZSIuREyKPnCHylTH950n9Xpi0=;
+	b=isLVKaWXxbeZktwJfrj3Dynfcb5ixTodXfAKPEZ6e2Ax5I4hSK2UuvAGpqzPN1HjLM+d
+	 fWAqLV5Q3+RWAYMWVC3CH2iom6rHQm6ac6gpDnfyCf6Iy8datUjdQai4oy0QadJvPKO/M
+	 GYajjGUMKmOs2j62rs6g0a21sO3LQD921MOPZJVOygx0Yh9Ah1LOFx0TDvGjVYdhpikcd
+	 K3iRkAQJFIC+kVgjS4tIjnCPEM5lYwRacQlILuNrrFBBMc4efAfSglKXz/vG3U4lHv00/
+	 10u75fflF+LAUUSXWjKvSNYW9cfcr122GBdMOcV7651/e43S1VxBJRONc0Z40Nc1EXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jDrKmZP/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C78606A322;
+	Fri,  4 Dec 2026 02:54:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDrKmZP/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796352852;
+	b=Uw2beq4NOGQBTVocA1W5gnSuwoBgW8nscGACSqqZHEyr/cKeVux0JToSRJU4OWH5nKRO
+	 uj6jzNsae2AONGZIBQrJpzc5j+0iLyWpsxKi+TS9GSNGQ1hkmtctBT27TFixKhhjlnkLY
+	 Dd/ozjQGgpGwvrN0FtIAkwNx7yTY608vJ13l2HWS5hmT5OVACFMNn5A/raumUMYpDWzsG
+	 TgXa9093W3Ac7VLkfEmgnMiCu0imZ1uY2/XyTxUuBo4dLWA7Lvf/ubZLL/1e8RDNwNIou
+	 0hvwQvpHbCD3fH4fIa02JTZfzjRho7anOo7LDE+FAI2kfq777DJBhtme+zaDImN7piw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796352852;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FcUPCh2zeC07k5siAXZSIuREyKPnCHylTH950n9Xpi0=;
+	b=idpuBAX195jW7HltVLh/IikvIay3TVCKM0ZNLtv0I4z5EYUShfecDUIrDJHvhYW8n7ed
+	 O2UcgEhN8D+iEr/zuL4gGTMLdnTGHzC4XN1B8cuy2PCWziQFQ1nxvMysyJWcl2fkUUa3L
+	 cWYvvse84vhKUXxaLoPqHMmK6RlPXyzi5DvqXLkqvE+spaHPoLr0LoKmYqc8WzO9a2mqx
+	 hlFVkqHS3jwgjJMnzCkI4N1iFQJnoul/f3xxLvUkmh1z48X0wbgbwNAmOJc4d/dqepsg0
+	 4JE/pTc9FUzSADzTiCALtqz7Iw7XwwzIMmqH6LH4VkIBuuVwinw74O8NwAD5E6gZAOQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2AA451F000C2;
+	Fri,  4 Dec 2026 02:54:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796352852;
+	bh=FcUPCh2zeC07k5siAXZSIuREyKPnCHylTH950n9Xpi0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=jDrKmZP/GYKypKqZhRke6OPCR0MHWNZdUb8D5MI7CFRhSk55iFbrukUPETKww7dnF
+	 10R7qz6BVyi2sVtarnKhgPHySVXrTPyJtrmiXnwAXKg3uPxbwSbeM4eIsfiikyvQxg
+	 2VFq8CJriQf5/GgDeNwD1S3t8Q4zIzlIo46RUDet7WKF1s6LNrHFkzWb8VAqGNxpS7
+	 Iv1IPkQ5li5VILuWplsN4GT+Aw9v541GvRk6J9LWUjXDOCQ0XBNoZyLQhkY2UHO5Ns
+	 Ya3ElT5cF0uWDvh2V808b1+rx8d7O5wbxFUf8utkZ7RtoIPyHHx1ioNdegKecOM0BG
+	 B+p2mjQH2zU/A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B15FC4221B;
+	Fri,  4 Dec 2026 02:54:11 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 20:54:12 -0600
+Subject: [PATCH] scsi: target: configfs: Bound the output of
+ target_dev_lba_map_show()
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -64,85 +83,121 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkDmCwJWIhJrLN+IAg--.23001S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXw1xGry5Ww1kZr18XFykuFg_yoW5GrWUpF
-	s3Wa4SkrWDJr47KwsxJFW7JFyF9an5JrWFga4xGw13Zrn5JrWFy34q9a4jqFy5tFW09F4U
-	XF4DK3W7uayDArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Cb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr4
-	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
-	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j8eOJUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQURCWsRhdpJfAAAsM
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-kbug-l986-v1-1-00584b0bc42a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAFMrEmsC/yXMTQ5AMBBA4as0s9akrX9XEYtiMEhJi0jE3RXLL
+ 3l5Fzi0hA4KdoHFgxwtxkMGDJpBmx45td6ghEqkEiGf6r3nc54lHKM8jVuhsZMafL9a7Oj8XmX
+ 12+31iM32DuC+H5Js+5ZtAAAA
+X-Change-ID: 20261203-kbug-l986-e4975d0aef1a
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Hannes Reinecke <hare@suse.de>, linux-scsi@vger.kernel.org, 
+ target-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796352851; l=3726;
+ i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
+ bh=yFBnJxEBq5efBmKhzaSnWCO1xvR9GWTgjPP8hdvTUPc=;
+ b=W39lbQpi3iGUzIvEkqLNwKxjxaOjA0vUgC9d5TLgzSpcumxTwN/o4PRUCvYr/9SaP5/SbOmOk
+ mF+QbMBXxZ5DNI80eIrJuYuSIXogntBLGHrcIUE8X6MZ4gcBVrvttr5
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
+ auth_id=1662
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-scsi_remove_host() can free the tag set while host_busy is still
-readable through sysfs. show_host_busy() walks the tag set and can
-access the tag pointer array concurrently with its release.
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-Drop the host's tag-set reference after unregistering the host
-devices. Unregistering shost_dev removes host_busy and waits for
-active callbacks, so the tag set remains valid throughout each read.
-Keep the completion wait in scsi_remove_host() so that low-level
-drivers can release resources used by .exit_cmd_priv() after it returns.
+target_dev_lba_map_show() appends every map and member with sprintf()
+and never checks the room left in the configfs page. The stored map can
+print longer than the 4095 bytes it was written with. A pg_id above
+INT_MAX is stored as a negative number, which prints one character
+longer. Every map line also gets a newline even if the input had none.
+Reading lba_map back then writes past the end of the page:
 
-Fixes: 8fe4ce5836e9 ("scsi: core: Fix a use-after-free")
-Cc: stable@vger.kernel.org
-Suggested-by: Bart Van Assche <bvanassche@acm.org>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+  BUG: KASAN: slab-out-of-bounds in number+0x85d/0x8b0
+  Write of size 1 at addr ff11000002f69000 by task init/1
+   ...
+   sprintf+0xb1/0xe0
+   target_dev_lba_map_show+0x20a/0x330
+   configfs_read_iter+0x2ec/0x5d0
+
+Use scnprintf() with the remaining space instead.
+
+Found by a static analysis tool.
+
+Fixes: 229d4f112fd6 ("target_core_alua: Referrals configfs integration")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 ---
-Changes in v2:
-- Move tag-set teardown after host device removal, as proposed by Bart.
-- Keep host_busy unchanged.
+Tested in QEMU (x86_64, defconfig + TARGET_CORE, with and without KASAN)
+on v7.4-rc4+ (9437ee8b6cf6), where this function is the same as on scsi
+for-next. As root, a map was written to the lba_map attribute of an
+rd_mcp device and read back.
 
- drivers/scsi/hosts.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+Before: with 314 members whose pg_id is 2147483648 and up (4089 bytes
+in, 4404 out), KASAN reports the write above. Without KASAN, the read
+hits the WARN_ON_ONCE() in fill_read_buffer() and returns -EIO. With
+valid pg_ids and a 4095-byte map that has no final newline, one NUL
+byte lands past the buffer (seen with slub_debug=FZ).
+After: no report in either case, and the output stops at 4095 bytes. A
+small map reads back unchanged.
 
-diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
-index e8361ba655..20e92fb1b1 100644
---- a/drivers/scsi/hosts.c
-+++ b/drivers/scsi/hosts.c
-@@ -184,15 +184,6 @@ void scsi_remove_host(struct Scsi_Host *shost)
- 	scsi_proc_host_rm(shost);
- 	scsi_proc_hostdir_rm(shost->hostt);
+No Cc: stable: only root can write this attribute.
+
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/target/target_core_configfs.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/target/target_core_configfs.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/target/target_core_configfs.c b/drivers/target/target_core_configfs.c
+index 2b19a956007b..bb35d2dc48ad 100644
+--- a/drivers/target/target_core_configfs.c
++++ b/drivers/target/target_core_configfs.c
+@@ -2601,12 +2601,12 @@ static ssize_t target_dev_lba_map_show(struct config_item *item, char *page)
  
--	/*
--	 * New SCSI devices cannot be attached anymore because of the SCSI host
--	 * state so drop the tag set refcnt. Wait until the tag set refcnt drops
--	 * to zero because .exit_cmd_priv implementations may need the host
--	 * pointer.
--	 */
--	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
--	wait_for_completion(&shost->tagset_freed);
--
- 	spin_lock_irqsave(&shost->host_lock, flags);
- 	if (scsi_host_set_state(shost, SHOST_DEL))
- 		BUG_ON(scsi_host_set_state(shost, SHOST_DEL_RECOVERY));
-@@ -201,6 +192,14 @@ void scsi_remove_host(struct Scsi_Host *shost)
- 	transport_unregister_device(&shost->shost_gendev);
- 	device_unregister(&shost->shost_dev);
- 	device_del(&shost->shost_gendev);
-+
-+	/*
-+	 * Keep the tag set alive until the host sysfs callbacks have drained.
-+	 * Wait for tag set teardown before returning, since .exit_cmd_priv()
-+	 * implementations may still need host resources.
-+	 */
-+	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
-+	wait_for_completion(&shost->tagset_freed);
- }
- EXPORT_SYMBOL(scsi_remove_host);
- 
+ 	spin_lock(&dev->t10_alua.lba_map_lock);
+ 	if (!list_empty(&dev->t10_alua.lba_map_list))
+-	    bl += sprintf(b + bl, "%u %u\n",
+-			  dev->t10_alua.lba_map_segment_size,
+-			  dev->t10_alua.lba_map_segment_multiplier);
++		bl += scnprintf(b + bl, PAGE_SIZE - bl, "%u %u\n",
++				dev->t10_alua.lba_map_segment_size,
++				dev->t10_alua.lba_map_segment_multiplier);
+ 	list_for_each_entry(map, &dev->t10_alua.lba_map_list, lba_map_list) {
+-		bl += sprintf(b + bl, "%llu %llu",
+-			      map->lba_map_first_lba, map->lba_map_last_lba);
++		bl += scnprintf(b + bl, PAGE_SIZE - bl, "%llu %llu",
++				map->lba_map_first_lba, map->lba_map_last_lba);
+ 		list_for_each_entry(mem, &map->lba_map_mem_list,
+ 				    lba_map_mem_list) {
+ 			switch (mem->lba_map_mem_alua_state) {
+@@ -2626,10 +2626,10 @@ static ssize_t target_dev_lba_map_show(struct config_item *item, char *page)
+ 				state = '.';
+ 				break;
+ 			}
+-			bl += sprintf(b + bl, " %d:%c",
+-				      mem->lba_map_mem_alua_pg_id, state);
++			bl += scnprintf(b + bl, PAGE_SIZE - bl, " %d:%c",
++					mem->lba_map_mem_alua_pg_id, state);
+ 		}
+-		bl += sprintf(b + bl, "\n");
++		bl += scnprintf(b + bl, PAGE_SIZE - bl, "\n");
+ 	}
+ 	spin_unlock(&dev->t10_alua.lba_map_lock);
+ 	return bl;
+
+---
+base-commit: 4ff20abe28d65a0c52f0b280008fcfb93c3ee2b2
+change-id: 20261203-kbug-l986-e4975d0aef1a
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
