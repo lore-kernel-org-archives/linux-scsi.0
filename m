@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363271;
-	b=s8td18dFiyD3VKoSs2weZ5jPo/tpYVW7QMGE/XeWJ1a23hOu6GJcTAJLaYEiSz3CWEfp
-	 iVccr/Rpe0GagZZQeE1LQx9qBhXwY/U5J81zfPtVEX+RDbQeOrViFcbQYaxQ8SixCMdFV
-	 0dwghlj4WBkzoc/Q/79kc2CPVszACbK/ctFGM9cisuNU1CptQC82A5gLheC1zKwqWBYFz
-	 keSVZ2yiC5sK7U/j06eKhoePlXoREr6PhZBZUaqXCkeFV099/j1Dev5AEtnAE8xJZGgHA
-	 Wb0JqwfXKTocFQ8X4ka0BmV0ltE6+N3O8a/nIWFODCu+bjOHFKfYvfikiF7YOQxBRzg==
+	t=1796363272;
+	b=2YghRNr6rjZWR7xIsgUo5P9wA8y/niPKpzbMKf11yixV+Y5s6ny7pfS0NaPgv6ykF3HZ
+	 Vic8qUWWazwphDI9WUJGWceTCrDYWuvGoFMeLVGkqbcJdVqO0iMSjbkvHSM8dxZ/rB4Ck
+	 hH+rws6tQRYgIgBeVGvxbT3663PBEeLJr9mDTSkuOAhIJnbUhcHY6nSxXy/CSCQdlmxUf
+	 3u1ik9RPI4O1NpUw7DJOf2IYNXmDTXZmNNKQF4J+jOWdOrXLMlFuyVBYIlHwBHq+TRbLz
+	 e07qmrucUaX/EycRMkxHYSPN/hlCL9zjKBG+iLGg7DCn9tNlsvQa6v8zh56kRC0fuIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=07JnPhaIV9EA54qyRY4RkRKLb1+jDSQbz3+Pj7vOsxk=;
-	b=VqSC1T2yoWnwtJ7twzBpz5o9cBiWTP1tzJwMlfDyz+HWRuBKUttUPBsFzn/eHF/XmBmI
-	 TvIJEBpFUmtn7U2FwQyGCE2zoQBacR3QiQFs1SeeeO6RZSN5WivqXcLa9jp+9eZKRggjJ
-	 footCHKu3k0WrjfoMjxXDxbMi4VE7RnISexIqQ5kt8CdYLA+eQrbX7FgWyn610r9KUcy3
-	 TysLlH7RidzZyvMzdFX9bW3i5s0lGnPDFidVloxe6w6nIi4OoKXqIniMGTvVJnHpFt78M
-	 a9ZMHSAky4BoFS2ccHZ9Cj/ba0j1Xh76VN1YSRKyYcgMYF32D9LPIQpJJTOI0YslCHw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=doqCPdLgdlTZSa9o7kccBJ5NMJ8VOc/Vhg/7rOrSIbI=;
+	b=eqtMbZ6qtau7xxMSJ9il3pjAuSBvweT0G0XHQNGIP5e5tQhi01Nga9jRI9Y2pDEe/NMC
+	 /rmZtK6ndBiA5KXLvd6iyCwalr5ELQZwBf4ekTRiux80bj8YahPLmRyaAQANT5+C/2VRG
+	 HC2u0YTMx8MvOLH3yar3yPIIprX3WETHAdV02IO2eTyAxVcLFXnyYK/4VxfQQ+CwtM+SF
+	 vZr6PD/auC0QqdVYtx4kumWXGbufjiIZK9mhWmGXnVXDvA5grWCDeLpKQ+cgAYPB7pv/i
+	 1C4htrgmtvXug6QGy0K+WvNFEZ8G6ZvLVQeyPdUYXP5hdCDTbxCBb867rQS+N/FSOyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gQUJbcNX;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=omg6X1zO;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62ED606A32C
-	for <linux-scsi@vger.kernel.org>; Fri,  4 Dec 2026 05:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A62ED606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9C4606A332
+	for <linux-scsi@vger.kernel.org>; Fri,  4 Dec 2026 05:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A9C4606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gQUJbcNX
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-93f269e335eso64700385a.3
-        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 21:47:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=omg6X1zO
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-921cf98f9e4so3175316d6.3
+        for <linux-scsi@vger.kernel.org>; Thu, 03 Dec 2026 21:47:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796363270; x=1796968070; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=07JnPhaIV9EA54qyRY4RkRKLb1+jDSQbz3+Pj7vOsxk=;
-        b=gQUJbcNXdsxMzKvb7sQYONbfAJXky+BHwaTXjip9VZhWGgeSpcV+e+tPCF+gI8tFh6
-         RciXcycVgk6eI8OxFY+F7mby24gGSE5pbVpFtdExE2/htri7+8W8ib5t/Xvf9H00ql0R
-         pMlhkEXinUzO8TJGOtWaNRynA24yLgWlqbgsngFtdb+nFyXs87x9jyCbmaPtC4lJ76QD
-         PPIPKFazOK0M4DvKfEphAtE03fJ7fT2i+aN2NVg/aTF8CBER4rCyZmmVQQB2qPQTppU5
-         Bh7OpWn5cLDBmsunuWrDKsFL+zFaJMt4ndOs2vZASmmro4SQ3qVnbipF4xYXMMmIBI9+
-         Wyyw==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=doqCPdLgdlTZSa9o7kccBJ5NMJ8VOc/Vhg/7rOrSIbI=;
+        b=omg6X1zOZHxSMVte6PyZtYrh14xYxL8oQPgj9MxrL85Y5ZkgZWjY09zH6e8Qy49Ajn
+         aZtt2FyMvTAfWAxGGkAV9fZ2fr5HIk9C4IL4TIVAvwu8JhjawWlClDuxYafCmU4iNlfF
+         mS5u2mpB1K3V7fYs6Kbe2HhYgfkUjVpNDyINkN60V+ScnQbecp9kcIGlOS8GxOSWRclA
+         M5WCgLyoGdyAxvryC66iajNqVZmm6vqUX47JnnPdmTCUSytPYjRAC1Qwnpj2Xe/obciF
+         if4AuM7OgPPoqJsqlf26ya5/ovomhzPVixI1seK9je7hA8yF3L+4WULHiKaJVK5pR/s5
+         /8ZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796363270; x=1796968070;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=07JnPhaIV9EA54qyRY4RkRKLb1+jDSQbz3+Pj7vOsxk=;
-        b=MKvAtCKSxzZjKWbQKz69GQkT3EX8lvylv1TuLnprGx1R1W1/xnVSOSKTQJMQOjbDAr
-         PsM3gtGMrqoYrrGUSb6z4hu02pZbotDpugsplrHu9+LRXQHXa0UIQ+Ta7s/LAmDvtoQ2
-         6zaTGQlDOh3c6hAbsnqDbUuZ/ArkrPN9u41sWeHmLW7Wa6nQ4F8yAGzuioJcRkS9wp5r
-         VL4PxOvHlN/lW7BLwMuzc2jIewJ5lWU3r0b/q5/RM7spWJI6QvH7lnP+RoqfFEC5u6Uu
-         ps8xdCGZgwDTN670L3uQ1TNePIyHl7RW2PKddaD3jK1Q3mHg3bBT+DIfE5u2EeJR5U2e
-         G9sg==
-X-Forwarded-Encrypted: i=1; AL+hErE8NXLPeiDIa37qptzJa1MDpZQOkz40X/MY0gFH7xnjikz9bGZtkCUd0mMGOBb3xGWNwUsabQXZZmnA@vger.kernel.org
-X-Gm-Message-State: APuU4Z92nFs7KwAojX8eLcwMg8i0qpzbxGnPy0JpcfW03SUgLiAyYFpZ
-	TzLTjJZtzWCrrBusVc6Sp8Z2D1RJshi/RBNtxIu6Ds1eazlTk/95Pc2cC8GQEZ5ImSc=
-X-Gm-Gg: AZFdTZeE1xm8rfN6OFz8xfGRDxvsjVD7J7KRjBwDCv+RHKcCbEv5sJ8XMlfIbsqsA9M
-	f+UpASmWxNrBp3XSNP1iNw0qaTc9n5B1R1x6P3qLAhJjHnSPdFnaAJaxSg+rm2F1X5xbYhslCgA
-	Zx+p3hhlp7HoqXgcfbDUo1VoZqJvpMcL67Ti8ZQWHOmlQexhmhYG5uQkMxETN36sBU0mXPUh37a
-	GRw6CgOQ3ns5Lg7syaO+TqbBf3ujPPofV1yGC/a6yX146IDbw8rKkfROzuInJ+dRaguvI4Zr3Le
-	R4sZRCmHY/yU8Dsvy61A/+ARZ4qtQBmpNsAbEgyt6olamR8h5npJvx/0NDNRrUMQG5etRVtA7hL
-	CzbzqwwozZaTYdwAa9eUdDaWvoqFtwkr8ePCE5/KHJlstqZIKlDPkt3U/UAyF3DKpditM0+h4gx
-	PnXFyqNNNqvlyH+i/MEdRtgmdiiUcu8Gkyu7hMmSMxkRXOc8Jjtf3gcMBXhqIz2amd1ScO5flwl
-	Q6Jd9IkDQCDRq8Bd4YJrJcO+wX7L1wBicLBhLJricD6Gm5RIscWFvvKlaCOHnl5tqPpJfNDJP4s
-	zN9uOwV9OjwBRdZ0Ki5QBLQ5mQOBaNMGuqW4S6wDYgQCvOeZIMuDuf7S5vT45o5aCxcOdi1iniM
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=doqCPdLgdlTZSa9o7kccBJ5NMJ8VOc/Vhg/7rOrSIbI=;
+        b=Ne+BkyEA8qXakwdw9CEG7114rgQg0PbZTcl6vOlK51fb1ydF20Gzb60cxQ3VfX3g6l
+         u9XZn0jXXfnnFcCOuykhi7+P0gsCp+19kxd8g8qukTEeDgLHvIvtXSuhE5EwutRh0GnJ
+         8atc6aN6rr+50L/janv10odGOKuuEo0Kxu25V6vd4qNhCLIt9Vgg+tu4W4DXdiWvcEBu
+         hHVrPTsr7M/tRi18hICFKm6yZuuzPBjnK17uZXeF90f50pkkqcZZMEwbypeFzch2z0Uo
+         cn2Yg/hgXk3g1FYMi3jQT/PpphjIcnuYskmnPksTvVtLEnWeO63op+TNBzM4HQnQrKBk
+         YThg==
+X-Forwarded-Encrypted: i=1; AL+hErHvev9VOfXP9WstCKqUA6is6GReEITmpiE6V5tb0zoSkAWy+0hlNG9f1WcmDBDol/liO6cfniRlYOvP@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WVyiKQzWrnaVU6MOe7n4fGUjyyPzCV8gNl4wG6cE2gW6/FcHR
+	HntqNUh/mYcbt+fBR0gbwJG5bzB2qZjbO9BCabuLMEAglLz/AF6HY2huV5/ewHn31nnMbBocx1K
+	88E3wkg4=
+X-Gm-Gg: AZFdTZc4jCAE/78cgzTJiD+k9NNe1tc7PQwk11ngwUPiar+wJ/O3QpAJIe0cMP1jYWp
+	+ec/i6cyMC/MN668UhMFv6T3la3QRIQdCiEj/XLJ7TdiJaKJyz+NkagKqasgH6Rg90Pk+gv2JRR
+	1Bmh+RIGmgAlqjS2mFrFO6Zx3PF5taXeCy1HvAtukdaq0liggYqKfRLaazNC27ZYr0wfO7ye6kb
+	TU5oJDkB1IoageSV5gd4BYmiUuFWKZycbpqHYQc/5+wlGYf+Z9+wFqxcacU29lpBqkAhf9FZpSl
+	xTP/a34vtMohr0OWGOT9uZK6CbQdvMcuiD1IVwOiIaBcizy/5PcZXZwOGDOEc4oiqIrED6mTblB
+	YHSLyCQwnMm81pVqburnLJAJfoDDeCBjZVMo6LHAClGlwaVBajWsbZlqNO7QXwcIBzmDXVGJgak
+	aO5yf5Dy18rVcoKJ+jvQh73DZfI81PYCrARpiTU60YriWQPo41X1HypXtVprwyGtUF90FpPzgvw
+	ggHo5ZTr4YiixYiwVawysCpELzh7rNyho8UtDjuea+uxCliCgbAu8Xa1taijRY2fgIDMiYuY1eN
+	Dd2c2Dt3ScCq+KPkhCPUFPgDx7h/J7NpL7BwedDz3VlRQLEzZ/KGsV3dqtLIpzyRyZu3CBbGpsw
 	=
-X-Received: by 2002:a05:620a:2714:b0:949:5fa1:4e5d with SMTP id af79cd13be357-94a82f119afmr138289485a.64.1796363269657;
-        Thu, 03 Dec 2026 21:47:49 -0800 (PST)
+X-Received: by 2002:a05:6214:2241:b0:921:2124:71e with SMTP id 6a1803df08f44-921e244eebcmr13984026d6.16.1796363270282;
+        Thu, 03 Dec 2026 21:47:50 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:62:766c:1c4a:276e])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05627a5sm14788926d6.10.2026.12.03.21.47.49
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 21:47:49 -0800 (PST)
+        Thu, 03 Dec 2026 21:47:50 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: "Martin K. Petersen" <mkp@kernel.org>
 Cc: Mike Christie <michael.christie@oracle.com>,
@@ -85,10 +87,12 @@ Cc: Mike Christie <michael.christie@oracle.com>,
 	Ziheng Wei <zihengw03@163.com>,
 	target-devel@vger.kernel.org,
 	linux-scsi@vger.kernel.org
-Subject: [PATCH v3 scsi-fixes 0/3] scsi: target: iscsi: SNACK Reject and range fixes
-Date: Fri,  4 Dec 2026 00:47:45 -0500
-Message-ID: <20261204054748.45560-1-bugs@stellman-greene.com>
+Subject: [PATCH v3 scsi-fixes 1/3] scsi: target: iscsi: Don't drop live command refs on SNACK Reject
+Date: Fri,  4 Dec 2026 00:47:46 -0500
+Message-ID: <20261204054748.45560-2-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204054748.45560-1-bugs@stellman-greene.com>
+References: <20261204054748.45560-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -102,36 +106,151 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-Patch 1 stops the Data and R2T SNACK handlers from rejecting the live
-SCSI command and keeps the connection up. Patch 2 checks those ranges
-without u32 wrap. Patch 3 limits Status SNACKs to StatSNs that were
-sent and not yet acknowledged.
+Out-of-range Data or R2T SNACKs make iscsit_handle_recovery_datain()
+and iscsit_handle_r2t_snack() reject a live SCSI command, dropping its
+reference. Queue the Reject on a separate command instead. The
+connection now stays up, so allocate that command without waiting for a
+tag and close the connection if none is free, so repeated bad SNACKs
+can't block the RX thread.
 
-The series applies to Linux 7.4-rc5 after this two-patch series:
-https://lore.kernel.org/r/20261202164950.49838-1-bugs@stellman-greene.com
+The issue was found by OpenAI GPT-6 (Codex) running Quality Playbook,
+an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix and this changelog were drafted with OpenAI GPT-6 (Codex) and
+Claude Opus 5.5 and reviewed by me.
 
-Ziheng Wei's patch also holds cmd_lock while queueing in
-iscsit_handle_status_snack(), so it overlaps with 3/3:
-https://lore.kernel.org/all/20261130103511.1384218-1-zihengw03@163.com/
+Fixes: 3e1c81a95f0d ("iscsi-target: Refactor RX PDU logic + export request PDU handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v3: Allocate keep-connection Rejects without sleeping (tag exhaustion
+found by the Sashiko review of v2).
+v2: https://lore.kernel.org/r/20261202165734.51018-2-bugs@stellman-greene.com
+v1: https://lore.kernel.org/r/20261130062812.56660-2-bugs@stellman-greene.com
 
-v3: 1/3 allocates keep-connection Rejects without sleeping, after the
-Sashiko review of v2; 2/3 and 3/3 are unchanged.
-v2: https://lore.kernel.org/r/20261202165734.51018-1-bugs@stellman-greene.com
-v1: https://lore.kernel.org/r/20261130062812.56660-1-bugs@stellman-greene.com
+Tested on Linux 7.4-rc5 (fe6ff8d5d675) plus the prerequisite series and
+v2 of this series, in arm64 QEMU with KASAN, ERL=1 and
+default_cmdsn_depth=1: before this change the 40th out-of-range Data
+SNACK got no response within 3 seconds; with it, the target closed the
+connection.
+A reproducer is available on request.
 
-Andrew Stellman (3):
-  scsi: target: iscsi: Don't drop live command refs on SNACK Reject
-  scsi: target: iscsi: Check Data and R2T SNACK ranges without wrap
-  scsi: target: iscsi: Bound Status SNACKs to unacknowledged StatSNs
+ drivers/target/iscsi/iscsi_target.c      | 22 ++++++++++++++++------
+ drivers/target/iscsi/iscsi_target.h      |  2 ++
+ drivers/target/iscsi/iscsi_target_erl1.c | 16 +++++++++-------
+ 3 files changed, 27 insertions(+), 13 deletions(-)
 
- drivers/target/iscsi/iscsi_target.c      | 27 +++++++---
- drivers/target/iscsi/iscsi_target.h      |  2 +
- drivers/target/iscsi/iscsi_target_erl1.c | 74 +++++++++++++-----------
- drivers/target/iscsi/iscsi_target_erl1.h |  5 +-
- drivers/target/iscsi/iscsi_target_nego.c |  2 +
- 5 files changed, 68 insertions(+), 42 deletions(-)
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index a8d44ac00abb..780adb06970e 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -784,14 +784,13 @@ static void __exit iscsi_target_cleanup_module(void)
+ 	kfree(iscsit_global);
+ }
+ 
+-int iscsit_add_reject(
+-	struct iscsit_conn *conn,
+-	u8 reason,
+-	unsigned char *buf)
++static int iscsit_add_reject_common(struct iscsit_conn *conn, u8 reason,
++				    unsigned char *buf, bool keep_conn)
+ {
+ 	struct iscsit_cmd *cmd;
+ 
+-	cmd = iscsit_allocate_cmd(conn, TASK_INTERRUPTIBLE);
++	cmd = iscsit_allocate_cmd(conn, keep_conn ? TASK_RUNNING :
++					TASK_INTERRUPTIBLE);
+ 	if (!cmd)
+ 		return -1;
+ 
+@@ -814,10 +813,21 @@ int iscsit_add_reject(
+ 	cmd->i_state = ISTATE_SEND_REJECT;
+ 	iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
+ 
+-	return -1;
++	return keep_conn ? 0 : -1;
++}
++
++int iscsit_add_reject(struct iscsit_conn *conn, u8 reason, unsigned char *buf)
++{
++	return iscsit_add_reject_common(conn, reason, buf, false);
+ }
+ EXPORT_SYMBOL(iscsit_add_reject);
+ 
++int iscsit_add_reject_keep_conn(struct iscsit_conn *conn, u8 reason,
++				unsigned char *buf)
++{
++	return iscsit_add_reject_common(conn, reason, buf, true);
++}
++
+ static int iscsit_add_reject_from_cmd(
+ 	struct iscsit_cmd *cmd,
+ 	u8 reason,
+diff --git a/drivers/target/iscsi/iscsi_target.h b/drivers/target/iscsi/iscsi_target.h
+index f4addae2aae4..6c31fbe58588 100644
+--- a/drivers/target/iscsi/iscsi_target.h
++++ b/drivers/target/iscsi/iscsi_target.h
+@@ -30,6 +30,8 @@ extern int iscsit_reset_np_thread(struct iscsi_np *, struct iscsi_tpg_np *,
+ 				struct iscsi_portal_group *, bool);
+ extern int iscsit_del_np(struct iscsi_np *);
+ extern int iscsit_reject_cmd(struct iscsit_cmd *cmd, u8, unsigned char *);
++int iscsit_add_reject_keep_conn(struct iscsit_conn *conn, u8 reason,
++				unsigned char *buf);
+ extern void iscsit_set_unsolicited_dataout(struct iscsit_cmd *);
+ extern int iscsit_logout_closesession(struct iscsit_cmd *, struct iscsit_conn *);
+ extern int iscsit_logout_closeconnection(struct iscsit_cmd *, struct iscsit_conn *);
+diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
+index 44b851e4a602..312e0502b9f0 100644
+--- a/drivers/target/iscsi/iscsi_target_erl1.c
++++ b/drivers/target/iscsi/iscsi_target_erl1.c
+@@ -129,7 +129,8 @@ static int iscsit_handle_r2t_snack(
+ 			" protocol error.\n", cmd->init_task_tag, begrun,
+ 			(begrun + runlength), cmd->acked_data_sn);
+ 
+-		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
++		return iscsit_add_reject_keep_conn(cmd->conn,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
+ 	}
+ 
+ 	if (runlength) {
+@@ -138,7 +139,7 @@ static int iscsit_handle_r2t_snack(
+ 			" with BegRun: 0x%08x, RunLength: 0x%08x, exceeds"
+ 			" current R2TSN: 0x%08x, protocol error.\n",
+ 			cmd->init_task_tag, begrun, runlength, cmd->r2t_sn);
+-			return iscsit_reject_cmd(cmd,
++			return iscsit_add_reject_keep_conn(cmd->conn,
+ 					ISCSI_REASON_BOOKMARK_INVALID, buf);
+ 		}
+ 		last_r2tsn = (begrun + runlength);
+@@ -398,7 +399,8 @@ static int iscsit_handle_recovery_datain(
+ 			" protocol error.\n", cmd->init_task_tag, begrun,
+ 			(begrun + runlength), cmd->acked_data_sn);
+ 
+-		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
++		return iscsit_add_reject_keep_conn(conn,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
+ 	}
+ 
+ 	/*
+@@ -409,14 +411,14 @@ static int iscsit_handle_recovery_datain(
+ 		pr_err("Initiator requesting BegRun: 0x%08x, RunLength"
+ 			": 0x%08x greater than maximum DataSN: 0x%08x.\n",
+ 				begrun, runlength, (cmd->data_sn - 1));
+-		return iscsit_reject_cmd(cmd, ISCSI_REASON_BOOKMARK_INVALID,
+-					 buf);
++		return iscsit_add_reject_keep_conn(conn,
++				ISCSI_REASON_BOOKMARK_INVALID, buf);
+ 	}
+ 
+ 	dr = iscsit_allocate_datain_req();
+ 	if (!dr)
+-		return iscsit_reject_cmd(cmd, ISCSI_REASON_BOOKMARK_NO_RESOURCES,
+-					 buf);
++		return iscsit_add_reject_keep_conn(conn,
++				ISCSI_REASON_BOOKMARK_NO_RESOURCES, buf);
+ 
+ 	dr->data_sn = dr->begrun = begrun;
+ 	dr->runlength = runlength;
 -- 
 2.53.0
 
