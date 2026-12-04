@@ -1,100 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410164;
-	b=bREMStEjCI+cf+nTYpa+N9nJ3d6tcEeoXXmTEbqP8Ko1TXblRcSznqMUA+9HWMXrSEfk
-	 G+CWQVBaMEZwWYowV3GXTC2flXOWMegsbRDpNUJw0grdHvpaDeDDdFU8xuJK9KMSRUrYa
-	 cQafh3R3K5uWHBkZ9PQsdBdwJnPiwmVyXJ97mtPz0IS2PoP97xvbZw3BPVBD3oTNRawqu
-	 2Rql7fGSJBljYQfM/TkL9OR3Cip5tNVbh5zyBwUd2epvssVDDRUIB5xRNV4zsmuhyKOgI
-	 HAVAEv5eJMz2ptnu4EsfqZiqoQ7kU+2fEZRgOw0NnfKRoRa0vM4f+PmvKviOMSqZj0w==
+	t=1796410418;
+	b=p7FCg9nnTdkciEaFVXDOxQ+m5OQUV2EBOYXwwxqnLby5lJ7If3crt8a/BhL7daruEKTH
+	 L8ozH6jNGKdSGbNs0Kd9I1wPtDmWWluw4KlvZQ7wgGL85Wf7CMwVpP5YzI7EKKhDv5cxI
+	 P60kq//hGJYM3xh5bN6tBtIdVWbdM0b/nDjYLko9RyB/ySexjWdYSBGe0CtQwO/JGQtUF
+	 wZAUICCKZ//LOhIg1TcqOkg/UQ81O4NDmzeGodohcy1MwmWbhbjA2RpkPFWSdQHonWZ3Z
+	 cwolKILmRdcrEpONZB4zXXWmrnoDzpbSZXd1cDyEj/UyQ/gb+a6tjd6JNKkbUJ5rHAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410164;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zlOrfbz9rhbuNPXZDmQKQoceJdCJ6p0PrlFjJX4Xdq0=;
-	b=E1hZKR3BPEBt2EitgCZ71mCvHHzWIqtMfcGTMd1Xr0gNCA2Xr1s7TgKTGmNn5W6yMoEJ
-	 HWFMqdGzh7CXIbeXt5+OYyjgjocMwgAq6+A4FKSKEh4ZLrHLVHCDAYhoXG1q0nSzjc0eU
-	 8qf87foNSvXvwXyN5oJ/VtTen/u7xF5WscG+OAnfvGsk6tDEYFpQqeuHc9J0H5TNLEm0s
-	 qcIbLLcrot5kxgIM8qyhhpJk2BB4krlE+a0jVvBmusxBHKGyOIZdCNMTh2yta++4iHOl7
-	 6Pqz+eR8eFtCWRR+5kbLdALD+QcrZyR/ruO+FXVwbCpIvkv+ojp+YhXR9RZ19Fx9TZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410418;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=50dIE+YWt3zODTpPG6gJxB4MeNqL9smEBmrFLhOCInw=;
+	b=ReumdTrY9Qg5Y965NdpHd+p31MfoWZf0zaQXqZv+7g9aPMBflqR/7Ccueo4/dUm9DmS/
+	 iT8Tk6uQE5oC3NnHLGKpw1uFll0mR+sbKUAK5TaVvkfsdzFzLpX23HpopKWWB4qBpqQxM
+	 7G70QNsIc+EXfzRyi42MQ0l+K446aZDZEgNNyIpHA58kvxZdCJllkzPGRfF0YctQ2yIKF
+	 NdRMWdJG9Dmrc1AvLk+C0bKblmdApdxsYlACf/f+mfuBE1lavynscS07tHmx9vBTNpg9X
+	 lvlAE2Riwpu5VAok1pYF3DUl++aJ2aHrt62Ojnz3mLBURfLB7wfoYkn5KTLV7vZeGLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FGb2eqys;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z+HojbLW;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EOBvY7qb;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FE9606A322
-	for <linux-scsi@vger.kernel.org>; Fri,  4 Dec 2026 18:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5FE9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47300606A322
+	for <linux-scsi@vger.kernel.org>; Fri,  4 Dec 2026 18:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47300606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FGb2eqys
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1392335c88.0
-        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 10:49:23 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z+HojbLW;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EOBvY7qb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796410417;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=50dIE+YWt3zODTpPG6gJxB4MeNqL9smEBmrFLhOCInw=;
+	b=Z+HojbLWdFq/+bgWXBztXYqurjP8u7jWYnlOC1nRxsfq/SPQ9S8ezKPjT+RXbM2Q69v+b8
+	4zt6Kv2f3A0W5D6GNwbiXyUsiC/kz+M3a+bXsxZ3ooEratZdIomUBgwi6aYXYo1lb4QYwR
+	458IV+Ny7YCJo1z+J1swDvrbiGyBtik=
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
+ [209.85.216.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-508-Du-HZRSYP5OBISYgw2zepw-1; Fri, 4 Dec 2026 18:53:34 +0000
+X-MC-Unique: Du-HZRSYP5OBISYgw2zepw-1
+X-Mimecast-MFC-AGG-ID: Du-HZRSYP5OBISYgw2zepw_1796410414
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so1160107a91.2
+        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 10:53:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410163; x=1797014963; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zlOrfbz9rhbuNPXZDmQKQoceJdCJ6p0PrlFjJX4Xdq0=;
-        b=FGb2eqysZk2S4nqCw9SS2vuBvdHIJJQmJB+RuVVnkq7L44I2VD/VZ9ZYspBdw7Cd66
-         85k6nE6jUMYrOfbu/5WV/WL66vGXcS6RS7V1qEYihyKRDRvhRhNuzutf/ULdM2a2Iqou
-         nnZAkaZTFHUFL8mjo1y74lVWTKzBzdb16pXDa0ZhAEAqXxbKBe1GmbKuUp/s49w0R16T
-         9/9laW+ICiIotQnLEqK05xap+8jUCXnmwjXdJSe5S2ivofFe68ujmiPG9B5wFaRpY3FM
-         sL+EPlnO/AJkJPV6X4OMDa6JbQp0HaiVs0ocFh9qJmvZF6xCMKjm/rJBynAlz9wG/zjf
-         uqew==
+        d=redhat.com; s=google; t=1796410414; x=1797015214; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=50dIE+YWt3zODTpPG6gJxB4MeNqL9smEBmrFLhOCInw=;
+        b=EOBvY7qbrulZkgcdoPauakWVTkFIz0M3ug5gxUjJIpWbQmwNJCoFufPH5ZfpxH+FHA
+         mbC2scoeXip0XGp4gZsBf+tkpTA8zr+M7I5z4Od+t3GGNDuVtjeBqCJh3aPwJMk6mffW
+         AFCwXQtLev0faESDqOkh1O0Tqo9glcRCY5G+vOcLdmaKsumC5PQjAoEr1tSZWsxfwz2S
+         BFSxlmKf8a0t4BxxEmgtiW/rAsVh3Oe+4x9H87OIPd5jDv7fsgSSb1ZzNH5fANEIuknN
+         uAx1UUUDwqOTuPVziA40hMggJ1kmMeJt48lZxKMibQzZHpAiZbJOjAEsLOf8Z9sf1naw
+         kRdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410163; x=1797014963;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zlOrfbz9rhbuNPXZDmQKQoceJdCJ6p0PrlFjJX4Xdq0=;
-        b=s52vn/mBoXDYPtxaoncMtvi9OW7OeDFVwz+xiss0iBVxMiSwjblAsgZSF90I12fUOB
-         CdAb0PQCd0++uU8iQ+lxWs0TtPomQbz8CJxCj92akaMaRgQK6NyPfHdVEKEmnn/ZJ0Ov
-         648+N7deKmdOZ/35Cd+sRcjH+8XLf4yrnPlpdPEDyKzi/SkK7B7ig4KeE9H92NLlwYph
-         gleituvg4McXKfe9Yln7vic+BSZ5IrlKwBzy0JftTo44xscNIZFR/OwAeY9esIZRRFfd
-         BZRBPF49wY+u9gCD7Qbytr73dxygmVwB3GIDUgvvVnCGrYOF5LWnfqRymZ+iFF0YYbq/
-         dAkA==
-X-Forwarded-Encrypted: i=1; AL+hErF6whoKHnH0wM78qkpHL3ltzF8Zk/bf5i8mGBNsUKDQeCsC7WnmeXpWzzCIs1VU524RJHa2TeODsjnJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8CmK+ZkuHnrDYQD6B/s+IaCOGSTSst42IbzKK/0PoTJkdM1RAj
-	ImlruhMo/BH9uh9QXijhG2t/phVdyEhJWZDStjg5QCwlETf7Gzgi0HFL
-X-Gm-Gg: AZFdTZfyfZKdfn/miuEIVsKIvhqBHR10Pn5W0WwYx6B2O0yidWsp6rOegmVg7BkUeW4
-	MloPgzlnHsMMFLubPrmZZhiGSyWnE/Lkz/zxkL6iFf3FsmHFCDkh5IScffHBlS5W/sSP/M4w1BD
-	lLgZCskZc3JC9Z+EdaD8VCPrP0Hq0i0yH5Lq7A75Syn3VLmp3YFFdGdCU33/U8O3202F52354u0
-	ZPEG7jo9QvXLq9Y5BF72SukigvMETuyXfnGVlCiMgUS6biEz/qmvmsV3dugB4hugr1jDLAJY03y
-	CC8potk0LnV2XaiYJkcPgxqfaCW4DSUUvhQ0gr9o3B57EWVpDNj3vOvu9kYYjs2lTvT/W6p0u6k
-	kCXx8yJ0MJ7l+AOaqAyvjZhPHOuqFmOjRfJG3GNgR0LJXaXjTH4diVsg9mu2DvfS9jr8Esgu7do
-	9+hB7mRGuiWKbs1IpUcECrs70SUwMDk7PgReU+zaCVL4Aw/xpdPmG9l2QPe9agrIO3FrO3bD00Z
-	1/ABBfciKmBMys+xNayfcVevG/43x7HrWAmBLTpiwEj954A2rucCZXXHtNcma6xkmZv8FiPidCo
-	SK/hQLVAgS5L6JGSoFotPE+mqHlsEK+IKxNKx5nS5LvQ83dqlhCmkPGHm3fjkxl1OydJPrRmH8z
-	+qEd94ECQz/6T
-X-Received: by 2002:a05:7023:e58:10b0:1b5:31e4:9970 with SMTP id a92af1059eb24-1b5d70fb6c5mr2396354c88.8.1796410163112;
-        Fri, 04 Dec 2026 10:49:23 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm8075277c88.11.2026.12.04.10.49.22
+        d=1e100.net; s=20260707; t=1796410414; x=1797015214;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=50dIE+YWt3zODTpPG6gJxB4MeNqL9smEBmrFLhOCInw=;
+        b=iqXNFi+tH6sl/+T+dubouBf01dmIG0OEZnoxdjOM+AqpACHryLfbxB9T6lMZeltgkX
+         g4eE89LaiAVM/3SW00M1dD6/OaS+GjiIkKW86+JQ/pBIa5q7vn1QECpgHP5a4XMRtbKC
+         oXpgZyVArm0w6scLBUN6kloL+AlecDoS4quvAXlX3s33WXjczIloq/8u6j+YWlZ/+7jf
+         aaj8zGKUkwAvA7g3GtXuoQBhj9tXEWqAfgFnDeFhhy/qlS30RV5Uk1AJ8QjPS5ORiWX5
+         +fYV4wx6zKJ9IAc4Ywh45N0xljRpICAZtzhO6ECy5k5rFFBZeqo82/HxdJojniQJC4qj
+         TKLw==
+X-Gm-Message-State: AB4q+uFvUXcyxo1zV6xDgXHnYd2ohORC36Jpi8EW1V1yYaaMXEs8z0UG
+	eCQqpmpMBaEHyaWfmS+MUfsAW1N27uBosMgpSNjOgfOFKUqQamjXmJ927Ms+vFfeIiS24KyevNN
+	mgslkMENBufn0h8ZmPRsXENKO+kYseInQSrw6K4FwENmbj2dYTnTB+nZLkvurZaYKaJsHgm8=
+X-Gm-Gg: AZFdTZdK9sF+AUPMw75+NkfEOgOySv1ltG+/+iGbaqqL1DIRKULSyoCmXPVAnOSSnNc
+	uLuM1s89Q5MUD+P6M0GhYBUhpbwZApZC+FPR03dnZgMHh118t1C7QCnIOl5tOjdEWTIG2d+7pUp
+	atJokT6oGHvV6ZIP5gv2+rB5zvfvGrd/iWPRJnwijLDs7Xvzv/TGueLTi9nDY1shGrban5cVHbB
+	pph69J3U4r4+ibnDlskzskCDo3zQJlxwkSmWlq08Rcb74pCSeP4gSP5cfVYc7NYZqEK72lJCHFz
+	cPJj+bcBQWedGFx2Q6NONwR+IrTZcxBjQxANiyW4fu9VvJxKYi0uqyc7lzx0wvBFpBoUUjVnlEW
+	SH8sejMovR7/3ulF6iUFJ7o8FjYnporCQ+jn8XdI03vnMPgPMKnJg29hbo9G3pkrJPJEVwCB6El
+	sMZfaz+1sR5aYMMwoEkHNRgwCjiQE40JtQsPJL6Ia4FXLIcFda4PCf/FrbayRzH+ZBHuddYUo=
+X-Received: by 2002:a17:90b:3804:b0:3a8:32f2:f4a5 with SMTP id 98e67ed59e1d1-3b5e067266fmr2856830a91.53.1796410413421;
+        Fri, 04 Dec 2026 10:53:33 -0800 (PST)
+X-Received: by 2002:a17:90b:3804:b0:3a8:32f2:f4a5 with SMTP id 98e67ed59e1d1-3b5e067266fmr2856808a91.53.1796410412835;
+        Fri, 04 Dec 2026 10:53:32 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168ca65bsm146228a91.4.2026.12.04.10.53.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:49:22 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Sathya Prakash <sathya.prakash@broadcom.com>,
-	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
-	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
-	Ranjan Kumar <ranjan.kumar@broadcom.com>
-Cc: "Martin K . Petersen" <martin.petersen@oracle.com>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Bhaktipriya Shridhar <bhaktipriya96@gmail.com>,
-	MPT-FusionLinux.pdl@broadcom.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] scsi: mptfusion: Handle firmware events one at a time again
-Date: Fri,  4 Dec 2026 10:49:15 -0800
-Message-Id: <20261204184915.1686726-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        Fri, 04 Dec 2026 10:53:32 -0800 (PST)
+Message-ID: <d70ed6eca0319e3e6d318c702c2e3868d80d5257.camel@redhat.com>
+Subject: Re: [PATCH v2] scsi: qla2xxx: Take the port from ISP control/status
+From: Laurence Oberman <loberman@redhat.com>
+To: Nilesh Javali <njavali@marvell.com>, mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org, GR-FC-Storage-Upstream@marvell.com, 
+	emilne@redhat.com, jmeneghi@redhat.com, hare@suse.com
+Date: Fri, 04 Dec 2026 13:53:27 -0500
+In-Reply-To: <20261204050540.738413-1-njavali@marvell.com>
+References: <20261204050540.738413-1-njavali@marvell.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -104,71 +119,276 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-mptsas handles firmware events, such as device hot plug and expander
-status changes, as work items on ioc->fw_event_q. The SAS topology code
-relies on these handlers running one at a time. For example,
-mptsas_hotplug_work() looks up an expander's port_info with
-mptsas_find_portinfo_by_handle() without sas_topology_mutex, although
-the comment above that function says the mutex must be held, and then
-passes it to mptsas_expander_refresh(). mptsas_expander_delete(), run
-for an expander "not responding" event, unlinks and frees the same
-port_info, also without the mutex.
+On Fri, 2026-12-04 at 10:35 +0530, Nilesh Javali wrote:
+> Hyper-V DDA forces PCI_INTERRUPT_PIN to 0 and every function to 0, so
+> every port picked port 0 NVRAM; pci-hyperv clears the pin at any
+> width.
+>=20
+> Read physical port from passed-through ctrl_status after
+> iospace_config:
+> 27/28/29 use bits 15:12; 25xx and other FWI2 use bit 15. Skip the
+> read
+> when ctrl_status is ISP_REG_DISCONNECT (0xffffffff). Override port_no
+> from csr when INTx pin is 0; vfio multi-function and ISP8031 FCoE use
+> csr for NVRAM while bare metal keeps the valid pin path from
+> set_isp_flags(). port_no_from_csrx updates port_no only; portnum
+> stays
+> PCI_FUNC() from probe for QLA83xx IDC. Port csr probe logs use
+> 0x019a/0x019b.
+>=20
+> Cc: stable@vger.kernel.org
+> Fixes: 7268e509b43a ("scsi: qla2xxx: Handle INTx not connected while
+> passing through")
+> Reported-by: Laurence Oberman <loberman@redhat.com>
+> Reported-by: Sashiko <sashiko-dev@google.com>
+> Signed-off-by: Nilesh Javali <njavali@marvell.com>
+> ---
+> =C2=A0drivers/scsi/qla2xxx/qla_dbg.c |=C2=A0 2 +-
+> =C2=A0drivers/scsi/qla2xxx/qla_fw.h=C2=A0 |=C2=A0 5 ++-
+> =C2=A0drivers/scsi/qla2xxx/qla_os.c=C2=A0 | 75
+> ++++++++++++++++++++++++++++++++--
+> =C2=A03 files changed, 76 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/drivers/scsi/qla2xxx/qla_dbg.c
+> b/drivers/scsi/qla2xxx/qla_dbg.c
+> index 196cfa8f8623..cdf7940eab53 100644
+> --- a/drivers/scsi/qla2xxx/qla_dbg.c
+> +++ b/drivers/scsi/qla2xxx/qla_dbg.c
+> @@ -10,7 +10,7 @@
+> =C2=A0 * ----------------------------------------------------------------=
+-
+> -----
+> =C2=A0 * |=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 Level=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 |=C2=A0=C2=A0 Last Value Used=C2=A0 |=C2=A0=C2=A0=C2=A0=C2=A0
+> Holes	|
+> =C2=A0 * ----------------------------------------------------------------=
+-
+> -----
+> - * | Module Init and Probe=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x0199=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0
+> |=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 |
+> + * | Module Init and Probe=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x019b=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0
+> |=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 |
+> =C2=A0 * | Mailbox commands=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x1206=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 0x11a5-
+> 0x11ff	|
+> =C2=A0 * | Device Discovery=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x2134=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 0x2112-
+> 0x2115=C2=A0 |
+> =C2=A0 * |=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 | 0x2127-
+> 0x2128=C2=A0 |
+> diff --git a/drivers/scsi/qla2xxx/qla_fw.h
+> b/drivers/scsi/qla2xxx/qla_fw.h
+> index 98bc4a57b59b..400088e0a9e7 100644
+> --- a/drivers/scsi/qla2xxx/qla_fw.h
+> +++ b/drivers/scsi/qla2xxx/qla_fw.h
+> @@ -1173,7 +1173,10 @@ struct device_reg_24xx {
+> =C2=A0#define CSRX_FLASH_ACCESS_ERROR	BIT_18	/* Flash/NVRAM
+> Access Error. */
+> =C2=A0#define CSRX_DMA_ACTIVE		BIT_17	/* DMA Active
+> status. */
+> =C2=A0#define CSRX_DMA_SHUTDOWN	BIT_16	/* DMA Shutdown control
+> status. */
+> -#define CSRX_FUNCTION		BIT_15	/* Function number. */
+> +#define CSRX_FUNCTION		BIT_15	/* 24xx function 0 or 1. */
+> +/* Physical port 0-3 on 27xx/28xx/29xx. */
+> +#define CSRX_PORT_MASK		(BIT_15 | BIT_14 | BIT_13 | BIT_12)
+> +#define CSRX_PORT_SHIFT		12
+> =C2=A0					/* PCI-X Bus Mode. */
+> =C2=A0#define CSRX_PCIX_BUS_MODE_MASK	(BIT_11|BIT_10|BIT_9|BIT_8)
+> =C2=A0#define PBM_PCI_33MHZ		(0 << 8)
+> diff --git a/drivers/scsi/qla2xxx/qla_os.c
+> b/drivers/scsi/qla2xxx/qla_os.c
+> index ef276fbe5f56..232cc3e7a875 100644
+> --- a/drivers/scsi/qla2xxx/qla_os.c
+> +++ b/drivers/scsi/qla2xxx/qla_os.c
+> @@ -2704,6 +2704,68 @@ static struct isp_operations qla29xx_isp_ops =3D
+> {
+> =C2=A0	.initialize_adapter	=3D qla2x00_initialize_adapter,
+> =C2=A0};
+> =C2=A0
+> +/*
+> + * Physical port from the ISP control/status register.
+> + *
+> + * The register is in the MMIO block mapped by iospace_config (BAR0
+> on
+> + * 27xx/28xx/29xx, BAR1 on 25xx). Hyper-V does not emulate it, so it
+> + * still names the port when DDA presents every function as function
+> 0
+> + * and forces PCI_INTERRUPT_PIN to 0.
+> + *
+> + * When PCI_INTERRUPT_PIN reads 0 (vfio, Hyper-V DDA), read the
+> physical
+> + * port: 27xx/28xx/29xx use ctrl_status[15:12] for port 0-3; the
+> bit-15
+> + * path sets port_no for 25xx and other FWI2; bits 14:12 are not a
+> port
+> + * number on 25xx. When the pin is valid, keep port_no from
+> set_isp_flags().
+> + * portnum stays PCI_FUNC() from probe for IS_QLA83XX IDC.
+> + * Read this after
+> + * iospace_config() and before qla24xx_reset_risc() writes
+> + * ctrl_status. Do not decrement.
+> + */
+> +static void
+> +qla2x00_port_no_from_csrx(struct qla_hw_data *ha)
+> +{
+> +	struct device_reg_24xx __iomem *reg;
+> +	u32 csr, port;
+> +	u8 pin =3D 0;
+> +
+> +	if (!IS_FWI2_CAPABLE(ha) || IS_P3P_TYPE(ha) || !ha->iobase)
+> +		return;
+> +
+> +	pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &pin);
+> +	if (pin)
+> +		return;
+> +
+> +	reg =3D &ha->iobase->isp24;
+> +	csr =3D rd_reg_dword(&reg->ctrl_status);
+> +	if (csr =3D=3D ISP_REG_DISCONNECT)
+> +		return;
+> +
+> +	if (IS_QLA27XX(ha) || IS_QLA28XX(ha) || IS_QLA29XX(ha)) {
+> +		port =3D (csr & CSRX_PORT_MASK) >> CSRX_PORT_SHIFT;
+> +		if (port > 3) {
+> +			ql_log_pci(ql_log_warn, ha->pdev, 0x019a,
+> +			=C2=A0=C2=A0=C2=A0 "port %u from ctrl_status=3D0x%x is out of
+> range.\n",
+> +			=C2=A0=C2=A0=C2=A0 port, csr);
+> +			return;
+> +		}
+> +		ha->port_no =3D port;
+> +		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
+> +		=C2=A0=C2=A0=C2=A0 "port %u ctrl_status=3D0x%x replaces the INTx
+> pin.\n",
+> +		=C2=A0=C2=A0=C2=A0 port, csr);
+> +		return;
+> +	}
+> +
+> +	ha->port_no =3D (csr & CSRX_FUNCTION) ? 1 : 0;
+> +	if (IS_QLA25XX(ha))
+> +		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
+> +		=C2=A0=C2=A0=C2=A0 "25xx port %u ctrl_status=3D0x%x replaces the INTx
+> pin.\n",
+> +		=C2=A0=C2=A0=C2=A0 ha->port_no, csr);
+> +	else
+> +		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
+> +		=C2=A0=C2=A0=C2=A0 "INTx pin is 0; ctrl_status=3D0x%x port=3D%u.\n",
+> +		=C2=A0=C2=A0=C2=A0 csr, ha->port_no);
+> +}
+> +
+> =C2=A0static inline void
+> =C2=A0qla2x00_set_isp_flags(struct qla_hw_data *ha)
+> =C2=A0{
+> @@ -2889,7 +2951,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+> =C2=A0		/* Get adapter physical port no from interrupt pin
+> register. */
+> =C2=A0		pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN,
+> &ha->port_no);
+> =C2=A0		if (ha->port_no =3D=3D 0) {
+> -			/* None of INT[A|B|C|D] may be virtualized
+> by vfio */
+> +			/*
+> +			 * vfio and Hyper-V DDA clear or force the
+> pin to 0;
+> +			 * PCI_FUNC() is not the physical port on
+> quad adapters.
+> +			 * 25xx/27xx/28xx/29xx replace port_no from
+> +			 * ctrl_status in
+> qla2x00_port_no_from_csrx() when
+> +			 * the INTx pin reads 0.
+> +			 */
+> =C2=A0			ha->port_no =3D PCI_FUNC(ha->pdev->devfn);
+> =C2=A0		} else if (IS_QLA25XX(ha) || IS_QLA2031(ha) ||
+> IS_QLA27XX(ha) ||
+> =C2=A0			=C2=A0=C2=A0 IS_QLA28XX(ha) || IS_QLA29XX(ha)) {
+> @@ -3256,7 +3324,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const
+> struct pci_device_id *id)
+> =C2=A0		ha->mr.host_info_resend =3D false;
+> =C2=A0		ha->mr.hinfo_resend_timer_tick =3D
+> QLAFX00_HINFO_RESEND_INTERVAL;
+> =C2=A0	} else if (IS_QLA27XX(ha)) {
+> -		ha->portnum =3D PCI_FUNC(ha->pdev->devfn);
+> =C2=A0		ha->max_fibre_devices =3D MAX_FIBRE_DEVICES_2400;
+> =C2=A0		ha->mbx_count =3D MAILBOX_REGISTER_COUNT;
+> =C2=A0		req_length =3D REQUEST_ENTRY_CNT_83XX;
+> @@ -3273,7 +3340,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const
+> struct pci_device_id *id)
+> =C2=A0		ha->nvram_conf_off =3D ~0;
+> =C2=A0		ha->nvram_data_off =3D ~0;
+> =C2=A0	} else if (IS_QLA28XX(ha)) {
+> -		ha->portnum =3D PCI_FUNC(ha->pdev->devfn);
+> =C2=A0		ha->max_fibre_devices =3D MAX_FIBRE_DEVICES_2400;
+> =C2=A0		ha->mbx_count =3D MAILBOX_REGISTER_COUNT;
+> =C2=A0		req_length =3D REQUEST_ENTRY_CNT_83XX;
+> @@ -3290,7 +3356,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const
+> struct pci_device_id *id)
+> =C2=A0		ha->nvram_conf_off =3D ~0;
+> =C2=A0		ha->nvram_data_off =3D ~0;
+> =C2=A0	} else if (IS_QLA29XX(ha)) {
+> -		ha->portnum =3D PCI_FUNC(ha->pdev->devfn);
+> =C2=A0		ha->max_fibre_devices =3D MAX_FIBRE_DEVICES_2400;
+> =C2=A0		ha->mbx_count =3D MAILBOX_REGISTER_COUNT;
+> =C2=A0		req_length =3D REQUEST_ENTRY_CNT_83XX;
+> @@ -3327,6 +3392,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const
+> struct pci_device_id *id)
+> =C2=A0	if (ret)
+> =C2=A0		goto iospace_config_failed;
+> =C2=A0
+> +	qla2x00_port_no_from_csrx(ha);
+> +
+> =C2=A0	ql_log_pci(ql_log_info, pdev, 0x001d,
+> =C2=A0	=C2=A0=C2=A0=C2=A0 "Found an ISP%04X irq %d iobase 0x%p.\n",
+> =C2=A0	=C2=A0=C2=A0=C2=A0 pdev->device, pdev->irq, ha->iobase);
 
-The queue used to be single threaded. Commit b2990536f447 ("scsi: mpt:
-Remove deprecated create_singlethread_workqueue") made it an unordered
-workqueue, reasoning that only a single work item is queued on it. But
-mptsas queues a separate work item for every firmware event. Since that
-change, two events can be handled at the same time, and a hot plug event
-can use a port_info that an expander removal event has just freed.
 
-Use an ordered workqueue again, so firmware events are handled one at a
-time as the topology code expects. An ordered workqueue is unbound, so
-WQ_PERCPU is dropped.
 
-The unlocked lookup was found by a static check that turns the locking
-rule in a function's comment into a Clang context-analysis requirement
-on its callers.
+Hi Nilesh,
 
-Fixes: b2990536f447 ("scsi: mpt: Remove deprecated create_singlethread_workqueue")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+Thanks for v2, it addresses all the review comments.
 
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested; I do not have this hardware, and I
-    have not observed the race myself.
+Tested as a backport on RHEL 9.8 (5.14-based) with 7268e509b43a; the
+ISP29xx parts were dropped because RHEL 9 has no 29xx support, the rest
+is unchanged.
 
- drivers/message/fusion/mptbase.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Hardware: HPE SN1610Q, ISP2281 (28xx), fw 9.06.02, 2 ports.
 
-diff --git a/drivers/message/fusion/mptbase.c b/drivers/message/fusion/mptbase.c
-index 3a431ffd3e2e..f6814c465175 100644
---- a/drivers/message/fusion/mptbase.c
-+++ b/drivers/message/fusion/mptbase.c
-@@ -1985,9 +1985,8 @@ mpt_attach(struct pci_dev *pdev, const struct pci_device_id *id)
- 
- 	INIT_LIST_HEAD(&ioc->fw_event_list);
- 	spin_lock_init(&ioc->fw_event_lock);
--	ioc->fw_event_q = alloc_workqueue("mpt/%d",
--					  WQ_MEM_RECLAIM | WQ_PERCPU, 0,
--					  ioc->id);
-+	ioc->fw_event_q = alloc_ordered_workqueue("mpt/%d", WQ_MEM_RECLAIM,
-+						  ioc->id);
- 	if (!ioc->fw_event_q) {
- 		printk(MYIOC_s_ERR_FMT "Insufficient memory to add adapter!\n",
- 		    ioc->name);
--- 
-2.25.1
+Bare metal, v2 only:
+  No 0x019b message (pin is valid, so the new function returns early).
+  port_no 0/1, WWPNs 0x51402ec01736925c / 0x51402ec01736925e,
+  unchanged from the stock driver.
 
+Simulated Hyper-V DDA (test-only change forcing PCI_INTERRUPT_PIN and
+PCI_FUNC() to 0), v2:
+  13:00.0  -019b: port 0 ctrl_status=3D0x2 replaces the INTx pin.
+  13:00.1  -019b: port 1 ctrl_status=3D0x1002 replaces the INTx pin.
+  port_no 0/1, correct WWPNs, NVRAM valid on both ports.
+
+Without the patch, under the same simulation, both ports get port_no 0
+and WWPN 0x51402ec01736925c.
+
+The second port's link was down during these runs because its switch
+port had been disabled by the earlier duplicate-WWPN test; port
+selection and NVRAM loading happen before link-up and are not affected.
+
+Not covered: 25xx, ISP8031/other FWI2, and a real Hyper-V DDA guest.
+
+Tested-by: Laurence Oberman <loberman@redhat.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+
+Thanks,
+Laurence
