@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796452396;
-	b=devLccNHQ/r/z/zxWBIKdxpmGdW5eoXJ0H7yAVnlHl8Rhd7C2OhdXb6d3P6ddbXXdTpe
-	 FoI92pt8FOw2JSbulutmtv1pdRJcK6FchEH/m0dQkgqcetxsbQr/KdK4LDrSDX3SLOZbC
-	 w97JaiRDMZucmRfW71iBx2I8Gj1I9DySu00qqTFB8STbmbkZscQnuMoxb8Q1At8yyXJKq
-	 rgE/Af+ZEoflEXUeP0dirMdiCZbFhrZ0FbUH5M+JI0XhWecXwLbsY2Hq6HbbrynGuPK0y
-	 vhV/ynT5jF/tI7ZmOJD/5KfGmGcPfl6wQhxzCz8V6qLUBHcnVqNVS4efNG24n84/H7A==
+	b=vxxp5EY8RIUBlPA9ELzbkuppFGeNQhrovuL3thnCRWYcW5M7aEGk1PNKlTJbZfaU1iLD
+	 AwGYbYXApP6hxkk+8WzQoA4Gea+35JCWQIey2GB3DisMN0XbL7poFCDKiusCQJ3O/dcTp
+	 AlYlfJsGAKxCgrqh7ul/ZJjH3yuVxBU2M6oGKf6SesPl/fge5QA3gkQDMfyLG5gzTE+B0
+	 lMmh9DN1ay/2iLuV5hmeFxCqlnmm/A+AYxgFsGa2ERgFPD7GRajYcvzm/Shbze3TiXfEi
+	 4kCtVfI8OoFGhgMmvTwBWmvjkpUdqsDhmwnCeb0tRv5CmycsqCiH1wxe2lcXdNp8bWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796452396;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RXaHg5gequXZnv6w8WU8o2pR0B/+2ycAEYltVIPhHd8=;
-	b=yzq8RIxletm9j5Wvk2VlLX04PA61MBB2n075eaukYEDUKQTvWvWk3uzzYiKpqycCHYO/
-	 LlrvB+E56IoA6pb4+/+CeLgTtTN8HTc0Z9+O5uq3tmxLHbgXvTxutNbHFi6ux7mq6E1y/
-	 g/bo1H/CG5KiSTeRiGgEJhmO44rJOz15IcIZj1vqAwVuzZo9D/Y7UQibF4b5mVmxumkkJ
-	 IDC+n62WL4WkIFpC8mexSm5CtMHdsmUI+bZOdmqYkAMBeqDlxhi3E1DcT+OTZN+n0vLTb
-	 K45kKzpANC6b8ZBSpC233yapuqvLmbf00AkNQtAwYDzzqHPd33+UHkWvteKAz6lH3YA==
+	bh=C3d7VGjNOTr2nuTn1RfXi0uNL5+C84Q2UgdUCdy58ec=;
+	b=CNHauu58oV0w4KlOFynqAR7vdUg/YMwaaxidgAi6qve33aL2P/8M5fy6k0sCQCX+THYe
+	 kxzIgJQ8XBWtCbU4G7JCxZ33t+rhwb22B2ry8cllkxkiN/Gog5H2rlLZD56uCHH7BZT4w
+	 X4Z6mY6qK6L9KG//EG+qAMcfs3J577IpnJHrjrW1tpK3TEmNeFJaDIQhQK/mBQMdhj5nm
+	 MkjHCYY2au+6Y9CpuopQmMcKR68AbvCGEpm9+yaZxg8kyAAvKCqZkMphNyHjVRRqP3DiX
+	 m/0wtwKg8uspHY/wNtxtsIOxsGuJUIUYmFCAssGGtzZrsDHAP8kX8rWQ9L7swGy4bFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5etL5+Z;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=twGXZVjl;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96945606A68D
-	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:33:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96945606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71208606A6A2
+	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71208606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5etL5+Z
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387486ad5abso2648406eec.0
-        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 22:33:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=twGXZVjl
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-385d8a00598so2345406eec.1
+        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 22:33:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796452395; x=1797057195; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RXaHg5gequXZnv6w8WU8o2pR0B/+2ycAEYltVIPhHd8=;
-        b=c5etL5+ZDljSQdxog8tgbX6oSHh6MqYcmBrWdrTVoLu6NGk2E/52679d2eSWW2hHwW
-         XJze8pVOujFXMv7ien69jBzz+Qw1hDbcc5YVk21+/l/rvbGfHb15+ScF6UGlkJ+XaYgc
-         viJhMhJNG83tProGTp7Le7hAmDJy8tLcsGMIwnc3ZR2JVemy2Qso1ib/uwzQXALUV3CB
-         EWq4kpRfbVVFDJ8YLGrqxMFaZvpjj6Y3KSjmiI4lQnx6ClTy9CcOrZ+K/MEUQstBaG1j
-         oHR4ckA0Ir6/N/UwOXmV3puiVvtF/QFcvgjsRiYts4Pwv8i3brFL/kDs5u+t63woTsqM
-         u8jg==
+        bh=C3d7VGjNOTr2nuTn1RfXi0uNL5+C84Q2UgdUCdy58ec=;
+        b=twGXZVjlcmvJZHHxBdoWl8f9PheB1lGUx7CJTt47tB4AntqwDAOqkL3Ibc+5fWmPJy
+         LiCUC0EU3OtX+IUAuwDBkdKQXAQOmfCFc7wXpL0K0o0GWfnJ6+ChFaeDaw/hwaSklowi
+         GnMHH+FZEOpI0lkw9SaaRTLSwLvHLmVjAND32rR7EjbTM4qz6w2Y9vMenL1bHHf9Yyqw
+         mvbfaeZ6cDpBI0B/N5c0mTkrWQN8zzM86kfR8qmxuo/PPTe3qq/Zru1Zg7nphi8HlbMl
+         W9JNKIzuEjJA5UXGrAIfhg3mOojCBKYxNrgcl27QEwTZanZu/Lpkoe/qsSuQFYyyGd8J
+         R8bA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796452395; x=1797057195;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RXaHg5gequXZnv6w8WU8o2pR0B/+2ycAEYltVIPhHd8=;
-        b=jkvbEOunMlgMWbQosxxZqNfYs82M7Np4AuXaw0068qwYiog/ZJ6952F/Wyw1gioy/z
-         lt9YV/0fpVz1KGYgnW10UPv/+GEdpIuJjmK4CGvqeZOwFcmsMrH1KGht1fHWIPw+JHbe
-         yN5T+FiujiYvm4YtqcUW9crVnwTQS1Raxy+ttRkftjsIk5Cr36F0lEi4DDfMsmvcqxA2
-         4l5M5UlHfsWPS3r0TewuhLdwsPPGUWzpdhu2OfDK5bUOAgUCRLocWq2QaRjLnW33K+v4
-         KPbgJb0fGEbYJqASCTj/EPQLYheWBvqa2jD72KPsD2HRsQl+j4GaYZUa8xKSnE9zm03Z
-         ubuw==
-X-Forwarded-Encrypted: i=1; AL+hErEfcI9b7Ntq1T9n57rsPerK2PQfPtyMxMXgaL7+Vp51Bhm5OBmIjbbJE759CaHBpNTRYTPnwpMTnF2d@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLkFO1xUEHVsbwA3VDYgSu28g9j8GmVl3Ff/Tc0u+tX561eYR6
-	11Jlc8sXw4PWt1Rv/cu2KbnPH9/cGSvpgkryOocwkpPnrHh5/t6KBk8P
-X-Gm-Gg: AZFdTZdIXkUWkmhmLw3nFyybwZ8pq7ZXCRhFMl1U8XBzLCkOgLxQHDVrbu7J2CWacKx
-	Qd+3cSEOZoPNhsL4VOgIvmTkxYBkJKmSl+hXJfAVWdqtNLEyQ3Rgb65cruNK5XNJ516pBUjxKuQ
-	kXrQ4SiEkZPrnrU52m9vyYIeLPfVApezjb13WE0ODRYBoYrUn/X7yJuIY+3zIKCZ0E4OUQ/idEG
-	3S2d4hjdlhYJvu1Vb50XHBDlBS6+c8FbrKMyLw0GkI/gsA1B0ziGNdL6Y1O7I6jzDfRP0Ddz7Cf
-	eH3X3lmjM/LjX8PFRpf/xz/ik4+YMZf4dlF48Oy/uPLbt6SxLcD4BF0qOujMKLZk49yUX8fKlAw
-	sSUYciqmpMQoztfxOzm8P0N8KLM6jfccHfcSl0lB0V0z1EDAsf52MjtTWF09eoo1jXL2GVGbuMX
-	w7ddJcZPF0PSAVQnzQLLsjPlWe6Vyt4wXowY7vzSrJxuxfRYWIiie13vGFwu6wdCQwY9pL3qVhR
-	KumjiOeVIykarvrV3TluLuro9i2w66wZT2u4OtWj6apkxw02PStWnit3aCS1nd5Z08g9M0R2QAw
-	q/k4c4Qrt5Tj7E6IA918kKrfOtAvjDbxxMSFgJaqvTrRGbFIkniVQeE1jaimwA8jsVg=
-X-Received: by 2002:a05:7301:5158:b0:386:f868:8caf with SMTP id 5a478bee46e88-3875216043dmr3457284eec.8.1796452394709;
-        Fri, 04 Dec 2026 22:33:14 -0800 (PST)
+        bh=C3d7VGjNOTr2nuTn1RfXi0uNL5+C84Q2UgdUCdy58ec=;
+        b=D6vAxaGxzDLBy5tZumnP9z9foxPdneOXnDDADFQj+nvX1OnlDlpMdIHGDp1pV8n/Tl
+         QMhZHMhPbgtxDHAWc21xsDQQtnF8WJ37RdClDpGKDnZAwTMjYSqV/HBdfMhKZUEBWbAF
+         jijzXiF4qI+9XgWeE4RZYTq9QVioulmDmVlRI9yGqfr9OPNvHoSgq7mhXbiLsHu4Hhwu
+         5Osu00ExBEDmjBjCPS5uDfHRsw266CGy9n0/JIP/PZbtIyORZ4Qi1N9Wpx0xGuZKj/Is
+         YNJjYOhBNbOlnc/MzX/bgB9RjcwULOlN924xJXglIUUkkUiOx30osdL9P5zY4ttOiZ9O
+         FeGQ==
+X-Forwarded-Encrypted: i=1; AL+hErHUDAE11LeZCRFNoV7I1rN+ckXcYYSD6Zx24QeVk/urplqLGbQTXbPgggnlaOroLB/JWzUUOd6rol9Y@vger.kernel.org
+X-Gm-Message-State: AB4q+uEO4ppf2sJY7126svBFwUWZ8rxJXN9wpL8x5SWM3D0QtAAGxr0L
+	D6HUCq70+XxQL2ENZZSzvKJkVZV/jOaz9VmsrwmNsMo9qbv27daS5MiS
+X-Gm-Gg: AZFdTZe8FwFzT4VUg+6F/fHpVmyWO8EL+f0ElbtrYp2CyWjCfkxk3IIwUFZRxvM/bhJ
+	UbIufAYFdjx2tlEGO8ng+bKaVR2WklhHwn+Yy10BMyxu/1Gfoq3JSILzLANogOiixMQfwI6hCj2
+	h2f61jEr58sf2MOiYhxHhxOld3v85gkbdhaNplj0vay2k0s3mLq3o8RInrZPmiU+SpRv35I62ac
+	L2CL4XQE1LLwBMCOHwFf5N6kf++I10MYPoRHqhUSWbLwinJahKjO1gyp9mXZVJ7OpYqyuOUDu8y
+	mDYPpvl+I1Wc1QrWILWnffmIrZjIrdqNKZySOXCcTwYd7p0sE3W+AyC4OsFQUfzbAHHNVIlMqIf
+	1fQB/tKTO1dLOk0PAjnhvLqFTASFY/gu3Hsa3K/NswT1Vl/XiyIqigNOy8lJ1B2dfzJM23pWhvK
+	E4PgwRTcy1XMPGTTDtJBqJX0IFfe0lHzc2Gs7irPJxYgvDqZre1l0octpbzbSORq+qUGqnpPd4B
+	uFidV4L556c4mchXM8astt9iCIKKxltewnS11KDYnllvZrVuDfNMlV/vlNVGGw5jQPG4yG5km2m
+	2Yzsg+DVO7JjwZwQw1AWs6XmxyPN5okiwnHsqGxsKV3YRSgUJN+bWY1PRpsTXa3Ve5ci7p81y4s
+	rL8NmCG/0ya04
+X-Received: by 2002:a05:7301:4892:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-38752139e71mr3676666eec.6.1796452395467;
+        Fri, 04 Dec 2026 22:33:15 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:33:14 -0800 (PST)
+        Fri, 04 Dec 2026 22:33:15 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Sathya Prakash <sathya.prakash@broadcom.com>,
-	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
-	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
-	Ranjan Kumar <ranjan.kumar@broadcom.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
-	MPT-FusionLinux.pdl@broadcom.com,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/9] scsi: mpt3sas: do not keep an enclosure pointer across a host reset
-Date: Fri,  4 Dec 2026 22:32:22 -0800
-Message-Id: <20261205063229.2518424-3-praneethb2002@gmail.com>
+Subject: [PATCH 3/9] scsi: pmcraid: Take host_lock around scsi_report_bus_reset()
+Date: Fri,  4 Dec 2026 22:32:23 -0800
+Message-Id: <20261205063229.2518424-4-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261205063229.2518424-1-praneethb2002@gmail.com>
 References: <20261205063229.2518424-1-praneethb2002@gmail.com>
@@ -107,29 +103,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-_scsih_add_device() looks up the enclosure node of the new device and
-keeps the pointer. Later it reads the node again: in the "device not
-ready" message after _scsih_wait_for_target_to_become_ready(), and when
-it fills in the enclosure logical ID and chassis slot of the new
-sas_device. In between, it sleeps in the readiness wait, in kzalloc()
-and in the config page request of _scsih_get_sas_address().
+scsi_report_bus_reset() iterates the host device list with
+__shost_for_each_device(). That form of the iterator requires the caller
+to hold host_lock. pmcraid calls it from two places without the lock.
+pmcraid_handle_error_log() runs in the tasklet completion path.
+pmcraid_error_handler() also runs from the tasklet and holds no lock.
 
-A host reset frees every enclosure node and builds the list again in
-_scsih_create_enclosure_list_after_reset(). The reset can be issued by
-the readiness wait itself, when a SCSI command and then the target
-reset for it time out. It can also come from another context, such as
-the fault watchdog. _scsih_fw_event_cleanup_queue() does not wait for
-the running firmware event, so _scsih_add_device() keeps running and
-then reads freed memory.
+Without the lock a concurrent path that removes a device, such as a
+configuration change handled by the worker, can free an scsi_device
+while the unlocked iteration is on it. That is a use-after-free read.
 
-Copy the enclosure logical ID and chassis slot right after the lookup
-and use the copies later, as _scsih_pcie_add_device() does by reading
-them at lookup time.
+Add spin_lock_irqsave()/spin_unlock_irqrestore() around
+scsi_report_bus_reset() in both pmcraid_handle_error_log() and
+pmcraid_error_handler(). The other callers of scsi_report_bus_reset()
+in this driver already hold host_lock and are unchanged.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: aee682fad6cd ("scsi: mpt3sas: Improve device discovery and readiness handling for slow devices")
+Fixes: 89a368104150 ("[SCSI] pmcraid: PMC-Sierra MaxRAID driver to support 6Gb/s SAS RAID controller")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -145,99 +137,62 @@ Notes:
     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
     reproducer. I do not have this hardware.
     
-    Jeff Layton's mpt3sas series (v5, 2026-11-30) rewrites the firmware
-    event handling in mpt3sas_scsih.c but not the enclosure lookup. If it
-    lands first, this patch may need a rebase.
-    
-    Before aee682fad6cd the pointer was also kept across kzalloc() and the
-    config page request in _scsih_get_sas_address(), but no readiness wait.
-    So the window existed since 22a923c315ba ("scsi: mpt3sas: Cache
-    enclosure pages during enclosure add.") and became much wider with the
-    readiness wait. The patch applies only on top of aee682fad6cd.
-    
-    The enclosure list has no lock. The kernel-doc of
-    mpt3sas_scsih_enclosure_find_by_handle() says the caller should hold
-    ioc->sas_device_lock, but neither the reset path that frees the list nor
-    the event that adds to it takes that lock. Other lookups use the node
-    right away without sleeping, so this patch only fixes the one pointer
-    that is kept across sleeps.
+    This is against linux-next, where Scsi_Host embeds host_lock. Mainline
+    still has a pointer there.
 
- drivers/scsi/mpt3sas/mpt3sas_scsih.c | 38 +++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+ drivers/scsi/pmcraid.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-index 04255286a2a6..6b1d05385bb1 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-@@ -8409,6 +8409,9 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
- 	struct _sas_device *sas_device;
- 	struct _enclosure_node *enclosure_dev = NULL;
- 	enum device_responsive_state rc;
-+	u64 enclosure_logical_id = 0;
-+	u8 is_chassis_slot_valid = 0;
-+	u8 chassis_slot = 0;
- 	u32 ioc_status;
- 	u64 sas_address;
- 	u32 device_info;
-@@ -8463,9 +8466,23 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
- 		enclosure_dev =
- 			mpt3sas_scsih_enclosure_find_by_handle(ioc,
- 			    le16_to_cpu(sas_device_pg0.EnclosureHandle));
--		if (enclosure_dev == NULL)
-+		if (enclosure_dev == NULL) {
- 			ioc_info(ioc, "Enclosure handle(0x%04x) doesn't match with enclosure device!\n",
- 				 sas_device_pg0.EnclosureHandle);
-+		} else {
-+			/*
-+			 * A host reset frees the enclosure list and can run
-+			 * while this function sleeps below. Copy the fields
-+			 * instead of keeping a pointer to the node.
-+			 */
-+			enclosure_logical_id =
-+			    le64_to_cpu(enclosure_dev->pg0.EnclosureLogicalID);
-+			if (le16_to_cpu(enclosure_dev->pg0.Flags) &
-+			    MPI2_SAS_ENCLS0_FLAGS_CHASSIS_SLOT_VALID) {
-+				is_chassis_slot_valid = 1;
-+				chassis_slot = enclosure_dev->pg0.ChassisSlot;
-+			}
+diff --git a/drivers/scsi/pmcraid.c b/drivers/scsi/pmcraid.c
+index 34f10dfc2bd0..85c06103c88d 100644
+--- a/drivers/scsi/pmcraid.c
++++ b/drivers/scsi/pmcraid.c
+@@ -1696,6 +1696,7 @@ static void pmcraid_ioasc_logger(u32 ioasc, struct pmcraid_cmd *cmd)
+ static void pmcraid_handle_error_log(struct pmcraid_instance *pinstance)
+ {
+ 	struct pmcraid_hcam_ldn *hcam_ldn;
++	unsigned long lock_flags;
+ 	u32 ioasc;
+ 
+ 	hcam_ldn = (struct pmcraid_hcam_ldn *)pinstance->ldn.hcam;
+@@ -1724,9 +1725,13 @@ static void pmcraid_handle_error_log(struct pmcraid_instance *pinstance)
+ 		ioasc == PMCRAID_IOASC_UA_BUS_WAS_RESET_BY_OTHER) {
+ 		dev_info(&pinstance->pdev->dev,
+ 			"UnitAttention due to IOA Bus Reset\n");
++		spin_lock_irqsave(&pinstance->host->host_lock,
++				  lock_flags);
+ 		scsi_report_bus_reset(
+ 			pinstance->host,
+ 			RES_BUS(hcam_ldn->error_log.fd_ra));
++		spin_unlock_irqrestore(&pinstance->host->host_lock,
++				       lock_flags);
+ 	}
+ 
+ 	return;
+@@ -2586,6 +2591,7 @@ static int pmcraid_error_handler(struct pmcraid_cmd *cmd)
+ 	u32 ioasc = le32_to_cpu(ioasa->ioasc);
+ 	u32 masked_ioasc = ioasc & PMCRAID_IOASC_SENSE_MASK;
+ 	bool sense_copied = false;
++	unsigned long lock_flags;
+ 
+ 	if (!res) {
+ 		pmcraid_info("resource pointer is NULL\n");
+@@ -2628,9 +2634,14 @@ static int pmcraid_error_handler(struct pmcraid_cmd *cmd)
+ 
+ 	case PMCRAID_IOASC_UA_BUS_WAS_RESET:
+ 	case PMCRAID_IOASC_UA_BUS_WAS_RESET_BY_OTHER:
+-		if (!res->reset_progress)
++		if (!res->reset_progress) {
++			spin_lock_irqsave(&pinstance->host->host_lock,
++					  lock_flags);
+ 			scsi_report_bus_reset(pinstance->host,
+ 					      scsi_cmd->device->channel);
++			spin_unlock_irqrestore(&pinstance->host->host_lock,
++					       lock_flags);
 +		}
- 	}
+ 		scsi_cmd->result |= (DID_ERROR << 16);
+ 		break;
  
- 	/*
-@@ -8497,10 +8514,9 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
- 				    sas_device_pg0.EnclosureLevel, connector_name));
- 			}
- 
--			if ((enclosure_dev) && (le16_to_cpu(enclosure_dev->pg0.Flags) &
--			    MPI2_SAS_ENCLS0_FLAGS_CHASSIS_SLOT_VALID))
-+			if (is_chassis_slot_valid)
- 				ioc_info(ioc, "chassis slot(0x%04x)\n",
--						enclosure_dev->pg0.ChassisSlot);
-+					 chassis_slot);
- 
- 			if (rc == DEVICE_RETRY || rc == DEVICE_START_UNIT ||
- 			    rc == DEVICE_STOP_UNIT || rc == DEVICE_RETRY_UA)
-@@ -8553,17 +8569,9 @@ _scsih_add_device(struct MPT3SAS_ADAPTER *ioc, u16 handle, u8 retry_count,
- 		sas_device->connector_name[0] = '\0';
- 	}
- 	/* get enclosure_logical_id & chassis_slot*/
--	sas_device->is_chassis_slot_valid = 0;
--	if (enclosure_dev) {
--		sas_device->enclosure_logical_id =
--		    le64_to_cpu(enclosure_dev->pg0.EnclosureLogicalID);
--		if (le16_to_cpu(enclosure_dev->pg0.Flags) &
--		    MPI2_SAS_ENCLS0_FLAGS_CHASSIS_SLOT_VALID) {
--			sas_device->is_chassis_slot_valid = 1;
--			sas_device->chassis_slot =
--					enclosure_dev->pg0.ChassisSlot;
--		}
--	}
-+	sas_device->enclosure_logical_id = enclosure_logical_id;
-+	sas_device->is_chassis_slot_valid = is_chassis_slot_valid;
-+	sas_device->chassis_slot = chassis_slot;
- 
- 	/* get device name */
- 	sas_device->device_name = le64_to_cpu(sas_device_pg0.DeviceName);
 -- 
 2.25.1
 
