@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453225;
-	b=FJcJZu/UmoOkYUKnaghqahhsxzFEX7z2kw6Rb5mXMfSbv/Al42vxa2s4qMsW/sTKT95P
-	 OkGnkPcYSnM7XbUvmbm5sDis3lJGgkmqNCtXjpWem1v83hwGsP74YG1lFTFLEMfxLO9De
-	 3qi912l9apsGuqDvolCR5kW6SYP2AIjeveNo3h30pFOj8xELiGeSrXMsmE4ahPJ4LBQ6d
-	 fZfdh9PlHJoBgGxad+8L149xV4oGGQU0D/PXXuXnaub9L+Lr/hVLaWfE9LKhAATmGnM2z
-	 kjn9LQcDE0GDLa1Acd1kwomeVBRF7ftPm/v1qWlEnwC9w0NEGADz/aywwyRYtx05wOg==
+	t=1796453448;
+	b=KXUSFvAoe6UZkEWJAo4sEG2446mjFRwlwPNLlhC7cxtxAzQZL1mvVUe3/sOaNAnzoRI9
+	 +Q/y/yqEqsOsr559/Ha3vL4Aoj33j378bGH+yxtpo0O6+rxpI7mTvtZ9nGh3kVWDWLdep
+	 vbF4x5yW/EMkXc7r1PB+FI+aYdZUPzLrMZ4RCYwp1+pKxqlF2xwrznCR1t4GP0A6X6Iuy
+	 aLbwyv/hgok4Eea/7/+jhv22GAM7/NMSZ2HN9XFXmh2gGnHPpvhpcB3iprV4xzA8hWvBm
+	 AKtNX2rFY8JE9q9od8FFonZl0O3Dy6deQdUVBiSMjJpHfaAPJxX5iES5G8+MAEvt2zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453448;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ycvfVFGMtmKjavGv2KDXEzA1EAo56fVm3rsmNcLcp1I=;
-	b=4PwQlttpu6lkPEFTzSFJ5kfYmNhwWSCuZAurMk7X0QgM0NCKtQb7Qr9sSenYwP575ZZO
-	 Eymhto4CPvoJ9crUA9moFDv1D/7IZw+CHpRibLP845Os7pRitg5VbOVraYQHyleq1gLw8
-	 i04GS90/VazQzcnyIV9JoCmqmB1zu2uQPBgG/1qyHNkFjNb++WvjZYRCv+OeMBuZAJAnE
-	 ZTCrXGlfK2h8J9VISr4qqT8Pu9wNdcXmuM0W2fBbL3fLNIWXsHSRC57dfHEcyarfuYn7a
-	 f1gaje0vurTQAroFMtq9dUL2ccEi/47up1DlQ339OVN5NfTtoMgXXVcMhA7iTyV2nXA==
+	bh=TZjPxQ54TSfeEr0OYLSMCrPMG5KFL8MY5leKa/L8vzo=;
+	b=zcqPin3MQn906KcXCfDyeBczFnTIkXfEda+gwlXtKvMhSw3HhmiyFDQdCJ6QiFC3IK8x
+	 xbtuSU76QUVXMlTLcZX1/zwu9LKXDPXe+tim8GNN1aVhheI01yuuJlHPe3SF+ufI5jpM4
+	 fUdQp9KdkUPnkhv6eDclMkUNAIJriXC3R6fcNKiEQCM0b0vVTbjWtsbXmFltfyFNWT03e
+	 mq1qnt6IebBxAyIYoy6qkpqYSmT2uR4jO9Nfji9M0O6LryXEVWfY/13Y6uw2DC+qpi11k
+	 Z4tWWRIMHQIiKx7KqytkCR8ufby7N8K/00LO9Rh3QPzo9olReKbvnR/qCd9yWzHyXmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE0QhpWH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McrWVrxP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E96606A322
-	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56678606A322
+	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE0QhpWH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D3A1F0092B;
-	Sat,  5 Dec 2026 06:47:05 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McrWVrxP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CAD31F0092B;
+	Sat,  5 Dec 2026 06:50:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453225;
-	bh=ycvfVFGMtmKjavGv2KDXEzA1EAo56fVm3rsmNcLcp1I=;
+	s=k20260515; t=1796453448;
+	bh=TZjPxQ54TSfeEr0OYLSMCrPMG5KFL8MY5leKa/L8vzo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fE0QhpWHCjlYKYs+xFMHz+lB/R/GxOaMVoJ4C53N7z5WPcxRLNJxr5OY8BQenmuZa
-	 V1DEuzTAPLb2rhjn4excS+Zta3+lIcOU04gmBO0QsSPxjZNyqHXDTG7RHbiTswY6k/
-	 A7xBwWXfaSpBA2LTKdDXkvHT5a8Pns3VYf4Rcs2/EfxnCqpSB0T9F3RQnrCd4JO2Q0
-	 jbZenWxMcesANRd6zD3STRWV2JlkUOjBZ9mTGLHVgh21UMWWbWnoDxIttxf8Odos1G
-	 k4LHVMliNLo7sM3slIT9eJMIwTnYpZHSy2Pa9mZTtzpZw7K5VRpivg7wZl47U027HP
-	 5B0MVoWSbDR5Q==
-Message-ID: <sashiko-outbox-251143@kernel.org>
+	b=McrWVrxPgSlphyOGyT8Rj19KDPDp2nf5nv3MQbrMMfzI0xyFDQENPRbAnGYSr4J5l
+	 Dc/4W+2XsH28wEsLn0Zb85ub8/cpFRGEiYZ16ghivAZ+nJNWaRtBEcGdWmQ2kN/goV
+	 5h4WuQMpSin1MtgjyZpnxZIrWjsRZgSbF5hKai1beaXZupuXbdV3q4x/my/iJMq5hM
+	 6SUASAGU3PxZJ51j1cEBRCGyG8gMDlkhkb28iqxRuj++5V62HpPE0YGT95RQghF4u6
+	 dXabsACmyiNG9aS19ZvkCmT7VfZgi+DisaKyKb06pmoKqKVa724Bd6uDh9hwrNHyyy
+	 GbiJf/1fptBxw==
+Message-ID: <sashiko-outbox-251150@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/9] scsi: csiostor: hold hw lock when issuing port
- stats mailbox command
+Subject: Re: [PATCH 5/9] scsi: arm: Fix eh_abort race against the interrupt
+ handler
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261205063229.2518424-7-praneethb2002@gmail.com>
+In-Reply-To: <20261205063229.2518424-6-praneethb2002@gmail.com>
 References: <20261205063229.2518424-1-praneethb2002@gmail.com>
- <20261205063229.2518424-7-praneethb2002@gmail.com>
+ <20261205063229.2518424-6-praneethb2002@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:47:04 +0000
+Date: Sat, 05 Dec 2026 06:50:47 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,81 +61,128 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] scsi: csiostor: spin_lock_irq() held across mdelay() mailbox
-  poll in sysfs
-- [Low] scsi: csiostor: commit message wrongly claims all other mailbox
-  users lock
+- [Medium] scsi: arm: fas216_eh_abort() still races with fas216_intr()
+  on PREEMPT_RT
+- [Low] scsi: arm: commit message and comment misidentify host_lock
+  usage
+- [Low] scsi: arm: Fixes tag cites 1da177e4c3f4 instead of 8fa728a26886
 --
 
-commit 3e9312623f9e3af6f4f38c2c746ee8490b4ad18e
+commit 1d23771aaa676d4441b57629afe17d79f3ca6e95
 Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-scsi: csiostor: hold hw lock when issuing port stats mailbox command
-
-This commit takes hw->lock with spin_lock_irq() around csio_mb_issue()
-in csio_get_phy_port_stats().
-
-> csio_get_phy_port_stats() calls csio_mb_issue() without holding
-> hw->lock. The comment above csio_mb_issue() says that the caller should
-> hold the hw lock, and the other mailbox users in the driver do.
+> scsi: arm: Fix eh_abort race against the interrupt handler
+>
+> fas216_eh_abort() calls fas216_find_command() with no lock held and
+> interrupts enabled. fas216_find_command() checks whether the command is
+> disconnectable and clears info->SCpnt in separate steps. If the device
+> interrupt fires in between, fas216_reselected_intr() restores the
+> disconnectable command and puts the bus into PHASE_MSGIN. The abort then
+> stores NULL into info->SCpnt while the target is reconnected. The next
+> target-driven interrupt ends in fas216_done() with no current command,
+> which panics the kernel.
+>
+> fas216_intr() itself takes no lock. These boards are single processor, so
+> taking host_lock with irqs disabled serializes the abort against the
+> interrupt handler. This matches what the bus and host reset handlers
+> already do.
+>
+> Hold host_lock with irqs disabled around the fas216_find_command() call.
+> It only removes commands from the driver queues, clears a bit and prints,
+> so it is safe to call in atomic context. Update the stale comment about
+> io_request_lock and disabled irqs as well.
+>
+> This was found by an LLM-based audit that checks code against the rules
+> stated in kernel comments.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
 [Severity: Low]
-Is the commit message accurate in saying that the other mailbox users in
-the driver hold hw->lock?
+Should the Fixes tag reference 8fa728a26886 ("[SCSI] allow sleeping in
+->eh_abort_handler()") instead of 1da177e4c3f4 ("Linux-2.6.12-rc2")?
 
-Several reset and configuration paths explicitly drop hw->lock before
-issuing mailbox commands, such as csio_hw_initialize() ->
-csio_config_queues() and csio_hw_configure() -> csio_hw_flash_fw().
+In 1da177e4c3f4 ("Linux-2.6.12-rc2"), drivers/scsi/scsi_error.c still held
+host->host_lock with interrupts disabled around eh_abort_handler().
+Commit 8fa728a26886 ("[SCSI] allow sleeping in ->eh_abort_handler()")
+removed that locking without updating fas216_eh_abort().
 
-Since csio_device_reset() can run those paths while the fc_host sysfs
-attributes are exposed, holding hw->lock here does not close all
-concurrent mailbox races.
+> diff --git a/drivers/scsi/arm/fas216.c b/drivers/scsi/arm/fas216.c
+> index d0752c0bf4254..7626f5102bf45 100644
+> --- a/drivers/scsi/arm/fas216.c
+> +++ b/drivers/scsi/arm/fas216.c
+> @@ -2422,11 +2422,14 @@ static enum res_find fas216_find_command(FAS216_I=
+nfo *info,
+>   *
+>   * Abort this command.
+>   * Returns: FAILED if unable to abort
+> - * Notes: io_request_lock is taken, and irqs are disabled
+> + * Notes: the host lock is taken with irqs disabled while looking
+> + * for the command
+>   */
+
+[Severity: Low]
+Could this comment name info->host_lock explicitly?  This driver uses both
+info->host_lock and info->host->host_lock, so "the host lock" is ambiguous.
+
+The commit message also says this matches the bus and host reset handlers,
+but fas216_eh_host_reset() acquires info->host->host_lock; it is
+fas216_eh_device_reset() and fas216_eh_bus_reset() that take
+info->host_lock.
+
+In addition, while fas216_intr() itself takes no lock, its callees
+fas216_disconnect_intr() and fas216_done() acquire info->host_lock around
+fas216_kick().
 
 [ ... ]
 
-> diff --git a/drivers/scsi/csiostor/csio_lnode.c b/drivers/scsi/csiostor/c=
-sio_lnode.c
-> index 161973957976b..7fef0882862f6 100644
-> --- a/drivers/scsi/csiostor/csio_lnode.c
-> +++ b/drivers/scsi/csiostor/csio_lnode.c
-> @@ -1408,11 +1408,14 @@ csio_get_phy_port_stats(struct csio_hw *hw, uint8=
-_t portid,
->  			portparams.nstats =3D 4;
->  		csio_fcoe_read_portparams_init_mb(hw, mbp, CSIO_MB_DEFAULT_TMO,
->  							&portparams, NULL);
-> +		spin_lock_irq(&hw->lock);
->  		if (csio_mb_issue(hw, mbp)) {
->  			csio_err(hw, "Issue of FCoE port params failed!\n");
->  			mempool_free(mbp, hw->mb_mempool);
-> +			spin_unlock_irq(&hw->lock);
->  			return -EINVAL;
->  		}
-> +		spin_unlock_irq(&hw->lock);
->  		csio_mb_process_portparams_rsp(hw, mbp, &retval,
->  						&portparams, port_stats);
->  	}
+> @@ -2438,7 +2441,11 @@ int fas216_eh_abort(struct scsi_cmnd *SCpnt)
+>  	print_debug_list();
+>  	fas216_dumpstate(info);
+> =20
+> -	switch (fas216_find_command(info, SCpnt)) {
+> +	spin_lock_irqsave(&info->host_lock, flags);
+> +	res =3D fas216_find_command(info, SCpnt);
+> +	spin_unlock_irqrestore(&info->host_lock, flags);
 
-[Severity: High]
-Can holding hw->lock with interrupts disabled across csio_mb_issue() stall
-adapter I/O and trigger hardlockups?
+[Severity: Medium]
+Does spin_lock_irqsave(&info->host_lock, flags) still race with
+fas216_intr() under CONFIG_PREEMPT_RT?
 
-With cbfn NULL and CSIO_MB_DEFAULT_TMO (10 seconds), csio_mb_issue()
-unconditionally runs mdelay(5) before its first status read and polls up
-to 10 seconds.  Across the three loop iterations, each sysfs read holds
-hw->lock with IRQs off for at least 15 ms, or 10 seconds on a timeout.
+ARM selects ARCH_SUPPORTS_RT, so CONFIG_PREEMPT_RT can be enabled with
+CONFIG_ARCH_RPC.  Because info->host_lock is a spinlock_t,
+spin_lock_irqsave() leaves interrupts and preemption enabled on
+PREEMPT_RT.
 
-hw->lock is taken by csio_queuecommand() on every SCSI submission and by
-csio_process_scsi_cmpl() in hardirq context.  An unprivileged user reading
-the world-readable fc_host statistics attributes in a loop can starve
-storage I/O and interrupts across CPUs, and a timeout risks a hardlockup.
+The IRQ-driven front-ends register handlers without IRQF_NO_THREAD, so
+they run in SCHED_FIFO forced-threaded IRQ threads that skip
+local_irq_disable() on PREEMPT_RT and can preempt fas216_eh_abort():
 
-Since csio_get_stats() runs in sleepable sysfs context,
-csio_get_phy_port_stats() could issue the mailbox command asynchronously
-with a callback completing mbp->cmplobj and wait outside hw->lock via
-wait_for_completion().
+fas216_eh_abort()
+  spin_lock_irqsave(&info->host_lock, flags)
+  fas216_find_command()
+    info->scsi.disconnectable =3D 0
+  <preempted by forced-threaded IRQ>
+    fas216_intr()
+      fas216_reselected_intr()
+        info->scsi.phase =3D PHASE_MSGIN
+  info->SCpnt =3D NULL  <-- clears reconnected command
+<next target IRQ>
+  fas216_intr()
+    ... -> fas216_done()  <-- panic: null command
+
+In the polled arxescsi path, fas216_noqueue_command_lck() also invokes
+fas216_intr() under info->host->host_lock instead of info->host_lock,
+which provides no mutual exclusion against fas216_eh_abort() on PREEMPT_RT.
+
+Converting info->host_lock to raw_spinlock_t would break lock nesting with
+queue_remove_cmd()'s queue->queue_lock, so fixing this needs fas216_intr()
+serialized under info->host_lock while refactoring the inner
+info->host_lock acquisitions in fas216_disconnect_intr() and fas216_done().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063229.2518=
-424-1-praneethb2002@gmail.com?part=3D6
+424-1-praneethb2002@gmail.com?part=3D5
