@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796451565;
-	b=l0DGJyLDRMRkxKhP3piOjs1zhgeCoMXlsm1UW1hMkEdQ6levHS8c75C90yhEvqX8/G6r
-	 Sb3TJs2tggUwz5b2ehXpkMYYTZ18WKFBcPEzY32knfQIPrzehzSa1BWuj/cPwiUVJeyFC
-	 apNGyADOpwGhPex0vg2x+U7u0FcEMvleJm85KZAs9nOoh0PdS7zCetUu8ZDWJod4QIe7D
-	 U0iIANyH4+r2ECHO9QrKYtPNoEBoFOaFINteAMznEXVaMyETmYc09la/+yXjvPVMM0gTJ
-	 wetun+ixYgQRUmB90pxycLLS4btsdKlskMEUkIraBrXvbiEPn4eR8eeIfFdTQb2il8Q==
+	t=1796452395;
+	b=tMSfbQa+MdBP/u1HxP59GSsBtMfJi0uRcMkGtWDJbk66/vJIu4kLaSCoozlxK8bsp15V
+	 zRugGf4HRThEbtO/M1jPsPGHd5vTLiExD/a6poYFleaZnGnGCT+qaTLw6kL3YCXXu3HAI
+	 Sy5E4Cor4gPYMnAzk8G7TH/RKl9moRo6ia8azC+ycxVkRfTlCG3x+Q/o0eDPgRTv3kC6q
+	 70sYWSd193dEOz6EUdU90ApL8xaQ8gnwZ5VNgDaNoDCfGOS/fPVf7RLSKEOtZp3I/C/R/
+	 bauxWnYszA+eqFNbOnhs/ATIm2IC2+rOupIAmtHNVw+0rr5g+5ZrYqqyK7vvgChfUuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451565;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JVVdgbBsFVp2A4Pce9IozbLZUq8drKzTLUykB1joefw=;
-	b=iLoVXI1bGGmlDL2J0NvIAA6vmZF1Xk1lTDUCulkyY6zTaICxUwpR8dg09bWbBfImKj7r
-	 Yn/YtgzkFCw9WMTNMr+HR/J2IypClgM1YEn6UNHAzh3hrb6urlMBL+kM1jlv2PXzwnlry
-	 YseHdonN7Bdp6skUeGRzD8hpVPy8lYGIfVs32jecE+y8utHc+MO8VRqkqOt49jXaZCDvH
-	 OteHl5Cvd3j/FdwM0Ur8tcOPZbKaiPmT9y1xPy2qqNq5P80X28qLSC0sKF10bGC083k89
-	 GrBHdmnpiUkBd5AxmbJ+dM1wf3LhbtzplbdN2ruAPjggAz1DtwBHGTzndd/wLgO7TAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452395;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
+	b=fGlj0i8gYvsy+l+zd0rlG/3iCvcLT1pahi94p19sdesLxcmhP75souMd7K7WC/rEcj6H
+	 EsIZOecOT859zQ/bg6y/zfWP61M8920Gc1BvwYqXZHBOEI/+KKXGoCRaT/PWdK6s2iD5w
+	 N626KOtaPGYIHHHsSmVtFA/O9uZO6czv64K27gzkYCn8iO3rr+YOHG/DIZB3FXv+NOFo0
+	 dTEASVZrAO/sYuk5NwyVpuEc0CK7boaoiVA3C5sOfpg+aVzmvOXIMZqQAer/JqpbpfWi6
+	 S99G+0ENZg4rQz3xxCgxo4WPGcs2nDRqtQ2UIlXhvSERhbnbfrnB8qUrwRN/wUuTi7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=XL9ymJYN;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWvBToJa;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D595A606A322;
-	Sat,  5 Dec 2026 06:19:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D595A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A910F606A335
+	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A910F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=XL9ymJYN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796451561; x=1796710761;
-	bh=JVVdgbBsFVp2A4Pce9IozbLZUq8drKzTLUykB1joefw=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=XL9ymJYNYMnPDveC24wEcUedLz+vMSIUMTVHm8NViS5CwX6ln7QsXvMTkjg4ojdFL
-	 +feS4ga/Gr3bwFLoCV6afq/4eNkG+sFIgfmSgUh7vJdku6woRV0C9b1fY49dX9Y7pr
-	 W2QmUg5PiuIYPo5Ez/iwxkk1VHVqQO+kIjtGKnENpUjinHAL9KKth0IDhIBjEGSLzW
-	 F4erG+Vy6t5VHb8fcs84G8eAXPmZPzuwTwiS7RYg1IdhWzYYYQlKt7L27aMRDy8sDf
-	 GFwKOT+o1IVACI8KSsyAGn4hVjEotDmhaMFCsr3u6qLhepyPVvSMSF1RLGM75Z+wU5
-	 qc9jmmTAET4zw==
-Date: Sat, 05 Dec 2026 06:19:19 +0000
-To: "mkp@kernel.org" <mkp@kernel.org>
-From: "Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
-Cc: "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>, "target-devel@vger.kernel.org" <target-devel@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: [PATCH] scsi: target: iscsi: Enforce per-ACL authentication on both security stage paths
-Message-ID: <20261205061915.36777-1-kq5y@proton.me>
-Feedback-ID: 166749768:user:proton
-X-Pm-Message-ID: 7c92678752364715cbed9e77250aee7d1981e912
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWvBToJa
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d60183f9so2080398c88.1
+        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 22:33:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796452394; x=1797057194; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
+        b=GWvBToJaG3TXV+byArdwPhkRBDmVzoPiLZwl85yLeLxNl3D+sgUh64BQvIyJIFsnA/
+         W26eFhWR4SzlqxxNQF4hEnVvh7VTDPz5RMprWp1iNMRxKa234iQa/QwDwLreoJvv8LBk
+         d6EYOpIM7FUVxJid3AoXdv5XSzkUwop0ED1BzX9DboeM+ZFyRtqNvGQZAiUlYy1P1sfX
+         CKeErmitseNEFJvyIcjFuHf7kpF5nNLtEAzqN207VW1MfvURWU7bgc0qtc/z8PydlfTC
+         AvbiXUGy6+SB4RVClMNkGaYIBkaydRQnupqabLkHa73vnVjzQz1GYpxEbXDSSMK1MVIF
+         QvTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796452394; x=1797057194;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hdGZvvbU32EwVkqsqRK7xSwN2agPTcE0PhYG8e19bRM=;
+        b=ZPtZn816vhjh808KHCElxvLz5vCe0eC68yiPcuQQ/xA/6iw11HhqEbQb03rRBbWtd9
+         C8qHJ0wr67GhZH7QVNugoWExQcl/W8o5IIXdAncAFZhme94VwOlfirWVm3z51oZRcTnE
+         DxjEaNQmwKR5zBn6ytKQqqGdeHVd6F3oIrh9k0BiiELFVfFha8I11mYWJNgdIyRYjQpB
+         rRx0awZGXiAlwwLoCB0/2NzU83HxFk8ESa+YHXrrnzzdZ697b5NngoEkvoRYWFLN42Yv
+         FBx9mGGMzlupPAkdf6NkBCowZjCoZdVwPdl5V9zE1B9i8XzZIL1y4XlRVxSKEbB8tl0n
+         5Obg==
+X-Forwarded-Encrypted: i=1; AL+hErHYd6xBSfhOMC5l37IexTjDy7yBzROJrqJyI085SsYM0+Hhe9RKO96HRryx27PEaNxqeNB4dEuN10wX@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2LHxv+GleOqccEcNPyxKttIyKRX0QE2T3SslvuE0Z1/XhOsGB
+	xhoRfQP7Gr7+OsHUIQaMGaeGQtEPMGxt5cX+Pc5hKuCRZQ0K81Q8T/Nm
+X-Gm-Gg: AZFdTZfOJ0E6Jl2rva1+9oX+wLcYA/CU4M5l46pl0NCKvT6pAT3YMps3ArTMm6Cby5k
+	90clQG5Ylea7fRXwamAoPzL/05HNRKOZymX5Ndc1or8morthOzh+AIq/8mx8tnS/aF+hq1kV0DS
+	3U40beIhNRZo8f9E6qMI3L6tChKHVC0OdszaRjltQ2uPYiXFcdTX8AhUIZRJCnYc6MAgiEL8tDd
+	KBHx0fU3VKSvRnaWkws1On4HfYVa12YTiDZ3eDfM51gGu2uWcRRrZ6LH8CgIVsrwXC1Xzqh2qUM
+	foDt53TkVarHOHpLRBQ6JS2xqg3TTSxIvrtPAv9yZUmpenXbmZA9gmF0Jv4PC6Fgej7fXvFG4ZV
+	TyI5kPCGw+pnq/50k9iMQLxK9xdujIOJaq9J97XQ5w2XGD7B3P6UiYif3YxCLqSVYPtEoCVMtG8
+	5Bk2CwdBtwmZMQbMI7I/lyw9lteddG8/v+NNHFmfyJZK5ngUcOb8g6dOq3LnR8DBLVyHHMkMkmB
+	g8VBQK6CF74ypUEVwXvKcmui8Duze3KYTGfFo8M+irocUURq7Z49NS03ckTP575xncg7KqMH+Fg
+	ojSs9qCVdrZeBG7QLNNYvptA4rl6n+aextxzrwOP/uLAv/46ZwFJBuUUoCC+fjHPWbg=
+X-Received: by 2002:a05:701b:2406:b0:1b5:3819:f8a with SMTP id a92af1059eb24-1b5d727793fmr3044469c88.38.1796452393852;
+        Fri, 04 Dec 2026 22:33:13 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 22:33:13 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Nilesh Javali <njavali@marvell.com>,
+	Manish Rangankar <mrangankar@marvell.com>,
+	GR-ETH-Storage-Upstream@marvell.com,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/9] scsi: bnx2i: Hold the session back_lock around iscsi_itt_to_task()
+Date: Fri,  4 Dec 2026 22:32:21 -0800
+Message-Id: <20261205063229.2518424-2-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261205063229.2518424-1-praneethb2002@gmail.com>
+References: <20261205063229.2518424-1-praneethb2002@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,64 +103,85 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-From: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+bnx2i_send_iscsi_tmf() looks up the task to abort with
+iscsi_itt_to_task(), then reads ctask->sc and the command's data
+direction. iscsi_itt_to_task() requires the session back_lock, but
+bnx2i holds only the frwd_lock here. A TODO comment and an
+__assume_ctx_lock() annotation mark the gap.
 
-Since the authentication attribute of an ACL was added, a portal group
-that does not require authentication can hold ACLs that do.
-iscsi_target_handle_csg_zero() refuses an unauthenticated login to such
-an ACL on only one of its two paths: a request that goes on to
-iscsi_target_do_authentication() is not checked, so the ACL's
-requirement is not enforced there.
+The completion path runs under back_lock. It clears task->sc and
+completes the command. If it runs between the !ctask->sc check and the
+ref_sc load, ref_sc is NULL and the data direction read faults.
 
-Do the same check in iscsi_target_do_authentication() before it hands
-the request to the authentication code.
+Take back_lock around the lookup and the two reads. libiscsi already
+nests back_lock inside frwd_lock, so the lock order does not change.
+Remove the TODO and the annotation.
 
-OpenAI Codex and Anthropic Claude assisted discovery, analysis, fix
-preparation, and validation. The submitter reviewed the code and
-results.
+This was found by an LLM-based audit that checks code against the rules
+stated in kernel comments.
 
-On the fixed kernel, unauthenticated logins to CHAP-required ACLs were
-refused. Correct one-way and mutual CHAP, deliberately unauthenticated
-ACLs, demo mode, and discovery behavior continued to work.
-
-Fixes: a6e0d179764c ("scsi: target: iscsi: Control authentication per ACL")
+Fixes: 659743b02c41 ("[SCSI] libiscsi: Reduce locking contention in fast path")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
- drivers/target/iscsi/iscsi_target_nego.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/target/iscsi/iscsi_target_nego.c b/drivers/target/iscs=
-i/iscsi_target_nego.c
-index ccd468e..b7b7c85 100644
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -767,6 +767,17 @@ static int iscsi_target_do_authentication(
- =09if (!param)
- =09=09return -1;
-=20
-+=09/*
-+=09 * A request that carries authentication keys comes here without the
-+=09 * AuthMethod=3DNone check in iscsi_target_handle_csg_zero().
-+=09 */
-+=09if (!strncmp(param->value, NONE, 4) && iscsi_conn_auth_required(conn)) =
-{
-+=09=09pr_err("Initiator sent AuthMethod=3DNone with authentication keys, b=
-ut Target is enforcing iSCSI Authentication, login failed.\n");
-+=09=09iscsit_tx_login_rsp(conn, ISCSI_STATUS_CLS_INITIATOR_ERR,
-+=09=09=09=09    ISCSI_LOGIN_STATUS_AUTH_FAILED);
-+=09=09return -1;
-+=09}
-+
- =09authret =3D iscsi_handle_authentication(
- =09=09=09conn,
- =09=09=09login->req_buf,
+Notes:
+    This was found by an LLM-based audit, part of research at UCSB SecLab.
+    An LLM turned a kernel comment into a rule, and three LLM votes checked
+    the code against it. The fix and changelog were drafted with GLM-5.3 and
+    checked against the source with Claude Opus 5.5. I reviewed the patch
+    and take responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+    reproducer. I do not have this hardware.
+    
+    This is against linux-next, where the lock context annotations for SCSI
+    added the TODO. In mainline the same lookup has no TODO and
+    iscsi_itt_to_task() takes (conn, itt). The fix is the same there.
 
-base-commit: 28a23309c8e40d651faf4cc3cc9b71458a11b987
---=20
-2.56.0
+ drivers/scsi/bnx2i/bnx2i_hwi.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/scsi/bnx2i/bnx2i_hwi.c b/drivers/scsi/bnx2i/bnx2i_hwi.c
+index c22f1c981d02..70bc5e5f9b8b 100644
+--- a/drivers/scsi/bnx2i/bnx2i_hwi.c
++++ b/drivers/scsi/bnx2i/bnx2i_hwi.c
+@@ -405,13 +405,10 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
+ 	switch (tmfabort_hdr->flags & ISCSI_FLAG_TM_FUNC_MASK) {
+ 	case ISCSI_TM_FUNC_ABORT_TASK:
+ 	case ISCSI_TM_FUNC_TASK_REASSIGN:
+-		/*
+-		 * TODO: hold session->back_lock around the iscsi_itt_to_task()
+-		 * call below.
+-		 */
+-		__assume_ctx_lock(&session->back_lock);
++		spin_lock_bh(&session->back_lock);
+ 		ctask = iscsi_itt_to_task(session, conn, tmfabort_hdr->rtt);
+-		if (!ctask || !ctask->sc)
++		if (!ctask || !ctask->sc) {
++			spin_unlock_bh(&session->back_lock);
+ 			/*
+ 			 * the iscsi layer must have completed the cmd while
+ 			 * was starting up.
+@@ -421,6 +418,7 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
+ 			 *       In this case, the task must be aborted
+ 			 */
+ 			return 0;
++		}
+ 
+ 		ref_sc = ctask->sc;
+ 		if (ref_sc->sc_data_direction == DMA_TO_DEVICE)
+@@ -429,6 +427,7 @@ int bnx2i_send_iscsi_tmf(struct bnx2i_conn *bnx2i_conn,
+ 		else
+ 			dword = (ISCSI_TASK_TYPE_READ <<
+ 				 ISCSI_CMD_REQUEST_TYPE_SHIFT);
++		spin_unlock_bh(&session->back_lock);
+ 		tmfabort_wqe->ref_itt = (dword |
+ 					(tmfabort_hdr->rtt & ISCSI_ITT_MASK));
+ 		break;
+-- 
+2.25.1
 
