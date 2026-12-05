@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453026;
-	b=njOkKdjjueYDD02OhSV09FRfEbzl/KIz+Aq1wCHFKc2Ehsg3XVvuCRXOERpP7WFNNwSK
-	 uTi/zjaKhEf97/p7msElYsTKuf2Z/i2h/cYFUGPbhCsHuGA8sN5xXpa+vAS1K+0SGD3of
-	 /AtsyQ2zsLbCrPAzL/aiLQCuLGuotn+UJ5VAZ/R8L9oOo1j0Xt4BZo9shE9dprC7BPrFw
-	 7taKGaeQWFBAKq9inaeYsryOVrli8R8hBpYa4OduuY1MvvLru+U9sVRYgb2uJYyenuelg
-	 tfgITPwcACPCNhOuqRZwirl0nQk0zKD4o44JkG8g6JwkPO1QIXCGE4eVSOPQOaunzrQ==
+	t=1796453220;
+	b=K+OuPZGIxd1d6RzaJIiHnu8NUJ43p0i4ctOqCKe1BZAQnZzCIfKrtzBRlW/QeD1MzGrF
+	 Alc7hX0NQ4IOw2t1amO1kdXWXnOE/hEKuWd+s/oc7Mlyreg3dIjJGM1xzjFidY5svxxDr
+	 EyDyv++j8gijaSvGG10x0v2R8kIgKilHHEGWVvjT/8mOxdfSO5QrErRGn1/N3L5M8Ha8b
+	 Ky9C4MMdsBfAxl4uArI/SIDAU2Z5K1+9LhTd85RVJ0r/u0mANRDI+WVjRh7AxwjTWld6j
+	 aexjjAlKwMzBREwAbaF0/iPsKgbqK6kmqIOPq/OhbBIa35rs/mZyywNNwfSQ/lQHv8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453220;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jd3NFVPwT77wFuMdXIcGJicEU+MBdxNVkZkyUC9bv+E=;
-	b=5G4pySYXNDNdj4obDN7lZsRGs7BGcpAPZdW6vepkNAIedtBErNdPfw2jJRnIDciagv5P
-	 Gu9Az8jtAFLj0iL+s6YEHkD2SVmiGOV5FFY416XXYHbJR0p2Vo7xCDxDvke+UFsCxLV75
-	 YfNnf1HYj7qKCSqkcGPsBLTQ3smI/tZbhKW3p7K9o8vmpNLK8B7Gz0mwKdWLU8ifOlvvX
-	 oZ4LzbxEABo5guuGEzAzyrmpZFakebIslyTeY2CIY40alumBvQlGdwjlBoqjYdF54B4vi
-	 vMkSIaaIf0recPnyrJcdMdEYw4a+pkcDeY8TUtpfR2ugjD1RWM/J2KQfRetj9Bx3aHQ==
+	bh=nNoQ/tqGVY37SrBrXr6NkpE5zIlVGZxV2wkOAxZl6C0=;
+	b=4CtDxHQSSKBz9Dfld0BYGUcunhpPj381491fyopNC+mswNvI6Av8UXU1L/qKkQv3Cxit
+	 7CvFOGVnUmvSOfUSTD2a6LH1/R1MJlGYHxjrko0eBFsNTwgR/9zNbq37rth/tTAy5woie
+	 qiGTpJg1VP2L/4i063JNUPLg6X52SARngk1zjp9QQs0T/boKbXhRXLdgLaWpcAT5QD5nD
+	 8c+MfQamUWhbib7mOsNkKVwkN+3Y8Nxc4v4havy6DmoW1xyM+6xoMVuG5PbVsj0utd9qD
+	 lGcRSnL1abVfDBoeKzOV7BaKqqMUK2AAKpCht5oucljDLxT+TPN4m30lnkrxbhZ/Oyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRMb4ZyZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNxcGjvI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94983606A322
-	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157B0606A322
+	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRMb4ZyZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E9151F0092B;
-	Sat,  5 Dec 2026 06:43:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNxcGjvI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967871F00936;
+	Sat,  5 Dec 2026 06:46:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453026;
-	bh=jd3NFVPwT77wFuMdXIcGJicEU+MBdxNVkZkyUC9bv+E=;
+	s=k20260515; t=1796453219;
+	bh=nNoQ/tqGVY37SrBrXr6NkpE5zIlVGZxV2wkOAxZl6C0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hRMb4ZyZE8PebfhDJpGeSzCj8BV4gE6Xn2b+mcbxPTCu1MzrHBz18GCK2dBZk+PsX
-	 TtApVEbojoXoU9bkmbUpiCKrSgwMUQsgrVVqo0vzdPz7vYJpYZLHFeLsBF069Vr9LS
-	 IXicqmTe3Kv7I5Z1e7Tc28PnTDO7+Ij4ccFKbxR2DYkJLJRZrJW5v8a77NOJ6DXrlY
-	 iBi+MclA5ICcgCcMeqZXCk7Ea2DgCUmwthd6K3+jut4JnjR1sknJdnA+ifwEYk5oBX
-	 r896TK8845NuecDJO+UJ9p+54aCO+0pD3kKYeY37uujrPOA7+P3KrtlK3tIt6cL0xC
-	 Dtj8jbhNWyonw==
-Message-ID: <sashiko-outbox-251140@kernel.org>
+	b=lNxcGjvIy/E5X0sZTTITQekpUsdpPDamzjJWsCZDXJ5OT0zDe1j2otdAPZep5RxxE
+	 QOIPahaGW4KFTktGUlv7tFlvQgf52WN+SCfH7UjtL7mxBdIbAwJ86G6bw9Vs2XaMZa
+	 XeTLS+W1LwYYeZMxmRbJ+6VvQ/vhAajQQactFx0eXBesq93u3/dy8Hu+9o5xsDc1qE
+	 GzoM7S1Rb4fZSiqh1ewwqsNCAcx8WJeXV7Offqn+mKKQlK82mAPrytvSMA9jFNA4PQ
+	 sAH1Jfvfm0QkTBSXdhK40I1bmA6XFa8792Zl591SfZpx8gQSOBptFdZEv+/4P2y8W6
+	 fnTplakeUahfA==
+Message-ID: <sashiko-outbox-251142@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/9] scsi: pmcraid: Take host_lock around
- scsi_report_bus_reset()
+Subject: Re: [PATCH 2/9] scsi: mpt3sas: do not keep an enclosure pointer
+ across a host reset
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261205063229.2518424-4-praneethb2002@gmail.com>
+In-Reply-To: <20261205063229.2518424-3-praneethb2002@gmail.com>
 References: <20261205063229.2518424-1-praneethb2002@gmail.com>
- <20261205063229.2518424-4-praneethb2002@gmail.com>
+ <20261205063229.2518424-3-praneethb2002@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:43:45 +0000
+Date: Sat, 05 Dec 2026 06:46:59 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -63,32 +63,56 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] scsi: pmcraid: inaccurate commit message on
-  scsi_report_bus_reset() callers
+- [Low] scsi: mpt3sas: Fixes trailer cites aee682fad6cd instead of
+  22a923c315ba
 --
 
-commit e41b1e7540626168be8906f8531fd59939eac186
+commit 4b0033d89be99f03cc72d6f76160b70f295c2761
 Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-scsi: pmcraid: Take host_lock around scsi_report_bus_reset()
-
-This commit adds spin_lock_irqsave()/spin_unlock_irqrestore() on host_lock
-around scsi_report_bus_reset() in pmcraid_handle_error_log() and
-pmcraid_error_handler().
-
-> Add spin_lock_irqsave()/spin_unlock_irqrestore() around
-> scsi_report_bus_reset() in both pmcraid_handle_error_log() and
-> pmcraid_error_handler(). The other callers of scsi_report_bus_reset()
-> in this driver already hold host_lock and are unchanged.
+> scsi: mpt3sas: do not keep an enclosure pointer across a host reset
+>
+> _scsih_add_device() looks up the enclosure node of the new device and
+> keeps the pointer. Later it reads the node again: in the "device not
+> ready" message after _scsih_wait_for_target_to_become_ready(), and when
+> it fills in the enclosure logical ID and chassis slot of the new
+> sas_device. In between, it sleeps in the readiness wait, in kzalloc()
+> and in the config page request of _scsih_get_sas_address().
+>
+> A host reset frees every enclosure node and builds the list again in
+> _scsih_create_enclosure_list_after_reset(). The reset can be issued by
+> the readiness wait itself, when a SCSI command and then the target
+> reset for it time out. It can also come from another context, such as
+> the fault watchdog. _scsih_fw_event_cleanup_queue() does not wait for
+> the running firmware event, so _scsih_add_device() keeps running and
+> then reads freed memory.
+>
+> Copy the enclosure logical ID and chassis slot right after the lookup
+> and use the copies later, as _scsih_pcie_add_device() does by reading
+> them at lookup time.
+>
+> This was found by an LLM-based audit that checks code against the rules
+> stated in kernel comments.
+>
+> Fixes: aee682fad6cd ("scsi: mpt3sas: Improve device discovery and readine=
+ss handling for slow devices")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
 [Severity: Low]
-Are there any other callers of scsi_report_bus_reset() in this driver?
+Should the Fixes tag cite 22a923c315ba ("scsi: mpt3sas: Cache enclosure
+pages during enclosure add.") instead of, or in addition to, aee682fad6cd
+("scsi: mpt3sas: Improve device discovery and readiness handling for slow
+devices")?
 
-pmcraid_handle_error_log() and pmcraid_error_handler() appear to be the only
-two call sites in drivers/scsi/pmcraid.c; the only other mention is a comme=
-nt
-in pmcraid_ioa_reset().
+That earlier commit kept enclosure_dev across _scsih_get_sas_address(),
+where mpt3sas_config_get_sas_device_pg0() -> _config_request() can call
+mpt3sas_base_hard_reset_handler() and free ioc->enclosure_list while
+_scsih_add_device() logs the error and still dereferences enclosure_dev.
+
+Citing only the later commit causes stable backport tracking to miss older
+stable kernels.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063229.2518=
-424-1-praneethb2002@gmail.com?part=3D3
+424-1-praneethb2002@gmail.com?part=3D2
