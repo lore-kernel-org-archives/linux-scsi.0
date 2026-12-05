@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458837;
-	b=iBfMmpc+c872TnYdpKH6twb3Ld67ODr86YxaISQKhl+rP4wPZh/ssqxLlIyut3aqF2eJ
-	 eU8jlV5fPQYtUaRPGssbU5UNrOLtUm4aQDHl72Sr/6bUeIjroAQNe7iBXpgv4ch0bLkvc
-	 xzMkCbqtKAHx6vY6wBroo577bDUl9h+qLzaO3SHFo75RVuEn1Fzj5z6VQCmRdGPp7fLPH
-	 WJfrgJ3hGLlYGxgIPYwBk3DWbUvKQoB28zrAFII/v6wj96JOouDCzZ1DcxJ1kB9CzU9q2
-	 DZflZwtUm1zQG4QgUNh2Zsxp9wZKa70RX5ciPOhyRPJ7XSQRUFGB9yjcJEbzyNhNzTQ==
+	t=1796464492;
+	b=FKnwivFKFCKZVEebyudwtYT+BRIQytNTiTbx3dZiYiaL6sGxlU1IbZjvWLF+Jbh8iXcA
+	 /k3FNtuXWlrIJSjTecwDz3GxXBDtNjFDSC+kdgU0CVzcBn5i/aMX9FfKgHyhOQrKwQvlL
+	 CjM9FmrTX7q6TX3/wV+xX82VTg+NGF3bqXyg25LPIvKS2SYha1ER9YVsXHXqxbticF0SD
+	 7f63HMEX3DEZwaiB5736sfRAA9JuFM40zUsw4QEX76krwztQ46Z3L3S6j3eyujywSq7Lb
+	 PGwNzOOb+U/2fRzLCNEA3YkzhFDRb0oSI5domBVyeGVSzuktI75hf7CLGzxtuWalXzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NPXr6gmOwsZm/CYL9P5rPwIhIOSRFP/I8Y7VjF7tO6c=;
-	b=dfhotMmsbm+vPHxHJ2XRXfr2LghN2mpPA6hFptrM2pHMpQ5Rw8LZ5yLSC2lM3FN4hPPW
-	 sAEj483al5c4icuflbVoNQVEw/G/Wa4fKQrijCfmSg0UqzG4nnsiM9WUMKnhp9MpYw9LW
-	 30UgZSM/AYV+9yiBEtI4EETNJ3rRQ/a/wTJkl6sd/LbKjb0XfKyi5ISa9ZKOcSR5RlfH7
-	 VdFHniYAoMOgo/uvO7gmCJWKxJJfutZj6v/5LIWs5GwmJGkefNxUZ+Z9XXg4u+j8Em9ZV
-	 BSec/+wQoUiFYTSJn6MEyrKRqWhooFPZRCzWM5nxNGdH7V7Sv6Lnv+2j9UVyQAqNXDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464492;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=a7k9iMvANq9QIWcRxs+aaarV+e7khxH7itN/IRsLKH8=;
+	b=vPjuPjTHSE4DWfIIt4IwXEr+jhQQLU4N/kpBbH2KQy0Gce/qUM3wxoY5Jq5MyTNwQgIv
+	 CsS/YygqzTsjZLwJdEVcIJRuDSFPFYMH60qHwvgHqr0aAuG+4U3M+YP5kr9SoZY0X7/aS
+	 wcUxi2NDnZWvOBhJuGTtATqjANmVHl0BGEwKEcUTE2kXpmmDUuK2oBoq2Eqg/RmKdsAm+
+	 8FynodUxFqy5+qw+l9trZKRCgssEhJ6egPpB8uAX3fyEPIx3UjOPsGVxsql5PTnxNhf/b
+	 nubCLab/5Y9GnRN0RLipH0HAgk1SC8qQEXa94i9h9gdheCRacomDpVD6c27qiNvsrJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8NevrI9;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D39606A32F
-	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 08:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58D39606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8NevrI9
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3874cf7625cso2166733eec.0
-        for <linux-scsi@vger.kernel.org>; Sat, 05 Dec 2026 00:20:37 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB6D1606A322;
+	Sat,  5 Dec 2026 09:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458836; x=1797063636; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NPXr6gmOwsZm/CYL9P5rPwIhIOSRFP/I8Y7VjF7tO6c=;
-        b=u8NevrI9tg/5DBe2CFQPCGFl36HT3oiSEL/Dm6HkKjSk9tPhw377OrelF2LknVGgJk
-         0xzDgJrMXebzgox+/DRJbZxm9cmFyCzb3Ie9yddWTmtVABmzTB5r0pXseTh/PKQ1lz89
-         ZgQBfNXjACetCDjsFy3NW5pvnTWF2J6hFWb9eXq+GJRDjjUHmcm6GBt1ePSM5WfaS0F2
-         gjVnLcJHqOOt92zKhfQ2UBhAI1+ZVSWrrCJRecMyAQqNDJYVgfuWWhHFqfnoaixfHDYW
-         HFOyNtzBpqUNkA0PdcBP8ku/39P0Q5rgitIYyH3E/etRbocdiTEAp8/GeDF5JY9IFh+m
-         C4/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458836; x=1797063636;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NPXr6gmOwsZm/CYL9P5rPwIhIOSRFP/I8Y7VjF7tO6c=;
-        b=mRWNyqprdgyCPlWJhn6XuMo/4A/lmh0qb8xFJ0+yDAbG9eokE2ZtaHMKum/ZfFrqgN
-         Mez/15oMuiW2OSCzYXY+pVY06q5N0PvHOAhRxiCMeXy+pgj1dhw2tcOOMtOxN5fVeDab
-         hNJSM7qv6YJzjo8I6N+WvrOq7LnX7SZ6aSQUNJupSFSWZUNYVDIu3nFIRqItsdM3rHqK
-         yVGko4ozrbp3k4+gh0h72IgHcvn+ZRYcl0pv/qPs77g8QnyhSHR7/Zjh6S2eNldhKR/I
-         U16QnLMJ6cvFVEMzWyEJCXfNBOvG45V4ozcXpzi014c5inryZE+jIIriMaRlG0YKr2hX
-         KMlg==
-X-Forwarded-Encrypted: i=1; AL+hErGYJQMxRLdC6rhv6wInW2+GsQg3J9a78BBc8ZCxxIgPzLDytzLWmlllbSa+LIRLLtg3erpIB5a7h6M8@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9C2qvqKoI7PRoM/lh2QLywhvkYUFLY1IBN2348c9ehcQCXjBm
-	XqNidiq1JELKMpA92RUgYIOpF/lX4hlxhXt25wOsMc0bXACOkIN9daifixjpke3N
-X-Gm-Gg: AZFdTZeK4gmcLnhhw5RfjCPBHOJOj56hF28psUxDpArSeKtH2acqpvAXuoMzh70kZOz
-	n5Np9h1oDgNCIx+jrxwJuQctrGpGeIqWbV7uKHzZGFmCZXRH7KbPVr13dAVF1ioZZcQS2HkDslS
-	gBCTV22x89w/K0Hu0+oJCkyk/qRMa6Y8m59UR+d/emi4u6CAgfbYqY5IdalJxm3FGJtdjwL5Qlt
-	48mZzjCweBySfeAObUNJCg8r3JQfPv9saFy+pD+AEsOP1+BM5NMBwpEQToZWGLLKiE6n1XkaHzv
-	YZ1F6QQIlqBifsldd7+C3W4NcZ+3+cyGiTjl41f4e2ZbaO9cYvvascKlbMlQR7fEUS9VuaWBQQf
-	rD8hYg3GPcVWlm9rudAkCeyNpsBAau97IqAD9CROv588yeXt07V0J+uQ62pre2pP2Op+CB/tuEt
-	oyhGs8CkbYXluOg1N2t+4FuVf4+pd9kkm6WJB84nIChwGB7JG8df1vvY53Q8odMCb0trCPPjqpE
-	EnTI+N93Ie0Kya1OkmWwJcp2wr4Kg5CN7KBGmskrU4X632jXEC3CqENFWd8Kf3qhEB95DZ/3AcY
-	bZRQ1fAmiX83rGbWC72Bfz9BX0XhCdbQzWGryHXCN8ljHTYZoelBnZY1RlYZqNfCpOU=
-X-Received: by 2002:a05:7300:d0a1:b0:387:490c:a366 with SMTP id 5a478bee46e88-387521e4fedmr4531060eec.41.1796458836403;
-        Sat, 05 Dec 2026 00:20:36 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm15143302eec.29.2026.12.05.00.20.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:20:36 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: sashiko-reviews@lists.linux.dev
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=a7k9iMvANq
+	9QIWcRxs+aaarV+e7khxH7itN/IRsLKH8=; b=bxPnlonDDvIAfidmd4Fx7StE43
+	pLeeqa+fAJE0ba3N97Z1YGf6A7TZdmSKuMApTZsAuT4CR/ecegdeapDMEin5zpTU
+	Ph3/gI0QGSMoyzx9oHeMIi/48NnCbDR1uu+l3RInhxaKCiGGHMMJVRjbTvLphzRk
+	k0RJszI2W5I/WrFng=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDWFPpY3xNrhhaTAg--.19641S2;
+	Sat, 05 Dec 2026 17:54:41 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Ram Vegesna <ram.vegesna@broadcom.com>
 Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>,
 	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6/9] scsi: csiostor: hold hw lock when issuing port stats mailbox command
-Date: Sat,  5 Dec 2026 00:20:33 -0800
-Message-Id: <20261205082033.2596708-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <sashiko-outbox-251143@kernel.org>
-References: <20261205063229.2518424-1-praneethb2002@gmail.com> <20261205063229.2518424-7-praneethb2002@gmail.com> <sashiko-outbox-251143@kernel.org>
+	target-devel@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] scsi: elx: libefc: Initialize the virtual port list lock
+Date: Sat,  5 Dec 2026 17:54:31 +0800
+Message-Id: <20261205095431.114279-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -100,22 +62,56 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkDWFPpY3xNrhhaTAg--.19641S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFWxGFykZrykWF1rZF4kCrg_yoW8Gw13pF
+	4fGryjkF98Ga1xCw4DG3sa9rWjvan29FW2kayq9347ur98CFZa9Fn5t39F9F18tF97Aa95
+	tFyDtF1UJa98AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBjb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j8eOJUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUSCWsS11p4HgAAsN
 
-On Sat, 05 Dec 2026 06:47:04 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Can holding hw->lock with interrupts disabled across csio_mb_issue() stall
-> adapter I/O and trigger hardlockups?
->
-> With cbfn NULL and CSIO_MB_DEFAULT_TMO (10 seconds), csio_mb_issue()
-> unconditionally runs mdelay(5) before its first status read and polls up
-> to 10 seconds.
+The virtual port helpers protect efc->vport_list with vport_lock, but
+efcport_init() initializes only the list head. The dynamically allocated
+efc object therefore contains an uninitialized spinlock. Taking it during
+virtual port teardown can trigger a spinlock debugging failure.
 
-Right. A synchronous csio_mb_issue() polls with mdelay() for up to the
-timeout, so it must not run under hw->lock with interrupts off. And as
-the other comment says, some reset and configuration paths issue
-mailbox commands without hw->lock, so the changelog claim was wrong as
-well.
+Initialize vport_lock alongside the list before any virtual port helper
+can use it.
 
-Please drop this patch. Fixing it properly needs the stats request to
-wait for the mailbox outside the lock, as suggested. I will drop it
-from v2 of the series.
+Fixes: fcd427303eb9 ("scsi: elx: libefc: SLI and FC PORT state machine interfaces")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/scsi/elx/libefc/efclib.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/scsi/elx/libefc/efclib.c b/drivers/scsi/elx/libefc/efclib.c
+index ceec0e2a0266adb3b3474e080cf0f263a744c28d..94a0022b55ea6eea9b4a8baa7fe98bae595d62da 100644
+--- a/drivers/scsi/elx/libefc/efclib.c
++++ b/drivers/scsi/elx/libefc/efclib.c
+@@ -26,6 +26,7 @@ int efcport_init(struct efc *efc)
+ 
+ 	spin_lock_init(&efc->lock);
+ 	INIT_LIST_HEAD(&efc->vport_list);
++	spin_lock_init(&efc->vport_lock);
+ 	efc->hold_frames = false;
+ 	spin_lock_init(&efc->pend_frames_lock);
+ 	INIT_LIST_HEAD(&efc->pend_frames);
+-- 
+2.34.1
+
