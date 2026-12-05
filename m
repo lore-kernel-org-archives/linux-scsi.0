@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458828;
-	b=W3wbChn1xwiBkUNtP9y0rvcFXzmQO+vzUj0f/M7hrSVZ/0tkMcoQxpVmtSGMI3ENj8+z
-	 L50Qk2wlfWtEiDpxXrCaBhvGqku0lALyMFhEU7YcvJmbsJ+AZ+u0O1FkjhS7UF+FMNJxn
-	 qn379m5zXjAU3syYkd9Lb+Iy6AQk6ah8Aw1/DDvOB4aVI+gqP5QAI34yNadZ9O1+282dg
-	 +nap9anZ73+VW6AB0H9kqfo/GajqHL+QQQRf9NQrw6zUwyuq3aCL6gR143xizN+gXkI9p
-	 V3DoDZfQj1VBoaOsKM8dE3g/vhQtO6qyBfOWUA0ewM2GeGDEYHKJrmwFBMbl7wvD5Pw==
+	t=1796458837;
+	b=iBfMmpc+c872TnYdpKH6twb3Ld67ODr86YxaISQKhl+rP4wPZh/ssqxLlIyut3aqF2eJ
+	 eU8jlV5fPQYtUaRPGssbU5UNrOLtUm4aQDHl72Sr/6bUeIjroAQNe7iBXpgv4ch0bLkvc
+	 xzMkCbqtKAHx6vY6wBroo577bDUl9h+qLzaO3SHFo75RVuEn1Fzj5z6VQCmRdGPp7fLPH
+	 WJfrgJ3hGLlYGxgIPYwBk3DWbUvKQoB28zrAFII/v6wj96JOouDCzZ1DcxJ1kB9CzU9q2
+	 DZflZwtUm1zQG4QgUNh2Zsxp9wZKa70RX5ciPOhyRPJ7XSQRUFGB9yjcJEbzyNhNzTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tGdQmM7x3vVzLE1O9Nl5/iExfzE8fVM5D8EHlzrsNyA=;
-	b=KPMJodxe4TzXLHDy+YcByeBVojlhpAcvHf38y0FY1obPVXxASKZ6RyeOIzrAwWkADqDW
-	 E/NWmtUh2yMsqYF7Nul3H/MvDezCeGl1G0bk6k3/hV1mQuP7ln/bRWQBmP2+0nPkKaNng
-	 tSB/rTmXJ8RIKgUXF9s+eTvJPDqy3Cp1Hj0b9oxm/FwUQ3/hLacLhDST9N2LZE6NWybHO
-	 9WDSfj2k1levS3wopr9YsSQcgxC7LK9xvHoFzg+mfDW5zpAoxQgbQ3DxRascSAkfEpCco
-	 hXYsqZU8/X/eZU+lFAcxcS/XPs3FG5PDG1xNxn2Pw5vHcZooVJTyBJjnOGkcin/m2mg==
+	bh=NPXr6gmOwsZm/CYL9P5rPwIhIOSRFP/I8Y7VjF7tO6c=;
+	b=dfhotMmsbm+vPHxHJ2XRXfr2LghN2mpPA6hFptrM2pHMpQ5Rw8LZ5yLSC2lM3FN4hPPW
+	 sAEj483al5c4icuflbVoNQVEw/G/Wa4fKQrijCfmSg0UqzG4nnsiM9WUMKnhp9MpYw9LW
+	 30UgZSM/AYV+9yiBEtI4EETNJ3rRQ/a/wTJkl6sd/LbKjb0XfKyi5ISa9ZKOcSR5RlfH7
+	 VdFHniYAoMOgo/uvO7gmCJWKxJJfutZj6v/5LIWs5GwmJGkefNxUZ+Z9XXg4u+j8Em9ZV
+	 BSec/+wQoUiFYTSJn6MEyrKRqWhooFPZRCzWM5nxNGdH7V7Sv6Lnv+2j9UVyQAqNXDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J8YHQD4L;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8NevrI9;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0864C606A322
-	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 08:20:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0864C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D39606A32F
+	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 08:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58D39606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J8YHQD4L
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1970357c88.1
-        for <linux-scsi@vger.kernel.org>; Sat, 05 Dec 2026 00:20:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8NevrI9
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3874cf7625cso2166733eec.0
+        for <linux-scsi@vger.kernel.org>; Sat, 05 Dec 2026 00:20:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458827; x=1797063627; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796458836; x=1797063636; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tGdQmM7x3vVzLE1O9Nl5/iExfzE8fVM5D8EHlzrsNyA=;
-        b=J8YHQD4L/ACex2Gn3+XEeHK4dFOGoSaEExpepnDFDqrWCC64cwEcTv2Hf7dt7cg+xO
-         9ZGwR6j+mBsksnz6X3Uz19axXTT8UDab1FITkdmNqU/GqCm+T+fePhKhjbHRnDHj+RJL
-         wlNXHv24lpLIkT+2rDY+3b5kJqQZ+XhMUby9UTRJaYlWO/43NgrBWmuRX61W8UENqbYJ
-         x4Noe6EPfm5upWMgbe3x7asHbseBotbeuMblwcysGHVM8KH/zmKsVED9fWS1cg6ghPn7
-         jUjBkLEIYg4/ulxtIl0MXC7DnFEgbgntK90ToEn1fSbS/qADChK67ZhwCtDagOqRv+xd
-         oY3w==
+        bh=NPXr6gmOwsZm/CYL9P5rPwIhIOSRFP/I8Y7VjF7tO6c=;
+        b=u8NevrI9tg/5DBe2CFQPCGFl36HT3oiSEL/Dm6HkKjSk9tPhw377OrelF2LknVGgJk
+         0xzDgJrMXebzgox+/DRJbZxm9cmFyCzb3Ie9yddWTmtVABmzTB5r0pXseTh/PKQ1lz89
+         ZgQBfNXjACetCDjsFy3NW5pvnTWF2J6hFWb9eXq+GJRDjjUHmcm6GBt1ePSM5WfaS0F2
+         gjVnLcJHqOOt92zKhfQ2UBhAI1+ZVSWrrCJRecMyAQqNDJYVgfuWWhHFqfnoaixfHDYW
+         HFOyNtzBpqUNkA0PdcBP8ku/39P0Q5rgitIYyH3E/etRbocdiTEAp8/GeDF5JY9IFh+m
+         C4/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458827; x=1797063627;
+        d=1e100.net; s=20260707; t=1796458836; x=1797063636;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tGdQmM7x3vVzLE1O9Nl5/iExfzE8fVM5D8EHlzrsNyA=;
-        b=qi4uB7JecblmsSgmlPBErH47GIed7zNPmPW5hJrejqKAG1VuC2oMmYXTfUOvTFQe7u
-         f83jWvSS1t9YzNehIEvvO9+u5j8DPHHz8uSQQxHrR2e2RnEQAZSHRvE8ol2ocPBeP9Sv
-         buwfz2ELaYYY+//JfI/ohbfpo9brUJd7D93BhbCjLkHJE6G+vUoW/JkUHPELsJtEXwqv
-         Y/vV2tEZLo6m675Uojj6FbX4+wPVbomFdEXFWJRbvw68UlY1unLUW8A0S6khyVhJZOkQ
-         DsWcdH/bi0xulsRUu6nBomZlkE2QDimrwFmzibI4d1+/PaTeAJf3d+1wnn7BYfOtTdN7
-         4lNg==
-X-Forwarded-Encrypted: i=1; AL+hErEKTAWtb2NRb4yIejhMkEfrSfHZdN/ohmpIPuOIDZ2qxd7of11uozLseQj/QkUOl3bs105xlO0x8Hst@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zVblXFejo+IbiLBAWDhVAel2WtLRN+1UQ3MMQjKk+q2+Nhmgj
-	8qeMIfjpkyc73tOkGQKE68roYs0vet+Qxe/kSlq+zIXbTGrp26MfCPsv
-X-Gm-Gg: AZFdTZfJLEYLnaIEunuJBCCEb8UxydVJEBEz6WcHtZe0/K4+5PdBML87BS/DeHWOfGs
-	cH+2vkvpGo3BCX7x7a1etghCDOsc8GEInvMpnuMvssn+CTvKx8ZKzLzX3g+xnIaFfpuhc6QGI87
-	KbI1j6g/alpZBJUxlglo04nveOEdH4SbQRyXVFsA23psF1QEluS2+TXxtG9a7RQRxnRsE89Nz8D
-	0OY5kM8ShbUYas9kSZEAU7yl5R1FTk/hAuktv7+zmYBiwg4y8rIApY9JevhA5uQb3Ziwh1+boD8
-	5o2fUaZVp5TCepTraJ5J30vY13dGJXvC1ysAJ5+bN4tEMQ73vpXMhJFmUk4wNOh69+5bkNCoCvd
-	+/FC5Nt0jAWNw+sGquAqZK1MJ1tpNV7w9pSy2QiOsN51Aw8CSyobIOey+s9n43em/+ieWplQatk
-	clxYhOpVH4Lz0ELg+RV8goznxL6uVoGK7OE1SEvHNRCx0UdClpfjwuhWmkw+x9cMp6uX72/ihl4
-	KKVFqklcz9LL/jbqOcrFOtwRhbC6ciiJDazbxWgkqcm0VEy9UGUXRk2385e06uzG3lH1qNMP6+f
-	jo8qVEveVlzXOD87p6N10v/lUViw37Fs128RLHhUrvh7+cZYnFWClHMh9+C/qAJlp1s/ClE0MW/
-	eXKNIm5fNy+Qrew==
-X-Received: by 2002:a05:701a:844e:20b0:149:1b5b:1f25 with SMTP id a92af1059eb24-1b5d711253amr4624858c88.15.1796458827053;
-        Sat, 05 Dec 2026 00:20:27 -0800 (PST)
+        bh=NPXr6gmOwsZm/CYL9P5rPwIhIOSRFP/I8Y7VjF7tO6c=;
+        b=mRWNyqprdgyCPlWJhn6XuMo/4A/lmh0qb8xFJ0+yDAbG9eokE2ZtaHMKum/ZfFrqgN
+         Mez/15oMuiW2OSCzYXY+pVY06q5N0PvHOAhRxiCMeXy+pgj1dhw2tcOOMtOxN5fVeDab
+         hNJSM7qv6YJzjo8I6N+WvrOq7LnX7SZ6aSQUNJupSFSWZUNYVDIu3nFIRqItsdM3rHqK
+         yVGko4ozrbp3k4+gh0h72IgHcvn+ZRYcl0pv/qPs77g8QnyhSHR7/Zjh6S2eNldhKR/I
+         U16QnLMJ6cvFVEMzWyEJCXfNBOvG45V4ozcXpzi014c5inryZE+jIIriMaRlG0YKr2hX
+         KMlg==
+X-Forwarded-Encrypted: i=1; AL+hErGYJQMxRLdC6rhv6wInW2+GsQg3J9a78BBc8ZCxxIgPzLDytzLWmlllbSa+LIRLLtg3erpIB5a7h6M8@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9C2qvqKoI7PRoM/lh2QLywhvkYUFLY1IBN2348c9ehcQCXjBm
+	XqNidiq1JELKMpA92RUgYIOpF/lX4hlxhXt25wOsMc0bXACOkIN9daifixjpke3N
+X-Gm-Gg: AZFdTZeK4gmcLnhhw5RfjCPBHOJOj56hF28psUxDpArSeKtH2acqpvAXuoMzh70kZOz
+	n5Np9h1oDgNCIx+jrxwJuQctrGpGeIqWbV7uKHzZGFmCZXRH7KbPVr13dAVF1ioZZcQS2HkDslS
+	gBCTV22x89w/K0Hu0+oJCkyk/qRMa6Y8m59UR+d/emi4u6CAgfbYqY5IdalJxm3FGJtdjwL5Qlt
+	48mZzjCweBySfeAObUNJCg8r3JQfPv9saFy+pD+AEsOP1+BM5NMBwpEQToZWGLLKiE6n1XkaHzv
+	YZ1F6QQIlqBifsldd7+C3W4NcZ+3+cyGiTjl41f4e2ZbaO9cYvvascKlbMlQR7fEUS9VuaWBQQf
+	rD8hYg3GPcVWlm9rudAkCeyNpsBAau97IqAD9CROv588yeXt07V0J+uQ62pre2pP2Op+CB/tuEt
+	oyhGs8CkbYXluOg1N2t+4FuVf4+pd9kkm6WJB84nIChwGB7JG8df1vvY53Q8odMCb0trCPPjqpE
+	EnTI+N93Ie0Kya1OkmWwJcp2wr4Kg5CN7KBGmskrU4X632jXEC3CqENFWd8Kf3qhEB95DZ/3AcY
+	bZRQ1fAmiX83rGbWC72Bfz9BX0XhCdbQzWGryHXCN8ljHTYZoelBnZY1RlYZqNfCpOU=
+X-Received: by 2002:a05:7300:d0a1:b0:387:490c:a366 with SMTP id 5a478bee46e88-387521e4fedmr4531060eec.41.1796458836403;
+        Sat, 05 Dec 2026 00:20:36 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm17560789eec.19.2026.12.05.00.20.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm15143302eec.29.2026.12.05.00.20.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:20:26 -0800 (PST)
+        Sat, 05 Dec 2026 00:20:36 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Russell King <linux@armlinux.org.uk>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/9] scsi: arm: Fix eh_abort race against the interrupt handler
-Date: Sat,  5 Dec 2026 00:20:23 -0800
-Message-Id: <20261205082023.2596563-1-praneethb2002@gmail.com>
+Subject: Re: [PATCH 6/9] scsi: csiostor: hold hw lock when issuing port stats mailbox command
+Date: Sat,  5 Dec 2026 00:20:33 -0800
+Message-Id: <20261205082033.2596708-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <sashiko-outbox-251150@kernel.org>
-References: <20261205063229.2518424-1-praneethb2002@gmail.com> <20261205063229.2518424-6-praneethb2002@gmail.com> <sashiko-outbox-251150@kernel.org>
+In-Reply-To: <sashiko-outbox-251143@kernel.org>
+References: <20261205063229.2518424-1-praneethb2002@gmail.com> <20261205063229.2518424-7-praneethb2002@gmail.com> <sashiko-outbox-251143@kernel.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -104,29 +101,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 05 Dec 2026 06:50:47 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Should the Fixes tag reference 8fa728a26886 ("[SCSI] allow sleeping in
-> ->eh_abort_handler()") instead of 1da177e4c3f4 ("Linux-2.6.12-rc2")?
+On Sat, 05 Dec 2026 06:47:04 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can holding hw->lock with interrupts disabled across csio_mb_issue() stall
+> adapter I/O and trigger hardlockups?
+>
+> With cbfn NULL and CSIO_MB_DEFAULT_TMO (10 seconds), csio_mb_issue()
+> unconditionally runs mdelay(5) before its first status read and polls up
+> to 10 seconds.
 
-Yes. Before that commit the midlayer called eh_abort_handler with
-host_lock held and irqs off. v2 uses that Fixes tag.
+Right. A synchronous csio_mb_issue() polls with mdelay() for up to the
+timeout, so it must not run under hw->lock with interrupts off. And as
+the other comment says, some reset and configuration paths issue
+mailbox commands without hw->lock, so the changelog claim was wrong as
+well.
 
-> [Severity: Low]
-> Could this comment name info->host_lock explicitly?
-
-Yes. v2 names info->host_lock in the comment and the changelog. It also
-says that fas216_eh_device_reset() and fas216_eh_bus_reset() take that
-lock, and that fas216_intr() itself takes none, while some of its callees
-take it around fas216_kick().
-
-> [Severity: Medium]
-> Does spin_lock_irqsave(&info->host_lock, flags) still race with
-> fas216_intr() under CONFIG_PREEMPT_RT?
-
-It does. On PREEMPT_RT the lock leaves interrupts on, and the handler
-runs in a thread. The device and bus reset handlers have the same limit
-today. Closing it needs the interrupt path to take info->host_lock, and
-its callees already take it around fas216_kick(), so that is a larger
-rework. These are single processor RiscPC boards, so I kept v2 to the
-non-RT case and said so below the --- of the patch.
+Please drop this patch. Fixing it properly needs the stats request to
+wait for the mailbox outside the lock, as suggested. I will drop it
+from v2 of the series.
