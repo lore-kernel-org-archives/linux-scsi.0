@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453220;
-	b=K+OuPZGIxd1d6RzaJIiHnu8NUJ43p0i4ctOqCKe1BZAQnZzCIfKrtzBRlW/QeD1MzGrF
-	 Alc7hX0NQ4IOw2t1amO1kdXWXnOE/hEKuWd+s/oc7Mlyreg3dIjJGM1xzjFidY5svxxDr
-	 EyDyv++j8gijaSvGG10x0v2R8kIgKilHHEGWVvjT/8mOxdfSO5QrErRGn1/N3L5M8Ha8b
-	 Ky9C4MMdsBfAxl4uArI/SIDAU2Z5K1+9LhTd85RVJ0r/u0mANRDI+WVjRh7AxwjTWld6j
-	 aexjjAlKwMzBREwAbaF0/iPsKgbqK6kmqIOPq/OhbBIa35rs/mZyywNNwfSQ/lQHv8A==
+	t=1796453225;
+	b=FJcJZu/UmoOkYUKnaghqahhsxzFEX7z2kw6Rb5mXMfSbv/Al42vxa2s4qMsW/sTKT95P
+	 OkGnkPcYSnM7XbUvmbm5sDis3lJGgkmqNCtXjpWem1v83hwGsP74YG1lFTFLEMfxLO9De
+	 3qi912l9apsGuqDvolCR5kW6SYP2AIjeveNo3h30pFOj8xELiGeSrXMsmE4ahPJ4LBQ6d
+	 fZfdh9PlHJoBgGxad+8L149xV4oGGQU0D/PXXuXnaub9L+Lr/hVLaWfE9LKhAATmGnM2z
+	 kjn9LQcDE0GDLa1Acd1kwomeVBRF7ftPm/v1qWlEnwC9w0NEGADz/aywwyRYtx05wOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453225;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nNoQ/tqGVY37SrBrXr6NkpE5zIlVGZxV2wkOAxZl6C0=;
-	b=4CtDxHQSSKBz9Dfld0BYGUcunhpPj381491fyopNC+mswNvI6Av8UXU1L/qKkQv3Cxit
-	 7CvFOGVnUmvSOfUSTD2a6LH1/R1MJlGYHxjrko0eBFsNTwgR/9zNbq37rth/tTAy5woie
-	 qiGTpJg1VP2L/4i063JNUPLg6X52SARngk1zjp9QQs0T/boKbXhRXLdgLaWpcAT5QD5nD
-	 8c+MfQamUWhbib7mOsNkKVwkN+3Y8Nxc4v4havy6DmoW1xyM+6xoMVuG5PbVsj0utd9qD
-	 lGcRSnL1abVfDBoeKzOV7BaKqqMUK2AAKpCht5oucljDLxT+TPN4m30lnkrxbhZ/Oyw==
+	bh=ycvfVFGMtmKjavGv2KDXEzA1EAo56fVm3rsmNcLcp1I=;
+	b=4PwQlttpu6lkPEFTzSFJ5kfYmNhwWSCuZAurMk7X0QgM0NCKtQb7Qr9sSenYwP575ZZO
+	 Eymhto4CPvoJ9crUA9moFDv1D/7IZw+CHpRibLP845Os7pRitg5VbOVraYQHyleq1gLw8
+	 i04GS90/VazQzcnyIV9JoCmqmB1zu2uQPBgG/1qyHNkFjNb++WvjZYRCv+OeMBuZAJAnE
+	 ZTCrXGlfK2h8J9VISr4qqT8Pu9wNdcXmuM0W2fBbL3fLNIWXsHSRC57dfHEcyarfuYn7a
+	 f1gaje0vurTQAroFMtq9dUL2ccEi/47up1DlQ339OVN5NfTtoMgXXVcMhA7iTyV2nXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNxcGjvI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE0QhpWH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157B0606A322
-	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E96606A322
+	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNxcGjvI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967871F00936;
-	Sat,  5 Dec 2026 06:46:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE0QhpWH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D3A1F0092B;
+	Sat,  5 Dec 2026 06:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453219;
-	bh=nNoQ/tqGVY37SrBrXr6NkpE5zIlVGZxV2wkOAxZl6C0=;
+	s=k20260515; t=1796453225;
+	bh=ycvfVFGMtmKjavGv2KDXEzA1EAo56fVm3rsmNcLcp1I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lNxcGjvIy/E5X0sZTTITQekpUsdpPDamzjJWsCZDXJ5OT0zDe1j2otdAPZep5RxxE
-	 QOIPahaGW4KFTktGUlv7tFlvQgf52WN+SCfH7UjtL7mxBdIbAwJ86G6bw9Vs2XaMZa
-	 XeTLS+W1LwYYeZMxmRbJ+6VvQ/vhAajQQactFx0eXBesq93u3/dy8Hu+9o5xsDc1qE
-	 GzoM7S1Rb4fZSiqh1ewwqsNCAcx8WJeXV7Offqn+mKKQlK82mAPrytvSMA9jFNA4PQ
-	 sAH1Jfvfm0QkTBSXdhK40I1bmA6XFa8792Zl591SfZpx8gQSOBptFdZEv+/4P2y8W6
-	 fnTplakeUahfA==
-Message-ID: <sashiko-outbox-251142@kernel.org>
+	b=fE0QhpWHCjlYKYs+xFMHz+lB/R/GxOaMVoJ4C53N7z5WPcxRLNJxr5OY8BQenmuZa
+	 V1DEuzTAPLb2rhjn4excS+Zta3+lIcOU04gmBO0QsSPxjZNyqHXDTG7RHbiTswY6k/
+	 A7xBwWXfaSpBA2LTKdDXkvHT5a8Pns3VYf4Rcs2/EfxnCqpSB0T9F3RQnrCd4JO2Q0
+	 jbZenWxMcesANRd6zD3STRWV2JlkUOjBZ9mTGLHVgh21UMWWbWnoDxIttxf8Odos1G
+	 k4LHVMliNLo7sM3slIT9eJMIwTnYpZHSy2Pa9mZTtzpZw7K5VRpivg7wZl47U027HP
+	 5B0MVoWSbDR5Q==
+Message-ID: <sashiko-outbox-251143@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/9] scsi: mpt3sas: do not keep an enclosure pointer
- across a host reset
+Subject: Re: [PATCH 6/9] scsi: csiostor: hold hw lock when issuing port
+ stats mailbox command
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261205063229.2518424-3-praneethb2002@gmail.com>
+In-Reply-To: <20261205063229.2518424-7-praneethb2002@gmail.com>
 References: <20261205063229.2518424-1-praneethb2002@gmail.com>
- <20261205063229.2518424-3-praneethb2002@gmail.com>
+ <20261205063229.2518424-7-praneethb2002@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:46:59 +0000
+Date: Sat, 05 Dec 2026 06:47:04 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,58 +61,81 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] scsi: mpt3sas: Fixes trailer cites aee682fad6cd instead of
-  22a923c315ba
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] scsi: csiostor: spin_lock_irq() held across mdelay() mailbox
+  poll in sysfs
+- [Low] scsi: csiostor: commit message wrongly claims all other mailbox
+  users lock
 --
 
-commit 4b0033d89be99f03cc72d6f76160b70f295c2761
+commit 3e9312623f9e3af6f4f38c2c746ee8490b4ad18e
 Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-> scsi: mpt3sas: do not keep an enclosure pointer across a host reset
->
-> _scsih_add_device() looks up the enclosure node of the new device and
-> keeps the pointer. Later it reads the node again: in the "device not
-> ready" message after _scsih_wait_for_target_to_become_ready(), and when
-> it fills in the enclosure logical ID and chassis slot of the new
-> sas_device. In between, it sleeps in the readiness wait, in kzalloc()
-> and in the config page request of _scsih_get_sas_address().
->
-> A host reset frees every enclosure node and builds the list again in
-> _scsih_create_enclosure_list_after_reset(). The reset can be issued by
-> the readiness wait itself, when a SCSI command and then the target
-> reset for it time out. It can also come from another context, such as
-> the fault watchdog. _scsih_fw_event_cleanup_queue() does not wait for
-> the running firmware event, so _scsih_add_device() keeps running and
-> then reads freed memory.
->
-> Copy the enclosure logical ID and chassis slot right after the lookup
-> and use the copies later, as _scsih_pcie_add_device() does by reading
-> them at lookup time.
->
-> This was found by an LLM-based audit that checks code against the rules
-> stated in kernel comments.
->
-> Fixes: aee682fad6cd ("scsi: mpt3sas: Improve device discovery and readine=
-ss handling for slow devices")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+scsi: csiostor: hold hw lock when issuing port stats mailbox command
+
+This commit takes hw->lock with spin_lock_irq() around csio_mb_issue()
+in csio_get_phy_port_stats().
+
+> csio_get_phy_port_stats() calls csio_mb_issue() without holding
+> hw->lock. The comment above csio_mb_issue() says that the caller should
+> hold the hw lock, and the other mailbox users in the driver do.
 
 [Severity: Low]
-Should the Fixes tag cite 22a923c315ba ("scsi: mpt3sas: Cache enclosure
-pages during enclosure add.") instead of, or in addition to, aee682fad6cd
-("scsi: mpt3sas: Improve device discovery and readiness handling for slow
-devices")?
+Is the commit message accurate in saying that the other mailbox users in
+the driver hold hw->lock?
 
-That earlier commit kept enclosure_dev across _scsih_get_sas_address(),
-where mpt3sas_config_get_sas_device_pg0() -> _config_request() can call
-mpt3sas_base_hard_reset_handler() and free ioc->enclosure_list while
-_scsih_add_device() logs the error and still dereferences enclosure_dev.
+Several reset and configuration paths explicitly drop hw->lock before
+issuing mailbox commands, such as csio_hw_initialize() ->
+csio_config_queues() and csio_hw_configure() -> csio_hw_flash_fw().
 
-Citing only the later commit causes stable backport tracking to miss older
-stable kernels.
+Since csio_device_reset() can run those paths while the fc_host sysfs
+attributes are exposed, holding hw->lock here does not close all
+concurrent mailbox races.
+
+[ ... ]
+
+> diff --git a/drivers/scsi/csiostor/csio_lnode.c b/drivers/scsi/csiostor/c=
+sio_lnode.c
+> index 161973957976b..7fef0882862f6 100644
+> --- a/drivers/scsi/csiostor/csio_lnode.c
+> +++ b/drivers/scsi/csiostor/csio_lnode.c
+> @@ -1408,11 +1408,14 @@ csio_get_phy_port_stats(struct csio_hw *hw, uint8=
+_t portid,
+>  			portparams.nstats =3D 4;
+>  		csio_fcoe_read_portparams_init_mb(hw, mbp, CSIO_MB_DEFAULT_TMO,
+>  							&portparams, NULL);
+> +		spin_lock_irq(&hw->lock);
+>  		if (csio_mb_issue(hw, mbp)) {
+>  			csio_err(hw, "Issue of FCoE port params failed!\n");
+>  			mempool_free(mbp, hw->mb_mempool);
+> +			spin_unlock_irq(&hw->lock);
+>  			return -EINVAL;
+>  		}
+> +		spin_unlock_irq(&hw->lock);
+>  		csio_mb_process_portparams_rsp(hw, mbp, &retval,
+>  						&portparams, port_stats);
+>  	}
+
+[Severity: High]
+Can holding hw->lock with interrupts disabled across csio_mb_issue() stall
+adapter I/O and trigger hardlockups?
+
+With cbfn NULL and CSIO_MB_DEFAULT_TMO (10 seconds), csio_mb_issue()
+unconditionally runs mdelay(5) before its first status read and polls up
+to 10 seconds.  Across the three loop iterations, each sysfs read holds
+hw->lock with IRQs off for at least 15 ms, or 10 seconds on a timeout.
+
+hw->lock is taken by csio_queuecommand() on every SCSI submission and by
+csio_process_scsi_cmpl() in hardirq context.  An unprivileged user reading
+the world-readable fc_host statistics attributes in a loop can starve
+storage I/O and interrupts across CPUs, and a timeout risks a hardlockup.
+
+Since csio_get_stats() runs in sleepable sysfs context,
+csio_get_phy_port_stats() could issue the mailbox command asynchronously
+with a callback completing mbp->cmplobj and wait outside hw->lock via
+wait_for_completion().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063229.2518=
-424-1-praneethb2002@gmail.com?part=3D2
+424-1-praneethb2002@gmail.com?part=3D6
