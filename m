@@ -1,95 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796452401;
-	b=yBqFUfN/CIQ0P7EtZml/rnKUHxTzMgnbAIe0Zc9OfHO5hb4io7SbPShx4KunqVAw5VRQ
-	 kOuaIyvBcjHZGDDEmQVfEfeM5KOedc38fFEMX+iOmMDIB+/toIr+epsrrO55dCsoxx9YB
-	 i6rwy5AGEHPCfj5OeUOUxlOLzRqEZn/Tih7NTdLfdProPcqHNbaBWAh48CMmEAf1JMi2u
-	 1mUlS/4GF1V3zI0PmNHgE1n/D5c4lFW8uvU1uquOE/T/TfTVq0/6s2bdaye5f0/EhRkwR
-	 zlt6TRe+XKtNz8Oaqf3x1v5V83dmnN4ZM9Jw+5UMWExBIovNcY/XcwA6js5ecWdQ2oA==
+	b=bBVS51BuGs0uYq1b1NLZ1CcrY4ROdL4PaNMWpsar+IVMJX9Nq9i/IJ+liMq3JQqmx+iU
+	 SPCu+ssusWe68kmjqtDH3FsNnjE2PqJcede0LVdMJOojEme6bAM5TZFWo4T4mqfvApxfT
+	 qcI+M+ukBQhpgXrhkhkhxjGQ+ENeS/ygbG1pLL51SKu9MRMrqBzJU3CZzCnVPrqxMlrOd
+	 sj2zq+yVBvaguUvupw5zB32Vh3f7/5BYJW9AxMFBh5bXyDNXyeuTx++09aXsaaKjj/ypW
+	 sMq5Xkv102UeeEqLzyn0/NIDjlJBdm9Fy2uWUx6vxG3QENqI+4DDw5D6Pny1k+grRzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796452401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5OG1n8EbaukY1a6Gue54les3an60q6FCOwn79zfHAPY=;
-	b=m2EpqFdHCxcm1qa1m/QArLZQSg7hR4ajsXMUvvYKU9td363P/y0wAVGX8SPXTE5Sk3Y1
-	 M0zswSB3oeZ0nZeJvq/ta/RthtWIuzbTxe9ywJrFvP1lSa4o9skWTZGjzikZE56/2cIXU
-	 5iFOVOKSY8fvNviuZblx8Qiykoq83saCivxftPUwu6hSE7eSCzlDc9Yj0iYFE/xM+CZ+K
-	 HPnr+SKt1Im1izj6VVTr30HVpyF9Q0uaRYYlFeV5ka/fIRP3Bi5Jj5RkVNGQc1cH50/Ls
-	 O94gndiG6gvP2bhHZqVnIp4O++DzQi7dclHb0exyY+hD20nSJUsMmadENWuZbTpm7qA==
+	bh=CK0jKg9IJ5dAAXqDkdTf9AHdqPxpMKCdzHO9W13pO4s=;
+	b=vvUBz7WKVULwFitU0IOJhF0rv9H41ny+e8l3hMFciNAYCZi1nWsrIcCx3zocr+XwQXmG
+	 noXyRTkrUcfeH9yuG8k4Aw3rOmvUZxdC8LmnC05IK8lidIR6NJWl4TXtkALOxN3xUcywt
+	 mMmjQY7mTS6Frbl1+vfFBapPVq8M+P9i4t2iaAY3eD2HbEUg6r/uyiXOGjXyuhLgU2e+T
+	 HSyCoo03zNKUA9qeLejFe0/R3DdzAOFR28qmXjdp2XB7mp4sCJMk9IfH1xHmOc3XrtvmU
+	 7dRdMO97s6Pitv9cSEQqBLuFpw3xLHBRkKB76Wf7Kq1VTA4vKIOYTDKFdrNHcebtXGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HyQmGc0S;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=svVAYAd7;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD79360A3807
-	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:33:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD79360A3807
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BA160A3830
+	for <linux-scsi@vger.kernel.org>; Sat,  5 Dec 2026 06:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BA160A3830
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HyQmGc0S
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-387486ad5abso2648463eec.0
-        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 22:33:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=svVAYAd7
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so3876941c88.1
+        for <linux-scsi@vger.kernel.org>; Fri, 04 Dec 2026 22:33:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452400; x=1797057200; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796452401; x=1797057201; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5OG1n8EbaukY1a6Gue54les3an60q6FCOwn79zfHAPY=;
-        b=HyQmGc0Sij8tBrp7xtd1oKSDJxds/H6GbxKKZUQwLp1WktljLXzR18OzyQv81eBev5
-         4Fq6rqYxvJrTvOJIxiO53TNVxA5Ou4chJ+3q3zUKPzTPlh+U/aTBw+gjet5duF2/LlBS
-         hq45WgPf3sAhFnWZffJrTCpikZWFIzc8OMBO0aqKdI0dtn2H+DRuGs731UalHRp3pLXd
-         KIsH4t+wrs2eqUK5E8FTMMJypY53wIjSXVVUNyuHuTtVGAZSBc5Ffz8wchhVgX8DgMcO
-         kMqNjv4OP/b4XKsV/aM8094GOT4in51G4kHorgxWMewtvu8dMHbbMoisMWl818Pddjh6
-         HHrg==
+        bh=CK0jKg9IJ5dAAXqDkdTf9AHdqPxpMKCdzHO9W13pO4s=;
+        b=svVAYAd7vmc++W3Akmg6CI2vkD/gAouZjbO49QBkyi4YW/yTqzHBv1PQ3WHz/+p36A
+         tbBEio7xP9Eatm/XgA378dZSvdDUhCuvDiRYH3pvHpA0tgyNe/tjkVvYD+wQRfXi+Uim
+         KYoPmJ0pPOyIYyKHRj5ZbROvmBO0doUjTzLwslZNm3NS7gMdcqLP5maKYyVqJsu5FtMm
+         YJiBWGr30L3dRUbDZAZQ1cjrtJzGmYBZSFKmXj3MxcC4XyQcnR0y/e4jRT6F8pmsUh8Z
+         tUgDmmsPw5YLMniLmjnRrpDE5iJw+pR8cf/cxQybiY/T51O+fCMt2TQ00/Y4D/z21CxQ
+         n6fA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452400; x=1797057200;
+        d=1e100.net; s=20260707; t=1796452401; x=1797057201;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5OG1n8EbaukY1a6Gue54les3an60q6FCOwn79zfHAPY=;
-        b=SNwp7YESHNye2keuv/mkocpDEK5go3l+A79IsWskJSXfoo2ZGPo7avwhM/4zcD6i7e
-         jpE6cc7ti2Re+MlrZF51r0j2rP9fpw2MEZh4cY7/0ROg4R0oiYtixuMfrhDSYoqfs9vK
-         tn2nbsLjcLBiWEZTWeR1W38QMcmdMxMPjWrB4dCz9EFn/C3SPaOdnG8fWD6SqRrjCXZS
-         5fmFoVzWwppycXdpK99m1ZiUb2HmcdQ/ezjzbYoXIn1Kjh2PlrofJ98fUueFs5k1jyTH
-         F9wk4mg18NCuERI/58eHpLwCV+AVebokYsd2cmNAT+bAYFo9kGD5ydYfO14jOwMuCEKm
-         cKmw==
-X-Forwarded-Encrypted: i=1; AL+hErHX5QAy1QlM88tiGrFdV4KWr8Yh9RVP1YZgmy1or2FYyOB+UoYEK/kNR88oO+F/cFncDCf/3RishcTa@vger.kernel.org
-X-Gm-Message-State: AB4q+uFm1YQBqcyuqet7pPQv8RySKnPxTH9Q78Jxn8i23gva5+EvkVFT
-	bkaWR3XuYP9/wvxpMgoWjZYvu/Lu803vJMJp4P7YSpIpKsSNW8KvA1TH
-X-Gm-Gg: AZFdTZct/J8y/4Bf2aG0hjAasddX37zXaXrtx0ZHry+hXiNBWJ0/dYgjHg9Sss2SHu3
-	QqgLANVMqCagZBqROKM56tB+BiBCxWZEXEagam6pRY9vnMaAMYZJpClkK5IjOrG7NjMxSaFDoXt
-	IDMcjFRKnPLDcewAigcXfXqn4j1e0JxOr/oJp5pt59Fa41kDS6wLEIC7D0nDaykA9ZOvPdd6B9H
-	1ve30OIwW6cBO/PeJhrgqlNZt4Di8jFiHrLCFw0uW93iW+iRPWdk8trfQM1XF5m+KvKIIGEatYY
-	av8WaEFatlJD5vERUPq85A59T/1D+pNZWIk1ZnLY8rETAHYuTBlGd9Nm2Hof9MpdzY/bINIvBag
-	+TvXT2JvjQRxY81cMiGNQgHHgdHQE8FUdU6rXX+tB6cNsBd8ATFGjO1iYlgtYKMgsHv4ZCarkwC
-	1eJ5e+fysc5LyBwjqPDyYPT9P/OwciDQsmlG+JHuE2pbF91lonejObvT/ji5xgFItp9hvO5NZZa
-	WH759UQ2wDrrc0QVrXBBWifrtokS9sAOY1ZdwE4y3GHGOOc+YU8OYiZvzPrqr7h1S0+Xyc8mnhc
-	TqofZK49z6Ahs8KZBFfnI6hZyckYQeyz2VRURZGca29CTIrgFClCerwbLO8S7bYeVpo=
-X-Received: by 2002:a05:7301:9c90:b0:376:b957:bfb with SMTP id 5a478bee46e88-3875218d7ecmr6296961eec.17.1796452399857;
-        Fri, 04 Dec 2026 22:33:19 -0800 (PST)
+        bh=CK0jKg9IJ5dAAXqDkdTf9AHdqPxpMKCdzHO9W13pO4s=;
+        b=O7CgkJLq7p6s489BebNH7TS6Jll7PXNPS8cwjWZm91PxQXbC4mJNDHdWZT/jzuEvyR
+         W8MD3WPb2Tk0MZ5vmZaZ1c/rxm1ZB32bAjA/WgbY308odKzv6K1MIAQe1J3sC0H9uC6U
+         Z3jWcjY0i77S1yoHiIZ1xK+HdjbR85L6/hFQgERKtt3T326OzQW2Tua1cCd5cZvSSJOC
+         9mDhSZ6Il0fwolej3RZnkCYLP6RY9FJFJ4ec+jnG3sD01wktEUQdRBVd0zo7G/P8mbM5
+         fLlUEth84YUdFwbe4IQstgbNakPOu510XI9najl2gxLxojoNSAvTb/duQ5TtJus4I2Cv
+         +WZA==
+X-Forwarded-Encrypted: i=1; AL+hErG00DkrBM0DwUtUcZHgD9yL42ecnmnnFwsY7XOdSupdGZrSnDSXOJJ7M932qvqVx0UD/tAcNna5WVvt@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXtW5F3M5vfw3pbIWPRzi/U+wAoDtOv3sfXDr7Nlm/IXuDm6jO
+	ikrcIUzwrxFoIsEGvzQ/5DDk91ZTcGioRXUFulqtbpgjcMgZr70UnMt/
+X-Gm-Gg: AZFdTZeVrUHLLamRcOxEmRnvhiXcJPl6iIMchVRH57BU56wLm7o+xTn4g7P36iL9jtN
+	baDHua7etD5c59b0Xq9anSvO3DLNfh4sVghmPIMsVjk0EE9eqpxXda9RYt2Ts+Mq5vgUQTTCYSo
+	gNZeSMyqEopGV5JkePr/1+g73Ilwb2EuqUy+gYhVRu3bifX886Odk6eV5ILDNg2qzvyF2qcC6w6
+	ULQEWhnjmhcLk71+99HMz7GPEDEksVBQc8VxYqGrYtbbmTar2xatP19ChZgsxeO0ETFSNuBcXVs
+	+PCt2saTqE0uoHBsSGEW9Cz8uO/1FLMX5aqpQojJOnaGa3HsA183o832ZCnHOIEkCvjJm8LGuQF
+	ZJ1qWknIkVjS72CTiEamhFXLtk1wNd1Lwp3PfVXbGzEzU+G1TzewGBYlJdDzpoNqaluJppXgMdc
+	tPkBGv3WYjrTP/03OQTk0UaE9wasJyLYRyxflbPaFCR4uriRvtyn8RxdTqB7rJ1EA+SEO93PQWb
+	Z0VPNibtOmVK2k6H63sYcngWAGZEOoyrYgkpMTKnulQtgZOwypUtKtZ94cDkLXSO6F1G4e1TD/1
+	0qqCgU4+GLOqnpAl04ThCLgm1lNsm1hJhMThEcKchieEN375DhMZbtiWss+y8U9cfuI=
+X-Received: by 2002:a05:7300:d704:b0:385:c28b:a4d5 with SMTP id 5a478bee46e88-38752105afbmr6362828eec.17.1796452400643;
+        Fri, 04 Dec 2026 22:33:20 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm14612341eec.15.2026.12.04.22.33.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:33:19 -0800 (PST)
+        Fri, 04 Dec 2026 22:33:20 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Nilesh Javali <njavali@marvell.com>,
-	GR-QLogic-Storage-Upstream@marvell.com,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
+To: "Martin K. Petersen" <mkp@kernel.org>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org,
 	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 8/9] scsi: qla2xxx: Hold qp_lock when completing command in abort timeout
-Date: Fri,  4 Dec 2026 22:32:28 -0800
-Message-Id: <20261205063229.2518424-9-praneethb2002@gmail.com>
+Subject: [PATCH 9/9] scsi: target: core: Fix PRgeneration race in REGISTER AND MOVE
+Date: Fri,  4 Dec 2026 22:32:29 -0800
+Message-Id: <20261205063229.2518424-10-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261205063229.2518424-1-praneethb2002@gmail.com>
 References: <20261205063229.2518424-1-praneethb2002@gmail.com>
@@ -104,34 +102,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qla24xx_abort_iocb_timeout() removes the original command from the
-outstanding command array under qpair->qp_lock_ptr, then drops the lock
-before calling sp->cmd_sp->done(). The done callback completes and frees
-the original command, which ends in qla2x00_sp_free_dma() or
-qla2xxx_qpair_sp_free_dma() and their qla_put_buf() call.
-qla_put_buf() must run under qp_lock_ptr, as its comment and
-lockdep_assert_held() state, so on this path the buffer is returned to
-the pool without the lock.
+__core_scsi3_add_registration() increments dev->t10_pr.pr_generation
+with no lock held when it runs for a REGISTER AND MOVE. The old comment
+says dev_reservation_lock is already held in that case. That is not
+true. core_scsi3_emulate_pro_register_and_move() drops the lock before
+calling core_scsi3_alloc_registration() because the allocation can
+sleep. It only takes it back afterwards.
 
-The unlocked qla_put_buf() can race qla_get_buf() on the same qpair. The
-pool accounting is then updated non-atomically, and qla_trim_buf() can
-dma_pool_free() a buffer that qla_get_buf() has just handed to a new
-EDIF command, which is then submitted using the freed buffer. This
-affects the EDIF buffer pool only and needs a firmware abort timeout to
-trigger.
+The unlocked increment can race with core_scsi3_pr_generation(), which
+updates the same counter under dev_reservation_lock for a plain
+REGISTER. Both updates can read the same value and one increment is
+lost. READ KEYS then reports an incorrect PRgeneration. The effect is
+functional only and it takes a remote initiator to trigger it.
 
-Call sp->cmd_sp->done() before dropping qp_lock_ptr, so the completion
-chain runs under the same lock as the interrupt completion path, which
-already invokes this callback with the lock held. qla2x00_abort_srb
-calls done under the lock as well, and no done or free path takes the
-qp lock itself, so no new lock ordering is introduced. The abort srb
-itself never takes a pool buffer, so its own completion stays outside
-the lock.
+Always take the generation from core_scsi3_pr_generation() and drop the
+register_move special case along with the stale comment. No caller of
+__core_scsi3_add_registration() holds dev_reservation_lock here. The
+register_move=0 path in the same function already calls
+core_scsi3_pr_generation() in this spot, so taking the lock cannot
+deadlock.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 71c80b75ce8f ("scsi: qla2xxx: Do command completion on abort timeout")
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -145,35 +139,32 @@ Notes:
     
     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
+    reproducer. I did not write a reproducer.
 
- drivers/scsi/qla2xxx/qla_init.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/target/target_core_pr.c | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/drivers/scsi/qla2xxx/qla_init.c b/drivers/scsi/qla2xxx/qla_init.c
-index ccb039d97353..3d80ead06aa1 100644
---- a/drivers/scsi/qla2xxx/qla_init.c
-+++ b/drivers/scsi/qla2xxx/qla_init.c
-@@ -139,15 +139,17 @@ static void qla24xx_abort_iocb_timeout(void *data)
- 			break;
- 		}
- 	}
--	spin_unlock_irqrestore(qpair->qp_lock_ptr, flags);
--
- 	if (cmdsp_found && sp->cmd_sp) {
- 		/*
- 		 * This done function should take care of
- 		 * original command ref: INIT
-+		 *
-+		 * The completion path ends in qla_put_buf(), which
-+		 * must run under qp_lock.
- 		 */
- 		sp->cmd_sp->done(sp->cmd_sp, QLA_OS_TIMER_EXPIRED);
- 	}
-+	spin_unlock_irqrestore(qpair->qp_lock_ptr, flags);
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 0f2ff9d42150..3283fa5ee298 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -1095,15 +1095,8 @@ static void __core_scsi3_add_registration(
+ 	/*
+ 	 * Increment PRgeneration counter for struct se_device upon a successful
+ 	 * REGISTER, see spc4r17 section 6.3.2 READ_KEYS service action
+-	 *
+-	 * Also, when register_move = 1 for PROUT REGISTER_AND_MOVE service
+-	 * action, the struct se_device->dev_reservation_lock will already be held,
+-	 * so we do not call core_scsi3_pr_generation() which grabs the lock
+-	 * for the REGISTER.
+ 	 */
+-	pr_reg->pr_res_generation = (register_move) ?
+-			dev->t10_pr.pr_generation++ :
+-			core_scsi3_pr_generation(dev);
++	pr_reg->pr_res_generation = core_scsi3_pr_generation(dev);
  
- 	if (sp_found) {
- 		abt->u.abt.comp_status = cpu_to_le16(CS_TIMEOUT);
+ 	spin_lock(&pr_tmpl->registration_lock);
+ 	list_add_tail(&pr_reg->pr_reg_list, &pr_tmpl->registration_list);
 -- 
 2.25.1
 
