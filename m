@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796580487;
-	b=WcJZGHbBoU2KtOmQUxIhmEkQb6YzdtNo/4TAjHzZHOi+j0yAWV+inzEvkDHF9jqSfyB5
-	 vJbxcu3WdJrCss79ykqV98vjpntHUrFK95HXeYXs/MsRPJSqEdMiSySkrYPLx2ICtwSRM
-	 Ntus2wcVnt+asXN1Uh4R/bes6cR5zsnR6aQwdAmL4aZRc6bTgFy80cEF76FJwsUCr3KAU
-	 amLMPNMY+q/YN3gkmHmPHYlbzzGEZ1homKaeym9SRzjMtrvTILj4+Y90JQ1lpzbrwDB8D
-	 rhgPBvo1c9qiz5RVm3Nv1kuUdQ958G8aB86LF+SZRZPjJZ7W91tr2REcJ3p94s+z22A==
+	t=1796580885;
+	b=4vmSi4tFVAYfRI0dtgzOWNn9u8a4GDRBHewvW1ANVDh3fQWT1oZfDYbBo0MIEvZNVyEb
+	 xpgHE3N5LoF5f/a+tZjBMoKPm470cH5agkxnPsNC2VI9yUcudjyZfCcWiKVaySta5owdr
+	 GOEhcGhrdARM7U7igZ8850UtY3i/jHoEbiv2eIN/R429VXUFEBlb4D2GppsVJ+Tj+VXnP
+	 zC3JHxRo0sqtbySZLSDESlawguDSawNSyOjeXDfEFeK4NSaZT8fJK/+zH+8FpXt002p09
+	 RIFJbitwcsJ6N9NNbJkIimgYygr9Lc/74zWK7Oen+dFY37E5FdcubIYk6Vexj4ugOzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796580487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580885;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=/Gazphe/PImmTNSB1595WAiwpIg6lDNEiXV7/0ZyICg=;
-	b=m4aPoaLTakDRYkFC/CKNYADukiRcqCwmHEVBRI6hLL9DS4SQuYNgPHee3uSpedkICJOZ
-	 5XMY5LtobIQG+/AIpWKtwzhkryMZ3k2lGpgyPas81+2eX/AIpdDSGJeHxBHwa3b9qRkho
-	 fhrBZTj67HXBp0JCkapT0oa9B9hDVmZbdBJmO4exDbFDcO0/CDcwufCvZSVEGx6Ky2lQ0
-	 73OLoVnLhOdTqHLQ5RfYIO1wNo5NCxra3iUnTjGeS3Bx88X92HZGORC/HgKPtCN6PO7Cc
-	 dKx7hYBlw5M3JZVqtaPtPiTWnXhh2BvHKA3w89cLidNdShM+eMAPIIeAQL39Hdi1cRw==
+	bh=Qi+lQmBQoWhWTFSni7OiHKsHmUv9yRcjpfBdYQ+nXTw=;
+	b=sfpxuNMg7Wp7hDAh3UHN9f0884ntvNtjDpIlyNzqurVHtUBEyMCFISqQ7xMLB/h2h5bY
+	 SrSXN+UqL01Bl6S6JehwwaphUd6t6CRH6RPi1W8tbj68NyuLn6xqFJpXal/FvhEUYLfxR
+	 +h7n8xs3xk324yvyXbO056OD+XrAGVus4rkVsRNN6OjqkFQhxLsfBpMGMwic7im/4WEbL
+	 QjBWfFotevh68HEKBXr6i7SOZ3F8m90ONoNvvMJKn3Cen+Fxb23FrOO62AX2fTvUJZHS/
+	 PXZ3CCOkobr3maTuM7xTD2FnUI8aK9ozIg3DV1HlWIqjqu39Dhe56KqmYnP2Pg6RYXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b1SSf++i;
-	arc=none smtp.remote-ip=91.218.175.35
-Received: from mta0.migadu.com (out-35.mta0.migadu.com [91.218.175.35])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TQ68BKZi;
+	arc=none smtp.remote-ip=95.215.58.229
+Received: from mta1.migadu.com (out-229.mta1.migadu.com [95.215.58.229])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D97606A31F
-	for <linux-scsi@vger.kernel.org>; Sun,  6 Dec 2026 18:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D97606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDD8606A31F
+	for <linux-scsi@vger.kernel.org>; Sun,  6 Dec 2026 18:14:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDD8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b1SSf++i
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TQ68BKZi
 X-Envelope-To: linux-scsi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aDSAy4xl7mHgRZZLEkqTjakL/lIZmmvixL4NE5iFhQI=;
+DKIM-Signature: a=rsa-sha256; bh=RPwds26Sk9t9N363HxjdWfF819jT5XNXV1lwPpb7Hos=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796580484; v=1; x=1797185284;
- b=b1SSf++it9K1JDEztMm9MgV8mmJe++rdD3hRYgvgKcLPbVj+LIVilv9UpC6bWctjYbDEQP+h
- 5Keh7KxicnuxkLlpBHEio/H0sKCBDWgq8juFDQb1wNoTf69lvdkmisZQH+Gfavuynv1pJ4moZCX
- xXaw7Gt+dT12aGo7K3lSgtuY=
+ t=1796580882; v=1; x=1797185682;
+ b=TQ68BKZi0o9Om/j2JV+zCKd54nmJX9VwazeZDohoO4MAGUbaguYnDdVTEmJP3xWOYi77vX6j
+ cApSkp/BXllxcEaxRYkwZCT6GNbynYnTO8GdhvOqO3+3H7+eM3GaQMZ8QTn07Jz0/vtGBcAydYw
+ M+r4mW7jXF8jqadltL7dLmO8=
 X-Envelope-To: linux-scsi@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id f4c488507ad829dd;
-	Sun, 06 Dec 2026 18:08:04 +0000
-X-Mizu-Trace-ID: f4c488507ad829dd
+Received: by mta11.migadu.com with ESMTPS id 384c1ca17fe80ed7;
+	Sun, 06 Dec 2026 18:14:41 +0000
+X-Mizu-Trace-ID: 384c1ca17fe80ed7
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <6b30981b-10b4-4614-bccf-ccb0fc79d8ab@linux.dev>
-Date: Sun, 6 Dec 2026 18:08:03 +0000
+Message-ID: <92a9f57b-55a6-4f15-844d-e9f60c5d5fae@linux.dev>
+Date: Sun, 6 Dec 2026 18:14:40 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,8 +59,8 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 12/29] scsi-multipath: introduce basic SCSI device
- support
+Subject: Re: [PATCH v9 17/29] scsi-multipath: clear path when device is
+ blocked
 To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
  mkp@kernel.org
 Cc: hare@suse.com, linux-nvme@lists.infradead.org,
@@ -68,124 +68,143 @@ Cc: hare@suse.com, linux-nvme@lists.infradead.org,
  bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
  michael.christie@oracle.com
 References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-13-john.garry@linux.dev>
- <sashiko-outbox-204045@kernel.org>
+ <20261108204733.557995-18-john.garry@linux.dev>
+ <sashiko-outbox-204054@kernel.org>
 Content-Language: en-US
 From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204045@kernel.org>
+In-Reply-To: <sashiko-outbox-204054@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/8/26 21:02, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
+On 11/8/26 21:06, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Low] scsi: CONFIG_SCSI_MULTIPATH depends on SCSI_MOD instead of SCSI
-> - [Low] scsi: duplicate MODULE_DESCRIPTION and MODULE_LICENSE in
->    scsi_multipath.c
-> - [Low] scsi-multipath: off-by-one truncation check in
->    scsi_mpath_unique_lun_id()
+> - [High] scsi: multipath: UAF and NULL deref in scsi_device_block() on
+>    removal race
+> - [High] scsi: multipath: NULL deref and UAF in scsi_device_block()
+>    during LUN scan
 > --
 > 
-> commit 006413118882829d81f9e30417cb6f7346390426
+> commit 6f23ec119648804e57ce4572c175483a5109ea7a
 > Author: John Garry <john.garry@linux.dev>
 > 
-> scsi-multipath: introduce basic SCSI device support
+> scsi-multipath: clear path when device is blocked
 > 
-> This commit introduces struct scsi_mpath_device, the scsi_mod.multipath
-> module parameter, and per-device multipath allocation and release hooks
-> during SCSI LUN scanning and device teardown.
+> This commit introduces scsi_mpath_dev_clear_path() and calls it from
+> scsi_device_block() to clear the active multipath device path when a SCSI
+> device is blocked.
 > 
->> diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
->> index 90b65bebec703..2491fdf6f563e 100644
->> --- a/drivers/scsi/Kconfig
->> +++ b/drivers/scsi/Kconfig
->> @@ -76,6 +76,16 @@ config SCSI_LIB_KUNIT_TEST
->>   
->>   	  If unsure say N.
->>   
->> +config SCSI_MULTIPATH
->> +	bool "SCSI multipath support (EXPERIMENTAL)"
->> +	depends on SCSI_MOD
->> +	select LIBMULTIPATH
->> +	help
->> +	  This option enables support for native SCSI multipath support for
->> +	  SCSI host.
->> +
->> +	  If unsure say N.
->> +
-> 
-> [Severity: Low]
-> Should SCSI_MULTIPATH depend on SCSI instead of SCSI_MOD?
-> 
-> SCSI_MOD defaults to y when SCSI=n and BLOCK=y:
-> 
-> drivers/scsi/Kconfig:
->      config SCSI_MOD
->      	tristate
->      	default y if SCSI=n || SCSI=y
->      	default m if SCSI=m
->      	depends on BLOCK
-> 
-> When CONFIG_SCSI=n and CONFIG_BLOCK=y, CONFIG_SCSI_MULTIPATH=y can be
-> enabled, which selects CONFIG_LIBMULTIPATH=y while skipping scsi_mod.o and
-> drivers/scsi/scsi_multipath.o.
-
-ok, if you think so :)
-
-> 
+>> diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
+>> index 36bc995e4e250..1950034f580f4 100644
+>> --- a/drivers/scsi/scsi_lib.c
+>> +++ b/drivers/scsi/scsi_lib.c
 > [ ... ]
+>> @@ -3037,6 +3038,8 @@ static void scsi_device_block(struct scsi_device *sdev, void *data)
+>>   		scsi_stop_queue(sdev);
+>>   
+>>   	mutex_unlock(&sdev->state_mutex);
+>> +	if ((err == 0) && sdev->scsi_mpath_dev)
+>> +		scsi_mpath_dev_clear_path(sdev->scsi_mpath_dev);
+>>   
+>>   	WARN_ONCE(err, "%s: failed to block %s in state %d\n",
+>>   		  __func__, dev_name(&sdev->sdev_gendev), state);
+> 
+> [Severity: High]
+> Can calling scsi_mpath_dev_clear_path() after dropping sdev->state_mutex
+> race with __scsi_remove_device() and cause a use-after-free or NULL
+> pointer dereference on the multipath head?
+> 
+> scsi_block_targets() iterates target devices via starget_for_each_device()
+> without holding shost->scan_mutex.  Once scsi_device_block() unlocks
+> sdev->state_mutex, __scsi_remove_device() can transition sdev->sdev_state
+> from SDEV_BLOCK to SDEV_DEL and tear down the multipath head while
+> starget_for_each_device() still holds a reference to sdev:
+> 
+> CPU0                                  CPU1
+> scsi_device_block()
+>    mutex_lock(&sdev->state_mutex)
+>    __scsi_internal_device_block_nowait()
+>    mutex_unlock(&sdev->state_mutex)
+>                                        __scsi_remove_device()
+>                                          mutex_lock(&sdev->state_mutex)
+>                                          sdev->sdev_state = SDEV_DEL
+>                                          mutex_unlock(&sdev->state_mutex)
+>                                          ...
+>                                          scsi_mpath_remove_device()
+>                                            scsi_mpath_remove_head()
+>                                              scsi_mpath_put_head()
+>                                              scsi_mpath_dev->scsi_mpath_head = NULL
+>    scsi_mpath_dev_clear_path()
+>      mpath_clear_current_path()        <-- use-after-free on mpath_head
+>      mpath_synchronize(mpath_head)     <-- NULL deref or use-after-free
+
+I don't think that it is really viable that __scsi_remove_device() will 
+be called when the device is blocked. This is the job of the LLDD not to 
+do. However maybe we can be more robust here. See below.
+
+> 
+> Because scsi_mpath_remove_head() drops the reference on scsi_mpath_head
+> and sets scsi_mpath_dev->scsi_mpath_head to NULL while leaving
+> mpath_device.mpath_head dangling, mpath_clear_current_path() reads the
+> freed mpath_device->mpath_head and mpath_synchronize() dereferences a NULL
+> or freed mpath_head.
 > 
 >> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
->> new file mode 100644
->> index 0000000000000..97f7513b47122
->> --- /dev/null
+>> index 8e229357e62c5..67e9010d54782 100644
+>> --- a/drivers/scsi/scsi_multipath.c
 >> +++ b/drivers/scsi/scsi_multipath.c
->> @@ -0,0 +1,150 @@
-> 
-> [ ... ]
-> 
->> +static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
+>> @@ -240,6 +240,16 @@ static int scsi_multipath_sdev_init(struct scsi_device *sdev)
+>>   	return 0;
+>>   }
+>>   
+>> +void scsi_mpath_dev_clear_path(struct scsi_mpath_device *scsi_mpath_dev)
 >> +{
->> +	struct scsi_mpath_device *scsi_mpath_dev = sdev->scsi_mpath_dev;
->> +	int ret;
+>> +       struct mpath_device *mpath_device = &scsi_mpath_dev->mpath_device;
+>> +       struct scsi_mpath_head *scsi_mpath_head = scsi_mpath_dev->scsi_mpath_head;
+>> +       struct mpath_head *mpath_head = &scsi_mpath_head->mpath_head;
 >> +
->> +	ret = scsi_vpd_lun_id(sdev, scsi_mpath_dev->device_id_str,
->> +				SCSI_MPATH_DEVICE_ID_LEN);
->> +	if (ret < 0)
->> +		return ret;
->> +	else if (ret == 0)
->> +		return -EINVAL;
->> +	else if (ret > SCSI_MPATH_DEVICE_ID_LEN)
->> +		return -EINVAL;
->> +
->> +	return 0;
+>> +       if (mpath_clear_current_path(mpath_device))
+>> +               mpath_synchronize(mpath_head);
 >> +}
+>> +
+>>   static void scsi_mpath_clone_end_io(struct bio *clone)
+>>   {
+>>   	struct bio *master_bio = clone->bi_private;
 > 
-> [Severity: Low]
-> Should the truncation check test ret >= SCSI_MPATH_DEVICE_ID_LEN instead of
-> ret > SCSI_MPATH_DEVICE_ID_LEN?
-> 
-> In scsi_vpd_lun_id(), a T10 Vendor ID designator with 252 or more bytes is
-> clamped to id_len - 4 (252) and formatted with snprintf(id, id_len,
-> "t10.%*pE", ...), which truncates device_id_str at 255 characters plus the
-> NUL terminator and returns 256 (SCSI_MPATH_DEVICE_ID_LEN). Testing
-> ret > SCSI_MPATH_DEVICE_ID_LEN accepts that truncated identifier.
-> 
+> [Severity: High]
+> What prevents scsi_device_block() from calling scsi_mpath_dev_clear_path()
+> while scsi_mpath_dev_alloc() is still initializing or freeing
+> sdev->scsi_mpath_dev during LUN scanning?
 
-ok, I can address
+Again, I don't think that this is a viable scenario. I need to see if 
+scsi_device_block() can avoid the mpath_clear_current_path() call to 
+just keep sashiko quiet now and in future.
 
-> [ ... ]
 > 
->> +MODULE_LICENSE("GPL");
->> +MODULE_DESCRIPTION("scsi_multipath");
+> sdev is already linked onto starget->devices and set to SDEV_RUNNING in
+> scsi_add_lun() before scsi_mpath_dev_alloc() runs.  Inside
+> scsi_mpath_dev_alloc(), scsi_multipath_sdev_init() publishes
+> sdev->scsi_mpath_dev before scsi_mpath_head and mpath_device.mpath_head
+> are populated, and the error path in scsi_multipath_sdev_uninit() frees
+> sdev->scsi_mpath_dev before clearing the pointer:
 > 
-> [Severity: Low]
-> Does linking scsi_multipath.o into scsi_mod.o emit duplicate MODULE_LICENSE
-> and conflicting MODULE_DESCRIPTION entries in scsi_mod's .modinfo section?
-> drivers/scsi/scsi.c already defines MODULE_DESCRIPTION("SCSI core") and
-> MODULE_LICENSE("GPL") for scsi_mod.
-
-I have never seen an error, but I can check this.
-
+> CPU0                                  CPU1
+> scsi_add_lun()
+>    scsi_mpath_dev_alloc()
+>      scsi_multipath_sdev_init()
+>        sdev->scsi_mpath_dev = ...
+>                                        scsi_block_targets()
+>                                          ...
+>                                          scsi_device_block()
+>                                            scsi_mpath_dev_clear_path()
+>                                              mpath_clear_current_path()
+>                                                mpath_head->current_path[node]
+>                                                <-- NULL pointer dereference
+>      ...
+>      sdev->scsi_mpath_dev->mpath_device.mpath_head = ...
+> 
+> If scsi_mpath_dev_alloc() fails (for example when a LUN has no VPD page 83
+> device ID) and calls scsi_multipath_sdev_uninit(), a concurrent
+> scsi_device_block() also risks a use-after-free on sdev->scsi_mpath_dev.
 > 
 
