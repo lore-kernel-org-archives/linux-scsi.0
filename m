@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534369;
-	b=a/ZD0zQxNu11Rg5tJS/JideqFPfEfirxi729TCKRnN3GpKAa6oQy928//DyRbTumj9AK
-	 4Bfqb8BVNdSo1+lqM61H2QPT+zJLafRD/Y/giBgwNW8Af/vLertuRJu+9JBYwsLTG41IF
-	 CFxNBh1xcrGA58sl8tJwqOcqBOXreF0OgpzDQ2iD+mxlRuqkDqYreKl0U1WzAPD+KwaZ2
-	 RJz6RAN1K+uQjmnGtWeXe38HzrMVMfEwjeHQigfMr1WAIOPY/w0cPDSFeKmclXUlk3PRf
-	 0B2CtnX5omfqNtXnetwRLe10AY2A+NVitn4Q53tyE+UE7zihxJ55fJf1SYZf7/dQV8g==
+	t=1796534370;
+	b=Flu9NVT/ZkwXrytlO/Q+DLO4GdpY/I+iBM+CTfRjv+xL1yiJ+Na0loPaH6Zgep2LjET7
+	 hrGdr7EWmjjoZzH5YQfYcO5W/hfb80P4PtwJDcCshxukSW3lcdWSY8okqHZ0dZJrv1J2k
+	 /SIhAgmrbmUC0VR3Z5UE1T739bcG67cefFgk8uygcMKI2SDBZaIoPhMUIq6sJxnY0EbHD
+	 LT/yDWUttLX504kHu20Mj0k7K/RxvWDD2RYr9zDwyz1gPsonJ4W2BVicd7KsQpxSrH/WY
+	 vUw3mQ2NaAC+px56UTAoh7CnQoIsBXVUy2n1Ej6eBhhd0cPeP6nXhj35N2ovCj1XRZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FuBtGYNHaxqKkrhhkI3RJ/KZMuEtp4pzKVXHi1ehdg8=;
-	b=W2hTeD24uCQYyLNUDPA0+rZfLONB3UkQg8TfTZxmV+8pJFNkR2M5cEs/9rHhRbH/d3Bz
-	 onKFbtVDMV6P5qZfo24sCrqAUVoTxWFF5eBFcU1uqiE5BPeGPVZxvgwy4Uemp15MRYvzV
-	 z69GycuPiKnD4HJzfUe/iTEROfuUNrFFAs/otm3iPtuyH3GxHa+AHBLFyyvmxLTolBJgA
-	 YkEkeojTOhrT48Pr9W4s95DbRRqV07lFFXNVxcMhB2Cn80TWU2hdxh0IsKmD6XJvCFEiD
-	 /7LXRPJsYPVpz5sxQxARxVzPl1wFK31CfIIfEDBESA/2A0/a8h9yy/bJ9jAe1LNKi9Q==
+	bh=aVMfnWMPQyvv4pS/7T5bkWdDgDNa3xFxz9zMoORxDxE=;
+	b=j+YGnj2Hd/6/+XaZprL6w8TdJdUtUq1cldJ1JeB/JKVpNosxYBHJBcbvYiSa9R2uxRYD
+	 odkEq0IBOCT4eHcSm8+1vo/yVo5W6l0BrjOMwOG5H5GsvpSyyHfe3qyHfEyeuyOKFRt+N
+	 0xn45LOXBvuZuTk2fW2mExoZvjLHgbkaDyP78jaaTy5iBQnAYDGWJbWpgpsM/0CHA9irw
+	 6b7GHGMrRCNXUgI/RRMRI75btxBlP2tbHD8zWwhvJMQ5dxc6tpmgZ0NLZMYP0ljckR4bQ
+	 qqDNBhw0GoO7AhwgQuXGRf0kkzw8bbKljSjzVvhWZZd3XX+oIQEQnf2ZcpkUi8uY+Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhI3tuAF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqqi3HQZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2817606A31F;
-	Sun,  6 Dec 2026 05:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA143606A31F;
+	Sun,  6 Dec 2026 05:19:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhI3tuAF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865191F0092B;
-	Sun,  6 Dec 2026 05:19:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqqi3HQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ED171F0093B;
+	Sun,  6 Dec 2026 05:19:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796534369;
-	bh=FuBtGYNHaxqKkrhhkI3RJ/KZMuEtp4pzKVXHi1ehdg8=;
+	s=k20260515; t=1796534370;
+	bh=aVMfnWMPQyvv4pS/7T5bkWdDgDNa3xFxz9zMoORxDxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mhI3tuAFQZXTUntim4AmNQvdOBx/T7JZA0cBMv8c3LiaRRe19dBX+ygRmQ8jSrZiF
-	 V0Q0lKuqiom0uyazJjwqS8Klgrwwt0v1shN7vhWfqgaME6Ov/lU+DEJtkbag8mPZfQ
-	 1IYiQpoyd6dCC+F+tfqyRGBIiGZStFcb77ibjsKfS+QiVKDWFSBfk4zn791C0MU2vv
-	 wZcLlUwbsYJVE9DRSOJGczB9AsOWWoeqKxLqlM3TB6WIjVDScmxW82inRNmgQFU/DP
-	 d7zfEj3ujPU1218+xygggfHSxiLWjgP2d2cQMi/i1H+6TeYRr+aWgTjDVlFkULhFz8
-	 R0/pTB5Cwf/uw==
+	b=aqqi3HQZHN0dHEWyCi5i/sBM2kbkBmYy1aC7wXfl0LpV3B7FVLxPocXro/cZBO7T4
+	 Ba7di/KJp+9IKv9r9n0MB64KkKSNfdlp9iAk3CrKU12CJtKKSzXtdruBBJEeRuxhVI
+	 nSWV4ZpEBqIGbanQmipD+I8bg9cemUzR2DcQk1aQCh0ytyqHtSAr8eGmT7LuVZB2Fn
+	 JWD9Q28waoSJGkfZ/XwE1RgniUzqUCGq7NsGOF/wrnLk4RkSos8/vwakkKW6imdTQB
+	 Q5G9xAFX4DNQG/wPv5eqgaTJYpYQTbHE5yQlBqEee5ltzK/7sSkX5yiW24/hY4MrM5
+	 /x7J9S3jO6m2A==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: linux-scsi@vger.kernel.org,
-	Hongyu Guo <guohongyu@cmss.chinamobile.com>
+To: James.Bottomley@HansenPartnership.com,
+	John Garry <john.garry@linux.dev>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	Dongdong Hao <doubled@leap-io-kernel.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	stable@vger.kernel.org,
-	13057616121@163.com
-Subject: Re: [PATCH] scsi: leapraid: bound the phy index used to update card links
-Date: Sun,  6 Dec 2026 00:19:19 -0500
-Message-ID: <179653416738.1235537.17213133338941576492.b4-ty@b4>
+	linux-scsi@vger.kernel.org,
+	bvanassche@acm.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4] scsi: core: Clear cmd->flags for terminal queuing error
+Date: Sun,  6 Dec 2026 00:19:20 -0500
+Message-ID: <179653416728.1235537.17084384023878497575.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204062938.344219-1-guohongyu@cmss.chinamobile.com>
-References: <20261204062938.344219-1-guohongyu@cmss.chinamobile.com>
+In-Reply-To: <20261130075402.113855-1-john.garry@linux.dev>
+References: <20261130075402.113855-1-john.garry@linux.dev>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -66,23 +65,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Fri, 04 Dec 2026 14:29:38 +0800, Hongyu Guo wrote:
+On Mon, 30 Nov 2026 07:54:02 +0000, John Garry wrote:
 
-> SAS device page 0 provides phy_num, which leapraid passes straight
-> into leapraid_transport_update_links() as the index into
-> topo_node->card_phy[]. That array holds phys_num entries from the
-> IO-unit or expander page, and nothing compares the two. A controller
-> that reports a larger phy_num in the device page than the parent
-> topology node has makes the driver write past the card_phy[] array:
-> attached_hdl and the fields filled by
-> leapraid_transport_set_identify() land in unrelated slab memory.
+> If a request can't be queued in scsi_queue_rq(), then we error out with
+> a blk_status_t code. Such a scenario may be the scsi_device has its
+> transport offline.
+> 
+> For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
+> in the block layer. For other errors, the block layer ends the request and
+> so we won't see it again (until recycled).
 > 
 > [...]
 
 Applied to 7.4/scsi-fixes, thanks!
 
-[1/1] scsi: leapraid: bound the phy index used to update card links
-      https://git.kernel.org/mkp/scsi/c/d1bf643f0e7e
+[1/1] scsi: core: Clear cmd->flags for terminal queuing error
+      https://git.kernel.org/mkp/scsi/c/ef6c90a59d5c
 
 -- 
 Martin K. Petersen
