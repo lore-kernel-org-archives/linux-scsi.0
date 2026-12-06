@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796559119;
-	b=sLbEDDpfgejookOlJWae/tlavG/2uhtep+43H2zcCCybCfG6FC5vs9oqKIG2U0FJSPLE
-	 YVcxc8urwwu2kcxjYd6z74/9dyHCJBbzOHvTQXbtlBdKHfIFhe101/tlEF8xqBPY4PENE
-	 ClL8bxRPOeeEDapx6Lh+PSIDl7g1faHye4qAfqoQzb7+DTjT2cbXe84Of20qDWSEC873F
-	 JnJ7idZ5vF3mTfnO9JkoAYRLMq8LpH7e3kt0ov8YmUGQE4GsKuhbh32MaO37FktwIcVxL
-	 /o6BAUS+JN4oMno79kLvWBvgBzm8VGD74pLOYgWU9vGX6/58iS5KQ+cXTaSO3wDc3XA==
+	t=1796574762;
+	b=PV7JjFAggnxO7ScFfH16FMP/nvjPSUe3Ioai41+lG8asbeB8ZQ2FgEUo9EnsCJ3bGxnE
+	 ZMhAstNWSGVp3To3Iprtarn+Df6jb5WF/GFC8q4zGh0NfqRe7EuC3TzGZbkhUh/2WLYoN
+	 ScmagE1Frd0pDaT+th9L0bxWRdN+spOwbQnfB3B0CoWyLmII+JF0sf+rjJ6hPlo0Yyrtj
+	 a349eimfJXNPYMCs+OYOlLkkrdto119vRrWTG1xVDP9noZ2tCb0+V34riGJ2uBn53KgMJ
+	 znS0p0fef3X8iWETOe56z/ei8P0gStr0lc4tycBcz4SqS+8UpsSdIm+hjDSGvM2k8ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559119;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=067wZbrK4rio3WiQMBcJvRehSEWLoOR4p4mVlc7R0fs=;
-	b=FDbNkfI5HuOl72ihRxUKw0O5Br1dGicjJILYxNgXBPNHP/Xt5n1qQoR9CsswDl4ij+J+
-	 ZgUVwbo1hZ9o/hyI6HT9Ac+tnDyXossBAKB8/NwSrnMUfljhKiKambDWcT5+9CnJoFWCS
-	 jcprq2oD/xqxd1uCFEavNGu/BdRaJmEjzq8WtV0rn/NNAKd5AjuF/TKwsHdtFpoQ29EWt
-	 fjHreAOiSMB8bHLy6tRDGp9iKIhprgp405Q9eQZI5Ax/CKxbNFXy0u/jfHdY2p7588jm/
-	 TSSexy3iy/B0+N9mkM0aOfQlUu1K2CNfOe70lZ6p1lJ3cXiZOGDLhXFlveD9K5jaaqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574762;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wUqudgRzq9082Vu49QorBqb0FjVXGiynRDA7Y8LZDjU=;
+	b=Vo7N4p51gVTjt51H6jZerZzxs+BmawUxQdIQKYhRyRfZ57SXXQMmv0VYPxnA6JgbhHtG
+	 IfSHrCm9IGkarwqiivH36EVz8/mI7TA6+jPLBCjx+SrD1YU1OcY6ufzuL9GfWeq8yQkpm
+	 sSKBjFW6OdGyANCJyfvwanE395Pz68291DPXCobyYcCUZTXQT39Vd62kqJwzR1rJ/au0A
+	 qTjR6cSVLqE63uobDwpIsJO3w0g7uxKyXG+xopfV/U+Fs6zIMckPG6ogdwQXUqLrndcIq
+	 jtsIGwcUKCC5pUjQJiG39rMFLVI1OiittMBxBPyO8nyso7+CqScsX5pjkGrWNG1jN6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TID2h7kx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CNs6BR+A;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA03606A31F
-	for <linux-scsi@vger.kernel.org>; Sun,  6 Dec 2026 12:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD08606A321
+	for <linux-scsi@vger.kernel.org>; Sun,  6 Dec 2026 16:32:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD08606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TID2h7kx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDDCA1F0092B;
-	Sun,  6 Dec 2026 12:11:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796559118;
-	bh=067wZbrK4rio3WiQMBcJvRehSEWLoOR4p4mVlc7R0fs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TID2h7kxFmUon9WbUN/Ia3DVbrkjy+mtFlW/yAQslzaJjfDZiBXWwmS00mUmwOaJz
-	 qaJwS1/CfL2Haw+nS093NTj0WcvlCTv+K4yZeKMmu+oDwkGXuz/eSG97bvU5l5ZJH0
-	 55RD/nMraFTY4HM7uoZiNUkyH6LOdXg8ZfwCV+8uBG0+k7W9bN0gAd7G+eKVc128ma
-	 6iOLrfHq3dnIfnHHYiwCMslkvkfSF61DZdMy9khlKzPDV2Z6uyCoa94VQ8N9eTY1JR
-	 edUWjbawtkyzDHrwtuR9+wwlKaNtBLMKsSaCFreUJ45Nw+y7Ocr33jbFes4DZcKwlx
-	 41DCLJwwSrllA==
-Message-ID: <sashiko-outbox-252406@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] scsi: lpfc: drop orphaned continuation IOCB in
- lpfc_sli_process_unsol_iocb()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261206115252.49257-1-zihengw03@163.com>
-References: <20261206090313.10315-1-zihengw03@163.com>
- <20261206115252.49257-1-zihengw03@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 12:11:58 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CNs6BR+A
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-91e8a05ec5aso30636756d6.1
+        for <linux-scsi@vger.kernel.org>; Sun, 06 Dec 2026 08:32:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796574761; x=1797179561; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wUqudgRzq9082Vu49QorBqb0FjVXGiynRDA7Y8LZDjU=;
+        b=CNs6BR+Aoo1R0BX3SEC1+bsm/uXLr3Quf1AaHXLRGbQ0qe8E2URVHJtdLXmB1amEuP
+         oinMH8PWq0Zk36xBPsCWdpEmzeuqmHKlATSKbko6Xtw4vMuuGmaWKgKusAjaiHWnS53C
+         S3MJroVWcUNNGUrkYJF9KCZT6ZT9TZFfl9wvbUC89LVzVSkXcLZj+CTPkwY06vinPX6t
+         C7L+KY5BT7t8tt99uywfDZyu/Kn0Gb1sVejqNE6XhHlXyuTXR4uHQ+j+GIFFyR0GTKvt
+         PHo24CUtkBtb8movuVA4tLvpSxizYD5OPl8qeCz8FJK6tsunlMkKZs46Dkhr+5W+05JU
+         Z+ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796574761; x=1797179561;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wUqudgRzq9082Vu49QorBqb0FjVXGiynRDA7Y8LZDjU=;
+        b=WDZDSqxZGWRsDKjo/B0Xr/aIck/k1N86Zkire5LsdxkXZe1LKT6JRfzPJTHXhI67YR
+         RvFWVBIhxnQo53kQov4NrNtfzSvWsI20Y2fNNCA6xKqW0idg8jygR/HHXL6Q6rD87keI
+         A35GulIXMawChi9ngWnVELYuFEVxS66l3d4Z3P9TzpkVVs2ipxPM5rig6epcuE/ROEDY
+         4NerCvfA5EZADP/252DoQmVC/JEnihUhitwaRxP3ypka3uWG8A7KXkhCSjpt3A6kEY5L
+         qiInjcASjaU69fgxfRyTr575Fa6utgy3AZJakRu2nJ9C2VsjP1x+CpOoawcg1yxveMDT
+         +Bwg==
+X-Forwarded-Encrypted: i=1; AL+hErHyqVZnsqaXbfo3WTrtSBtwKNesPWqmc/xzL1JRSfMf3rAbzX+VH62Est7oNp2FyhRKRf5OttGpE2UI@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRJVnL9W0NhJAPAXl9acrRzpKqfqO4BLfdsYFp6KIWnMXmYJV5
+	eYvUrQMnTcEPmbzwaw2oabOCCJ9XJg1F7LGVO90HD506TDDQA/H0ZVxFJaRiC4zFEWEUwQVmaAP
+	09QPNNf0=
+X-Gm-Gg: AZFdTZc/RzBkKLNEJlhEOYUlPGWRDYoEy1lg+KkynI5VX7W6/NXQOD1Q58S2nVTKmaP
+	O/NkX29prxSs7kfoG1Y9Wgo6tLUaDgSRbI48FbQc4p0JNupGGuyetmho0hxHkHKXY7ds8gBrTfr
+	nyreh9hE0fLVlgYmbAJHfnipnnyEonNVEC7Q7xKnqcap6gUKVLmAITo4O0zVueXjSPVC4l5S32q
+	Up//vvPiC83jG3LgvypsB90VicclEEvbgC2EvBfROfOdYwOni8UajCJ72rvozhpJ3rIMiIDcN4M
+	Hnzzot5iwtrzAPYmUMjZNq9PlbHMnISTd0RzdmJxxDjyM1XFElNzsVq7V5MDFpVYM27qvxNsYyO
+	C3uYeFHzrQGeamibHYvVGN+MMXrayNS/crH543MumZPUQSCCHZQGuVwTVDIhbukbTvcyfHww7nS
+	141AIAzcQbdytoo3K/PWjsfO9l/3IVeU23/goqZOOb0FKRnbTcbFeJDOtqQMEaP5SlKiAfa54B1
+	FxZiHTVcVBbYEdQV7JgXCcm69SfNebJcwaKUwMOGzhn4kG4dTSk1bYE3a6yBP88zZqyzkzssRPT
+	G7mTeyMVwO+IAb0JucY/VVSuHaX0UGbkqO3zs4RViUTe3Q1Oew6ztWdcm4FFqdbunDTTEkHsgZl
+	06g==
+X-Received: by 2002:ad4:5dc6:0:b0:91f:1b5:c9ab with SMTP id 6a1803df08f44-921e2467841mr126086766d6.23.1796574761135;
+        Sun, 06 Dec 2026 08:32:41 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:a0a9:e75f:a076:a29c])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057db21sm70843306d6.18.2026.12.06.08.32.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 08:32:40 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Mike Christie <michael.christie@oracle.com>,
+	Dmitry Bogdanov <d.bogdanov@yadro.com>,
+	Ziheng Wei <zihengw03@163.com>,
+	target-devel@vger.kernel.org,
+	linux-scsi@vger.kernel.org
+Subject: [PATCH v5 scsi-fixes 0/3] scsi: target: iscsi: SNACK Reject and range fixes
+Date: Sun,  6 Dec 2026 11:32:36 -0500
+Message-ID: <20261206163240.88044-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,83 +98,38 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: lpfc: UAF reading mp->buffer_tag in
-  lpfc_sli_free_unsol_buf()
---
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-commit 9a689fc403333036e0bd5101f2f7ce1feef06b46
-Author: Ziheng Wei <zihengw03@163.com>
+Patch 1 queues invalid Data and R2T SNACK Rejects on a separate command
+and closes the connection as before. Patch 2 checks their ranges
+without u32 wrap. Patch 3 bounds Status SNACKs to sent, unacknowledged
+StatSNs and closes on invalid ranges.
 
-scsi: lpfc: drop orphaned continuation IOCB in lpfc_sli_process_unsol_iocb()
+The series applies to Linux 7.4-rc5 after this two-patch prerequisite:
+https://lore.kernel.org/r/20261202164950.49838-1-bugs@stellman-greene.com
 
-This commit drops orphaned CMD_IOCB_RCV_CONT64_CX continuation IOCBs in
-lpfc_sli_process_unsol_iocb() by freeing their receive buffers (checking
-QUE_BUFTAG_BIT for diagnostic loopback buffers) and returning 1 instead of
-dereferencing the list-head iterator.
+Ziheng Wei's patch also holds cmd_lock while queueing in
+iscsit_handle_status_snack(), so it overlaps with 3/3:
+https://lore.kernel.org/all/20261130103511.1384218-1-zihengw03@163.com/
 
-> diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
-> index 9173263c87f93..10eb72dc17f79 100644
-> --- a/drivers/scsi/lpfc/lpfc_sli.c
-> +++ b/drivers/scsi/lpfc/lpfc_sli.c
-> @@ -3417,6 +3417,56 @@ lpfc_sli_prep_unsol_wqe(struct lpfc_hba *phba,
->  	}
->  }
-> =20
-> +static int
-> +lpfc_sli_free_unsol_buf(struct lpfc_hba *phba, struct lpfc_dmabuf *mp)
-> +{
-> +	if (!mp)
-> +		return 0;
-> +
-> +	if (mp->buffer_tag & QUE_BUFTAG_BIT) {
-> +		lpfc_bsg_diag_buf_free(phba, mp);
-> +		return 0;
-> +	}
-> +
-> +	lpfc_in_buf_free(phba, mp);
-> +	return !(phba->sli3_options & LPFC_SLI3_HBQ_ENABLED);
-> +}
+---
+v5: changes 3/3 only.
+v4: https://lore.kernel.org/r/20261204184320.71059-1-bugs@stellman-greene.com
+v3: https://lore.kernel.org/r/20261204054748.45560-1-bugs@stellman-greene.com
+v2: https://lore.kernel.org/r/20261202165734.51018-1-bugs@stellman-greene.com
+v1: https://lore.kernel.org/r/20261130062812.56660-1-bugs@stellman-greene.com
 
-[Severity: Medium]
-Can dereferencing mp->buffer_tag here race with lpfc_sli_hbqbuf_free_all()
-and cause a use-after-free in SLI-3 HBQ mode?
+Andrew Stellman (3):
+  scsi: target: iscsi: Don't drop live command refs on SNACK Reject
+  scsi: target: iscsi: Check Data and R2T SNACK ranges without wrap
+  scsi: target: iscsi: Bound Status SNACKs to unacknowledged StatSNs
 
-In HBQ mode, lpfc_sli_process_unsol_iocb() resolves normal receive buffers
-via lpfc_sli_get_buff() -> lpfc_sli_hbqbuf_find(), which drops phba->hbalock
-without unlinking or pinning the hbq_dmabuf.  A concurrent host reset runs
-outside phba->worker_thread without stopping it and frees all HBQ buffers:
+ drivers/target/iscsi/iscsi_target.c      |  5 +-
+ drivers/target/iscsi/iscsi_target_erl1.c | 74 +++++++++++++-----------
+ drivers/target/iscsi/iscsi_target_erl1.h |  5 +-
+ drivers/target/iscsi/iscsi_target_nego.c |  2 +
+ 4 files changed, 50 insertions(+), 36 deletions(-)
 
-CPU0 (worker_thread)                CPU1 (SCSI EH)
-lpfc_sli_process_unsol_iocb()
-  lpfc_sli_get_buff()
-    lpfc_sli_hbqbuf_find()
-      lock(&phba->hbalock)
-      /* returns hbq_buf, unpinned */
-      unlock(&phba->hbalock)
-                                    lpfc_host_reset_handler()
-                                      ...
-                                      lpfc_sli_hbqbuf_free_all()
-                                        lock(&phba->hbalock)
-                                        list_del(&hbq_buf->dbuf.list)
-                                        hbq_free_buffer(phba, hbq_buf)
-                                        phba->hbq_in_use =3D 0
-                                        unlock(&phba->hbalock)
-  lpfc_sli_free_unsol_iocb_bufs()
-    lpfc_sli_free_unsol_buf()
-      mp->buffer_tag & QUE_BUFTAG_BIT  <-- use-after-free
-
-lpfc_in_buf_free() guards against this by taking phba->hbalock and checking
-phba->hbq_in_use before touching mp.  If the freed object is reallocated
-with QUE_BUFTAG_BIT set at buffer_tag, reading mp->buffer_tag first also
-runs lpfc_bsg_diag_buf_free() on it, causing a double kfree().
-
-In HBQ mode, the IOCB tag words (ulpWord[3] and sli3Words[7]) already carry
-QUE_BUFTAG_BIT, so checking the IOCB tag instead of mp->buffer_tag would
-avoid dereferencing mp before lpfc_in_buf_free() validates phba->hbq_in_use.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206115252.4925=
-7-1-zihengw03@163.com?part=3D1
