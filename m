@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575984;
-	b=4B9QqqFVPVPz0S7+YQ5lSjWSb9FE69tDtg307AMZqamaAIqUhvqe/8Zcrfl8mLggxbne
-	 vjmKNmp4Dk4cGSgz/ii9oFpYy75I9MMdTLiLGjiYBgsRmDYMlTYBoZF+S1h3/MtzTcxN4
-	 jeNzZRzGBtJgiYPgKFfZVaS8/eg5uJ3RBu/8jjgjVaG7beCsEOKu6ba1iaw4UKRvZezt6
-	 HxmuP2Qm2l6Z9ny3u+WnMtMIFkWngF9YEeVfyEqIFO8YTRq/XEee9la9rD3UJzIRBMkNe
-	 6tPjg/EGpoK427T7mRGpwCRFwRbo7TAp4xukjn3xRdVRwsnn0OyXPiC9zIJxeR4F24g==
+	t=1796576111;
+	b=jRZ2PL8AUZAxSJTTos+jy7UMrcgjml0s2yJ/mxrBmKNCUNtX3U7b/KqeEym3IlSmdo/q
+	 f56V/TWU4KDvNLmk3BnlYFDMfPCr+nwdvDzz577GwZ5E6ZE4sAn62WOLGw3FPe4Q/oUZB
+	 K0JttGM9d0UhxQg5AmvktmfIgEm5wAwn3VqG5opK9ZjAmU+DQU+B+YAoc2hOfgBnN+gET
+	 4EXrE1TkEHLHvbjsnsxlqexckjB5L/CwJn04ed48IQJ7/Fi0PsA76opYmAozNpZUF2dnk
+	 MeqWNTscTKUkSIl2koxIO0M5hI6NXpRL9P1Vasg64qcFUBWXk/1mOnBZk/3M+xMMNGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576111;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4k/ZatX8H30yCo+OTjpvgsTZxHD1hwEToUI2+jufr9c=;
-	b=Hsi7zzoKXy2ziwJQ0S/Yvfnl7tYeRgAwsOOz+EP5AOeES5UTvG17eVZ15jn7uRTM/Gki
-	 U1dt8UhHs71GGxXDAYNhpMdLKDnlWvDLZewYl89oBzID5mTc4HUgBlnfzf6RWL/SR95g6
-	 RWw8RHnUtObdc/UhMKjxiZ+8WQFW15KAB59pfZGlHVfIjSPvii5CwRjqDaAnfzNHdLil4
-	 QMv16L3u0CzVpIG7B2h7Ejjzn/fCbn5Q84QTB6r5DJzcVzFpXKZd5tuB+i92Jlty3ysgE
-	 FjW1x2GhTj8nejWoxxNRFTCizViJox1QZ+6EuDa2bWr3Ps5O544MBW8G26pguDR3r+A==
+	bh=sjAYh7iv6VfRPEpHGAUG757oKWqbdW0xOV8mO7OgOAY=;
+	b=szhPx5iBhJuysyHpBbVggnsGqMzEyFFHT88gb4AF2930rfJctPNdj1oBM/xfftIcOj2e
+	 4QWCT5dcEFA9DXzIOVjkSPhQomliQxUxhiwzSxnwrXxOHMV4VDrFvouTKRmxIql3PRGOH
+	 czNCgmnuRQlcueJ2MvUCnCV8D7sHxK3vPguzHlTO2RgGkhDBCWIiSs8xMNbniT0xYK2LR
+	 fq9SfQWTQuvsUtxKr7YUhndk4dxb2XMYhmbto+xgldOpRwy9HyVJnLjOtbQgvcf+nM+pR
+	 1JKTBefw6AxkvILc2Qda6ZhCdcMCXBArxcHSAK4408T4Ii8QsDomdvHZ5X5lC/mm9FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRF+KmDY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJChHDht;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC37606A32F;
-	Sun,  6 Dec 2026 16:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE6D606A31F;
+	Sun,  6 Dec 2026 16:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRF+KmDY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20591F0092B;
-	Sun,  6 Dec 2026 16:53:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJChHDht
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230E71F0093B;
+	Sun,  6 Dec 2026 16:55:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796575983;
-	bh=4k/ZatX8H30yCo+OTjpvgsTZxHD1hwEToUI2+jufr9c=;
+	s=k20260515; t=1796576111;
+	bh=sjAYh7iv6VfRPEpHGAUG757oKWqbdW0xOV8mO7OgOAY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LRF+KmDYG1bCtYz85SSRBfB/QtV2ecP4hojoY37vftvF/ZpvYRcF7eI/YBEqJOTlZ
-	 bBi20RUeSlMXnjMcu2lyQENZciql6kfkXK8Q5wDGzLHy19J+wH8/6mSeahkr1QMe2n
-	 8rO+AItjFQU2obTD8KQyG7egzBehZEC70aIy7CTzlwsKbWQzRGk2b3RFsDeVhO8TY+
-	 9dMBjRN4xTqwXAIXz1Ka1JTE8ietNQBXqyTgjlF5bk42lFTl8GSYvNnc+lvn5lKziS
-	 mKdet6I6obZzY78pWFm+OVhnBK3isNIwY4jr72ax9vJ/ceqF5aWE0CqDo/cf5lAFza
-	 8UmqGNXe2H4NA==
-Message-ID: <sashiko-outbox-252570@kernel.org>
+	b=MJChHDht1TJXrR/FNxxcZQUO4YTgl/Sv8ReBDpRCrHG5+LZdAHGciqbWSonA8BBWQ
+	 lnHhL8V1uUzeQDroS1OBHZ5080Va+EjGKhn24Oly7po5b1N4Tg/s9J9lsF6TQrWGvQ
+	 hjvpda4+Kh56Lom1RzW5DMOoilDrc0GDfTmcJZ0obwgp9/nonfTaXTtzVwnDTsB/va
+	 hMNKt7YWCJBeQOpuwDeqB1g+yioPKqZcQl2IkqjIClIPbQ3x8HpsNperc6Wd7WZOEW
+	 e1sMTGLrku7CAkjrnHHBQIa99JzgpW/WODOoXOs0hYWH8UYvqAxfSJ3ZYbclp9C0DB
+	 acgqlbpz6n/bg==
+Message-ID: <sashiko-outbox-252573@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 scsi-fixes 3/3] scsi: target: iscsi: Bound Status
- SNACKs to unacknowledged StatSNs
+Subject: Re: [PATCH v5 scsi-fixes 1/3] scsi: target: iscsi: Don't drop live
+ command refs on SNACK Reject
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrew Stellman" <bugs@stellman-greene.com>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261206163240.88044-4-bugs@stellman-greene.com>
+In-Reply-To: <20261206163240.88044-2-bugs@stellman-greene.com>
 References: <20261206163240.88044-1-bugs@stellman-greene.com>
- <20261206163240.88044-4-bugs@stellman-greene.com>
+ <20261206163240.88044-2-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 16:53:03 +0000
+Date: Sun, 06 Dec 2026 16:55:10 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,116 +61,123 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] scsi: target: iscsi: premature break and stat_sn race in
-  status SNACK
-- [Medium] scsi: target: iscsi: status SNACK drops in-flight status
-  before state update
-- [Low] scsi: target: iscsi: missing WRITE_ONCE() on TX conn->stat_sn
-  increments
+- [High] iscsi-target: iscsit_add_reject() on SNACK errors can deadlock
+  iscsi_trx
+- [Low] scsi: target: iscsi: inaccurate commit message on SNACK Reject
+  ref drop
 --
 
-commit 430f07a801e6f36f9f15f527a89a523e46220146
+commit 0bcee3f4f55f116cc79323f3abece8235d727f40
 Author: Andrew Stellman <astellman@stellman-greene.com>
 
-scsi: target: iscsi: Bound Status SNACKs to unacknowledged StatSNs
+scsi: target: iscsi: Don't drop live command refs on SNACK Reject
 
-This commit initializes conn->exp_statsn at login completion, ignores
-out-of-window ExpStatSN updates, bounds Status SNACK ranges to sent
-unacknowledged StatSNs, and checks cmd->i_state under conn->cmd_lock
-before queueing status recovery.
+This commit switches the error paths in iscsit_handle_r2t_snack() and
+iscsit_handle_recovery_datain() from iscsit_reject_cmd() to
+iscsit_add_reject() so Reject PDUs are queued on a separate command
+instead of reusing the live SCSI command.
 
-> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
-scsi_target.c
-> index 2b4956f46c132..5e46c6e2dc2dd 100644
-> --- a/drivers/target/iscsi/iscsi_target.c
-> +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -951,6 +951,9 @@ static void iscsit_ack_from_expstatsn(struct iscsit_c=
-onn *conn, u32 exp_statsn)
->  	LIST_HEAD(ack_list);
->  	struct iscsit_cmd *cmd, *cmd_p;
-> =20
-> +	if (iscsi_sna_lt(exp_statsn, conn->exp_statsn) ||
-> +	    iscsi_sna_gt(exp_statsn, READ_ONCE(conn->stat_sn)))
-> +		return;
->  	conn->exp_statsn =3D exp_statsn;
-> =20
->  	if (conn->sess->sess_ops->RDMAExtensions)
+> Out-of-range Data or R2T SNACKs make iscsit_handle_recovery_datain()
+> and iscsit_handle_r2t_snack() reject a live SCSI command, dropping its
+> reference during connection teardown. Queue the Reject on a separate
+> command and close the connection as before.
 
 [Severity: Low]
-Should the concurrent TX-path increments of conn->stat_sn use WRITE_ONCE()
-to match this READ_ONCE() and the one in iscsit_handle_status_snack()?
+Is this description accurate about when the command reference is dropped?
 
-TX-path builders such as iscsit_build_rsp_pdu() and cxgbit_tx_datain_iso()
-update conn->stat_sn with plain conn->stat_sn++ without a shared lock,
-leaving a KCSAN data race against the lockless RX-path reads.
+iscsit_reject_cmd() calls iscsit_add_reject_from_cmd(), which drops the
+se_cmd reference via target_put_sess_cmd() immediately during SNACK
+handling while cmd stays on conn->conn_cmd_list.
 
-[ ... ]
+Connection teardown in iscsit_release_commands_from_conn() then calls
+iscsit_free_cmd() on the same command, causing a refcount underflow or
+use-after-free that is not mentioned in the permanent commit log.
+
+The patch also converts the iscsit_allocate_datain_req() failure path
+(ISCSI_REASON_BOOKMARK_NO_RESOURCES) in iscsit_handle_recovery_datain(),
+not just out-of-range SNACKs.
 
 > diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
 csi/iscsi_target_erl1.c
-> index 5d59f409b2256..d8b91db0eef31 100644
+> index 44b851e4a602d..20eef05400e69 100644
 > --- a/drivers/target/iscsi/iscsi_target_erl1.c
 > +++ b/drivers/target/iscsi/iscsi_target_erl1.c
-
-[ ... ]
-
-> @@ -510,20 +514,22 @@ int iscsit_handle_status_snack(
->  			continue;
->  		}
+> @@ -129,7 +129,8 @@ static int iscsit_handle_r2t_snack(
+>  			" protocol error.\n", cmd->init_task_tag, begrun,
+>  			(begrun + runlength), cmd->acked_data_sn);
 > =20
-> -		spin_lock_bh(&cmd->istate_lock);
-> -		if (cmd->i_state =3D=3D ISTATE_SEND_DATAIN) {
-> -			spin_unlock_bh(&cmd->istate_lock);
-> -			pr_err("Ignoring Status SNACK for BegRun:"
-> -				" 0x%08x, RunLength: 0x%08x, assuming this was"
-> -				" a protactic SNACK for an untransmitted"
-> -				" StatSN\n", begrun, runlength);
-> +		spin_lock(&cmd->istate_lock);
-> +		if (cmd->i_state !=3D ISTATE_SENT_STATUS) {
-> +			spin_unlock(&cmd->istate_lock);
-> +			spin_unlock_bh(&conn->cmd_lock);
->  			begrun++;
->  			continue;
+> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
+> +		return iscsit_add_reject(cmd->conn,
+> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
+>  	}
+> =20
+>  	if (runlength) {
+> @@ -138,7 +139,7 @@ static int iscsit_handle_r2t_snack(
+>  			" with BegRun: 0x%08x, RunLength: 0x%08x, exceeds"
+>  			" current R2TSN: 0x%08x, protocol error.\n",
+>  			cmd->init_task_tag, begrun, runlength, cmd->r2t_sn);
+> -			return iscsit_reject_cmd(cmd,
+> +			return iscsit_add_reject(cmd->conn,
+>  					ISCSI_REASON_BOOKMARK_INVALID, buf);
 >  		}
+>  		last_r2tsn =3D (begrun + runlength);
+> @@ -398,7 +399,8 @@ static int iscsit_handle_recovery_datain(
+>  			" protocol error.\n", cmd->init_task_tag, begrun,
+>  			(begrun + runlength), cmd->acked_data_sn);
+> =20
+> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
+> +		return iscsit_add_reject(conn,
+> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
+>  	}
+> =20
+>  	/*
+> @@ -409,14 +411,14 @@ static int iscsit_handle_recovery_datain(
+>  		pr_err("Initiator requesting BegRun: 0x%08x, RunLength"
+>  			": 0x%08x greater than maximum DataSN: 0x%08x.\n",
+>  				begrun, runlength, (cmd->data_sn - 1));
+> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_BOOKMARK_INVALID,
+> -					 buf);
+> +		return iscsit_add_reject(conn,
+> +				ISCSI_REASON_BOOKMARK_INVALID, buf);
+>  	}
+> =20
+>  	dr =3D iscsit_allocate_datain_req();
+>  	if (!dr)
+> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_BOOKMARK_NO_RESOURCES,
+> -					 buf);
+> +		return iscsit_add_reject(conn,
+> +				ISCSI_REASON_BOOKMARK_NO_RESOURCES, buf);
+> =20
+>  	dr->data_sn =3D dr->begrun =3D begrun;
+>  	dr->runlength =3D runlength;
 
-[Severity: Medium]
-Can the list_for_each_entry() loop above break on the wrong command and
-silently drop a valid Status SNACK?
+[Severity: High]
+Can switching these five SNACK error paths from iscsit_reject_cmd() to
+iscsit_add_reject() deadlock iscsi_trx when se_sess->sess_tag_pool is
+exhausted?
 
-iscsit_allocate_cmd() zeroes cmd->stat_sn for every new command on
-conn->conn_cmd_list.  If an older in-flight command sits ahead of a
-completed command at StatSN 0, the loop breaks early and this check
-skips begrun without scanning the rest of the list, stalling recovery.
+Unlike iscsit_reject_cmd(), iscsit_add_reject() calls
+iscsit_allocate_cmd(conn, TASK_INTERRUPTIBLE) -> iscsit_wait_for_tag(),
+which sleeps in schedule() until a tag is freed or a signal arrives, even
+though iscsit_add_reject() always returns -1 to close the connection.
 
-The loop also reads cmd->stat_sn without cmd->istate_lock while the TX
-thread writes it in iscsit_build_rsp_pdu().  Locking cmd->istate_lock
-inside the loop and matching both i_state =3D=3D ISTATE_SENT_STATUS and
-stat_sn =3D=3D begrun (as iscsit_ack_from_expstatsn() does) fixes both.
+With ErrorRecoveryLevel >=3D 1, a remote initiator can exhaust all session
+tags even at default_cmdsn_depth=3D1 by holding ExpStatSN fixed, sending
+one completed SCSI command plus enough immediate NOP-OUTs to hold every
+tag in ISTATE_SENT_STATUS, then sending a bad Data or R2T SNACK.
 
-[Severity: Medium]
-Can this check silently drop a valid Status SNACK if it arrives after a
-status PDU is transmitted on the wire but before iscsit_response_queue()
-updates cmd->i_state?
+Once iscsi_trx blocks in iscsit_wait_for_tag(), tags cannot be freed
+because iscsit_ack_from_expstatsn() runs on iscsi_trx.  Keepalive fails
+too: iscsit_add_nopin() fails its TASK_RUNNING allocation without arming
+nopin_response_timer or re-arming nopin_timer, and FIN/RST is ignored.
 
-TX thread                           RX thread
-iscsit_response_queue()
-  iscsit_send_response()
-    iscsit_build_rsp_pdu()
-      cmd->stat_sn =3D conn->stat_sn++
-    iscsit_xmit_pdu()
-                                    iscsit_handle_status_snack()
-                                      READ_ONCE(conn->stat_sn)
-                                      cmd->i_state !=3D ISTATE_SENT_STATUS
-                                      begrun++; continue;  <-- dropped
-  cmd->i_state =3D ISTATE_SENT_STATUS
-
-Because conn->stat_sn advances before transmission while cmd->i_state is
-still ISTATE_SEND_STATUS, a Status SNACK for a digest error on that PDU
-passes the range check and is silently skipped here, stalling ERL>=3D1
-recovery until timeout.
+The connection and session then stay wedged until manual teardown or
+reinstatement.  Passing TASK_RUNNING to iscsit_allocate_cmd() in
+iscsit_add_reject(), or returning -1 directly on these SNACK error paths,
+would avoid the deadlock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206163240.8804=
-4-1-bugs@stellman-greene.com?part=3D3
+4-1-bugs@stellman-greene.com?part=3D1
