@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581612;
-	b=UCf0feSxmaY5oHNA829baT5BGgUwxsywnMsFNlbWVw/OZCPSv4n+8e5LZMez+cyPgizL
-	 raUCjdi2d2vaZx6Ca8fnvmX4jC4wDIpfUD7qk3FouQcR9VgJp23+PgDEV0e2K0vJgdICT
-	 UGfk9aFFczYJgyR+DPeLhULKolNf6hGn2q9L9RybTFWxnF1JpijcCl7j1/vsFrlB01h0H
-	 BEDGS2dkxq/5SbW5DHBlfUNjBaWfEZcvFIG/Mavrkep6V+dn3WMhl1qpZjO7xnPFNNL3A
-	 WAw+HDg/EUGL0iPEePqW4VjD8o8oitIKRRiKHBM9EFE1iABN0HfF7ml6dZWqWok8R2w==
+	t=1796582106;
+	b=C7Vd1NVskg51cg5HAwxc7orTBKuzpvCh+7jTuFFsR9OKWiVxdt9aYBvGoLQvKcgzWM+c
+	 xoN96KaRZk9fdqphcZiYbD6uucn9kL5X35+aBMKjsKQ3MvfT4jIcKwObZqLDx+PtvA4tY
+	 gXkjC1Eus6IB+LoeeJWSrF3V9KEkYp3T1XqMmW3IoL8YfXkufJTFcBb0XwgCTdpjrE0IW
+	 yFJSEsNPsrXoX90w5IGK0J7YPUSDr4D4GGG0xc0A4UL4O9AmHoRI45eg3qdmHOw5fqmX6
+	 UPVqnMXcoiNBmkybNlQhDebE3ll41gA4OwYcwdLy+pHnLm22ST9S5V6vdI9m6Gk/Z8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582106;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=H3Stwdfd4WJnU0Jbs3OHRZgaIHAxUjCSC2BKf+IuRSI=;
-	b=Z84U3K4LMpMOHHXvzBlR85d92PXaPk8U36vG5z/Um1Y3lAjjVPoxET2RRVbTP7x2f0aK
-	 /JcXejGsDIOyCyKlo239KNZrntA1u1YJlv7YopyrDrmVJ4iEqkuFGOZClidfe5tPu/72w
-	 Ve+R6tvJv+4EMITsFEJeyHqeuXhXDLYkP61WLlVE9lOmjRU50+zlmQiDDWpM13Sd34wVX
-	 OL7RhMRjg7aUg9fj2MtqBAVw2FcExaJG+tdtOEI4ixH1pS1mA5UtuSPESHINYpWiFHFXe
-	 NjvfXXkyfpNUEd9AVndL/S+FbnvUSR785XGGTYd5XfEAdC6mrIDlpwm73R71xNZKeXA==
+	bh=6jwf1ZnyFJnwnOSq85TohZU90VnGS9LhKn5s2t02liM=;
+	b=t6N+SBLI2ViAFlfAHpcIFIjpSbPVB8jXeou/Pnkge+T1/m6+8Y3nl4OSzyrIOOhUoCYC
+	 tzsIskAT+/LyJabVddetsBvy57l82grLX8HehhR9GwKeeqBoxMyo8ew2oqQSgagj4nQnv
+	 6oxeBThANrStmVFmEG7JRsGf+RkR2hr9lchY53QX65mQWk1joE1AGorwfejFwMsb22lRP
+	 dT2NnHj3ouHa7vW03L4/7ZDU5HMYqGDG/H9kaYUE6/OKoHJp+882jf7N8wRhJjXuhc91d
+	 /WvIKSqiHK/8Io4qNWL+6IbjUYUUTCtSTjthrG2QlvxalarhHFk0qSK5YNmI1EDV7Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VMt+ec3r;
-	arc=none smtp.remote-ip=91.218.175.154
-Received: from mta0.migadu.com (out-154.mta0.migadu.com [91.218.175.154])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hyMfiLkP;
+	arc=none smtp.remote-ip=91.218.175.198
+Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB69606A321
-	for <linux-scsi@vger.kernel.org>; Sun,  6 Dec 2026 18:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB69606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF013606A321
+	for <linux-scsi@vger.kernel.org>; Sun,  6 Dec 2026 18:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF013606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VMt+ec3r
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hyMfiLkP
 X-Envelope-To: linux-scsi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AKu7GEkYyVFXOtCt9nYam+AXDKg0qXiUQ6KZUjjtrF4=;
+DKIM-Signature: a=rsa-sha256; bh=8D/quwN7AJTDy0ZMd4rkN2Hk1bZl7DR6npg6ZV8ncdc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796581608; v=1; x=1797186408;
- b=VMt+ec3rAPWdGiZG2VbEX9hUDLlEpQyjZHrOfe3i5YsL+2WrLxSlpDfN2kL72EcurYPsD5en
- Q5DRC/CfqtOzF3Fgii6+Udu/A6dt9Ad6gp5tC1fSFQqbTBRyO8BOMPQK/9HhZ44/bNpP2+BHbhX
- DOa025TMj+9IdL1Eaw/bkfI4=
+ t=1796582104; v=1; x=1797186904;
+ b=hyMfiLkP0GHIEValWopKBLWe93PAE483j9VGUNLiKoN3OMmiFbgb4YgPZI5EY3H3DnpDgGT9
+ jCb+7yHWKwgCUT/dj9IPiwr+uWTN6dDc7s0UbZYkrq7cQyRmXIJZqV3USDYye6KKjoYRbyjO6mq
+ 7sfBdAk7qxL6Z2TjbrW5/GaU=
 X-Envelope-To: linux-scsi@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 8df5bfeb0f536a53;
-	Sun, 06 Dec 2026 18:26:48 +0000
-X-Mizu-Trace-ID: 8df5bfeb0f536a53
+Received: by mta11.migadu.com with ESMTPS id f6f865f318805ea2;
+	Sun, 06 Dec 2026 18:35:03 +0000
+X-Mizu-Trace-ID: f6f865f318805ea2
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <ec1866c2-3a54-480e-98ed-175960e92c8a@linux.dev>
-Date: Sun, 6 Dec 2026 18:26:47 +0000
+Message-ID: <2e1308e8-b7e0-421b-ae9f-5f997333d0fd@linux.dev>
+Date: Sun, 6 Dec 2026 18:34:58 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,8 +59,7 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 18/29] scsi-multipath: revalidate paths upon device
- unblock
+Subject: Re: [PATCH v9 19/29] scsi-multipath: failover handling
 To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
  mkp@kernel.org
 Cc: hare@suse.com, linux-nvme@lists.infradead.org,
@@ -68,197 +67,130 @@ Cc: hare@suse.com, linux-nvme@lists.infradead.org,
  bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
  michael.christie@oracle.com
 References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-19-john.garry@linux.dev>
- <sashiko-outbox-204059@kernel.org>
+ <20261108204733.557995-20-john.garry@linux.dev>
+ <sashiko-outbox-204067@kernel.org>
 Content-Language: en-US
 From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204059@kernel.org>
+In-Reply-To: <sashiko-outbox-204067@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/8/26 21:08, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
+On 11/8/26 21:15, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [High] scsi: multipath: race in scsi_internal_device_unblock() on
->    scsi_mpath_head
-> - [High] scsi: multipath: use-after-free in
->    scsi_mpath_revalidate_paths() requeue_work
-> - [Medium] scsi: multipath: race in scsi_device_block() accessing
->    scsi_mpath_head
-> - [Medium] scsi: multipath: premature scsi_mpath_dev publish in
->    scsi_mpath_dev_alloc()
-> --
+> - [High] scsi-multipath: infinite bio retry loop in
+>    scsi_mpath_clone_end_io()
+> - [Medium] scsi: multipath: premature master_bio publish in
+>    scsi_mpath_clone_end_io()
+> - [Low] scsi-multipath: commit message describes scsi_cmnd request
+>    failover> --
 > 
-> commit ed012aa632cd8957f54296618fde6fa312555b38
+> commit 8db30403f561c839e4114d28ecdf086eb7458c31
 > Author: John Garry <john.garry@linux.dev>
 > 
-> scsi-multipath: revalidate paths upon device unblock
+> scsi-multipath: failover handling
 > 
-> This commit adds scsi_mpath_revalidate_paths() and calls it from
-> scsi_internal_device_unblock() to clear paths and requeue bios when a
-> multipath SCSI device is unblocked.
+> This commit adds failover handling to scsi_mpath_clone_end_io() by
+> requeueing the master bio onto mpath_head->requeue_list and scheduling
+> requeue work when a cloned bio fails with blk_path_error().
 > 
->> diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
->> index 1950034f580f4..4dbd01484b4a5 100644
->> --- a/drivers/scsi/scsi_lib.c
->> +++ b/drivers/scsi/scsi_lib.c
->> @@ -3121,6 +3121,8 @@ static int scsi_internal_device_unblock(struct scsi_device *sdev,
->>   	mutex_lock(&sdev->state_mutex);
->>   	ret = scsi_internal_device_unblock_nowait(sdev, new_state);
->>   	mutex_unlock(&sdev->state_mutex);
->> +	if ((ret == 0) && sdev->scsi_mpath_dev)
->> +		scsi_mpath_revalidate_paths(sdev->scsi_mpath_dev);
->>   
->>   	return ret;
->>   }
+>> Failover occurs when the scsi_cmnd has failed and it is discovered that the
+>> target scsi_device has transport down.
+>>
+>> For a scsi command which suffers failover, requeue the master bio of each
+>> bio attached to its request.
 > 
-> [Severity: High]
-> Can scsi_internal_device_unblock() race with __scsi_remove_device() and
-> dereference a NULL or freed scsi_mpath_head?
+> [Severity: Low]
+> This isn't a bug, but do these first two paragraphs describe an earlier
+> request-based design?  The patch handles failover in
+> scsi_mpath_clone_end_io() based on blk_path_error(clone->bi_status) and
+> does not inspect scsi_cmnd, check whether the scsi_device transport is
+> down, or iterate over bios attached to a request.
 
-I don't see how we allow a scenario to in which we are removing a 
-blocked device. However, again, like the previous comments, I need to 
-check if we can make this more robust. Maybe we can free the scsi mpath 
-head later.
+It's a bit late to comment now ...
 
-> 
-> Callers such as scsi_target_unblock() and scsi_host_unblock() iterate
-> devices with shost_for_each_device(), which pins sdev->sdev_gendev (deferring
-> scsi_device_dev_release() where sdev->scsi_mpath_dev is freed) without
-> holding shost->scan_mutex.  Because sdev->state_mutex is dropped before
-> calling scsi_mpath_revalidate_paths() (and
-> scsi_internal_device_unblock_nowait() also returns 0 in SDEV_CANCEL),
-> __scsi_remove_device() can tear down scsi_mpath_dev->scsi_mpath_head
-> concurrently:
-> 
-> CPU0                                  CPU1
-> scsi_target_unblock()
->    scsi_internal_device_unblock()
->      mutex_lock(&sdev->state_mutex)
->      scsi_internal_device_unblock_nowait()
->      mutex_unlock(&sdev->state_mutex)
->                                        __scsi_remove_device()
->                                          ...
->                                          scsi_mpath_remove_device()
->                                            scsi_mpath_remove_head()
->                                              scsi_mpath_put_head()
->                                              scsi_mpath_dev->scsi_mpath_head = NULL
->      scsi_mpath_revalidate_paths()
->        mpath_revalidate_paths(mpath_head)  <-- NULL deref or use-after-free
-> 
-> In scsi_mpath_revalidate_paths(), &scsi_mpath_head->mpath_head is at offset
-> 0, so mpath_clear_paths() and mpath_schedule_requeue_work() dereference a
-> NULL or freed mpath_head.
-> 
-> [Severity: Medium]
-> Can scsi_internal_device_unblock() also observe a partially initialized or
-> freed sdev->scsi_mpath_dev during LUN scanning?
-> 
-> In scsi_add_lun(), sdev is already on shost->__devices and starget->devices
-> and set to SDEV_RUNNING or SDEV_BLOCK before scsi_mpath_dev_alloc() runs:
-> 
-> CPU0                                  CPU1
-> scsi_add_lun()
->    scsi_mpath_dev_alloc()
->      scsi_multipath_sdev_init()
->        sdev->scsi_mpath_dev = scsi_mpath_dev
->                                        scsi_target_unblock()
-
-Is it really viable to call scsi_target_unblock() when the lun is being 
-probed? It does not seem viable, but I can make more robust by 
-publishing sdev->scsi_mpath_dev later.
-
->                                          scsi_internal_device_unblock()
->                                            if (ret == 0 && sdev->scsi_mpath_dev)
->                                              scsi_mpath_revalidate_paths()
->                                                mpath_revalidate_paths(NULL)
->                                                <-- NULL pointer dereference
->      scsi_mpath_unique_lun_id()
->      ...
->      sdev->scsi_mpath_dev->scsi_mpath_head = ...
-> 
-> If scsi_mpath_dev_alloc() fails later at out_uninit,
-> scsi_multipath_sdev_uninit() also frees sdev->scsi_mpath_dev before clearing
-> the pointer, allowing a concurrent unblock to hit a use-after-free.
 > 
 >> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
->> index 67e9010d54782..008bcafe73ad2 100644
+>> index 008bcafe73ad2..4c965650c2bd3 100644
 >> --- a/drivers/scsi/scsi_multipath.c
 >> +++ b/drivers/scsi/scsi_multipath.c
->> @@ -240,6 +240,14 @@ static int scsi_multipath_sdev_init(struct scsi_device *sdev)
->>   	return 0;
->>   }
+>> @@ -262,6 +262,20 @@ static void scsi_mpath_clone_end_io(struct bio *clone)
+>>   {
+>>   	struct bio *master_bio = clone->bi_private;
 >>   
->> +void scsi_mpath_revalidate_paths(struct scsi_mpath_device *scsi_mpath_dev)
->> +{
->> +       struct scsi_mpath_head *scsi_mpath_head = scsi_mpath_dev->scsi_mpath_head;
->> +       struct mpath_head *mpath_head = &scsi_mpath_head->mpath_head;
->> +
->> +       mpath_revalidate_paths(mpath_head);
->> +}
+>> +	if (clone->bi_status && blk_path_error(clone->bi_status)) {
 > 
 > [Severity: High]
-> Can mpath_head->requeue_work queued by scsi_mpath_revalidate_paths() run
-> after scsi_mpath_head is freed?
+> Can requeueing master_bio on every blk_path_error() without checking or
+> disabling the path cause an infinite bio retry loop?
 > 
-> Transport target teardown paths such as fc_starget_delete(),
-> iscsi_remove_session(), and rport_dev_loss_timedout() call
-> scsi_target_unblock(..., SDEV_TRANSPORT_OFFLINE) immediately followed by
-> scsi_remove_target():
-> 
-> CPU0                                  kworker
-> fc_starget_delete()
->    scsi_target_unblock()
->      scsi_internal_device_unblock()
->        scsi_mpath_revalidate_paths()
->          mpath_revalidate_paths()
->            mpath_schedule_requeue_work()
->    scsi_remove_target()
->      ...
->        scsi_mpath_remove_device()
->          scsi_mpath_put_head()
->            scsi_mpath_head_release()
->              kfree(scsi_mpath_head)
->                                        mpath_requeue_work()
->                                          spin_lock_irq(&mpath_head->requeue_lock)
->                                          <-- use-after-free
-> 
-> Unlike scsi_mpath_device_iopolicy_store(), which calls
-> flush_work(&mpath_head->requeue_work) with a comment noting that
-> requeue_work could otherwise run after mpath_head is gone, neither
-> scsi_mpath_revalidate_paths() nor scsi_mpath_head_release() /
-> mpath_head_uninit() flushes or cancels mpath_head->requeue_work.
+> blk_path_error() returns true for any status other than BLK_STS_NOTSUPP,
+> BLK_STS_NOSPC, BLK_STS_TARGET, BLK_STS_RESV_CONFLICT, BLK_STS_MEDIUM, and
+> BLK_STS_PROTECTION.  When a command fails with a status such as
+> BLK_STS_IOERR (for example, from ABORTED_COMMAND or DID_ERROR) while the
+> scsi_device remains in SDEV_RUNNING, scsi_mpath_is_disabled() stays false
+> and mpath_head->current_path[node] is not cleared.  mpath_requeue_work()
+> then calls submit_bio_noacct(master_bio) -> mpath_bdev_submit_bio() ->
+> mpath_find_path(), which repeatedly selects the same active path and
+> resubmits master_bio in an unbounded loop on kblockd.
 
-We only get bios from the scsi_mpath_disk. The scsi_mpath_disk must be 
-gone by the point in which the scsi_device/scsi_mpath_head is going. And 
-we flush the requeue work when removing the scsi_mpath_disk - see 
-mpath_put_disk()
+If there are no paths when we requeue, then the bio is failed. The 
+original path should be cleared by this point.
 
 > 
+>> +		struct mpath_head *mpath_head =
+>> +				master_bio->bi_bdev->bd_disk->private_data;
+>> +		unsigned long flags;
 >> +
->>   void scsi_mpath_dev_clear_path(struct scsi_mpath_device *scsi_mpath_dev)
->>   {
->>          struct mpath_device *mpath_device = &scsi_mpath_dev->mpath_device;
+>> +		spin_lock_irqsave(&mpath_head->requeue_lock, flags);
+>> +		bio_list_add(&mpath_head->requeue_list, master_bio);
+>> +		spin_unlock_irqrestore(&mpath_head->requeue_lock, flags);
+>> +		bio_put(clone);
+>> +
+>> +		mpath_schedule_requeue_work(mpath_head);
 > 
 > [Severity: Medium]
-> Can scsi_device_block() hit the same race against __scsi_remove_device() or
-> scsi_mpath_dev_alloc() when calling scsi_mpath_dev_clear_path()?
-
-Yes, I have commented on this previously.
-
+> Can releasing mpath_head->requeue_lock before bio_put(clone) and
+> mpath_schedule_requeue_work(mpath_head) cause a use-after-free on
+> scsi_mpath_head->bio_pool and mpath_head?
 > 
-> drivers/scsi/scsi_lib.c:scsi_device_block() {
->      ...
-> 	mutex_unlock(&sdev->state_mutex);
-> 	if ((err == 0) && sdev->scsi_mpath_dev)
-> 		scsi_mpath_dev_clear_path(sdev->scsi_mpath_dev);
->      ...
-> }
+> Because mpath_bdev_submit_bio() calls submit_bio_noacct(clone) while
+> current->bio_list is active, mpath_bdev_submit_bio() drops
+> mpath_head->srcu before __submit_bio_noacct() submits clone to the
+> underlying queue.  If clone fails during queue entry (such as on a dying
+> queue) or completes asynchronously after request teardown,
+> scsi_mpath_clone_end_io() runs without mpath_head->srcu or the underlying
+> q_usage_counter held.  Once requeue_lock is dropped, an already-running
+> mpath_requeue_work() on another CPU can dequeue and complete master_bio
+>   while the last device reference is being dropped:
 > 
-> Once scsi_device_block() drops sdev->state_mutex, __scsi_remove_device() can
-> transition sdev from SDEV_BLOCK directly to SDEV_DEL and run
-> scsi_mpath_remove_device(), freeing scsi_mpath_head and clearing
-> scsi_mpath_dev->scsi_mpath_head before scsi_mpath_dev_clear_path()
-> dereferences it in mpath_synchronize().
+> CPU0                                  CPU1
+> scsi_mpath_clone_end_io()
+>    spin_lock_irqsave(&requeue_lock)
+>    bio_list_add(&requeue_list,
+>                 master_bio)
+>    spin_unlock_irqrestore(&requeue_lock)
+>                                        mpath_requeue_work()
+>                                          bio_list_get(&requeue_list)
+>                                          submit_bio_noacct(master_bio)
+>                                            ...
+>                                              bio_io_error(master_bio)
+>                                        ...
+>                                        scsi_mpath_head_release()
+
+bios are only submitted by the scsi_path_disk. The scsi_mpath_head can 
+only be released after the scsi_path_disk is gone. When scsi_path_disk 
+goes away, then we flush the rework queue and the queue for the disk 
+must be flushed, so the bio below has to have been put at this point.
+
+>                                          bioset_exit(&bio_pool)
+>                                          kfree(scsi_mpath_head)
+>    bio_put(clone)  <-- use-after-free
+>    mpath_schedule_requeue_work(
+>      mpath_head)   <-- use-after-free
+> 
+> Calling bio_put(clone) before acquiring mpath_head->requeue_lock and
+> calling mpath_schedule_requeue_work(mpath_head) while holding
+> mpath_head->requeue_lock avoids this race.
 > 
 
