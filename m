@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796542229;
-	b=0FUm+Tjj1f02coC3qncTHXFMX9gmPm7hbuvRhy4X752+/lqtphgKOYLHVlTT5rBtJHhG
-	 MIt0ej5bv1W28BPg21iWSsSw3ys/j1JzqfSrxOU0voqMgREq5ciliTMKpkdQvJ1cOCvMo
-	 mMcDPTIiv4b4Bj4UVFtG5+wOtd0iHlDBHLc/co2jefo9JDjvVd/zGD8hUBaXoJfgq769B
-	 Wr6M5+L0IYyWh5K6DnjpnJuY8MIPKfS1WQc56GBliJnG4BwVViffeFFqzKr5D7ZQA4cC0
-	 sdLU5yM4AQ2VlK8CmCRAYRHRZPS+M8DCKEf9sDzNR8qAdgK/oYiN8GVOgkB6+ik2bFA==
+	t=1796543500;
+	b=ht+EwfgEP5UVzcTzDf54KGS8Qy9iaVKDoIDs9Vkwm1Rk+8QR+uH0gILoT+3idKCFlLpj
+	 jgndLgtt08Nk3iZcDeDxT6pN/zSslcsF0t2Icb84bg3MfirpI3AQzRxPUJqpY1dNZZ04b
+	 EKINKHuyB9K7q4/Q55X1h/r0rBWy2/eWkihZdz2hwjPDwUFatiy0thce3AJWES+6fvpb4
+	 nr34HalR3pxHt0ZIvtBKh/jKnPlpKqk5e8syqTDxwRWZsnNZIJx4VzwD9r2zXvYksKBjI
+	 a9PHyJbbm+EAiVwyPHgZDAbUid7zdKb3yr4oVVHaMNRQLqOT4pI1e2ENzdpGp3tF0kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796542229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796543500;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HYygS4zsXTapSJf6TRyIZzajVO4o8lY3MXkSfTWEozc=;
-	b=d20tmIwKVw19d6h0LavBGtqYVrpgmoP7sKkAM3w876Td/pRi2NQ6MMKJtKsuDqbwUv30
-	 du2jjN69bfXAMkB3b9YuH0sgjRJQgrTcIvWNWDMWS3+vDPYIPs9pR5uTv104qJ+/McI/M
-	 PLvolwk5jk9H+c+pON/ErscHcRWAaPADHVdsaF0FMZtsF72kf13RpClbajWykamuk80El
-	 lAVjeKnJc2YsqQT5W188Gka74TdXQFaP9D9pT/vHUm3KAxjyk6gEDdHu+WsReu9Yn9/o1
-	 mb7ZYk47/DJxlsFeOjI7zYVcSwPH99CrFkaykE05po0c6YyPAZhzNWoqopMzmMwDQTw==
+	bh=ZIBTtumM9ZgBFCaElRWGY9uevbEjeam4vLXcJ6Ph4sU=;
+	b=jeG86A7Mz0sqzeDVLus8C1xTzmdTbmDQx+uizTaAXQRHo5ltMLxN7J/RAwSWHieDPrxF
+	 xgLHcqdYUmRLZPVRjCJlSrk6o2OS8gYEi0A3s1cmVoI61OssxKScb4E2bKW28Ja7S2UWd
+	 4pPrKZs/LvUkKCHzd0G9cqYxWrcAdfPBGgGjpl6eX8BxoSr4H7C9merx5l8hTvc3NeYFp
+	 CjnJtVjQFA4o8zPKoD9gPsxwlbWztVr4mJWvMVWfcYarFze8gEn6OLq6dM2gTG4MHsCIz
+	 TuJPFYr2rQens0OeXXRS06ipo2p0RNueDcVvOwy0ga+APVnsy15YnANM842LR1GqbRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VAxOs22O;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FJqY6Q1v;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FF4606A322;
-	Sun,  6 Dec 2026 07:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FF4606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4436606A31F;
+	Sun,  6 Dec 2026 07:51:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4436606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VAxOs22O
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FJqY6Q1v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HY
-	ygS4zsXTapSJf6TRyIZzajVO4o8lY3MXkSfTWEozc=; b=VAxOs22OjYpkjhpwzV
-	A6Wxvtw//9aA8FMQJK0uBA002RtYbHGqp5R8OSe1yzMhj+pwk7ovwx1TRk5DIn0n
-	ee9+1F4k4oeRH9xd/k8QPqHvMGUeXieQZccPoHiSS/P2YxcR6sMIj936xW6GHt2a
-	1HFqAHChlPTtLVrU1jnraNuSc=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ZI
+	BTtumM9ZgBFCaElRWGY9uevbEjeam4vLXcJ6Ph4sU=; b=FJqY6Q1vuxKKmBM9HH
+	lMSi4fNMcFHorwihvdHjTYAroa0y+Wdg4rl1od7bMuvqqIHuoHMxpupBotjCTjJu
+	EWdwlilaPNAh/GR9CHxpVJMOC45xZpZTWYh3VuONmQjHPjPO1+Fdrj85zIWop/ez
+	3sUJwitqefjN9O5mnk1vesmy0=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wBXzqH5DhVrhxbNMQ--.39669S2;
-	Sun, 06 Dec 2026 15:30:01 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H3rvExVrRLbEMw--.30728S2;
+	Sun, 06 Dec 2026 15:51:11 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Paul Ely <paul.ely@broadcom.com>,
+To: Nilesh Javali <njavali@marvell.com>,
+	Manish Rangankar <mrangankar@marvell.com>,
+	GR-QLogic-Storage-Upstream@marvell.com,
 	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K . Petersen" <mkp@kernel.org>
 Cc: linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] scsi: lpfc: clear vmp->last_io_time after free_percpu() in lpfc_vmid_get_appid()
-Date: Sun,  6 Dec 2026 15:30:00 +0800
-Message-ID: <20261206073000.86311-1-zihengw03@163.com>
+Subject: [PATCH] scsi: qla4xxx: guard fw_ddb_index before freeing DDB on session teardown
+Date: Sun,  6 Dec 2026 15:51:10 +0800
+Message-ID: <20261206075110.91357-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -63,46 +65,82 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBXzqH5DhVrhxbNMQ--.39669S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJryDtw18AFWkJr45JFyxXwb_yoW8GrWrpw
-	48K3WUZF4kt3WSk3ZxuFs7JFn0v3yrJrWFkayxt3yruF4xZrWUWrn7A34jvFy5GFs2gr9F
-	yrsxW3srWw17JrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jk6p9UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RnhMmsVDvnUiwAA3x
+X-CM-TRANSID:_____wD3H3rvExVrRLbEMw--.30728S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGw4xurWDAr1kAF47tF1xAFb_yoW5uF1fpF
+	4qyFyYkr40yr15tw4kZw4UuFWq934Yg3yUC39xW34DCF13WF9F9a1ktrWFqa4DZrs3AF1x
+	XFnIgas8ZFsrtrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jQ5r7UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hAhcWsVE-BdwAAA3u
 
-When lpfc_vmid_uvem() or lpfc_vmid_cmd() fails in lpfc_vmid_get_appid(),
-the error path marks the slot LPFC_VMID_SLOT_FREE and calls
-free_percpu(vmp->last_io_time) without clearing vmp->last_io_time.
+qla4xxx_setup_flash_ddb_entry() initializes ddb_entry->fw_ddb_index to
+INVALID_ENTRY (0xFFFF).  If qla4xxx_sysfs_ddb_logout_sid() or
+qla4xxx_session_destroy() runs on a session that never obtained a valid
+firmware DDB index, passing fw_ddb_index == 0xFFFF to
+qla4xxx_clear_ddb_entry(), qla4xxx_free_ddb(), and
+clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map) writes out of bounds
+past both ha->fw_ddb_index_map[MAX_DDB_ENTRIES] and ha->ddb_idx_map.
 
-When the slot is later reused, if (!vmp->last_io_time) skips
-alloc_percpu_gfp() and leaves I/O paths and lpfc_reinit_vmid() writing
-to the freed per-CPU pointer, followed by a double free on a subsequent
-failure or teardown.
-
-Clear vmp->last_io_time after free_percpu(), matching
-lpfc_hbadisc.c.
+Guard qla4xxx_clear_ddb_entry(), qla4xxx_free_ddb(), and clear_bit() on
+ddb_entry->fw_ddb_index < MAX_DDB_ENTRIES in both teardown paths.
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: 33c79741deaf ("scsi: lpfc: vmid: Introduce VMID in I/O path")
+Fixes: 99c6a33b47c8 ("[SCSI] qla4xxx: Allow removal of failed session using logout.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/scsi/lpfc/lpfc_vmid.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/scsi/qla4xxx/ql4_os.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/scsi/lpfc/lpfc_vmid.c b/drivers/scsi/lpfc/lpfc_vmid.c
-index 14dbfe954..a13e5a07e 100644
---- a/drivers/scsi/lpfc/lpfc_vmid.c
-+++ b/drivers/scsi/lpfc/lpfc_vmid.c
-@@ -270,6 +270,7 @@ int lpfc_vmid_get_appid(struct lpfc_vport *vport, char *uuid,
- 			hash_del(&vmp->hnode);
- 			vmp->flag = LPFC_VMID_SLOT_FREE;
- 			free_percpu(vmp->last_io_time);
-+			vmp->last_io_time = NULL;
- 			write_unlock(&vport->vmid_lock);
- 			return -EIO;
- 		}
+diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
+index c9d9fc7c8..c8751ec6c 100644
+--- a/drivers/scsi/qla4xxx/ql4_os.c
++++ b/drivers/scsi/qla4xxx/ql4_os.c
+@@ -3178,12 +3178,15 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
+ 	} while ((time_after(wtime, jiffies)));
+ 
+ destroy_session:
+-	qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
+-	if (test_and_clear_bit(DDB_CONN_CLOSE_FAILURE, &ddb_entry->flags))
+-		clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
+-	spin_lock_irqsave(&ha->hardware_lock, flags);
+-	qla4xxx_free_ddb(ha, ddb_entry);
+-	spin_unlock_irqrestore(&ha->hardware_lock, flags);
++	if (ddb_entry->fw_ddb_index < MAX_DDB_ENTRIES) {
++		qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
++		if (test_and_clear_bit(DDB_CONN_CLOSE_FAILURE,
++				       &ddb_entry->flags))
++			clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
++		spin_lock_irqsave(&ha->hardware_lock, flags);
++		qla4xxx_free_ddb(ha, ddb_entry);
++		spin_unlock_irqrestore(&ha->hardware_lock, flags);
++	}
+ 
+ 	iscsi_session_teardown(cls_sess);
+ 
+@@ -7708,7 +7711,8 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
+ 	} while ((time_after(wtime, jiffies)));
+ 
+ ddb_logout_clr_sess:
+-	qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
++	if (ddb_entry->fw_ddb_index < MAX_DDB_ENTRIES)
++		qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
+ 	/*
+ 	 * we have decremented the reference count of the driver
+ 	 * when we setup the session to have the driver unload
+@@ -7719,8 +7723,10 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
+ 	iscsi_destroy_endpoint(ddb_entry->conn->ep);
+ 
+ 	spin_lock_irqsave(&ha->hardware_lock, flags);
+-	qla4xxx_free_ddb(ha, ddb_entry);
+-	clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
++	if (ddb_entry->fw_ddb_index < MAX_DDB_ENTRIES) {
++		qla4xxx_free_ddb(ha, ddb_entry);
++		clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
++	}
+ 	spin_unlock_irqrestore(&ha->hardware_lock, flags);
+ 
+ 	iscsi_session_teardown(ddb_entry->sess);
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
