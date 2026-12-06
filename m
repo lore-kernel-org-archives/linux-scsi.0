@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576111;
-	b=jRZ2PL8AUZAxSJTTos+jy7UMrcgjml0s2yJ/mxrBmKNCUNtX3U7b/KqeEym3IlSmdo/q
-	 f56V/TWU4KDvNLmk3BnlYFDMfPCr+nwdvDzz577GwZ5E6ZE4sAn62WOLGw3FPe4Q/oUZB
-	 K0JttGM9d0UhxQg5AmvktmfIgEm5wAwn3VqG5opK9ZjAmU+DQU+B+YAoc2hOfgBnN+gET
-	 4EXrE1TkEHLHvbjsnsxlqexckjB5L/CwJn04ed48IQJ7/Fi0PsA76opYmAozNpZUF2dnk
-	 MeqWNTscTKUkSIl2koxIO0M5hI6NXpRL9P1Vasg64qcFUBWXk/1mOnBZk/3M+xMMNGQ==
+	t=1796577645;
+	b=oF7CVHnZDh78m0lX1VxeUw+S4Gdr+VgsicF7BW4VsOKRwRTHsWe6eb92HRIVeCyweQXu
+	 mr9cDq7ra3eDxSQTBwwKMaZbKkti9Jfac31ORXbtJDoHbgTSYzrISYPwLIGm/Yv6ZhMr8
+	 fYoKU215/8XbuFW914wqz+QbbuO/9vwZQ5iPPIRsUdWJlQEACk3eqauhJKK9/eDyRW7V0
+	 ViJkqkS7JqK3H+ndKNmeTsf29PqbGC+lCVyQbeXVnrUS+gKLPpbsxJ+W46Wj8uaRunvqN
+	 VnOxykPuNNN5pVplN/2HWT+ECgMN0omuRSE66IPzaXYi/ADyACyYvYrvqk61xZEWrLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576111;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sjAYh7iv6VfRPEpHGAUG757oKWqbdW0xOV8mO7OgOAY=;
-	b=szhPx5iBhJuysyHpBbVggnsGqMzEyFFHT88gb4AF2930rfJctPNdj1oBM/xfftIcOj2e
-	 4QWCT5dcEFA9DXzIOVjkSPhQomliQxUxhiwzSxnwrXxOHMV4VDrFvouTKRmxIql3PRGOH
-	 czNCgmnuRQlcueJ2MvUCnCV8D7sHxK3vPguzHlTO2RgGkhDBCWIiSs8xMNbniT0xYK2LR
-	 fq9SfQWTQuvsUtxKr7YUhndk4dxb2XMYhmbto+xgldOpRwy9HyVJnLjOtbQgvcf+nM+pR
-	 1JKTBefw6AxkvILc2Qda6ZhCdcMCXBArxcHSAK4408T4Ii8QsDomdvHZ5X5lC/mm9FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=ROYXeeGF/sLWnbiFccXivsibL6i2Q//tPKLl8z8vQZQ=;
+	b=FoMFem0QKYmeYjLJ5C1PSJszpRGsUUVb7xoUycEGbcOGmUOMGBxakSEe0j6v7Zv1NHyB
+	 fmHQj9A3Fx+S/cPLgGlifBncAlW72l4Z3sW04vdEsj2JEj5cQVzeyP1mJUZPMeV3budAh
+	 V2pbSWngtMgUBoZZveJz9+/gup1Er35DAE2z5HG3IBFTe8SYwoo2fKZD+uwYyESXT9MAC
+	 H6i4ClIcijdolQZy4LGRaayEq9dnDBO6x1iWpI0NEG/OHsUOVs6TffhOEAQ27WItLlMQZ
+	 58ZQuv9Arn98D/jQDK5BasVrPDmywpR9HtM7n/z6EWtWirVUsNP1kMRtCwwaoaH20Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJChHDht;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Io7Tko7y;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE6D606A31F;
-	Sun,  6 Dec 2026 16:55:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4258D606A32F
+	for <linux-scsi@vger.kernel.org>; Sun,  6 Dec 2026 17:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4258D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJChHDht
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230E71F0093B;
-	Sun,  6 Dec 2026 16:55:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796576111;
-	bh=sjAYh7iv6VfRPEpHGAUG757oKWqbdW0xOV8mO7OgOAY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MJChHDht1TJXrR/FNxxcZQUO4YTgl/Sv8ReBDpRCrHG5+LZdAHGciqbWSonA8BBWQ
-	 lnHhL8V1uUzeQDroS1OBHZ5080Va+EjGKhn24Oly7po5b1N4Tg/s9J9lsF6TQrWGvQ
-	 hjvpda4+Kh56Lom1RzW5DMOoilDrc0GDfTmcJZ0obwgp9/nonfTaXTtzVwnDTsB/va
-	 hMNKt7YWCJBeQOpuwDeqB1g+yioPKqZcQl2IkqjIClIPbQ3x8HpsNperc6Wd7WZOEW
-	 e1sMTGLrku7CAkjrnHHBQIa99JzgpW/WODOoXOs0hYWH8UYvqAxfSJ3ZYbclp9C0DB
-	 acgqlbpz6n/bg==
-Message-ID: <sashiko-outbox-252573@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 scsi-fixes 1/3] scsi: target: iscsi: Don't drop live
- command refs on SNACK Reject
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261206163240.88044-2-bugs@stellman-greene.com>
-References: <20261206163240.88044-1-bugs@stellman-greene.com>
- <20261206163240.88044-2-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 16:55:10 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Io7Tko7y
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so5249367c88.0
+        for <linux-scsi@vger.kernel.org>; Sun, 06 Dec 2026 09:20:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796577644; x=1797182444; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ROYXeeGF/sLWnbiFccXivsibL6i2Q//tPKLl8z8vQZQ=;
+        b=Io7Tko7y5XmtvXC4GKnT3YZQHBBqBswckCcXLr0LNwFZK4PjbzmEtW1opSwXRy/fLa
+         M5RLiAFSJkxsYdc1PI/czlA4WbknOvw76Mhsu8tyDo9gUWB1yda2mfTvrDQ9fiiciDkp
+         kVtCvVXRHXh2R3MWIeG48VX7QTcmcWxACy61ET+0Sn1n9kRzglRxB8X0Gc4g/Qy8cs0f
+         oKRk/2y/mfUwFqeQt5+sDqvP3aCV/UvbNTBdBdxBb2Knta1afa40pG7+pQTZHO94/72h
+         hOOWLX5A6dIFMzPgUzV6ADgBZhrGG2MujK8ob9RWRBzmpRh0LXR21gNeFffxm4EGIY3A
+         i4HA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796577644; x=1797182444;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ROYXeeGF/sLWnbiFccXivsibL6i2Q//tPKLl8z8vQZQ=;
+        b=g4jyT4tRbxRM9kJq/dXN5AG9SUD+O+4AA3+VjiFPLGDCjX4X8fVD7VjoB7u1QHPiry
+         wnEeglgmO5IuNzJaOq/32T79pWy8caU6TyyqMdfsYkBq/0zmnGeh+vAq1VYY6ZsN19EP
+         qYkMCgumS4tuwmerrXEObxcFrVlcOXmGPcdvAoNJOQCsbB3YrPZjyHSsFgwO205uDXM9
+         0MAabIP7qfOjDuIvcmEiUaAELtavS2by+6Js15rj9XcrP1NAvwB/GeuvPKIsGtwMB2Er
+         cN0/ZNU5G1hjAwB2ssrkGfD3C4JgJ/8bfhM2apwmeyrUxcUzWSnGwA0mQRFANIhMefJy
+         9FeA==
+X-Gm-Message-State: APuU4Z8qloTtMYMoHKDCNuiCh67fw6zXAOdjpwYbxVJUAvhrgzv+S4l6
+	DSB0Pqp+hfvFcP3DUosLSjrbQQxESAPan+eNwQI3gbOjUtBK4y88/ickA7H6EQeZnJso2ZND+Iv
+	D0NoYuM84Qw==
+X-Received: from dlev17-n2.prod.google.com ([2002:a05:701b:4651:20b0:1b2:4da6:71c1])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b14a:20b0:199:4f68:7710
+ with SMTP id a92af1059eb24-1b5d7064481mr7655319c88.2.1796577644080; Sun, 06
+ Dec 2026 09:20:44 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:20:40 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,124 +74,74 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261206172040.3906027-1-irogers@google.com>
+Subject: [PATCH] scsi: esas2r: Set .owner = THIS_MODULE in esas2r_proc_fops
+From: Ian Rogers <irogers@google.com>
+To: Bradley Grove <linuxdrivers@attotech.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] iscsi-target: iscsit_add_reject() on SNACK errors can deadlock
-  iscsi_trx
-- [Low] scsi: target: iscsi: inaccurate commit message on SNACK Reject
-  ref drop
---
+esas2r_info() registers a character device via register_chrdev() with
+esas2r_proc_fops, and esas2r_exit() unregisters it on module unload.
+__register_chrdev() sets cdev->owner = fops->owner, and chrdev_open()
+relies on cdev->owner and fops->owner to prevent the module from being
+unloaded while the character device is open.
 
-commit 0bcee3f4f55f116cc79323f3abece8235d727f40
-Author: Andrew Stellman <astellman@stellman-greene.com>
+Because esas2r_proc_fops omits .owner, both cdev->owner and fops->owner
+are NULL, allowing rmmod esas2r (CONFIG_SCSI_ESAS2R=m) to unload the
+module while userspace still holds an open descriptor to the character
+device. Any subsequent ioctl() on that descriptor then jumps into
+unmapped module text.
 
-scsi: target: iscsi: Don't drop live command refs on SNACK Reject
+Set .owner = THIS_MODULE in esas2r_proc_fops so chrdev_open() pins
+esas2r.ko while the character device is open.
 
-This commit switches the error paths in iscsit_handle_r2t_snack() and
-iscsit_handle_recovery_datain() from iscsit_reject_cmd() to
-iscsit_add_reject() so Reject PDUs are queued on a separate command
-instead of reusing the live SCSI command.
+Fixes: 26780d9e12ed ("[SCSI] esas2r: ATTO Technology ExpressSAS 6G SAS/SATA RAID Adapter Driver")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Context:
+  Following the Linux Plumbers Conference discussion [1], the __must_init
+  attribute (wrapping Clang's require_explicit_initialization) has been
+  queued in driver-core-next for v7.5-rc1 (commit b8a53320a885 ("Compiler
+  Attributes: Add __must_init macro"), alongside its initial user on
+  struct kobj_type::release). This bug was found while auditing .owner
+  fields across kernel registration structures and miscdevice/chrdev
+  file_operations ahead of follow-up __must_init work after v7.5-rc1.
 
-> Out-of-range Data or R2T SNACKs make iscsit_handle_recovery_datain()
-> and iscsit_handle_r2t_snack() reject a live SCSI command, dropping its
-> reference during connection teardown. Queue the Reject on a separate
-> command and close the connection as before.
+  [1] https://lpc.events/event/20/contributions/2392/
 
-[Severity: Low]
-Is this description accurate about when the command reference is dropped?
+Notes:
+  An AI coding assistant helped scan call sites, verify Kconfig tristate
+  eligibility and Fixes commits, and draft the changelog. Build-tested
+  as a module with LLVM=1 (x86_64 allmodconfig) and checked with
+  scripts/checkpatch.pl --strict; not runtime-tested on hardware.
 
-iscsit_reject_cmd() calls iscsit_add_reject_from_cmd(), which drops the
-se_cmd reference via target_put_sess_cmd() immediately during SNACK
-handling while cmd stays on conn->conn_cmd_list.
+ drivers/scsi/esas2r/esas2r_main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Connection teardown in iscsit_release_commands_from_conn() then calls
-iscsit_free_cmd() on the same command, causing a refcount underflow or
-use-after-free that is not mentioned in the permanent commit log.
+diff --git a/drivers/scsi/esas2r/esas2r_main.c b/drivers/scsi/esas2r/esas2r_main.c
+index ada278c24c51..fa9c2d855a23 100644
+--- a/drivers/scsi/esas2r/esas2r_main.c
++++ b/drivers/scsi/esas2r/esas2r_main.c
+@@ -608,6 +608,7 @@ static int __init esas2r_init(void)
+ 
+ /* Handle ioctl calls to "/proc/scsi/esas2r/ATTOnode" */
+ static const struct file_operations esas2r_proc_fops = {
++	.owner		= THIS_MODULE,
+ 	.compat_ioctl	= compat_ptr_ioctl,
+ 	.unlocked_ioctl = esas2r_proc_ioctl,
+ };
 
-The patch also converts the iscsit_allocate_datain_req() failure path
-(ISCSI_REASON_BOOKMARK_NO_RESOURCES) in iscsit_handle_recovery_datain(),
-not just out-of-range SNACKs.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
+prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
+prerequisite-patch-id: 26f9350dcd783c8ffcac88f7e3e2f1d028a199a5
+prerequisite-patch-id: 982ad0108955f86a3cdc1e2cfe8e15dd9574f8b1
+-- 
+2.56.1.915.g69d5ec7298-goog
 
-> diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
-csi/iscsi_target_erl1.c
-> index 44b851e4a602d..20eef05400e69 100644
-> --- a/drivers/target/iscsi/iscsi_target_erl1.c
-> +++ b/drivers/target/iscsi/iscsi_target_erl1.c
-> @@ -129,7 +129,8 @@ static int iscsit_handle_r2t_snack(
->  			" protocol error.\n", cmd->init_task_tag, begrun,
->  			(begrun + runlength), cmd->acked_data_sn);
-> =20
-> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
-> +		return iscsit_add_reject(cmd->conn,
-> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
->  	}
-> =20
->  	if (runlength) {
-> @@ -138,7 +139,7 @@ static int iscsit_handle_r2t_snack(
->  			" with BegRun: 0x%08x, RunLength: 0x%08x, exceeds"
->  			" current R2TSN: 0x%08x, protocol error.\n",
->  			cmd->init_task_tag, begrun, runlength, cmd->r2t_sn);
-> -			return iscsit_reject_cmd(cmd,
-> +			return iscsit_add_reject(cmd->conn,
->  					ISCSI_REASON_BOOKMARK_INVALID, buf);
->  		}
->  		last_r2tsn =3D (begrun + runlength);
-> @@ -398,7 +399,8 @@ static int iscsit_handle_recovery_datain(
->  			" protocol error.\n", cmd->init_task_tag, begrun,
->  			(begrun + runlength), cmd->acked_data_sn);
-> =20
-> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
-> +		return iscsit_add_reject(conn,
-> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
->  	}
-> =20
->  	/*
-> @@ -409,14 +411,14 @@ static int iscsit_handle_recovery_datain(
->  		pr_err("Initiator requesting BegRun: 0x%08x, RunLength"
->  			": 0x%08x greater than maximum DataSN: 0x%08x.\n",
->  				begrun, runlength, (cmd->data_sn - 1));
-> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_BOOKMARK_INVALID,
-> -					 buf);
-> +		return iscsit_add_reject(conn,
-> +				ISCSI_REASON_BOOKMARK_INVALID, buf);
->  	}
-> =20
->  	dr =3D iscsit_allocate_datain_req();
->  	if (!dr)
-> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_BOOKMARK_NO_RESOURCES,
-> -					 buf);
-> +		return iscsit_add_reject(conn,
-> +				ISCSI_REASON_BOOKMARK_NO_RESOURCES, buf);
-> =20
->  	dr->data_sn =3D dr->begrun =3D begrun;
->  	dr->runlength =3D runlength;
-
-[Severity: High]
-Can switching these five SNACK error paths from iscsit_reject_cmd() to
-iscsit_add_reject() deadlock iscsi_trx when se_sess->sess_tag_pool is
-exhausted?
-
-Unlike iscsit_reject_cmd(), iscsit_add_reject() calls
-iscsit_allocate_cmd(conn, TASK_INTERRUPTIBLE) -> iscsit_wait_for_tag(),
-which sleeps in schedule() until a tag is freed or a signal arrives, even
-though iscsit_add_reject() always returns -1 to close the connection.
-
-With ErrorRecoveryLevel >=3D 1, a remote initiator can exhaust all session
-tags even at default_cmdsn_depth=3D1 by holding ExpStatSN fixed, sending
-one completed SCSI command plus enough immediate NOP-OUTs to hold every
-tag in ISTATE_SENT_STATUS, then sending a bad Data or R2T SNACK.
-
-Once iscsi_trx blocks in iscsit_wait_for_tag(), tags cannot be freed
-because iscsit_ack_from_expstatsn() runs on iscsi_trx.  Keepalive fails
-too: iscsit_add_nopin() fails its TASK_RUNNING allocation without arming
-nopin_response_timer or re-arming nopin_timer, and FIN/RST is ignored.
-
-The connection and session then stay wedged until manual teardown or
-reinstatement.  Passing TASK_RUNNING to iscsit_allocate_cmd() in
-iscsit_add_reject(), or returning -1 directly on these SNACK error paths,
-would avoid the deadlock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206163240.8804=
-4-1-bugs@stellman-greene.com?part=3D1
