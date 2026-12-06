@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523216;
-	b=av1LD2sseQjAJhKz8zMSI2AuO0GbBwttt4KyWh3DcIbS/8PMikSBbD3T0WTqLazov1rE
-	 kVnvyvn0jM2AbZYtQ7klQEsOle5Le8TVE8+BbO8UAcyTI4m5qGDPrbysA4O8k37f6/7Ce
-	 DBhsHcgiK3OOxhMpwignCN6W8IcdJbmMoMIyFlu9jnTBUzrd9EBQpymOjg8w5EDO2zbmu
-	 rPgkwxGTlOj3FvCDvWO3bDbd+F9LGnCaNmu+OdCMr1sjktZSBRn2aztOO1zG09C5BzXsN
-	 DE8Ba8b0qxHaB44bR2vb1SOvHYBMDKt6uTXHGTuCBp+ZESTzi+MK8kUCkBCS95voKjw==
+	t=1796524224;
+	b=WDWti/8VYa1N71ML0uio2my8B+D1e8z4pE1m2PH2h9ZkwU0ZJNhn5cBTE2txm56Ho/xM
+	 uLs+dWg0WyncKTbzZw8kDBN9CplE/qBz7YT8wOKNSxwQDTFYRy0Wa5bJBgAWJo+pD2jAm
+	 t6r9v22IyFvPdr+2WB73gZwXFtbatalQiTifJhUAwlIp5S+0RW36oE0dHtO1dhVVsXngy
+	 rVuZtqwN1dgAAjMfusMka67Bl3g03r1zGgkNPKGMc8lJp6si+TpQ9x5uwguwFJj0sjlMo
+	 PMPMhn9+A2+gBhYe1zF0brD0REyoTGzd0vET5zxKZQDP4HFFjPgZy6245SUyWdyuC+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524224;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=03LqtU1bTogQgtMN0E2Uh0PeutKsevpNEsZdAlxjiAY=;
-	b=u0wTH+Xe4GTT8NwqgaJfym8B7E4s9q+YmGkJm79pUNLhPoif2Z2kkMdOVHxZMo3GpvW5
-	 fULoiUvtQZ+eDU1UNmr77uAr4a0Sh3OD0wVfZpfd85zuMmRGC4suw5oD0tpkRKt9xpQmI
-	 4LkAv4ZIjJX67ggaPS7ceBL5HTLqSNQsuInYw71MmwQtvMit6M3pBIpM9x4C9HvHKHQX4
-	 QVHCEmLiIr28HoSAMviT+wEfcTMEestHcwyRFp8zfldn9hp5jZ49Eb5d3jm060TNImzZS
-	 mtZKPkH6FTgEjqFCcucInMszqpVEKF5oRQbp6Ptk2kax3XwxUFYEgScWWpWeFXjR4WQ==
+	bh=BbBI8q1PzHWqJxXeW7crnu7MOFZmYObgJmzDn7pBzHU=;
+	b=IAJN4BHpGrE1eGWgLPa7kYdIQ+w1SIoQTf1WLZssSdmEIKRjkIljhZ3YezGYJj3amsGJ
+	 zTdFrP2oAGem6uIzkJU7yn1/S/UJ1lXgYQ3VGKuGn0Ts6qgqeiNlpsvchTeo2m3nL267S
+	 GnJTDKeKTWkvV0mqRFA4vX5zzJF3m8KSk4PO3GXIjwrxV2CLG8H3c3aMV7Ap7O+Q93J6L
+	 X7qTTZX7uDDYrBhYhKkX3+ZRDNvZe7JyrZ/RqqU/8QnWLBY1G9hzNpsn4B/ubQbzUtWfC
+	 nZawvOeFz16z/yJl/chz2BgQeUNcGucsw88jgQUsIT1k5RwPK8A9ymj4CzK9gpeu3gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkZp8v63;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJdTKZEW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C96606A31F;
-	Sun,  6 Dec 2026 02:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A568A606A332;
+	Sun,  6 Dec 2026 02:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkZp8v63
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE1F1F0092B;
-	Sun,  6 Dec 2026 02:13:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJdTKZEW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40CA01F0093B;
+	Sun,  6 Dec 2026 02:30:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796523216;
-	bh=03LqtU1bTogQgtMN0E2Uh0PeutKsevpNEsZdAlxjiAY=;
+	s=k20260515; t=1796524224;
+	bh=BbBI8q1PzHWqJxXeW7crnu7MOFZmYObgJmzDn7pBzHU=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=SkZp8v63UXUFxBi1eRnKe/u6TRLygdbVaHjY9bGQwtjVkVLNE5Fkg9VUZ07GRmQ+9
-	 N6PiY242zcjifB01CYuO70Wd58MbI5qI4e06O1t9YDAsSnYYaB0dENogOKNG+He9Br
-	 WbuzqzJyie6zaj7MRaLIjbeRuERoJuRWYjEcn8UZdbn0LkizVf6qxOw2LFlZjbcbg4
-	 OHJ1Nb1JhsUL5TeD8Nwh7/PCY2nYksfYnu/2BU9kNNQOv7UnhMBlnN0CNBPkHJIpNg
-	 cnIFedRFv4Is2urZ7UJ1Q613MQRUiUK37w6Oe9G3eCFYifFnJ0sy7jp7ev8BXvoETL
-	 aFnYFj0kLsohg==
+	b=LJdTKZEWl97BctUG7ziqdpGl4j2xJy6fa+7ObWWrIekuh5OPRMuGgRwwOlW7H6QNC
+	 zxGcb4Fe8rI7yTime6Z9VoQD4aYS2qJdNBno7scLYQI9cI5XFHDtomdauP140k+vf+
+	 WwPlrae9D9ZIWnoTCp0r4ligfHBPSENwIgb/s36xB4GBJ+QHpDfZngcsB42wyycujR
+	 kZwCdiD0cO03iQPqfNFZhdH2r0e8Sy3JnT8nbvbGjmhv3ScLQlE7J9Awv2cooDczhL
+	 Ya9nK3Wh8sATNQJPtDmZ68BtEaUdR7wtQJodhflZoGZnHbMMQ4dOTRVR45J/MgvP65
+	 emAFaGwqqzvVQ==
 To: Andrew Stellman <bugs@stellman-greene.com>
 Cc: "Martin K. Petersen" <mkp@kernel.org>,  Mike Christie
  <michael.christie@oracle.com>,  target-devel@vger.kernel.org,
   linux-scsi@vger.kernel.org
-Subject: Re: [PATCH v2 scsi-fixes] scsi: target: iscsi: Fix the Discovery
- session opcode check
+Subject: Re: [PATCH] scsi: target: iscsi: Free dropped Text commands on
+ DataDigest errors
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261129001752.78860-1-bugs@stellman-greene.com>
-Message-ID: <yq14icrdum5.fsf@mail.kernel.org>
-References: <20261128191735.30260-1-bugs@stellman-greene.com>
-	<20261129001752.78860-1-bugs@stellman-greene.com>
-Date: Sat, 05 Dec 2026 21:13:34 -0500
+In-Reply-To: <20261129135303.80812-1-bugs@stellman-greene.com>
+Message-ID: <yq1se0bcf9p.fsf@mail.kernel.org>
+References: <20261129135303.80812-1-bugs@stellman-greene.com>
+Date: Sat, 05 Dec 2026 21:30:23 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -65,11 +64,13 @@ Content-Type: text/plain
 
 Andrew,
 
-> RFC 7143 section 4.3 limits a Discovery session to Text and Logout
-> requests. The TCP and cxgbit receive loops check this with bit tests,
-> which pass any opcode with bit 0x04 set, so a Data-Out PDU (0x05) sent
-> in a Discovery session passes the check and reaches the Data-Out
-> handler.
+> At ErrorRecoveryLevel 1 and above, iscsit_handle_text_cmd() and
+> cxgbit_handle_text_cmd() silently drop a Text Request whose DataDigest
+> doesn't match. When the request starts a new exchange (TTT
+> 0xffffffff), the receive path has already allocated a command and a
+> session tag for it, but the drop path returns without linking the
+> command to the connection or freeing it, so each such request leaks
+> the command and its tag.
 
 Applied to 7.5/scsi-staging, thanks!
 
