@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521997;
-	b=A/Jr9t1DMnWsO4/xCM8hV7zwdjf8JYBIQmz19w1xdRDs/eb3d46aGDB0UhcS3b8WKrXF
-	 mbuFIA61gnVDDe6BFpR153MofIB+MCPW1SvnmMaU8ADfa3WcJuf7YMoPBOIFOnWuclxK5
-	 FCGGflE9Y1fwypvMs4E3nC+UBX4FcxuFVFmEehSJmQ7/35Ne8m/tn4UkWGyzu0Yltt20z
-	 cYS8DruW2aTTceagaAqzHi3gV/H78aNTzxy092DCtDlJxQlUI9X38gX4T5ahm0y/G5KsH
-	 hST5UQaofqiCyGxbNH48Ox3nRMG58ojUQyxw2gG61FRi/dIvn4YNVJaNB/GwmIAio2A==
+	t=1796522627;
+	b=EUAqxmDkvRyf7UIYDyNMh85u7F/8JRI7QfaXR8O92o58Sz6NKxbhncTMCg/Xiw/nV9kK
+	 dKGqC70p/e08tsaKJZQqzC/ybuQ8DGzPIUXCl47mdwcrqTCJjWvj4t5FPr6O2vQulQGuI
+	 F84OQyPLYx6ORfGcdGTGQSphiRm466/doVSl9AcvdLDAgVlhL1vGKe+KMtNngoP3VpiV3
+	 M0yfdaz+mEe5Tc3NGnatgFmDY6xYwyjpsq+cSdN1nv7PbjW39OnbZhQ9eKI+d38AIgphi
+	 mXefLtxNvPrh+/4CFHD7Q7Aq0UYqr/4yv4ujcqxSBiNqhdyJxL4Daqa8OZSXXXMMvUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796522627;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=AeWG0y60mIV7AAMIYwkbwYPb/VENq7MfijVB769QgjU=;
-	b=xCQWeK2JLiRLlh6YJsIByOm96CaI7wGbwi3zD3Y4nUiN3HtEAoWw55wBoXwYT4aRod2g
-	 Se0GzJdQZVgubROR/tvOPaGyfEEBUJ7b5FpT6T5ry46ks/S/CM+WBxom62tQ4900zWhl8
-	 lqzvYdwmQj8vv7SljPpUgSiqKBhEkBHiaEyLbHD16tj8IhSYyiuArAUW8ZIxQ9ZUoGAIO
-	 kv0qc/z1HMA0zN4hl3CGLKCpNZxTUl7aBDAJlqDJI8OT/irY3SJz2jigfiVmKgds0BmJ7
-	 BGddqdGnbKW41A0BiO/1C2E7dwX7cJ4lquikTKhfmT3AsoiisY6gnIaAljcNe3CsiGg==
+	bh=lp7ZTwz50fRXWIcbOkmbVDLiThK+uGpOQaeAZST9WRA=;
+	b=Wvo+OVF3gfTjupeZcx/Vg2fiax/yMZeStiCkoRpYXZ1W2y4a+sWvwUir7JF6o4vSyMAC
+	 HdUKFI82IrZN9LsHA7C2c47aFhfFHEPUSEJd80MS2l75zXlvHlxzYyXZ+AbIidHjX2bdh
+	 ddt8bObp39yLE01dp7qSLIjIXzi7guKqEF6FqrofM5FEqFNJOugyODUuTbE69TU6kKkcI
+	 OzFOKqOtQmxxvgmKeDl0zLZXFtrN35GoGr9wKarByEjXSHVLREPhppClHw5N2lQu7+a8E
+	 J92Nfg1Y5eM4SvCAemkOioW1WlsX4aRpa+jM2cT+xKHnMDpkKqAQxEdu+ggSDbBR5uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hw8D9JN+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLKpTEkP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD046606A31F;
-	Sun,  6 Dec 2026 01:53:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32025606A31F;
+	Sun,  6 Dec 2026 02:03:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hw8D9JN+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD511F0093B;
-	Sun,  6 Dec 2026 01:53:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLKpTEkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8011F0092B;
+	Sun,  6 Dec 2026 02:03:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796521997;
-	bh=AeWG0y60mIV7AAMIYwkbwYPb/VENq7MfijVB769QgjU=;
+	s=k20260515; t=1796522627;
+	bh=lp7ZTwz50fRXWIcbOkmbVDLiThK+uGpOQaeAZST9WRA=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=hw8D9JN+Mj1pMJ6NU4S7U0diziOYniMh224zTXzrY8DYfwgFwvAL+9hmMLZf/tD9Y
-	 VaR5vaodM2A3F8gRZnnUfnjYMY7Z1r6xSoVRb4dlDeNrbfWciKs3hpzLZ/EhUXoXzL
-	 G0HEcNaK9ICRlWwnLttDOOE+r1YskeN7VxCl3jiDfz1gpYn9xooK3wauI3rxWZsBbI
-	 ox2yaxgfFevaBEO57fjPAOvIrNke1usR5yONRl8vpY8PdnXAJZKwEmJWSrMC0a+HWO
-	 v0fPPuTJoJsl2Wcj6Jm/9u2EbastI7G/SPThvfcLyQTyzPXRg+HSVN9n/YrRzo/CE6
-	 XY11udPQ5Af/A==
-To: Tuo Li <islituo@gmail.com>
-Cc: kashyap.desai@broadcom.com,  sumit.saxena@broadcom.com,
-  shivasharan.srikanteshwara@broadcom.com,
-  chandrakanth.patil@broadcom.com,  James.Bottomley@HansenPartnership.com,
-  mkp@kernel.org,  megaraidlinux.pdl@broadcom.com,
-  linux-scsi@vger.kernel.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] scsi: megaraid_sas: Fix NULL pointer dereference in
- megasas_complete_cmd()
+	b=fLKpTEkPeLskZ9d3ccJXWIWE3uCueryciRBloudJwkviUs59+fVDW9SXWziHUywKL
+	 azr87R82PLa1wPxHEB5mzSdelseBi9ZNwpzF7+rcttND1rut8cVC7o8ZzvSJV9Tswx
+	 jcQenlA/7Z0cQ1/3MQ0g5gf6NKJUALeDHeNxwAGG6rBg1aJDhWLfZL+Rsgj1oJ0KWS
+	 7CyayzZgXQb4hqT5Q7l3SESymwb4hSK/Jcf9pfiKHsp1wBww5/xGdcNzbxtlRZMqTc
+	 LLfAbBbUylfPjFWxjnlUPt/HTIgLk7XNq7dAkD/RxDXESTf6vzhP9Rtt+YjitslVO3
+	 6ujUzRTaPjRBQ==
+To: davemarq@linux.ibm.com
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,  Michael Ellerman
+ <mpe@ellerman.id.au>,  Nicholas Piggin <npiggin@gmail.com>,  "Christophe
+ Leroy (CS GROUP)" <chleroy@kernel.org>,  "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>,  "Martin K. Petersen"
+ <mkp@kernel.org>,  Tyrel Datwyler <tyreld@linux.ibm.com>,  Brian King
+ <brking@linux.vnet.ibm.com>,  Brian King <brking@linux.ibm.com>,
+  linux-scsi@vger.kernel.org,  linuxppc-dev@lists.ozlabs.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v21 00/13] scsi: ibmvfc: make ibmvfc support FPIN messages
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261113162524.162899-1-islituo@gmail.com>
-Message-ID: <yq1fqwbdvjw.fsf@mail.kernel.org>
-References: <20261113162524.162899-1-islituo@gmail.com>
-Date: Sat, 05 Dec 2026 20:53:16 -0500
+In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+Message-ID: <yq1a4mjdv2j.fsf@mail.kernel.org>
+References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+Date: Sat, 05 Dec 2026 21:03:45 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -64,11 +66,11 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-Tuo,
+Dave,
 
-> MFI_CMD_LD_READ and MFI_CMD_LD_WRITE commands can be submitted through the
-> management ioctl interface, where cmd->sync_cmd is set and cmd->scmd is
-> NULL.
+> This patch series adds FPIN (fabric performance impact notification)
+> support to the ibmvfc (IBM Virtual Fibre Channel) driver. This comes
+> in three flavors:
 
 Applied to 7.5/scsi-staging, thanks!
 
