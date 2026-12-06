@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481042;
-	b=ZJRRilTFAlI/BG0uI/RNYDW39CwqpGioeX5rZhgyVGRH6SECGNN228Apqy8Gu810IJl+
-	 HydeU0t+DQ2HyGQAY4MXEvgDOR+jK3QAkIgrBkk4v+V4YZT2IGCd7NcRD4LHXvuax2NHO
-	 s9Wd/HsVDrKAN8USlzz9R7AflJ46HKoOybSEtPTlwuvHB7ssohGNxrYOdNBc0rnfNWrBr
-	 sLiYjVFDSa15zwE7wtNS0ivesMk82qQRx3pbblq3IInf9abN3fLT1fykM+8zDFs+vBHNC
-	 +ffC22l0HtCc/VP7lM9G5NaNRal2aoD1kUyT5RMNUXanTkGnl5gNsgNamzCvvzPOyIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481042;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=UPdK5F9JvzHdikAPv+DDFNAz0IlhsJun93BjVBnwvds=;
-	b=1jVJvNKlmdRgN06xi0UqjI8itLxaWEV+MJ03CiOcJfx6t0tLklpFJiDCq60HCnETSK6r
-	 KUh8YEE9RIl/d/6KcoVd75Z4OUaGJEV7vDOXSUph1ki8e2dYCpRGlX0mu4o3ALWq9zJ0J
-	 LBFJbclrYN+3pVCVQw5/TkThVu/l5O9pX1PRl5T5FIoU6tfQdl57d7h6795xSGgY0ESko
-	 f5eD2ts3wgyaALnmynnhDguLe3YP2m9biG2uZ0eXPmVyJix3MUy9mP2YE/N/ba9+42fxl
-	 MOsC6CqxE1Op5/teHBHmq7NnjNFoPqT+ki2TyYznmE2Gs2rxUUKXh1mg4Eh/tESZYdg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 089A7606A322;
-	Sat,  5 Dec 2026 14:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 089A7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=UPdK5F9Jvz
-	HdikAPv+DDFNAz0IlhsJun93BjVBnwvds=; b=MpxIJmGww6sVo/s7vftTxJvJvY
-	F6IgePY3nM10RtQcsN6VDYfrCADhKnWmRkWKkXwYdYSvBrDeNCK8G1LcnYlUFz3o
-	VJr6a9V2Nkm2XlHYeFIbMYztOZaeinPlTMfLPPZCiDvW+KSoN4qHMMKS8KenEaKB
-	KIIRKdf/FeWTuy6vs=
-Received: from q.localdomain (unknown [113.200.174.40])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkA2PQDkHxRrIquTAg--.47576S2;
-	Sat, 05 Dec 2026 22:30:05 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Ram Vegesna <ram.vegesna@broadcom.com>
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH v2] scsi: elx: libefc: Initialize the virtual port list lock
-Date: Sat,  5 Dec 2026 22:29:55 +0800
-Message-Id: <20261205142955.125562-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796516431;
+	b=QRXGFI3q9g4CbuLjMUqQ0gMLj203r6+aqPsGQqT4XXIQiILfBJQRXULHwysTWYbFZq3T
+	 EutixlikoSTKZhuRSEhNcUo0332fV1cxPAicea6Btr6ImNun8FslQ0c/EOKo3z9rRTWSP
+	 8GEBBST62HWrcLnlz11+QRFWweT0TTm8maSOfkYIW0Y9VviPvypvaKJ22giV3wRSy9cLs
+	 IuPmB1RBUEjv8acTBSnbaU3KLSUdHXGH+SZvJpgJZM+UHaJmf1Ih1yh4IL4NsbG1Q/hTW
+	 +x/gUDiaAL+VDEPG7wQ1uPRrw9Fi6/2NgxPwoLU2Xh5sgA+Cn5EYeoPbOiqTLUGCriQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796516431;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=18M9oy0iRTxJZtOVbJwl7SjQWd0use5VTXm1Ne3tp9Y=;
+	b=LVRx79EXC3gV4wZV8NDtDUHOoEFhw9f29D0qxQ85xhmFBX43FJcyyhryAF/x69IfGwPQ
+	 8BXkM+vta68QFdo2vnu0XW65rUuOrogrK2oZ1gtw7/MU0ij6FSXhzY6zuiqGGLfirz/Ql
+	 7HOf1vIwkenXsqhAxsa8SrZg2E0RfZemkS0GrAH4tODkWm6sRbt0FCYy9Ds0aH29bj0BD
+	 gA/RDlRidMww8khU9mluvs4f6AJbeeOTIzCn0b7O04S2wA8RIJthVM6xecjsQuNY5oO1d
+	 Ib+98TKLNt6e8497fc7mjGsJu3zBdclmrRo08uzgKu3XLkubnqC75ljHSd4u4QlBaBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJEvBgoY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDFC606A31F
+	for <linux-scsi@vger.kernel.org>; Sun,  6 Dec 2026 00:20:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJEvBgoY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796516431;
+	b=BPe7viibuKbqy3/Ebzd4EE1Z/Z3E7z9r7ocDepmWD/EsPeDMKughX+NMm5Uzy6QBBwSt
+	 8ieRqcUxhrjjf69NdR1aPYlx0H57HU38DlC+CbuXaDG95hZburvSFtg9d21duSeHc8ENs
+	 u3WB3V07Y45RwhVF+jqC2mugN5THJ/eA0L5B+r7J2Cp7dS/AnjYZn+j0yeRO1loQlywY4
+	 KMjw3CiDABYe/+1KJ0fYAdZf1F5vUqhbfpr/RESDtKrc/hc2wEYmHlXdN1FRK5d5Cyd2h
+	 4Zz4k+ZEsgvmTS7d07tGLOCmB0vcM+70wQAPjjK96CnT72pkY4QXDdYrp/AN0EPkapg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796516431;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=18M9oy0iRTxJZtOVbJwl7SjQWd0use5VTXm1Ne3tp9Y=;
+	b=XKlNWXmDAM67PWMiIV93yTm7sbX0EYco2GEKTUurrlXixuSmPUCHZQ3RjWhl44V3KVz4
+	 yQMOTHT/wj12FkB5YzQw9wBLBIiAYOFLGdhxhzenD075q/bKR3vvp86Y1fN4gfWWyjz1F
+	 FyC5T6+NY6Ms/L/O45By4gT07iS279dkgOmg6bjVIOdunhMUGXPurWKkKO8Ch1r1anoDe
+	 zidHWD1vvW4eEHo75dESFzhc9xLwS4m7TDu3DYTfS6a2cTm3or4oO4pW8G3KtHXhDGTcl
+	 S7FgskmJxjx3XsWsJbhnBQp6JOrKhJDhNQ3XWTRWu/oqhHHY7I61DrDV+uT5dYoPF9w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8753A1F0093B;
+	Sun,  6 Dec 2026 00:20:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796516431;
+	bh=18M9oy0iRTxJZtOVbJwl7SjQWd0use5VTXm1Ne3tp9Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CJEvBgoYTNey9BlZIs+vcQaIKMIQ0tXL9FSU9L1GEUNyBhP16QeoESBZ5jFlLdQKj
+	 6nXaaRDLDqFqT1qIgv0YvAf4ABXM3xB9QvBryUR2L8bG/ZO5XihX5bzeqlwvbN90vX
+	 WG1fJjlgYp1tJJG8joK3GsaFQwavzIrjqbBwgOzxqenlnPgGQ/mPi5rFbJn/M3PiEE
+	 2QydxZwbwQ8m8SMA6NXR22hWweO+yQpXxU0G1CXlU+FHWQmjmLgmTDsmP5/q+dX25u
+	 5A/i5Wy9GdqGSTEQo2Klakwmpcw8d7Fdniwyoo7MHTvicwakjvp2JwPX6Xeah9gFC4
+	 IbTNh5ixNWxow==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DD40B5051B;
+	Sun,  6 Dec 2026 00:20:29 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Sat, 05 Dec 2026 18:20:30 -0600
+Subject: [PATCH] scsi: qla2xxx: Fix inverted nx_pcibase check in probe
+ error path
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,64 +83,76 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkA2PQDkHxRrIquTAg--.47576S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uFWxGFykZrW8Jr13JF43KFg_yoW8Ww15pF
-	4fJr1UCFZ8Jw4xCa1DJ34I9r4jvan2gFW2ka1j9345ury5AFWvvF1rtwsF9F10qFW7Aan5
-	tFyDtF1UJ3WDAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUB0b7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64
-	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
-	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
-	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
-	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
-	0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU2jXdUUUUU
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUSCWsS2c12oQADsl
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-kbug-l1307-v1-1-55b80ff0d1c6@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAE2qFGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNT3eyk0nTdHENjA3NdC4tkS/NEkzQjIwMLJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaAOJN9p9uAAAA
+X-Change-ID: 20261205-kbug-l1307-88c97a4f2208
+To: Nilesh Javali <njavali@marvell.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: GR-QLogic-Storage-Upstream@marvell.com, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ linux-scsi@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796516429; l=1535;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=PCBGbFVuN0pYdsTgpdyxOTlOuTc3jLlxGTcil8XyYWc=;
+ b=fItyedQvBcTDYfMwyJ4zOibdwwXU1jtltmeNHyBCOxmfL5qux8oxVsl98Huo3vcI/GRDjQLWR
+ Sj2pP4VtClfCXieJ60EpBW81auz5+/+ZNPOzf5L3TixfSFZtcpkxgG/
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-The virtual port helpers protect efc->vport_list with vport_lock, but
-efcport_init() initializes only the list head. The dynamically allocated
-efc object therefore contains an uninitialized spinlock. Taking it during
-virtual port teardown can trigger a spinlock debugging failure.
+From: Weidong Wang <weidongw@illinois.edu>
 
-Initialize vport_lock alongside the list before any virtual port helper
-can use it.
+The probe error path for P3P adapters calls iounmap() on ha->nx_pcibase
+only when the pointer is NULL, so the BAR0 mapping is leaked when probe
+fails after qla82xx_iospace_config() mapped it, for example when the
+doorbell ioremap() fails.
 
-Fixes: d7b71fd2195e ("scsi: elx: libefc: Emulex FC discovery library APIs and definitions")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Unmap nx_pcibase when it is set.
+
+Found by a static analysis tool.
+
+Fixes: 0a63ad12e3ef ("[SCSI] qla2xxx: Dont clear drv active on iospace config failure.")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-Changes in v2:
-- Correct the Fixes tag to the commit introducing vport_lock and its
-  initialization function. No code changes.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/scsi/qla2xxx/qla_os.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/scsi/qla2xxx/qla_os.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v1: https://lore.kernel.org/r/20261205095431.114279-1-23159100078@stu.xidian.edu.cn
-
- drivers/scsi/elx/libefc/efclib.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/scsi/elx/libefc/efclib.c b/drivers/scsi/elx/libefc/efclib.c
-index ceec0e2a0266adb3b3474e080cf0f263a744c28d..94a0022b55ea6eea9b4a8baa7fe98bae595d62da 100644
---- a/drivers/scsi/elx/libefc/efclib.c
-+++ b/drivers/scsi/elx/libefc/efclib.c
-@@ -26,6 +26,7 @@ int efcport_init(struct efc *efc)
+diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
+index 3c412c7fb6fe..0d1641bc1050 100644
+--- a/drivers/scsi/qla2xxx/qla_os.c
++++ b/drivers/scsi/qla2xxx/qla_os.c
+@@ -3774,7 +3774,7 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
  
- 	spin_lock_init(&efc->lock);
- 	INIT_LIST_HEAD(&efc->vport_list);
-+	spin_lock_init(&efc->vport_lock);
- 	efc->hold_frames = false;
- 	spin_lock_init(&efc->pend_frames_lock);
- 	INIT_LIST_HEAD(&efc->pend_frames);
--- 
-2.34.1
+ iospace_config_failed:
+ 	if (IS_P3P_TYPE(ha)) {
+-		if (!ha->nx_pcibase)
++		if (ha->nx_pcibase)
+ 			iounmap((device_reg_t *)ha->nx_pcibase);
+ 		if (!ql2xdbwr)
+ 			iounmap((device_reg_t *)ha->nxdb_wr_ptr);
+
+---
+base-commit: 0fbf78feb38a18c9eb49f67ad3d3095d11c46295
+change-id: 20261205-kbug-l1307-88c97a4f2208
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
