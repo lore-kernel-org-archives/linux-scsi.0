@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796520064;
-	b=lzsOhLO/N5Xnrts9HnhM7kZDjZwSrEZa+FeOJ4huS+JLj2r2SNShwg/QZ9sFxqiNkCgR
-	 C83VcEAPJHBO0YwVxIwVoDQ0ZD9npbFd9eml6gCXHP/E+MhXq87L/Y1Tum4dkXH5qXCne
-	 G9vnAxm2UsVbcmKUTMjjxkucoJ2EtEPn7VuJ10ig9Lr3w1trIDbhb+sZzyxzSOAaZJQ1Z
-	 sMgtDPHjNobeP+LJg63mcx/qS3BwWj2QWBfkE0RT9oS9Dr1zpu5B/WiKV2ai9+8Phez+R
-	 i5WA+7VtIgptFlqb9SL/87AbCBZPy/s3cT1hNX5232KXiINP1ABeya0yKpX+/LG3fvw==
+	t=1796521091;
+	b=Sfpwv+YuzBXhrLESj+gBUXB05syAePe+fGlgVj8Ttaiy1e7ShJdhSKMBBcSGS1ZqhZqB
+	 ICanfRVbMgFm1atLnu+Zy2jTswYFFJDETcVdKPTFP+Fr7B+4x2wonuL2v/inxsYT+O6Tr
+	 zlq+F0J9OkO/uby7GvO7CYU4HQzQJ5OYGBLFAPQy+cCotxgbPiEC6eTc7lqlOEBHAk55T
+	 QDreG75lDmFeHpV3H0HswFPF3dPQxb/cLOX4sK127eyVyXcnlb/7o9aMiigs+PdIxcd8n
+	 ks8X6Q67AYnwbCI97fpNmYZbgmkW+wMPIW5Io5TntQnGtuEkgz4zLy38LExR1zALzdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796520064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796521091;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=vQmNY68rGwqe55uDnNV1Y0dTv3lyr0OM04sG8qzMbBQ=;
-	b=G71AKoUaKwtqB3IfNxSxfxIIeODXAzQ7RZa+l/KNu7XidlJ4S/rAp9G6NfJtubWhKHLi
-	 HktAFd5DCvwj72lRuiTIxsd0KjC41ZWOVmf00vPez7f7oFfr0+uPBqW53eEYJhZovIfS2
-	 brBZsAmw4NaiR1aKSWjlsBuovoXe/E1JZRG90oSayYbud35fXb47C0UmDFCFFWN5qh53b
-	 KX3MW26Mx96u9pzi3SegJUy4ZiiKIqbUFxF7t18KItDxr0iEeKuxJNBqXGpKbKuobxX6Q
-	 bzoWXYVlsiWyQtIyOTzEjZ7EWLxLCdF4TSR6zIStmnSzymfqLXzzQ8Fy3ACDST8G+Fg==
+	bh=tqGb+GS9FQzOQLbJxX9DCZwU8mcGgzg645BQkbV3nSE=;
+	b=rY5dHDsHY7HJhMTBnjmbewRDZiWkRhW8zxALgolcarM1VtT7Qs6QZBSJOXMUIBbdAfFC
+	 I81yg9eBL0CJSRAP6JWL7ZDY4tP0Kyx/ZJiN2lLf7D9+vLCHn2RnBZXxIW4HN5IFuWTZW
+	 KuWEXQLMBWKnniulsq3RNsdCHmMjnoPVaYjuWqs/YsCFkufKD1InC2ShFdhz/vSVIVm45
+	 0L/YC30HM7seyzBhvStHy/1bFskN+ap/5ZjUVuBao2onyRsITimB3Xs6qpr0oR/ByyLe5
+	 itMePKhXI+Cuf9QCzS2Eeb+syr9VYdcBOB3D6nMpCTUGYD9M8CANsIjLoKmFbSjk8yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eq3ulQqF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NxwGkB/N";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345F2606A31F;
-	Sun,  6 Dec 2026 01:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52C5606A31F;
+	Sun,  6 Dec 2026 01:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eq3ulQqF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F6031F0092B;
-	Sun,  6 Dec 2026 01:21:03 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxwGkB/N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AF91F0092B;
+	Sun,  6 Dec 2026 01:38:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796520063;
-	bh=vQmNY68rGwqe55uDnNV1Y0dTv3lyr0OM04sG8qzMbBQ=;
+	s=k20260515; t=1796521091;
+	bh=tqGb+GS9FQzOQLbJxX9DCZwU8mcGgzg645BQkbV3nSE=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=eq3ulQqF7G8a/5AMPkGES0LY8m6FkJQac4YPpj/IcmZ2vJoR2VVNpPUjqJOhRunFy
-	 EW1ydg8l3FD2r1DktMNfKOUdsMIW7MCMkBvSjInUZOTcvJlcedYfU4FZaXXDa2HTJa
-	 Od+W5BSzHFzIVjd24chF4rnfMI12lt/xGzJn0M6/H10G5Ny9esU30P9bedbZbgrts5
-	 7qD+yLcb4UxdBpFXfhEHRPrzf5NLDwnSYfm79KwdOQdwqXCZmzB8JWxo2r4K1qO8yu
-	 +cBdqlALlLRUF9H8esqe166iSvMGklIr9xpeZme30SK0c/wMIrq/YUk1mFV/zxVOyY
-	 54MqVSRrhFS8w==
-To: Tal Zussman <tz2294@columbia.edu>
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin
- K. Petersen" <mkp@kernel.org>,  "Darrick J. Wong" <djwong@kernel.org>,
-  John Garry <john.garry@linux.dev>,  Luis Chamberlain <mcgrof@kernel.org>,
-  Jens Axboe <axboe@kernel.dk>,  Douglas Gilbert <dgilbert@interlog.com>,
-  Bart Van Assche <bvanassche@acm.org>,  linux-scsi@vger.kernel.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] scsi: scsi_debug: fix protection information for
- writes
+	b=NxwGkB/N+7bU02iMJRT+ORSEx2tVREQFozkdDGl5asmW7FiBKCxtIR/MC15x4wDFy
+	 et5gKNyOFhx5Emnsz8/dwoUTNhVZfaScUXNzfnWTKKMVNsA5af0NBG+71GZCWxocO1
+	 7y5d+OFsWj4Hi2bckI/5zYk7JSWWcDcOtUFOA+IFC8kiYScDnC0plDmEsyU+qnoMCx
+	 c8RRcQPi3nLTHHj+YmL1rPHfSq+JLIt+faKIUrr0Ww+vzt03GlqDgmJB3QWrGwzxQf
+	 Kx/CEyLl1WY0doBtyviLagUEs/bmpvK1j7oJV3+fwnZGSnJFhNTdO325UizBoAMueL
+	 XVi/ktfARPMpQ==
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: "Martin K. Petersen" <mkp@kernel.org>,  Mike Christie
+ <michael.christie@oracle.com>,  linux-scsi@vger.kernel.org,
+  target-devel@vger.kernel.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] scsi: target: alua: Free target port groups with
+ kfree_rcu()
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261110-scsi-debug-pi-v1-0-539829902b3a@columbia.edu>
-Message-ID: <yq133sbfbm2.fsf@mail.kernel.org>
-References: <20261110-scsi-debug-pi-v1-0-539829902b3a@columbia.edu>
-Date: Sat, 05 Dec 2026 20:21:02 -0500
+In-Reply-To: <20261111-bug-target-alua-free-gp-v1-1-d1e692ae8694@linux.dev>
+Message-ID: <yq1wlpndwbe.fsf@mail.kernel.org>
+References: <20261111-bug-target-alua-free-gp-v1-1-d1e692ae8694@linux.dev>
+Date: Sat, 05 Dec 2026 20:38:09 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -65,12 +62,12 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-Tal,
+Qiliang,
 
-> With DIX enabled, blocks written by WRITE SAME or WRITE ATOMIC(16) on
-> scsi_debug fail the guard check when they are read back. A filesystem
-> made by mkfs.xfs on a previously formatted device can't be mounted, and
-> xfstests generic/770 fails on XFS.
+> core_alua_free_tg_pt_gp() frees a target port group when its configfs
+> group goes away, including the default group of every device when its
+> backstore is deleted. Readers of lun->lun_tg_pt_gp may still hold the
+> group, so it waits for an RCU grace period before freeing it.
 
 Applied to 7.5/scsi-staging, thanks!
 
