@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641097;
-	b=eW8Sh5D+uxFSsJK2N6aZ2bLPxMj91ucnBt2HCVY9MIpaAFdE1Sn3FGuLwAynuDtKOqjB
-	 i+HSXS9qfH5Z0Ycgxj1V3SUtM1I48rBphzxGKK1/azlGkG3OlWg5yIV1xBiU/d1CQVJfM
-	 t+0fWnbtKrtMMdadCDMmDGgKK+GGsXKrauSeE83GGCRIX/ymW204MWAJVBPRr8XbqYHSn
-	 yipfHUoL1tEEwEQQNDtrdTsR/uZme7yENFAOWCpRLkaLWoTImV3nXWcug1VIBhps2HWKs
-	 4WnjLQY6Q+Azt1gqSBnJp7Gl/5kqn+yTazDbE14h9jXij2MxjdiMGs77Dwhirdt/O9g==
+	t=1796641105;
+	b=n/tuuLTC0GE47HZN4lUF89UXPk1iQsLYQ3umBOrPSWZntc74U1Zjad5X1H5vqpnG9hXD
+	 luPmdY9dXZlN3zCWiXadehVmBOl6vUvsBTED15AGtO0GgvqI+NaX77b1Jvp/TQG2teaba
+	 /OC/1gqegm6za/7+/filRcNqVDjRErqeg6WKFefsmPaInWbMc/xujTNQo55E94MdoSZrt
+	 oZ++mElc2m8vQa20s6Dv8MuGXPM/ToCVX9OoiNdSHD5MhroXnYIWvoGrJ3igE2/fe7FAl
+	 Nim79RyS855skN8dXfagEq27cec/pZtAQiDTpoxi5yWy2J70OwUCtKNa5yX4fsNUBlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641105;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i3IxPyyRmrKQZVqmF87mLr3Yq/DiZVxABqrdW1ixlGA=;
-	b=0nEaFKI6ZSJkcR7xkz+XZm/1W7eaqvEElYnHabZPmOVwnHqCt95U93qYCoUl2+tIqEsT
-	 nrmqUtSU3oNHOz54UBPz5MwS52fqKxR4r5XRTSIr5FA4vDmqEtEcnhGU3xyu/lpeh8Pyx
-	 GiUx0nYXM26KHWjlymnd/OTYoWrS5Baea77dbGKmy1WXt7pWwE1A4mQ2Qs8Muk7O/X7U2
-	 56wyo5zQFEKYHWmoo70uIYdYj8LqXbkpLwMptF8tb4DueMtgjIGrFs3drW+kzN8a9h3Yx
-	 hMi+jitluSz6ZyEyOd6AmCzeXkYv0RV13UceeDNXm/9uoMeIpZLhRBrcQF33baQYEhQ==
+	bh=N9mpwHdutS9TWiCG11VPtnSGv6HqIX8+OqE70h5Um9k=;
+	b=3YdiCE315P5KQCHjA1eaYDuQmJOs33rGXeremd4merrKm/D0SipzUCAIfyGE/8d9jcS9
+	 CUYg6JzRco2MX264Nx87RBEgeEGYlzu0WaTkemXNzxVnN8efZ1MluKlULJkOJ68KEL70j
+	 SbVl5rbtAJwJoECzgdm8cGEo3BibOx2ITXyTjWX1bGUZJGkkPaa5LFvV8ZneOehRhgOes
+	 daIqXW+Mmvc+TQnEnNEcIfczdLNDbMnhTqbRv+wvDLFYAlVFOjP+I4aSM6sllggfPi7WR
+	 7yiOEHqdjfW0G+G9yK8i1Z0Fn0UESM3FYz4WeGmlvfFDTvt8+LkpAFTrb5qJ46nv1gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHSHD0C2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQK6+B5A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58260606A31D;
-	Mon,  7 Dec 2026 10:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C35606A31D;
+	Mon,  7 Dec 2026 10:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHSHD0C2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 869FE1F00936;
-	Mon,  7 Dec 2026 10:58:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQK6+B5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C418F1F00A12;
+	Mon,  7 Dec 2026 10:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796641096;
-	bh=i3IxPyyRmrKQZVqmF87mLr3Yq/DiZVxABqrdW1ixlGA=;
+	s=k20260515; t=1796641104;
+	bh=N9mpwHdutS9TWiCG11VPtnSGv6HqIX8+OqE70h5Um9k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CHSHD0C2DgmuHRHP/tL5zhdi1rT6OrCSrhkJ4gfOKwkSldVlD6eTWB0GmnxJj71yG
-	 SUzwwMx1ku609tLvfbjFBpSCamACooyQAAAyKu4Tj6y8V8kbBAKTr2xJalEsBEwIjr
-	 PqVJvpbzHd6asFhzDpNPvG2YVWDuBsu5ONhmJtapzcp0osjO05ubvQmc8gQeU4lrl3
-	 iPy5ovt/bFC/fiVfb356qSpufEwnBgR7LSJL6dTuNDbf93bZOZp2bbjD0jbmxe7BUX
-	 A39D+PeLy4tRSagynVI0dC7piu+2znMXKDt8IeFtFH7e2OpYMPd6fRipqKVbTiPNGW
-	 xUsw+/VW0GFjA==
+	b=XQK6+B5A23iSD50jy0kpgzfJlpT7kClf/woE3xe1aH/Iz7b8HffU9RJXDKj6HRKOD
+	 Q8DJXb5E2OPrSPGDuMJ2xTz3Sp2n6vdq+fifUGn5+uwkAD27QubL1YzY3pMmpNeejd
+	 NFfS7kS91Tb/4LX78yFYdujujeQb3rHgjMWgqcMYIDQw9k2/bJfEtE6tl0DFP0Ps5p
+	 IpnwI21CrlJ8Ek2gy5x2BCF8IZDBVCK7DORG5rpw2LGKwWjS8BRuXw2ayzjIPAf1fi
+	 7AAQKyuQpi3mcXm2SvllbSynutlb7dyUxCqJOkvZOVa73C7BH8Gz0LTANb0reN1Kzf
+	 9C52058KfebGw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Sathya Prakash <sathya.prakash@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>,
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>,
-	James Bottomley <James.Bottomley@suse.de>,
-	Douglas Gilbert <dgilbert@interlog.com>,
+	MPT-FusionLinux.pdl@avagotech.com,
+	Arnd Bergmann <arnd@arndb.de>,
+	MPT-FusionLinux.pdl@broadcom.com,
 	linux-scsi@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/10] scsi: scsi_debug: Bound LBA in map_state() to backing store size
-Date: Mon,  7 Dec 2026 10:56:45 +0000
-Message-ID: <20261207105742.2643076-5-lee@kernel.org>
+Subject: [PATCH 05/10] scsi: mpt3sas: Advance prp_entry_dma by prp_size in _base_build_nvme_prp()
+Date: Mon,  7 Dec 2026 10:56:46 +0000
+Message-ID: <20261207105742.2643076-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207105742.2643076-1-lee@kernel.org>
 References: <20261207105742.2643076-1-lee@kernel.org>
@@ -65,43 +70,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When virtual_gb is configured, sdebug_capacity exceeds
-sdebug_store_sectors while sip->map_storep is sized only for
-sdebug_store_sectors.  Unlike map_region() and unmap_region(),
-map_state() does not check whether lba falls within the backing store,
-so GET LBA STATUS commands targeting lba >= sdebug_store_sectors read
-past the end of sip->map_storep and underflow *num = end - lba.
+Commit d8335ae2b453 ("scsi: mpt3sas: fix dma_addr_t casts") changed
+prp_entry_dma from a __le64 pointer to a scalar dma_addr_t, but left
+prp_entry_dma++ in _base_build_nvme_prp().  Incrementing a scalar
+dma_addr_t advances by 1 byte instead of 8 bytes (prp_size), breaking
+page-boundary detection and producing corrupted PRP list chain pointers
+for multi-page NVMe encapsulated transfers.
 
-Report LBAs at or beyond sdebug_store_sectors as unmapped and clamp the
-returned block count to the remaining virtual capacity.
+Advance prp_entry_dma by prp_size in both increments.
 
-Fixes: 44d9269481bb ("[SCSI] scsi_debug: Thin provisioning support")
-Closes: https://sashiko.dev/#/bug/linux-be69a5e8-c8ca-4d89-b06c-a23fccc84744
+Fixes: d8335ae2b453 ("scsi: mpt3sas: fix dma_addr_t casts")
+Closes: https://sashiko.dev/#/bug/linux-8f5d2d10-b8df-40e1-9761-1a753a0cf250
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/scsi/scsi_debug.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/scsi/mpt3sas/mpt3sas_base.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index f3a7e56603bc..3cae6175b156 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -4928,6 +4928,14 @@ static unsigned int map_state(struct sdeb_store_info *sip, sector_t lba,
- 	unsigned long index;
- 	unsigned long next;
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
+index 1af25a22611a..4adafd67709f 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+@@ -2359,7 +2359,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 			 *     contiguous, no need to get a new page - it's
+ 			 *     just the next address.
+ 			 */
+-			prp_entry_dma++;
++			prp_entry_dma += prp_size;
+ 			*prp_entry = cpu_to_le64(prp_entry_dma);
+ 			prp_entry++;
+ 		}
+@@ -2417,7 +2417,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 			 */
+ 			*prp_entry = cpu_to_le64(dma_addr);
+ 			prp_entry++;
+-			prp_entry_dma++;
++			prp_entry_dma += prp_size;
+ 		}
  
-+	if (lba >= sdebug_store_sectors) {
-+		sector_t capacity = READ_ONCE(sdebug_capacity);
-+
-+		*num = (capacity > lba) ?
-+			min_t(sector_t, capacity - lba, U32_MAX) : 0;
-+		return 0;
-+	}
-+
- 	index = lba_to_map_index(lba);
- 	mapped = test_bit(index, sip->map_storep);
- 
+ 		/*
 -- 
 2.56.1.915.g69d5ec7298-goog
 
