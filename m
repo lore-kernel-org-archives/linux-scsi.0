@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642352;
-	b=J7X29fC0YVWTkcFx7FYdn65if2IUYL4j2vXzQ86th8cb/kvIazRWsExFMLqCt/NkBTb8
-	 b2XKyQ4R0OcefFBTXx7gg5H/vBI8mJ82h46kLvQYD4a2fC+r2m7ORQoHMGr0n/so8PUMy
-	 JicjTo5UVVRhlnVJFHhEZd98vmhflr3umcdAWPH9gR0b0Qf22CeFKdHFhRccK7gaJ3VUs
-	 /lBIZEKTU5n/CQ8gpQpxFCPMW7FKGE5vNCY2RTATf+5Avgg4KO9p/Nu7JleuYc7nenEXE
-	 3RaAdbaG+CXkLjWi5l/ajkl9DkfNKZuCqxF73ahbi2j57kNfdSHksFzDN89MeCM7ZYA==
+	t=1796643620;
+	b=DqOFGtBCSRAGT3gjjEFNd4AM/ajlGBATgP/UdjD6M+jU7RvnMwXnQbmlrjNjlYocxJbm
+	 yW+t/bOS4qLGXtDOpbVkqwT9wMWE7CGypAVANDxr5f4Ezs3KbO2faJaL/rLd9htdSZQro
+	 D375grwVga6BrTKk/eAvkYIvCq8Qm1X6xdk3y3sl0+rwdVywTyM+OvGA8BuiewTiL/aht
+	 +r/jcPql+lH2HLXMBt7VmQystSHs9+jkblwLwzvaa00gEWLRQ5RN7t/ncrtC5N49pgTbn
+	 nx63rQsZIkaPDpG1gEyGfxNqebFHsNknGX1Bbc2UVwoaimQayHWQ/mE8OgErN7gHOyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643620;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NeBOc/onQjOqBt/O+2lQ7i/V2YsAn8COQxsPb/uGYWM=;
-	b=rRPRH/mZhfVZsMErWMz9MjTaCcLnpyMlo6TVBsPjgPuj1eUKhF6rfbgg774b8MYfmqvN
-	 RvTnMMPThb7Jsiz1B7O4yDxlBfRt3Uu6XQ4nLMbsnniagKAseOzbYMmopHxc7xPMVSUES
-	 ZPtd5Pke372ydaUtWShS6HYyCWvhECfQlDsoPWmKcVut/BJ/Q59hIbokmqx+R2EGLSZV5
-	 Tcbyotto1nqK3pZ0qrrqDoqWk0RVOJGcRO6DOWTOll5VcVCH/CTcrT9TmjpfbFPlXZWih
-	 eoTSY1EXYLH/GiTp4DjhhUVfTHKoWVR3Uy3+hjSnIN3tFEv+YlJRteNQnSjGoUAdNHw==
+	bh=z4OKdDDBjzAtOYefy1JDCuGXVZsKs5MRuG4eykcvD/g=;
+	b=qMgKJQ71H/gvoCN2pGLUaeUk3nIehTK7XXt+clijFlGRPfv0yVfXknpFnAerifxnQWMr
+	 xvZWYWZXIB4li+3SqTMxlStovdcSMOKxXtFePDg8TmyCtSKoijUG75+dZv7Qsr5F1T4DG
+	 74+sAhfwL+MEBBRiAFWJUjc+q/i+KU+mY4mVF5LjnqcHf3JxebN/jivnPXJFgfyj5drug
+	 qPiLySy3it00MWMcmArcx/e6+BtePvLF2QBj/OULPeQ9Mi/fkI7kSeox+k3m1ATQIkwFd
+	 wGghMxdPZhV3zYcVINIWQjcf4Pue+0/5QJLYl647rVVo/1BbP+h5D44T9m2GEZhCO8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgA+iWm2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZxSb2lO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC9E606A31D
-	for <linux-scsi@vger.kernel.org>; Mon,  7 Dec 2026 11:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A66606A69D
+	for <linux-scsi@vger.kernel.org>; Mon,  7 Dec 2026 11:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgA+iWm2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3985F1F0093B;
-	Mon,  7 Dec 2026 11:19:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZxSb2lO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5E21F00A18;
+	Mon,  7 Dec 2026 11:40:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796642352;
-	bh=NeBOc/onQjOqBt/O+2lQ7i/V2YsAn8COQxsPb/uGYWM=;
+	s=k20260515; t=1796643620;
+	bh=z4OKdDDBjzAtOYefy1JDCuGXVZsKs5MRuG4eykcvD/g=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mgA+iWm2GYmgTQwIrCXB3wZ/W5civU+8idPShhxg8EZCluFEu5IPdMxdtqU/keuso
-	 INMRWUJ6iWL4o3D1kbwH550GSv/7Goo0qPNC6adRPjwVaINJEjs2lhjA7lQls1K01I
-	 NLm1PTG4dgs5h5jeSpQx5EC7K7IMF//1rexwnqRkv+KuvUzUz6r1UPwxC21oB/wmws
-	 cyoI6zmDIAfnXqmfUoxBHmmP7VbWBei095s/WXoo1skFL3NUg6c/D7mgWtliO//A6b
-	 ztJlM7AmDVYs8nbXmGX0unMiIo5fCJoDKL0nIVkSO3oTubMGwSwkdkvArbZORX0m7u
-	 VykBVH86zp8tg==
-Message-ID: <sashiko-outbox-253882@kernel.org>
+	b=CZxSb2lOLH1DkcNnsiYRsmioaUAnCMqSfJq1YsQXje+gbSmTTvVX228dv1VRvUTFH
+	 Dv6Nb1TRUEIVNs8ybb489wFp8fBENdXFPQ1IITi5zgC+uUy+9HxyjF07tS3gV98OXe
+	 MCEiu2f+ZBtP/1S4TIEr3RbZSKlJoB4vQgggpL8NM9qzEwByj9qZB+NLB8JxEXSIEb
+	 zs/uE+Nc1mWjit9GLe/Q7MC6bYBCmCcldaEe5D/32/uqCOAnVxtK5PqHsi9LY+Gs9k
+	 DKz3BEEKzGx2+08CywXW5L2LB++nz0DnPqOw7QkzMBCq1qc+8fQoDsZiX+4Z2DCGZk
+	 gd5IW7RHXSRNw==
+Message-ID: <sashiko-outbox-253920@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/10] scsi: scsi_debug: Mark COMPARE AND WRITE as a
- write access
+Subject: Re: [PATCH 05/10] scsi: mpt3sas: Advance prp_entry_dma by prp_size
+ in _base_build_nvme_prp()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lee Jones" <lee@kernel.org>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261207105742.2643076-2-lee@kernel.org>
+In-Reply-To: <20261207105742.2643076-6-lee@kernel.org>
 References: <20261207105742.2643076-1-lee@kernel.org>
- <20261207105742.2643076-2-lee@kernel.org>
+ <20261207105742.2643076-6-lee@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:19:11 +0000
+Date: Mon, 07 Dec 2026 11:40:19 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,83 +60,71 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: scsi_debug: resp_comp_write() opens ZBC zone before
-  compare succeeds
-- [Low] scsi: scsi_debug: resp_comp_write() validates access after alloc
-  and fetch
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] scsi: mpt3sas: unconditional PRP chaining in
+  _base_build_nvme_prp()
 --
 
-commit 45e927327e3a454f439fae569b2a3467b6f1da3c
+commit 6be7219d85dc61a5a2f0b7f9bad119b8924eb4d6
 Author: Lee Jones <lee@kernel.org>
 
-scsi: scsi_debug: Mark COMPARE AND WRITE as a write access
+scsi: mpt3sas: Advance prp_entry_dma by prp_size in _base_build_nvme_prp()
 
-This commit moves check_device_access_params() in resp_comp_write() under
-sdeb_meta_write_lock(), passes true for the write parameter, and advances
-the ZBC write pointer with zbc_inc_wp() after a successful write.
+This commit updates _base_build_nvme_prp() to advance the scalar dma_addr_t
+prp_entry_dma by prp_size bytes instead of 1 byte in both increments.
 
-> diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-> index a7d1ee41cce49..b3e063a8c3f12 100644
-> --- a/drivers/scsi/scsi_debug.c
-> +++ b/drivers/scsi/scsi_debug.c
-> @@ -5725,9 +5725,6 @@ static int resp_comp_write(struct scsi_cmnd *scp,
->  	    (cmd[1] & 0xe0) =3D=3D 0)
->  		sdev_printk(KERN_ERR, scp->device, "Unprotected WR "
->  			    "to DIF device\n");
-> -	ret =3D check_device_access_params(scp, lba, num, false);
-> -	if (ret)
-> -		return ret;
->  	dnum =3D 2 * num;
->  	arr =3D kcalloc(lb_size, dnum, GFP_ATOMIC);
->  	if (NULL =3D=3D arr) {
-
-[Severity: Low]
-Does moving check_device_access_params() after kcalloc(), do_dout_fetch(),
-and sdeb_meta_write_lock() regress overhead and error precedence on
-rejected commands?
-
-An out-of-range LBA or a request to a write-protected device now allocates
-and zeroes up to 2 MiB with GFP_ATOMIC, copies the data-out scatterlist,
-and takes the exclusive metadata write lock before failing.
-
-It also changes error precedence: if kcalloc() fails or do_dout_fetch()
-returns -1, resp_comp_write() returns INSUFFICIENT_RESOURCES or DID_ERROR
-instead of the range or write-protect sense code.
-
-Only check_zbc_access_params() requires sdeb_meta_write_lock(), so the
-capacity and sdebug_wp checks could still run before allocating arr.
-
-> @@ -5745,6 +5742,9 @@ static int resp_comp_write(struct scsi_cmnd *scp,
->  			    dnum * lb_size, ret);
+> diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/m=
+pt3sas_base.c
+> index b33a3e49608dd..db0f6a7000d95 100644
+> --- a/drivers/scsi/mpt3sas/mpt3sas_base.c
+> +++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+> @@ -2359,7 +2359,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u=
+16 smid,
+>  			 *     contiguous, no need to get a new page - it's
+>  			 *     just the next address.
+>  			 */
+> -			prp_entry_dma++;
+> +			prp_entry_dma +=3D prp_size;
+>  			*prp_entry =3D cpu_to_le64(prp_entry_dma);
+>  			prp_entry++;
+>  		}
+> @@ -2417,7 +2417,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u=
+16 smid,
+>  			 */
+>  			*prp_entry =3D cpu_to_le64(dma_addr);
+>  			prp_entry++;
+> -			prp_entry_dma++;
+> +			prp_entry_dma +=3D prp_size;
+>  		}
 > =20
->  	sdeb_meta_write_lock(sip);
-> +	retval =3D check_device_access_params(scp, lba, num, true);
-> +	if (retval)
-> +		goto cleanup_meta_unlock;
->  	sdeb_data_write_lock(sip);
->  	if (!comp_write_worker(sip, lba, num, arr, false)) {
->  		mk_sense_buffer(scp, MISCOMPARE,
+>  		/*
 
-[Severity: Medium]
-Can check_device_access_params(..., true) leave a ZBC sequential zone
-implicitly open when comp_write_worker() fails with MISCOMPARE?
+[Severity: High]
+Can advancing prp_entry_dma by prp_size now cause an 8-byte out-of-bounds
+write past the pcie_sgl DMA pool buffer and DMA corruption when an NVMe
+encapsulated transfer ends on the last slot of a PRP page?
 
-For a ZC1_EMPTY or ZC4_CLOSED sequential zone, check_zbc_access_params()
-calls zbc_open_zone(devip, zsp, false) immediately, moving the zone to
-ZC2_IMPLICIT_OPEN and possibly evicting another implicitly open zone to
-ZC4_CLOSED when max_open is reached.
+The page-boundary check in _base_build_nvme_prp() only tests
+if (!page_mask_result), without checking whether more than one page of data
+remains (length > ioc->page_size).  Previously, incrementing prp_entry_dma =
+by
+1 byte kept it from reaching the page boundary on a single-page PRP list.
 
-If comp_write_worker() then returns false on a data mismatch, no blocks
-are written and the zone state change is never rolled back.  A later
-zbc_finish_all() -> zbc_finish_zone(devip, zsp, false) will then mark the
-unwritten empty zone ZC5_FULL instead of skipping it.
+Now, when the final data page lands on slot 511 of a 4 KiB PRP page, the
+loop writes a chain pointer there instead of dma_addr.  Because no further
+pages remain, the NVMe controller treats that slot as a data page address
+and DMAs payload data to or from adjacent pcie_sgl pool memory.
 
-Splitting ZBC write validation from zbc_open_zone() so the zone is only
-opened after the compare succeeds would avoid mutating zone state on
-MISCOMPARE.
+Immediately afterward, prp_entry++ advances past the end of the page and
+*prp_entry =3D cpu_to_le64(dma_addr) writes 8 bytes out of bounds whenever
+_base_allocate_memory_pools() allocates a single page per SMID (which holds
+for all Kconfig CONFIG_SCSI_MPT3SAS_MAX_SGE values on 4 KiB pages).
+
+Guarding the boundary check with length > ioc->page_size, as
+mpi3mr_build_nvme_prp() in drivers/scsi/mpi3mr/mpi3mr_app.c does, would
+prevent chaining on the final data page.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207105742.2643=
-076-1-lee@kernel.org?part=3D1
+076-1-lee@kernel.org?part=3D5
