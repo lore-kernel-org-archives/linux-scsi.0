@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634476;
-	b=Wqx0jXfdvJstkIAjLcEAA9/PUB0Wt2fVziGEHm/qnJTIJot7jcq+65bmO0UBCtKH94Ig
-	 XHCADaVFvr/YTa4nzbza47NjgIxdzt8qPnrICSi7MtKGIh8gBGYUPziicsqLpT1n8PBqZ
-	 EiIQ/JjDSblK5mN9Ihgi12pEW484rEJWinnvgOUpqHNVp+0Mlrb7afMRdTIv7S/t1JOsb
-	 SxD52XHn2dbo+fAgAOWHemvpo9wWdBY0HSVgOt+1MfyuKyeuusWoqdBkDUqzOo1phrw7U
-	 DNBS1FshegTjlxueUCJsuNLUTzLx25FoQYJMJL44FAIlts4LsK6PcNB5BClOMu/oY5w==
+	t=1796634978;
+	b=F/d6hqqyHq9vdFBjM8/1I6gNoQ+x9pGFd5WxoNH/SH1uSveGvCOB7ICPNfOKaqsiANpg
+	 yeV1ZRMbNfuM3M/7STtef9VXGmwnaQXxGQmkmWeRGCvOWrjT64LQTRnX2QpgM1VYT9R+T
+	 2STGksfdfvVAd2FTZgDYdyuqZp/IpT/WnvSlJegjH+5tDbwgYlFzNxJRvBQPZZUo0s3/9
+	 Waj0EoZeIdh71gr5/Vvla3TIWT78J+Yae4sOAaK/qLohCqpxRI2WU7ykPqNtYizSnbn0c
+	 RVk1SYPmadrIbyIohkWGn7C5lq8zon3uljQTFZrsyiWtoV2rQ/ywD3B4oeKQqm+U7fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634476;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=S4gzFg/DBdVWZd27gc3hgi8eC2TYyIepZBQ11bQVYLk=;
-	b=hgrYiPd8LiK1GqJKH6yaBKEZY0u9Vy8ItQex0bE5c5CbdJnHe/afJi4YrEVO5UzhoYv2
-	 UzQGYDSaaaGsNwGE1VuSaY3iDN1+lt7qFi73zt9WIvm8wx/z2gfPFGYFQ7trVONsLWxm+
-	 Z2yxjxF3cFFid7+tyTwsId0Y+UHVUUql4u7/udBVvIox9UacAdJCTIb42OVJv/t+y2SLN
-	 Ei8YfztM9DZmHi9GOvbQZp095QrzNil5tyuqN0R64Asx4N4gEbS3RmnGCDjLMTzIqvEpD
-	 wWQ8Yg9Bc0TBaeQf/gaW+GQzkAhxe7apCvKxI3g6cCEUGTqBcRI29aUrtvCXzsfhwJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634978;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=e5yDfikc7MEH3ZtOAj5hIOuxOy/3BgH4mw6wg8B4om8=;
+	b=3ksHzol6ia41E0x6+G49G52r1vP0o6l7/Iwl9qNxztKvO4HP8k5XjZXkxQn88pElPpI7
+	 tE45/dw2rY8YfxqeWnVZaE1BTT5GcMeVjVa8uQXDqGw7AODq5TopLYrx1VPsN3WImcxgd
+	 tpbm76omyUzjYGQyoBAE6RDzJHvlkjrWJHhZ3EZFMEOJOZUX6EgCDqEfIgxde6Gs6+URL
+	 VD1qPCk5UId//IFOu8g1uam9/Jnrmd8hnPvWoRif7DAHwFDiP2cIdFds7FZKpqqZ0+BqF
+	 dxcqznsi77msl9DhHsliCrvZTdMm3MpslDfCHcf6n54FvBqpdrpzUkmINY2rD67s3jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IDM3t5ou;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B369B606A32D;
-	Mon,  7 Dec 2026 09:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B369B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: a9b4fd28f21d11f19a56ed5b684f684d-20261207
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:b59458e5-807d-497d-b76f-910ee49efa2b,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:f9e92a04126c570a5feb6aca1905b273,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:5,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_ULS,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a9b4fd28f21d11f19a56ed5b684f684d-20261207
-X-User: wangyibo@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <wangyibo@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 307094967; Mon, 07 Dec 2026 17:07:44 +0800
-From: Wang Yibo <wangyibo@kylinos.cn>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Ming Lei <ming.lei@redhat.com>,
-	David Gow <david@davidgow.net>,
-	Keith Teeple <keithrteeple@gmail.com>,
-	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] lib/sbitmap: test that free() clears alloc_hint and ws
-Date: Mon,  7 Dec 2026 17:07:40 +0800
-Message-Id: <20261207090740.1103541-1-wangyibo@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261203093139.283431-1-wangyibo@kylinos.cn>
-References: <20261203093139.283431-1-wangyibo@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CE3606A322;
+	Mon,  7 Dec 2026 09:16:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CE3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IDM3t5ou
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=e5
+	yDfikc7MEH3ZtOAj5hIOuxOy/3BgH4mw6wg8B4om8=; b=IDM3t5ouCNw+Fp3ZcX
+	4tOUocZ8FOty7DITbLnrSgcg85r6N25In1clzNZQziNsOLKBiA/RJqym1Qf2wauG
+	1WvQSFNiVa3O34SF3ODVjSmJqpU8vgCNbFX+czNyL8Zr+prOmy3RERh4e1aGodvD
+	aQRlFjycnBx3A51KYjGAdaSWQ=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgC3Iis8eRZrWzMaKg--.24323S2;
+	Mon, 07 Dec 2026 17:15:41 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Paul Ely <paul.ely@broadcom.com>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4] scsi: lpfc: drop orphaned continuation IOCB in lpfc_sli_process_unsol_iocb()
+Date: Mon,  7 Dec 2026 17:15:39 +0800
+Message-ID: <20261207091539.56677-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261206115252.49257-1-zihengw03@163.com>
+References: <20261206115252.49257-1-zihengw03@163.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -77,94 +66,238 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgC3Iis8eRZrWzMaKg--.24323S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Jry5ZrWfXr17CFyDAry5Arb_yoWfXFW8pF
+	WfK3W5Cwn3JF4xtr4fAF4rZFn0yayrZ34jkFZrt34UuF4vyFyIqF13Jr17WFZ8JF40kFy3
+	tFs29Fn8Ww47JFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jv89NUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7R7NHmsWeT4g7wAA3V
 
-Bart Van Assche's commit ddca9a368588 ("sbitmap: Clear alloc_hint and
-ws pointers after freeing") made sbitmap_free() and sbitmap_queue_free()
-clear the pointers they free, so that repeated teardown is safe.  Andrew
-Morton asked for the sbitmap KUnit suite to be updated to cover this.
+In lpfc_sli_process_unsol_iocb(), if list_for_each_entry() does not find
+a matching XRI on pring->iocb_continue_saveq, iocbq points to a type-
+confused container_of() address derived from the list head.  When
+saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP, the code still executes
+list_del_init(&iocbq->clist) and assigns saveq = iocbq, corrupting the
+list head and dereferencing invalid memory.
 
-Extend the suite to check that sbitmap_free() clears alloc_hint and that
-sbitmap_queue_free() clears ws, including a second free of each object
-to pin down the idempotency that the scsi error-cleanup path relies on.
+Reaching the non-intermediate branch with !found only happens for an
+orphaned CMD_IOCB_RCV_CONT64_CX continuation IOCB whose sequence head is
+missing from pring->iocb_continue_saveq, so it should not be dispatched
+downstream as a sequence-start IOCB.
 
-This patch requires ddca9a368588 to be present in the tree.  The
-assertions before the second free make a missing dependency fail cleanly
-rather than passing a stale pointer to free_percpu()/kfree().
+When !found and saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP, release the
+receive buffers retrieved for saveq (and any chained HBQ entries on
+saveq->list) and return 1 so the caller frees the orphaned IOCB:
+- In HBQ mode, check QUE_BUFTAG_BIT on the IOCB tag words (ulpWord[3] and
+  sli3Words[7]) rather than dereferencing mp->buffer_tag, so normal HBQ
+  buffers are passed straight to lpfc_in_buf_free() (which validates
+  phba->hbq_in_use under phba->hbalock) without racing
+  lpfc_sli_hbqbuf_free_all().
+- In non-HBQ mode, mark diagnostic loopback buffers posted by
+  lpfcdiag_sli3_loop_post_rxbufs() with QUE_BUFTAG_BIT and zero-allocate
+  normal buffers in lpfc_sli3_post_buffer().  Since non-HBQ buffers are
+  already unlinked from pring->postbufq by lpfc_sli_ringpostbuf_get(),
+  check mp->buffer_tag & QUE_BUFTAG_BIT to free diagnostic buffers as
+  struct lpfc_dmabufext via lpfc_bsg_diag_buf_free(), and free normal
+  buffers via lpfc_in_buf_free() followed by lpfc_sli3_post_buffer()
+  replenishment.
+When !found and ulpStatus == IOSTAT_INTERMED_RSP, queue saveq onto
+iocb_continue_saveq and return 0 directly.
 
-Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org
-Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
+
+Fixes: 9c2face68782 ("[SCSI] lpfc 8.2.4 : Fix Unsolicited Data items")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- lib/tests/sbitmap_kunit.c | 43 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+v3 -> v4:
+- In HBQ mode, test QUE_BUFTAG_BIT on the IOCB tag words (ulpWord[3] and
+  sli3Words[7]) instead of dereferencing mp->buffer_tag, avoiding a UAF
+  race with lpfc_sli_hbqbuf_free_all() before lpfc_in_buf_free() checks
+  phba->hbq_in_use under phba->hbalock.
+- v3: https://lore.kernel.org/r/20261206115252.49257-1-zihengw03@163.com
 
-diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
-index 284dcb5..c54e904 100644
---- a/lib/tests/sbitmap_kunit.c
-+++ b/lib/tests/sbitmap_kunit.c
-@@ -45,6 +45,7 @@ static void sbitmap_test_init(struct kunit *test)
- 	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
- 	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
- 	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
- 
- 	/* An explicitly requested shift is honoured. */
- 	ret = sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
-@@ -285,6 +286,46 @@ static void sbitmap_test_iterate_set(struct kunit *test)
- 	sbitmap_free(&sb);
+v2 -> v3:
+- Distinguish diagnostic loopback lpfc_dmabufext buffers (QUE_BUFTAG_BIT
+  in both HBQ and non-HBQ modes, with normal non-HBQ buffers zero-
+  allocated in lpfc_sli3_post_buffer()) and release them via
+  lpfc_bsg_diag_buf_free() instead of lpfc_in_buf_free().
+- Replenish non-HBQ ring receive buffers with lpfc_sli3_post_buffer()
+  after freeing normal buffers for dropped orphans.
+- v2: https://lore.kernel.org/r/20261206090313.10315-1-zihengw03@163.com
+
+v1 -> v2:
+- Drop orphaned CMD_IOCB_RCV_CONT64_CX continuation IOCBs by freeing
+  their receive buffers and returning 1 instead of setting iocbq = saveq
+  and dispatching them downstream as sequence-start IOCBs.
+- v1: https://lore.kernel.org/r/20261205074457.84293-1-zihengw03@163.com
+
+ drivers/scsi/lpfc/lpfc_bsg.c  | 12 ++++++
+ drivers/scsi/lpfc/lpfc_crtn.h |  1 +
+ drivers/scsi/lpfc/lpfc_init.c |  4 +-
+ drivers/scsi/lpfc/lpfc_sli.c  | 74 ++++++++++++++++++++++++++++++++++-
+ 4 files changed, 88 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/scsi/lpfc/lpfc_bsg.c b/drivers/scsi/lpfc/lpfc_bsg.c
+index 7354ae9ba..d2df43313 100644
+--- a/drivers/scsi/lpfc/lpfc_bsg.c
++++ b/drivers/scsi/lpfc/lpfc_bsg.c
+@@ -892,6 +892,17 @@ diag_cmd_data_free(struct lpfc_hba *phba, struct lpfc_dmabufext *mlist)
+ 	return 0;
  }
  
-+static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
++void lpfc_bsg_diag_buf_free(struct lpfc_hba *phba, struct lpfc_dmabuf *mp)
 +{
-+	struct sbitmap sb;
++	struct lpfc_dmabufext *ext = container_of(mp, struct lpfc_dmabufext,
++						  dma);
 +
-+	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
-+						GFP_KERNEL, NUMA_NO_NODE,
-+						false, true), 0);
-+	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
-+
-+	sbitmap_free(&sb);
-+
-+	/*
-+	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
-+	 * sbitmap_test_init().  Clearing it makes repeated teardown safe,
-+	 * which is what the scsi error-cleanup path relies on.  Use ASSERT
-+	 * before freeing again so that a failure stops the test instead of
-+	 * passing a stale pointer to free_percpu().
-+	 */
-+	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
-+	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
++	if (ext->dma.virt)
++		dma_free_coherent(&phba->pcidev->dev, ext->size,
++				  ext->dma.virt, ext->dma.phys);
++	kfree(ext);
 +}
 +
-+static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
-+{
-+	struct sbitmap_queue sbq;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
-+						      false, GFP_KERNEL,
-+						      NUMA_NO_NODE), 0);
-+	KUNIT_EXPECT_TRUE(test, sbq.ws);
-+
-+	sbitmap_queue_free(&sbq);
-+
-+	/* Assert before freeing again so a stale ws never reaches kfree(). */
-+	KUNIT_ASSERT_NULL(test, sbq.ws);
-+	sbitmap_queue_free(&sbq);
-+	KUNIT_EXPECT_NULL(test, sbq.ws);
-+}
-+
- static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_init),
- 	KUNIT_CASE(sbitmap_test_calculate_shift),
-@@ -294,6 +335,8 @@ static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_resize),
- 	KUNIT_CASE(sbitmap_test_set_clear_bit),
- 	KUNIT_CASE(sbitmap_test_iterate_set),
-+	KUNIT_CASE(sbitmap_test_free_clears_alloc_hint),
-+	KUNIT_CASE(sbitmap_test_queue_free_clears_ws),
- 	{}
- };
+ /*
+  * lpfc_bsg_ct_unsol_event - process an unsolicited CT command
+  *
+@@ -2950,6 +2961,7 @@ static int lpfcdiag_sli3_loop_post_rxbufs(struct lpfc_hba *phba, uint16_t rxxri,
+ 			cmd->unsli3.que_xri64cx_ext_words.ebde_count = 0;
  
+ 		} else {
++			mp[i]->buffer_tag = QUE_BUFTAG_BIT;
+ 			cmd->un.cont64[i].addrHigh = putPaddrHigh(mp[i]->phys);
+ 			cmd->un.cont64[i].addrLow = putPaddrLow(mp[i]->phys);
+ 			cmd->un.cont64[i].tus.f.bdeSize =
+diff --git a/drivers/scsi/lpfc/lpfc_crtn.h b/drivers/scsi/lpfc/lpfc_crtn.h
+index 8a5b76bde..52caf8b92 100644
+--- a/drivers/scsi/lpfc/lpfc_crtn.h
++++ b/drivers/scsi/lpfc/lpfc_crtn.h
+@@ -439,6 +439,7 @@ void *lpfc_nvmet_buf_alloc(struct lpfc_hba *phba, int flags,
+ void lpfc_nvmet_buf_free(struct lpfc_hba *phba, void *virtp, dma_addr_t dma);
+ 
+ void lpfc_in_buf_free(struct lpfc_hba *, struct lpfc_dmabuf *);
++void lpfc_bsg_diag_buf_free(struct lpfc_hba *phba, struct lpfc_dmabuf *mp);
+ void lpfc_rq_buf_free(struct lpfc_hba *phba, struct lpfc_dmabuf *mp);
+ void lpfc_setup_fdmi_mask(struct lpfc_vport *vport);
+ int lpfc_link_reset(struct lpfc_vport *vport);
+diff --git a/drivers/scsi/lpfc/lpfc_init.c b/drivers/scsi/lpfc/lpfc_init.c
+index 6df5f4e7c..497e52e93 100644
+--- a/drivers/scsi/lpfc/lpfc_init.c
++++ b/drivers/scsi/lpfc/lpfc_init.c
+@@ -2828,7 +2828,7 @@ lpfc_sli3_post_buffer(struct lpfc_hba *phba, struct lpfc_sli_ring *pring, int cn
+ 
+ 		/* 2 buffers can be posted per command */
+ 		/* Allocate buffer to post */
+-		mp1 = kmalloc_obj(struct lpfc_dmabuf);
++		mp1 = kzalloc_obj(struct lpfc_dmabuf);
+ 		if (mp1)
+ 		    mp1->virt = lpfc_mbuf_alloc(phba, MEM_PRI, &mp1->phys);
+ 		if (!mp1 || !mp1->virt) {
+@@ -2841,7 +2841,7 @@ lpfc_sli3_post_buffer(struct lpfc_hba *phba, struct lpfc_sli_ring *pring, int cn
+ 		INIT_LIST_HEAD(&mp1->list);
+ 		/* Allocate buffer to post */
+ 		if (cnt > 1) {
+-			mp2 = kmalloc_obj(struct lpfc_dmabuf);
++			mp2 = kzalloc_obj(struct lpfc_dmabuf);
+ 			if (mp2)
+ 				mp2->virt = lpfc_mbuf_alloc(phba, MEM_PRI,
+ 							    &mp2->phys);
+diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
+index 9173263c8..feca70ee3 100644
+--- a/drivers/scsi/lpfc/lpfc_sli.c
++++ b/drivers/scsi/lpfc/lpfc_sli.c
+@@ -3417,6 +3417,71 @@ lpfc_sli_prep_unsol_wqe(struct lpfc_hba *phba,
+ 	}
+ }
+ 
++static int
++lpfc_sli_free_unsol_buf(struct lpfc_hba *phba, struct lpfc_dmabuf *mp,
++			bool is_diag)
++{
++	if (!mp)
++		return 0;
++
++	if (is_diag) {
++		lpfc_bsg_diag_buf_free(phba, mp);
++		return 0;
++	}
++
++	lpfc_in_buf_free(phba, mp);
++	return !(phba->sli3_options & LPFC_SLI3_HBQ_ENABLED);
++}
++
++static void
++lpfc_sli_free_unsol_iocb_hbq_bufs(struct lpfc_hba *phba,
++				  struct lpfc_iocbq *iocbq)
++{
++	if (iocbq->iocb.ulpBdeCount != 0) {
++		lpfc_sli_free_unsol_buf(phba, iocbq->cmd_dmabuf,
++					iocbq->iocb.un.ulpWord[3] &
++					QUE_BUFTAG_BIT);
++		iocbq->cmd_dmabuf = NULL;
++	}
++	if (iocbq->iocb.ulpBdeCount == 2) {
++		lpfc_sli_free_unsol_buf(phba, iocbq->bpl_dmabuf,
++					iocbq->iocb.unsli3.sli3Words[7] &
++					QUE_BUFTAG_BIT);
++		iocbq->bpl_dmabuf = NULL;
++	}
++}
++
++static void
++lpfc_sli_free_unsol_iocb_bufs(struct lpfc_hba *phba,
++			      struct lpfc_sli_ring *pring,
++			      struct lpfc_iocbq *saveq)
++{
++	struct lpfc_iocbq *iocbq;
++	int repost_cnt = 0;
++
++	if (phba->sli3_options & LPFC_SLI3_HBQ_ENABLED) {
++		lpfc_sli_free_unsol_iocb_hbq_bufs(phba, saveq);
++		list_for_each_entry(iocbq, &saveq->list, list)
++			lpfc_sli_free_unsol_iocb_hbq_bufs(phba, iocbq);
++		return;
++	}
++
++	repost_cnt += lpfc_sli_free_unsol_buf(phba, saveq->cmd_dmabuf,
++					      saveq->cmd_dmabuf &&
++					      (saveq->cmd_dmabuf->buffer_tag &
++					       QUE_BUFTAG_BIT));
++	saveq->cmd_dmabuf = NULL;
++	if (saveq->iocb.ulpBdeCount == 2) {
++		repost_cnt += lpfc_sli_free_unsol_buf(phba, saveq->bpl_dmabuf,
++						      saveq->bpl_dmabuf &&
++						      (saveq->bpl_dmabuf->buffer_tag &
++						       QUE_BUFTAG_BIT));
++		saveq->bpl_dmabuf = NULL;
++	}
++	if (repost_cnt)
++		lpfc_sli3_post_buffer(phba, pring, repost_cnt);
++}
++
+ /**
+  * lpfc_sli_process_unsol_iocb - Unsolicited iocb handler
+  * @phba: Pointer to HBA context object.
+@@ -3566,9 +3631,16 @@ lpfc_sli_process_unsol_iocb(struct lpfc_hba *phba, struct lpfc_sli_ring *pring,
+ 				break;
+ 			}
+ 		}
+-		if (!found)
++		if (!found) {
++			if (saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP) {
++				lpfc_sli_free_unsol_iocb_bufs(phba, pring,
++							      saveq);
++				return 1;
++			}
+ 			list_add_tail(&saveq->clist,
+ 				      &pring->iocb_continue_saveq);
++			return 0;
++		}
+ 
+ 		if (saveq->iocb.ulpStatus != IOSTAT_INTERMED_RSP) {
+ 			list_del_init(&iocbq->clist);
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-2.25.1
+2.43.0
 
