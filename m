@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611632;
-	b=AAuGkCrohqttr70XrrWCbF2Ztw/HBLI/trPTrhbnq7o1TErF/r4r0E74glmx6brs/g6m
-	 NiYC6jgVAHRm41A/hM74HIhgm4RRSEZOnyoBmRLmFduNjyg5ADxuc5JRqgX7fBtFr5Qhi
-	 JEJu13JFHDxLqDoNhjd5J3YF9Z2FCdRR5odagBUMaDiDlvqd5eKmX/uk1/T1heA9Bdema
-	 zOTh6Fs0ZHOPKfV2+kQNcBsmy+OLhzSOMfOoeuxe8Qb01gM/GTOmlFRkK4ShydIv3GsZS
-	 aNCVhNBsyXwEwfRCoSlfzdap/kBWpBhqqwQgaSbGBpjCoTyztb2rkl8wTtjv12JyQhA==
+	t=1796619840;
+	b=FV/ptdAtOTFkqEmwMo160KZgn1y4k6STXV/tBVxwpo3TXY54NloGV48c5rvsgMIwO9mn
+	 GaQJntJgCFOXI5MkB2TETIggdVRtPEaav0goMisQiWJKo+utZ/RfKbrcwBLTN9V/WpiUW
+	 slc7+/1nk9s+QNsbRBPYWm3okhi7AX0bCrUVutJSXvONhXtYQDyOxQ+zqSnmC+4olwcGR
+	 +IApjR+V82jbtX0G9Dc8xX6zraoach5ddxYrslVtm5W7+mBkoc+xrmXoLJM79MeQS6Gwh
+	 /waY1dTAQvbPLt6pwmasXiRVum7qpEwNRY16N74dpYdU+TzZXQhYtR2NAk4EJAVhVug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611632;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZbgakvGxE5YwGuFLlW9Ea8luX0j08vxHXMlmZEVN+cE=;
-	b=GZcRCrz/aK97/D7Gp6kAEnkekE40jx4yh4HMi97qIKqaY4DR4jHFzQ5DKUWImNt3khhN
-	 io/fBrLjmOIlH/r4j/Z5XdrS7BYXfoaX99JGiabweFe+THbO/MtVOCootQhWudJWV2AwJ
-	 6rvvb/nXndtEaEy2UA6jjmgS0awlOioh5pcxpkTWsIy57R5JgFwCUBqNoT3zwmffenI4P
-	 XG4x0Urfr0sikP4SeoHqWkqmKE0kzAzv+iCOFyMacHOOTrvAVhRA/sUYbVJoCScga0lP6
-	 sTgmnOsIF0+x6wmcv2WBMvhiU+NCBAtD/1c3Axr0SxnBG6ySd3ePSTsByXbwUSg341Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619840;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Tt9pFkQKyYBajK8guQNog+CELN3hsJWBdVZ5GnhvO1Q=;
+	b=t+7lXPfwPq6FTNV2BhSpxVb3poTYRenm4n8ViqCJKNQwfyFcOrMKqds2UlkJDhd3IkpX
+	 ncfhpHzjJkt7Y/yF7TXtiW+MD6tykE0ku8nD4mAZMRql13aZlYxehx0lhJC36bFUWT/Fk
+	 hvFiV6RQcJkvI4RUlntoJkM6y8staW1yx5iXu23NrtXpK3Vn5p7UmgW7xkvn7t6i5EVwl
+	 U/8eDICG6q9nXzCUiW/Elc4Qe3Cbi142J/8rLndE+/FJ9LKISRGJSWTzqARzwAzA3boBz
+	 Whv3ZHKL9h+iSUZ4sUKX+FZPEAJrMjgXiBrxXDpcS2oOg2aHiCINqZewChIVNqvqSEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTV14rWm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nBnH1mW8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="kmYbMG/b";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4409606A31F
-	for <linux-scsi@vger.kernel.org>; Mon,  7 Dec 2026 02:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D779606A321
+	for <linux-scsi@vger.kernel.org>; Mon,  7 Dec 2026 05:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D779606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTV14rWm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A6FD1F00936;
-	Mon,  7 Dec 2026 02:47:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796611632;
-	bh=ZbgakvGxE5YwGuFLlW9Ea8luX0j08vxHXMlmZEVN+cE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fTV14rWmAhUs0TgI0d0fIBT7m7WHcqe0+EtWAJFonnGdJk4OIGgzu01073PkpiYtH
-	 JJKz+9HSOF/6VHKkCoaXUdJmeuWVXmzaiV51xrZW8qfFnuBfiaa9o25zk+XMdRgYhg
-	 m9FqsWpI3Ac80NJauCdTLngYQMTmLubQ5bWmP/akY5z8Pp9X7BBQHAOERexJ1uJ7dD
-	 gHBx9S8cry12giHeg7ZqPb9aPBp07JgQDNutVLlDl+WjLbtBSH9Ig4sTifveVhc7Hd
-	 ALlJn3pXbi2cj3NKpjTCtqK20yBvxB6T4QsZuZRm3YVbCCQn6s4M//ibqpVez0B9mK
-	 EvI79K7Xz6KoA==
-Message-ID: <sashiko-outbox-253136@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] scsi: sd: Don't use WRITE SAME(10) on devices
- requiring 64-bit addressing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <f682ea7c8e3da2665b4d2e8d84d43fe6e05fa136.1796609223.git.chris@chrisdown.name>
-References: <cover.1796609223.git.chris@chrisdown.name>
- <f682ea7c8e3da2665b4d2e8d84d43fe6e05fa136.1796609223.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 02:47:11 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nBnH1mW8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kmYbMG/b
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746VHK4167189
+	for <linux-scsi@vger.kernel.org>; Mon, 7 Dec 2026 05:03:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Tt9pFkQKyYBajK8guQNog+CELN3hsJWBdVZ5GnhvO1Q=; b=nBnH1mW83GHQAolE
+	C4yYV9CcbyTpIPFkKrJSn8zvWxvmRFdnmSyeSiq1cfVzizlqxLanySKZlyNqKhZy
+	2AyT1JXU4C0PYCdwBt34kUlxXvJUqVv3QjZDb9tE5HEcCMU3oQXQZWoge6eQghuh
+	7cMInKpCt9AodF7B4DCmQNUlgtUOR4VteRxPih906xrQss4y4zyiyF5QBgs4engo
+	E/JCumonRjq1gCl2ls9XGGuRdtKF6fHh/Yn7DKzDZn5j/s+vnHAzM/9jBfrqYwOM
+	7pqvWfMPPb6/IlVpAFN50lbpZAELZbF6n5xRF7QiA681aMSxrHFx/zx8boPHNKct
+	K8hKdw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpr5gwk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-scsi@vger.kernel.org>; Mon, 07 Dec 2026 05:03:59 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b574438300so3543207a91.3
+        for <linux-scsi@vger.kernel.org>; Sun, 06 Dec 2026 21:03:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796619838; x=1797224638; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tt9pFkQKyYBajK8guQNog+CELN3hsJWBdVZ5GnhvO1Q=;
+        b=kmYbMG/bb3+KP8jdD0hJsvPyUha1yjvmczXMzDmTjb6cwyDesvhKHsRiiO3UnZur+1
+         k4z5QIiLIB8VrHcKcBJdmiSy8ZxJNUrY7oDkvx3RXppHj4v7X/SLmrU6ABOUVv4TQta+
+         ttKnpW+SPGPJW7RgI/fkWB3eKoA5eAYz0+vuLdTwP6H2ZM9rBMsi97OGARcjyDAKBQ0j
+         6C9ORoMQvAjIN7mA87AS/bpKkPIcn7sSvM3h9yfmrgy9M1phCcpAmDc/sS4PDmZU5Wfl
+         VR9UPT/a/J2e1039OjmJN3Ukl55MEE9VrooKS1bBHcH0Clsx4Quz86T8uTTZ4mjjHB3N
+         72qQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796619838; x=1797224638;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Tt9pFkQKyYBajK8guQNog+CELN3hsJWBdVZ5GnhvO1Q=;
+        b=MZlK31drGUTWOkzr7NHLuc4b7MnLritH6pKztK3YVNdUnM90W5b5GGYqltr2bdQReL
+         91eLIqTKD1HAzi744nEDbSJS1VSOQRFzflJZwJxMIluuVuxEt8JTg0hduyhwozfVJ00C
+         1I667VRbLY2mMp8AvUV6Nl6vcWKzOcbysAO7uIHSfCMLezLhJOaxefzWiPkx6Ky2rf/r
+         a6dWzm6DJCLs39y1OeFwX23W8oetutY9rbo5dPnBjykFTrginQnRMMdu1DPYDMIL97Ms
+         PMSZxYq+O20mlqLaRd1rnbwVSXDuWcsawLVHeqY+zlx0mdPzW4ijH6k+AQcb6kXar6sH
+         DM3Q==
+X-Forwarded-Encrypted: i=1; AL+hErE96UZiDcOwvUqu9JoLXujzKEkI2vYTpB1PiICcNAY549VJPJ9d+rGQBvtXgoo63jvF8zfKkfxQ+mC4@vger.kernel.org
+X-Gm-Message-State: AB4q+uGg37FwJkxcmnFoUxN898m1m03G55C5oa7uNSDeTOdf/2D7YogG
+	Zkf0im6xeI0W04tvcJ73cHy9glqwFzelzcQyFq08pl9npXb/p+Rqf0VfydrUbsJfR4l0DztmcWr
+	wK8dhqryhOla+LnzZwNfALjmHgI47u2AQhbDmTrnOfmUvilOG0TkTw+Ah+/qIkiHAdk0tm9gd
+X-Gm-Gg: AZFdTZdIEEDpBtvQMbIV4Rd5ZLtaVF5MeSsUJYsjrpVm2K+NF7SZT13FV8Rqpgskuvx
+	C3S+lK/F9nCD+NMTNuVHyD6ZT0TxcoyiRhfBCGQy97Exo8h2DXdDU3Y5la0TkCWjRZkuBueh3kl
+	qNt4HOjnUCQXo41RtDp4IKnmD7osbnwzEsjVZ7gdr6WxEbFJksIFeQVF993LtcoisshmRJATuWP
+	8KGld6qhJNfgD5Puim+cxkX8zfOOCMICtiRmdnP4zx/7l8ZH4HxxgSyHy8ZOdS2kYymZYL98vX3
+	cSDWjkENclSeRfbfdjTmSIp/2RPgSJ8zGNgs7aKfoMUSHtEIMAFMh3ndZnCZkRN8qJU4Iv1gM9q
+	9MDASqNUc4bk6IVp6mQ78TyCRxjQAU6QfGU9RAZklim1AxXqTZ8i+8TDFT6dptX+tdKUQdcDzna
+	iw5A==
+X-Received: by 2002:a17:90a:fc46:b0:3b5:4ce7:33de with SMTP id 98e67ed59e1d1-3b5e06a6562mr8106305a91.64.1796619837729;
+        Sun, 06 Dec 2026 21:03:57 -0800 (PST)
+X-Received: by 2002:a17:90a:fc46:b0:3b5:4ce7:33de with SMTP id 98e67ed59e1d1-3b5e06a6562mr8106278a91.64.1796619837135;
+        Sun, 06 Dec 2026 21:03:57 -0800 (PST)
+Received: from [10.218.31.125] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc36965sm14897776a91.8.2026.12.06.21.03.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 21:03:56 -0800 (PST)
+Message-ID: <87c1959f-d905-4b92-929d-a3c7800c0f5f@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 10:33:50 +0530
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,154 +115,79 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/6] soc: qcom: ice: Fix error path on resume failures
+To: sashiko-reviews@lists.linux.dev, Abel Vesa <abelvesa@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Harshal Dev <harshal.dev@oss.qualcomm.com>,
+        Eric Biggers <ebiggers@google.com>, Ulf Hansson <ulfh@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        "Martin K. Petersen"
+ <mkp@kernel.org>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        linux-crypto@vger.kernel.org, linux-scsi@vger.kernel.org
+References: <20261203-qcom_ice_pm_enable-v3-0-86f79ce468b5@oss.qualcomm.com>
+ <20261203-qcom_ice_pm_enable-v3-3-86f79ce468b5@oss.qualcomm.com>
+ <sashiko-outbox-247774@kernel.org>
+Content-Language: en-US
+From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-247774@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: T5hc36Bk3p0Ym87a8DJB9SDcPtWKo_1J
+X-Authority-Analysis: v=2.4 cv=Aup7T+9P c=1 sm=1 tr=0 ts=6b163e3f cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=8CMTvC2XaUfbMiJWqPUA:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX31CnZvqfrf4G
+ 5QW4vyuHXFM6C4grjYeTjUcgHKoSwWh++j6ywCGj0Xkicq/zsTmP//mY5tPX2cnYf8/UDXbk+IJ
+ KNFVZXSltyEHOrNoDZ+N8FYITU9M5dijMSCq9YlBJrvA5UjcJVVqVdnFxVpeQRVmgTw3qWbMyWl
+ zfXEh68CXH4UmqV7JZC/+NQPlA5ko6PEp7U6Y1vLeRiMaZ/UlULcjE1gcehDvExIKb7JL3MTO5v
+ Sq59ugiuRCvBH4FSRcR1gMCQTYtWzodhazISRzkjgMMvH+QU1ovEDfhyTihHGmOFu4iQKPb/Yzz
+ 3S3gyQ1JQ8XYyzscPRxF+Mag1xieSwIjIMK2zjUliG5HEhuP1828eIdUcw+gzythckFN0GZ2CfP
+ 4QPn1AJgE5RftI2A05KIgNZhikXO5ck+8e1iDVU2xDtJHO72o4b6sGCz/8Rsn4clzKDJM+jyHmF
+ gB7FFCiBRYYgTKTd9dQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfXzt7FdAw572+M
+ hr5bb1RVSVq8o2cPPKARk5h7L5P5lLVp9Zy8ECll3lZr20aNxE3j1sqhvCjd9UmA4ay1QEWHUn5
+ /9IiC04amky+th0kIIY2DMEw9OBUPpQ=
+X-Proofpoint-GUID: T5hc36Bk3p0Ym87a8DJB9SDcPtWKo_1J
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
+ spamscore=0 bulkscore=0 malwarescore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070011
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] scsi: sd: zeroing_mode_store() races with
-  sd_disable_write_same() on limits
-- [Medium] scsi: sd: negative shift in sd_can_use_ws10() when
-  sdp->sector_size is 0
-- [Low] scsi: sd: undefined negative shift in sd_can_use_ws10() during
-  sd_probe()
---
+>>  	qcom_ice_hwkm_init(ice);
+>> -	return qcom_ice_wait_bist_status(ice);
+>> +
+>> +	err = qcom_ice_wait_bist_status(ice);
+>> +	if (err) {
+>> +		ice->hwkm_init_complete = false;
+>> +		qcom_ice_disable_clocks(ice);
+>> +		return err;
+>> +	}
+> 
+> [Severity: High]
+> Does this fail to compile because qcom_ice_disable_clocks() is not defined
+> yet?
+> 
+> At this commit, qcom_ice_disable_clocks() is neither declared nor defined
+> anywhere in the tree, which breaks builds with
+> CONFIG_QCOM_INLINE_CRYPTO_ENGINE enabled and breaks git bisect.  The helper
+> is only introduced later in the series by commit "soc: qcom: ice: Add runtime
+> PM support".
+Ahh my bad, let me fix bisectibility issue in next rev.
 
-commit d91607e940cb786478fd4da55509a2852e600a66
-Author: Chris Down <chris@chrisdown.name>
+-- 
+Regards
+Kuldeep
 
-scsi: sd: Don't use WRITE SAME(10) on devices requiring 64-bit addressing
-
-This commit prevents sd from selecting WRITE SAME(10) modes for discard and
-write zeroes on disks larger than 2^32 logical blocks, and refuses them via
-sysfs.  It also caps max_ws_blocks at 0xffff in writesame_10_unmap mode and
-updates max_ws_blocks under the queue limits lock in
-max_write_same_blocks_store().
-
-> diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-> index 13e399631fa86..c43062feee2c1 100644
-> --- a/drivers/scsi/sd.c
-> +++ b/drivers/scsi/sd.c
-> @@ -146,6 +146,22 @@ static void sd_large_pool_destroy(void)
->  	mutex_unlock(&sd_mutex_lock);
->  }
-> =20
-> +/* WRITE SAME(10) only has a 32-bit LBA field. */
-> +static bool sd_can_use_ws10(struct scsi_disk *sdkp)
-> +{
-> +	sector_t max_blocks =3D (sector_t)U32_MAX + 1;
-> +
-> +	if (sdkp->capacity > max_blocks)
-> +		return false;
-> +
-> +	/*
-> +	 * sdkp->capacity is zero while a removable disk has no medium, but
-> +	 * the gendisk keeps its old capacity until the next revalidate.
-> +	 */
-> +	return get_capacity(sdkp->disk) <=3D
-> +	       logical_to_sectors(sdkp->device, max_blocks);
-> +}
-
-[Severity: Low]
-Can logical_to_sectors() perform an undefined negative shift here when
-sdp->sector_size is still 0?
-
-scsi_alloc_sdev() leaves sdev->sector_size zero-initialized, and sd_probe()
-calls device_add(&sdkp->disk_dev) before setting sdp->sector_size =3D 512.
-If a sysfs write to provisioning_mode or zeroing_mode runs in that window,
-sdkp->capacity is 0 so sd_can_use_ws10() evaluates ilog2(0) - 9 (-10)
-inside logical_to_sectors(), triggering a CONFIG_UBSAN_SHIFT warning.
-
-Returning early when get_capacity(sdkp->disk) is 0, or initializing
-sdp->sector_size before device_add(&sdkp->disk_dev), would avoid this.
-
-[ ... ]
-
-> @@ -602,6 +618,11 @@ provisioning_mode_store(struct device *dev, struct d=
-evice_attribute *attr,
->  		return -EINVAL;
-> =20
->  	lim =3D queue_limits_start_update(sdkp->disk->queue);
-> +	if ((mode =3D=3D SD_LBP_WS10 || mode =3D=3D SD_LBP_ZERO) &&
-> +	    !sd_can_use_ws10(sdkp)) {
-> +		queue_limits_cancel_update(sdkp->disk->queue);
-> +		return -EINVAL;
-> +	}
->  	sd_config_discard(sdkp, &lim, mode);
-
-[Severity: Medium]
-Can a sysfs write to provisioning_mode race with sd_probe() and hit
-undefined behavior in sd_can_use_ws10() before sdp->sector_size is set?
-
-CPU0                                CPU1
-sd_probe()
-  device_add(&sdkp->disk_dev)
-                                    provisioning_mode_store()
-                                      sd_can_use_ws10()
-                                        logical_to_sectors() <-- shift by -=
-10
-  sdp->sector_size =3D 512;
-
-device_add(&sdkp->disk_dev) publishes the sysfs attributes and emits
-KOBJ_ADD before sd_probe() sets sdp->sector_size =3D 512.
-
-If userspace writes writesame_10 during that window, logical_to_sectors()
-computes blocks << (ilog2(0) - 9).  This triggers a UBSAN
-shift-out-of-bounds splat (or traps under CONFIG_UBSAN_TRAP /
-panic_on_warn) and relies on undefined ilog2(0) behavior.
-
-[ ... ]
-
-> @@ -643,6 +664,13 @@ zeroing_mode_store(struct device *dev, struct device=
-_attribute *attr,
->  		return -EINVAL;
-> =20
->  	lim =3D queue_limits_start_update(sdkp->disk->queue);
-> +	if (mode =3D=3D SD_ZERO_WS10_UNMAP &&
-> +	    (!sd_can_use_ws10(sdkp) ||
-> +	     sdkp->max_ws_blocks > SD_MAX_WS10_BLOCKS)) {
-> +		queue_limits_cancel_update(sdkp->disk->queue);
-> +		return -EINVAL;
-> +	}
-> +
->  	sdkp->zeroing_mode =3D mode;
->  	sd_config_wzeroes_unmap(sdkp, &lim);
->  	err =3D queue_limits_commit_update_frozen(sdkp->disk->queue, &lim);
-
-[Severity: Medium]
-Could a concurrent sd_disable_write_same() bypass the max_ws_blocks check
-and leave stale write-zeroes limits committed?
-
-CPU0                                CPU1
-zeroing_mode_store()
-  lim =3D queue_limits_start_update()
-                                    sd_done()
-                                      sd_disable_write_same()
-                                        no_write_same =3D 1
-                                        max_ws_blocks =3D 0
-                                        blk_queue_disable_write_zeroes()
-  max_ws_blocks > SD_MAX_WS10_BLOCKS
-    (false: 0 <=3D 0xffff)
-  zeroing_mode =3D SD_ZERO_WS10_UNMAP
-  sd_config_wzeroes_unmap(sdkp, &lim)
-  queue_limits_commit_update_frozen()
-    <-- restores stale > 0xffff limit
-
-sd_disable_write_same() runs from sd_done() without q->limits_lock, so it
-can zero sdkp->max_ws_blocks and q->limits after lim is snapshotted.  The
-check then sees max_ws_blocks =3D=3D 0 and commits the stale > 0xffff-block
-max_write_zeroes_sectors back to the queue.
-
-In this commit, that allows oversized REQ_OP_WRITE_ZEROES requests to
-truncate nr_blocks to 16 bits in sd_setup_write_same10_cmnd().
-
-Commit "scsi: sd: Fix truncation of WRITE SAME(10) requests that don't
-fit" later prevents silent truncation by returning BLK_STS_TARGET, but the
-restored non-zero limit still breaks blkdev_issue_zeroout() fallback so
-REQ_NOUNMAP and oversized write-zeroes requests fail with -EREMOTEIO.
-
-Validating lim.max_write_zeroes_sectors and checking sdp->no_write_same
-after freezing the queue (with a fresh limits snapshot) would close the
-race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796609223.gi=
-t.chris@chrisdown.name?part=3D2
