@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610093;
-	b=bWfaIOFEV6HndlzLvaJ1nHn4Cw+U+NL23ML1Xa0dQSayaZegix9jPV93x5QnQtrDfp96
-	 VbU9HKL78mPY/xyczHdhtQSBNrKCUz6N98+4Pmmu+3D+Ge9CbrNQuwMSQ6DtUeCUkVud2
-	 3H0x2gNMgeGYUTMmB5ySKS9OrEMFntP6PV2cUQvVQxOK0/pV6VPgsE3AUqO6r+/aCnqWU
-	 9pSxleMTl1qrwihQI6WsvwnMjLKYcIxvGzp3APpXsYiwuM8IIofMjR6bZy1irahPzFpDv
-	 4EqDE1Cjo4jg8sB6JsSVAY7gOBdO+Y85X7wNJzIRxM4d688C0CbXJYSSmPY0jgMcJYw==
+	t=1796610095;
+	b=MDgBpitvCKhRFxPnBYMSwCAIqgcqaoBwhPKY2LA1RPtGVaV0XirFKE5/yhO1pdOyZ/Dg
+	 JxIRLvZIi4EPOkwn1Rr8/wZEAC3PZeABLWPyKc09NzY+HIwNm6MXzUPCXPD1IToFON5bY
+	 BDEudOuC0oy3AFG77Ij0aLtDcI4AC6SIq/eM+EKDOqsN/kvGXb2MsCFSO49UHn5xeukf3
+	 DO9AUkHYKWlj2FDTMV1Wv0yCqpbGWJU6664m2CbjtNhav85m7AYrGAueieFCYK2Yaq7qr
+	 65XatUp3L0aC6D2yJbif/dIGlRtsO8MflNL5ShPuH+pR76G7Ph5bk2MNT/PMpjYxjpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=UZtCQjB9heKOT7JxCXh/8yDSpcd+pw5gD6D96AUbYHs=;
-	b=4ea+LSoV9C4mlvoS3jNQiKT6niTGmmZA91oM0tQnItnKeYavvZP+aVB8mOeTms2XDiAm
-	 LpQDqZg+AhjeficzD9+pZZvCqauM5r4l/x0K2zetccq+m6X1tyT+dnp66bq7XLfZqlp4j
-	 Yki5AfBwsUakzIGfjWprkfPAMSuuNeCIqQPm24AHyZuODQjOaW3+qIgRHqpzu2y02zHlk
-	 +7bdbmz6cRlsfvoTYrb23K+jV2z2q1FYdv/PrZLKyI/1QkEugOhfyv1K6ch40c6l6JO6w
-	 6HyykBgRc/9LkIQasz4gxyB/bf52V7NGZdWk8hcxs7SAOdK8AXBdrhTOBR+44+T909g==
+	bh=tCYfVp9GFSD6ItMT71vCPHJwAp8YM0chHjLwv4yUrDU=;
+	b=5DwunqvhXMP6IRKXpjynyjLOo+7WSA4KZLDnmPERc86WhYBsMhkYwCMK+CKH8kNW2RDT
+	 fTseSJaiBkpQ/dIhID3Tomme0BvnmvM4LQEHCxI/IffAB/hFzI9tOgc0IFohUV9xkAmKc
+	 59VOiqocCMxdmbQidS2YzHdWJAG8ZZXnAbLlIwvBkYO/1/HSJ3y3Ku8CL8DW4z1QMa8pT
+	 ptzvjlrPvLJ1aI1+8C2CzlqEBXNl4bml4FGQsHnM6yt9/H/M1xAXn3MmB9wFrAcxMqEHl
+	 Nz0+S2CpBIE+RYGMsiNLCeCywj+Lmjsp710YssIly3UCz477gL0MQQHPEIcm/bTrCFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=byGStGqm;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="ZWHW/QOx";
+	arc=none smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCC1606A33E
-	for <linux-scsi@vger.kernel.org>; Mon,  7 Dec 2026 02:21:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DCC1606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F37606A33F
+	for <linux-scsi@vger.kernel.org>; Mon,  7 Dec 2026 02:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F37606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=byGStGqm
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b0d126f631so21848927b3.2
-        for <linux-scsi@vger.kernel.org>; Sun, 06 Dec 2026 18:21:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZWHW/QOx
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4c685c751so21891347b3.1
+        for <linux-scsi@vger.kernel.org>; Sun, 06 Dec 2026 18:21:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796610092; x=1797214892; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796610094; x=1797214894; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=UZtCQjB9heKOT7JxCXh/8yDSpcd+pw5gD6D96AUbYHs=;
-        b=byGStGqmpTfBmBtefv1U1bic3ri/t8eFfQxenLmv3+kMaRhBtVqdT2BArLfLLYSCG1
-         AWdnkxvLLJ8DGBInTnprz7lySKCiIMgZIRcyRAITVaAwuEBBwfzoJMA/C/lwrPLwKbH7
-         F3ZSumSumi/Csb1q0G5JWoUheFy90PbuMQjDk=
+        bh=tCYfVp9GFSD6ItMT71vCPHJwAp8YM0chHjLwv4yUrDU=;
+        b=ZWHW/QOxdsTSgYgSdDn9ombz+BWbEqNAp2TWJwqv8lxkYS6CV+qBR7UVLFgOgmPeid
+         4krAUIkFB6iOQpL9svl3e5d8llJcxmf7e+cGIlVG+WqAFL8fnDULjEfoeaJ+7yAQw/Vo
+         +RLJxOJhQV/cBDjRZ5aA0hwUUB6ofVUX6rmRI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796610092; x=1797214892;
+        d=1e100.net; s=20260707; t=1796610094; x=1797214894;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UZtCQjB9heKOT7JxCXh/8yDSpcd+pw5gD6D96AUbYHs=;
-        b=aW4lhTycJkF8VxI5uLH5rFnSr0/225dk9sBjQS+9GkLFRIDZb4UQOhhEknQcIcKdFE
-         kF7+7GZHqUsr2NCAFFCYSvNs6e9iGzJs/PmLEPfMD78WIX7pnRK5QIqE6qqGq0zqPL/X
-         ZI+FyHPDvL8MDGIkaOYqljn4bvlI/uUivJ2KK9fiVige5fSM+Hm8ibsZH8UJXXAKEKk5
-         xktQFhj+AEuFg1hCLPe/LglnVObu9dc+AXlf8IvXecYHEZ0e4wydvuMIlcSvQ9zZu9mO
-         Rs4g4ayyh+ie7G5VZ9bK7D2/vMoGhyiRHl4AlL1VvjqFUsWJAjAEruktD93VYUsyKcyB
-         /T0g==
-X-Forwarded-Encrypted: i=1; AL+hErEgnuWgSmB+P8flqMLuIIJlIbnoLpEzq3F5gTTShD1b+QXXakpqSEHwj9XSez+Uv2eOC/bNS3z2Gq5i@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrngsxTTOMzwS0ZzSrniJ56AhyVFqB9/2ookk8xl9FxMHTsbOh
-	U3H4L+JVxhshrFiRMIVuuDneP1mSLXV5+ZElBZSEIvB7Y3/G7oIPaGZsEv+Bcrd4hoKscYTk4Jx
-	lM2lkSlSvo104hnI=
-X-Gm-Gg: AZFdTZeYDvd+aTXPXvdU9CKDlkxt6BSyHlSd8MbzOkNqQe5KqW3r+sIT7Lu1ZMuXqRe
-	MyXpCVAkjdl7ZufEI89rkjtYBq06HHjR+dI/kOJsjx8uOvxopxtBB/T0gSiRFPFfnYU4lEIZxKD
-	yJx3ySviEVBx0IuuzrNRhRY29UbK9/uUkO6y9MnyoxkEgBtz2mihJTgcnFEqlMjqJ29wiK01hRr
-	20LgAaP7Bt+AmozesJ4KreOU/GJvQOwIP4MVamzAE4nFCmrSuso9kov3VSORaoNCugWKOdkpAS4
-	PiBlOeK18F3y1Dvo/M/e37/G+vAaNZHIMtG8QaOszRtfe/YKUeS8UaXnr4NMo5IKqxIaWrZf/dt
-	jLY7YmEOOMXMXh6Z5B+7GxZYCdTjqNOp1ZrS0uYpRj/qq0aYhVeahDJ5NgaVhccFRtJXuRUPIDz
-	xVOgPVWA9yf12+OM7fvCVJFmY1xcjobe+6oPpgwX+7WHnb7EsJVdS39udxI2AJ/o+xi/Qyhsu7Q
-	i50sxVEn16ZSgqfO8QUjyEpK4FwwQeRtbFzY04u3P3lGZrGQDRido4TWQlVh9pdVxYGQ3GvxC2L
-	VGe5yzojffvy6TBSFYj+8MkH+ex2j+idBjcqH36rJzyMfGQcu6sgJ5y1Bk+PPgldJQdgsm3r6sE
-	4mmg/K3+gr/M8t4aV4IUFHR6H0OkUzbDp+FN/PGJPj6y+AYJoD9A4KohdpyAXFfwX1A4LCjo928
-	wBkbzhoX55J/LFzhWfm+QlrY/JiSJ3s9G62irszDywephvu99hvclfGBLyqOtDpBuySOlmmyl9w
-	3wedNkaf2/bapKxnqo2IB6HnhdYWaOVUz4oXOnjCwfb
-X-Received: by 2002:a05:690c:4b88:b0:8ad:bc2e:aad1 with SMTP id 00721157ae682-8b66063c53fmr40303527b3.17.1796610092084;
-        Sun, 06 Dec 2026 18:21:32 -0800 (PST)
+        bh=tCYfVp9GFSD6ItMT71vCPHJwAp8YM0chHjLwv4yUrDU=;
+        b=rUqkZnfRrNW+qow4D4vZqviTpCwu5kUW6gK4uCkVRh/xK2fc4U+Fx+AfOtF6KObWSw
+         VPuUT2AEdb8nPQsoU8PhXE2uRdAD3mY4+kOlQnphIWUlUCMASEHtblQ8bV/trlZDymSO
+         WOxj4Hrdas/lwTXL+bMmoUzSRG8Qu5vg9kcAvHCwWVstpm3CGtwILoLLW5KFeJy3j85y
+         vtIMlIhbXLasTKnCvFYH77pnzem/r12zsPB3SVFxbuEO+T3E9RBGHDro9alBtk7IrKRd
+         Nsjx28j9Td2AJjDngl0vxX24ocmqKBdoky1U3led63/Kv1X9SVb2ULb4+4zQDx0u33+D
+         Ak2Q==
+X-Forwarded-Encrypted: i=1; AL+hErEI0u3cBFTCwIi9+g+PG3ME2eA8/MwjNyd4zpi1Oj6oStdIuZ74E1L8WN8HUQJHoMTrY1kFjel0VAuc@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9ofyFhCN8nTnCaXUkPYEmMRj2tHyoq432yuBxy8d6expAnkAF
+	+FcdW/uCU4oDle9P3nGAfhXmIcTrNsO/+/RR2NVlV06wZ+lFVp+/sEKocxWl4HOX2YQ=
+X-Gm-Gg: AZFdTZesCwn6A2DzCvLrp9NLdKOfo0C9pj/XSohUso4vHrkWW84+yYgrbpWbOH/lTXB
+	GI7uKDbtJCQyEHx4urDXSTZgbdzRPldKL0RWXpuT9b/QUlCmTkiYa22n0jNHIi2LnwP+WHnQFDg
+	IM6Dco4zDtdYz0Dq/yMsGoNCaSPPij8WA9WA+oSqyHQoJC7l05sQVl6N9PYFIQHmpr0Y1+sbKEm
+	6DhEwjzoXeFP8Tf+J39p8dF8dFRlrc7g5gATmV9YmlyzIWoyXtr9iUh6ffEoeV+c/W16fcHMYB+
+	KWk1aDN/UbpNnse08CY4RuXkLCaTCLrJjf9DPUnlVkwgYYtm6AyPKPHWo9nsHq25sk5gx/WxGXC
+	eDPy1YaU9FzFkuqNtriQ+gj2bn0fz8MlzsRiO/aUMu/oln3eXEaXkoFPyMBfADtawJHcOGBvck9
+	3yaAShKaFIt1tuPtCzYZxgOnsy/hEnLu+Kjjl+OTic7NRibsQPTIKlOxvk8UV42Huv59EhQLLEZ
+	hs/UAyxrZYX1xx/cIQ33XGh1mrDp/5yNnwuU7CVlDI4HGKWZnjVO6jKrL2MGFNsa5VomRlr0eXo
+	JHEkhp5QkbrtmvF0au4ITbV2TITA5gyc0U7UPY9ou375yz4k4XAOc5rfG0ejknJoMd27/X9fYDj
+	fEieisLlIetO+gD7mYpLBzheGLtSDMSryQCSetkz8zblNlx16oGiwSrPBwAd3vdsaG/nMz5wI/o
+	IxCfrxjYxt0WRmKybqCVonMM8gyt9Dmn5kjJoE842xNdrZSMVICB4pt+PWUrotRXbYxktXJlbAy
+	oidCGoJaea6CZKHFvyhI1Y4
+X-Received: by 2002:a05:690c:6d08:b0:8b4:d44a:c4ce with SMTP id 00721157ae682-8b660d7b138mr35709657b3.82.1796610094178;
+        Sun, 06 Dec 2026 18:21:34 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2c6fcsm4180128d50.22.2026.12.06.18.21.30
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d547e7sm40502377b3.17.2026.12.06.18.21.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:21:31 -0800 (PST)
-Date: Sun, 06 Dec 2026 18:21:29 -0800
-Message-ID: <f682ea7c8e3da2665b4d2e8d84d43fe6e05fa136.1796609223.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 18:21:33 -0800 (PST)
+Date: Sun, 06 Dec 2026 18:21:30 -0800
+Message-ID: <edd3dae0547bdb67dceae680c9bcbca11ec95e6a.1796609223.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796609223.git.chris@chrisdown.name>
 References: <cover.1796609223.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v4 2/4] scsi: sd: Don't use WRITE SAME(10) on devices
- requiring 64-bit addressing
+Subject: [PATCH v4 3/4] scsi: sd: Fix WRITE SAME(10) count truncation and
+ defer capacity growth
 To: "Martin K. Petersen" <mkp@kernel.org>,
     "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
 Cc: Christoph Hellwig <hch@lst.de>,
@@ -108,132 +107,175 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-WRITE SAME(10) only has a 32-bit LBA, but sd uses it for discard in
-writesame_10 mode and for write zeroes in writesame_10_unmap mode
-whatever the capacity. On a disk with more than 2^32 blocks, requests
-above that wrap around and unmap or zero blocks at the start of the
-disk, and still report success.
+sd changes provisioning_mode and zeroing_mode before it freezes the
+queue to commit the new limits, so requests that were already queued
+and sized for the old limits can go out as WRITE SAME(10) with a
+truncated count. For example, writing writesame_10 to provisioning_mode
+while 0x20000-block discards are queued sends them with a count of
+zero. A shrink that moves the disk to writesame_10_unmap does the same
+to queued write zeroes.
 
-Don't pick these modes, and refuse them and writesame_zero in sysfs,
-unless a 32-bit LBA can address the whole disk. A larger disk that only
-supports LBPWS10 now gets discard disabled, and write zeroes without
-UNMAP.
+Only change the modes once the queue is frozen. That includes
+max_write_same_blocks_store(), where sd_config_write_same() picks the
+zeroing mode again. zeroing_mode_store() doesn't change the write
+zeroes limit, but sd_disable_write_same() clears max_ws_blocks without
+waiting for the queue, so the store can accept writesame_10_unmap while
+larger write zeroes are still queued.
 
-The block count is only 16 bits as well, so cap the write zeroes limit
-at 0xffff blocks in writesame_10_unmap mode, and refuse that mode in
-sysfs if max_write_same_blocks is larger. max_write_same_blocks_store()
-now changes max_ws_blocks under the limits lock, so that this check sees
-the value the limit was set from.
+sd_revalidate_disk() can't freeze the queue while it still sends
+commands, so sd_config_discard() moves down to the commit. A capacity
+that shrank or stayed the same is set before the commit, because
+sd_can_use_ws10() reads the gendisk capacity, and the modes need to be
+chosen for the new size. To avoid exposing a disk that just grew past
+2^32 blocks while it is still in a WRITE SAME(10) mode, set a grown
+capacity after the commit instead, under the limits lock and from
+sdkp->capacity, as another revalidate may have run in between. It isn't
+set with the queue frozen, as lockdep complains about sending the uevent
+with the queue frozen.
 
 Fixes: c98a0eb0e90d ("[SCSI] sd: Logical Block Provisioning update")
 Fixes: e4b878371b85 ("sd: implement unmapping Write Zeroes")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- drivers/scsi/sd.c | 43 +++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 39 insertions(+), 4 deletions(-)
+ drivers/scsi/sd.c | 57 +++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 48 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index 13e399631fa8..c43062feee2c 100644
+index c43062feee2c..2de9757ea1fa 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
-@@ -146,6 +146,22 @@ static void sd_large_pool_destroy(void)
- 	mutex_unlock(&sd_mutex_lock);
- }
+@@ -605,6 +605,7 @@ provisioning_mode_store(struct device *dev, struct device_attribute *attr,
+ 	struct scsi_disk *sdkp = to_scsi_disk(dev);
+ 	struct scsi_device *sdp = sdkp->device;
+ 	struct queue_limits lim;
++	unsigned int memflags;
+ 	int mode, err;
  
-+/* WRITE SAME(10) only has a 32-bit LBA field. */
-+static bool sd_can_use_ws10(struct scsi_disk *sdkp)
-+{
-+	sector_t max_blocks = (sector_t)U32_MAX + 1;
-+
-+	if (sdkp->capacity > max_blocks)
-+		return false;
-+
-+	/*
-+	 * sdkp->capacity is zero while a removable disk has no medium, but
-+	 * the gendisk keeps its old capacity until the next revalidate.
-+	 */
-+	return get_capacity(sdkp->disk) <=
-+	       logical_to_sectors(sdkp->device, max_blocks);
-+}
-+
- static void sd_config_wzeroes_unmap(struct scsi_disk *sdkp,
- 				    struct queue_limits *lim)
- {
-@@ -602,6 +618,11 @@ provisioning_mode_store(struct device *dev, struct device_attribute *attr,
+ 	if (!capable(CAP_SYS_ADMIN))
+@@ -623,8 +624,12 @@ provisioning_mode_store(struct device *dev, struct device_attribute *attr,
+ 		queue_limits_cancel_update(sdkp->disk->queue);
  		return -EINVAL;
- 
- 	lim = queue_limits_start_update(sdkp->disk->queue);
-+	if ((mode == SD_LBP_WS10 || mode == SD_LBP_ZERO) &&
-+	    !sd_can_use_ws10(sdkp)) {
-+		queue_limits_cancel_update(sdkp->disk->queue);
-+		return -EINVAL;
-+	}
+ 	}
++
++	/* Queued discards are sized for the old mode. */
++	memflags = blk_mq_freeze_queue(sdkp->disk->queue);
  	sd_config_discard(sdkp, &lim, mode);
- 	err = queue_limits_commit_update_frozen(sdkp->disk->queue, &lim);
- 	if (err)
-@@ -643,6 +664,13 @@ zeroing_mode_store(struct device *dev, struct device_attribute *attr,
- 		return -EINVAL;
- 
- 	lim = queue_limits_start_update(sdkp->disk->queue);
-+	if (mode == SD_ZERO_WS10_UNMAP &&
-+	    (!sd_can_use_ws10(sdkp) ||
-+	     sdkp->max_ws_blocks > SD_MAX_WS10_BLOCKS)) {
-+		queue_limits_cancel_update(sdkp->disk->queue);
-+		return -EINVAL;
-+	}
-+
- 	sdkp->zeroing_mode = mode;
- 	sd_config_wzeroes_unmap(sdkp, &lim);
- 	err = queue_limits_commit_update_frozen(sdkp->disk->queue, &lim);
-@@ -708,14 +736,13 @@ max_write_same_blocks_store(struct device *dev, struct device_attribute *attr,
+-	err = queue_limits_commit_update_frozen(sdkp->disk->queue, &lim);
++	err = queue_limits_commit_update(sdkp->disk->queue, &lim);
++	blk_mq_unfreeze_queue(sdkp->disk->queue, memflags);
  	if (err)
  		return err;
+ 	return count;
+@@ -654,6 +659,7 @@ zeroing_mode_store(struct device *dev, struct device_attribute *attr,
+ {
+ 	struct scsi_disk *sdkp = to_scsi_disk(dev);
+ 	struct queue_limits lim;
++	unsigned int memflags;
+ 	int mode, err;
  
-+	lim = queue_limits_start_update(sdkp->disk->queue);
+ 	if (!capable(CAP_SYS_ADMIN))
+@@ -671,9 +677,15 @@ zeroing_mode_store(struct device *dev, struct device_attribute *attr,
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * Write zeroes queued before sd_disable_write_same() cleared
++	 * max_ws_blocks can be too big for WRITE SAME(10).
++	 */
++	memflags = blk_mq_freeze_queue(sdkp->disk->queue);
+ 	sdkp->zeroing_mode = mode;
+ 	sd_config_wzeroes_unmap(sdkp, &lim);
+-	err = queue_limits_commit_update_frozen(sdkp->disk->queue, &lim);
++	err = queue_limits_commit_update(sdkp->disk->queue, &lim);
++	blk_mq_unfreeze_queue(sdkp->disk->queue, memflags);
+ 	if (err)
+ 		return err;
+ 	return count;
+@@ -722,6 +734,7 @@ max_write_same_blocks_store(struct device *dev, struct device_attribute *attr,
+ 	struct scsi_disk *sdkp = to_scsi_disk(dev);
+ 	struct scsi_device *sdp = sdkp->device;
+ 	struct queue_limits lim;
++	unsigned int memflags;
+ 	unsigned long max;
+ 	int err;
+ 
+@@ -737,6 +750,9 @@ max_write_same_blocks_store(struct device *dev, struct device_attribute *attr,
+ 		return err;
+ 
+ 	lim = queue_limits_start_update(sdkp->disk->queue);
++
++	/* Queued write zeroes are sized for the old limit and mode. */
++	memflags = blk_mq_freeze_queue(sdkp->disk->queue);
  	if (max == 0)
  		sdp->no_write_same = 1;
  	else if (max <= SD_MAX_WS16_BLOCKS) {
- 		sdp->no_write_same = 0;
+@@ -744,7 +760,8 @@ max_write_same_blocks_store(struct device *dev, struct device_attribute *attr,
  		sdkp->max_ws_blocks = max;
  	}
--
--	lim = queue_limits_start_update(sdkp->disk->queue);
  	sd_config_write_same(sdkp, &lim);
- 	err = queue_limits_commit_update_frozen(sdkp->disk->queue, &lim);
+-	err = queue_limits_commit_update_frozen(sdkp->disk->queue, &lim);
++	err = queue_limits_commit_update(sdkp->disk->queue, &lim);
++	blk_mq_unfreeze_queue(sdkp->disk->queue, memflags);
  	if (err)
-@@ -1230,13 +1257,21 @@ static void sd_config_write_same(struct scsi_disk *sdkp,
+ 		return err;
+ 	return count;
+@@ -3827,7 +3844,9 @@ static void sd_revalidate_disk(struct gendisk *disk)
+ 	sector_t old_capacity = sdkp->capacity;
+ 	struct queue_limits *lim = NULL;
+ 	unsigned char *buffer = NULL;
+-	unsigned int dev_max;
++	unsigned int dev_max, memflags;
++	sector_t sectors;
++	bool grown;
+ 	int err;
  
- 	if (sdkp->lbprz && sdkp->lbpws)
- 		sdkp->zeroing_mode = SD_ZERO_WS16_UNMAP;
--	else if (sdkp->lbprz && sdkp->lbpws10)
-+	else if (sdkp->lbprz && sdkp->lbpws10 && sd_can_use_ws10(sdkp))
- 		sdkp->zeroing_mode = SD_ZERO_WS10_UNMAP;
- 	else if (sdkp->max_ws_blocks)
- 		sdkp->zeroing_mode = SD_ZERO_WS;
- 	else
- 		sdkp->zeroing_mode = SD_ZERO_WRITE;
+ 	SCSI_LOG_HLQUEUE(3, sd_printk(KERN_INFO, sdkp,
+@@ -3881,8 +3900,6 @@ static void sd_revalidate_disk(struct gendisk *disk)
+ 			sd_zbc_read_zones(sdkp, lim, buffer);
+ 		}
  
+-		sd_config_discard(sdkp, lim, sd_discard_mode(sdkp));
+-
+ 		sd_print_capacity(sdkp, old_capacity);
+ 
+ 		sd_read_write_protect_flag(sdkp, buffer);
+@@ -3925,10 +3942,32 @@ static void sd_revalidate_disk(struct gendisk *disk)
+ 
+ 	sdkp->first_scan = 0;
+ 
+-	set_capacity_and_notify(disk, logical_to_sectors(sdp, sdkp->capacity));
+-	sd_config_write_same(sdkp, lim);
 +	/*
-+	 * WRITE SAME(10) only has a 16-bit count field. Split larger
-+	 * requests so that they fit in it and can still unmap.
++	 * The WRITE SAME(10) modes can't address all of a disk with more than
++	 * 2^32 blocks, so don't show a bigger capacity until the modes have
++	 * been chosen for it.
 +	 */
-+	if (sdkp->zeroing_mode == SD_ZERO_WS10_UNMAP)
-+		sdkp->max_ws_blocks = min(sdkp->max_ws_blocks,
-+					  (u32)SD_MAX_WS10_BLOCKS);
-+
- 	if (sdkp->max_ws_blocks &&
- 	    sdkp->physical_block_size > logical_block_size) {
- 		/*
-@@ -3426,7 +3461,7 @@ static unsigned int sd_discard_mode(struct scsi_disk *sdkp)
- 		return SD_LBP_UNMAP;
- 	if (sdkp->lbpws)
- 		return SD_LBP_WS16;
--	if (sdkp->lbpws10)
-+	if (sdkp->lbpws10 && sd_can_use_ws10(sdkp))
- 		return SD_LBP_WS10;
- 	return SD_LBP_DISABLE;
- }
++	sectors = logical_to_sectors(sdp, sdkp->capacity);
++	grown = sectors > get_capacity(disk);
++	if (!grown)
++		set_capacity_and_notify(disk, sectors);
+ 
+-	err = queue_limits_commit_update_frozen(sdkp->disk->queue, lim);
++	/*
++	 * Queued requests are sized for the old modes, so only change the
++	 * modes once the queue is frozen.
++	 */
++	memflags = blk_mq_freeze_queue(sdkp->disk->queue);
++	if (sdkp->media_present)
++		sd_config_discard(sdkp, lim, sd_discard_mode(sdkp));
++	sd_config_write_same(sdkp, lim);
++	err = queue_limits_commit_update(sdkp->disk->queue, lim);
++	blk_mq_unfreeze_queue(sdkp->disk->queue, memflags);
++	if (grown) {
++		mutex_lock(&sdkp->disk->queue->limits_lock);
++		sectors = logical_to_sectors(sdp, sdkp->capacity);
++		set_capacity_and_notify(disk, sectors);
++		mutex_unlock(&sdkp->disk->queue->limits_lock);
++	}
+ 	if (err)
+ 		goto out;
+ 
 -- 
 2.56.1
 
