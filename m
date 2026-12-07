@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796605852;
-	b=G6XBbluUbt2sWeCkP8Tdzptp34FiG9yW10RoipCnnJAwHyuGLn7DNz3gkr2KuyJQaF+l
-	 8KCtZBgrVCQyoxzZ2vkvQFzz66J8wCC088Ni6Zz70f+7JiTFGyCsX3q5UpttFxn5SJNxY
-	 iaIU9xphICp08+pCaHXj3KxPirWHcysYaF7ArxEM5bNqZW/nX7L9VwdScxcmz4UwMgCn/
-	 xGVeFtuJ6bwITb83fsHC+Lydi3E8/JuB501RbSIjfr0Y49Q1Bbt1Idyv4IhPvF+U+p7x0
-	 mDXM9VKultW/3WILAk1eYMg8Qv5207U30ZRk+IzKTHaWQYTe81/9rtpn2fRIuYDEeCQ==
+	t=1796606060;
+	b=cCIlUJv3QZ6Xr3HkDOJDTSgcTAVwrdZ95ahFW+ah+rZBtFs4TnvmMKVMp7DV/htuZtnU
+	 hUhqf5B6QIG9j2NcqYd6aG7kFFPtoc2lAVOuvQ7iyfyP7H+2HtVQAs62FvMamPcyQaeWr
+	 LDUWCeksH0nvLDftwM7mi8SaG4bPcxPrtDwnLqWe6RNe5qOXHCtcDYctItATRve5S2FZF
+	 x9fzVt0mY0OdLRkK0OD1amqf7p9aXXBp5hKnOlpEEohYiypIGMtzajUyRWRLkBRnbRA1e
+	 kruqjew8c4p+TPN44Cr7AoZqYp4XWXU22wSokyQk83QeQ0rxVZRjWerDyVBlv7AG6EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796605852;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606060;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BfDz8s9XmxivKQScHXV5lbMA+vXHPrz0dHfOEc6LodI=;
-	b=DiGNtNY3Qql21Qa2HDCbUz/w+c5KL16mQtLmyZUh9vospta40Snlmb9fVLS0gla8hQOe
-	 fljD5rEGXaGhUesLnY3W+iM/hjmmdFAkF0CsuI7H7YL8QxvW8inAlmyUXg3f3Nv/63dd3
-	 eaHluT+a3U6yeDvoQmnKFkZpcXoxLOG6Ra7Y9JGPB04b1gqkQRZmFayespQdPrPPIUo2c
-	 helFyfgHUYQJXFuTL0/ZDXoAWpC7LzhRpO/Op3a1h7P5vPR+MLV2bwL943PqxXs2Z0K0g
-	 udLBPKTqwVZ796cFrzS9YMS3hi2KZusgfBClYQVYSxa+5JNzniqQLQnK2kZ+oDed+YA==
+	bh=ht4JmMRxNrBNYBJRp/lmUfcFWe6+F5rafKLVoaZxOKY=;
+	b=TQU5gNNSUpjf1VmqXDAD82mh3GQw2a7b76v7N3BC8EmAn+GV4Ii9jtfPXwi0TlzOkGsL
+	 MB3EC/i27MR5zQcpKZ1B8YUGI8g53bO2KrQEwmSH/um4f55LQ7tq225/hA05JAJmdR6wP
+	 lRFhyEWnCavHgev9IwTHP0gXphXJGooMvWXhdwP8oA6airN7dpzvoa23qOfgzCpvxFYFM
+	 6lXLh2gKHvSZbdAQuOHTgCcYeyW1sVefXxx+XVMF1/X7LH33hJFq+OyduUVZ2yktGcrXD
+	 Ptpjoyu8nUNnTgxbhyu65q9mwwcsnLf7iNXI2Kvi4eqX9iJ6yAmLG7YvsmWAJgf0ZOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ii31OCBQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=LQyT7yHj;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38732606A31F;
-	Mon,  7 Dec 2026 01:10:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2ECA606A31F;
+	Mon,  7 Dec 2026 01:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2ECA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ii31OCBQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CA2F1F00936;
-	Mon,  7 Dec 2026 01:10:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796605851;
-	bh=BfDz8s9XmxivKQScHXV5lbMA+vXHPrz0dHfOEc6LodI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Ii31OCBQVU5ERbfFnt74+YCu7IqkkTGQnCwvAM4FyXGUBgIPkjnHqF4Prhnv13KbM
-	 rX5seYg0IYewW9AJmqRSXP9LcTm/FYFwiPDefWK1QF251v9S5zhKCScugOab215S8U
-	 X7SaWLtWeJsO2igVd1VzM/vHB6MoUuH5v/rFtBoI=
-Date: Sun, 6 Dec 2026 17:10:50 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Jyun-An Chen <jun930436@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Nilesh Javali <njavali@marvell.com>,
- GR-QLogic-Storage-Upstream@marvell.com, "James E.J. Bottomley"
- <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
- <mkp@kernel.org>, linux-scsi@vger.kernel.org
-Subject: Re: [PATCH 0/2] lib/btree: fix two bugs with key 0
-Message-Id: <20261206171050.cee7383acdb056f08e8481fa@linux-foundation.org>
-In-Reply-To: <20261205230723.96179-1-jun930436@gmail.com>
-References: <20261205230723.96179-1-jun930436@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=LQyT7yHj
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jjPJP57hmz1XM5kt;
+	Mon,  7 Dec 2026 01:14:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796606051; x=1799198052; bh=ht4JmMRxNrBNYBJRp/lmUfcF
+	We6+F5rafKLVoaZxOKY=; b=LQyT7yHju0sbZ0Psv82R6sfPYTIyle2prPDUmP9e
+	lX1se3GVQAk0vtaWlEqP0yp4EvrHQ6ASD7i3T3E4s36vX+tfulrr4CcM+MhOspfD
+	7VOFRajO7gzeYjCTtR83uQqU54YKanP3s8Ya0ZeQ5WUjwka7ltn1KkO8ZsqBLipi
+	MJ1+t9kupN2aHlVntl720lDHy3EirMW5yrRcYb/1NN1P40gzPvfZJbWScxNcO399
+	MJN4CCoeNjv0fuUj9LQrUZN9NzUN8l0KaJcxN9Py3c2a795hm3o06wrkmadz/N/I
+	ZHSOCkuu1t3/Eriq48dVSpkiL9YAvp+1a/X3qP+230uhdg==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id eUxaGr93y8d2; Mon,  7 Dec 2026 01:14:11 +0000 (UTC)
+Received: from [192.168.0.215] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jjPJM1YmCz1XM4Tn;
+	Mon,  7 Dec 2026 01:14:11 +0000 (UTC)
+Message-ID: <631b98a0-755c-45f2-87f2-a9ba008e9deb@acm.org>
+Date: Sun, 6 Dec 2026 17:14:10 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -57,52 +69,37 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scsi: core: Free the tag set after unregistering
+ shost_dev
+To: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, linux-scsi@vger.kernel.org,
+ Ming Lei <tom.leiming@gmail.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+ Cheng Wen <wencheng@xidian.edu.cn>,
+ XinCheng Wang <26031212453@stu.xidian.edu.cn>
+References: <20261202120443.15341-1-23159100078@stu.xidian.edu.cn>
+ <b47251c7-dcc1-41c4-81b0-db03f5e2fcc1@acm.org>
+ <20261203024144.22289-1-23159100078@stu.xidian.edu.cn>
+ <9388782a-ac9b-48ab-ae76-095e4cb888cc@acm.org>
+ <20261204021549.30623-1-23159100078@stu.xidian.edu.cn>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261204021549.30623-1-23159100078@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Sun,  6 Dec 2026 07:07:21 +0800 Jyun-An Chen <jun930436@gmail.com> wrote:
+On 12/3/26 6:15 PM, Shuo Qin wrote:
+ > scsi_remove_host() can free the tag set while host_busy is still
+ > readable through sysfs. show_host_busy() walks the tag set and can
+ > access the tag pointer array concurrently with its release.
+ >
+ > Drop the host's tag-set reference after unregistering the host
+ > devices. Unregistering shost_dev removes host_busy and waits for
+ > active callbacks, so the tag set remains valid throughout each read.
+ > Keep the completion wait in scsi_remove_host() so that low-level
+ > drivers can release resources used by .exit_cmd_priv() after it returns.
 
-> Unused slots in a lib/btree node hold key 0, and inner node keys can
-> be lowered to 0, so key 0 is not handled correctly in two places.
-> Patch 1 fixes btree_remove() of a key 0 that is not in the tree, which
-> drops another entry from the tree and can write in front of the node.
-> Patch 2 fixes btree_get_prev() wrapping around below key 0, which makes
-> a btree_for_each_safe*() loop never terminate.
-> 
-> The only in-tree user of lib/btree is qla2xxx, and I could not find a
-> path there that hits either bug, so this is not known to fix a problem
-> that users see today.  Key 0 is a valid key, though, and these fixes
-> keep a future user of the library from running into them.
-> 
-
-Thanks, I'll merge both of these.
-
-I pointed $LLM at this and it said stuff.  tl;dr there's a possible
-runtime impact on qla2xxx.
-
-The best plan here is to migrate qla2xxx to Xarray then remove
-lib/btree.c but while btree is present we should support it well.
-
-
-: I think qla2xxx can reach the first one. 
-: tcm_qla2xxx_clear_nacl_from_fcport_map() does
-: 
-: 	node = btree_remove32(&lport->lport_fcport_map, nacl->nport_id);
-: 
-: without looking the key up first.  nacl->nport_id is only assigned when
-: tcm_qla2xxx_set_sess_by_s_id() inserts a new key, or when
-: tcm_qla2xxx_update_sess() sees the s_id change.  If session setup finds
-: the s_id already in the map it replaces the entry and leaves nport_id
-: alone, and that is 0 in a new node ACL.  Then this is a
-: btree_remove32() of a key 0 which is not in the tree, and the entry
-: with the lowest port ID is dropped.  I have not shown that this state
-: occurs on a real fabric.
-: 
-: btree_update() has the same problem.  For a key 0 which is not in the
-: tree it matches the first unused slot of the leaf, stores the value
-: there and returns 0, where it should return -ENOENT.  With keys 1..5 in
-: a btree32, btree_update32(&head, 0, val) returns 0 and afterwards
-: btree_lookup32(&head, 0) returns val.  Checking bval(geo, node, i) as
-: well as the key in that loop fixes it.  No caller in the tree does
-: this.
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
