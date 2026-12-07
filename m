@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603463;
-	b=PlJWvZ8KMLuzUdhGLwU5liu0KWYF2qOSqB6XxVRjdaTXTwCX8qOY84tjiVIEPfFl/Wdn
-	 ApiYRn6r2wgb1znKEivKKRoAHTP+gmX1HokPmSpAhSjsnaMbaE5OUSKCBqmLYZcKCCkDi
-	 dmyWJ2wzZgsfwRGKEqQvXmQwySPYC9WNwZpjVE0LXU8BKNp1iOnz1YMXnqQM9Hxl0Pab4
-	 d3HsBVD6/nlNbvdTQ2ZMGOZtT3jJIMaVzwaK3R+JMZ4gvRxQIO2QiG968anpHHtTQbCNM
-	 RP+ksn9x98cS5WsyxEJrhKJdiH0An1pv2fjetOjCDYPhpBA8vypcQnIs79Fqw2PElDQ==
+	t=1796605852;
+	b=G6XBbluUbt2sWeCkP8Tdzptp34FiG9yW10RoipCnnJAwHyuGLn7DNz3gkr2KuyJQaF+l
+	 8KCtZBgrVCQyoxzZ2vkvQFzz66J8wCC088Ni6Zz70f+7JiTFGyCsX3q5UpttFxn5SJNxY
+	 iaIU9xphICp08+pCaHXj3KxPirWHcysYaF7ArxEM5bNqZW/nX7L9VwdScxcmz4UwMgCn/
+	 xGVeFtuJ6bwITb83fsHC+Lydi3E8/JuB501RbSIjfr0Y49Q1Bbt1Idyv4IhPvF+U+p7x0
+	 mDXM9VKultW/3WILAk1eYMg8Qv5207U30ZRk+IzKTHaWQYTe81/9rtpn2fRIuYDEeCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=T0o4jrM5tdin4bQsXNNs265WZjj490O+apN/8VYX3ho=;
-	b=GMr1nsDsF6oaEsHhQPVB6VLbvdBjHmj0Q1f8DdwNdUKxEaowEYenuXBE3cYeNyb047b3
-	 gAjfzqB1VJinPk90WmcxrqITvth5s7mA0Hhb3CUUOMDkE1WTAcNJ806Q0uff5E1/g9/ff
-	 tLH6xXLJE9t5PD/HO2KwdCvSN6U926X11tQZZGFLaUtztfq2HjqPXezBASJv71jqVrqho
-	 UV7FvYQlOCW+uRVs/eLyDDuzgMHAblszktHw3gyyG81/CoAF+qrUOuFc558DswBQzDTlp
-	 h+d7hO0f2dIwv/CRNPWs+KLdT9KwA7viADfeU8LTX1ppmmK1t++tz7XOylmFE/K9eIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605852;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BfDz8s9XmxivKQScHXV5lbMA+vXHPrz0dHfOEc6LodI=;
+	b=DiGNtNY3Qql21Qa2HDCbUz/w+c5KL16mQtLmyZUh9vospta40Snlmb9fVLS0gla8hQOe
+	 fljD5rEGXaGhUesLnY3W+iM/hjmmdFAkF0CsuI7H7YL8QxvW8inAlmyUXg3f3Nv/63dd3
+	 eaHluT+a3U6yeDvoQmnKFkZpcXoxLOG6Ra7Y9JGPB04b1gqkQRZmFayespQdPrPPIUo2c
+	 helFyfgHUYQJXFuTL0/ZDXoAWpC7LzhRpO/Op3a1h7P5vPR+MLV2bwL943PqxXs2Z0K0g
+	 udLBPKTqwVZ796cFrzS9YMS3hi2KZusgfBClYQVYSxa+5JNzniqQLQnK2kZ+oDed+YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iv4vwNyF;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ii31OCBQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1C5606A321
-	for <linux-scsi@vger.kernel.org>; Mon,  7 Dec 2026 00:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1C5606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38732606A31F;
+	Mon,  7 Dec 2026 01:10:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iv4vwNyF
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71ae5389c00so1711012eaf.2
-        for <linux-scsi@vger.kernel.org>; Sun, 06 Dec 2026 16:31:02 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ii31OCBQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CA2F1F00936;
+	Mon,  7 Dec 2026 01:10:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796603461; x=1797208261; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T0o4jrM5tdin4bQsXNNs265WZjj490O+apN/8VYX3ho=;
-        b=Iv4vwNyFhk4orWZlP4TxnGC1dBaODBxdArBI4ryZ51H9xjnhpeksfl9Z/2rVDgvmLh
-         FG/4W39/jBZDBDF6+HKvx7Lf3rmr8lRvar+p2Zmp0RwiE9GAX3XAjTO6gBhJGs1jv9Pc
-         yra2vGA07YIDrvyhi2x/JsG2tvYASIuk1Ny/YMEJ7aGllAr9se4I9cwn2QLgXlTa6Wsq
-         KOVtCTRy74VHPL1KAT7/JHP8+IcxcgBCPB8Sdmw83E6328vJp0KfMHpsW8FSd6zD2A44
-         wIlRCKRi1m7E2EQfgNfb+08CTedu0tcFbtCEeCQKOMw7fbXdF53blZeP7EAReR4uP+m5
-         CGrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796603461; x=1797208261;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T0o4jrM5tdin4bQsXNNs265WZjj490O+apN/8VYX3ho=;
-        b=r0xkJyF5W/JVb82frPg7Tg+TERSTUfotmYO5YQbOIT5rbpq/Y0VNb5ERCLCXF/A6My
-         t8MdAuiNTH2ATyVKEueq+3Lsg1FZ9M90NRaTO80EIS2bqWVW5txQ5y0bznNgA0gVUzY1
-         FUH5zv7Mf78NYCXQGbzWEfmolZ1a5YsDpiP/lvcBWo0Wc4Xt+gOXe9SgYg11x9o3JDWn
-         1q4vJq1lrIRukq9zo7E1pcjo49nYQYnmR/9fh/V7dfBerrqI9j5e9Kyum6h1oAeLfUw8
-         KQM2z8GqcExLrjX7fZ9SzV4r5EFegupVlGHnxQyjYN2iCObQKmOJ/CUaEWSH9Crby9Ud
-         N0uQ==
-X-Gm-Message-State: APuU4Z8DKt3ilOnuvY+O8YraR8k+pfVHdNgJtdmul3T814sxYBk3GMrB
-	ICEIgbA9kkVls+p2lEquY7s4zV7aiFAZBNSENzf3sYN5FD4jPfOikD5o0LlF5A==
-X-Gm-Gg: AZFdTZdNGDPXlaCzV6TgP3qku6LWrQVVf8ZtMZaoKckwq3EOXjB9c/pN87CM+Z9LH2V
-	RjolAZXAmG+dyHHDVDB7+cXcFTuAZXZJPSAGiNJci30LSxSoRGMQSoeNOe+S0ldK1DN7UDu7Z/M
-	oYM+9Bmqp2fCITvx0qJ0kWcm12L7aehAR+id3RLcGGxRDXfTi/ATuznTvgZLSkpO5T8dbGEXKMz
-	R3eAdTQN0CJNCkEdXh2OR8LlZBAKtSRMYWyeKM+LzYH2Ist14Z1CQ4VtZEnVJqDfRLRU6D0O1MN
-	eRnjstm7aQrD10HUA+iS1wv7yB+yYAngWNCjoMTP7V1Yq3SeQiPwZV0gPe/DvQ1sIczqbr4ooH8
-	EI5csX97GMxQZZnvfNo+3CVK+n5eHl8sYc66tbg+ZhcGLx3fDzwbWLe4fRfjd6aEiC1ktvhO108
-	N01GT+w/hJ/FM/A6bJ5LRJKWFHHsgiJvYprOS3s42hNMSHBMX1/dof2orXVFdBTK7HGHArXl9MY
-	WXnj3vrrh4Xe2GYI5lZ9zCGI/Cd5f/TGK1N+LFF7sXmw9pxhbXL6ijPguxQwn6qaySxgwxS5ZEk
-	DhLbKkn5DlZJL2ZJrO6r
-X-Received: by 2002:a05:6820:1344:b0:716:b9a3:e7ae with SMTP id 006d021491bc7-71bf2071dd9mr7026241eaf.15.1796603461524;
-        Sun, 06 Dec 2026 16:31:01 -0800 (PST)
-Received: from ise-alpha ([2620:0:e00:550a:642:1aff:fee8:511b])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm9421546a34.13.2026.12.06.16.30.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 16:30:59 -0800 (PST)
-From: Zijie Zhao <zzjas98@gmail.com>
-To: Paul Ely <paul.ely@broadcom.com>
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Martin K. Petersen" <martin.petersen@oracle.com>,
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
-Subject: Re: [PATCH] scsi: lpfc: Zero the RAS firmware log buffer before copying it out
-Date: Sun,  6 Dec 2026 18:30:21 -0600
-Message-ID: <20261207003042.3943074-1-zzjas98@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CAEQnVQ=9iDA4PHPeHpTiGRxqgc5zLg0T50boF-yinytQAq25Rw@mail.gmail.com>
-References: <CAEQnVQ=9iDA4PHPeHpTiGRxqgc5zLg0T50boF-yinytQAq25Rw@mail.gmail.com>
+	d=linux-foundation.org; s=korg; t=1796605851;
+	bh=BfDz8s9XmxivKQScHXV5lbMA+vXHPrz0dHfOEc6LodI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Ii31OCBQVU5ERbfFnt74+YCu7IqkkTGQnCwvAM4FyXGUBgIPkjnHqF4Prhnv13KbM
+	 rX5seYg0IYewW9AJmqRSXP9LcTm/FYFwiPDefWK1QF251v9S5zhKCScugOab215S8U
+	 X7SaWLtWeJsO2igVd1VzM/vHB6MoUuH5v/rFtBoI=
+Date: Sun, 6 Dec 2026 17:10:50 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Jyun-An Chen <jun930436@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Nilesh Javali <njavali@marvell.com>,
+ GR-QLogic-Storage-Upstream@marvell.com, "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+ <mkp@kernel.org>, linux-scsi@vger.kernel.org
+Subject: Re: [PATCH 0/2] lib/btree: fix two bugs with key 0
+Message-Id: <20261206171050.cee7383acdb056f08e8481fa@linux-foundation.org>
+In-Reply-To: <20261205230723.96179-1-jun930436@gmail.com>
+References: <20261205230723.96179-1-jun930436@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -98,23 +57,52 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 4, 2026 at 9:45 AM Paul Ely <paul.ely@broadcom.com> wrote:=0D
-> Broadcom has already made many changes to this routine based on other=0D
-> code review tools.=0D
-=0D
-Thanks, Paul. One more issue in the same function, in case it helps=0D
-with your changes: read_size from the request is never checked against=0D
-the size of the firmware log entry, so=0D
-=0D
-	memcpy(fwlog_buff, src, ras_req->read_size);=0D
-=0D
-reads past the end of the 64 KiB DMA buffer whenever offset +=0D
-read_size > LPFC_RAS_MAX_ENTRY_SIZE, and the extra bytes are copied=0D
-back to user space. It dates from 191e2f749370 ("scsi: lpfc: Correct=0D
-errors accessing fw log").=0D
-=0D
-Zijie=0D
+On Sun,  6 Dec 2026 07:07:21 +0800 Jyun-An Chen <jun930436@gmail.com> wrote:
+
+> Unused slots in a lib/btree node hold key 0, and inner node keys can
+> be lowered to 0, so key 0 is not handled correctly in two places.
+> Patch 1 fixes btree_remove() of a key 0 that is not in the tree, which
+> drops another entry from the tree and can write in front of the node.
+> Patch 2 fixes btree_get_prev() wrapping around below key 0, which makes
+> a btree_for_each_safe*() loop never terminate.
+> 
+> The only in-tree user of lib/btree is qla2xxx, and I could not find a
+> path there that hits either bug, so this is not known to fix a problem
+> that users see today.  Key 0 is a valid key, though, and these fixes
+> keep a future user of the library from running into them.
+> 
+
+Thanks, I'll merge both of these.
+
+I pointed $LLM at this and it said stuff.  tl;dr there's a possible
+runtime impact on qla2xxx.
+
+The best plan here is to migrate qla2xxx to Xarray then remove
+lib/btree.c but while btree is present we should support it well.
+
+
+: I think qla2xxx can reach the first one. 
+: tcm_qla2xxx_clear_nacl_from_fcport_map() does
+: 
+: 	node = btree_remove32(&lport->lport_fcport_map, nacl->nport_id);
+: 
+: without looking the key up first.  nacl->nport_id is only assigned when
+: tcm_qla2xxx_set_sess_by_s_id() inserts a new key, or when
+: tcm_qla2xxx_update_sess() sees the s_id change.  If session setup finds
+: the s_id already in the map it replaces the entry and leaves nport_id
+: alone, and that is 0 in a new node ACL.  Then this is a
+: btree_remove32() of a key 0 which is not in the tree, and the entry
+: with the lowest port ID is dropped.  I have not shown that this state
+: occurs on a real fabric.
+: 
+: btree_update() has the same problem.  For a key 0 which is not in the
+: tree it matches the first unused slot of the leaf, stores the value
+: there and returns 0, where it should return -ENOENT.  With keys 1..5 in
+: a btree32, btree_update32(&head, 0, val) returns 0 and afterwards
+: btree_lookup32(&head, 0) returns val.  Checking bval(geo, node, i) as
+: well as the key in that loop fixes it.  No caller in the tree does
+: this.
