@@ -1,62 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717199;
-	b=rAvkMl+trD9m6lrrxMOtl8QA0qHZi52Sq8OcpxW8c9Ll00Pxr7NisW1AqvawrKucH0Tj
-	 xjJC/OHFiy4WUZIiiZOwS8lZuli67dYAPnJiwq8vFlSbVTwF6u7Aw39EAnFKxes1lPAtp
-	 dV6m6srxhv0iYO2+zltSnpRqooA5SHXNQscDiDHb4oqFx8uiwYB9T1hVx6ArDsZYYjEBM
-	 NteNkmY0ff9uGTr1swJm4UDK2P7S/pX8RwP5wgA8NvrWCgEtnVFHpj98mrhqa7QVizoWp
-	 JNqxX3wo/nIoOmGs6bPMiFmt8n1z82kluQZwT/nHFUuFgCgX6rVj1ZD1SBwQQsREx1Q==
+	t=1796717972;
+	b=jjTRRN504mjlHrx67cQh6BHKld1ctYC/QlPp2/MLsZBFh6qhdWsOoA1ymyBmqrqpOfXU
+	 qWzXOVyOgBFLOz1sF2YiLtydDs6zP7FSlRN+MZkwXegcjFl+NvWFj41L/AZTd2L/QnBLh
+	 XZQbLDWWTxaZXYhO87RAMYrA2/tWSyZYFfO51K65R9nixaP76A6kz5cVfFpW6Y4V0ODYr
+	 +Uyw6kcsRL7/RZ3lc3Jw8ugycNsmeMylcrMQuqkixnq0KfWNxznTGuYEmEUR4gMt6eEzV
+	 76O1elnmFHkoxpdPE0TePj6L3rSSa+W/LR1860V25loAFCWFT53KWE/dbmt+zNadwlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717199;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z5k62WIqnqvjpq3Z+mFGbaB38K/lkrW1uls8QVLu7mU=;
-	b=VTPuGD7RHWWrauOpHSEqtrYF/txq9nOF5g+5rHk1/xnOc0k9oXiSUI/3PkXmdPxfJMF4
-	 YsAmGuUmfmJOO1Z3hkBEz8FM3Monimj2DptQTZ/e3lKpxZ0mKeY5/ALKjpf1+Kw7VfeXu
-	 QrtaF46QBK1ZmfalEt+tLT4EW16yRWnmBf4xXcyMPx1Prs75HF9G1LFmD/66VveSaLn6u
-	 iOiXYbcKvXM3iZTuiP0eopTsXQwYEB95LeWDHOAhM4WTQAKS1JqZayjhCL9wVRk5gFe87
-	 GiYjucQX++CGQODhJAUS/GPEOAXJK1iVVTyChQWOekbmHlRt2vO6WR4n3h41BR2bDjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717972;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=2yj76six25ZWRI/TCRtS/pslNpOiDc8h3pSJ1+JZyH4=;
+	b=DAi7QDHbnnCWo4VmxLWaN7eFbqMTeINfGfgS8bNxrIn3O51XVD6vJCCG1YvMnMc2csYN
+	 kidNNgpq+BRK2MeoewB4dFn/J0gSNP2/n/9IZ2kNCx2dkBD/YODUHMaT30Rf79fZvqpv2
+	 wcqf9bgF0NMf1v3yQeUVc77Y5ImzslFboBpzg38KgHVbvzY0ZwMRHh18xb31eQ4SX7k5J
+	 eCmBRAwcThh+//ApNtGmSY3QXa5+lt63ctGH4FgM3q2jwvoUkI3tofTdoXFvY8G6TBwEn
+	 +EX2VsAbNcnNfXRiDqgwqnzt8iUvk9p4eWadHK3ADsHF1x980KDEuF66wg0tpPN9RKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hROeGVTQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="E/D1y4iS";
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C672606A31D;
-	Tue,  8 Dec 2026 08:06:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C58606A32F
+	for <linux-scsi@vger.kernel.org>; Tue,  8 Dec 2026 08:19:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C58606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hROeGVTQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A9E1F0092B;
-	Tue,  8 Dec 2026 08:06:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717198;
-	bh=Z5k62WIqnqvjpq3Z+mFGbaB38K/lkrW1uls8QVLu7mU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hROeGVTQZ5FpWWdaMxBItxay8E4BMsSTpwvxExdAL2twaCVn8xQ48IZd6rkfAn+Qr
-	 M5+YSSl7EKJ0xW+uUS71tsTNR3r0ckxpdUsY1kyHhTZKgXdUBurKN/8k8pFmgZ51F4
-	 QYsXajbu/pbLeZuy3ctLzt9kl9jUIHpbevDFl5/Xt5xEQgRsYD4buPWmeunfdvZw6F
-	 xWf3SMU1+oOfR/4/H+jr2smtLWwRfbImCqw9N1f3UBkOyFyIq0TkdY7MCw7y+56Jnt
-	 mR5T1m43xM2XTj8CgWCPBtZtc9AU1/1MhOr41oHE+NYFy3LTiKQK5zTnVw8XYE5MzT
-	 tyCi4/iPUBswQ==
-Date: Tue, 8 Dec 2026 08:06:33 +0000
-From: Lee Jones <lee@kernel.org>
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Sathya Prakash <sathya.prakash@broadcom.com>,
-	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
-	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
-	Ranjan Kumar <ranjan.kumar@broadcom.com>,
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	MPT-FusionLinux.pdl@avagotech.com, Arnd Bergmann <arnd@arndb.de>,
-	MPT-FusionLinux.pdl@broadcom.com, linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 05/10] scsi: mpt3sas: Advance prp_entry_dma by prp_size
- in _base_build_nvme_prp()
-Message-ID: <20261208080633.GL12361@kernel.org>
-References: <20261207105742.2643076-1-lee@kernel.org>
- <20261207105742.2643076-6-lee@kernel.org>
- <a9365afb-d211-4014-9b0a-9ffa06967224@acm.org>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=E/D1y4iS
+X-UUID: 1417fefaf2e011f1b9cf3d4034dccee2-20261208
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=2yj76six25ZWRI/TCRtS/pslNpOiDc8h3pSJ1+JZyH4=;
+	b=E/D1y4iSKCAcxUOLUIO3pn0UOcwNVIWRPVezF6+VbuvlqIpgJrlzpO75N28UuqIdWdy9/cjDsKEIFuGChk+acBPKua2/inpmWA1qgzW562LNQDlk8vFO5o3vSIEo46Jk5SpPbBfrVmo2h69VTqBemlTFDiafZTCEe7nYq0/bWrk=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:becc8f98-16a3-4efe-acfe-e8836ea14fd0,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:bf569b1a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
+	0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 1417fefaf2e011f1b9cf3d4034dccee2-20261208
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1120688497; Tue, 08 Dec 2026 16:19:24 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 16:19:23 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Tue, 8 Dec 2026 16:19:23 +0800
+Message-ID: <8ea47f41c7df1b87daec01de5c39b016780783ec.camel@mediatek.com>
+Subject: Re: [PATCH v2] scsi: ufs: core: Apply PM QoS vote whenever the UFS
+ clocks are on
+From: Peter Wang <peter.wang@mediatek.com>
+To: Manish Pandey <manish.pandey@oss.qualcomm.com>, "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Naveen Kumar Goud Arepalli
+	<quic_narepall@quicinc.com>, Bart Van Assche <bvanassche@acm.org>, Maramaina
+ Naresh <quic_mnaresh@quicinc.com>
+CC: Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>, Nitin Rawat <quic_nitirawa@quicinc.com>,
+	<linux-scsi@vger.kernel.org>
+Date: Tue, 8 Dec 2026 16:19:23 +0800
+In-Reply-To: <05cf76c6-756b-45c1-8840-aff46873d688@oss.qualcomm.com>
+References: <20261202104637.1339868-1-manish.pandey@oss.qualcomm.com>
+	 <20261202104637.1339868-2-manish.pandey@oss.qualcomm.com>
+	 <a7b3e7cf2b5c2d6a8e0c221666ce25df305a9bf7.camel@mediatek.com>
+	 <05cf76c6-756b-45c1-8840-aff46873d688@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -66,45 +94,38 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a9365afb-d211-4014-9b0a-9ffa06967224@acm.org>
+X-MTK: N
 
-On Mon, 07 Dec 2026, Bart Van Assche wrote:
+On Thu, 2026-12-03 at 12:26 +0530, Manish Pandey wrote:
+> On some SoCs, the vote is not just a latency optimization, it
+> prevents the CPU/GIC power collapse that can drop a UFS completion.
+>=20
+> With MCQ + ESI the completion interrupt is a platform-MSI
+> (ITS-pMSI-...ufshc), i.e. a write to the GIC ITS.
+> A 0-latency cpu_latency_qos vote keeps the CPUs out of the deep idle
+> state in which the GIC is power-collapsed. Without the vote, during
+> active UFS I/O the system can enter that deep idle state, and a
+> completion MSI then targets a powered-down GIC and is lost/delayed,
+> so the command may time out. On a failing boot we see exactly:
+> high ESI queue interrupt counts, and a NOC snapshot with
+> xm_ufs_mem and gic transactions stuck.
+>=20
+>=20
 
-> On 12/7/26 2:56 AM, Lee Jones wrote:
-> > Commit d8335ae2b453 ("scsi: mpt3sas: fix dma_addr_t casts") changed
-> > prp_entry_dma from a __le64 pointer to a scalar dma_addr_t, but left
-> > prp_entry_dma++ in _base_build_nvme_prp().
-> 
-> Before d8335ae2b453 the pointer was called prp_entry_phys, not
-> prp_entry_dma. Please fix that in the description.
-> 
-> > @@ -2359,7 +2359,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc,
-> u16 smid,
-> > -			prp_entry_dma++;
-> > +			prp_entry_dma += prp_size;
-> >  			*prp_entry = cpu_to_le64(prp_entry_dma);
-> >  			prp_entry++;
-> 
-> This change is correct, but it makes the chaining logic reachable,
-> and that logic has its own bug. The page-boundary test above it does
-> not check whether more data follows. If the last data page ends up in
-> the last slot of a PRP page, a chain pointer is stored in that slot.
-> The data entry is then stored past the end of the page. In the
-> default configuration, nvme_blocks_needed is 1, so the per-SMID PCIe
-> SGL buffer is a single page and that store lands in another SMID's
-> buffer. mpi3mr_build_nvme_prp() avoids this by only chaining when
-> length > page size.
-> 
-> There is also an existing problem: nothing checks the ioctl
-> data_in_size / data_out_size against the number of PRP entries that
-> fit in the PCIe SGL buffer. Large NVMe encapsulated transfers overrun
-> that buffer whether or not this patch is applied. Please consider
-> fixing both in the same series, e.g. by rejecting transfers that need
-> more PRP entries than the buffer can hold, as mpi3mr does.
+Hi Manish,
 
-Interesting.  Thanks for your insights.  I'll look into it very soon.
+Thanks for the explanation. If a completion MSI can be lost
+because the GIC is power-collapsed in a deep idle state, this
+looks like an SoC or platform issue rather than a generic UFS
+core problem. The same would affect any other MSI device
+(e.g. NVMe), so it should be handled at the platform level,
+such as the idle states or power domain constraints.
 
--- 
-Lee Jones
+The PM QoS vote was added for performance (2777e73fc154), and
+holding it whenever the clocks are on will cost power on
+platforms that do not have this issue. If a workaround in UFS
+is really needed, could it be limited to the affected SoC,
+for example in the vendor driver?
+
+Thanks,
+Peter
