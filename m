@@ -1,106 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796729154;
-	b=hLKASb76kArN+saSMNtB402zKloP3TB5+xh6awfEdBMPG1M+nIDgaP3UjNtudwxIaK2P
-	 PmvVZD6VQYZ4G1aumMxtzLclr1XDYm1KB57ttP4XSFhFm0qWEVqHgYTApK5c/m9Rc3gEf
-	 KDByfWD3vM/+rj3ppfYpJxSGHnqFqAyjNtGqUR2zFr7yCpSrKSvOo+iPdzCku+JPRm/Vc
-	 G9aKrUJjM7RX0bT5KzbH/rKjQQldFQiZiotPO9M/UOrzKW5Ffz9dAFLy2RG8eJyw8XCEY
-	 gf0/h4lLBe1ngPKGZpdfhamePMWSwVlOKHeBwvWy54PLxpwrNyTmaZCkKPNTQ+6GNyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729154;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=J1pz+f1m1krm1MFkcIIovsZCwIlgqnxQ5fpr4Ncvot8=;
-	b=XdTPA4UConQqf1VmVOi4EFc08zHIVrSIbBaERSHcYK1UvqCRsBay1IceAZu8zGsmIA/c
-	 PWboZWyw3NxRCjA4QPE0ly8T40IQpKT9x1Q80bERbkxwsv4WtzlgvtmDzeSPkaHYbu7jY
-	 3mMchvamNQiqvWeLxG9W07NvQWkJ49I4kAiRGWUuGnavQ7yFhvB4nh4D+GlkjPY8xTQaR
-	 KqDynYcZ335MkC0XRveimnPIw6GtwNl4wxFu+8q07qFNNWHTMy9ryWI9OOG6xFWuSPhzz
-	 lP06boBqTtJyqMHvpDFoshlaklcGMIuDquMglWB8t1CApVmoCBIgg0I1I6HeH5qJtgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iokpp.de;
-	spf=none smtp.mailfrom=iokpp.de;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=cSkhnvTB;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=2IFHafJe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796740199;
+	b=LprHR4VLk6jZsX9bjB8Enp2iZ6OO9dlwfW6m39zfb83oHMbe7A8Jt9YGmvktBL0LJkcL
+	 BEErpFv9NCBYP7jUlmRZDxChMLfTvM0tEsaWoqvPxE1Fmlj/RDTlcr6ZOqGAK/Xab8X49
+	 hLuY7aIwkIdXmVwL/LH1Gj0/TUbqnvXj2rOvelUJHXpUa3+VKMqpZVLcTg2XFeEuQI0eI
+	 yUqkvAYuquXImYYxmEdCskrb1W4u73HrgR/PR8NhpFoZOKxZ0jsMrwGn6CpkieI6ndQbB
+	 lbWGiAXvXtzyradAKvKX5NaIK0FAC57yaqb20jY89euoQQhh0hmmqQKa1jafFuRrDqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740199;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=X5aGX/64cY7KYjlghq+li1jCbOsmYRhvKMeCYHmNVYo=;
+	b=ESxEXAfzDMN68KI9OEVKr1k8/0mMwVCl9HrjeJ5SP5VplnlgcB/dZj+Zvg1mZVhEhFz1
+	 02iF4wGzlW0ZBXlPzj98pg0wLSiesJf1fQat17lfp3dL/1qCUwDLnDX1U/WoUKpASXO50
+	 muIexNw6EL4c1IuukZ0W9I8quIVLBDqDiAqEOqx49PUsjbUrP+JDnosMmz8YZihf6li/W
+	 9q2M5zrbFrXEkgQpMssYeurXfTskH8E7C0s4Jx/xrOkgrbd48YtYE6CT5eqHwveGSTb7f
+	 djzUWzzeyGNERAx6RxFIino/c/+SaiOAsBHwKkW1HFhbjUTHivEj2zyauZT9Gj0wIyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eknD654x;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 116E9606A31D;
-	Tue,  8 Dec 2026 11:25:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 116E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=iokpp.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=iokpp.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB6E606A31D;
+	Tue,  8 Dec 2026 14:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB6E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=cSkhnvTB;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=2IFHafJe
-ARC-Seal: i=1; a=rsa-sha256; t=1796729122; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=hyLPQ0moffA3pmnnruDbI5cGrR7+uJ9MH4JyNSN2wztq9eKEPcxCyC/Ze3mQLaEawg
-    7zOQRlQAbvlawKNVwGiCh8heSnQs0RkrcQDc+uZmm5TYcOCHO8Tg77Sgf1PuNItoxEHY
-    yoXK8Lb9jfpdFXozWb59eHEwMRhAKTmnrkrSV8TJrSPLeubiaOVDc0bhAQSV4iB+12HY
-    D3Rtq1I9njYl9cz01GzIrYLMeftyPSyAxJD7MEGGkF2/nBjy7TuwxLCgZhi93SaDAZN4
-    HHFP2HSWsypz38rE+GJyaRjbQ9zz6uCIQcOzg6BUqQDWy59rDNoc3tbcgp6VzE+7pg42
-    fayw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796729122;
-    s=strato-dkim-0002; d=strato.com;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=J1pz+f1m1krm1MFkcIIovsZCwIlgqnxQ5fpr4Ncvot8=;
-    b=gB8Y8iWg9EBuxHr7biiFk5rZUSCiASL86AJqheTFDyRnttjm5kZkFGu1Vsbf61yxkC
-    XCFP/e1UU3XBCuuZIx5/KX5G3tLt6zTRj5gGa8cphLBm2hZhc2GrmHyR70u3f+m9oFUr
-    8wYCiaDdDPsL7vGzkS55b9qBwOX1vHZofNQ1E+pMFcvG4izWqRp92YbEVkZpJi/4Nro/
-    KQJcLVTN1NTsF3eg9Ba4M6Utkm1nKSqekypWCai4KnglPrRZhg+01jp1quedIvbLv22E
-    86XFl6no2cknUPwdxPEUAKHfZqVfuyRKqJWtWAM3KyztBTbzAXaf0e6cfM0O3e83ABmT
-    SeIg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796729122;
-    s=strato-dkim-0002; d=iokpp.de;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=J1pz+f1m1krm1MFkcIIovsZCwIlgqnxQ5fpr4Ncvot8=;
-    b=cSkhnvTBfTpTXy29G6KsJsyerjQ09+TjcWx04SHm3rxFw+dXb/26Qxcxahqzin8oyY
-    o2h7toFN0kqT3tPcc543JlPFN83ipM6V7x/O+iP0FGY2XCYNwjBM+Co+zoktY4JSoTVh
-    WxEho7LQi69LS1uLC/AnJsQD7+IkTzBBU4RlsKff4jAPdun76kVEMDFddR0tdEtEd2aJ
-    /hGt2xMV82NM8h4heZTiUQAT/S+eNNDhvrNNPHh3fAqGMKNcqTADkT3s/N/yAb026Whu
-    hHoT7CRoZ3++drMqQI8+qAJXV2znMm2g5A1h8bAuUnKvyWKwTu7SRT5xPQripawz7aVo
-    CXvw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796729122;
-    s=strato-dkim-0003; d=iokpp.de;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=J1pz+f1m1krm1MFkcIIovsZCwIlgqnxQ5fpr4Ncvot8=;
-    b=2IFHafJeH9ymyBKYUpCNdNEr7ZZTPchluqqZt1SvdtuIqPIe7DHRzAgM7szFqSGf50
-    OwKFoQYi6lmJO5ccymBw==
-X-RZG-AUTH: ":LmkFe0i9dN8c2t4QQyGBB/NDXvjDB6pBSe9tgBDSDt0V0DBslXBtZUxPOub3IZyk"
-Received: from [10.176.237.11]
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id z831ad2B8BPLUa4
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Tue, 8 Dec 2026 12:25:21 +0100 (CET)
-Message-ID: <81ea3a94a4262a7a5a2072dec179e0550609c23e.camel@iokpp.de>
-Subject: Re: [PATCH v4 1/2] scsi: ufs: core: Support "ref" clock name
-From: Bean Huo <beanhuo@iokpp.de>
-To: Ajay Neeli <ajay.neeli@amd.com>, mkp@kernel.org, 
- James.Bottomley@HansenPartnership.com, robh@kernel.org, krzk+dt@kernel.org,
-  conor+dt@kernel.org
-Cc: alim.akhtar@samsung.com, bvanassche@acm.org, beanhuo@micron.com, 
-	stanleyjhu@google.com, peter.wang@mediatek.com, can.guo@oss.qualcomm.com, 
-	sai.krishna.potthuri@amd.com, linux-scsi@vger.kernel.org, 
-	devicetree@vger.kernel.org, git@amd.com, michal.simek@amd.com, 
-	srinivas.goud@amd.com, radhey.shyam.pandey@amd.com
-Date: Tue, 08 Dec 2026 12:25:19 +0100
-In-Reply-To: <20261208092123.740245-2-ajay.neeli@amd.com>
-References: <20261208092123.740245-1-ajay.neeli@amd.com>
-	 <20261208092123.740245-2-ajay.neeli@amd.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.44.4-0ubuntu2.1 
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eknD654x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=X5
+	aGX/64cY7KYjlghq+li1jCbOsmYRhvKMeCYHmNVYo=; b=eknD654xUzyKPL6bZj
+	XYTS7UoSH02Qfdn6zsZyJzCzl8f5AFptYkvTx3/Z3lPRZwaJweQkYsGkZ4FOdZSR
+	0/qklWd87CwiqcJ5uvysMo6+9zXtkqwHzryL/H8l17ozCjwsgq7AXtOsnL3eRgQR
+	IVSKC/XFXh6zqDJL3/5A3tCcU=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCH50JAFBhrxmwVKw--.51927S2;
+	Tue, 08 Dec 2026 22:29:21 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Nilesh Javali <njavali@marvell.com>,
+	GR-QLogic-Storage-Upstream@marvell.com,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: qla2xxx: free sfub DMA buffer in qla28xx_write_flash_data()
+Date: Tue,  8 Dec 2026 22:29:18 +0800
+Message-ID: <20261208142918.2156625-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -110,21 +62,58 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgCH50JAFBhrxmwVKw--.51927S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr47Wr1rAF4kuF4xGr1UGFg_yoW8WFWUpr
+	WxK3W5C3yUtayxZ3srWFyxZFy3u3y5JFyDKFWqgw4rZay5Za4j93ZF934rZFZrZrs7JF1r
+	XFnF9rWfWa1UZrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jQeOJUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QH1RmsYFEHKYAAA3T
 
-On Tue, 2026-12-08 at 14:51 +0530, Ajay Neeli wrote:
-> The UFS core identifies the device reference clock by the "ref_clk"
-> clock name when determining its frequency and whether the clock must
-> remain active.
->=20
-> Devicetree bindings should not restate in clock-names that an entry is a
-> clock, so new bindings are expected to name the reference clock "ref"
-> rather than "ref_clk".
->=20
-> Allow "ref" to identify the device reference clock in both the
-> freq-table-hz and operating-points-v2 paths, and when determining the
-> device reference clock frequency. Add a helper for this check and retain
-> support for "ref_clk" for existing devicetree bindings.
->=20
-> Signed-off-by: Ajay Neeli <ajay.neeli@amd.com>
+When writing a secure flash region on ISP28xx,
+qla28xx_write_flash_data() allocates a coherent DMA buffer for sfub via
+dma_alloc_coherent(), but the done cleanup path only frees optrom and
+never frees sfub on either success or error paths.
 
-Reviewed-by: Bean Huo <beanhuo@micron.com>
+Initialize sfub to NULL and free it with dma_free_coherent() in the done
+path when allocated.
+
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
+
+Fixes: 3f006ac342c0 ("scsi: qla2xxx: Secure flash update support for ISP28XX")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/scsi/qla2xxx/qla_sup.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/scsi/qla2xxx/qla_sup.c b/drivers/scsi/qla2xxx/qla_sup.c
+index 56ef2b4c7..04e284155 100644
+--- a/drivers/scsi/qla2xxx/qla_sup.c
++++ b/drivers/scsi/qla2xxx/qla_sup.c
+@@ -3393,7 +3393,7 @@ qla28xx_write_flash_data(scsi_qla_host_t *vha, uint32_t *dwptr, uint32_t faddr,
+ 	void *optrom = NULL;
+ 	dma_addr_t optrom_dma;
+ 	int rval, ret;
+-	struct secure_flash_update_block *sfub;
++	struct secure_flash_update_block *sfub = NULL;
+ 	dma_addr_t sfub_dma;
+ 	uint32_t offset = faddr << 2;
+ 	uint32_t buf_size_without_sfub = 0;
+@@ -3670,6 +3670,11 @@ qla28xx_write_flash_data(scsi_qla_host_t *vha, uint32_t *dwptr, uint32_t faddr,
+ 	}
+ 
+ done:
++	if (sfub)
++		dma_free_coherent(&ha->pdev->dev,
++				  sizeof(struct secure_flash_update_block),
++				  sfub, sfub_dma);
++
+ 	if (optrom)
+ 		dma_free_coherent(&ha->pdev->dev,
+ 		    OPTROM_BURST_SIZE, optrom, optrom_dma);
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
+
