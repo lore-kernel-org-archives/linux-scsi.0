@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710364;
-	b=N14K20id3kCpH23k86r4rcxMGDmzNm2p5duxFalMo1xQZIxTBdm7Ag2dOeS4Y6OTvoNO
-	 MaSR1n//+YF793w4e/m4P0x5Xrg9QaBJQ5IFsnT1wDBQneNbUivdVIQfnyoVXeM8tunU4
-	 0BaA77CrQSkSTdo1Q0eywJ6G54V4sPfSgWhc53Blr35S43cBwcGcb0cFFgKh5CAUhwNAE
-	 PibnSJRtiXTKz7Dq6lbVkl5Hd27u7hT8dHWHTZa1NY8ivH6pujPnTZpveAGLNVWRetP0X
-	 92dPo8mv9F3XrpqppWowXmhh4xD6v7+M5i6/B7limzQbw/v6wlhpu/tyiXE3BYlWdvw==
+	t=1796710379;
+	b=SnQcTTcI+3FyEUo3BgRyqLUsrdGkE+S6CYceP2WtkLf69Twg5VT2HlRlbWwvD8Bu2NTS
+	 U1wFLVtaL3HO3ssy34IAkeaKWdSAfzjyRMqCmiW2gvu9sy43zoorREKH6gncf3aHvdZ9X
+	 xoh7uedPxnFDjF4fqEDP8qTGz4VYC4R5vrqpTdW6k/VO1MMwskBIhLLMkJaVSM+gtWZs4
+	 h10OfMSDGJY6qi1IEM2Y/Q1bVjo1H60+N4rmTDYOEgjpaUjBWi+PAuMag3vzp6W4zm8JB
+	 DDZF9bSucAxNZQ56jCDuOr5wdIM1Oo8U8GZ1WQqEOsNnF3ccKyKLN0u7AoJGQq7aHSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710379;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uFpeXe4XQ5xKdTmxybFrtpQYdk44ivPM1m1iDFtARGE=;
-	b=0terE8bPh94wwe0Gh7SH6CVI/MrwzTR1zCFUDP2TDhduwu0XBZWo3WIXStkQ5MjPnkDV
-	 jxv3ZWczZR6dVSNZzwZ2ZgZh+ZLW6fZ9B7uAxBv6ua5ODnGUDLr2mlP2ngwLywYQjB9Jg
-	 bEtP7Zk8EJBaaXpx3F6OKAUi3TKs18U0y2/sMqDaLSlwITsAZLJb34FSk2NgNmzgTsbI+
-	 DJ0AMZQe/xPG3HbwdT0lcbLBtlrCC4hpuOIwVJn31HgPJ6TLR1KN9CkZqkY4Snc8ZOF6G
-	 e30MdXbk978zta1iIU2BWU43CZOJspmpqHq0vAmd6gx2ByGaiPP870ogUJg8nV4uczA==
+	bh=8qfCOlFGY2JYc/ReuFiOUB/GM3a7nvykI/TpXb5tIZQ=;
+	b=khi0S5gsFsVgvntFzaYHazPFeM9si9YU0lAD/uXdewRqleY6wXPKnMhNZRbz8iP2g/k2
+	 eSMahr0VQrN5Woe2si4WDSUNuZG33XlnOuK3dlZotzJVRLCkPVmZEANQ1+2dGNCMBdgbq
+	 xBjSBGjZgwrdRf42+s8aIlNpwvTTyc76JE0rQyQiG6FWpqtEpkyED2aY93mtIQSR3Kovm
+	 hcVIIN7OJ0+WioqGVos1DbTishkdJ4ECDKqmaL4V4w5okJ3vxVdx9if9eKupAVoxFm48W
+	 dbutz8kpg8FWN9Azr4DkrKOarShWID5E9JQrlEIeFr8PvtyM3rRdm05oJ+qSqjW5gYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dOuJ7vRz;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SayZBZn8;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CF9A606A31D;
-	Tue,  8 Dec 2026 06:12:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF9A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC716606A31D;
+	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC716606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dOuJ7vRz
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SayZBZn8
 Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id DBD3120B717A; Mon,  7 Dec 2026 22:12:41 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DBD3120B717A
+	id 61B0420B717A; Mon,  7 Dec 2026 22:12:56 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 61B0420B717A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796710361;
-	bh=uFpeXe4XQ5xKdTmxybFrtpQYdk44ivPM1m1iDFtARGE=;
+	s=default; t=1796710376;
+	bh=8qfCOlFGY2JYc/ReuFiOUB/GM3a7nvykI/TpXb5tIZQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=dOuJ7vRzb/i1z1SpTxnxWt2ZhbE0DevziRLLDSBBOGIhZ4m1CX5w+/M68Ng9LHSMj
-	 lDIJEU5pVEoTtaD2cyFwyOLf+6Ox3kcjGQEoZUocI0km8vComYtCiYflUI56+1j12p
-	 zaobOHsN5c96wD8LLoSSJFwoRZkFDuINpQ6MqEtY=
+	b=SayZBZn8wkfxxo2EbHxWhM8HuI52cdT0wSPc/putwflYhpN93TT3NdqsEPqibpJUP
+	 7R3ayYyNYBBOWrDvRIPG+J8cRvdLbiRdGPGX4XWz7YEd66NPGDvkNWUjCbFeZtQuxw
+	 xOzLzsdr2b0S/U+QNvzblmx295fWexiy2PMlDQ4c=
 From: Shradha Gupta <shradhagupta@linux.microsoft.com>
 To: "K . Y . Srinivasan" <kys@microsoft.com>,
 	Haiyang Zhang <haiyangz@microsoft.com>,
@@ -57,9 +57,9 @@ Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
 	Michael Kelley <mhklinux@outlook.com>,
 	Naman Jain <namjain@linux.microsoft.com>,
 	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 1/2] Drivers: hv: vmbus: Prevent overflow of ring buffer write size
-Date: Mon,  7 Dec 2026 22:12:36 -0800
-Message-ID: <20261208061240.755167-1-shradhagupta@linux.microsoft.com>
+Subject: [PATCH 2/2] Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
+Date: Mon,  7 Dec 2026 22:12:51 -0800
+Message-ID: <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
 References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
@@ -74,53 +74,159 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hv_ringbuffer_write() sums the caller-supplied kvec lengths into a u32
-and compares the total with the free space in the outbound ring. The
-kvec lengths are size_t and the sum is not checked, so a large length
-can wrap the total to a small value. The free-space check then passes
-and the copy loop writes past the end of the ring.
+A VMBus packet descriptor stores the packet length in 8-byte units in a
+16-bit field, limiting a packet to 524280 bytes.
+vmbus_sendpacket_getid() and vmbus_sendpacket_mpb_desc() check neither
+the u32 length calculation nor this limit, so an oversized packet is
+written to the ring with a truncated length.
 
-No in-tree caller passes such lengths, but hv_ringbuffer_write() is the
-single path through which all outbound VMBus data is copied and should
-not rely on its callers for memory safety. Compute the total with
-check_add_overflow() and return -EINVAL if it does not fit in a u32.
+storvsc can build such packets. Since commit 1d3e0980782f ("scsi:
+storvsc: Correct reporting of Hyper-V I/O size limits"), max_sectors
+follows the host's max_transfer_bytes, and each request carries one PFN
+per Hyper-V page in a single packet. A host limit of about 256 MiB or
+more therefore allows packets that do not fit. The derived sg_tablesize,
+unchecked since commit be0cf6ca301c ("scsi: storvsc: Set the tablesize
+based on the information given by the host"), can also overflow its
+16-bit field.
 
-Fixes: 011a7c3cc3aa ("Drivers: hv: vmbus: Cleanup the packet send path")
+Add VMBUS_MAX_PACKET_LEN and return -EINVAL from both send functions
+when the packet length overflows or exceeds it. Cap max_xfer_bytes in
+storvsc_probe() so that a request, including one extra PFN for a buffer
+that does not start on a page boundary, always fits in a packet. This
+also keeps sg_tablesize in range.
+
+Both changes are in one patch because storvsc does not complete a
+request whose send fails with -EINVAL; the VMBus check alone would leave
+such a request hanging.
+
+The cap is about 256 MiB, far above what current hosts advertise.
+
+Fixes: be0cf6ca301c ("scsi: storvsc: Set the tablesize based on the information given by the host")
+Fixes: 1d3e0980782f ("scsi: storvsc: Correct reporting of Hyper-V I/O size limits")
 Cc: stable@vger.kernel.org
 Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
 Co-developed-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
 ---
- drivers/hv/ring_buffer.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/hv/channel.c       | 28 ++++++++++++++++++++++++----
+ drivers/scsi/storvsc_drv.c | 13 +++++++++++++
+ include/linux/hyperv.h     |  6 ++++++
+ 3 files changed, 43 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/hv/ring_buffer.c b/drivers/hv/ring_buffer.c
-index 592a9601faaa..7bde90796908 100644
---- a/drivers/hv/ring_buffer.c
-+++ b/drivers/hv/ring_buffer.c
+diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
+index 6821f225248b..762e2a07342b 100644
+--- a/drivers/hv/channel.c
++++ b/drivers/hv/channel.c
 @@ -19,6 +19,7 @@
- #include <linux/prefetch.h>
- #include <linux/io.h>
+ #include <linux/interrupt.h>
+ #include <linux/set_memory.h>
  #include <linux/export.h>
 +#include <linux/overflow.h>
+ #include <asm/page.h>
  #include <asm/mshyperv.h>
  
- #include "hyperv_vmbus.h"
-@@ -290,8 +291,11 @@ int hv_ringbuffer_write(struct vmbus_channel *channel,
- 	if (channel->rescind)
- 		return -ENODEV;
+@@ -1026,6 +1027,18 @@ void vmbus_close(struct vmbus_channel *channel)
+ }
+ EXPORT_SYMBOL_GPL(vmbus_close);
  
--	for (i = 0; i < kv_count; i++)
--		totalbytes_towrite += kv_list[i].iov_len;
-+	for (i = 0; i < kv_count; i++) {
-+		if (check_add_overflow(totalbytes_towrite, kv_list[i].iov_len,
-+				       &totalbytes_towrite))
-+			return -EINVAL;
-+	}
++static int vmbus_calc_packetlen(u32 hdr_len, u32 data_len, u32 *packetlen,
++				u32 *packetlen_aligned)
++{
++	if (check_add_overflow(hdr_len, data_len, packetlen) ||
++	    *packetlen > VMBUS_MAX_PACKET_LEN)
++		return -EINVAL;
++
++	/* The limit is 8-byte aligned, so rounding up stays within it. */
++	*packetlen_aligned = ALIGN(*packetlen, sizeof(u64));
++	return 0;
++}
++
+ /**
+  * vmbus_sendpacket_getid() - Send the specified buffer on the given channel
+  * @channel: Pointer to vmbus_channel structure
+@@ -1048,12 +1061,16 @@ int vmbus_sendpacket_getid(struct vmbus_channel *channel, void *buffer,
+ 			   enum vmbus_packet_type type, u32 flags)
+ {
+ 	struct vmpacket_descriptor desc;
+-	u32 packetlen = sizeof(struct vmpacket_descriptor) + bufferlen;
+-	u32 packetlen_aligned = ALIGN(packetlen, sizeof(u64));
++	u32 packetlen, packetlen_aligned;
+ 	struct kvec bufferlist[3];
+ 	u64 aligned_data = 0;
+ 	int num_vecs = ((bufferlen != 0) ? 3 : 1);
++	int ret;
  
- 	spin_lock_irqsave(&outring_info->ring_lock, flags);
++	ret = vmbus_calc_packetlen(sizeof(desc), bufferlen, &packetlen,
++				   &packetlen_aligned);
++	if (ret)
++		return ret;
  
+ 	/* Setup the descriptor */
+ 	desc.type = type; /* VmbusPacketTypeDataInBand; */
+@@ -1113,9 +1130,12 @@ int vmbus_sendpacket_mpb_desc(struct vmbus_channel *channel,
+ 	u32 packetlen_aligned;
+ 	struct kvec bufferlist[3];
+ 	u64 aligned_data = 0;
++	int ret;
+ 
+-	packetlen = desc_size + bufferlen;
+-	packetlen_aligned = ALIGN(packetlen, sizeof(u64));
++	ret = vmbus_calc_packetlen(desc_size, bufferlen, &packetlen,
++				   &packetlen_aligned);
++	if (ret)
++		return ret;
+ 
+ 	/* Setup the descriptor */
+ 	desc->type = VM_PKT_DATA_USING_GPA_DIRECT;
+diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
+index 58b6ae96d03f..3ee526788f7a 100644
+--- a/drivers/scsi/storvsc_drv.c
++++ b/drivers/scsi/storvsc_drv.c
+@@ -390,6 +390,18 @@ static void storvsc_on_channel_callback(void *context);
+ #define STORVSC_MAX_PKT_SIZE (sizeof(struct vmpacket_descriptor) +\
+ 			      sizeof(struct vstor_packet))
+ 
++/*
++ * Each I/O request is sent as a single VMBus packet that holds the PFN
++ * array and a vstor_packet. Bound the transfer size so that the length
++ * of that packet does not exceed VMBUS_MAX_PACKET_LEN, allowing one
++ * extra PFN for a buffer that does not start on a page boundary.
++ */
++#define STORVSC_MAX_PFN_COUNT ((VMBUS_MAX_PACKET_LEN -			\
++				sizeof(struct vmbus_packet_mpb_array) -	\
++				sizeof(struct vstor_packet)) / sizeof(u64))
++#define STORVSC_MAX_XFER_SIZE ((u32)((STORVSC_MAX_PFN_COUNT - 1) *	\
++				     HV_HYP_PAGE_SIZE))
++
+ struct storvsc_cmd_request {
+ 	struct scsi_cmnd *cmd;
+ 
+@@ -2063,6 +2075,7 @@ static int storvsc_probe(struct hv_device *device,
+ 	 * protecting it from any weird value.
+ 	 */
+ 	max_xfer_bytes = round_down(stor_device->max_transfer_bytes, HV_HYP_PAGE_SIZE);
++	max_xfer_bytes = min(max_xfer_bytes, STORVSC_MAX_XFER_SIZE);
+ 	if (is_fc)
+ 		max_xfer_bytes = min(max_xfer_bytes, STORVSC_FC_MAX_XFER_SIZE);
+ 
+diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
+index a2b484679eb4..714f43c36703 100644
+--- a/include/linux/hyperv.h
++++ b/include/linux/hyperv.h
+@@ -362,6 +362,12 @@ struct vmpacket_descriptor {
+ 	u64 trans_id;
+ } __packed;
+ 
++/*
++ * len8 holds the total packet length in 8-byte units, which bounds the
++ * size of a packet that can be sent on a VMBus channel.
++ */
++#define VMBUS_MAX_PACKET_LEN	((u32)U16_MAX << 3)
++
+ struct vmpacket_header {
+ 	u32 prev_pkt_start_offset;
+ 	struct vmpacket_descriptor descriptor;
 -- 
 2.43.0
 
