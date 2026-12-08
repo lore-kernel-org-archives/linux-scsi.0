@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710379;
-	b=SnQcTTcI+3FyEUo3BgRyqLUsrdGkE+S6CYceP2WtkLf69Twg5VT2HlRlbWwvD8Bu2NTS
-	 U1wFLVtaL3HO3ssy34IAkeaKWdSAfzjyRMqCmiW2gvu9sy43zoorREKH6gncf3aHvdZ9X
-	 xoh7uedPxnFDjF4fqEDP8qTGz4VYC4R5vrqpTdW6k/VO1MMwskBIhLLMkJaVSM+gtWZs4
-	 h10OfMSDGJY6qi1IEM2Y/Q1bVjo1H60+N4rmTDYOEgjpaUjBWi+PAuMag3vzp6W4zm8JB
-	 DDZF9bSucAxNZQ56jCDuOr5wdIM1Oo8U8GZ1WQqEOsNnF3ccKyKLN0u7AoJGQq7aHSQ==
+	t=1796711063;
+	b=t2dbVm+tnRy2EpIQohKpdAUsDx2gvscgp0745y61cAL5HQiLdvA6MVYM5Bw9f3GDfBCW
+	 WlFLt2h59z4MXzDysdv3mPzia1sPBYIR/aYXn1O04xsbzsw7DUQbDbSrHBHsl6bWt93Hj
+	 JSJlYK/iu5KZKkvxI9RZucliGLwPCdX9zdHf241xrwvI0QhBZ33GbYfq/1Ig3uAFJFk0p
+	 mZ3g6b5SitPqOqooiKESQC4xCXv7PXaNduKSlzZ/DH8eO0rcjreUTBVX+IlVMS+xTYLRC
+	 h70rDm9OLyRwHG+e1D4zgGsezbBR1mJFVacZWja+jjPrBTJ6Omv8sbNV6tD9/zsN7eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710379;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8qfCOlFGY2JYc/ReuFiOUB/GM3a7nvykI/TpXb5tIZQ=;
-	b=khi0S5gsFsVgvntFzaYHazPFeM9si9YU0lAD/uXdewRqleY6wXPKnMhNZRbz8iP2g/k2
-	 eSMahr0VQrN5Woe2si4WDSUNuZG33XlnOuK3dlZotzJVRLCkPVmZEANQ1+2dGNCMBdgbq
-	 xBjSBGjZgwrdRf42+s8aIlNpwvTTyc76JE0rQyQiG6FWpqtEpkyED2aY93mtIQSR3Kovm
-	 hcVIIN7OJ0+WioqGVos1DbTishkdJ4ECDKqmaL4V4w5okJ3vxVdx9if9eKupAVoxFm48W
-	 dbutz8kpg8FWN9Azr4DkrKOarShWID5E9JQrlEIeFr8PvtyM3rRdm05oJ+qSqjW5gYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711063;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=ShZW7R6WadvclZvwcGECDP1R7AZLR8b1TKvOYX/nnuk=;
+	b=Cg5fXleI6jNUvWPxhYqmJTlMe3JKZqp7K2kJ7C6SVlr0PswIisP8gw5dS7YUBEweIoV8
+	 CBz0aMhGA+jAw6J+hkBlEJY9Oj5+Mq5nUaCTsMvet0vBvaQqr0tKMz9HlnI5DzdJOM5uB
+	 iJPUYw++sObWMxzE1JmYCvhFJ4PRqDbxdk94yhqKr7PgzIswCo85asGFijVE0s8ms/WqM
+	 fGCnLNISTkGjfooEAwO0ON68+J2hBe51Zka6pRs5NSn3AV8gxTrjLNToS856VfKC55TS1
+	 h9dPRe896Nbnu+TjCgcPwSyEmQ+dSAbSpcLqu2KbQVyRj/y8kM9pSzKj9z/KBkEnNCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SayZBZn8;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC716606A31D;
-	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC716606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YLWJYaB9;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B15606A31D;
+	Tue,  8 Dec 2026 06:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SayZBZn8
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 61B0420B717A; Mon,  7 Dec 2026 22:12:56 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 61B0420B717A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796710376;
-	bh=8qfCOlFGY2JYc/ReuFiOUB/GM3a7nvykI/TpXb5tIZQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=SayZBZn8wkfxxo2EbHxWhM8HuI52cdT0wSPc/putwflYhpN93TT3NdqsEPqibpJUP
-	 7R3ayYyNYBBOWrDvRIPG+J8cRvdLbiRdGPGX4XWz7YEd66NPGDvkNWUjCbFeZtQuxw
-	 xOzLzsdr2b0S/U+QNvzblmx295fWexiy2PMlDQ4c=
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: "K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <martin.petersen@oracle.com>
-Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	stable@vger.kernel.org,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 2/2] Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
-Date: Mon,  7 Dec 2026 22:12:51 -0800
-Message-ID: <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
-References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YLWJYaB9
+X-UUID: fa556f58f2cf11f1b9cf3d4034dccee2-20261208
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=ShZW7R6WadvclZvwcGECDP1R7AZLR8b1TKvOYX/nnuk=;
+	b=YLWJYaB9VmE6wYPbMEBxJjn0ZrNupS5eyI3c+1lSsf80NOmkBcn8BM1TCd8mJFd9bxO2f8ClNZRflwKmOtjkzAWaPQtBQ6Eukk4kbUYpmnZAQY/bvR//u2A+WyWSvnABp6Om39OkF+qcayS7HWno3i+T1l/vc+ez4cD+VefYKAY=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:0b4327d9-04cc-4ce0-a85e-612e01289790,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:6db189c0-b093-49bd-a1eb-7a338512d3bf,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|136|836|865|888|898,TC:-5,Cont
+	ent:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:
+	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: fa556f58f2cf11f1b9cf3d4034dccee2-20261208
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 658661198; Tue, 08 Dec 2026 14:24:09 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 14:24:08 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Tue, 8 Dec 2026 14:24:08 +0800
+Message-ID: <bc06c729786533e527619e14c592908d18c6ac1f.camel@mediatek.com>
+Subject: Re: [PATCH v2 1/2] scsi: ufs: core: Factor out TX EQTR preset
+ measurement helper
+From: Peter Wang <peter.wang@mediatek.com>
+To: Po-Wen Kao <powenkao@google.com>, <linux-scsi@vger.kernel.org>
+CC: Konstantin Vyshetsky <vkon@google.com>, Randall Huang
+	<huangrandall@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, "Bart Van
+ Assche" <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, Bean Huo
+	<beanhuo@iokpp.de>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>,
+	<linux-kernel@vger.kernel.org>
+Date: Tue, 8 Dec 2026 14:24:08 +0800
+In-Reply-To: <20261208023330.1546554-2-powenkao@google.com>
+References: <20261208023330.1546554-1-powenkao@google.com>
+	 <20261208023330.1546554-2-powenkao@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -72,161 +91,26 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MTK: N
 
-A VMBus packet descriptor stores the packet length in 8-byte units in a
-16-bit field, limiting a packet to 524280 bytes.
-vmbus_sendpacket_getid() and vmbus_sendpacket_mpb_desc() check neither
-the u32 length calculation nor this limit, so an oversized packet is
-written to the ring with a truncated length.
+On Tue, 2026-12-08 at 10:33 +0800, Po-Wen Kao wrote:
+> +static int ufshcd_measure_tx_eqtr_fom(struct ufs_hba *hba,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct ufs_pa_layer_attr
+> *pwr_mode,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct tx_eqtr_iter *h_iter,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct tx_eqtr_iter *d_iter)
+> +{
+> +	u8 preshoot =3D h_iter->is_updated ? h_iter->preshoot :
+> d_iter->preshoot;
+> +	u8 deemphasis =3D h_iter->is_updated ? h_iter->deemphasis :
+> d_iter->deemphasis;
 
-storvsc can build such packets. Since commit 1d3e0980782f ("scsi:
-storvsc: Correct reporting of Hyper-V I/O size limits"), max_sectors
-follows the host's max_transfer_bytes, and each request carries one PFN
-per Hyper-V page in a single packet. A host limit of about 256 MiB or
-more therefore allows packets that do not fit. The derived sg_tablesize,
-unchecked since commit be0cf6ca301c ("scsi: storvsc: Set the tablesize
-based on the information given by the host"), can also overflow its
-16-bit field.
+Hi Brian,
 
-Add VMBUS_MAX_PACKET_LEN and return -EINVAL from both send functions
-when the packet length overflows or exceeds it. Cap max_xfer_bytes in
-storvsc_probe() so that a request, including one extra PFN for a buffer
-that does not start on a page boundary, always fits in a packet. This
-also keeps sg_tablesize in range.
+Could pass preshoot and deemphasis as parameters instead
+of deriving them from h_iter/d_iter via is_updated? The caller
+already has them, and this avoids depending on at least one
+iterator having been updated.
 
-Both changes are in one patch because storvsc does not complete a
-request whose send fails with -EINVAL; the VMBus check alone would leave
-such a request hanging.
-
-The cap is about 256 MiB, far above what current hosts advertise.
-
-Fixes: be0cf6ca301c ("scsi: storvsc: Set the tablesize based on the information given by the host")
-Fixes: 1d3e0980782f ("scsi: storvsc: Correct reporting of Hyper-V I/O size limits")
-Cc: stable@vger.kernel.org
-Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
-Co-developed-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
----
- drivers/hv/channel.c       | 28 ++++++++++++++++++++++++----
- drivers/scsi/storvsc_drv.c | 13 +++++++++++++
- include/linux/hyperv.h     |  6 ++++++
- 3 files changed, 43 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-index 6821f225248b..762e2a07342b 100644
---- a/drivers/hv/channel.c
-+++ b/drivers/hv/channel.c
-@@ -19,6 +19,7 @@
- #include <linux/interrupt.h>
- #include <linux/set_memory.h>
- #include <linux/export.h>
-+#include <linux/overflow.h>
- #include <asm/page.h>
- #include <asm/mshyperv.h>
- 
-@@ -1026,6 +1027,18 @@ void vmbus_close(struct vmbus_channel *channel)
- }
- EXPORT_SYMBOL_GPL(vmbus_close);
- 
-+static int vmbus_calc_packetlen(u32 hdr_len, u32 data_len, u32 *packetlen,
-+				u32 *packetlen_aligned)
-+{
-+	if (check_add_overflow(hdr_len, data_len, packetlen) ||
-+	    *packetlen > VMBUS_MAX_PACKET_LEN)
-+		return -EINVAL;
-+
-+	/* The limit is 8-byte aligned, so rounding up stays within it. */
-+	*packetlen_aligned = ALIGN(*packetlen, sizeof(u64));
-+	return 0;
-+}
-+
- /**
-  * vmbus_sendpacket_getid() - Send the specified buffer on the given channel
-  * @channel: Pointer to vmbus_channel structure
-@@ -1048,12 +1061,16 @@ int vmbus_sendpacket_getid(struct vmbus_channel *channel, void *buffer,
- 			   enum vmbus_packet_type type, u32 flags)
- {
- 	struct vmpacket_descriptor desc;
--	u32 packetlen = sizeof(struct vmpacket_descriptor) + bufferlen;
--	u32 packetlen_aligned = ALIGN(packetlen, sizeof(u64));
-+	u32 packetlen, packetlen_aligned;
- 	struct kvec bufferlist[3];
- 	u64 aligned_data = 0;
- 	int num_vecs = ((bufferlen != 0) ? 3 : 1);
-+	int ret;
- 
-+	ret = vmbus_calc_packetlen(sizeof(desc), bufferlen, &packetlen,
-+				   &packetlen_aligned);
-+	if (ret)
-+		return ret;
- 
- 	/* Setup the descriptor */
- 	desc.type = type; /* VmbusPacketTypeDataInBand; */
-@@ -1113,9 +1130,12 @@ int vmbus_sendpacket_mpb_desc(struct vmbus_channel *channel,
- 	u32 packetlen_aligned;
- 	struct kvec bufferlist[3];
- 	u64 aligned_data = 0;
-+	int ret;
- 
--	packetlen = desc_size + bufferlen;
--	packetlen_aligned = ALIGN(packetlen, sizeof(u64));
-+	ret = vmbus_calc_packetlen(desc_size, bufferlen, &packetlen,
-+				   &packetlen_aligned);
-+	if (ret)
-+		return ret;
- 
- 	/* Setup the descriptor */
- 	desc->type = VM_PKT_DATA_USING_GPA_DIRECT;
-diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 58b6ae96d03f..3ee526788f7a 100644
---- a/drivers/scsi/storvsc_drv.c
-+++ b/drivers/scsi/storvsc_drv.c
-@@ -390,6 +390,18 @@ static void storvsc_on_channel_callback(void *context);
- #define STORVSC_MAX_PKT_SIZE (sizeof(struct vmpacket_descriptor) +\
- 			      sizeof(struct vstor_packet))
- 
-+/*
-+ * Each I/O request is sent as a single VMBus packet that holds the PFN
-+ * array and a vstor_packet. Bound the transfer size so that the length
-+ * of that packet does not exceed VMBUS_MAX_PACKET_LEN, allowing one
-+ * extra PFN for a buffer that does not start on a page boundary.
-+ */
-+#define STORVSC_MAX_PFN_COUNT ((VMBUS_MAX_PACKET_LEN -			\
-+				sizeof(struct vmbus_packet_mpb_array) -	\
-+				sizeof(struct vstor_packet)) / sizeof(u64))
-+#define STORVSC_MAX_XFER_SIZE ((u32)((STORVSC_MAX_PFN_COUNT - 1) *	\
-+				     HV_HYP_PAGE_SIZE))
-+
- struct storvsc_cmd_request {
- 	struct scsi_cmnd *cmd;
- 
-@@ -2063,6 +2075,7 @@ static int storvsc_probe(struct hv_device *device,
- 	 * protecting it from any weird value.
- 	 */
- 	max_xfer_bytes = round_down(stor_device->max_transfer_bytes, HV_HYP_PAGE_SIZE);
-+	max_xfer_bytes = min(max_xfer_bytes, STORVSC_MAX_XFER_SIZE);
- 	if (is_fc)
- 		max_xfer_bytes = min(max_xfer_bytes, STORVSC_FC_MAX_XFER_SIZE);
- 
-diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index a2b484679eb4..714f43c36703 100644
---- a/include/linux/hyperv.h
-+++ b/include/linux/hyperv.h
-@@ -362,6 +362,12 @@ struct vmpacket_descriptor {
- 	u64 trans_id;
- } __packed;
- 
-+/*
-+ * len8 holds the total packet length in 8-byte units, which bounds the
-+ * size of a packet that can be sent on a VMBus channel.
-+ */
-+#define VMBUS_MAX_PACKET_LEN	((u32)U16_MAX << 3)
-+
- struct vmpacket_header {
- 	u32 prev_pkt_start_offset;
- 	struct vmpacket_descriptor descriptor;
--- 
-2.43.0
-
+Thanks,
+Peter
