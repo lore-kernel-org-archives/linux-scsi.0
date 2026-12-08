@@ -1,112 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720639;
-	b=Z/Cw554SRLHc98GEyzBsH1kX6I9nG4aRLty0kb4ZIfsLAnl0AI7dzzvQiB4tIueemsnl
-	 cnjOu0HxfpNKNxKcClIw6KkarGYnXADhqik4LiPkEEZ9Kt/pa/LkkqzS9Wc0QbAkjnjXt
-	 3ZyQQxcoWc8L7htHy6y8LHfKDLXFZBTx13ihtiIw00C8dUnP1bDH3/M31TcgJAD7Jojcf
-	 d2N4DHTnXimnPPAKMrci47uC0EdDesDooauGmBmYuSkYajAWMS+vKVEufH3Zbqd8pc4Wg
-	 iykw14AJtDoTf0W1heJ9sgoEe8jsGxmkHC3XnIBRYJzaQOVyQSXWzG1vqPHg/pQrFOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720639;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=36gFvC8k/1sz/ugj6hBBSkJvD2aI9kEWFD8x2h5UPck=;
-	b=QsjXRkebA8MdkSEKPaUO+c5JDEkwBxIcv4ZGuq8gFaZIpJ8WUkoK2DFgn7yFgwyuy3+7
-	 ha6cQLG19kQLbyVCrZ1qOcZPod1u5lkdjNLp1L1C+oEc5+rpuU8Nfs6v607jWpfJqFJqf
-	 tRh9DUcVydudIiusw9sOe5r6Q1pAlLbgiwJqJLkiHD02PZt03Jy2nOd7NYEwWvRJQ30Xu
-	 qKJNwK00egYwOaid7G8wwuD3Amctxn+hJOWOm2YW0cbtFPykdqoLvN0Ehw422qTiUt46D
-	 SuFMzUFjg/hTLe5wJgh6V8xeFxaGIdKijLyHoBr2GYfntt+eKVfO6edzg+kuvjM/yIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dpmrb5s5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VysjXxqU;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796721704;
+	b=AYxBtGM3EFBAOtUBpxBFvaHw1NJzv+ZygR+CAyDpz598YzhiPFHs9ZcjtEABjTj2dIRz
+	 wIuuNENJ14iUmhYcdndjHFC4db0m733jwLC/u4AgcUJ8mGMdSz29du8B23tcMiiCm0Jsz
+	 H2Af9WP2YRyQZYR/DH3BTlO49z/28Bn9tZzDmjW5y62/SSWior9PaFJZbAc2FeJBrZnSM
+	 ErWLGb6upfsGcmObjhLQGXSFr/9dY2nq1vFGC2WLtnzXy4LW8m/ySBa+l8EK7bYTL40Ir
+	 Fp4SG49fOgFVxIKri3bKaZdU+nP3Tb1ctY2wRPstOm6Su9e7zE5wYts8J82ZcTkhx9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721704;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Q957+yBOx4HqfxeUmgZUon1WHIS1u0J9fVzwWokzI7Y=;
+	b=TVQZlBBuVORvOrxxuP22+hxHcR3H3ZQtPew1e3xgtFyh7kySzRt3CAgqUfyEU89InWJE
+	 6RaJjYw/wizYJn+dQPG56UFqAFYuO3ARqsApDQX/8vmOLT5S/u5v87lLesBWncHslSdy0
+	 qggE2HCD2uPzH2HRj5NFhv7eV/iXD0WNzWsHUNwGM8Nqiw2sL/8tcSiwRinTih9X9NwRh
+	 lRYSxU7MnbvzWWpGfobsuaN3BkacgjNDKTsuS/R5E78+UB73BRk9VICiv9zfxoM4EldYw
+	 /dL9nRsvpZ9/y30+fgY2pskvyHe/t0atlvKmI6xtXwXZpXF24tIpEl0xyYgUX/W110w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e9auZu7K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.3
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010003.outbound.protection.outlook.com [52.101.46.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70419606A335
-	for <linux-scsi@vger.kernel.org>; Tue,  8 Dec 2026 09:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70419606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA4B606A31D;
+	Tue,  8 Dec 2026 09:21:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA4B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dpmrb5s5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VysjXxqU
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B886q4Q1745596
-	for <linux-scsi@vger.kernel.org>; Tue, 8 Dec 2026 09:03:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	36gFvC8k/1sz/ugj6hBBSkJvD2aI9kEWFD8x2h5UPck=; b=dpmrb5s5NRtxALX3
-	s+LD2Mc8fKiiYEDIaJwHrtZqr6mZlgjEiiAY4GU3uT9s+ylFyZ3KKxR9Kq2wibYi
-	muKIXJoYkYpnSSIGl0yQ4XXjDgOJSPSEcy/A+VR7I04aPanEn60lGy22AX5LmuVi
-	aLpMhsXYazeYaAb80pVw8wLxSRAto1tfzHGTcOn2osWSAeM5SHetm4xnTcX3iACy
-	Yk2rz4KUp9Y+5wcPl1GYdThhCNqd2a9kmKkVV5FNNIi/P0uroh9Pufs6X/PAw0sB
-	3g+cP1uAw+EEF65XssT5g/hAI7XzTOxL0mgJ0cUD+PcSaRqU2HSdIcPz0HEyTChX
-	L1EmXA==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3er746-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-scsi@vger.kernel.org>; Tue, 08 Dec 2026 09:03:57 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce1535a5474so1622255a12.3
-        for <linux-scsi@vger.kernel.org>; Tue, 08 Dec 2026 01:03:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796720636; x=1797325436; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=36gFvC8k/1sz/ugj6hBBSkJvD2aI9kEWFD8x2h5UPck=;
-        b=VysjXxqUgHlSFzLpdcW54TSzkODRpUeTVvaTyPYkzvcHmLcPNRRmLXfS3pRC8hQvUC
-         8EFI9wbvLJJhbRVFJ+fC/I5o7AYtaqcWQSwFjKEReWawP1fFY0CMN+p5NL8UwupcoKk7
-         9m5+XkCAsFLHOpA5kxIVCNB8UI76FQaK08VrQ35GPy0XJLWiVQgITOS+IeqtFqiXJl2A
-         UbYuRUF8xkEyygSo8IQOnYCSV4bnsby6PDMqWresgnlQXvXWp08VN8qu15syRAPSc1ay
-         GsZVEH26FcYXf8pjE9H3SUgygrdAdFnpJxVHVQ+7CnKGF9HeYVa/p46pR3EsWNaUP6Uc
-         pipw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720636; x=1797325436;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=36gFvC8k/1sz/ugj6hBBSkJvD2aI9kEWFD8x2h5UPck=;
-        b=UNAi/SF736iMWgUNAJw57y/lm8FicPhinqYg1mpTWBB0j2HL8lsGDtLYTo5qUgtYpH
-         TlkyVXlOQEpM3UnKTIhEVRGz3VWHn2kffegw1T0uWzXL+1bZzSs0tR0MMdpUC80cW88l
-         kq2mlpA9TF0pqTRRdBO4imTu22ix7buCNBic/MyS4emEuqz4FgBTAl8PFzXb/XM7I1fy
-         iK0iucWAvmNdiG7QaiiZB3m+fMyuawn1DelcuIQzzOS9ruv9uvaNvdloCb9bNzUoQwIW
-         vpTVZUYC/Y3pB4l0ApP2bOPcJ8tZIJKy1zzgnBf5wDfMKztTP784JVQyhHpDBEqK6MP1
-         f/HA==
-X-Forwarded-Encrypted: i=1; AL+hErGPh+fqDseRoSNJOKqtwTBvFpZmJ1RYTRRPBE6xipHJuFqhwBzLAG+eB3/WAVQXtDeGmYYv+9aogASx@vger.kernel.org
-X-Gm-Message-State: AB4q+uHl/RbUJ/QaVeqxA4DrlebM7s5qifnBGTAeRGi1Ro+lmmAuEoFN
-	z5qqVYgsXCq7LI5CUdOY9zYXwYHFzrMtLpRugnpRwp819rXSOj931ux+1q0XzF65TcDndU8FTsP
-	7WLuH8+/pzcBqxLzJtYLwfOnQZ9VDleFnKsQ2GureevAVRUuvvuwxDLbjpEH9zPvL
-X-Gm-Gg: AZFdTZefkrzrvu9bACLRFBVDeojqQff+0rY2j6fqCkgOoLfGg9xXu+aKG99GYhvawa4
-	owMMdDVHPw4SSVTAr+6yiTkAj0uNRrvuEE+bbCasqnvJnFreyILR5yVXTXc297xHCmzgvJLXDJu
-	oZ49SfogPqMUALx3wwGsOw/hPWnrMEGNaUmpZxJQJ/zx8xnf4EKhhzTZW4obEXjLVoVud8HRSba
-	NnphJX8CVmCGh5OdVpO3dp79z+hfv6HPnFtG4RA4sH74jfva8DhtF3PD+uQXvsyp0uvSVKYS9Dn
-	dNz5It2JJEIS1rt0VtRdmfh+91+cvWiYuW/HVSIRgx06hJ+UhUPnKzqNapIT5xQIqLTXvHKd77e
-	i/qAMZvzbha9grtEp1nzpSaCvVWaEygY9+ZgnvaSaYDUG5RInopRqFVqzfuRQzeDkknOoCCJGTG
-	ww6ic=
-X-Received: by 2002:a17:90b:3983:b0:3a6:e99b:bbdb with SMTP id 98e67ed59e1d1-3b5e0697d30mr12820060a91.50.1796720636037;
-        Tue, 08 Dec 2026 01:03:56 -0800 (PST)
-X-Received: by 2002:a17:90b:3983:b0:3a6:e99b:bbdb with SMTP id 98e67ed59e1d1-3b5e0697d30mr12820032a91.50.1796720635568;
-        Tue, 08 Dec 2026 01:03:55 -0800 (PST)
-Received: from [10.218.31.125] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bda8dfesm3144386a91.9.2026.12.08.01.03.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 01:03:55 -0800 (PST)
-Message-ID: <d7ca4c6b-e829-42bd-abde-78c90e2d1216@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 14:33:48 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e9auZu7K
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zAK0tHz4czuW1n9MNuyDhBoLV4aMX4d0e0gQUhp6KaLEKwVNGlSXIFUqIxAk7MVkVXh6EAmoBZFJI7fZIvq+aBdHjjg+Qsw9UZyAfUQk4DZa+TCFdVnEuTqJgnaALD8yknCGT/dp8Qekud+cyri9Hl067K8ngbnuKdm6eMtc+WbQHQ9vqbVyAAB4d7STyiuQ6eBOipij/LxmRRib0n4kVa/V75CFxRu09z6MHH9/J6SRjjv78l+c8ZsEXNbRaAXADJrT9u4q2XSsk6zgblHLrNckdccp/6nSr0zXbttQvcfLQywZkOiRXpguG755kw44Sis+velCz/ShU6bck5aDTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Q957+yBOx4HqfxeUmgZUon1WHIS1u0J9fVzwWokzI7Y=;
+ b=tpEiRdTqroJpkPyk2sqH5j3lu7HCVFhNlKWPYbsumlKNVd4PyIhaO1f/2dXH9GbHncebG5X2DFrdYAHdKFj4YW+LAzFOEQCdx9cBkpJdZ1znRlDAyQA/1V5LEH2YneVWyNxW0AIp7SkcEsi1cCTlH/wG71OOaj1NzkdAaBlgtFXrNzwEQ/hJVrn/HL3rlDj5xgnQ4WTZERK13umT3eLfyHUcazcDDFuqfUo3esDuLNkOOwnEfGaJ0J8gM+toVmfbM1QFP+sAgbthpyYO6fXiiSxb/nQp7hHqzyRM/EZLSSyaIqAAvgScl+VAhs5/YcPW9LF1suWKNmWoUwL26n+aiw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Q957+yBOx4HqfxeUmgZUon1WHIS1u0J9fVzwWokzI7Y=;
+ b=e9auZu7KMwYm0iiFthaoSWjA5YKKfznGKWMDOFpV85n1rWhMWRvmUlPlsFurSEWHn3ovHGSSrMrsOrIaZOv13fzSimqcXwZt+iuYyDTiTBYq2glkhCLsolq3r3SHYXxRu1lWKbho+C2auL4ESDRTKT+X7TttO3KY+7oqNjieksg=
+Received: from PH8P223CA0013.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:2db::30)
+ by MW3PR12MB4396.namprd12.prod.outlook.com (2603:10b6:303:59::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 09:21:40 +0000
+Received: from PH2PEPF00048918.namprd05.prod.outlook.com
+ (2603:10b6:510:2db:cafe::22) by PH8P223CA0013.outlook.office365.com
+ (2603:10b6:510:2db::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 09:21:40 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ PH2PEPF00048918.mail.protection.outlook.com (10.167.243.74) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 09:21:40 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 03:21:37 -0600
+Received: from xhdsivadur40.xilinx.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 8 Dec 2026 03:21:33 -0600
+From: Ajay Neeli <ajay.neeli@amd.com>
+To: <mkp@kernel.org>, <James.Bottomley@HansenPartnership.com>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>
+CC: <alim.akhtar@samsung.com>, <bvanassche@acm.org>, <beanhuo@micron.com>,
+	<stanleyjhu@google.com>, <peter.wang@mediatek.com>,
+	<can.guo@oss.qualcomm.com>, <sai.krishna.potthuri@amd.com>,
+	<linux-scsi@vger.kernel.org>, <devicetree@vger.kernel.org>, <git@amd.com>,
+	<michal.simek@amd.com>, <srinivas.goud@amd.com>,
+	<radhey.shyam.pandey@amd.com>, Ajay Neeli <ajay.neeli@amd.com>
+Subject: [PATCH v4 1/2] scsi: ufs: core: Support "ref" clock name
+Date: Tue, 8 Dec 2026 14:51:22 +0530
+Message-ID: <20261208092123.740245-2-ajay.neeli@amd.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261208092123.740245-1-ajay.neeli@amd.com>
+References: <20261208092123.740245-1-ajay.neeli@amd.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -116,143 +114,125 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/6] ICE: Enable runtime PM support and fixes
-To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        linux-mmc@vger.kernel.org, linux-scsi@vger.kernel.org,
-        Eric Biggers <ebiggers@google.com>, Ulf Hansson <ulfh@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        "Martin K. Petersen"
- <mkp@kernel.org>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        Harshal Dev <harshal.dev@oss.qualcomm.com>
-References: <20261203-qcom_ice_pm_enable-v3-0-86f79ce468b5@oss.qualcomm.com>
-Content-Language: en-US
-From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-In-Reply-To: <20261203-qcom_ice_pm_enable-v3-0-86f79ce468b5@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: As9W0-BxdUUBElP3x9jwkmwbKhjj2NUG
-X-Authority-Analysis: v=2.4 cv=QaTzLcbv c=1 sm=1 tr=0 ts=6b17c7fd cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=jNo4SiIz331UeuKwWMIA:9 a=QEXdDO2ut3YA:10
- a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX0dDJ/LJCsPab
- xiREEALcSZSNwsLfM6nPd+zUi7EcaaRvLK+o85lHX/bAEAd+QNVq0kUzVHyiya6XiVtiuaJaNq7
- jwRCCSz6AyfaRETNgEjtQ87el69mItM=
-X-Proofpoint-ORIG-GUID: As9W0-BxdUUBElP3x9jwkmwbKhjj2NUG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXwHPj+CCHZWIq
- R9RBBNx9g1eDmeRRmihEYVURjjYhnOccDJq2XDecqIml7gC3NFKNnWILGxgPwnSObDhjVobUYV3
- Q5Yv6uVrhgEUOUjqeI3GxgBQS7vsgn47CNUvFWsyCKbxdWAzCZZArCxlEHJU4x7+AMt2gZGAYp6
- nIi1xthg+hOq33TvnqZR6i1kdaLQu+1nmfJJsjmmluJrdBEKRbWSHce9c1CAhN6jTECEDtSAADM
- mgERa+9y4h79rtV442623i4OUtQoHuhz9TpeSlv6rYk8HqOYcKCMPDrNwKrE5gDSHX4JPwiBfkH
- l/zoIN7nZXCIlijgYWTmXwtXOvTRRkpohGdQF8/16/dIQVpPCtM9v6j/Ix6KhmV+v0RFSRCPxpA
- FecmBQWfI6F27P2FY5hzQlS9RJR4Emq4g9CsvVvFsw97Ghh6aa0yL8zBHuS5pZP+qjG5hrD8F3g
- grMHQxPmVxP2cVV8LBg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 phishscore=0 bulkscore=0 suspectscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH2PEPF00048918:EE_|MW3PR12MB4396:EE_
+X-MS-Office365-Filtering-Correlation-Id: 38941a56-cb7a-41d3-33f8-08df550caac3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|7416014|376014|23010399003|22082099003|18002099003|10067099003|261028144727099003|56012099006|261021121427099003|261026140227099003|261102123227099003|261022105027099003|261021123027099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	ZpJXE/3bsh38EsH007Gqt70eCHh7A3b4dGik8/PDNYWJ2pRtgegwZZg/WdPjwK/899etzFvKesFd/6XwbhjyIRSj6IpPh1pCkP+tyCSi9Cpc5fgWdpYFfkhmRijqS4NYw7ajORX8CIEH4cwQ5sDyxkIVutt2//ns+4VVMKEaeN6q5Y74YSAoPwMLbFqiVy+4H4iK0duGcJhiW7lnksZuVVUGEFmzlAQZiJ9Gkqsvkc2J+PE4vkuFXNk2cTUDIefoe55guucLJ8T1bWZ/mMc3c/UiLra1VQMLAVmiicZUaYVUvJp9YIVdq46XXgTviZeTEFR3zQvpTEZful3IrgHR6CEIaATFeEFkhKIZaDfbUaTq3GzKeONOuR8z8WVKPqRSXinJIwnRo/0i2GPvpfKkNLq+GhOlA7E5fRrHtYKodxGUbPtvE1Bs6Pz5ZbLQW9AaJfsw2zkEnJNjd7GH/JcTZ/pF8PdjvKFcpDIGMgP0gLx9nQiCLBemoVKIaNl1sct+BIsmJp27wxecGeAUSwq+pTZ/XU0dbXkzM3ZXtMMprjFflvHunhqaKUn0sAb7aalIQuztWJAMtH/84Bw/a7a7tIgiZfFxqwhQMpP9xaMq6DiYl3ZjyZk+lv1QtAO9wxagjQQ046RN6RhgUHx6GE8SECWVGDqPSeJ0EsvxEeOve41c8JRVfxw78iQrq+FNbbKXDxJjFNKXQaJL8ao3DsmUIA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(7416014)(376014)(23010399003)(22082099003)(18002099003)(10067099003)(261028144727099003)(56012099006)(261021121427099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021123027099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	5HLg+irMl9/jxANQkK1fDZW1GChf6dR7TVY5fJShTzZS5sJoUUofTN0jYQN6ytpyBaigbLclIVgGMEUwAcirO6Xb0Jeq69UFY+BKNg5XfT/CgzNC3Vimk/eaICU4RcnlCSQVIbJtCBuAjKm1fHnr7JSnlxq9vgkLQKLNdIwQVDzGKR12PIITwONffEgNRhWUDKYDZjM9MR5pbnBSI3Ob+kvfyVlKKoJjhXRKqDROHHemENgfhbwLeCoLZPektdVgx0ldaChtFJRfq7q7zTW7ccJeG1R5Y8TxooEIyS2NOOh+rgmqOjMgKH3htqCAIdJcyyjTZOVgPLkmG9a2M5HUpey83iODWl1ox7OptX3vVYdrWL3tDk8fewqp+iY7Qr9i5ISwAMzWSm80ioMSnj8+naQlXGje0RpN8COpJ+D6ZaPaSoEeloNwIPksB4mrDbnD
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 09:21:40.1509
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 38941a56-cb7a-41d3-33f8-08df550caac3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH2PEPF00048918.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4396
 
-On 03-12-2026 17:52, Kuldeep Singh wrote:
-> This series fixes ICE initialization sequence where ICE is modeled as a
-> standalone device and referenced by storage controllers through
-> qcom,ice.
-> 
-> Currently, ICE driver enables clocks during probe and keeps them
-> prepared after probe completes. This keeps the ICE clock voted and
-> hence, any key programming call from blk-crypto succeed even when
-> storage driver don't have valid ice instance.
-> 
-> Add runtime PM for ice and link with storage consumer so that PM core
-> will take care of calling ice suspend/resume sequence. Post that there
-> will be no consumers of exported ice resume/suspend APIs and hence, drop
-> them too.
-> 
-> While implementing runtime PM on ice, I noticed couple of other issues
-> like core clk left enabled on failures of iface clock enablement, and
-> require polling to complete hwkm bist tests. Make these fixes along-with
-> this series.
-> 
-> The sequencing bug i noticed in initial versions is fixed with
-> device_link_add as ice clocks are necessarily on when storage is runtime
-> active.
-> 
-> =====================
-> Merge strategy
-> =====================
-> There are fixes in storage drivers(sdhci-msm.c and ufs-qcom.c) alongwith
-> ice driver so better to merge from soc tree with ACK from relevant
-> maintainers.
-> 
-> Validation:
-> - Standard and wrapped keys
-> - Hibernation sequence
-> 
-> Tested on shikra-evk, kodiak rb3-gen2 and sm8750-mtp.
-> 
-> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+The UFS core identifies the device reference clock by the "ref_clk"
+clock name when determining its frequency and whether the clock must
+remain active.
 
-Hi,
+Devicetree bindings should not restate in clock-names that an entry is a
+clock, so new bindings are expected to name the reference clock "ref"
+rather than "ref_clk".
 
-I am noticing ice is becoming difficult to maintain/support 2
-implementations i.e legacy and "qcom,ice" standalone.
+Allow "ref" to identify the device reference clock in both the
+freq-table-hz and operating-points-v2 paths, and when determining the
+device reference clock frequency. Add a helper for this check and retain
+support for "ref_clk" for existing devicetree bindings.
 
-As per current behavior:
-(1): For legacy ice,
-1. ice clocks are controlled by storage consumer.
-2. With CONFIG_PM=y, storage suspend/resume inherently calls ice
-suspend/resume.
-3. With CONFIG_PM=n, ice clocks are always enabled.
-4. ufs/sdhc ice is part of storage DT node itself and hence, enabled as
-per ufs/sdhc enablement status.
+Signed-off-by: Ajay Neeli <ajay.neeli@amd.com>
+---
+ drivers/ufs/core/ufshcd.c        |  4 ++--
+ drivers/ufs/host/ufshcd-pltfrm.c |  4 ++--
+ include/ufs/ufshcd.h             | 12 ++++++++++++
+ 3 files changed, 16 insertions(+), 4 deletions(-)
 
-(2): For standalone implementation(i.e qcom,ice):
-1. ice platform owns the instance and provide to storage consumer on
-request(devm_of_qcom_ice_get)
-2. With CONFIG_PM=y, storage consumer controls ice suspend/resume.
-3. With CONFIG_PM=n, ice clocks are always on after probe
-4. For UFS only board and sdhc_ice being enabled default, keeps sdhc_ice
-clocks always on after probe too running into power compliance failures.
-
-Introducing runtime PM in ice for standalone(2.4 mainly) in this series
-is breaking legacy implementation(check sashiko comments) and keeping
-two implementations for ice and *managing* them is becoming a burden.
-
-I see 2 options to fix 2.4(which is imposing the major challenge):
-1. Selectively enable qcom_ice instance for ufs/sdhc in board dts rather
-than making ice default available for both storages.
-2. Drop legacy implementation and adapt qcom,ice implementation in DT
-and keep driver changes to support legacy ice for backward compatibility.
-
-1 in above is quick to implement and was already proposed here too[1]
-but suggestion was to keep ice enable default and disable clocks after
-probe.
-
-To achieve 2 in above, it's one time effort to migrate existing legacy
-ice DT users to standalone implementation but will make life easier and
-have same implementation for all the ice consumers.
-If not missing any caveat considering backward compatibility(old dtb +
-new kernel, new kernel+new dtb), then I'd prefer option 2 otherwise
-option 1 is straightforward.
-
-Any thoughts?
-
-[1]
-https://lore.kernel.org/linux-arm-msm/20260629-ice_emmc_support-v8-0-1a26e1717b85@oss.qualcomm.com/
-
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index ee643830a57a..fcc65e30cfc7 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -9992,11 +9992,11 @@ static int ufshcd_init_clocks(struct ufs_hba *hba)
+ 		}
+ 
+ 		/*
+-		 * Parse device ref clk freq as per device tree "ref_clk".
++		 * Parse device ref clk freq as per device tree "ref" or "ref_clk".
+ 		 * Default dev_ref_clk_freq is set to REF_CLK_FREQ_INVAL
+ 		 * in ufshcd_alloc_host().
+ 		 */
+-		if (!strcmp(clki->name, "ref_clk"))
++		if (ufshcd_is_ref_clk_name(clki->name))
+ 			ufshcd_parse_dev_ref_clk_freq(hba, clki->clk);
+ 
+ 		if (clki->max_freq) {
+diff --git a/drivers/ufs/host/ufshcd-pltfrm.c b/drivers/ufs/host/ufshcd-pltfrm.c
+index 169dbc1a75fe..77ea84a28975 100644
+--- a/drivers/ufs/host/ufshcd-pltfrm.c
++++ b/drivers/ufs/host/ufshcd-pltfrm.c
+@@ -96,7 +96,7 @@ static int ufshcd_parse_clock_info(struct ufs_hba *hba)
+ 			goto out;
+ 		}
+ 
+-		if (!strcmp(name, "ref_clk"))
++		if (ufshcd_is_ref_clk_name(name))
+ 			clki->keep_link_active = true;
+ 		dev_dbg(dev, "%s: min %u max %u name %s\n", "freq-table-hz",
+ 				clki->min_freq, clki->max_freq, clki->name);
+@@ -462,7 +462,7 @@ static int ufshcd_parse_operating_points(struct ufs_hba *hba)
+ 		if (!clki->name)
+ 			return -ENOMEM;
+ 
+-		if (!strcmp(clk_names[i], "ref_clk"))
++		if (ufshcd_is_ref_clk_name(clk_names[i]))
+ 			clki->keep_link_active = true;
+ 
+ 		list_add_tail(&clki->list, &hba->clk_list_head);
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+index be62165b785e..11dd1a8e6185 100644
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
+@@ -20,6 +20,7 @@
+ #include <linux/debugfs.h>
+ #include <linux/msi.h>
+ #include <linux/pm_runtime.h>
++#include <linux/string.h>
+ #include <linux/dma-direction.h>
+ #include <scsi/scsi_device.h>
+ #include <scsi/scsi_host.h>
+@@ -267,6 +268,17 @@ struct ufs_clk_info {
+ 	bool enabled;
+ };
+ 
++/**
++ * ufshcd_is_ref_clk_name - check if a clock name is the device reference clock
++ * @name: clock name from devicetree
++ *
++ * Returns: true for "ref" or the legacy "ref_clk" name, false otherwise.
++ */
++static inline bool ufshcd_is_ref_clk_name(const char *name)
++{
++	return !strcmp(name, "ref") || !strcmp(name, "ref_clk");
++}
++
+ enum ufs_notify_change_status {
+ 	PRE_CHANGE,
+ 	POST_CHANGE,
 -- 
-Regards
-Kuldeep
+2.43.7
 
