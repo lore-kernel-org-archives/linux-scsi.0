@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711695;
-	b=KY26G+pvhyXinvqmY6OFx7GywntQ5SAuK/Icf1YLVQd/OFWs/LPpwpF1VYQk6xMi2H4w
-	 Kv3cRscBi7kDKw3o9U45pjUQW2VrUhuNH/mG6W5ci4ebKv2TBcg++FDqxL01PzznoWp18
-	 f0Zm9rXI3ZmdoVUWFsOD42wuumKnTFuIReAh4jXRzHJrht1tLJHWA3onchue4WCmvgQ/8
-	 VKBGXgdpp01qzc0KYUUBAcG7IzvCQtVtxQk05M229VFbStvWwXLRQrkisMINJUld1ohSK
-	 leVZaL2aPZbld03e10Xb86HmO/lRQGo53TYqHQL23cICmEMmG7MNmZ8ngvAQICofcnQ==
+	t=1796714814;
+	b=JeAQyskXqkMMatRruoqlQGAhqc3j2AhPrUizAWaodynWI8hBYcUM1/iRYWcConS0QyEr
+	 UymUzd+KCO7NsCcGCmV/1BUnSFE1DC1uZ2bQokM+Spdhp0GwS4xAlilbibv0e90gI7FBI
+	 /BcFTG16BLunXwcJnsl35VobaJfK0stEiums8PGFuKf0af+sJeWPLJy0Azyc/juImbdkM
+	 GafGdQ2sXWZqNL+LwLP7VmQukbDJEReYF6utvp+/QjJBfM7+g1ifTnnDm5c0vnaBiIXhI
+	 EbHDwqC1COOb5okZg/IudQm5t0LDFemeakUfcQ69JzErQFsMHh3ANaZ2A5/sHTgbHkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711695;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yw2RDGWGpKFkS/JnCPakVpkrZsYfqjJTOLlfG2g5a68=;
-	b=gTiLcH7Np33u2E04mEX7q9P5fI6agUPlaIuKfKDUgdhY75gktUvOf+7IGUgwDpz342pB
-	 SKHBgpW+YEBVnSCD9SwvJswVP0IwYvkHvf5aR3m/aiV6A8VIFAZ0uFWXIxZjIbfIyhCK2
-	 PubbfD62iZVesWplDaK1xZ3nk/83455JMtgA8N22qS1qT4lAO+r/R1i+u7K07gjjlbB1p
-	 ZtMymBwelxSCabHrr1yIZuN6DBcXQkv52v/xoEH5apxgZc0uVy9b9X4uwWclOO762kjWc
-	 AaN4DaaPnQLQUsmpHqYbSsk+1MoSAOOHKInldr76UveGrrPDEqmH7IPuVH34ZQRZhaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714814;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=ij/T2KZ9GcVm+GcRSgXQ8WjbaZP8vCuLxm4a1BQC8+M=;
+	b=cXb6Rqn4uEIxFFxXnyKcuunE+obi2Ze9pG4utNDaxas5Xlmv932apfdghhovzTAbjyuy
+	 bMDE6QGoSpevcqmaP+RSLqFtquxQpyHDqObBNmNoFp9j2p0sZUibF3BDQ4B+5r7d/zYtf
+	 rDrgWYzN3WlvxqgHWmX3cxModYOYI/Qp8H4bgVPgKISwJuAwW/vkskGDrthRh41XigWS8
+	 aVkmNv8mFSY2vOYLwZL54TzHtBIGXefTwSBlJ0CZcuUa/0fwUpTOxVeDFlhRieDikEXWS
+	 TMF0PRR3RqF8VJH8cYq+gMxFkHQeYoNr5uycVD2NVzGAaIuAL0NGqR9+/HUYlUrEw+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wo7fnrZX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=isP8I0FA;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAFB606A31D;
-	Tue,  8 Dec 2026 06:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A07606A31D;
+	Tue,  8 Dec 2026 07:26:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wo7fnrZX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520C01F0092B;
-	Tue,  8 Dec 2026 06:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796711695;
-	bh=yw2RDGWGpKFkS/JnCPakVpkrZsYfqjJTOLlfG2g5a68=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wo7fnrZXKVMT0m8l43aqJi8kB9AsYHs+wy3vLNXYhVku+k6q8CrVDtWWudpCZ6Zoj
-	 x0FpCnvJ05oArVZ0TOm0qQKim6+Sypyrr779tFsuae8bGTYPy7RVpLZT+4A1NZnh8W
-	 34BGzhctqgh0DjKa7gIZ3N60UvtJU9Jd2uJE9VXTDjSME8tj2CGrO3X6CfxtpaL8vy
-	 ZlIqYrMoYAASJnuLeC1q8qwdfecVujgy/HaQgbsRHrtnmzCLoekfpWv0tVLP0TFeEH
-	 L6uuorEed+InI9IyR10WfBnOSHmqBdEECuLr4f1WdayNroi80R1M6IJHxOqMw4CPrr
-	 WXKpnfwZBy9Jg==
-Message-ID: <sashiko-outbox-255872@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] Drivers: hv: vmbus: Reject oversized packets and
- cap storvsc transfers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shradha Gupta" <shradhagupta@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
-References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
- <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=isP8I0FA
+X-UUID: b8a08f9ef2d811f1b9cf3d4034dccee2-20261208
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=ij/T2KZ9GcVm+GcRSgXQ8WjbaZP8vCuLxm4a1BQC8+M=;
+	b=isP8I0FA6lwNIqQLKRSsppmWa6YWZsCJNsQkSjKcXdX9EL9K0Fabb9SifMvxjegiaH4jlD45u03M/UQnQNEMX/ke9uFyXRSRoKx9bl4KRgIXDeglP5PSN8cKYgOWHcNeFcXLzDIpx9wIZkiLvPd8T53yaBhlVaDthX9glm5Ca+A=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:f89be631-7488-41b2-b433-d875146dc2d5,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:286c5467-4b51-4c95-bb1b-80ac6aad9c96,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
+	0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: b8a08f9ef2d811f1b9cf3d4034dccee2-20261208
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 797542704; Tue, 08 Dec 2026 15:26:44 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 15:26:43 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Tue, 8 Dec 2026 15:26:43 +0800
+Message-ID: <e55473ab606d59d1efc0ca537359ce11721bdffc.camel@mediatek.com>
+Subject: Re: [PATCH] scsi: ufs: core: Validate CQE_UCD_BA before completing
+ CQE
+From: Peter Wang <peter.wang@mediatek.com>
+To: Po-Wen Kao <powenkao@google.com>, <linux-scsi@vger.kernel.org>
+CC: Konstantin Vyshetsky <vkon@google.com>, Randall Huang
+	<huangrandall@google.com>, <stable@vger.kernel.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
+	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, vamshi gajjela <vamshigajjela@google.com>, Chanwoo Lee
+	<cw9316.lee@samsung.com>, Kiwoong Kim <kwmad.kim@samsung.com>, "Hyeoncheol
+ Jeong" <hyenc.jeong@samsung.com>, Stanley Chu <stanley.chu@mediatek.com>,
+	"Bao D. Nguyen" <quic_nguyenb@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
+	open list <linux-kernel@vger.kernel.org>
+Date: Tue, 8 Dec 2026 15:26:43 +0800
+In-Reply-To: <20261208034459.2086771-1-powenkao@google.com>
+References: <20261208034459.2086771-1-powenkao@google.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,73 +93,26 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:34:54 +0000
+X-MTK: N
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: storvsc: missing lower bound on max_xfer_bytes in
-  storvsc_probe()
---
+On Tue, 2026-12-08 at 11:44 +0800, Po-Wen Kao wrote:
+> -	if (cqe->command_desc_base_addr)
+> +	if (le64_to_cpu(cqe->command_desc_base_addr) & CQE_UCD_BA)
+> =C2=A0		ufshcd_mcq_compl_cqe(hba, cqe);
+> =C2=A0	else
+> =C2=A0		dev_err(hba->dev, "Abnormal CQ entry!\n");
 
-commit 29b26f8f0b5d8af3e913d7fe7089c6a96db973d4
-Author: Shradha Gupta <shradhagupta@linux.microsoft.com>
+Hi Brian,
 
-Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
+A malformed CQE (zero UCD base address, non-zero SQID) is now skipped
+but never cleared, unlike a completed CQE which gets its
+command_desc_base_addr zeroed. Is leaving it in the queue acceptable?
 
-This commit rejects VMBus packets whose length overflows or exceeds
-VMBUS_MAX_PACKET_LEN in vmbus_sendpacket_getid() and
-vmbus_sendpacket_mpb_desc(), and caps max_xfer_bytes in storvsc_probe()
-so storvsc requests fit within that limit.
+Also, "Abnormal CQ entry!" now also fires for this case. Could you
+print
+the raw command_desc_base_addr value so the two cases can be told
+apart?
 
-> diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-> index 58b6ae96d03ff..3ee526788f7a5 100644
-> --- a/drivers/scsi/storvsc_drv.c
-> +++ b/drivers/scsi/storvsc_drv.c
+Thanks,
+Peter
 
-[ ... ]
-
-> @@ -2063,6 +2075,7 @@ static int storvsc_probe(struct hv_device *device,
->  	 * protecting it from any weird value.
->  	 */
->  	max_xfer_bytes =3D round_down(stor_device->max_transfer_bytes, HV_HYP_P=
-AGE_SIZE);
-> +	max_xfer_bytes =3D min(max_xfer_bytes, STORVSC_MAX_XFER_SIZE);
->  	if (is_fc)
->  		max_xfer_bytes =3D min(max_xfer_bytes, STORVSC_FC_MAX_XFER_SIZE);
-
-[Severity: Medium]
-Can max_xfer_bytes still bypass the STORVSC_MAX_XFER_SIZE cap when the
-host reports max_transfer_bytes smaller than HV_HYP_PAGE_SIZE?
-
-In that case round_down() produces 0, leaving host->max_sectors set to 0
-and host->sg_tablesize set to 1.  When scsi_add_host() runs,
-scsi_add_host_with_dma() overwrites a zero max_sectors:
-
-drivers/scsi/hosts.c:scsi_add_host_with_dma() {
-    ...
-	shost->max_sectors =3D min_not_zero(shost->max_sectors,
-			dma_max_mapping_size(dma_dev) >> SECTOR_SHIFT);
-    ...
-}
-
-Because vmbus_device_register() sets a 64-bit DMA mask on VMBus child
-devices, dma_max_mapping_size() returns SIZE_MAX on non-SWIOTLB
-direct-DMA guests, turning shost->max_sectors into UINT_MAX.
-
-Since storvsc sets virt_boundary_mask, scsi_host_alloc() also sets
-shost->max_segment_size to UINT_MAX, letting a single-segment I/O larger
-than STORVSC_MAX_XFER_SIZE (such as a >256 MiB hugetlb slice registered
-as an io_uring fixed buffer) reach storvsc_queuecommand().
-
-vmbus_sendpacket_mpb_desc() then returns -EINVAL.  Since
-storvsc_queuecommand() only handles -EAGAIN, it leaks the kzalloc()
-payload buffer and returns 0 without completing the command, hanging the
-request because storvsc_eh_timed_out() always returns SCSI_EH_RESET_TIMER.
-
-Enforcing a non-zero lower bound on max_xfer_bytes (such as
-HV_HYP_PAGE_SIZE, or failing probe) would prevent host->max_sectors from
-being left at 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208061221.7550=
-16-1-shradhagupta@linux.microsoft.com?part=3D2
