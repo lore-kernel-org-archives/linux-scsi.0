@@ -1,72 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701503;
-	b=FJcLfl4K1mAZFqlHb3glgqOTKW0l6RghCbMTarw1cWw9H2IWgZuhhtKR/7yRBH5juOF1
-	 c9l6qvHhMTsJKNlsEMBltINM0oPt0GnH7/yQ3O1zPiDJs+docnfVEFxmp3TCxpsSJdsEB
-	 8dpM4EHLEP7ytkMA2AfskEREnk3gqn4+9xkT0dhmm/O1xTIQxWo99wuBIiOu6av/4AD0T
-	 ctmruZShAfUwgjjPLDGE+UNeZFK4fji5WccK3T0njafQWlOHkL7niDazfGkY83r/2SsOs
-	 PvD0Ulxa7dHr6QqCPDTG+LMmpuKzrz2HzSO/NE9g4Ms9dCjo3Nlbcp4LwJLYB7q3xug==
+	t=1796710346;
+	b=dIjvkErXAGi9Uw0IljBYuiazIQ5kk9jZb6/CsHXc6YXqp9XMypkJ6HZYc59JzqRZQDM4
+	 5p/EZi1dHabK2ngkWaq8NEp7e8YIss9tzmGq4igmRF8LDIEJhadBdDpRFJPjh/dumtl6B
+	 bAwxZ5QYWRKiH4tcIMeCPPLMeAo50RNTrmK9gftqJAgBVe5w/HkkvbnTwcB7bgAlmaEvw
+	 Z9JIxActXBYkRUu6Z2K9J6yyDxDY/Xzrd+89sQ7FIm1YdiOgRuvVVmjf9EB2bpWp0WBUj
+	 WPJ+vgkUK+DgkxAKS3uBUzhst8kXNuygpTBn+e4x/vTkoyIb6xJXOyx9cYeRG6vhvbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701503;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=s2I1Nt5O+2lcrG7WZSQRgVK7UE+zXpf+tAUzOrGajQk=;
-	b=vybKdLlAWcBnnIvto9U5prc7QpqCAdB41GLJL9YSOQgjh1K51LH8aoE/cy7Boym37QPt
-	 BTjOcXPd5ea04y1sfL7C9A5TIUlvOOWAXBn6rgLaqvMxgCx8Sj9o7BaqoVD0ift+p1xBp
-	 MfHFAAYy6HOT1hEXTLczW8pjYn142X95IiR7LtIbLJT7qytH4euYoJDrztyTUrn85U988
-	 dY+r4DnRwn8F7ymZHaV/lOJqL3HBmb+uB2JoXuD21VSbJc39Jmlb5NcOYT9TExI4dj5fQ
-	 LxMyxHrLijMKATIGLq2JPmkvLKA5fMjXd+H1wAYqakZ75QpmLWjKhL5fKXghXXO5Izw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710346;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SKEVB+oSrqLvupUQgqyX7+skQuGbThj44e7frXz5r5k=;
+	b=wHZGoX/Er3+4HmWQkArtm1EgnZ3Pj4SAaHmmn6EcNu5k85m6yYpPq3rGIjtyX7lopbvQ
+	 QUUF2Eue1EK9YW5sZxk1v05PXIy+g2QeT4o9O165Y1T4VT90qY81ejXwhL6EStXaNIv0c
+	 yAIQ/FNd78SgoNKo/svGb3pMy7ge3gZl9Vmk3k+QGpZ1hpGEIBHCzNvl6PbJg4Ikjuxi9
+	 GBClVoukzmu0B6c7Uy/+uoDGN3An1HAhLNxYuKfQ3vB2lZ+x01QJHndQG+wO72ry/xiUM
+	 C8jJicgr7oZx/159htBwsBMUzBkQ5Hz9HBH/cD2OHCELEmjqR8ke/I0RXINwRUpZhuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EZ8F0p9q;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BB9606A32F
-	for <linux-scsi@vger.kernel.org>; Tue,  8 Dec 2026 03:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37BB9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=hbKpz1G6;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B846B606A31D;
+	Tue,  8 Dec 2026 06:12:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B846B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EZ8F0p9q
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f1a5506329so3747345ad.0
-        for <linux-scsi@vger.kernel.org>; Mon, 07 Dec 2026 19:45:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796701502; x=1797306302; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s2I1Nt5O+2lcrG7WZSQRgVK7UE+zXpf+tAUzOrGajQk=;
-        b=EZ8F0p9qsVOSQ8rYH5cZeOfEhbpMvz7dNjL9+ilQZOvxbLKU54V/kFNzkQuKASTId2
-         BFKYWdiwhHfk1EsMFgHUc4YLDwiQ78/5up+v0zEX/ZGvJJf6DaK5iz2yoNb8FblG0yPT
-         7brapE77dq8ck9o2G5hCx8rDdxc21/gXXeHiCVf6Q8jSZloV7xmtDmrbESTI21ZpgW4/
-         /SwHsIZZDDJqM0pKS7cyXmgRZjgyGZ1Wa4EWnzmh4WZ841LQYhL7uKpCbQCtQ9mEqY3o
-         jR9iEp/nn4DJk00u6Ejxuff+qlSNCTL89C6pFoqpj2OAWzEV4LXyoNwZH3uvU+RSZj4b
-         iqZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701502; x=1797306302;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s2I1Nt5O+2lcrG7WZSQRgVK7UE+zXpf+tAUzOrGajQk=;
-        b=lJ1ChfJyUPNEHk+zHYyHmoFuuK7u/ZAkhrrG+GG1+8Z8I9qH4a1D8uGK6rugHeNiV7
-         1UrYgkXCGNgNikir8EOVmevnns2ThuchiGWSa9dNFl15fEe2WT9msEckhNie3vDSqdPO
-         z5e4EteyLY4ja7Drt7JaHbnSOsWnKOgKChiXjbUsPMMQg8cjHvb2OA6WuMolPLKa0TxR
-         dNPaYbXxx/+NRvUss5MblYdco63/E6mgy7M/RseGhx7XM+5Ex8v9oghxy12TMCEbY422
-         JyQoLeDPrJ23uzMZnmGf0SQHx9dBTiXf0Asc0XzKBpL1f8Ti54cV2MhimrDr8/hdIePN
-         R3Ew==
-X-Gm-Message-State: AB4q+uFU+8kMlYfwieAO1VXzSiyTyFzn+cGaAKB51Wz6WdufVP8m8b2m
-	RpXQMg+yQeEnp3l9E/bO6IQ201vQSNUHEAkpY0wqslLCnyvyFn4N7+elsW2X743QUfRgULIiI14
-	4W3JSLntmZMIicntLaTJ2RysMyytE8qV61GlX8svkqnFux2b6a3uSeF/mbLFTX9LX4gpzpEoQVo
-	xfJCF9DeUY3BoSWaghgU4HKX9L2O5Uy3tLKB3HIvnTlrviLb1FxLZT
-X-Received: from plfn18.prod.google.com ([2002:a17:902:e552:b0:2f0:6ed0:f7e3])
- (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:984:b0:2f0:3dc0:9bbb with SMTP id d9443c01a7336-2f3fe582167mr9794495ad.34.1796701502125;
- Mon, 07 Dec 2026 19:45:02 -0800 (PST)
-Date: Tue,  8 Dec 2026 11:44:42 +0800
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=hbKpz1G6
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id 29F3D20B717A; Mon,  7 Dec 2026 22:12:23 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 29F3D20B717A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796710343;
+	bh=SKEVB+oSrqLvupUQgqyX7+skQuGbThj44e7frXz5r5k=;
+	h=From:To:Cc:Subject:Date:From;
+	b=hbKpz1G6xmXWivP5IZ9Te5gMCiC6GsBRQH2ywnGk11ziYqvqYbB28jwVH6aREhYMk
+	 mUqZc8//h/pUqNL5KU9wzUnVkTZIGo7TylmtuR5gZ9moY/8/ZaEYvMFIBgNZtjbHKh
+	 Ru6VFlMdrweE8JhsPD6xTu6ZRM/yFmDTfbiwNMvA=
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: "K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <martin.petersen@oracle.com>
+Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Subject: [PATCH 0/2] Drivers: hv: vmbus: Bound VMBus packet length
+Date: Mon,  7 Dec 2026 22:12:18 -0800
+Message-ID: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -75,71 +65,35 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208034459.2086771-1-powenkao@google.com>
-Subject: [PATCH] scsi: ufs: core: Validate CQE_UCD_BA before completing CQE
-From: Po-Wen Kao <powenkao@google.com>
-To: linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
-	Brian Kao <powenkao@google.com>, stable@vger.kernel.org, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
-	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
-	vamshi gajjela <vamshigajjela@google.com>, Chanwoo Lee <cw9316.lee@samsung.com>, 
-	Kiwoong Kim <kwmad.kim@samsung.com>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
-	Stanley Chu <stanley.chu@mediatek.com>, "Bao D. Nguyen" <quic_nguyenb@quicinc.com>, 
-	Can Guo <quic_cang@quicinc.com>, open list <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Brian Kao <powenkao@google.com>
+The VMBus packet descriptor stores the packet length in 8-byte units in
+a 16-bit field, and hv_ringbuffer_write() sums caller-supplied lengths
+in a u32. Neither is checked today. storvsc can build a packet that
+overflows the descriptor when the host advertises a max_transfer_bytes
+of about 256 MiB or more.
 
-In MCQ completion queue entries, command_desc_base_addr packs the UCD
-base address in bits [63:7] as CQE_UCD_BA and the SQID in bits [4:0].
+Patch 1 checks the kvec length sum in hv_ringbuffer_write() for
+overflow.
 
-Both ufshcd_mcq_process_cqe() and ufshcd_mcq_compl_all_cqes_lock() test
-the unmasked field to check whether a CQE is valid. This misses a
-malformed CQE with a null UCD base address and a non-zero SQID. On
-UFSHCI 4.0 or pre-v7.1 kernels, subtracting hba->ucdl_dma_addr from 0
-underflows in ufshcd_mcq_get_tag(), causing an out-of-bounds LRB access
-on v6.5-v6.18 or a WARN_ONCE() on v6.19+. On UFSHCI 4.1+ from v7.1
-onward, it can spuriously complete cqe->task_tag.
+Patch 2 rejects over-long packets in the VMBus send paths and caps the
+storvsc transfer size so a request always fits in one packet. The two
+changes are kept together because the VMBus check alone would leave an
+oversized storvsc request uncompleted.
 
-Mask command_desc_base_addr with CQE_UCD_BA in both paths so only
-entries with a non-zero UCD base address are completed.
+Shradha Gupta (2):
+  Drivers: hv: vmbus: Prevent overflow of ring buffer write size
+  Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
 
-Fixes: ab248643d3d6 ("scsi: ufs: core: Add error handling for MCQ mode")
-Cc: stable@vger.kernel.org # v6.5+
-Signed-off-by: Brian Kao <powenkao@google.com>
----
- drivers/ufs/core/ufs-mcq.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hv/channel.c       | 28 ++++++++++++++++++++++++----
+ drivers/hv/ring_buffer.c   |  8 ++++++--
+ drivers/scsi/storvsc_drv.c | 13 +++++++++++++
+ include/linux/hyperv.h     |  6 ++++++
+ 4 files changed, 49 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
-index 005a70462473..10b0b084dde3 100644
---- a/drivers/ufs/core/ufs-mcq.c
-+++ b/drivers/ufs/core/ufs-mcq.c
-@@ -326,7 +326,7 @@ static void ufshcd_mcq_process_cqe(struct ufs_hba *hba,
- {
- 	struct cq_entry *cqe = ufshcd_mcq_cur_cqe(hwq);
- 
--	if (cqe->command_desc_base_addr)
-+	if (le64_to_cpu(cqe->command_desc_base_addr) & CQE_UCD_BA)
- 		ufshcd_mcq_compl_cqe(hba, cqe);
- 	else
- 		dev_err(hba->dev, "Abnormal CQ entry!\n");
-@@ -350,7 +350,7 @@ void ufshcd_mcq_compl_all_cqes_lock(struct ufs_hba *hba,
- 	while (entries > 0) {
- 		struct cq_entry *cqe = ufshcd_mcq_cur_cqe(hwq);
- 
--		if (cqe->command_desc_base_addr)
-+		if (le64_to_cpu(cqe->command_desc_base_addr) & CQE_UCD_BA)
- 			ufshcd_mcq_compl_cqe(hba, cqe);
- 		ufshcd_mcq_inc_cq_head_slot(hwq);
- 		entries--;
 
-base-commit: aa4c3f7f1c683cbe2da332774e439376d651faa0
+base-commit: e6664f2b33db9b6811eb4cec109f06cb2b4f458d
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
 
