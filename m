@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710346;
-	b=dIjvkErXAGi9Uw0IljBYuiazIQ5kk9jZb6/CsHXc6YXqp9XMypkJ6HZYc59JzqRZQDM4
-	 5p/EZi1dHabK2ngkWaq8NEp7e8YIss9tzmGq4igmRF8LDIEJhadBdDpRFJPjh/dumtl6B
-	 bAwxZ5QYWRKiH4tcIMeCPPLMeAo50RNTrmK9gftqJAgBVe5w/HkkvbnTwcB7bgAlmaEvw
-	 Z9JIxActXBYkRUu6Z2K9J6yyDxDY/Xzrd+89sQ7FIm1YdiOgRuvVVmjf9EB2bpWp0WBUj
-	 WPJ+vgkUK+DgkxAKS3uBUzhst8kXNuygpTBn+e4x/vTkoyIb6xJXOyx9cYeRG6vhvbA==
+	t=1796710364;
+	b=N14K20id3kCpH23k86r4rcxMGDmzNm2p5duxFalMo1xQZIxTBdm7Ag2dOeS4Y6OTvoNO
+	 MaSR1n//+YF793w4e/m4P0x5Xrg9QaBJQ5IFsnT1wDBQneNbUivdVIQfnyoVXeM8tunU4
+	 0BaA77CrQSkSTdo1Q0eywJ6G54V4sPfSgWhc53Blr35S43cBwcGcb0cFFgKh5CAUhwNAE
+	 PibnSJRtiXTKz7Dq6lbVkl5Hd27u7hT8dHWHTZa1NY8ivH6pujPnTZpveAGLNVWRetP0X
+	 92dPo8mv9F3XrpqppWowXmhh4xD6v7+M5i6/B7limzQbw/v6wlhpu/tyiXE3BYlWdvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710364;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=SKEVB+oSrqLvupUQgqyX7+skQuGbThj44e7frXz5r5k=;
-	b=wHZGoX/Er3+4HmWQkArtm1EgnZ3Pj4SAaHmmn6EcNu5k85m6yYpPq3rGIjtyX7lopbvQ
-	 QUUF2Eue1EK9YW5sZxk1v05PXIy+g2QeT4o9O165Y1T4VT90qY81ejXwhL6EStXaNIv0c
-	 yAIQ/FNd78SgoNKo/svGb3pMy7ge3gZl9Vmk3k+QGpZ1hpGEIBHCzNvl6PbJg4Ikjuxi9
-	 GBClVoukzmu0B6c7Uy/+uoDGN3An1HAhLNxYuKfQ3vB2lZ+x01QJHndQG+wO72ry/xiUM
-	 C8jJicgr7oZx/159htBwsBMUzBkQ5Hz9HBH/cD2OHCELEmjqR8ke/I0RXINwRUpZhuw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uFpeXe4XQ5xKdTmxybFrtpQYdk44ivPM1m1iDFtARGE=;
+	b=0terE8bPh94wwe0Gh7SH6CVI/MrwzTR1zCFUDP2TDhduwu0XBZWo3WIXStkQ5MjPnkDV
+	 jxv3ZWczZR6dVSNZzwZ2ZgZh+ZLW6fZ9B7uAxBv6ua5ODnGUDLr2mlP2ngwLywYQjB9Jg
+	 bEtP7Zk8EJBaaXpx3F6OKAUi3TKs18U0y2/sMqDaLSlwITsAZLJb34FSk2NgNmzgTsbI+
+	 DJ0AMZQe/xPG3HbwdT0lcbLBtlrCC4hpuOIwVJn31HgPJ6TLR1KN9CkZqkY4Snc8ZOF6G
+	 e30MdXbk978zta1iIU2BWU43CZOJspmpqHq0vAmd6gx2ByGaiPP870ogUJg8nV4uczA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=hbKpz1G6;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dOuJ7vRz;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B846B606A31D;
-	Tue,  8 Dec 2026 06:12:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B846B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CF9A606A31D;
+	Tue,  8 Dec 2026 06:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF9A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=hbKpz1G6
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dOuJ7vRz
 Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 29F3D20B717A; Mon,  7 Dec 2026 22:12:23 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 29F3D20B717A
+	id DBD3120B717A; Mon,  7 Dec 2026 22:12:41 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DBD3120B717A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796710343;
-	bh=SKEVB+oSrqLvupUQgqyX7+skQuGbThj44e7frXz5r5k=;
-	h=From:To:Cc:Subject:Date:From;
-	b=hbKpz1G6xmXWivP5IZ9Te5gMCiC6GsBRQH2ywnGk11ziYqvqYbB28jwVH6aREhYMk
-	 mUqZc8//h/pUqNL5KU9wzUnVkTZIGo7TylmtuR5gZ9moY/8/ZaEYvMFIBgNZtjbHKh
-	 Ru6VFlMdrweE8JhsPD6xTu6ZRM/yFmDTfbiwNMvA=
+	s=default; t=1796710361;
+	bh=uFpeXe4XQ5xKdTmxybFrtpQYdk44ivPM1m1iDFtARGE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=dOuJ7vRzb/i1z1SpTxnxWt2ZhbE0DevziRLLDSBBOGIhZ4m1CX5w+/M68Ng9LHSMj
+	 lDIJEU5pVEoTtaD2cyFwyOLf+6Ox3kcjGQEoZUocI0km8vComYtCiYflUI56+1j12p
+	 zaobOHsN5c96wD8LLoSSJFwoRZkFDuINpQ6MqEtY=
 From: Shradha Gupta <shradhagupta@linux.microsoft.com>
 To: "K . Y . Srinivasan" <kys@microsoft.com>,
 	Haiyang Zhang <haiyangz@microsoft.com>,
@@ -51,12 +52,17 @@ Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
 	linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-scsi@vger.kernel.org,
+	stable@vger.kernel.org,
 	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Naman Jain <namjain@linux.microsoft.com>,
 	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 0/2] Drivers: hv: vmbus: Bound VMBus packet length
-Date: Mon,  7 Dec 2026 22:12:18 -0800
-Message-ID: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
+Subject: [PATCH 1/2] Drivers: hv: vmbus: Prevent overflow of ring buffer write size
+Date: Mon,  7 Dec 2026 22:12:36 -0800
+Message-ID: <20261208061240.755167-1-shradhagupta@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
+References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -68,32 +74,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The VMBus packet descriptor stores the packet length in 8-byte units in
-a 16-bit field, and hv_ringbuffer_write() sums caller-supplied lengths
-in a u32. Neither is checked today. storvsc can build a packet that
-overflows the descriptor when the host advertises a max_transfer_bytes
-of about 256 MiB or more.
+hv_ringbuffer_write() sums the caller-supplied kvec lengths into a u32
+and compares the total with the free space in the outbound ring. The
+kvec lengths are size_t and the sum is not checked, so a large length
+can wrap the total to a small value. The free-space check then passes
+and the copy loop writes past the end of the ring.
 
-Patch 1 checks the kvec length sum in hv_ringbuffer_write() for
-overflow.
+No in-tree caller passes such lengths, but hv_ringbuffer_write() is the
+single path through which all outbound VMBus data is copied and should
+not rely on its callers for memory safety. Compute the total with
+check_add_overflow() and return -EINVAL if it does not fit in a u32.
 
-Patch 2 rejects over-long packets in the VMBus send paths and caps the
-storvsc transfer size so a request always fits in one packet. The two
-changes are kept together because the VMBus check alone would leave an
-oversized storvsc request uncompleted.
+Fixes: 011a7c3cc3aa ("Drivers: hv: vmbus: Cleanup the packet send path")
+Cc: stable@vger.kernel.org
+Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
+Co-developed-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+---
+ drivers/hv/ring_buffer.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Shradha Gupta (2):
-  Drivers: hv: vmbus: Prevent overflow of ring buffer write size
-  Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
-
- drivers/hv/channel.c       | 28 ++++++++++++++++++++++++----
- drivers/hv/ring_buffer.c   |  8 ++++++--
- drivers/scsi/storvsc_drv.c | 13 +++++++++++++
- include/linux/hyperv.h     |  6 ++++++
- 4 files changed, 49 insertions(+), 6 deletions(-)
-
-
-base-commit: e6664f2b33db9b6811eb4cec109f06cb2b4f458d
+diff --git a/drivers/hv/ring_buffer.c b/drivers/hv/ring_buffer.c
+index 592a9601faaa..7bde90796908 100644
+--- a/drivers/hv/ring_buffer.c
++++ b/drivers/hv/ring_buffer.c
+@@ -19,6 +19,7 @@
+ #include <linux/prefetch.h>
+ #include <linux/io.h>
+ #include <linux/export.h>
++#include <linux/overflow.h>
+ #include <asm/mshyperv.h>
+ 
+ #include "hyperv_vmbus.h"
+@@ -290,8 +291,11 @@ int hv_ringbuffer_write(struct vmbus_channel *channel,
+ 	if (channel->rescind)
+ 		return -ENODEV;
+ 
+-	for (i = 0; i < kv_count; i++)
+-		totalbytes_towrite += kv_list[i].iov_len;
++	for (i = 0; i < kv_count; i++) {
++		if (check_add_overflow(totalbytes_towrite, kv_list[i].iov_len,
++				       &totalbytes_towrite))
++			return -EINVAL;
++	}
+ 
+ 	spin_lock_irqsave(&outring_info->ring_lock, flags);
+ 
 -- 
 2.43.0
 
