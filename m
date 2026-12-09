@@ -1,133 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.94
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796840259;
-	b=zG2eZAoIH4T6sH/EPh84aklqhT9TffI72Dz4+eSARbmlN1QqSFNBg/1Pi3xsINYgkEgN
-	 hbnMj5khy5894/wrZRKdpvJXT+zdipbUI7WWwESbC+XsEVZtuCIB8tkIaIH5jDeqyQ4eO
-	 phsqTc/pecb98zAaz5Sx3Iso69tb26h0aNA0jlG3OhNKA3cy4Ukci9JErFm46pJCnWGbZ
-	 g3tsnV7mnFZSKS6zT+ZhN/vQWm8/R1iamOErSfuxPXyU6nZWmMF5qVcuyL/h9ekiDpCof
-	 Qg6EM4Iqvvr5KfjekWSxfDla7zhN42hsKZxQy3pttNmvNFgjXkuIJqr/4FZ4EDj5Ywg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840259;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:STX-Internal-Secure-Mailhost:Received:From:To:Cc:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796843901;
+	b=dMqtwLmDSZzVPq8k6LFWkUCNhmhPVVYMHDyiqfF7aSZTV8UgcaHE/l5YffuATrvRHLEj
+	 ziHz7iXNmNwc6BoluAhMSWls2hwhivV2lAevEzWrf+iTk77UH27fFfs1vOWDgpSX56R9u
+	 9PDTCZwwl881TGqTjiiEdQtoyh9nDCNEyjnyXUK/w4PJYEheqO8PQKP1ZrqU92JIEvTA6
+	 GCD/ONRytSGacQA0WCeHE95yv4xcyLyyAZMYLsAJ9YrPqSXATnLcoKnB84b/NMdItwwH/
+	 g46vOxzRQbk+yZveSaILNm6N6ORgCTvNvEePhGr7FlDZmAr8lFt5Cgl6oFklI3UCHbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843901;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:STX-Hosted-IronPort-Oubound:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OZtlsjW3gA07QN//a1QicJ1wWdICKqI6+EKlA6h6ucw=;
-	b=I3q0Z0nYVQUk9daIAFr5oTbDDcFw6QryYALJWBmrcFaJOz2aQBfGVM2ZupouzvkBdtM/
-	 NduwwoZoW/hL3oqcaHqgU+3szr9aUIq9AiQq9dcjFtPgyPtRcmlgiKfl3Jw2HhQBBytS/
-	 D+oh6KvJJWII90WTe7zZ9FYOsO9wbRMIQp0uXS8uvKTLYypAb1Oc2YJJ20ILQiExR5eBv
-	 ZOSPw6d/4VC4D1LZZcGWZTF3WcKjqkqp1OzZ/6SJYfrGwW9cPbA5Ma0yJ4eyyEeiPrGIM
-	 74C3SwfpaxsJ0iZjL7zuFxwskGMHSjdqR0nOXgNDoiNnLVxs7IVhk8CQnSZBM5Ml5Ig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seagate.com;
-	spf=pass smtp.mailfrom=seagate.com;
-	dkim=pass header.d=seagate.com header.i=@seagate.com header.a=rsa-sha256 header.s=stxiport header.b=YYXQA2qe;
-	dkim=pass header.d=seagate.com header.i=@seagate.com header.a=rsa-sha256 header.s=selector1 header.b=ATKc567T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.94
-Received: from esa.hc4959-67.iphmx.com (esa.hc4959-67.iphmx.com [216.71.153.94])
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=M/S0fi7C43WEDydiFhv2lAniYJJJQCChnn0EratSuAI=;
+	b=qZw+kTiG5zCE7Q45AmgUzCoWmw9UMNONw+2cXp7lw7VGNR6HuVEMendoyGkGGFopaZe2
+	 BOMzLgnvOAm9zhLfG+0QJwm3cbTG5DFEGEVTFVNseMainavyp8von/ZLHWBhiPUzwjZMl
+	 VtecHCeH3rLMGLGljyePaK8oTr+K+2ZEg29P22eYftmTPQh6L3Hc17i0LuDclwPeTgWGQ
+	 Nj3KWiuVQ7+s9eOc9pvIAAWu1QchvM4WR3skdDPULHsTegdBgk72OoM0P7Cct3RVgl1hI
+	 VEBHxlmtO7qA20zQhFQcAFD0NvpW8oUxKGuEj/3HroG5NJJma6tGct7xHZsIQI2LOZA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BqMfeus8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d9DNrgQA;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DAB606A31A;
-	Wed,  9 Dec 2026 18:17:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3DAB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=seagate.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seagate.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB841606A688
+	for <linux-scsi@vger.kernel.org>; Wed,  9 Dec 2026 19:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB841606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=seagate.com header.i=@seagate.com header.a=rsa-sha256 header.s=stxiport header.b=YYXQA2qe;
-	dkim=pass (1024-bit key, unprotected) header.d=seagate.com header.i=@seagate.com header.a=rsa-sha256 header.s=selector1 header.b=ATKc567T
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BqMfeus8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d9DNrgQA
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FsmFv724975
+	for <linux-scsi@vger.kernel.org>; Wed, 9 Dec 2026 19:18:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=M/S0fi7C43WEDydiFhv2lAniYJJJQCChnn0
+	EratSuAI=; b=BqMfeus8LXj5kJQ4VX6qmjETiAO79cKfdQlEaijVoj0yxFZsvKH
+	8pDcdAkBT4MspKi0/NQj/+nSOs5Y8RUNbpAI3cIWWohidoaNgKCVlfPsjsU6rZZM
+	4j0BpeN+FNA/JQ8I7ahwyot657TRikkChsd3bMsktHh4fGhctiT91l97FFjpXxiG
+	oGOyByZgu8d4+jZN9sY+8wxCuwF8HxoNCr/mXf7DgFMW70bsotxF2GdglYy4yNEa
+	Gq0Vi0GKXTz7JwcV7XmXZA0X2Ts+sfAuJHBT6DgjeIW+OUfsX2rHRYHKcohllTux
+	Ry+HAIzrgAwvcYlFVN/gI0TdQZzRytSk9PQ==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf591a83y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-scsi@vger.kernel.org>; Wed, 09 Dec 2026 19:18:19 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso1055606a91.1
+        for <linux-scsi@vger.kernel.org>; Wed, 09 Dec 2026 11:18:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=seagate.com; i=@seagate.com; q=dns/txt; s=stxiport;
-  t=1796840260; x=1828376260;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=OZtlsjW3gA07QN//a1QicJ1wWdICKqI6+EKlA6h6ucw=;
-  b=YYXQA2qeA/WEeawPPhMRyMH5+Y17wXhqu9iKBka8hDCHSiRWbqqW60aD
-   3/0Z7jsOMz5dYvShKpDV0dAVRIF2iezhy92uYxkxoMAfUQulU7BzD6xiT
-   ODi1AKIFVYKaGkQe/g9xcFrD9JQpDcJJicgF+MHNglDodv750/qz/uBOZ
-   E=;
-X-CSE-ConnectionGUID: QF6K2rJcQPyV7cwsBDykNA==
-X-CSE-MsgGUID: WxyfJF3WQZea2/nfJLWrCA==
-Received: from mail-sn1pr07cu00100.outbound.protection.outlook.com (HELO SN1PR07CU001.outbound.protection.outlook.com) ([40.93.14.96])
-  by ob1.hc4959-67.iphmx.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 09 Dec 2026 10:17:33 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lw45hrhYrX9hOGJw+sdL05/VfJCteq/dKmXA9YWQAoMC806t4qakYSxLDRKx4axza8TsOoihmNLwAhKhgHlvm1nHzjs0c4CjaYq+qDkBaZpL+O8B82einGtjdekDlHzA4b4S2C6kRltBUCg3lU4x3309KugXLYtAhgPoiXM4LMANWWVg18946hJigEI3lpnJ5XRBOUAGNdBKUsQG4HZis1on5WCL00QKshLOHLb3w1IUkn1ihs0A2s88WMuTyQEFOKdVqhy+lXCSQzZKvfJ2IE+uLG4s/vNPIrJgzRbltTAq0/U2P5I4AjefwNW1zSh1/qb+CfUYKDyjF8NYxmrZhQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OZtlsjW3gA07QN//a1QicJ1wWdICKqI6+EKlA6h6ucw=;
- b=kVX5AbTm8w+aJ559bfo5ejoQrcQQp6LajXTOWm1D2U+pXkKpxyLorCB+ld6Lo0NklGIGGELnnerZOCOwu1vK17oCRUPYEbA+CmQ7XTglKX/X+P/OzvSMc0In22wT0zvuZAMrz39/33hQLepX4L1HyTW3aaIu1orCfTYx87n6x2B+8/EwBnYZXP1qGRh5X+RbPyImkhsiR37M0oDUeI3ww4i6lk44rkjSPGeLtsjrOHMrwIIBRcV+edi+mGyOgONiKBi4lbT0zMya9FEhbsMzescGxNGobPCsqsYWneZUfwnOIZv5b/Uw3WW+ZUOO9Gfe2HcK8XTxOnECPpJnVD833w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 134.204.222.52) smtp.rcpttodomain=vger.kernel.org
- smtp.mailfrom=seagate.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=seagate.com; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=seagate.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OZtlsjW3gA07QN//a1QicJ1wWdICKqI6+EKlA6h6ucw=;
- b=ATKc567TvRAkGymcGejDN6U2fZgTuB8+wv4hD4DeEzAC0UUE3FEbf/Et6fZqpRf+jjHPgdZDyE7mH0aYtD1nGl2Rv6UXMqWrtRDx47Klqtx0uhsnSlL0D0Rg3GMrXBpwhW5LNDWGE+zBr/fUGbmXUBph+pB9mTzNv9a7McJn7Fo=
-Received: from MN2PR08CA0015.namprd08.prod.outlook.com (2603:10b6:208:239::20)
- by DS6PR20MB935274.namprd20.prod.outlook.com (2603:10b6:8:411::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 18:17:25 +0000
-Received: from BN7PEPF0000009C.namprd04.prod.outlook.com
- (2603:10b6:208:239:cafe::82) by MN2PR08CA0015.outlook.office365.com
- (2603:10b6:208:239::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 18:17:25 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 134.204.222.52) smtp.mailfrom=seagate.com; dkim=none (message not
- signed) header.d=none;dmarc=fail action=oreject header.from=seagate.com;
-Received: from lcopzesaa001.seagate.com (134.204.222.52) by
- BN7PEPF0000009C.mail.protection.outlook.com (10.167.248.148) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 18:17:23 +0000
-X-CSE-ConnectionGUID: +9M9ZZl5QKG/wb6Ha/tehA==
-X-CSE-MsgGUID: 55v5zvC7TyOFyjLOc2q9OQ==
-Received: from lcopiesaa01a.seagate.com ([10.230.120.56])
-  by lcopzesaa001.seagate.com with ESMTP; 09 Dec 2026 10:19:50 -0800
-X-CSE-ConnectionGUID: tQhG7XsmRsm1aUFHSxAnzA==
-X-CSE-MsgGUID: lGXYJGCWQ6qn8nBNqayfVA==
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="2366953"
-STX-Internal-Secure-Mailhost: TRUE
-Received: from nick-desk-ubuntu24.colo.seagate.com ([10.230.88.152])
-  by lcopiesaa01a.seagate.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 10:17:22 -0800
-From: Nick Spooner <nicholas.spooner@seagate.com>
-To: "Martin K . Petersen" <mkp@kernel.org>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	linux-scsi@vger.kernel.org
-Cc: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Hannes Reinecke <hare@suse.de>,
-	linux-ide@vger.kernel.org,
-	Nick Spooner <nicholas.spooner@seagate.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] scsi: core: Fix cdl_enable sysfs write reporting success on failure
-Date: Wed,  9 Dec 2026 11:17:39 -0700
-Message-ID: <20261209181739.10532-1-nicholas.spooner@seagate.com>
-X-Mailer: git-send-email 2.56.1
+        d=oss.qualcomm.com; s=google; t=1796843899; x=1797448699; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M/S0fi7C43WEDydiFhv2lAniYJJJQCChnn0EratSuAI=;
+        b=d9DNrgQAQjznHASClBEfMnpcF97FDsYdRG5xqoykER33bTGf1C9ANgNoBk4eENnwpc
+         GqypXN8CfxoCrJZCm8lqC3SoMIf/AMkPZkJpMnQqCof4f++T9ON6xic4U2ztzMxbC9co
+         JrK8lL9rNn2DcDlvDXzw0SExZ3jGB7/ubz5NCIApgmo216e6FMWwmoD1ZVgUFi+qPQto
+         nas/QV/mqBvRaO8/SYOh9BExdbPtesrIPIWnMxkJCyB0stjoknrEbzLv7fQVAA2apO2/
+         Q15v8aYAgVJrLXiiIgz4epeUqHby6Zm9DJSaqLA9+ZA/gnWtrrLYeDBQZMjNTKfR/Sfi
+         APLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843899; x=1797448699;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M/S0fi7C43WEDydiFhv2lAniYJJJQCChnn0EratSuAI=;
+        b=nxehqZEKmsdoU79iQ2QiREmoesL0bp9fd/fA/La1uhWPMpRLIbYXhbNaO84ZFJcW4x
+         Cs7+tUOQHDjMNX1CDyo0BaAxCz1nnog5eTsU8QkbOWmPLFFuwCI0tylAW8sx4sSzW0gN
+         qsCrlgjc9TH4iBYuHcaP9HJn4u+pe4MftrnFo7qKfQi5C1jqgJXL/yJJV9/NgBg4pCcg
+         1LvqN4eIYbRSz+/8Yc/7WvehaEsefqUs2OXaA3XKPcwPunLYtVztSbJPjOcGJUqeoZuZ
+         YOwMXZsDcsME1AsvxAu5ZIEVyHzOL0QlagW1JRlsIXNyBr8iBDgd6yFxQby/X4szvgu7
+         k0lQ==
+X-Forwarded-Encrypted: i=1; AL+hErELTJ8qPs5OtY1mrkP5dJB/DxQMGaUcV62dnPF2fN3eOOG6/0em1jvWjDgcrfmkONBOMMAKDKdpgq9q@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrfTDuzTVQyLMMx+Nc7MEKFpkyF27b0I8g0txIItgRaPO4Rq0W
+	xuBaZHVgvaBVEM72bsdX0jeXmckLujyYDaHDR/tdyJkZMlD9WzmLfFx76Rzoy+JR6TP21ebasgH
+	XcCP8tYxJpd4r+LkjjJIEv/J1BqLu1uL5hQmJwUqMWzMRRIA67UHwo+9FqfObd8r3
+X-Gm-Gg: AZFdTZeZ3/+fLQ6/CadE+IAZ4Ep1/Ut7+zILRBgX3d4/29gVVAP/Nnv0fVh5AAfq3N/
+	JiKd4drIAeAeWLhhXDh5kcSU9rgHy9HeIp3DoyjRaFvxpUNyFyhecVs25rDj6JE87Zq6lBSh+fD
+	0eG8dxJVLnvxKoxu3VZxS4Bej5z9x8JaxNvCDuu+03QuvNApRo7NECwSLwp/DLyQH4KtFXE32MT
+	YUJuic5XgO27pyUodq94NEJoHqmJnGktr7zUAEj7+INZ37HIeW0nFE5O63nZDh5rED6JYXhKgeM
+	ai3H9x6mDk4Ut7H4P6fpQSDICoPA3vWl3UtAaftcYueYe4M1E4hyws9y9pMLTHOmO4Ue9kpUXS3
+	Hpwf2OkXY8nGgGaDruQKnMOtUgaDji5YKL+Ygv36oGKa4H/uN8nUsCWyXJzGABWcNegFzBVRLEw
+	X1BRe//loe13NR65EsiaObK7p9YPHEfIU4B4peUvD90y7MtGN92ZnqsuM=
+X-Received: by 2002:a17:90b:2789:b0:3ac:bfa7:b079 with SMTP id 98e67ed59e1d1-3b86f39c68dmr3605155a91.7.1796843899100;
+        Wed, 09 Dec 2026 11:18:19 -0800 (PST)
+X-Received: by 2002:a17:90b:2789:b0:3ac:bfa7:b079 with SMTP id 98e67ed59e1d1-3b86f39c68dmr3605133a91.7.1796843898506;
+        Wed, 09 Dec 2026 11:18:18 -0800 (PST)
+Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d214ed9sm524387a91.5.2026.12.09.11.18.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:18:18 -0800 (PST)
+From: Yadu M G <yadu.mg@oss.qualcomm.com>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+        Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org,
+        devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>
+Subject: [PATCH v3] scsi: ufs: dt-bindings: Add compatible for Seca SA8787P UFS Host Controller
+Date: Thu, 10 Dec 2026 00:48:12 +0530
+Message-ID: <d661a40b986e72a675a5315a7adec299833dca49.1796843892.git.yadu.mg@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -138,92 +124,98 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF0000009C:EE_|DS6PR20MB935274:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 4e957393-847c-4d60-3f09-08df5620ac5d
-STX-Hosted-IronPort-Oubound: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|261021135927099003|261022105027099003|10067099003|261009223027099003|261102123227099003|261021121427099003|261022075727099003|261021123027099003|261028144727099003|261026140227099003|18002099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	syLJ/Nsx04RIbiuKuvmnGxrHGmX8YYz9NgOxSVof6svx+IC5royjqNLDbwsBIj/oppwKI5ph9ThpwoM9bBNfb9ZzDw0YoVUt0AIZGUAHU4LP2v+LDzs51S8RADrB7+//ykud8/eGnC6+aE21pUPxLL6nihd57U/6bZfyB1yNAnNoQ/Z5C8KS6NN0SfETrhobZIH1VD4E9bxnOXoZ1YiazZQXICVSV+V8qYK84l/v9v8dXP52CprJlL8aQgO0173iWQjCidLWuhMmLsFxWOwvSRwt9AtjBKUa49t4u5+4kLi+nyQQGEnaIrnuSMCCtwITyf6PKkRWMwYw2INygxXZpLBnkSY75UOJOZRkF06m8FevymDYviCn4p+S9rtjzwmZpy8rv+j1hJg4GCUPZxiDANyA071PKcoPX+lt/zV0hK14zTW6sAN6gQDsI8XW8060fk7IguuDaX9XW+bd7RDDlvINFDtkMAnMjBWnhK+pFDJBFNDZ6N49KDS6amZaYPJMP0gX3vJVvoqAyrr3bLLF9AKQCYq2w1j3QsW2IcJy8bUBu6f8abnZNk7xqNuP8Yx5nN+5QTW5Xiob6AnBZzlAfAIcPtggIuFb1Vi1nQ7inR9ccHTlS0ernT5fMKmWo/YZEudaNLuyAJ23hwZFfU/ABci51EKveLdFXqytwW41sQoShuyLpIy1x2f2GN7NgAIab47VxQntSqRptiBDVDHchQ==
-X-Forefront-Antispam-Report:
-	CIP:134.204.222.52;CTRY:US;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:lcopzesaa001.seagate.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(261021135927099003)(261022105027099003)(10067099003)(261009223027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261021123027099003)(261028144727099003)(261026140227099003)(18002099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	7Is5LEUGpRZdWRqSZWiHPIXuMfjq4ixpwXSeuCp/HB0fDIjWO/J5EQNeMCEzMCtdUSZXsEvR8od/R4jKVFG98h7tICg6rhow9+RSPaXv3WFOXRmPaFBmWnsJwz3SOnC90CcdHr3neUVEDQ5pbTQvjnf9QZdyCq4ciSKwkmJgrcyJ2/A8XK5kQipaU65jQFWZBXQsJfi5t3GMSUNWxhGfT0tOtBCENrGmEqvemP72S61Y54YB25bJkRbHlfRZ8H2Mh3p8yf547NwKsvzw4HZI5iLs5hrEX3AgH6rLuiW9AoHE7rLctP9oKifSYjbe6Esthp16tD3w2CyV1cBttcg4zZxa4ufaVIhjdpQt3S2DLk8YLiSqj1LoDrki7m2lblxBzEHVx5hGZ43b3Rqx1IvP/33KLRlPiuJG2RkdLJfMZjFg40lszLPkvfBF5et2LA65
-X-Exchange-RoutingPolicyChecked:
-	hkfK/FoR6xMCPn/Ucz+Pr97fecupSeS/7+rBH+3YL42Zzy/VWXuUY0KRVyh36PEgnxijpthGjL8e2+mDrQzNKNRrE01G+eivqltpI8DGIbjv+u6Oz/NKS6yTKRsa4JRlKKeyX6/UhEGFqkDpJCYECdFOTi7Nrnrwr31eT6oSHb/1/ZJHWzLdlPXwdkpW0WTIXBXUuv0K0QVXCprEyXzjXQ5vqLGw8nVLrPfdHYXk0SiinEEVZbuZiUpUYBjcjY9es4n6ku5XFQoIP3p2LgfljCvG+gbQTTT8iBfVEYMDOUrc0k80eLfT9ePLEF/jWOhl/6R+zFSqqYIBJmoRUy8U0Q==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	CKZ8/BgSxCaaaXOMwhjCdo4S9HquvPSyU1PAmZsVBeobYxOZ77PBdWFs29m6gRvpPfbwEtD9TDNterTt0yiJyxpUa7XWivX/+8i5ALhQGdCQDL1Ya2xN0mUP2iOlcMjOpJJfBEBjMdRZe+NP2fMcltGRSwHCDISGoZ21qna7PIgMCVquB4ESrl2rvOR5QBaa3Uho4z1Yj8d0wijN407dMdVn1D7SDmToGfCk9Ab2cYcCnjITk4neTSl6ZgvYMrV/+ktmEBdSbr+3wTDOuG0BPuZ+5aQAk9vN9kjfrXegRfeD1Obvt7/i3hd2G4d4ql7sOYOetSS2ixpp/OZLdK5Auv5TwdGJoL+cFL7e9EHDrpJgRun9HLtU8RyC1DcSOrqRiJk8b/Kp2yLozIzkL+B8n67P04qT7iy3MUguGBCn9LakIQiEo9whj0FY2GiCp4oAXRHSP3eCG2kJyOhknTS34CfbWmRSaxaOT6aVQFahs2j6LqNRkCitBvCJ5OubPeM2lOi9XfU4LR9dn8gbH2u60rd1A381o59c5TPPzAjeTmo2xgZihLkqKRfiuZBCmKE1rieLmFDkOaPO1AfjgEstzSRYJL1gyO6tZYZBRKNRJvpnMwXhvUukpPtTp8imBmTv
-X-OriginatorOrg: seagate.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:17:23.7312
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4e957393-847c-4d60-3f09-08df5620ac5d
-X-MS-Exchange-CrossTenant-Id: d466216a-c643-434a-9c2e-057448c17cbe
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=d466216a-c643-434a-9c2e-057448c17cbe;Ip=[134.204.222.52];Helo=[lcopzesaa001.seagate.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN7PEPF0000009C.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR20MB935274
+X-Proofpoint-GUID: -dLGUXVCv4rcm2eeSHNy_N-MJI589XgM
+X-Proofpoint-ORIG-GUID: -dLGUXVCv4rcm2eeSHNy_N-MJI589XgM
+X-Authority-Analysis: v=2.4 cv=B4MsQ+tM c=1 sm=1 tr=0 ts=6b19a97b cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=KiTKUbYwaCXuUAD60eIA:9 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MiBTYWx0ZWRfX7GXfmJuvvvzr
+ f6LNGUntdyp28WHcGs+1Px6rkqgW/qwGF8N4Xylleyj0GjD+tfN0hHVZIDYRTrGsFSiSd+3F8YS
+ seAwZETjGENp5d/d4tjGoMww2V9ixMY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MiBTYWx0ZWRfX4CkpzXzAP10p
+ vpTZtkR1bfcMj3CRIem+kPSSQVUnFHrafLWBkd9dpTrs4ou17AmjMTAPbslXHjjRAI33isvI4X/
+ XYSMdt0z1QhF8NY4CC2sofd5Wdfqb8knbwDbgts17PFWSrR2U50owxFf7Hv3nqqFkQd8JPADiqZ
+ t0br4n4hwvnVXd4RV2QhsNttBA9Jr5d25KX6I/7q6UWtt9buKSD7UT6nGhperAbGFOhEZ//uMGT
+ B+r2e6AZklAu/quUuBgXEKllVkI+QRsofjJ45tcS134ZlEh6CWrisshkMR8atDZY26YhuxzEfFq
+ vu8frBDvY3TciQrQ02i9wkJ9EyEoY1DB56+Pa+doRh2PBj2RfmR2c1vpJdDZXXYRFCVHZ/3p+bJ
+ zHbrqGAED0UortF6X4zS6OJ18GKJy/NnAWjSExoXVd9yfpHJ71vz4+Sm+M4hbZZYiakpGxeMktn
+ 9RlZz0eLAOChiAsw7BA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 phishscore=0 adultscore=0 impostorscore=0
+ spamscore=0 lowpriorityscore=0 malwarescore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090072
 
-When the MODE SELECT command issued by scsi_cdl_enable() fails with a SCSI
-error, scsi_mode_select() still returns a positive SCSI result value and
-scsi_cdl_enable() passes it back to the caller unchanged. The positive SCSI
-result ends up being reported to user space as the number of bytes written
-since sdev_store_cdl_enable() returns any non-zero value it gets from
-scsi_cdl_enable(). Therefore, the write appears to succeed even though the
-CDL state of the device was not changed.
+Document the UFS host controller on the Qualcomm Seca SoC when its
+resources are managed by firmware. As on SA8255P, the platform firmware
+implements an SCMI server that manages UFS resources such as the PHY,
+clocks, regulators and resets via the SCMI power protocol. As a result,
+the OS-visible DT only describes the controller's MMIO, interrupt, IOMMU
+and power-domain interfaces, making SA8255P the appropriate fallback
+compatible.
 
-For example, attempting to enable CDL on an ATA drive while NCQ priority is
-enabled gives a zero shell exit status and no error message:
+Like the other firmware-managed controllers on Seca, use the SA8787P
+part number for this compatible, as done for Nord with SA8797P.
 
-  # echo 1 > /sys/block/sda/device/ncq_prio_enable
-  # echo 1 > /sys/block/sda/device/cdl_enable
-  # echo $?
-  0
-  # cat /sys/block/sda/device/cdl_enable
-  0
-
-The failure is only visible in dmesg:
-
-  ata2.00: NCQ priority must be disabled to enable CDL
-  sd 1:0:0:0: [1:0:0:0] Sense Key : Illegal Request [current]
-  sd 1:0:0:0: [1:0:0:0] Add. Sense: Invalid field in parameter list
-
-Fix this by converting a positive return value of scsi_mode_select() into
--EINVAL in scsi_cdl_enable(). Negative error codes are still returned
-unchanged. The only other caller, scsi_cdl_check(), ignores the return
-value and is not affected. With this change, the example now fails with
-"write error: Invalid argument" and a non-zero exit status.
-
-Fixes: 1b22cfb14142 ("scsi: core: Allow enabling and disabling command duration limits")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nick Spooner <nicholas.spooner@seagate.com>
+Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 ---
- drivers/scsi/scsi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Seca is a Qualcomm automotive SoC. The Seca SoC and board device
+trees using this compatible are posted at:
+https://lore.kernel.org/r/20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com
 
-diff --git a/drivers/scsi/scsi.c b/drivers/scsi/scsi.c
-index 05232ab6366f..69a182c8bf42 100644
---- a/drivers/scsi/scsi.c
-+++ b/drivers/scsi/scsi.c
-@@ -780,7 +780,7 @@ int scsi_cdl_enable(struct scsi_device *sdev, bool enable)
- 			if (ret > 0 && scsi_sense_valid(&sshdr))
- 				scsi_print_sense_hdr(sdev,
- 					dev_name(&sdev->sdev_gendev), &sshdr);
--			return ret;
-+			return ret > 0 ? -EINVAL : ret;
- 		}
- 	}
+That series still uses the old qcom,secaau-ufshc names; its v3,
+which uses this compatible as documented here, follows from Bartosz.
+
+Changes in v3:
+- Use qcom,sa8787p-ufshc instead of qcom,secaau-ufshc: firmware-managed
+  controllers use the SA8787P part number, as Nord does with SA8797P
+  (Krzysztof, Bartosz)
+- Reword the commit message and subject
+
+Changes in v2:
+- Fold the new compatible into an enum with the SA8797P entry
+  (Krzysztof, Sashiko)
+- Explain the qcom,secaau- prefix in the commit message (Sashiko)
+- Rename to "SecaAU UFS Host Controller"; the Linux-managed
+  qcom,seca-ufshc is documented separately by Bartosz:
+  https://lore.kernel.org/r/20261127-seca-scsi-ufs-v1-1-4af7bb40c4aa@oss.qualcomm.com
+
+v2: https://lore.kernel.org/r/2e02682435560e91d7e47ef5851054854e823249.1796217713.git.yadu.mg@oss.qualcomm.com
+v1: https://lore.kernel.org/r/61136dcb5cde2c0cfe1b8f3a488e9edcf36043cf.1795517687.git.yadu.mg@oss.qualcomm.com
+
+This series was prepared with help from an AI coding assistant
+(Claude). It assisted with review on the device tree, bindings and
+driver (formatting and alignment fixes), rewording commit messages,
+and running the validation steps (checkpatch, dt_binding_check,
+dtbs_check and W=1 builds). All changes were reviewed and tested on the
+Seca Ride board.
+---
+ Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml b/Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml
+index 66d73e9025d6..d87b2b1f1540 100644
+--- a/Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml
++++ b/Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml
+@@ -14,7 +14,9 @@ properties:
+     oneOf:
+       - const: qcom,sa8255p-ufshc
+       - items:
+-          - const: qcom,sa8797p-ufshc
++          - enum:
++              - qcom,sa8787p-ufshc
++              - qcom,sa8797p-ufshc
+           - const: qcom,sa8255p-ufshc
  
+   reg:
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
 -- 
-2.56.1
+2.43.0
 
