@@ -1,86 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796680;
-	b=lxE8GoZ4Et4Q1XSMqadGch6vcOrJnwurLE6p7wuTDQTyQjJewUkhvumWcBs1cXEPJwek
-	 S3hK3FrWDD65LdsU7FkW+SySojbR+uwpRDH5LtY8OcFpD53O9JD2etZk+jXhBBiG7R+Gd
-	 KBTS2IUb0rKhUWZh5vM7lz+yyQZvo6Cnn/1KqEJgMMsP+vKRvIkVuP4w+uTkChKe+VL7X
-	 qP+mTsbYShWp8+zH2fHknr6eXaDcOQdfoBTDGd2b9z43tYoL6b+DZH+wRoriDBp2kbxez
-	 FhTx2VOOhOHtEjGVJ++9i5yOs4SBXVOIFljOPNPD8ChxdO7OJP5nNYBU7eQmo27ty9Q==
+	t=1796797402;
+	b=sDtTzjitsCArY8S77oO/CooJjfY47etXPnXPI1ol3rjBxLy8jD4e2b46Aqfa/gh9vqu0
+	 wdZGvKuqpf0FGukkAr2tpl+Mi2NCs3VGi7o3CS4EOGIYoZ/fhf5fcHABjLGjuA4J5zKjk
+	 da/+lWvxO/VdbXOCGPeVsVQfH6y3GjsfVFEg1lxjyopafwqdhJnbiMgZiYBJvFdHIpLbX
+	 fSdTvGZTn/gka4zVOqn9R3oOQ6XlGwP+PAt+UGv0i7ZmQ7nVGFM0gKeh2LsgMhA0octJK
+	 +IWiSslLjfunhSDIs/N3qGlLPmdG0Bg3MhsX0DgmHxG9BElWxXyKKn3IjiplIqmw4zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796680;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=RzGTvmgv1u1F2HZRztNRdZjaPQpMkaC/nSPcqSaPQWU=;
-	b=15OocptaN2SXfh3BEXYqlxvRf+O+DNmldSb99DVfGqBlSb5pbYGUQH3O2Xytal/X4Ugq
-	 xfwebNpwf1YA+PD5p4WDMaq34aUWMIJg2UwPOtqE9YiBcc3GFa3M2PuFxJAFSqyBf5ctw
-	 8ooBk5+3zSRKidhNLfLf2nJbgHwRsQNJRFnSnUF46X9uglKggNbDeHYc9/t2VNGyf9GFv
-	 0tyGP/8TRwf6QACa4Zem+5l8iPzjjsuNgmYHOCSTEA8AdcbTmYzXIie/yIrtpHxv/KPaj
-	 uYJWGCeFxMwF1P4+DzMmvZmjgaabZ9wHqkQSx3/0wCSd4gJINmzkTClLHYLAIWiiCRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=/V1MTVa3DDqbQtRLtGzZ1fZYgd1LiwOTMhcmSV28FH8=;
+	b=kG0PvzQKCbwvgFWcZ/nq+X0+OW7O85nCqd3VxXIbG/7OfSYkv3Z+RHnWt1bteiGva7dc
+	 O4WfGBF19fDvb5flvRpqgkUMr2VFfMZvc+AUOlLea4dI78cMAmLc69dlxfrwnxooWWe4M
+	 sID+XDZRnc9zdtsqdV/ivK5vdlLY7c9oearti03h7qRnC134phFZ5trQNAUihXThrFoh/
+	 N3yP32aZ7bwlLhhi6IenpBGWto0QyKqCO1UWwD1z4r4yXL+B2Q92ZnIQXNiOh1a6BPL18
+	 tvhS1XBB+0U/jSxdNuoclhZK3UM9Qrpp9BdNsx6Clmp7lF3t74RQ2/UVr1letTly3RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=CmvRr2LD;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7kz2kG+;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72E2606A33F;
-	Wed,  9 Dec 2026 06:11:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B72E2606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44A7606A320
+	for <linux-scsi@vger.kernel.org>; Wed,  9 Dec 2026 06:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C44A7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=CmvRr2LD
-X-UUID: 5556144ef39711f1a7aecdb2598be72c-20261209
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=RzGTvmgv1u1F2HZRztNRdZjaPQpMkaC/nSPcqSaPQWU=;
-	b=CmvRr2LDIa8Sfe5h4mYTYRiAlRuKO76kDRc1otEdNdVmWCghWF8W+Npu/nMBjTXJLOW7uq56R27sh3tlaZj9vYixBkSWCWkGE34KZInEu1mU1OepaOsIwC+GH0slQvbI1/thnOdysRGoyMiMmp1EepGmOwjwoVts2nTSNAh8HLU=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:d97b97bf-ebbb-4346-92fd-ce35c0082fa9,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:4f6d213a-1ec5-47c3-9180-6458fae4d045,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|136|836|865|888|898,TC:-5,Cont
-	ent:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:
-	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 5556144ef39711f1a7aecdb2598be72c-20261209
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1960574194; Wed, 09 Dec 2026 14:11:12 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 14:11:11 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Wed, 9 Dec 2026 14:11:10 +0800
-Message-ID: <5c8ca9465d5952a0f8810b8e47d8af7213400a31.camel@mediatek.com>
-Subject: Re: [PATCH v4 1/2] scsi: ufs: core: Support "ref" clock name
-From: Peter Wang <peter.wang@mediatek.com>
-To: Ajay Neeli <ajay.neeli@amd.com>, <mkp@kernel.org>,
-	<James.Bottomley@HansenPartnership.com>, <robh@kernel.org>,
-	<krzk+dt@kernel.org>, <conor+dt@kernel.org>
-CC: <alim.akhtar@samsung.com>, <bvanassche@acm.org>, <beanhuo@micron.com>,
-	<stanleyjhu@google.com>, <can.guo@oss.qualcomm.com>,
-	<sai.krishna.potthuri@amd.com>, <linux-scsi@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <git@amd.com>, <michal.simek@amd.com>,
-	<srinivas.goud@amd.com>, <radhey.shyam.pandey@amd.com>
-Date: Wed, 9 Dec 2026 14:11:10 +0800
-In-Reply-To: <20261208092123.740245-2-ajay.neeli@amd.com>
-References: <20261208092123.740245-1-ajay.neeli@amd.com>
-	 <20261208092123.740245-2-ajay.neeli@amd.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7kz2kG+
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e0d2faaa4fso432309b3a.2
+        for <linux-scsi@vger.kernel.org>; Tue, 08 Dec 2026 22:23:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796797401; x=1797402201; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/V1MTVa3DDqbQtRLtGzZ1fZYgd1LiwOTMhcmSV28FH8=;
+        b=f7kz2kG+2qieOuB9qtz6xOEKfd+uRauUjUmk2Z/x8vZkyGSS3XRFcFHzQjRgpZZV0r
+         JiknbSCsenSNI4pMnOwhrkkPn7d2VsfY1uhEZmHiPitemM+RGG98pifmQ7QETcHSzdtt
+         zQZP3nUH/cprm4jGobGn+lp5uX0LNpvXGink8MCPi1XAqmCRWFN8jBdDmj9a7EFFjfL/
+         e6ZFHsfcvdrAMhCjawx3wwHec65XQxJ9KvDx8wd2bh3eRWrXR3qOSiIoR6Oo49CnyhO7
+         XIqQktSYReXvKdAO3MdpoqX0L6lJgnz+t2iZpT7jl5z1KfLE1QvQQ4BGmJR8xpBGa3vp
+         zE1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796797401; x=1797402201;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/V1MTVa3DDqbQtRLtGzZ1fZYgd1LiwOTMhcmSV28FH8=;
+        b=YV/1CH38SS6Lbm2/iX9tcDHeVFORItQ5nFXxTY6vQxdeXKNrN0WSiWyu4XGKxSlIxl
+         mxFpPsVGgcfU6RnVqOc99Hg9Ckl9K+LNKvEnw9hB1u+eKLd0qeD0OyzH5wCfhNeFYYvX
+         hxAp7YYVC6nZekO+g1tVumq01p1dlgwgvJ+Iwv0TlKtOix6Va0wS4x77H7MatBUPqLx2
+         LV3nCm/dFmIhcdu7q6Tp+4fFO5uUpeOBXmrwHLwxLHjPbCD92K5YqfrvqSC2qEENVuCq
+         RHdNd9u+EWOSat8ePsjZbYC3hOcx0nFoDZs/6Hg5kcZthAjf7UqudfgjaWJGRS6TdtEd
+         YzYA==
+X-Gm-Message-State: APuU4Z+U4WZccC4M1iTt+Qp5LgwHJ3zTiVxQsC1ByA5zEns7ZR1cX/yQ
+	TDame984izhAbZFZuo0PM1x75vmDZUhpQ10xMzAKsQfBswYac4vqu16DEvV5v++HxOk5ttES4nT
+	wr1J4uJsoE4KpqyjmaU+cCvo/wyewwoh66uFSjjZHni9pGljEdNPXdDfaz1evf4DddTrH25uhUI
+	IAfg1/pY6rp3bOqVwWp7qDxdiBc/bnvehD1QWfQvQTye7ShZmzupWq
+X-Received: from pfo24.prod.google.com ([2002:a05:6a00:2f8:b0:8e2:9228:9d48])
+ (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:4b54:b0:8e2:1c28:59c2 with SMTP id d2e1a72fcca58-8e4ff1f5457mr2100774b3a.30.1796797400805;
+ Tue, 08 Dec 2026 22:23:20 -0800 (PST)
+Date: Wed,  9 Dec 2026 14:22:54 +0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -89,27 +75,75 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MTK: N
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209062318.3749399-1-powenkao@google.com>
+Subject: [PATCH v3 0/2] scsi: ufs: core: Support multi-run FOM averaging
+ during TX EQTR
+From: Po-Wen Kao <powenkao@google.com>
+To: linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Bean Huo <beanhuo@iokpp.de>, 
+	Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, 
+	Peter Wang <peter.wang@mediatek.com>, Kees Cook <kees+treewide@kernel.org>, 
+	linux-kernel@vger.kernel.org, Brian Kao <powenkao@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 2026-12-08 at 14:51 +0530, Ajay Neeli wrote:
-> The UFS core identifies the device reference clock by the "ref_clk"
-> clock name when determining its frequency and whether the clock must
-> remain active.
->=20
-> Devicetree bindings should not restate in clock-names that an entry
-> is a
-> clock, so new bindings are expected to name the reference clock "ref"
-> rather than "ref_clk".
->=20
-> Allow "ref" to identify the device reference clock in both the
-> freq-table-hz and operating-points-v2 paths, and when determining the
-> device reference clock frequency. Add a helper for this check and
-> retain
-> support for "ref_clk" for existing devicetree bindings.
->=20
-> Signed-off-by: Ajay Neeli <ajay.neeli@amd.com>
-> ---
+From: Brian Kao <powenkao@google.com>
 
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Single-shot RX FOM measurements during UFS TX EQTR can exhibit
+run-to-run jitter, causing suboptimal TX EQ setting selection when
+nearby settings have similar eye margins. This series adds configurable
+multi-run FOM averaging and full-precision FOM sum ranking to TX EQTR.
+
+Patch 1 factors TX EQTR steps 3-5 (applying settings, triggering UIC TX
+EQTR, and reading RX_FOM) out of __ufshcd_tx_eqtr() into
+ufshcd_measure_tx_eqtr_fom() with no functional change.
+
+Patch 2 adds the txeq_meas_loops module parameter (default: 1, range:
+1-100), repeats steps 3-5 per TX EQ setting with full-precision FOM sum
+ranking (tracking best sums in struct ufshcd_tx_eqtr_data) and any-run
+pre-coding, counts failed RX_FOM reads as 0 against the fixed meas_loops
+divisor while storing the rounded average RX_FOM byte via
+DIV_ROUND_CLOSEST() for debugfs, and leaves TX EQ setting selection
+unchanged at the default txeq_meas_loops=1.
+
+Changes in v3:
+- Patch 1: Pass preshoot and deemphasis directly to
+  ufshcd_measure_tx_eqtr_fom() instead of deriving them from
+  h_iter/d_iter via is_updated (Peter).
+- Patch 1: Use "Return:" and "non-zero error code" in kernel-doc (Bart).
+- Patch 2: Add kernel-doc for ufshcd_accumulate_tx_eqtr_fom() and
+  ufshcd_finalize_tx_eqtr_fom() (Peter).
+- Patch 2: Change MODULE_PARM_DESC wording from "per preset" to
+  "per TX EQ setting", move best_{host,device}_fom_sum into
+  struct ufshcd_tx_eqtr_data so the per-setting accumulator is passed
+  const to ufshcd_evaluate_tx_eqtr_fom(), make @iter const in
+  ufshcd_accumulate_tx_eqtr_fom(), and round avg_fom with
+  DIV_ROUND_CLOSEST() (Bart).
+
+Changes in v2:
+- Patch 1: Keep "Steps 3-5" comment at the __ufshcd_tx_eqtr() call site
+  and drop "Step N" prefixes inside ufshcd_measure_tx_eqtr_fom() (Bean).
+- Patch 2: Enable pre-coding if RX_FOM[7] is set in any run instead of
+  majority vote, and drop redundant RX_FOM_VALUE_MASK on avg_fom (Bean).
+
+Link: https://lore.kernel.org/linux-scsi/20261208023330.1546554-1-powenkao@google.com/ # v2
+Link: https://lore.kernel.org/linux-scsi/20261204114249.2115343-1-powenkao@google.com/ # v1
+
+Brian Kao (2):
+  scsi: ufs: core: Factor out TX EQTR FOM measurement helper
+  scsi: ufs: core: Support multi-run FOM averaging during TX EQTR
+
+ drivers/ufs/core/ufs-txeq.c | 220 ++++++++++++++++++++++++++++++------
+ include/ufs/ufshcd.h        |   4 +
+ 2 files changed, 189 insertions(+), 35 deletions(-)
+
+
+base-commit: 60a37fefc2cf68f68b03a02f3e49d0b4a08e5e8e
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
