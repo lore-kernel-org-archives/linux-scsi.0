@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779318;
-	b=3h9V1Odp0fogCSQtESk7HnxoBx/q+m//IfUOMz7shPoM3Ud2Gv/W95ETP3hLr59zK30g
-	 bQyiLnDixU4BPIViPcf/FtO3PU93rROVQ9+bRvvCUY31q8SJG8BZHqEcXIGVkLjYLSIM/
-	 iRQVJoAFMiuRdoJA0IkfLuHIpEx+swaYtdb46ni2hkjV4k7LUPBSB0y3nKcemQFYphP8T
-	 +tsPzVGvZtzImDciNWBwqwX6p7KaiYpAJSZai6hjtrvyfUsLfgagSixPXVGp0kbHybTvc
-	 x8SP1KoX0hAQLBUaV/tasZJLrA4C7tQHJWRDBE+Bz1E/RDjYTIY4d8bJo9gwKeaMkeA==
+	t=1796784809;
+	b=iIJ0O65eCZffEYWd8qQTKsQ66UJ//gK+fEbDvjShBstD8+fksv6L+JZR5pcmh1gYLVQw
+	 ejswY3yoey70vOKMLDLMsqK30xo/CMD7nu+pIrfDlhWrDMj/1rOpMLJvaKXHA8ghE2HmS
+	 r+l7RLQXgISWEHb+QpQiWzO2zRQ5hrrF+c5jqsLw/lbmBgJTOudW1aRiIyL5cgxb+akiC
+	 7WVbFaMNvnMzl3GzJBv/oONWEec3Pd3UQ9Lky/ZG6lkIyMQg64La4o466tKSfUSOHJSzX
+	 DbgNKT/+a7Lsei2tKhG1SsFrn5KdDjx6kok29iHamudyRgfPWgbH2QJtticyEudHIlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779318;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=j7eP/rmc5x+fb0z+YImUzKIibcc/QwXeh/bLWgTvR3A=;
-	b=y3+vmsiHeAodbCpPz1hzvZtBmWIlgJuifDiYfS7Zal3eAyMkhKjHQsqInRW5GSsVijZL
-	 aeWYHa6K8+6du46uSssjrbx2JgdT2/hVtQ/a2vhhHlWn79oVJ9aE4DUxHF6FKZm1PI4fY
-	 SqIEL91MCfljubdAb7M9FNxgVq3PxVjkgXG0eCHMNpceBdbJHdXnQNDVaC0yluqpACA8X
-	 s+aNWp1cGVO1vpJGfMQc0tMLn6v2Km8oj1V3ddcMkjs++L005sTuhD77VNj6g1yRzk6Z9
-	 xuieJdlywlvtSAC2frvmcnexIqvX0y8RpjIUPTp54v7PJq8SxPY4AhFQGtX0sfF4/Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784809;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3NWM6FtzL/8Dv29tpyXtX/626st0rDeoKT/jpfHlLiQ=;
+	b=giRcu1tsHwEeJDiKoZnxCAF0CtMM4u/zwuZG5oxChu/JiEoUUfEc0+p9Y2DwIjfXK3hP
+	 F9+d3KA/eazaru6mgKxnt81KacJmDCQzz2Q/djSfX/K1pIRZyDBBvs4lSxyMR2NRvhi/v
+	 3rfpnaBDdezHyDP/tWzwsLgkDuSG4CSOzFE8ddQtxXFb7Qlfqoc8YYOh947fn4N+MToXI
+	 F5lnjHlEqQB6KLDXtD/G4qo6n1QSXPsTrO0xkwu0P5NGk+OSrOEElrsAbtNv4pX3sYu1z
+	 mqEhK/lVAcWY1sS5ostA5Kt4q/aBw7NHCbBgD13xNE/oKSNhMXlqm5EtDo+sUa6rOvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hdt/IuSI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC13E606A31D;
-	Wed,  9 Dec 2026 01:21:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdt/IuSI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2AC1F00936;
-	Wed,  9 Dec 2026 01:21:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796779317;
-	bh=j7eP/rmc5x+fb0z+YImUzKIibcc/QwXeh/bLWgTvR3A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hdt/IuSIQZWDC/6w5twJOH6EWU1v6r+W1kb59pF/qwzFygW2g8zIOAmXRRco7OAux
-	 pwICAGyikHo/RHf9Y6ifcGNjWUWU61cn9YfVemzUO4itAFNXGGxVv8UaGtn5qcGb8x
-	 vwTPsKGwEJ1RhSAj8ZfZ9rRBrI2YIi3pSGhgnLsaInid3e6wu+PhwqvcfXbNaN0Bnv
-	 aNLvnoOgHnNeSmWzkelfQKPZh04UcFkzpwAzDINuJqnsN+1FZkCN+xENIugDIJZ34d
-	 QBS9enreoqzvUHTOb7ujcG0agkOlsJfoLgQK5K9JW0uyl82QGGn2oKQe9FTlYnuRg8
-	 tGC+omxOuqnpA==
-Message-ID: <sashiko-outbox-257792@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Randy Dunlap" <rdunlap@infradead.org>
-Cc: linux-scsi@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261209011104.2861034-5-rdunlap@infradead.org>
-References: <20261209011104.2861034-1-rdunlap@infradead.org>
- <20261209011104.2861034-5-rdunlap@infradead.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57D66606A320;
+	Wed,  9 Dec 2026 02:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D66606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=3NWM6FtzL/
+	8Dv29tpyXtX/626st0rDeoKT/jpfHlLiQ=; b=uhS6nkhy37bkq6Wr21Q1n1jQBZ
+	wLiiLVzELyJHFPcAyLAhGXQyTZqs/kOjMsll00IqiMH0Fm7PjetksC9NoUpfn81X
+	Yp3VM5O69hjFFLEyVzGA6xWVhX359xbXZnZvLNIgmj2R4lHBVP72J6iytqF5IX+C
+	Iz4qKGwL5MkuQXsKw=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmSpBowhhrIPIQAA--.11799S5;
+	Wed, 09 Dec 2026 10:53:14 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: XinCheng Wang <26031212453@stu.xidian.edu.cn>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Ching Huang <ching2048@areca.com.tw>
+Subject: [PATCH] scsi: arcmsr: Reject empty scatterlists before mapping messages
+Date: Wed,  9 Dec 2026 10:52:22 +0800
+Message-Id: <20261209025223.3453-4-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,92 +60,68 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:21:57 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAmSpBowhhrIPIQAA--.11799S5
+X-Coremail-Antispam: 1UD129KBjvJXoW7CryxJr13Cr1rXF1rJF13Arb_yoW8Aw47pF
+	ZIga42yFWqqFWjkr4q9ryxtFy5uasagry7ua4jyw1ruryfXFZ3CryYgF4jqFy5JrZ7A34f
+	tF4DtFy7Ga4UtwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE
+	c7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62
+	kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2
+	z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I
+	0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I
+	3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxV
+	WUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8I
+	cVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
+	AFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZE
+	Xa7IU82Q6JUUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUCCWsYGl9TEgACs5
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] block: removing BLK* ioctls from uapi/linux/fs.h breaks
-  UAPI compatibility
-- [Medium] block: include/uapi/linux/blkpg.h uses __u64 without
-  including linux/types.h
---
+READ_BUFFER and WRITE_BUFFER requests to the virtual target are handled
+by arcmsr_iop_message_xfer(). A request without a data buffer has no SG
+entries, but the function dereferences scsi_sglist(cmd) to map its first
+page before checking the entry count. This causes a NULL pointer
+dereference for a zero-length request.
 
-commit dc5ca666d3129556954c195082c131c175cc28c0
-Author: Randy Dunlap <rdunlap@infradead.org>
+Require exactly one SG entry before accessing the scatterlist. This also
+rejects unsupported multi-entry requests before mapping a buffer, while
+keeping the existing message failure result.
 
-block: move block IO controls from fs.h to blkpg.h
+Fixes: deff2627cda9 ("[SCSI] arcmsr: convert to use the data buffer accessors")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/scsi/arcmsr/arcmsr_hba.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-This commit moves the BLK* ioctl macro definitions from
-include/uapi/linux/fs.h to include/uapi/linux/blkpg.h and updates
-Documentation/userspace-api/ioctl/ioctl-number.rst accordingly.
+diff --git a/drivers/scsi/arcmsr/arcmsr_hba.c b/drivers/scsi/arcmsr/arcmsr_hba.c
+index 8aa948f06cacf124c390866501facea5d5b33d83..ec8aa0749504334fc9065e42bcde38c6ccb706fb 100644
+--- a/drivers/scsi/arcmsr/arcmsr_hba.c
++++ b/drivers/scsi/arcmsr/arcmsr_hba.c
+@@ -3005,12 +3005,11 @@ static int arcmsr_iop_message_xfer(struct AdapterControlBlock *acb,
+ 	struct scatterlist *sg;
+ 
+ 	use_sg = scsi_sg_count(cmd);
++	if (use_sg != 1)
++		return ARCMSR_MESSAGE_FAIL;
++
+ 	sg = scsi_sglist(cmd);
+ 	buffer = kmap_atomic(sg_page(sg)) + sg->offset;
+-	if (use_sg > 1) {
+-		retvalue = ARCMSR_MESSAGE_FAIL;
+-		goto message_out;
+-	}
+ 	transfer_len += sg->length;
+ 	if (transfer_len > sizeof(struct CMD_MESSAGE_FIELD)) {
+ 		retvalue = ARCMSR_MESSAGE_FAIL;
+-- 
+2.34.1
 
-> diff --git a/include/uapi/linux/blkpg.h b/include/uapi/linux/blkpg.h
-> index d0a64ee97c6df..ef43d56a9eed3 100644
-> --- a/include/uapi/linux/blkpg.h
-> +++ b/include/uapi/linux/blkpg.h
-> @@ -5,8 +5,50 @@
->  #include <linux/compiler.h>
->  #include <linux/ioctl.h>
-> =20
-> +#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 =3D read-writ=
-e) */
-
-[ ... ]
-
-> +#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
-
-[Severity: Medium]
-Does include/uapi/linux/blkpg.h need #include <linux/types.h> for
-BLKGETDISKSEQ?
-
-scripts/headers_install.sh strips #include <linux/compiler.h>, leaving
-only <linux/ioctl.h>, which does not define __u64.  Userspace code
-including <linux/blkpg.h> without <linux/types.h> will fail to compile
-when expanding BLKGETDISKSEQ, which previously relied on <linux/fs.h>.
-
-[ ... ]
-
-> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
-> index 4f5a3a31a93f2..825f780a50b0a 100644
-> --- a/include/uapi/linux/fs.h
-> +++ b/include/uapi/linux/fs.h
-> @@ -272,54 +272,6 @@ struct file_attr {
->  #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
->  #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
-> =20
-> -/* the read-only stuff doesn't really belong here, but any other place is
-> -   probably as bad and I don't want to create yet another include file. =
-*/
-> -
-> -#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 =3D read-writ=
-e) */
-> -#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 =3D read_writ=
-e) */
-
-[ ... ]
-
-> -#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in byte=
-s (u64 *arg) */
-
-[ ... ]
-
-> -#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
-
-[Severity: Critical]
-Does removing the BLK* ioctl definitions from include/uapi/linux/fs.h
-without an #ifndef __KERNEL__ include of <linux/blkpg.h> break userspace
-UAPI source compatibility?
-
-Userspace programs relying on <linux/fs.h> for these ioctls will fail to
-build against updated kernel headers.  In-tree, backing_file_tgt_init()
-in tools/testing/selftests/ublk/common.c gets BLKGETSIZE64 via kublk.h
--> linux/io_uring.h -> linux/fs.h and fails to compile.
-
-Adding an #ifndef __KERNEL__ include of <linux/blkpg.h> in
-include/uapi/linux/fs.h, matching the existing includes of
-<linux/fscrypt.h> and <linux/mount.h>, would decouple kernel builds
-while preserving userspace compatibility.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209011104.2861=
-034-1-rdunlap@infradead.org?part=3D4
