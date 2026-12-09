@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800535;
-	b=bGGACsGj/A9jWgJ0c/QcfHWcst1OlcSKrd31mVZSRr5nEC7bZAPfepsgaETTPwNdjXBX
-	 6OpDabkWTsmb6luK7CaPEgRwDVz9+eMNnqoZR6eNcEM25kgiFiKxEmQpVzb77nMmJ9c5A
-	 wjbLBb2bNi4EGEFL/5HvwwOfCp7ExrAXuwrWC+zDL9fFGZ0V1oX9FaukqZqQDEnGR20Xp
-	 qjcg4I+VXzrLKN16YbYFSUelaYdnUCxEJ8j8GvebllU5OtOhrc/fMsxHScIZ6AuazriSI
-	 hQqb7u1cAXJG/iJzafGwNVdGggOBWP9nwa8q1hIcY+iJbF1zSSeZL5aLiBYtPAVbdhA==
+	t=1796800919;
+	b=3DQw8BazH7xHh0bvGi7/mxx4YmePAmZ6ISxii9rfwTOFu3K+M8J+c08e8Ouxl5RNz6dz
+	 0jeALF0zsMELXQ8V9U4cVVH48J6JpALLIuretCHh0e6sOq3MTUyuUkkfDlkHxHWzSXEPM
+	 Dj76ZbB8aqipmBDNmAAbLZ6PiZvzI1dgQHjlgY0aNQ5NspLdzmdv3v/gtmd0l1A5xDSKP
+	 B+BYFu7RbYPXXkM6qFX6RMTT8bYcH17dTy1t5KV8surlTlNsBi/4+1r+AVkZIdh3Wb+aB
+	 JRMG/mlQ4ihNNLFVeDl0HvBI1GGcIl548M/F3FHyAdNlIeJygT28D89DXcXYiSYDPwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800535;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lGQlSphX7cHolXLx/NYQyejxi3VyUjFLk0ky/Kqb9qU=;
-	b=X4l0d2RJvMCKQoVpBZUJR/ayQYH7tB4fpFepOKfi14bPMm9v4MDjpb7GyTz06mG5gCXd
-	 ZgNq3IePZ3PbYHKbA3r72uNoYH90KI40OCWuGOapqiyYMgODE6iUfbQepO3GwF3e1LDKt
-	 nQdRjD96xPtTrE/tSKMBbrKhP567sjrCcj9ScY6NmmfnUD4K4YdjI9rRvSR1w2oQCZaOS
-	 o4jiFwwUZOE4lLdGj8Dvrvq/vTgYLAWRxMUu5lq35vw290EXC8rdWNeYkDTaf3DTy+3XY
-	 cvLb6/VXtrYKDbVemWkO4m3JenpptlYpAcufT8Fa5mgXfnAW00iPpDp+/lyYUpMyirQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=c3KlRkNfeZR8W271ia0FcS4vENp+BiqRn87JX3LEJpw=;
+	b=q9TY5CGlFxhCYBHkFggQydYSAildNQXJwFzR2KJexf8Xa1lcAEJvkBJrsgnQR1XkvJw0
+	 ldY4mHsGbr4NSPw97DRvtuMT2QbKHNolz0fppZ8VqbnTrQnNi6IawfrLnYs4Iye95oBGj
+	 gAov/6IWDOozfvjfaORilB3FYPfQQTIhQaZaa3pil8w4UJbQGNN8HxYuOQqV76nVFGsas
+	 or7zPc+NG5MlZ1jBka6y7JWZq7uWX8ADRXCcd2ZQEAJRz1juwG9Wkqf1g4dEEknz7QrFB
+	 BmDEbPg147kL4kr85RzudmMT993NIB/yeYdYTihuk6kBuN1dLreYuWSCO6PIYTGGM0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+6lvYhr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TQzgMhPK;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F17606A31D;
-	Wed,  9 Dec 2026 07:15:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D670606A33A
+	for <linux-scsi@vger.kernel.org>; Wed,  9 Dec 2026 07:21:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D670606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+6lvYhr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A391F00936;
-	Wed,  9 Dec 2026 07:15:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800534;
-	bh=lGQlSphX7cHolXLx/NYQyejxi3VyUjFLk0ky/Kqb9qU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y+6lvYhr985pax5UawzRp6dxKndwhxfMyeGGSpVoSEZq27uvolG6HlMwW/h9feV2+
-	 GtrLVafhJe6aJ4YTzhOiWj0ftuhDOydcAfiXHHIXOBnLc6ViZLT7jL63PtjdJs4H6E
-	 yJQDSqF/MnENIg6bdK0wY9UMYovC/sPIKQGOv9NuSIJR+b//DXc3OkfNGT7AAsZlwo
-	 uiUEI8uuIjXv05tDNHeDWqic0RALzWM2etKhMCQgMrg/L5h+pAPJw9rjJ2FLMV6VG+
-	 ptlzO4+7/3K18jiTxtyMankJvnvThZ62xUPkKJw6+VCbSCw+X/ysWL5+IwdISZ0QIL
-	 L6DFToMzT0xXQ==
-Message-ID: <sashiko-outbox-258209@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] scsi: ufs: ufs-qcom: Add specified gear support
- for multi gear scaling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Giri Prasad Goriparthi" <giri.goriparthi@oss.qualcomm.com>
-Cc: linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
-References: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
- <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TQzgMhPK
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb91e288d7so337871a12.3
+        for <linux-scsi@vger.kernel.org>; Tue, 08 Dec 2026 23:21:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796800918; x=1797405718; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c3KlRkNfeZR8W271ia0FcS4vENp+BiqRn87JX3LEJpw=;
+        b=TQzgMhPKMOyTcCEVQX643KUG2k9PszpX7rLipqbSB+ltYfSXTpjetzqN8scYkPsDu4
+         0y9LtCnYh7TO4J6v9rXejpWsJHHm9n2o/t2uBACQ3DKVno1rbd435PBmvtadjLGzUFnd
+         xU75r5sQg9LCQLMbh1IaAMWp3Rcb73RpkxHvP3NoRbPWtEfNhnhddEBGAtVyle1oqz/J
+         gvpMLXmI2PNJfhJrZKUHoVMJhUQfajB12/+ArBGvgHnI9iIVblv1rJJza0omJhrafCHr
+         QZzGyva/sLpWdZtUmxnoTRXuk/PMzpPgB5ukzgdcikELZ1siArHgAoeICrkL8xvhQGu7
+         7/mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796800918; x=1797405718;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c3KlRkNfeZR8W271ia0FcS4vENp+BiqRn87JX3LEJpw=;
+        b=Ize09Csq7LeoA9Hu01vt2yESBv3/LUbmuHzrov7zMjhA/mil5k8koT3TVZ+Ch5sWQV
+         skbgMpiw6eqJNQ/NxOnULZC895S4NsJCRDUWEKkZep4fXKY3yO+ytom9JBf4AZofOwaR
+         9TxrXkgFPjDHUJoKDVuZlUU6BDDQnk0zYgF7V8td4xTsx5TSSY55PMcej+NrNdpA1bk0
+         /CB/XEwRciLFsQUA+sC+7fIg0Hl05xEYMVpuBkcs4xwWe022dzm6oD4APXgUbgPG2kbJ
+         Eao/eQU8gr1AjL0LWPPomieEnMMshkdt+0LyCeJhCn7AokZxz89R8Qk3J4mgGlCqfxwf
+         hqVA==
+X-Gm-Message-State: APuU4Z/H/G28lYVjIq7yLqtETtPOUMn7P3/SUwo+Wz//Qnllnv48Q3X/
+	mC0Hk6C8F8tD3EApjbe78b0iUYbMIEcB049OISQO2ITWLyc3o0E4UbN9ta2O/b7g+ajGSh+8IuL
+	cR9c27ryISSbQX9P2VUKldRy4jES+TYqSA/w/qIbe0w6wj+Uio3OecH6lm/ONJu/MfxXjN/xDL5
+	0K7ey+hhWoztIM83OLm5SMW0RySqjCUR7X0YvmakxXxh44OJJeFPsV
+X-Received: from pgcd9.prod.google.com ([2002:a05:6a02:4c49:b0:cdd:8b79:746e])
+ (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6372:45a6:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-41c5a70a778mr2177873637.22.1796800917365;
+ Tue, 08 Dec 2026 23:21:57 -0800 (PST)
+Date: Wed,  9 Dec 2026 15:21:43 +0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,113 +75,114 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 07:15:34 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209072155.24354-1-powenkao@google.com>
+Subject: [PATCH v2] scsi: ufs: core: Validate CQE_UCD_BA before completing CQE
+From: Po-Wen Kao <powenkao@google.com>
+To: linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
+	Peter Wang <peter.wang@mediatek.com>, Brian Kao <powenkao@google.com>, stable@vger.kernel.org, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, vamshi gajjela <vamshigajjela@google.com>, 
+	Chanwoo Lee <cw9316.lee@samsung.com>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
+	Shawn Lin <shawn.lin@rock-chips.com>, Stanley Chu <stanley.chu@mediatek.com>, 
+	Can Guo <quic_cang@quicinc.com>, "Bao D. Nguyen" <quic_nguyenb@quicinc.com>, 
+	open list <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] scsi: ufs: ufs-qcom: opp-level gear clobbers PM domain
-  performance state
-- [Medium] scsi: ufs: ufs-qcom: ufs_qcom_freq_to_gear_speed() fails to
-  clamp or reject 0
---
+From: Brian Kao <powenkao@google.com>
 
-commit 7aa69146267011a788e5428d717b99c523c85932
-Author: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
+In MCQ completion queue entries, command_desc_base_addr packs the UCD
+base address in bits [63:7] as CQE_UCD_BA and the SQID in bits [4:0].
 
-scsi: ufs: ufs-qcom: Add specified gear support for multi gear scaling
+Both ufshcd_mcq_process_cqe() and ufshcd_mcq_compl_all_cqes_lock() test
+the unmasked field to check whether a CQE is valid. If a misbehaving
+controller emits a malformed CQE with a zero UCD base address and a
+non-zero SQID, the unmasked check treats it as valid. On UFSHCI 4.0
+controllers, or on any controller before v7.1, subtracting
+hba->ucdl_dma_addr from 0 underflows in ufshcd_mcq_get_tag(), causing an
+out-of-bounds LRB access on v6.5-v6.18 or a WARN_ONCE() on v6.19+. On
+UFSHCI 4.1+ controllers from v7.1 onward, it can spuriously complete
+cqe->task_tag.
 
-This commit reads the opp-level property from the UFS device's OPP table
-in ufs_qcom_freq_to_gear_speed() to select the target HS gear, falling
-back to the existing core_clk_unipro frequency table when opp-level is
-unset or exceeds the maximum supported Rx gear.
+Move CQE validation and ratelimited logging of the raw
+command_desc_base_addr into ufshcd_mcq_compl_cqe(), masking with
+CQE_UCD_BA so only entries with a non-zero UCD base address are
+completed, and drop the now-redundant ufshcd_mcq_process_cqe() wrapper.
+Always clear command_desc_base_addr to zero afterwards so a malformed
+entry is not left stale in the queue and revisited by the full-ring
+sweep in ufshcd_mcq_compl_all_cqes_lock(), while keeping its unmasked
+non-zero check to skip empty all-zero slots.
 
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 6afb8498b8c26..472cc4e639326 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
+Fixes: ab248643d3d6 ("scsi: ufs: core: Add error handling for MCQ mode")
+Cc: stable@vger.kernel.org # v6.5+
+Signed-off-by: Brian Kao <powenkao@google.com>
+---
+Changes in v2:
+- Clear command_desc_base_addr on malformed CQEs instead of leaving a
+  stale entry in the queue (Peter Wang).
+- Print the raw command_desc_base_addr value on abnormal CQEs so
+  all-zero and non-zero SQID entries can be distinguished (Peter Wang),
+  using dev_err_ratelimited().
+- Consolidate validation, logging, and clearing into
+  ufshcd_mcq_compl_cqe() and drop the redundant ufshcd_mcq_process_cqe()
+  wrapper.
 
-[ ... ]
+Link: https://lore.kernel.org/linux-scsi/20261208034459.2086771-1-powenkao@google.com/
 
-> @@ -2537,10 +2537,30 @@ static u32 ufs_qcom_freq_to_gear_speed(struct ufs=
-_hba *hba, unsigned long freq)
->  {
->  	u32 gear =3D UFS_HS_DONT_CHANGE;
->  	unsigned long unipro_freq;
-> +	struct dev_pm_opp *opp;
-> =20
->  	if (!hba->use_pm_opp)
->  		return gear;
-> =20
-> +	opp =3D dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
-> +	if (IS_ERR_OR_NULL(opp)) {
-> +		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq=
-);
-> +		return gear;
-> +	}
-> +
-> +	/* Get HS gear speed from 'opp-level' */
-> +	gear =3D dev_pm_opp_get_level(opp);
-> +	dev_pm_opp_put(opp);
+ drivers/ufs/core/ufs-mcq.c | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-[Severity: High]
-Does repurposing opp-level to store UFS HS gear numbers clobber the
-device's PM domain performance state?
+diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
+index 005a70462473..0e304f15e593 100644
+--- a/drivers/ufs/core/ufs-mcq.c
++++ b/drivers/ufs/core/ufs-mcq.c
+@@ -314,24 +314,18 @@ static int ufshcd_mcq_get_tag(struct ufs_hba *hba, struct cq_entry *cqe)
+ 
+ static void ufshcd_mcq_compl_cqe(struct ufs_hba *hba, struct cq_entry *cqe)
+ {
+-	int tag = ufshcd_mcq_get_tag(hba, cqe);
++	u64 addr = le64_to_cpu(cqe->command_desc_base_addr);
+ 
+-	ufshcd_compl_one_cqe(hba, tag, cqe);
++	if (addr & CQE_UCD_BA)
++		ufshcd_compl_one_cqe(hba, ufshcd_mcq_get_tag(hba, cqe), cqe);
++	else
++		dev_err_ratelimited(hba->dev,
++				    "Abnormal CQ entry! command_desc_base_addr = %#llx\n",
++				    addr);
+ 	/* After processing the CQE, mark it as an empty (invalid) entry. */
+ 	cqe->command_desc_base_addr = 0;
+ }
+ 
+-static void ufshcd_mcq_process_cqe(struct ufs_hba *hba,
+-				   struct ufs_hw_queue *hwq)
+-{
+-	struct cq_entry *cqe = ufshcd_mcq_cur_cqe(hwq);
+-
+-	if (cqe->command_desc_base_addr)
+-		ufshcd_mcq_compl_cqe(hba, cqe);
+-	else
+-		dev_err(hba->dev, "Abnormal CQ entry!\n");
+-}
+-
+ /*
+  * This function is called from the UFS error handler with the UFS host
+  * controller disabled (HCE = 0). Reading host controller registers, e.g. the
+@@ -367,7 +361,7 @@ unsigned long ufshcd_mcq_poll_cqe_lock(struct ufs_hba *hba,
+ 	spin_lock_irqsave(&hwq->cq_lock, flags);
+ 	ufshcd_mcq_update_cq_tail_slot(hwq);
+ 	while (!ufshcd_mcq_is_cq_empty(hwq)) {
+-		ufshcd_mcq_process_cqe(hba, hwq);
++		ufshcd_mcq_compl_cqe(hba, ufshcd_mcq_cur_cqe(hwq));
+ 		ufshcd_mcq_inc_cq_head_slot(hwq);
+ 		completed_reqs++;
+ 	}
 
-During clock setup and devfreq scaling, ufshcd_opp_set_rate() calls
-dev_pm_opp_set_opp() -> _set_opp().  On scale-up, _set_opp() applies
-required-opps and then immediately calls _set_opp_level():
+base-commit: aa4c3f7f1c683cbe2da332774e439376d651faa0
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-drivers/opp/core.c:_set_opp() {
-    ...
-		ret =3D _set_required_opps(dev, opp_table, opp, true);
-		if (ret) {
-			dev_err(dev, "Failed to set required opps: %d\n", ret);
-			return ret;
-		}
-
-		ret =3D _set_opp_level(dev, opp);
-    ...
-}
-
-For single-domain Qualcomm UFS devices, __genpd_dev_pm_attach() binds
-required_devs[0] to hba->dev itself.  Once opp-level is populated,
-_set_opp_level() overwrites the required-opps performance state on
-hba->dev with the raw gear value (1..6).
-
-Because the UFS GDSC has no OPP table, dev_pm_opp_xlate_performance_state()
-passes that raw gear value unchanged to parent RPMHPD_CX.  There,
-rpmhpd_set_performance_state() maps it to the lowest enabled CX corner
-right before raising UFS clocks, risking undervolting and link errors.
-
-On scale-down, _set_opp_level() runs before _set_required_opps(), causing
-a transient drop to the lowest corner and two back-to-back RPMh votes per
-transition.  Using opp-level for HS gears also conflicts with the
-opp-level semantics in opp-v2-base.yaml without updating the UFS binding.
-
-> +
-> +	/*
-> +	 * If opp-level is not configured in DT or the specified gear exceeds
-> +	 * the max supported gear, fall back to the frequency-to-gear table.
-> +	 */
-> +	if (gear !=3D OPP_LEVEL_UNSET && gear <=3D hba->max_pwr_info.info.gear_=
-rx)
-> +		return gear;
-
-[Severity: Medium]
-Should a DT gear above hba->max_pwr_info.info.gear_rx be clamped instead
-of falling back to the legacy frequency table?
-
-When a lower-gear device is attached or ufs_qcom_limit_max_gear() caps the
-link, a valid DT gear falls through to the core_clk_unipro switch table.
-Unrecognized frequencies return UFS_HS_DONT_CHANGE and trigger legacy
-two-gear scaling in ufshcd_scale_gear(), while legacy ones ignore the DT.
-
-Also, because OPP_LEVEL_UNSET is U32_MAX and gear is not lower-bounded, a
-DT value of 0 returns UFS_HS_DONT_CHANGE directly.  Validating
-gear >=3D UFS_HS_G1 && gear <=3D UFS_HS_GEAR_MAX and returning
-min_t(u32, gear, hba->max_pwr_info.info.gear_rx) would handle both cases.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-b4-ufs-qco=
-m-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com?part=3D1
