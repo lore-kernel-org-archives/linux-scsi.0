@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811759;
-	b=Eh+I+NGJjpGq0WORn+5neuXFabKcONCLj9N1uTy3MLgW+2c1C4DhcAahjevrnvMvrjWW
-	 2nGHST1g1ppy3kSry9SPD7n1sPlGkP3tXRpGrbLmA9DtgmY7P4RvrjMZW3hhWJm1UWdZo
-	 jZWMkgIEJez+97a20pV6QjntEMBZZPBruT7BL4055TgmS5PCjonvrBCCgkvd5DpgrkBGb
-	 Wax6D/qXogYe0tV+ly/MA4N37ioH6lclIldSqN+iM1KlpWwf0RvUYB7DNtqE+upj4AhY9
-	 DZ+8Ip0S/6QiFJHZWx0QPBZGBX18kmMZ4Lt3lzmza4Fcff2lomxCzNu7NptWapyfBOQ==
+	t=1796816041;
+	b=0Y3uGUDOHX1fQ9S0bG1rGI7+LPuNEXm7GT7sIkeYtJiTEkGZ7kxkyDqcO+mwUZ6oYu12
+	 5MdBsgh2HDGnxWmTyYdqojif9GiEGPdY+XwOKeIsfqzq+NsyPJeG3iVtn7B9Ksq9g7s/f
+	 7GzYmLBeOCxzenOUjTeXLFY7r2UL29XYHTqIdSd5Zpvzb73zb5MC+mCaWIFNXd8J7QQAY
+	 PiDzJKVjw9Y0AtbmzCkm7amxFYrAjWIwNEInKoc3orqefUcE4KkUe0mPu2UVwwpJht82e
+	 yUbP8tC6zd06jrHPy7/DiY5PhVxyi6LNayiuxAzru/GvaKCbtI5bye+wWodrLM2bFtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811759;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fhWxJJPrqYy9J3PAWfIkrz0PFBQMog7RTAmrs9KC10k=;
-	b=oOOsbhi9dZrN9q+SHBxmeRNrjNECycFTEg76V/TPhUKwq8k0wARU5mftfz1nJad2Noro
-	 p9YpBgx/648UMFO8DS6WtT5JYikerRwRpdyREAF4Z8U1eMLg4NlW/GT6Xjh9BKkWXdDQR
-	 90MFQr6MT4ZAT0P8BFlApMbrOWC9tSvnhjCM/pH1hbn292lRHAHJc/2Nm3bvPaCMm5gIK
-	 HXFeXNjdkWu/IfKQ0WoTqKxYeE7/f/xEAnU4M6ztHsOpKKECDPQWId2YWE5vYqNhOb1au
-	 ape9nyDjQ742y31P4razH84d+ybCyE+sUy0O8n68ug/COTqe/YBCwQVD2zU9G9UQlvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816041;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=HAfEce5Br6zxMrOPEmC3A49vXnc9Rwlwn/j1MTSbvec=;
+	b=NQOzkbVHrKZcH2YvpInSbDNnKAv1QFFqb82XChzezKL1PZFs1kt+QlRGcucY4bRijftI
+	 k5BEqNWRqHNPkhQMVrnYDJCPc5D4zVKN1ReDEO2M/EesYZYDCRYmoPd0ebYQyj909ED5T
+	 5is4guh+2utnGaAtle6LXoBr1ZWzQnEeX+2o4nG198eLFYO8EN7dEXgrlJOaKsHkcJN36
+	 dvWeiBWy9tKfwG41bAsfRXb/OmT8ptacbDxlknM/3aik/1kJ0ya2nG9UQtA9G/b2wioT/
+	 oVUOl+AQ4UBEZuH4xD7vHmfhJx+r5G2pVDuBblGlzBVGWtVwUHkhBvmrwuRylplO8oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrZVIUAO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SLgFmSWi;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE28606A31D
-	for <linux-scsi@vger.kernel.org>; Wed,  9 Dec 2026 10:22:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4032D606A684;
+	Wed,  9 Dec 2026 11:33:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4032D606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrZVIUAO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAEB71F00936;
-	Wed,  9 Dec 2026 10:22:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811758;
-	bh=fhWxJJPrqYy9J3PAWfIkrz0PFBQMog7RTAmrs9KC10k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JrZVIUAO/RYhf0IQkeO/4IDvRh8UgLzX+r3UO9jRwTeUUuNexfC6rGRal/p+dHWbY
-	 O2qIyAyeyJxVMv6KgNGfSv2vkHyARAGiqrntJp8qYGM2orIhjg2osD10sbwaSGI/y6
-	 BcXPv3NjB4F9JK7ay+6/eYMKQ7Jf0MlHJjYNVwV4TWmZiiJ4jd5jgQgp1/9rXpa22i
-	 0SLfgWhECX67MCpRD6CCRzuUtUNLuhnqO/eTs7E0+4osWjSmJHeYdQ0oguCs+YPd4K
-	 Vi4n6symO6DsakfKkWlKxvm6V3/Zk9IaKZjz0LV199694zYlJlUtxQCl6UVpOlWrFe
-	 mO+YqrH8ATFUw==
-Message-ID: <sashiko-outbox-258500@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] scsi: qla4xxx: guard and synchronize fw_ddb_index
- during session teardown
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261209100347.2310096-1-zihengw03@163.com>
-References: <20261206075110.91357-1-zihengw03@163.com>
- <20261209100347.2310096-1-zihengw03@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SLgFmSWi
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=HAfEce5Br6zxMrOPEmC3A49vXnc9Rwlwn/j1MTSbvec=;
+	b=SLgFmSWigCi3ZY+m1EVUUO68Av7xirnjaIuiJl/YJ8+6yLjgTIl/5sbI6Y2zn6YdfJdQhwbOr
+	CqGsha2Znj5pmxe7gbIIDvG+uJv5WYzpb3o0bS+uQuykVS4TyBQAsmou50tgW8GGH7mDWzLh43m
+	znrJpailV0LrkYi6WZhfunw=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jktwY5GClz1cyQm;
+	Wed,  9 Dec 2026 19:32:13 +0800 (CST)
+Received: from kwepemr200010.china.huawei.com (unknown [7.202.195.78])
+	by mail.maildlp.com (Postfix) with ESMTPS id 3578540572;
+	Wed,  9 Dec 2026 19:33:48 +0800 (CST)
+Received: from huawei.com (10.50.85.155) by kwepemr200010.china.huawei.com
+ (7.202.195.78) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 9 Dec
+ 2026 19:33:47 +0800
+From: Guo Shuai <guoshuai64@huawei.com>
+To: <mkp@kernel.org>, <hare@suse.de>, <michael.christie@oracle.com>
+CC: <linux-scsi@vger.kernel.org>, <target-devel@vger.kernel.org>,
+	<chengzhihao1@huawei.com>, <yangerkun@huawei.com>, <yi.zhang@huawei.com>
+Subject: [PATCH] scsi: target: Free per-CPU stats in the dynamic->explicit conversion path
+Date: Wed, 9 Dec 2026 19:23:34 +0800
+Message-ID: <20261209112334.526791-1-guoshuai64@huawei.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,143 +68,89 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:22:38 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemr200010.china.huawei.com (7.202.195.78)
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] scsi: qla4xxx: premature qla4xxx_free_ddb() races with logout
-  AEN
-- [Medium] scsi: qla4xxx: flush_work(&ha->dpc_work) can run before
-  INIT_WORK()
-- [Medium] scsi: qla4xxx: unconditional flush_work(&ha->dpc_work) stalls
-  rx_queue_mutex
---
+Commit 9cf2317b795d ("scsi: target: Move I/O path stats to per CPU") moved
+the I/O path statistics out of struct se_dev_entry into a separately
+allocated per-CPU block, and introduced the target_free_dev_entry() RCU
+callback to release both the per-CPU stats and the entry itself. The
+regular teardown path, core_disable_device_list_for_node(), was converted
+to use this callback.
 
-commit c21c4d5ed2a8de5b0eacbd0bf2b96ed527804d3c
-Author: Ziheng Wei <zihengw03@163.com>
+However the dynamic -> explicit conversion branch inside
+core_enable_device_list_for_node() still frees the old entry with
+kfree_rcu(orig, rcu_head), which only releases the struct se_dev_entry
+itself:
 
-scsi: qla4xxx: guard and synchronize fw_ddb_index during session teardown
+        target_fabric_mappedlun_link()
+          core_enable_device_list_for_node()   /* conversion branch */
+            ...
+            kfree_rcu(orig, rcu_head);
 
-This commit guards fw_ddb_index against INVALID_ENTRY during session
-teardown, synchronizes flash DDB login with teardown via
-DF_DISABLE_RELOGIN, ha->hardware_lock, and flush_work(&ha->dpc_work),
-and removes a post-teardown clear_bit() write in
-qla4xxx_sysfs_ddb_logout_sid().
+The replaced entry is always created by the same function (during
+demo-mode login via core_tpg_add_node_to_devs()), which allocates
+orig->stats with alloc_percpu(). Every conversion therefore leaks one
+per-CPU stats block, and the leak accumulates with repeated
+admin-driven conversions.
 
-> diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
-> index c9d9fc7c81fb9..5fe63784370ed 100644
-> --- a/drivers/scsi/qla4xxx/ql4_os.c
-> +++ b/drivers/scsi/qla4xxx/ql4_os.c
+Free the replaced entry the same way the disable path does, through
+target_free_dev_entry(), so that the per-CPU stats block is freed before
+the entry itself. Move the callback above its first caller at the same
+time.
 
-[ ... ]
+Fixes: 9cf2317b795d ("scsi: target: Move I/O path stats to per CPU")
+Signed-off-by: Guo Shuai <guoshuai64@huawei.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/target/target_core_device.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-> @@ -3153,6 +3154,15 @@ static void qla4xxx_session_destroy(struct iscsi_c=
-ls_session *cls_sess)
->  	DEBUG2(ql4_printk(KERN_INFO, ha, "%s: host: %ld\n", __func__,
->  			  ha->host_no));
-> =20
-> +	set_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags);
-> +	flush_work(&ha->dpc_work);
+diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
+index c5d5d6a91fee..bfad623f4ce3 100644
+--- a/drivers/target/target_core_device.c
++++ b/drivers/target/target_core_device.c
+@@ -313,6 +313,14 @@ target_luns_data_has_changed(struct se_node_acl *nacl, struct se_dev_entry *new,
+ 	rcu_read_unlock();
+ }
+ 
++static void target_free_dev_entry(struct rcu_head *head)
++{
++	struct se_dev_entry *deve = container_of(head, struct se_dev_entry,
++						 rcu_head);
++	free_percpu(deve->stats);
++	kfree(deve);
++}
++
+ int core_enable_device_list_for_node(
+ 	struct se_lun *lun,
+ 	struct se_lun_acl *lun_acl,
+@@ -399,7 +407,7 @@ int core_enable_device_list_for_node(
+ 		wait_for_completion(&orig->pr_comp);
+ 
+ 		target_luns_data_has_changed(nacl, new, true);
+-		kfree_rcu(orig, rcu_head);
++		call_rcu(&orig->rcu_head, target_free_dev_entry);
+ 		return 0;
+ 	}
+ 
+@@ -421,14 +429,6 @@ int core_enable_device_list_for_node(
+ 	return ret;
+ }
+ 
+-static void target_free_dev_entry(struct rcu_head *head)
+-{
+-	struct se_dev_entry *deve = container_of(head, struct se_dev_entry,
+-						 rcu_head);
+-	free_percpu(deve->stats);
+-	kfree(deve);
+-}
+-
+ void core_disable_device_list_for_node(
+ 	struct se_lun *lun,
+ 	struct se_dev_entry *orig,
+-- 
+2.52.0
 
-[Severity: Medium]
-Can flush_work(&ha->dpc_work) run before ha->dpc_work is initialized?
-
-qla4xxx_probe_adapter() publishes the host with scsi_add_host() before
-calling INIT_WORK(&ha->dpc_work, qla4xxx_do_dpc), and skips INIT_WORK()
-entirely if alloc_ordered_workqueue() fails.  Since qla4xxx_session_create()
-does not check AF_INIT_DONE or ha->dpc_thread, userspace can create and
-destroy a session during probe while ha->dpc_work is still zeroed, hitting
-WARN_ON(!work->func) in __flush_work().
-
-qla4xxx_sysfs_ddb_logout_sid() has the same unconditional flush.
-Initializing ha->dpc_work before scsi_add_host() would avoid flushing an
-uninitialized work_struct.
-
-[Severity: Medium]
-Won't flushing ha->dpc_work here stall the global rx_queue_mutex across
-unrelated adapter-wide DPC work?
-
-iscsi_if_rx() holds the global rx_queue_mutex while calling
-transport->destroy_session() and transport->logout_flashnode_sid().
-qla4xxx_do_dpc() runs long blocking operations on the ordered
-ha->dpc_thread workqueue (such as qla4xxx_recover_adapter() or
-qla4xxx_build_ddb_list()), so waiting on it blocks iSCSI netlink
-management across all iSCSI transports for every session torn down.
-
-In qla4xxx_session_destroy(), non-FLASH_DDB sessions never run
-qla4xxx_login_flash_ddb(), so gating the flush on
-ddb_entry->ddb_type =3D=3D FLASH_DDB would at least avoid the stall during
-open-iSCSI session teardown.
-
-[ ... ]
-
-> @@ -7708,7 +7741,16 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct isc=
-si_cls_session *cls_sess)
->  	} while ((time_after(wtime, jiffies)));
-> =20
->  ddb_logout_clr_sess:
-> -	qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
-> +	spin_lock_irqsave(&ha->hardware_lock, flags);
-> +	fw_ddb_index =3D ddb_entry->fw_ddb_index;
-> +	if (fw_ddb_index < MAX_DDB_ENTRIES) {
-> +		qla4xxx_free_ddb(ha, ddb_entry);
-> +		ddb_entry->fw_ddb_index =3D INVALID_ENTRY;
-> +	}
-> +	spin_unlock_irqrestore(&ha->hardware_lock, flags);
-> +
-> +	if (fw_ddb_index < MAX_DDB_ENTRIES)
-> +		qla4xxx_clear_ddb_entry(ha, fw_ddb_index);
->  	/*
->  	 * we have decremented the reference count of the driver
->  	 * when we setup the session to have the driver unload
-> @@ -7718,14 +7760,10 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct is=
-csi_cls_session *cls_sess)
->  	try_module_get(qla4xxx_iscsi_transport.owner);
->  	iscsi_destroy_endpoint(ddb_entry->conn->ep);
-> =20
-> -	spin_lock_irqsave(&ha->hardware_lock, flags);
-> -	qla4xxx_free_ddb(ha, ddb_entry);
-> -	clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
-> -	spin_unlock_irqrestore(&ha->hardware_lock, flags);
-> +	if (fw_ddb_index < MAX_DDB_ENTRIES)
-> +		clear_bit(fw_ddb_index, ha->ddb_idx_map);
-> =20
->  	iscsi_session_teardown(ddb_entry->sess);
-
-[Severity: Medium]
-Can moving qla4xxx_free_ddb() ahead of qla4xxx_clear_ddb_entry() and
-clear_bit(fw_ddb_index, ha->ddb_idx_map) clobber a newly allocated
-session's DDB index?
-
-qla4xxx_session_logout_ddb() runs after flush_work(&ha->dpc_work) and
-causes firmware to queue a DDB_DS_NO_CONNECTION_ACTIVE AEN for
-ha->dpc_work.  Once qla4xxx_free_ddb() removes ddb_entry from
-ha->fw_ddb_index_map[], qla4xxx_process_ddb_changed() sees a NULL lookup
-and clears ha->ddb_idx_map[fw_ddb_index] early:
-
-CPU0 (logout_sid)                      CPU1 (qla4xxx_do_dpc)
-qla4xxx_free_ddb()
-  fw_ddb_index_map[idx] =3D INVALID
-qla4xxx_clear_ddb_entry(ha, idx)
-                                       qla4xxx_process_ddb_changed()
-                                         lookup(idx) =3D=3D NULL
-                                         clear_bit(idx, ddb_idx_map)
-                                       qla4xxx_dpc_relogin()
-                                         qla4xxx_get_ddb_index() -> idx
-                                         fw_ddb_index_map[idx] =3D new_ddb
-iscsi_destroy_endpoint()
-clear_bit(idx, ddb_idx_map)  <-- clears new session's bit
-
-Once clear_bit() wipes the new session's ownership bit, a subsequent login
-can allocate the same fw_ddb_index and corrupt ha->fw_ddb_index_map[] and
-the firmware DDB entry.  If the AEN and reallocation happen before
-qla4xxx_clear_ddb_entry(), teardown also clears the new session's firmware
-slot.
-
-Reordering qla4xxx_free_ddb() ahead of qla4xxx_clear_ddb_entry() and the
-conditional clear_bit() in qla4xxx_session_destroy() opens the same
-premature AEN-clear window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209100347.2310=
-096-1-zihengw03@163.com?part=3D1
