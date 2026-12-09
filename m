@@ -1,121 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844721;
-	b=0vOLdBvTuENMrcFJxkU3th3u1W497D47QktS/yYj60FrMBv/aC/BWpjADBof2Vs/Bh8S
-	 Pt/OeRB5LOme8iaMm604O1OZ6xztvqs3XbTT2O1uwLQk3jJy7v8kZxNT97IABiXUscMFm
-	 srHE2TgSiD1uJ6/VTck/3Pwi3up6fwUlrr8FHN4NI48uUrfBZh0nrH2xlMmFfYpdqi11/
-	 MCS5PgsMTMZetbJi9RFCgFNB52vLM0gbDfqTI8r/LGX/wMwcKwDEEKGs1pN3O15D4+NJP
-	 tf3lWRTdaKhsOAMZHoOqyeeK+W4KvvLfxxbi3wONh/Rt0U7ytcYuGrO1cJ2/RPRvjbw==
+	t=1796849927;
+	b=Bt9wt5kqW0yEF8KsrtfmdgLjuOd4Fxy/0OCoZKJpS1c//YdKDM8DWEMVR3pHst0lPEyt
+	 p/ErXq3h9O3Iq+ZGWLdefBGCJ2pS4bA99G2BV4h9eAXiZkpyqTzek7psbayyzGQ+DCxMt
+	 euGX+sTTLIl1h88alqmMwarj6VBw/y0USq+9BBvr4YrDNS7p6otvb7TBOBy4kINFZmS9v
+	 D/2ucAQxPJZeUeDs+z0UcwxzXy1v+ARXmGC7mAz7kytTkwHD1oMKYlK6yaf1iQ9eocxcq
+	 bw53XuuugMWPb3yn85+iGfOJlEhcrA1MVGfqjOhgvM8aLoT3U8RZRs78EuujsykoWOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844721;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version;
-	bh=UlfWD5qY1/UA5MEENQvoPifrqNjNBdDi7wBz0H2cRRA=;
-	b=3HG95WMsqkv5GHgX78ClEDmZCSoJjUxpdtyJZA0U7lQHjrm0wInKgB4uM9MgUxTmDfGZ
-	 2NW/YIDCb17Gx2QJanI1aknU0O9t+4YCEjADNgV/m6v+MnMEVdO5HP3h+Ka6v7mChK2j/
-	 FgcE6LNVwDqs4KgXwKiF1sOSBqhn5IIu2Z7LFiuQPtUzPHVFqfN7Z0NWO+GREU4SwdLHn
-	 NQjB7At7mTHdssG009HycYuHmfskOMc7ZWZoR3+JzGwOmkotmc6Gad7HyJEdg8Ft7jdFB
-	 6cMZYlPIvdmX2TP1W6sl0ia9iM7AvOw06r6qx1hlDNpiTmUq/Oz1PzLCrpatKT4JNeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849927;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
+	 X-Mailer;
+	bh=pAp4vZWu0xrDEheUBnhxWtr3yJDfePix9dhjNrC2kv0=;
+	b=5iDob95b2uDGayFX3zDR7ji7QsQ0Fi7yXpC61Wz7DRHxoiQ/i9NcwiIICKn+tSm2vtQY
+	 NK2O/GCG8mKK58Oiayr4nQkOhDRP+4eLqkv8MCN7SOmMzGcNbsdtsx9VRpnP7Y+KG+Bxx
+	 wa63QonqWoPn5gxrIDoZBwlSLuIIEx+VHBpr0iJoxYO5GavKSb4Zu6hGFI2XtuAPOBLZP
+	 d+p5rl4Zg4B2og/9xOONL6oDGGrb4nD3r+LbLmQQJIUcARmnA/t53oNzjlJSnsJA6in0z
+	 BJnlZO0tRrNsUrjGQiSpkEaLe2665Bx6pwM0tagkOsoDDejT4QaH1lNJR/sCky9vfJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GDoumcuV;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EQj7J9W2;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=hunter.camera;
+	spf=pass smtp.mailfrom=hunter.camera;
+	dkim=pass header.d=hunter.camera header.i=@hunter.camera header.a=rsa-sha256 header.s=key1 header.b=dr3iFbQp;
+	arc=none smtp.remote-ip=91.218.175.38
+Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA0F606A31A
-	for <linux-scsi@vger.kernel.org>; Wed,  9 Dec 2026 19:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA0F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B642606A31A
+	for <linux-scsi@vger.kernel.org>; Wed,  9 Dec 2026 20:58:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B642606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hunter.camera
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hunter.camera
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GDoumcuV;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EQj7J9W2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796844720;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UlfWD5qY1/UA5MEENQvoPifrqNjNBdDi7wBz0H2cRRA=;
-	b=GDoumcuVJ3w/mQhFW/v76rGHkSa+ze9qcrYATQk54RHkyy9sMePr8ipZUmwfoCn1O+IEwP
-	s+Sp4J/9XmTo6fIpcF6gY4C8rZKG2goP5Z1HAr8PfPnA/RDFpix4cAJAebBl/yWz96tEqV
-	TtXRDiLLfHEnHqkUiiFLsxL3CBb6V9s=
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-42-DeenGhVGPXup8TbthgH_EQ-1; Wed, 9 Dec 2026 19:31:57 +0000
-X-MC-Unique: DeenGhVGPXup8TbthgH_EQ-1
-X-Mimecast-MFC-AGG-ID: DeenGhVGPXup8TbthgH_EQ_1796844717
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f32050e72so321260585a.1
-        for <linux-scsi@vger.kernel.org>; Wed, 09 Dec 2026 11:31:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796844717; x=1797449517; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=UlfWD5qY1/UA5MEENQvoPifrqNjNBdDi7wBz0H2cRRA=;
-        b=EQj7J9W2D58zdJLOszpF9iRfwnNuC+4JK5RUh6X8dNaEfjwMWIYJMpoBZ4zvo0FjbP
-         wnLNvWrSIaTKRsy9pVUKFKJ358mau3oFhmiuoVwNMB0K2s/vEUGTCUiMUNtgYCEB0dFy
-         kDGaAAQq+mfKKVghAt86AnRSi3tT+g+LhRYpOTv+dR84iRSyQvVtdRl2fyXbg/QjHfl2
-         6uFwCjY3pSBfRcjyQlQdkwso2jmyLxUtOH2C8OamFt5XG9m2lr1ZZ7lDNxn0swOwHiMl
-         EzcEBR2lkTsypJlwcawpFGL0J7NL6DJIWvP+Zea5DOCtalqdRhw0LZkPdo/9b+nYurvV
-         XfVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796844717; x=1797449517;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UlfWD5qY1/UA5MEENQvoPifrqNjNBdDi7wBz0H2cRRA=;
-        b=RWOwDHE/tCgMEhgTeu1U1zrpaZfM46Ub0SLI6Y+A9w9TsNAKA8/1X6ufnDDtsvBlij
-         5RaBHhAUa17iA6FDIo8VBrMZhtTxzcjxzcdBY558z2K7iE/9MD/UdsUF+DLH/0lhQ3hu
-         Y1EO2gjbsDVhKyZP9HVtmm8C5fAbzEoRokCkjb5IW0Wfsa0/zAqL/nuHkzw6YtEbhz/A
-         iJteiiThQLtC+XhR3Ck4aQaSmGDXRbsov5xUAdcKS9KBhxKQZ8kBC5dA8rpzkg3wLSh7
-         NyazLn8qo3LV2k0rz4KjZH+1v0lpJucYYJBWVhgSvIePLviYKUcfi/XS6w6B5AWeqArr
-         YWhQ==
-X-Forwarded-Encrypted: i=1; AL+hErEc8bREDt/EFPLq+K+2ycX0C3mjD/sGKF+altoZIvV9GzevjZcK4GYksEmf9EFAKxW66itARAuD1W16@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7QcNlbGwWAnuIKYndK1Thb7+newf2gjiG38f35x/HAcMRyUwz
-	a5Myu+sbmR+mjWmKZirP69YAqUKYQPmullEMti7H7WUeRL8FG4Y4Dkpl28EZ0+xHBEcuQwXMbsS
-	/XzvjBVe67lkH2Qz2u04tzaRKL/b/lnnYgTtwJ2lv2BHkeOJpE/8+s5/kpPaaZTOqLsz6GXM=
-X-Gm-Gg: AZFdTZcw+B/W2Y4PJ5N1oC5dSQ/Ey8GiIMiw03/tm9K2KR3iMjqXNjKS7uykI0dAG5b
-	+FvG/zgdwi50tCGPBrwO2+Tf6uMwimuSBGG+StHno4erRnF/MVkQp/Yc7/RQO/HZ471ewvbIv5W
-	xQPbyWNsfUKw8evwDHKmyt/AN1x62lWdl0m11OCJRo9lVmfF47qLgIbRvzJ1gw3+SSKHdgJZUSd
-	FZIn5CnoUxx8fVa0THtX9DPHCBrXdxTg0nVvSiAarFlBY1HL3qEVnXm+yVUeJhkZO/HVIOQ21CM
-	41+JX63mbe8zkYjoFVqFi4MBkuqPgH6Bt0vBxAW1ShTkcM+caRUi6B/1mWzNXC6W42vQgXKxpHi
-	S9tTRxemH/YpUIgkCiOghccaabvV9PTsCiOppEa7x/dx6RKM9xkdAV8u1lkDg6McH124WpQCTzu
-	CIBDSOVeirq+TQj2RdylQLrsEJNl1HYUvfYbthL3Ljg0zKcUUDJ3bVnbb5OEstAfiFPxjqB38=
-X-Received: by 2002:a05:620a:1b94:b0:94a:b576:ee1e with SMTP id af79cd13be357-94ac2e80dc8mr691904585a.67.1796844716905;
-        Wed, 09 Dec 2026 11:31:56 -0800 (PST)
-X-Received: by 2002:a05:620a:1b94:b0:94a:b576:ee1e with SMTP id af79cd13be357-94ac2e80dc8mr691896585a.67.1796844716219;
-        Wed, 09 Dec 2026 11:31:56 -0800 (PST)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac441f01bsm252102085a.16.2026.12.09.11.31.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:31:55 -0800 (PST)
-Message-ID: <8320d1b66f20fbeefda908fe0367e2c168925e4a.camel@redhat.com>
-Subject: Re: [PATCH] scsi: core: Fix cdl_enable sysfs write reporting
- success on failure
-From: Laurence Oberman <loberman@redhat.com>
-To: Nick Spooner <nicholas.spooner@seagate.com>, "Martin K . Petersen"
-	 <mkp@kernel.org>, "James E . J . Bottomley"
-	 <James.Bottomley@HansenPartnership.com>, linux-scsi@vger.kernel.org
-Cc: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
- Hannes Reinecke
-	 <hare@suse.de>, linux-ide@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:31:54 -0500
-In-Reply-To: <20261209181739.10532-1-nicholas.spooner@seagate.com>
-References: <20261209181739.10532-1-nicholas.spooner@seagate.com>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (1024-bit key, unprotected) header.d=hunter.camera header.i=@hunter.camera header.a=rsa-sha256 header.s=key1 header.b=dr3iFbQp
+X-Envelope-To: linux-scsi@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0jQh6SuGhS+mp2pBoUl6+lQi2r0kvZ8HWOza02wGxh4=;
+ c=simple/simple; d=hunter.camera;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796849922; v=1; x=1797454722;
+ b=dr3iFbQpfRQdC32s6/Uhu815Y5eQcBiUVUpsqeEB3KeY/RO0Zv7nrBMGEI2JtiwPGS9u1yed
+ fIDh3DzbW+zOviCJbp1bZMR/IZc7sqikbzAQrOjTJxVCkJ35ChL1Nu45h3XRS16eoR4oMRYWBy5
+ Vdy8/xaefXBbxc7haeys9uoA=
+X-Envelope-To: linux-scsi@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 21d34525a7778ed5;
+	Wed, 09 Dec 2026 20:58:42 +0000
+X-Mizu-Trace-ID: 21d34525a7778ed5
+X-Migadu-Flow: FLOW_OUT
+From: Andrew Hunter <andrew@hunter.camera>
+Content-Type: text/plain;
+	charset=us-ascii
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -124,78 +59,244 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: UAS: ATECH 11b0:a019 (ProGrade PG05 CFexpress reader) needs
+ IGNORE_UAS
+Message-Id: <16314B2B-05A0-456B-85E0-AD906C75DB5E@hunter.camera>
+Date: Wed, 9 Dec 2026 15:58:30 -0500
+Cc: linux-usb@vger.kernel.org,
+ linux-scsi@vger.kernel.org
+To: Oliver Neukum <oneukum@suse.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Wed, 2026-12-09 at 11:17 -0700, Nick Spooner wrote:
-> When the MODE SELECT command issued by scsi_cdl_enable() fails with a
-> SCSI
-> error, scsi_mode_select() still returns a positive SCSI result value
-> and
-> scsi_cdl_enable() passes it back to the caller unchanged. The
-> positive SCSI
-> result ends up being reported to user space as the number of bytes
-> written
-> since sdev_store_cdl_enable() returns any non-zero value it gets from
-> scsi_cdl_enable(). Therefore, the write appears to succeed even
-> though the
-> CDL state of the device was not changed.
->=20
-> For example, attempting to enable CDL on an ATA drive while NCQ
-> priority is
-> enabled gives a zero shell exit status and no error message:
->=20
-> =C2=A0 # echo 1 > /sys/block/sda/device/ncq_prio_enable
-> =C2=A0 # echo 1 > /sys/block/sda/device/cdl_enable
-> =C2=A0 # echo $?
-> =C2=A0 0
-> =C2=A0 # cat /sys/block/sda/device/cdl_enable
-> =C2=A0 0
->=20
-> The failure is only visible in dmesg:
->=20
-> =C2=A0 ata2.00: NCQ priority must be disabled to enable CDL
-> =C2=A0 sd 1:0:0:0: [1:0:0:0] Sense Key : Illegal Request [current]
-> =C2=A0 sd 1:0:0:0: [1:0:0:0] Add. Sense: Invalid field in parameter list
->=20
-> Fix this by converting a positive return value of scsi_mode_select()
-> into
-> -EINVAL in scsi_cdl_enable(). Negative error codes are still returned
-> unchanged. The only other caller, scsi_cdl_check(), ignores the
-> return
-> value and is not affected. With this change, the example now fails
-> with
-> "write error: Invalid argument" and a non-zero exit status.
->=20
-> Fixes: 1b22cfb14142 ("scsi: core: Allow enabling and disabling
-> command duration limits")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nick Spooner <nicholas.spooner@seagate.com>
-> ---
-> =C2=A0drivers/scsi/scsi.c | 2 +-
-> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/scsi/scsi.c b/drivers/scsi/scsi.c
-> index 05232ab6366f..69a182c8bf42 100644
-> --- a/drivers/scsi/scsi.c
-> +++ b/drivers/scsi/scsi.c
-> @@ -780,7 +780,7 @@ int scsi_cdl_enable(struct scsi_device *sdev,
-> bool enable)
-> =C2=A0			if (ret > 0 && scsi_sense_valid(&sshdr))
-> =C2=A0				scsi_print_sense_hdr(sdev,
-> =C2=A0					dev_name(&sdev-
-> >sdev_gendev), &sshdr);
-> -			return ret;
-> +			return ret > 0 ? -EINVAL : ret;
-> =C2=A0		}
-> =C2=A0	}
-> =C2=A0
->=20
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+Hi Oliver,
 
+The ProGrade PG05 CFexpress Type B reader (ATECH, 11b0:a019) hangs
+repeatedly in UAS mode during sustained reads. Roughly every 35-40
+seconds a single 512 KiB READ(10) never completes, hits the 30 s SCSI
+timeout, and is recovered by a device reset. Transfers stall for ~30 s
+each time.
 
-Looks good. scsi_cdl_enable() should only return 0 or -errno, and the
-positive SCSI result was leaking out of the sysfs store as a byte
-count. -EINVAL is consistent with the existing MODE SENSE failure path
-in the same function.
+For disclosure, debugging and preparing this report was assisted by =
+Claude Opus 5.5.=20
 
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Kernel: Linux davincibox 7.3.8-1.el9.elrepo.x86_64 #1 SMP =
+PREEMPT_DYNAMIC Sun Dec 6 02:01:35 EST 2026 x86_64 x86_64 x86_64 =
+GNU/Linux
+Host controller:  01:00.0 USB controller [0c03]: Advanced Micro Devices, =
+Inc. [AMD] X399 Series Chipset USB 3.1 xHCI Controller [1022:43ba] (rev =
+02)]
+Link: SuperSpeed Plus Gen 2x1 (10 Gbps), rear port, no hub
+
+Tested:
+- Reproduces with a Thunderbolt 4 cable and with a plain USB-C 10 Gbps
+cable
+- Reproduces with dd if=3D/dev/sdq of=3D/dev/null bs=3D4M =
+status=3Dprogress
+- Lowering max_sectors_kb to 128 or 64 did not help
+- usb-storage.quirks=3D11b0:a019:u (IGNORE_UAS) fixes it:
+no aborts or resets, steady 300-500 MB/s.
+
+dmesg (UAS mode, USB-C cable):
+
+[ 7755.892577] usb 2-2: new SuperSpeed Plus Gen 2x1 USB device number 10 =
+using xhci_hcd
+[ 7755.907622] usb 2-2: New USB device found, idVendor=3D11b0, =
+idProduct=3Da019, bcdDevice=3D 1.00
+[ 7755.913596] usb 2-2: New USB device strings: Mfr=3D2, Product=3D3, =
+SerialNumber=3D1
+[ 7755.913602] usb 2-2: Product: CFexpress PG05
+[ 7755.913605] usb 2-2: Manufacturer: ProGrade
+[ 7755.933218] scsi host11: uas
+[ 7756.788536] scsi 11:0:0:0: Direct-Access ProGrade CFexpress PG05 0 =
+PQ: 0 ANSI: 6
+[ 7756.790971] sd 11:0:0:0: [sdq] 1000215216 512-byte logical blocks: =
+(512 GB/477 GiB)
+[ 7756.791210] sd 11:0:0:0: [sdq] Write cache: enabled, read cache: =
+enabled, doesn't support DPO or FUA
+[ 7756.815397] sd 11:0:0:0: [sdq] Optimal transfer size 33553920 bytes
+[ 7799.682212] sd 11:0:0:0: [sdq] tag#16 uas_eh_abort_handler 0 uas-tag =
+17 inflight: CMD IN
+[ 7799.682223] sd 11:0:0:0: [sdq] tag#16 CDB: Read(10) 28 00 00 16 7e 28 =
+00 04 00 00
+[ 7799.694250] scsi host11: uas_eh_host_reset_handler start
+[ 7799.813455] usb 2-2: reset SuperSpeed Plus Gen 2x1 USB device number =
+10 using xhci_hcd
+[ 7799.846667] scsi host11: uas_eh_host_reset_handler success
+[ 7838.908732] sd 11:0:0:0: [sdq] tag#18 uas_eh_abort_handler 0 uas-tag =
+11 inflight: CMD IN
+[ 7838.908742] sd 11:0:0:0: [sdq] tag#18 CDB: Read(10) 28 00 00 ab 83 c8 =
+00 04 00 00
+[ 7838.919701] scsi host11: uas_eh_host_reset_handler start
+[ 7839.038978] usb 2-2: reset SuperSpeed Plus Gen 2x1 USB device number =
+10 using xhci_hcd
+[ 7839.073143] scsi host11: uas_eh_host_reset_handler success
+
+lsusb -v -d 11b0:a019:
+
+Bus 002 Device 010: ID 11b0:a019 ATECH FLASH TECHNOLOGY CFexpress PG05
+Negotiated speed: SuperSpeed+ (10Gbps)
+Device Descriptor:
+  bLength                18
+  bDescriptorType         1
+  bcdUSB               3.20
+  bDeviceClass            0 [unknown]
+  bDeviceSubClass         0 [unknown]
+  bDeviceProtocol         0
+  bMaxPacketSize0         9
+  idVendor           0x11b0 ATECH FLASH TECHNOLOGY
+  idProduct          0xa019 CFexpress PG05
+  bcdDevice            1.00
+  iManufacturer           2 ProGrade
+  iProduct                3 CFexpress PG05
+  iSerial                 1 [redacted]
+  bNumConfigurations      1
+  Configuration Descriptor:
+    bLength                 9
+    bDescriptorType         2
+    wTotalLength       0x0079
+    bNumInterfaces          1
+    bConfigurationValue     1
+    iConfiguration          0
+    bmAttributes         0xc0
+      Self Powered
+    MaxPower                0mA
+    Interface Descriptor:
+      bLength                 9
+      bDescriptorType         4
+      bInterfaceNumber        0
+      bAlternateSetting       0
+      bNumEndpoints           2
+      bInterfaceClass         8 Mass Storage
+      bInterfaceSubClass      6 SCSI
+      bInterfaceProtocol     80 Bulk-Only
+      iInterface              0
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x81  EP 1 IN
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0400  1x 1024 bytes
+        bInterval               0
+        bMaxBurst              15
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x02  EP 2 OUT
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0400  1x 1024 bytes
+        bInterval               0
+        bMaxBurst              15
+    Interface Descriptor:
+      bLength                 9
+      bDescriptorType         4
+      bInterfaceNumber        0
+      bAlternateSetting       1
+      bNumEndpoints           4
+      bInterfaceClass         8 Mass Storage
+      bInterfaceSubClass      6 SCSI
+      bInterfaceProtocol     98
+      iInterface              0
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x81  EP 1 IN
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0400  1x 1024 bytes
+        bInterval               0
+        bMaxBurst              15
+        MaxStreams             32
+        Data-in pipe (0x03)
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x02  EP 2 OUT
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0400  1x 1024 bytes
+        bInterval               0
+        bMaxBurst              15
+        MaxStreams             32
+        Data-out pipe (0x04)
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x83  EP 3 IN
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0400  1x 1024 bytes
+        bInterval               0
+        bMaxBurst              15
+        MaxStreams             32
+        Status pipe (0x02)
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x04  EP 4 OUT
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0400  1x 1024 bytes
+        bInterval               0
+        bMaxBurst               0
+        Command pipe (0x01)
+Binary Object Store Descriptor:
+  bLength                 5
+  bDescriptorType        15
+  wTotalLength       0x002a
+  bNumDeviceCaps          3
+  USB 2.0 Extension Device Capability:
+    bLength                 7
+    bDescriptorType        16
+    bDevCapabilityType      2
+    bmAttributes   0x0000f41e
+      BESL Link Power Management (LPM) Supported
+    BESL value     1024 us
+    Deep BESL value    61440 us
+  SuperSpeed USB Device Capability:
+    bLength                10
+    bDescriptorType        16
+    bDevCapabilityType      3
+    bmAttributes         0x00
+    wSpeedsSupported   0x000e
+      Device can operate at Full Speed (12Mbps)
+      Device can operate at High Speed (480Mbps)
+      Device can operate at SuperSpeed (5Gbps)
+    bFunctionalitySupport   1
+      Lowest fully-functional device speed is Full Speed (12Mbps)
+    bU1DevExitLat          10 micro seconds
+    bU2DevExitLat        2047 micro seconds
+  SuperSpeedPlus USB Device Capability:
+    bLength                20
+    bDescriptorType        16
+    bDevCapabilityType     10
+    bmAttributes         0x00000001
+      Sublink Speed Attribute count 2
+      Sublink Speed ID count 1
+    wFunctionalitySupport   0x1100
+      Min functional Speed Attribute ID: 0
+      Min functional RX lanes: 1
+      Min functional TX lanes: 1
+    bmSublinkSpeedAttr[0]   0x000a4030
+      Speed Attribute ID: 0 10Gb/s Symmetric RX SuperSpeedPlus
+    bmSublinkSpeedAttr[1]   0x000a40b0
+      Speed Attribute ID: 0 10Gb/s Symmetric TX SuperSpeedPlus
+Device Status:     0x0001
+  Self Powered
+
+Thanks,
+Andrew Hunter=
