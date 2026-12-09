@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796778668;
-	b=t43HKpjIAnHc1yWW5+AsGk3c1lbeZXSB6Sk51YbNByzyczHu5Y5iXaI+Kr7/gdRHw/+W
-	 ESnjSgi77KXp2u4todm8A/A+AOIHc8Oqb4mBNcGDXande/eFE7RdlVy7sQM7AqrLG92YT
-	 1F2fwQVqySsHHSvQmCmpODiUkYLDSs32jmC/8++3bFwlGDFOUhiORbsyXYJmxnEjKnaJH
-	 MRgRs11Ziqv8AUH+DVKrBAfWrfY6sV3gsnon6s/35W4I7xhgIqTUP8rbF2ZEqhj2FZF5S
-	 eRe8LdwSuWaTgJKFGbmmEizg75nR3Y+0RwdzrAF8IjkBqARV4CZQMTQSJY1uJHXf8Og==
+	b=HzbuaajzkQcEi+Z5wbOG591ygb2Vzze0CoUpRupKbyb9Aq/o+0uxgZV32Xu39Aq52/eC
+	 j/pARBs2gHVnzUqYXQvafM8j2uNQLVE88eA2ClUpD24y68x5Uj3uNXf4m7+wAYoMkWK6M
+	 yTfxasfL3QIOwX7nQrgPj+U29fNaZxzA48UX9u972Lsr8dawKBPN8WaVkPWEj0gbXMfln
+	 fMJiAHTSRtANuxTo/YpW0NnhAPIEArjUkilHRySvlZz7+nFbiIirQPm/2nunQcNhX7VaQ
+	 +VAy0nD6XRbtaQK/nvCWZ6YJ2wTaR7+XA9O2rkt9ONY525cTrN85zZ6eo7qDwdoJbqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796778668;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7nODbpw4xLNqkNb/ZmUDZ45Y08IUjMrABc0KMM8icA4=;
-	b=h0J7rJWsmzoM4kNedlMBHXljJADmFNpvsQS1LJujp1/i8C/UgAKgaonkS+v8jzDuzd3G
-	 8iamvVlukp24vcVHoENXEROlxsBPv8gEZmEUT517BJbxmqrz974PmmGm10sjsiSpy1gOE
-	 i6NspgA3mQAH8I1eQzFK961YNxAsWrSa+5ZeAmKJ31oE7Nbpt/Chfqtq91p6Ihoo3Y8Hi
-	 VhaV8DuFUKLMUxLE38w0liEPi3b1UfyJAIVoWKBPihi4qVYBv7XBttPzficAUtn9Rdpt7
-	 4hR81UUnEXKfzhcyBVmABcW5XlPHesb5g5PmHGTWmlZnKJYFMBWW197VgWGa6lzcVUQ==
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=;
+	b=Bc0p5pM8sek7j+t+f0WSixbmTGpZy+QJ4cvGVRAZBSX9OELiHgvKvxnb2xQjVVH/CdoM
+	 l6Goxnek4cGSzHzD5RTbCfc0+nuPBKQOa6Ds5tvWMWHhZXaWFkG2DGiRFaIDoglsW+Yo1
+	 g8CRDVah743Hy06Aq2OCKDj9zKAOdGRSBDLxVxI0SmPiNOVOLgY0fK7D9uCqYy19yQy4E
+	 YKlmGm4IRwg4uZjB1M7II29uJOju1cT0MNyReJcnBUcIcTaabS8O4tmi5llPr7OrCIz8M
+	 IR/6uCKCPCSB3gucGBpbfwBFYE4HkIZlSs7u3Ol+UIZpcaBZ2um7ZSaXH0U6UV1HZsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2M42Ia48;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lVr/aReo";
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B0F606A330;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368CC606A320;
 	Wed,  9 Dec 2026 01:11:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38B0F606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368CC606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2M42Ia48
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lVr/aReo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
 	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=7nODbpw4xLNqkNb/ZmUDZ45Y08IUjMrABc0KMM8icA4=; b=2M42Ia48zDoa2F+LfkD2JbJYZQ
-	zJV7O9Tl0fUwX6ldFvff4xKth2MX+Ewkm4wZTiLWcbByS8luGlBh36nFL99lI7aUIuW0cIb4FmxXZ
-	ldwAW8iKffBtHwVwJRiE2coA+zZe/Cs3Y6FXbAcdhlJLIX3ViYAdHHhNZZhN39iRwo4Shmn/Rkdkf
-	rg2vttiA4u96a1mD7sSNRNirnzX5ZOMBMa2ToJSMCWRoLg4HICcpwJgL1ksM3yJz0pyCAJ8ObYGhg
-	Iwl8xUORo4nsMepRuNY9bVKWft/qSKE7BwNns81VMSVP4tltz1VZKqfAQtgAHGJ56F60yCAD5nIxn
-	jPHvgyug==;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=; b=lVr/aReoiOdAAyteeXlUeqyTNd
+	WxA8Hxfp/pjR72T3evW93PoOipTzVg0CNFooPB9PgshTWON2YOesp/cAT3PeTTf9bLQQ1C8tYxGun
+	n/kPxB5jMUQAZNHhZyozlrSgJNKhIEu2yCR4KgaD3KbPY3dXVY9rk5/3HwzInHsKM0snfQv0emcL0
+	gYvsOk/C93YQ0onKvkCLGKOMgB4xMUVLhHeTYDS9KeVjGNG7hm/lgiFiCcRkhJoc9FnqX4km3Kv93
+	12E+BtH8M7qiPhdkUuxqc4VtZ6O2W7nh2YQAAMM8NYW5/I1w+FrHtanUjnJW2bKrTiG0vVqK6LeXL
+	xm1XX6SQ==;
 Received: from [50.53.43.113] (helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb6D5-0000000Af0f-3lAo;
+	id 1xb6D5-0000000Af0f-1mnD;
 	Wed, 09 Dec 2026 01:11:07 +0000
 From: Randy Dunlap <rdunlap@infradead.org>
 To: linux-kernel@vger.kernel.org
@@ -65,9 +65,9 @@ Cc: Randy Dunlap <rdunlap@infradead.org>,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
 	Christian Brauner <brauner@kernel.org>,
 	Jan Kara <jack@suse.cz>
-Subject: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
-Date: Tue,  8 Dec 2026 17:11:04 -0800
-Message-ID: <20261209011104.2861034-5-rdunlap@infradead.org>
+Subject: [PATCH 3/4] scsi: sg: add blkpg.h header
+Date: Tue,  8 Dec 2026 17:11:03 -0800
+Message-ID: <20261209011104.2861034-4-rdunlap@infradead.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209011104.2861034-1-rdunlap@infradead.org>
 References: <20261209011104.2861034-1-rdunlap@infradead.org>
@@ -82,151 +82,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-David wrote in 2012 in fs.h
-(607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
-  probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
-
-Move the block IO controls from fs.h to a more appropriate place
-in blkpg.h.
-
-After this move, I did multiple cross-ARCH builds and found 3 drivers
-that need to include blkpg.h. They are patched separately (prior to
-this patch).
+In preparation for moving block IO controls from fs.h to blkpg.h,
+add the blkpg.h header file to prevent build errors.
 
 Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
 ---
 Cc: Jens Axboe <axboe@kernel.dk>
-Cc: David Howells <dhowells@redhat.com>
 Cc: linux-block@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>
+Cc: Doug Gilbert <dgilbert@interlog.com>
+Cc: linux-scsi@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: "Martin K. Petersen" <mkp@kernel.org>
 
- Documentation/userspace-api/ioctl/ioctl-number.rst |    3 
- include/uapi/linux/blkpg.h                         |   42 +++++++++
- include/uapi/linux/fs.h                            |   48 -----------
- 3 files changed, 43 insertions(+), 50 deletions(-)
+ drivers/scsi/sg.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- linux-next-20261207.orig/include/uapi/linux/blkpg.h
-+++ linux-next-20261207/include/uapi/linux/blkpg.h
-@@ -5,8 +5,50 @@
- #include <linux/compiler.h>
- #include <linux/ioctl.h>
- 
-+#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
-+#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
-+#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
-+#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
-+#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
-+#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
-+#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
-+#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
-+#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
-+#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
-+#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
-+#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
- #define BLKPG      _IO(0x12,105)
- 
-+#if 0
-+/* Some people are morons.  Do not use sizeof! */
-+
-+#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
-+#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
-+/* This was here just to show that the number is taken. */
-+#endif
-+/* A jump here: 108-111 have been used for various private purposes. */
-+#define BLKBSZGET  _IOR(0x12,112,size_t)
-+#define BLKBSZSET  _IOW(0x12,113,size_t)
-+#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
-+#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
-+#define BLKTRACESTART _IO(0x12,116)
-+#define BLKTRACESTOP _IO(0x12,117)
-+#define BLKTRACETEARDOWN _IO(0x12,118)
-+#define BLKDISCARD _IO(0x12,119)
-+#define BLKIOMIN _IO(0x12,120)
-+#define BLKIOOPT _IO(0x12,121)
-+#define BLKALIGNOFF _IO(0x12,122)
-+#define BLKPBSZGET _IO(0x12,123)
-+#define BLKDISCARDZEROES _IO(0x12,124)
-+#define BLKSECDISCARD _IO(0x12,125)
-+#define BLKROTATIONAL _IO(0x12,126)
-+#define BLKZEROOUT _IO(0x12,127)
-+#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
-+/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
-+/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
-+#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
-+/* 143-145 are used by storage element management for zoned block devices. */
-+
- /* The argument structure */
- struct blkpg_ioctl_arg {
-         int op;
---- linux-next-20261207.orig/include/uapi/linux/fs.h
-+++ linux-next-20261207/include/uapi/linux/fs.h
-@@ -272,54 +272,6 @@ struct file_attr {
- #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
- #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
- 
--/* the read-only stuff doesn't really belong here, but any other place is
--   probably as bad and I don't want to create yet another include file. */
--
--#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
--#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
--#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
--#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
--#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
--#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
--#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
--#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
--#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
--#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
--#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
--#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
--#if 0
--#define BLKPG      _IO(0x12,105)/* See blkpg.h */
--
--/* Some people are morons.  Do not use sizeof! */
--
--#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
--#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
--/* This was here just to show that the number is taken -
--   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h. */
--#endif
--/* A jump here: 108-111 have been used for various private purposes. */
--#define BLKBSZGET  _IOR(0x12,112,size_t)
--#define BLKBSZSET  _IOW(0x12,113,size_t)
--#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
--#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
--#define BLKTRACESTART _IO(0x12,116)
--#define BLKTRACESTOP _IO(0x12,117)
--#define BLKTRACETEARDOWN _IO(0x12,118)
--#define BLKDISCARD _IO(0x12,119)
--#define BLKIOMIN _IO(0x12,120)
--#define BLKIOOPT _IO(0x12,121)
--#define BLKALIGNOFF _IO(0x12,122)
--#define BLKPBSZGET _IO(0x12,123)
--#define BLKDISCARDZEROES _IO(0x12,124)
--#define BLKSECDISCARD _IO(0x12,125)
--#define BLKROTATIONAL _IO(0x12,126)
--#define BLKZEROOUT _IO(0x12,127)
--#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
--/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
--/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
--#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
--/* 143-145 are used by storage element management for zoned block devices. */
--
- #define BMAP_IOCTL 1		/* obsolete - kept for compatibility */
- #define FIBMAP	   _IO(0x00,1)	/* bmap access */
- #define FIGETBSZ   _IO(0x00,2)	/* get the block size used for bmap */
---- linux-next-20261207.orig/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ linux-next-20261207/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -87,8 +87,7 @@ Code  Seq#    Include File
- 0x10  00-0F  drivers/char/s390/vmcp.h
- 0x10  10-1F  arch/s390/include/uapi/sclp_ctl.h
- 0x10  20-2F  arch/s390/include/uapi/asm/hypfs.h
--0x12  all    linux/fs.h                                                BLK* ioctls
--             linux/blkpg.h
-+0x12  all    linux/blkpg.h                                             BLK* ioctls
-              linux/blkzoned.h
-              linux/blk-crypto.h
-              linux/blkdev.h
+--- linux-next-20261207.orig/drivers/scsi/sg.c
++++ linux-next-20261207/drivers/scsi/sg.c
+@@ -41,6 +41,7 @@ static int sg_version_num = 30536;	/* 2
+ #include <linux/idr.h>
+ #include <linux/seq_file.h>
+ #include <linux/blkdev.h>
++#include <linux/blkpg.h>
+ #include <linux/delay.h>
+ #include <linux/blktrace_api.h>
+ #include <linux/mutex.h>
