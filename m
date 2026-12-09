@@ -1,113 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808823;
-	b=e6fGk/XHjAVReD+MBemEG0ozf43g4bvaFN5azNZxpBEWqQpH2qajZnd/MEGQdccwBPA4
-	 qRQ+Y5YnoQxqRNASX/PlG/qoUuZ/qgiBGsnc9x1CFOtFbBEBF47G0o0vXQ53NyreokOrM
-	 4WW/xLTu8FIAFhPS2lbd84cxPrgwDkT5dEutWFe2u+iBmoHmOwZwlyqFmZuRCgfEpTcoj
-	 HWSoq5KJQugqiqauRx3EiO/CkkPtzbXxFFn+0MmrHzNnSBvHdIuyPQ2U2z+Jx5PdfvYij
-	 74d9PA3KVKwt/ruPH6OLEKuC7dTdPK2DCMqPdb9uF9baeawTxOGhiC7lwHumYTlWBlg==
+	t=1796810662;
+	b=Ip+kUmp7SFf0j1L0zvyWzdA3/D08W9IO9eJL2Snjz+QOGdyGjBPBO9NWnA6doEQSb8Wa
+	 oTl58iioYLDfli+4xBQiun++M7JoJ/6cuLothW6y5pkYcJ2HBK97J5Auuyw2thKqzEpQz
+	 U/u0jbw7nZTnzXjr4QUZo9y12iORK36FwEXIEqpXE8xbu/A04ev+3+zevxwWVmC1sJyuY
+	 EjSOlaZnBVDC4h5X/nvGWTtyK28Fn6Ayg1wxQkIQ86aubH9FQPGjb7ECZc2gNqWN5M2U2
+	 0Ygs3gvS5dhPnGO5acFzFSj2ynLp8apHc8Lalds3THAb7tQmaIc1kCfJ0oaaJqgpFbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808823;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
-	b=xmE/P1fBPHWdB4FddatrjW3eF4IjSPTnFJyrJC3VM0f/v4UryMDapaKosCV7FdGeCY3t
-	 e/PjrJLDw5sTnAEX5z2yHZABAm4+rRQcbfB2jm9DA/9od+AwoUbO6QUVt6F+QhlXUlGPG
-	 Rf3Xe/rZ6h1oChwwF5B3y3X08P2WE++Ra31opf3J5QOBSSM0HaoDzpRkQVfv+eWT5loe3
-	 NLFG1B9fvl7w1q4kDVBsV1NU5S4fTjULnGJwI4k5ycmFKeGFqUCD6o/ZEXfgy1bY5hMpp
-	 IHxDppRI8pT30/vKjt8jq/HVFT7YNBpMKPzUyPh+jyLxtsU1NcLvpy8Wb/b7rwR58Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810662;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=ZW4Y2w2LuUcYMsuSQzZ0b/V1rV5CJxjDqliqKc3vNzE=;
+	b=neJeQWLhWsLlpEA8gol/zoEehba4rKG1WCziHyFEM72SjQCE6tSmdjQLDX95ZRw/wDNV
+	 XLnvKoyi7t1k4+WqtoUAPpYUAGwHe2QWGOmf+HsIBrUV+PchElQhIMa04ckwK5c0nQo+i
+	 pBg1NUgEIWi2yC29GjTb7RXZq751JT0EcWYRz9benH1SxUH74F6P8PTdoXGgkGp6lhXk1
+	 +rSZUz0OOyr2VLI6sAHI1TZQIgqB9tvE0poQxA0Ae6itpyi4UbrJnYmk9kcNOqm162Lgz
+	 PXU7w87H+904wovmXKLS0nv8iWKDe4EO/3NKlIRW1FfnuskkpHjbOj+B/0WQo5gbfJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=k9wOj8HG;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rswD6z6M;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=eWVmF3hy;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qSzYr7tx;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h+ewrUWU;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6DB606A31D;
-	Wed,  9 Dec 2026 09:33:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE6DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26B4606A32D;
+	Wed,  9 Dec 2026 10:04:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26B4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=k9wOj8HG;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rswD6z6M;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=eWVmF3hy;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qSzYr7tx
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id D2608226AD;
-	Wed,  9 Dec 2026 09:33:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796808821; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
-	b=k9wOj8HGBS0oZQvk76hv0DYRZGO8ah1nFDao3J7UWM0x+FhpzauucmyFAJf1dc36Z2TDVs
-	DvlMseRbcSpaegJsGtjidJEHvt1aD8Zkd5iGKbTemrQ8BaI2VHHHTI0PMhVqGav5YFY/0x
-	aMCY6Z9KVwLFeiHr6TjZ6TA+0H7IRYw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796808821;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
-	b=rswD6z6May4VSv4a0lXbb4LhR+VsI7CxVOOaFYbp2CYl5fk9pOrSAm7vOx5BCYGctIlDg8
-	E8myr3yRw6nXUKAQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=eWVmF3hy;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=qSzYr7tx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796808820; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
-	b=eWVmF3hycCfCFEBrAhtzz90lnOLUPXCqPvXuTJ72Y9CpTZzNvqVABEGJ2aW3azx0K8Mx/c
-	CoQ3T5fZ3DIuuZSMSNbS0QRgLT2ull5j+3ZR12jU0PGYWlSBY1fYmEmbumEjUd5FcolL9Y
-	phc928KNo4vgWJk1yLCu+PwUhM1ELGE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796808820;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
-	b=qSzYr7txV/t3QJKCDbzeZbPpdmmbmzp2G6cMSmixzs4MP6ajq8jwrHblKlCu3z0yZFfkiY
-	TlWvrSe4K9WqL/Aw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9E040134C6;
-	Wed,  9 Dec 2026 09:33:40 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 8j5mHXQgGWsxUwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 09 Dec 2026 09:33:40 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 221DCC9F55; Wed, 09 Dec 2026 10:33:40 +0100 (CET)
-Date: Wed, 9 Dec 2026 10:33:40 +0100
-From: Jan Kara <jack@suse.cz>
-To: Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, Jens Axboe <axboe@kernel.dk>, 
-	linux-block@vger.kernel.org, Doug Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, "Martin K. Petersen" <mkp@kernel.org>, 
-	David Howells <dhowells@redhat.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Subject: Re: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
-Message-ID: <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
-References: <20261209011104.2861034-1-rdunlap@infradead.org>
- <20261209011104.2861034-5-rdunlap@infradead.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h+ewrUWU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ZW
+	4Y2w2LuUcYMsuSQzZ0b/V1rV5CJxjDqliqKc3vNzE=; b=h+ewrUWUnTSDGWtqWw
+	aFtg1DJtAJXNVns0FY8gSWMYkY9WWyR97l4zHEJHReIuxh6uCPUdv5n7VLDUYS26
+	brew3l3oQTa7VAHPI/f5mycPvcqbhlnyMNZpZKtyvRYXhfwsyVEJDwR6xwsve+Sp
+	VTNsFati4netEtI1zZE89JYdQ=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3_yWDJxlrwsC2KA--.47324S2;
+	Wed, 09 Dec 2026 18:03:47 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Nilesh Javali <njavali@marvell.com>,
+	Manish Rangankar <mrangankar@marvell.com>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] scsi: qla4xxx: guard and synchronize fw_ddb_index during session teardown
+Date: Wed,  9 Dec 2026 18:03:47 +0800
+Message-ID: <20261209100347.2310096-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261206075110.91357-1-zihengw03@163.com>
+References: <20261206075110.91357-1-zihengw03@163.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -117,197 +66,288 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209011104.2861034-5-rdunlap@infradead.org>
-X-Rspamd-Queue-Id: D2608226AD
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[infradead.org:email,suse.com:email,suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -13.01
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgD3_yWDJxlrwsC2KA--.47324S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3uw17Gw17try5XryDtF1DZFb_yoWkCrWfpF
+	48AFyY9r40yr1UKw4kAw4UuFWq934Yg3yxCw43Way8C3WagFy7uanrtF9aqa4DZrs3C3W7
+	XFnFg3s5XFsxJrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jRnQbUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gQMXGsZJ4SttAAA3y
 
-On Tue 08-12-26 17:11:04, Randy Dunlap wrote:
-> David wrote in 2012 in fs.h
-> (607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
->   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
-> 
-> Move the block IO controls from fs.h to a more appropriate place
-> in blkpg.h.
-> 
-> After this move, I did multiple cross-ARCH builds and found 3 drivers
-> that need to include blkpg.h. They are patched separately (prior to
-> this patch).
-> 
-> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+qla4xxx_setup_flash_ddb_entry() initializes ddb_entry->fw_ddb_index to
+INVALID_ENTRY (0xFFFF).  If qla4xxx_sysfs_ddb_logout_sid() or
+qla4xxx_session_destroy() runs on a session that never obtained a valid
+firmware DDB index, passing fw_ddb_index == 0xFFFF to
+qla4xxx_get_fwddb_entry(), qla4xxx_session_logout_ddb(),
+qla4xxx_clear_ddb_entry(), qla4xxx_free_ddb(), and
+clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map) sends invalid
+mailbox commands and writes out of bounds past both
+ha->fw_ddb_index_map[MAX_DDB_ENTRIES] and ha->ddb_idx_map.
 
-Makes sense to me although I'm somewhat wondering whether this won't break
-some userspace compilation (similarly as it broke some in kernel drivers)?
+Additionally, qla4xxx_login_flash_ddb() on ha->dpc_thread allocates and
+publishes ddb_entry->fw_ddb_index, ha->fw_ddb_index_map[], and
+ha->tot_ddbs without checking DF_DISABLE_RELOGIN or holding
+ha->hardware_lock, so checking fw_ddb_index during teardown can race
+with a concurrent flash DDB login and leave a freed ddb_entry in
+ha->fw_ddb_index_map[].  Finally, qla4xxx_sysfs_ddb_logout_sid() calls
+clear_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags) after
+iscsi_session_teardown(ddb_entry->sess), writing to freed memory.
 
-								Honza
+Fix these issues by:
+- Checking DF_DISABLE_RELOGIN in qla4xxx_login_flash_ddb() and
+  publishing ddb_entry->fw_ddb_index, ha->fw_ddb_index_map[], and
+  ha->tot_ddbs atomically under ha->hardware_lock (cleaning up the
+  allocated index if teardown raced in).
+- Setting DF_DISABLE_RELOGIN and flushing ha->dpc_work in both teardown
+  paths before checking fw_ddb_index, skipping firmware logout/poll
+  mailbox commands when fw_ddb_index >= MAX_DDB_ENTRIES, and detaching
+  fw_ddb_index once under ha->hardware_lock before calling
+  qla4xxx_clear_ddb_entry() and clear_bit().
+- Removing the post-teardown clear_bit(DF_DISABLE_RELOGIN, ...) UAF
+  write in qla4xxx_sysfs_ddb_logout_sid().
 
-> ---
-> Cc: Jens Axboe <axboe@kernel.dk>
-> Cc: David Howells <dhowells@redhat.com>
-> Cc: linux-block@vger.kernel.org
-> Cc: linux-fsdevel@vger.kernel.org
-> Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-> Cc: Christian Brauner <brauner@kernel.org>
-> Cc: Jan Kara <jack@suse.cz>
-> 
->  Documentation/userspace-api/ioctl/ioctl-number.rst |    3 
->  include/uapi/linux/blkpg.h                         |   42 +++++++++
->  include/uapi/linux/fs.h                            |   48 -----------
->  3 files changed, 43 insertions(+), 50 deletions(-)
-> 
-> --- linux-next-20261207.orig/include/uapi/linux/blkpg.h
-> +++ linux-next-20261207/include/uapi/linux/blkpg.h
-> @@ -5,8 +5,50 @@
->  #include <linux/compiler.h>
->  #include <linux/ioctl.h>
->  
-> +#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
-> +#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
-> +#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
-> +#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
-> +#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
-> +#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
-> +#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
-> +#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
-> +#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
-> +#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
-> +#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
-> +#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
->  #define BLKPG      _IO(0x12,105)
->  
-> +#if 0
-> +/* Some people are morons.  Do not use sizeof! */
-> +
-> +#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
-> +#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
-> +/* This was here just to show that the number is taken. */
-> +#endif
-> +/* A jump here: 108-111 have been used for various private purposes. */
-> +#define BLKBSZGET  _IOR(0x12,112,size_t)
-> +#define BLKBSZSET  _IOW(0x12,113,size_t)
-> +#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
-> +#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
-> +#define BLKTRACESTART _IO(0x12,116)
-> +#define BLKTRACESTOP _IO(0x12,117)
-> +#define BLKTRACETEARDOWN _IO(0x12,118)
-> +#define BLKDISCARD _IO(0x12,119)
-> +#define BLKIOMIN _IO(0x12,120)
-> +#define BLKIOOPT _IO(0x12,121)
-> +#define BLKALIGNOFF _IO(0x12,122)
-> +#define BLKPBSZGET _IO(0x12,123)
-> +#define BLKDISCARDZEROES _IO(0x12,124)
-> +#define BLKSECDISCARD _IO(0x12,125)
-> +#define BLKROTATIONAL _IO(0x12,126)
-> +#define BLKZEROOUT _IO(0x12,127)
-> +#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
-> +/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
-> +/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
-> +#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
-> +/* 143-145 are used by storage element management for zoned block devices. */
-> +
->  /* The argument structure */
->  struct blkpg_ioctl_arg {
->          int op;
-> --- linux-next-20261207.orig/include/uapi/linux/fs.h
-> +++ linux-next-20261207/include/uapi/linux/fs.h
-> @@ -272,54 +272,6 @@ struct file_attr {
->  #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
->  #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
->  
-> -/* the read-only stuff doesn't really belong here, but any other place is
-> -   probably as bad and I don't want to create yet another include file. */
-> -
-> -#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
-> -#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
-> -#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
-> -#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
-> -#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
-> -#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
-> -#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
-> -#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
-> -#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
-> -#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
-> -#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
-> -#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
-> -#if 0
-> -#define BLKPG      _IO(0x12,105)/* See blkpg.h */
-> -
-> -/* Some people are morons.  Do not use sizeof! */
-> -
-> -#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
-> -#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
-> -/* This was here just to show that the number is taken -
-> -   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h. */
-> -#endif
-> -/* A jump here: 108-111 have been used for various private purposes. */
-> -#define BLKBSZGET  _IOR(0x12,112,size_t)
-> -#define BLKBSZSET  _IOW(0x12,113,size_t)
-> -#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
-> -#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
-> -#define BLKTRACESTART _IO(0x12,116)
-> -#define BLKTRACESTOP _IO(0x12,117)
-> -#define BLKTRACETEARDOWN _IO(0x12,118)
-> -#define BLKDISCARD _IO(0x12,119)
-> -#define BLKIOMIN _IO(0x12,120)
-> -#define BLKIOOPT _IO(0x12,121)
-> -#define BLKALIGNOFF _IO(0x12,122)
-> -#define BLKPBSZGET _IO(0x12,123)
-> -#define BLKDISCARDZEROES _IO(0x12,124)
-> -#define BLKSECDISCARD _IO(0x12,125)
-> -#define BLKROTATIONAL _IO(0x12,126)
-> -#define BLKZEROOUT _IO(0x12,127)
-> -#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
-> -/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
-> -/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
-> -#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
-> -/* 143-145 are used by storage element management for zoned block devices. */
-> -
->  #define BMAP_IOCTL 1		/* obsolete - kept for compatibility */
->  #define FIBMAP	   _IO(0x00,1)	/* bmap access */
->  #define FIGETBSZ   _IO(0x00,2)	/* get the block size used for bmap */
-> --- linux-next-20261207.orig/Documentation/userspace-api/ioctl/ioctl-number.rst
-> +++ linux-next-20261207/Documentation/userspace-api/ioctl/ioctl-number.rst
-> @@ -87,8 +87,7 @@ Code  Seq#    Include File
->  0x10  00-0F  drivers/char/s390/vmcp.h
->  0x10  10-1F  arch/s390/include/uapi/sclp_ctl.h
->  0x10  20-2F  arch/s390/include/uapi/asm/hypfs.h
-> -0x12  all    linux/fs.h                                                BLK* ioctls
-> -             linux/blkpg.h
-> +0x12  all    linux/blkpg.h                                             BLK* ioctls
->               linux/blkzoned.h
->               linux/blk-crypto.h
->               linux/blkdev.h
+Found by LLM-assisted static analysis. Compile-tested on x86_64; no
+QLogic ISP4xxx/ISP8xxx hardware available for runtime testing.
+
+Fixes: 13483730a13b ("[SCSI] qla4xxx: fix flash/ddb support")
+Fixes: 99c6a33b47c8 ("[SCSI] qla4xxx: Allow removal of failed session using logout.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+Changes in v2:
+- Check DF_DISABLE_RELOGIN and publish ddb_entry->fw_ddb_index,
+  ha->fw_ddb_index_map[], and ha->tot_ddbs under ha->hardware_lock in
+  qla4xxx_login_flash_ddb() to close the race with ha->dpc_thread
+  (reported by Sashiko-bot).
+- Set DF_DISABLE_RELOGIN and flush ha->dpc_work before mailbox logout
+  and polling in both teardown paths, skip firmware mailbox commands
+  when fw_ddb_index >= MAX_DDB_ENTRIES, and detach fw_ddb_index once
+  under ha->hardware_lock before clearing the firmware DDB entry and
+  ddb_idx_map bit.
+- Drop the post-iscsi_session_teardown() clear_bit(DF_DISABLE_RELOGIN)
+  use-after-free write in qla4xxx_sysfs_ddb_logout_sid().
+- Add Fixes: 13483730a13b alongside 99c6a33b47c8.
+- v1: https://lore.kernel.org/r/20261206075110.91357-1-zihengw03@163.com
+ drivers/scsi/qla4xxx/ql4_init.c | 31 ++++++++++++---
+ drivers/scsi/qla4xxx/ql4_os.c   | 68 +++++++++++++++++++++++++--------
+ 2 files changed, 78 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/scsi/qla4xxx/ql4_init.c b/drivers/scsi/qla4xxx/ql4_init.c
+index 301bc09c8..a59b84011 100644
+--- a/drivers/scsi/qla4xxx/ql4_init.c
++++ b/drivers/scsi/qla4xxx/ql4_init.c
+@@ -1208,6 +1208,8 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
+ 	struct dev_db_entry *fw_ddb_entry = NULL;
+ 	dma_addr_t fw_ddb_dma;
+ 	uint32_t mbx_sts = 0;
++	unsigned long flags;
++	u16 ddb_index;
+ 	int ret;
+ 
+ 	sess = cls_session->dd_data;
+@@ -1223,6 +1225,9 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
+ 		goto exit_login;
+ 	}
+ 
++	if (test_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags))
++		goto exit_login;
++
+ 	fw_ddb_entry = dma_pool_alloc(ha->fw_ddb_dma_pool, GFP_KERNEL,
+ 				      &fw_ddb_dma);
+ 	if (fw_ddb_entry == NULL) {
+@@ -1230,20 +1235,34 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
+ 		goto exit_login;
+ 	}
+ 
+-	if (ddb_entry->fw_ddb_index == INVALID_ENTRY) {
+-		ret = qla4xxx_get_ddb_index(ha, &ddb_entry->fw_ddb_index);
++	spin_lock_irqsave(&ha->hardware_lock, flags);
++	ddb_index = ddb_entry->fw_ddb_index;
++	spin_unlock_irqrestore(&ha->hardware_lock, flags);
++
++	if (ddb_index == INVALID_ENTRY) {
++		ret = qla4xxx_get_ddb_index(ha, &ddb_index);
+ 		if (ret == QLA_ERROR)
+ 			goto exit_login;
+ 
+-		ha->fw_ddb_index_map[ddb_entry->fw_ddb_index] = ddb_entry;
++		spin_lock_irqsave(&ha->hardware_lock, flags);
++		if (test_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags) ||
++		    ddb_entry->fw_ddb_index != INVALID_ENTRY) {
++			spin_unlock_irqrestore(&ha->hardware_lock, flags);
++			qla4xxx_clear_ddb_entry(ha, ddb_index);
++			clear_bit(ddb_index, ha->ddb_idx_map);
++			goto exit_login;
++		}
++		ddb_entry->fw_ddb_index = ddb_index;
++		ha->fw_ddb_index_map[ddb_index] = ddb_entry;
+ 		ha->tot_ddbs++;
++		spin_unlock_irqrestore(&ha->hardware_lock, flags);
+ 	}
+ 
+ 	memcpy(fw_ddb_entry, &ddb_entry->fw_ddb_entry,
+ 	       sizeof(struct dev_db_entry));
+-	ddb_entry->sess->target_id = ddb_entry->fw_ddb_index;
++	ddb_entry->sess->target_id = ddb_index;
+ 
+-	ret = qla4xxx_set_ddb_entry(ha, ddb_entry->fw_ddb_index,
++	ret = qla4xxx_set_ddb_entry(ha, ddb_index,
+ 				    fw_ddb_dma, &mbx_sts);
+ 	if (ret == QLA_ERROR) {
+ 		DEBUG2(ql4_printk(KERN_ERR, ha, "Set DDB failed\n"));
+@@ -1251,7 +1270,7 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
+ 	}
+ 
+ 	ddb_entry->fw_ddb_device_state = DDB_DS_LOGIN_IN_PROCESS;
+-	ret = qla4xxx_conn_open(ha, ddb_entry->fw_ddb_index);
++	ret = qla4xxx_conn_open(ha, ddb_index);
+ 	if (ret == QLA_ERROR) {
+ 		ql4_printk(KERN_ERR, ha, "%s: Login failed: %s\n", __func__,
+ 			   sess->targetname);
+diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
+index c9d9fc7c8..5fe637843 100644
+--- a/drivers/scsi/qla4xxx/ql4_os.c
++++ b/drivers/scsi/qla4xxx/ql4_os.c
+@@ -3145,6 +3145,7 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
+ 	struct dev_db_entry *fw_ddb_entry = NULL;
+ 	dma_addr_t fw_ddb_entry_dma;
+ 	uint32_t ddb_state;
++	u16 fw_ddb_index;
+ 	int ret;
+ 
+ 	sess = cls_sess->dd_data;
+@@ -3153,6 +3154,15 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
+ 	DEBUG2(ql4_printk(KERN_INFO, ha, "%s: host: %ld\n", __func__,
+ 			  ha->host_no));
+ 
++	set_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags);
++	flush_work(&ha->dpc_work);
++
++	spin_lock_irqsave(&ha->hardware_lock, flags);
++	fw_ddb_index = ddb_entry->fw_ddb_index;
++	spin_unlock_irqrestore(&ha->hardware_lock, flags);
++	if (fw_ddb_index >= MAX_DDB_ENTRIES)
++		goto destroy_session;
++
+ 	fw_ddb_entry = dma_alloc_coherent(&ha->pdev->dev, sizeof(*fw_ddb_entry),
+ 					  &fw_ddb_entry_dma, GFP_KERNEL);
+ 	if (!fw_ddb_entry) {
+@@ -3163,7 +3173,7 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
+ 
+ 	wtime = jiffies + (HZ * LOGOUT_TOV);
+ 	do {
+-		ret = qla4xxx_get_fwddb_entry(ha, ddb_entry->fw_ddb_index,
++		ret = qla4xxx_get_fwddb_entry(ha, fw_ddb_index,
+ 					      fw_ddb_entry, fw_ddb_entry_dma,
+ 					      NULL, NULL, &ddb_state, NULL,
+ 					      NULL, NULL);
+@@ -3178,13 +3188,21 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
+ 	} while ((time_after(wtime, jiffies)));
+ 
+ destroy_session:
+-	qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
+-	if (test_and_clear_bit(DDB_CONN_CLOSE_FAILURE, &ddb_entry->flags))
+-		clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
+ 	spin_lock_irqsave(&ha->hardware_lock, flags);
+-	qla4xxx_free_ddb(ha, ddb_entry);
++	fw_ddb_index = ddb_entry->fw_ddb_index;
++	if (fw_ddb_index < MAX_DDB_ENTRIES) {
++		qla4xxx_free_ddb(ha, ddb_entry);
++		ddb_entry->fw_ddb_index = INVALID_ENTRY;
++	}
+ 	spin_unlock_irqrestore(&ha->hardware_lock, flags);
+ 
++	if (fw_ddb_index < MAX_DDB_ENTRIES) {
++		qla4xxx_clear_ddb_entry(ha, fw_ddb_index);
++		if (test_and_clear_bit(DDB_CONN_CLOSE_FAILURE,
++				       &ddb_entry->flags))
++			clear_bit(fw_ddb_index, ha->ddb_idx_map);
++	}
++
+ 	iscsi_session_teardown(cls_sess);
+ 
+ 	if (fw_ddb_entry)
+@@ -7628,6 +7646,8 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
+ 	unsigned long flags;
+ 	unsigned long wtime;
+ 	uint32_t ddb_state;
++	u16 fw_ddb_index;
++	bool relogin_disabled;
+ 	int options;
+ 	int ret = 0;
+ 
+@@ -7659,10 +7679,23 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
+ 		goto exit_ddb_logout;
+ 	}
+ 
+-	if (test_and_set_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags))
++	relogin_disabled = test_and_set_bit(DF_DISABLE_RELOGIN,
++					    &ddb_entry->flags);
++	flush_work(&ha->dpc_work);
++
++	spin_lock_irqsave(&ha->hardware_lock, flags);
++	fw_ddb_index = ddb_entry->fw_ddb_index;
++	spin_unlock_irqrestore(&ha->hardware_lock, flags);
++	if (fw_ddb_index >= MAX_DDB_ENTRIES) {
++		atomic_set(&ddb_entry->retry_relogin_timer, INVALID_ENTRY);
++		atomic_set(&ddb_entry->relogin_timer, 0);
++		goto ddb_logout_clr_sess;
++	}
++
++	if (relogin_disabled)
+ 		goto ddb_logout_init;
+ 
+-	ret = qla4xxx_get_fwddb_entry(ha, ddb_entry->fw_ddb_index,
++	ret = qla4xxx_get_fwddb_entry(ha, fw_ddb_index,
+ 				      fw_ddb_entry, fw_ddb_entry_dma,
+ 				      NULL, NULL, &ddb_state, NULL,
+ 				      NULL, NULL);
+@@ -7693,7 +7726,7 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
+ 	memset(fw_ddb_entry, 0, sizeof(*fw_ddb_entry));
+ 	wtime = jiffies + (HZ * LOGOUT_TOV);
+ 	do {
+-		ret = qla4xxx_get_fwddb_entry(ha, ddb_entry->fw_ddb_index,
++		ret = qla4xxx_get_fwddb_entry(ha, fw_ddb_index,
+ 					      fw_ddb_entry, fw_ddb_entry_dma,
+ 					      NULL, NULL, &ddb_state, NULL,
+ 					      NULL, NULL);
+@@ -7708,7 +7741,16 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
+ 	} while ((time_after(wtime, jiffies)));
+ 
+ ddb_logout_clr_sess:
+-	qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
++	spin_lock_irqsave(&ha->hardware_lock, flags);
++	fw_ddb_index = ddb_entry->fw_ddb_index;
++	if (fw_ddb_index < MAX_DDB_ENTRIES) {
++		qla4xxx_free_ddb(ha, ddb_entry);
++		ddb_entry->fw_ddb_index = INVALID_ENTRY;
++	}
++	spin_unlock_irqrestore(&ha->hardware_lock, flags);
++
++	if (fw_ddb_index < MAX_DDB_ENTRIES)
++		qla4xxx_clear_ddb_entry(ha, fw_ddb_index);
+ 	/*
+ 	 * we have decremented the reference count of the driver
+ 	 * when we setup the session to have the driver unload
+@@ -7718,14 +7760,10 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
+ 	try_module_get(qla4xxx_iscsi_transport.owner);
+ 	iscsi_destroy_endpoint(ddb_entry->conn->ep);
+ 
+-	spin_lock_irqsave(&ha->hardware_lock, flags);
+-	qla4xxx_free_ddb(ha, ddb_entry);
+-	clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
+-	spin_unlock_irqrestore(&ha->hardware_lock, flags);
++	if (fw_ddb_index < MAX_DDB_ENTRIES)
++		clear_bit(fw_ddb_index, ha->ddb_idx_map);
+ 
+ 	iscsi_session_teardown(ddb_entry->sess);
+-
+-	clear_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags);
+ 	ret = QLA_SUCCESS;
+ 
+ exit_ddb_logout:
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.43.0
+
