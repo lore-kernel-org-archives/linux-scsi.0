@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800416;
-	b=lBTZheG+yo0ZXUZgX0z1FHk+MB49NXmBkfzavMr4gkRCJr0Nm17yhCV22ZbqXZnYFSjS
-	 0S3+l8A2XKTt8SsqJ6H+HyRCkvBN+PBUrF0TVnFKbZXPWqbh7jXgB6Dg0FF6YqWMinnVe
-	 d9uuzsollnpYeBjpz73Vu88SYRUAAbS70fRRhTWhQuyxxzYH5HWBbV4fX4agw/zYEmobc
-	 g2DmJ1/5EL2k+lWPGYkW28uMbXscfTKt1xKtdqHsp7Dqle6npmVQMG4nuvcJgIuyxk1R6
-	 Xgkgu4nHkFtXh415dayhhPx67NP80jSKKA/Y3Db8WVz9yPoRyuliMz7hzu2Q0ob2UzA==
+	t=1796800535;
+	b=bGGACsGj/A9jWgJ0c/QcfHWcst1OlcSKrd31mVZSRr5nEC7bZAPfepsgaETTPwNdjXBX
+	 6OpDabkWTsmb6luK7CaPEgRwDVz9+eMNnqoZR6eNcEM25kgiFiKxEmQpVzb77nMmJ9c5A
+	 wjbLBb2bNi4EGEFL/5HvwwOfCp7ExrAXuwrWC+zDL9fFGZ0V1oX9FaukqZqQDEnGR20Xp
+	 qjcg4I+VXzrLKN16YbYFSUelaYdnUCxEJ8j8GvebllU5OtOhrc/fMsxHScIZ6AuazriSI
+	 hQqb7u1cAXJG/iJzafGwNVdGggOBWP9nwa8q1hIcY+iJbF1zSSeZL5aLiBYtPAVbdhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800535;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uLUTxiic+uoH+m+1vCshCqr7jPfzWk4pEi7ueoRdrCo=;
-	b=CKUaETOogKYtg+6NcbZTOnWhhDinBkKeOpKGKuuKNot5oG/kUBfEb5IRXNT5DSFizkGn
-	 OfVeEqPM+BE4scndHR0Bu6K30HN12CfoOTPca8j0FONg6Q6xBLVQgmMvoQPp4rW/M80Th
-	 hQ/XOgVoZwA1Tpb1sUqmVEnMw7b80+IjYkWg52on+Bc7AaF4VDAXgNkw0tdrbUJor/rqM
-	 2Rg3fCwd1M7qvgQ0CovFAtm5IERVTV6LfHARXvPVVLVEY9H0eGhR6XQUrTfKIo6Rm2ZAV
-	 r9NnpIRYBiIG3uy/i3B5/3BMphQwELfPpWc8vFNoovOqyV2+QRPMKalSrQ6OE0bHQUw==
+	bh=lGQlSphX7cHolXLx/NYQyejxi3VyUjFLk0ky/Kqb9qU=;
+	b=X4l0d2RJvMCKQoVpBZUJR/ayQYH7tB4fpFepOKfi14bPMm9v4MDjpb7GyTz06mG5gCXd
+	 ZgNq3IePZ3PbYHKbA3r72uNoYH90KI40OCWuGOapqiyYMgODE6iUfbQepO3GwF3e1LDKt
+	 nQdRjD96xPtTrE/tSKMBbrKhP567sjrCcj9ScY6NmmfnUD4K4YdjI9rRvSR1w2oQCZaOS
+	 o4jiFwwUZOE4lLdGj8Dvrvq/vTgYLAWRxMUu5lq35vw290EXC8rdWNeYkDTaf3DTy+3XY
+	 cvLb6/VXtrYKDbVemWkO4m3JenpptlYpAcufT8Fa5mgXfnAW00iPpDp+/lyYUpMyirQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAMPDW+k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+6lvYhr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73BB606A32D;
-	Wed,  9 Dec 2026 07:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F17606A31D;
+	Wed,  9 Dec 2026 07:15:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAMPDW+k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AB8F1F00A07;
-	Wed,  9 Dec 2026 07:13:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+6lvYhr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A391F00936;
+	Wed,  9 Dec 2026 07:15:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800416;
-	bh=uLUTxiic+uoH+m+1vCshCqr7jPfzWk4pEi7ueoRdrCo=;
+	s=k20260515; t=1796800534;
+	bh=lGQlSphX7cHolXLx/NYQyejxi3VyUjFLk0ky/Kqb9qU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jAMPDW+kaEyNsrYZK57PKnvwC8Nqw9k+60B5ZMrbCG7/K4YTQ4xcfhFylH2fdqvV8
-	 opra5fUYPPpuvTM8BwJU5T/mXbiAdo6K+IDXcXKFH4Sc0REPMzdWA8ABIHsuWQw+KQ
-	 mdtzrmNu4+jUtg89kFxp/vM12pS7JZ+B4HBKxp56fGJpclo7oCjmI01NEK6tJyOZny
-	 S9fkYy2I3DGXZpX9NOHLHmcUISMX6rEsPggX17o1iAFk598c0tzARtRE8QH4KYYEbQ
-	 6QauNFFTKD3QfBjhEck+hRYp426QFdQTnx46eZtkav4HJAh9nbLvAXLiwG2JYsvGdn
-	 u6dAuUUoGlwxQ==
-Message-ID: <sashiko-outbox-258208@kernel.org>
+	b=Y+6lvYhr985pax5UawzRp6dxKndwhxfMyeGGSpVoSEZq27uvolG6HlMwW/h9feV2+
+	 GtrLVafhJe6aJ4YTzhOiWj0ftuhDOydcAfiXHHIXOBnLc6ViZLT7jL63PtjdJs4H6E
+	 yJQDSqF/MnENIg6bdK0wY9UMYovC/sPIKQGOv9NuSIJR+b//DXc3OkfNGT7AAsZlwo
+	 uiUEI8uuIjXv05tDNHeDWqic0RALzWM2etKhMCQgMrg/L5h+pAPJw9rjJ2FLMV6VG+
+	 ptlzO4+7/3K18jiTxtyMankJvnvThZ62xUPkKJw6+VCbSCw+X/ysWL5+IwdISZ0QIL
+	 L6DFToMzT0xXQ==
+Message-ID: <sashiko-outbox-258209@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] arm64: dts: qcom: hamoa: Add opp-level for UFS
- gear speed
+Subject: Re: [PATCH v3 1/3] scsi: ufs: ufs-qcom: Add specified gear support
+ for multi gear scaling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Giri Prasad Goriparthi" <giri.goriparthi@oss.qualcomm.com>
 Cc: linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-2-8811e1b91326@oss.qualcomm.com>
+In-Reply-To: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
 References: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
- <20261209-b4-ufs-qcom-multi-gear-scaling-v3-2-8811e1b91326@oss.qualcomm.com>
+ <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -61,61 +61,61 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 07:13:35 +0000
+Date: Wed, 09 Dec 2026 07:15:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: qcom: hamoa: opp-level in ufs_opp_table clobbers
-  RPMHPD_CX vote
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] scsi: ufs: ufs-qcom: opp-level gear clobbers PM domain
+  performance state
+- [Medium] scsi: ufs: ufs-qcom: ufs_qcom_freq_to_gear_speed() fails to
+  clamp or reject 0
 --
 
-commit 323c2bf4dc6f07ee2ba63e888453ae2a26100deb
-Author: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+commit 7aa69146267011a788e5428d717b99c523c85932
+Author: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
 
-arm64: dts: qcom: hamoa: Add opp-level for UFS gear speed
+scsi: ufs: ufs-qcom: Add specified gear support for multi gear scaling
 
-This commit adds opp-level properties (1, 3, and 5) to the three entries
-in ufs_opp_table in hamoa.dtsi to encode UFS HS gear speeds for each
-frequency.
+This commit reads the opp-level property from the UFS device's OPP table
+in ufs_qcom_freq_to_gear_speed() to select the target HS gear, falling
+back to the existing core_clk_unipro frequency table when opp-level is
+unset or exceeds the maximum supported Rx gear.
 
-> diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qc=
-om/hamoa.dtsi
-> index 443c1a5c212d9..71c8a428de51e 100644
-> --- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
-> @@ -3946,6 +3946,7 @@ opp-75000000 {
->  						 /bits/ 64 <0>,
->  						 /bits/ 64 <0>,
->  						 /bits/ 64 <0>;
-> +					opp-level =3D <1>; /* HS-G1 */
->  					required-opps =3D <&rpmhpd_opp_low_svs>;
->  				};
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 6afb8498b8c26..472cc4e639326 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+
+[ ... ]
+
+> @@ -2537,10 +2537,30 @@ static u32 ufs_qcom_freq_to_gear_speed(struct ufs=
+_hba *hba, unsigned long freq)
+>  {
+>  	u32 gear =3D UFS_HS_DONT_CHANGE;
+>  	unsigned long unipro_freq;
+> +	struct dev_pm_opp *opp;
 > =20
-> @@ -3958,6 +3959,7 @@ opp-150000000 {
->  						 /bits/ 64 <0>,
->  						 /bits/ 64 <0>,
->  						 /bits/ 64 <0>;
-> +					opp-level =3D <3>; /* HS-G3 */
->  					required-opps =3D <&rpmhpd_opp_svs>;
->  				};
+>  	if (!hba->use_pm_opp)
+>  		return gear;
 > =20
-> @@ -3970,6 +3972,7 @@ opp-300000000 {
->  						 /bits/ 64 <0>,
->  						 /bits/ 64 <0>,
->  						 /bits/ 64 <0>;
-> +					opp-level =3D <5>; /* HS-G5 */
->  					required-opps =3D <&rpmhpd_opp_nom>;
->  				};
->  			};
+> +	opp =3D dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
+> +	if (IS_ERR_OR_NULL(opp)) {
+> +		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq=
+);
+> +		return gear;
+> +	}
+> +
+> +	/* Get HS gear speed from 'opp-level' */
+> +	gear =3D dev_pm_opp_get_level(opp);
+> +	dev_pm_opp_put(opp);
 
 [Severity: High]
-Does adding opp-level alongside required-opps here overwrite ufs_mem_hc's
-RPMHPD_CX performance state vote with the raw UFS gear number?
+Does repurposing opp-level to store UFS HS gear numbers clobber the
+device's PM domain performance state?
 
-ufs_mem_hc attaches to a single power domain (GCC_UFS_PHY_GDSC, a subdomain
-of RPMHPD_CX with no OPP table), so genpd_set_required_opp_dev() sets
-required_devs[0] to ufs_mem_hc itself.  During ufshcd_init_clocks() and
-devfreq scale-up, _set_opp() calls both helpers on that same device:
+During clock setup and devfreq scaling, ufshcd_opp_set_rate() calls
+dev_pm_opp_set_opp() -> _set_opp().  On scale-up, _set_opp() applies
+required-opps and then immediately calls _set_opp_level():
 
 drivers/opp/core.c:_set_opp() {
     ...
@@ -129,21 +129,44 @@ drivers/opp/core.c:_set_opp() {
     ...
 }
 
-Because opp-level is no longer OPP_LEVEL_UNSET, _set_opp_level() submits
-the gear value (5 at 300 MHz or 3 at 150 MHz) to
-dev_pm_domain_set_performance_state(), replacing the required-opps vote
-(256 or 128) right before clocks are raised.
+For single-domain Qualcomm UFS devices, __genpd_dev_pm_attach() binds
+required_devs[0] to hba->dev itself.  Once opp-level is populated,
+_set_opp_level() overwrites the required-opps performance state on
+hba->dev with the raw gear value (1..6).
 
-In rpmhpd_set_performance_state(), levels 1, 3, and 5 all fall below
-MIN_SVS (48) and clamp to the lowest enabled CX corner.  When no other
-consumer holds RPMHPD_CX at SVS or NOM, the UFS controller runs undervolted
-at high frequency, risking link errors, I/O failures, or SoC hangs.
+Because the UFS GDSC has no OPP table, dev_pm_opp_xlate_performance_state()
+passes that raw gear value unchanged to parent RPMHPD_CX.  There,
+rpmhpd_set_performance_state() maps it to the lowest enabled CX corner
+right before raising UFS clocks, risking undervolting and link errors.
 
 On scale-down, _set_opp_level() runs before _set_required_opps(), causing
-a transient drop to MIN_SVS and two back-to-back RPMh transitions per
-scale event.  Overloading opp-level also breaks DT backwards compatibility
-with existing kernels that pass opp-level to the device's PM domain.
+a transient drop to the lowest corner and two back-to-back RPMh votes per
+transition.  Using opp-level for HS gears also conflicts with the
+opp-level semantics in opp-v2-base.yaml without updating the UFS binding.
+
+> +
+> +	/*
+> +	 * If opp-level is not configured in DT or the specified gear exceeds
+> +	 * the max supported gear, fall back to the frequency-to-gear table.
+> +	 */
+> +	if (gear !=3D OPP_LEVEL_UNSET && gear <=3D hba->max_pwr_info.info.gear_=
+rx)
+> +		return gear;
+
+[Severity: Medium]
+Should a DT gear above hba->max_pwr_info.info.gear_rx be clamped instead
+of falling back to the legacy frequency table?
+
+When a lower-gear device is attached or ufs_qcom_limit_max_gear() caps the
+link, a valid DT gear falls through to the core_clk_unipro switch table.
+Unrecognized frequencies return UFS_HS_DONT_CHANGE and trigger legacy
+two-gear scaling in ufshcd_scale_gear(), while legacy ones ignore the DT.
+
+Also, because OPP_LEVEL_UNSET is U32_MAX and gear is not lower-bounded, a
+DT value of 0 returns UFS_HS_DONT_CHANGE directly.  Validating
+gear >=3D UFS_HS_G1 && gear <=3D UFS_HS_GEAR_MAX and returning
+min_t(u32, gear, hba->max_pwr_info.info.gear_rx) would handle both cases.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-b4-ufs-qco=
-m-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com?part=3D2
+m-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com?part=3D1
