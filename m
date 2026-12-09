@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778533;
-	b=pLZIvpmPzgQaF5p46uF74Ksrg+VWibbPOvxOMwcw7DPs/uDnjX2t66yBD9yPMYSlFpCr
-	 Js2/ctbQX0uIlTnM+smHenpATCkQhjNrll12/Rxysrk+8kQnXAB6lV185ZP6d4bY1jHpJ
-	 Y+Zsmn+3zvl9h21QW79vr9GaIKe7V9/ACtjCuvN80xzyV3Z7bK9qBuOwqzHhvs/8eryrC
-	 /PmuyLjMfc0JFN4gk2DcS79O47MIz0abtS/meRapPSCOBFyRWhAPof+JT12gQj6Qdv+sZ
-	 AGQ8HB/MjMx7SBF2jSoGO78hGi3tKiE2oWKGy33lreFtKB58/OP5jssqqxSajQGGV5A==
+	t=1796778668;
+	b=t43HKpjIAnHc1yWW5+AsGk3c1lbeZXSB6Sk51YbNByzyczHu5Y5iXaI+Kr7/gdRHw/+W
+	 ESnjSgi77KXp2u4todm8A/A+AOIHc8Oqb4mBNcGDXande/eFE7RdlVy7sQM7AqrLG92YT
+	 1F2fwQVqySsHHSvQmCmpODiUkYLDSs32jmC/8++3bFwlGDFOUhiORbsyXYJmxnEjKnaJH
+	 MRgRs11Ziqv8AUH+DVKrBAfWrfY6sV3gsnon6s/35W4I7xhgIqTUP8rbF2ZEqhj2FZF5S
+	 eRe8LdwSuWaTgJKFGbmmEizg75nR3Y+0RwdzrAF8IjkBqARV4CZQMTQSJY1uJHXf8Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778533;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WCxVVWMyKSctaoc/fHzh7NmuD2f+Pz/NT46EOpHYOIc=;
-	b=b2wwH6WBoCBBMwlAq3vtUYBYPYVgA9irNxOsjBGRt4RV6yCaQcCcvASSVAT6888ekcK3
-	 hXuTBJOmrPh6P7H+rR5+ecRin+nScZRYDDBK34lKnkER9vIR9HDuH6KY9/T9Ekt1n2DUl
-	 ojmGqif8EX0DaqYEjUcaGGKQPVUWTUG1Nsfn6B+xsTcWQ76fNzAfibanu5uyUP23LFVN5
-	 MrdCO7c40BTHsZP1+babbXDVeNX8JEuFasV8JZ7cMHaIAUAQJzejbqi62Q5BEiGipX8cm
-	 b5XiNPgNmHyKMZvZd0TDgLpfENE9nmMZ5I7W8jhRRWQXpkOBPVHNuMsFp2t41XbBqlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778668;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7nODbpw4xLNqkNb/ZmUDZ45Y08IUjMrABc0KMM8icA4=;
+	b=h0J7rJWsmzoM4kNedlMBHXljJADmFNpvsQS1LJujp1/i8C/UgAKgaonkS+v8jzDuzd3G
+	 8iamvVlukp24vcVHoENXEROlxsBPv8gEZmEUT517BJbxmqrz974PmmGm10sjsiSpy1gOE
+	 i6NspgA3mQAH8I1eQzFK961YNxAsWrSa+5ZeAmKJ31oE7Nbpt/Chfqtq91p6Ihoo3Y8Hi
+	 VhaV8DuFUKLMUxLE38w0liEPi3b1UfyJAIVoWKBPihi4qVYBv7XBttPzficAUtn9Rdpt7
+	 4hR81UUnEXKfzhcyBVmABcW5XlPHesb5g5PmHGTWmlZnKJYFMBWW197VgWGa6lzcVUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yk8PwEiY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2M42Ia48;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B4B606A31D;
-	Wed,  9 Dec 2026 01:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B0F606A330;
+	Wed,  9 Dec 2026 01:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38B0F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yk8PwEiY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9284C1F0092B;
-	Wed,  9 Dec 2026 01:08:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778532;
-	bh=WCxVVWMyKSctaoc/fHzh7NmuD2f+Pz/NT46EOpHYOIc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yk8PwEiYzgai2c24TM+5xZiUMejxoGxTmS1U7EJ3gowgsU8YOPjp1iVxPc7BNrJ83
-	 nPJkmw4pGrKblFjHZG5TZh1XrSXo8FACQY9BgzqOzNL7lHC8+RKP67R5qrZ2ve1Qrr
-	 Nyxsot8sB6cO3VWQNhCMW38LufJdFQ0lobPgxyTiTBBuS0rHuwR1rAnMbYyAMxitMl
-	 VaMHCfg9sZv2D5SchgtJS5vLCJxLwO+UJRab3q0Am2tChigccOi7N1coIyomj0ejPh
-	 8mLods63tkfoSZ6tEkaOG+332RTYT3iY8TFOjq7FXdpZB9/KwDo5bDcW9Z/E6fvYUv
-	 dFZIF0+mIG8RQ==
-Message-ID: <sashiko-outbox-257758@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] scsi: target: iscsi: only continue a Text command
- that is waiting for it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VG9tw6FzIFBlcmVzdHJlbG8=?= <tomas@solveintelligence.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, linux-rdma@vger.kernel.org
-In-Reply-To: <20261209005237.41766-2-tomas@solveintelligence.com>
-References: <20261209005237.41766-1-tomas@solveintelligence.com>
- <20261209005237.41766-2-tomas@solveintelligence.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2M42Ia48
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=7nODbpw4xLNqkNb/ZmUDZ45Y08IUjMrABc0KMM8icA4=; b=2M42Ia48zDoa2F+LfkD2JbJYZQ
+	zJV7O9Tl0fUwX6ldFvff4xKth2MX+Ewkm4wZTiLWcbByS8luGlBh36nFL99lI7aUIuW0cIb4FmxXZ
+	ldwAW8iKffBtHwVwJRiE2coA+zZe/Cs3Y6FXbAcdhlJLIX3ViYAdHHhNZZhN39iRwo4Shmn/Rkdkf
+	rg2vttiA4u96a1mD7sSNRNirnzX5ZOMBMa2ToJSMCWRoLg4HICcpwJgL1ksM3yJz0pyCAJ8ObYGhg
+	Iwl8xUORo4nsMepRuNY9bVKWft/qSKE7BwNns81VMSVP4tltz1VZKqfAQtgAHGJ56F60yCAD5nIxn
+	jPHvgyug==;
+Received: from [50.53.43.113] (helo=bombadil.infradead.org)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb6D5-0000000Af0f-3lAo;
+	Wed, 09 Dec 2026 01:11:07 +0000
+From: Randy Dunlap <rdunlap@infradead.org>
+To: linux-kernel@vger.kernel.org
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org,
+	Doug Gilbert <dgilbert@interlog.com>,
+	linux-scsi@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>
+Subject: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
+Date: Tue,  8 Dec 2026 17:11:04 -0800
+Message-ID: <20261209011104.2861034-5-rdunlap@infradead.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209011104.2861034-1-rdunlap@infradead.org>
+References: <20261209011104.2861034-1-rdunlap@infradead.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,178 +80,153 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:08:52 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] RDMA/isert: premature unlocked ISTATE_SENT_STATUS in
-  isert_do_control_comp()
-- [High] scsi: target: iscsi: ISTATE_SENT_STATUS check races with Text
-  Response TX
---
+David wrote in 2012 in fs.h
+(607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
+  probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
 
-commit 4b5af2895b1f15c89a4ed6a6760525370ed80cec
-Author: Tom=C3=A1s Perestrelo <tomas@solveintelligence.com>
+Move the block IO controls from fs.h to a more appropriate place
+in blkpg.h.
 
-scsi: target: iscsi: only continue a Text command that is waiting for it
+After this move, I did multiple cross-ARCH builds and found 3 drivers
+that need to include blkpg.h. They are patched separately (prior to
+this patch).
 
-This commit adds iscsit_find_text_cmd_from_itt() and uses it in iscsi_targe=
-t,
-isert, and cxgbit so that Text Request continuations only match a Text
-command in ISTATE_SENT_STATUS with a matching Target Transfer Tag and empty
-payload.  It also resets targ_xfer_tag to 0xFFFFFFFF when the final Text
-Response is built.
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+---
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: David Howells <dhowells@redhat.com>
+Cc: linux-block@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>
 
-Link: https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v3-1-75d=
-d3ef9ce30@jamessawyer.co.uk [1]
-Link: https://lore.kernel.org/r/sashiko-outbox-247965@kernel.org [2]
-Link: https://lore.kernel.org/r/sashiko-outbox-246280@kernel.org [3]
-Link: https://lore.kernel.org/r/sashiko-outbox-250522@kernel.org [4]
+ Documentation/userspace-api/ioctl/ioctl-number.rst |    3 
+ include/uapi/linux/blkpg.h                         |   42 +++++++++
+ include/uapi/linux/fs.h                            |   48 -----------
+ 3 files changed, 43 insertions(+), 50 deletions(-)
 
-> diff --git a/drivers/infiniband/ulp/isert/ib_isert.c b/drivers/infiniband=
-/ulp/isert/ib_isert.c
-> index efa8d7b7844c9..7cff1fafe649c 100644
-> --- a/drivers/infiniband/ulp/isert/ib_isert.c
-> +++ b/drivers/infiniband/ulp/isert/ib_isert.c
-> @@ -1287,7 +1287,7 @@ isert_rx_opcode(struct isert_conn *isert_conn, stru=
-ct iser_rx_desc *rx_desc,
->  		break;
->  	case ISCSI_OP_TEXT:
->  		if (be32_to_cpu(hdr->ttt) !=3D 0xFFFFFFFF)
-> -			cmd =3D iscsit_find_cmd_from_itt(conn, hdr->itt);
-> +			cmd =3D iscsit_find_text_cmd_from_itt(conn, hdr);
->  		else
->  			cmd =3D isert_allocate_cmd(conn, rx_desc);
-
-[Severity: Critical]
-Can using iscsit_find_text_cmd_from_itt() in iSER race with
-isert_do_control_comp() and cause a use-after-free and live DMA unmap on
-cmd?
-
-iscsit_find_text_cmd_from_itt() assumes that cmd->i_state =3D=3D
-ISTATE_SENT_STATUS means the previous Text Response completion and cleanup
-have finished.  In iSER, isert_do_control_comp() publishes
-ISTATE_SENT_STATUS without holding cmd->istate_lock and before calling
-isert_completion_put():
-
-drivers/infiniband/ulp/isert/ib_isert.c:isert_do_control_comp() {
-    ...
-	case ISTATE_SEND_TEXTRSP:
-		cmd->i_state =3D ISTATE_SENT_STATUS;
-		isert_completion_put(&isert_cmd->tx_desc, isert_cmd,
-				     ib_dev, false);
-		break;
-    ...
-}
-
-Because Part 1 of a multi-part SendTargets response has already reached the
-initiator by the time isert_do_control_comp() runs, a continuation Text
-Request from a remote peer (including over an unauthenticated discovery
-session) can race with it:
-
-isert_comp_wq                  CQ / tx_thread
-isert_do_control_comp()
-  cmd->i_state =3D
-    ISTATE_SENT_STATUS
-                               isert_rx_opcode()
-                                 iscsit_find_text_cmd_from_itt()
-                                   cmd->i_state =3D ISTATE_SEND_TEXTRSP
-                               isert_put_text_rsp()
-                                 iscsit_build_text_rsp() (sets FINAL)
-                                 ib_post_send() (Part 2 WR)
-  isert_completion_put()
-    unmaps Part 2 DMA          <-- live DMA unmap
-    isert_put_cmd()
-      !ISCSI_FLAG_TEXT_CONTINUE
-      iscsit_release_cmd(cmd)  <-- frees active cmd
-                               isert_send_done()  <-- use-after-free
-
-When isert_put_text_rsp() builds the final part, it overwrites
-isert_cmd->tx_desc.iscsi_header (clearing ISCSI_FLAG_TEXT_CONTINUE) and
-maps new DMA buffers.  isert_completion_put() then unmaps Part 2's live
-buffers while the HCA is reading them, and isert_put_cmd() sees the
-overwritten flags and frees cmd while Part 2's Send WR is still in flight,
-leading to a use-after-free and double free when isert_send_done() runs.
-
-The unlocked write to cmd->i_state in isert_do_control_comp() is also a
-data race with iscsit_find_text_cmd_from_itt() and lacks release-acquire
-ordering with cmd->targ_xfer_tag.  Setting cmd->i_state under
-cmd->istate_lock only after isert_completion_put() finishes its cleanup
-would avoid this.
-
-[ ... ]
-
-> diff --git a/drivers/target/iscsi/iscsi_target_util.c b/drivers/target/is=
-csi/iscsi_target_util.c
-> index c1888c42afdd5..fd110089e3e80 100644
-> --- a/drivers/target/iscsi/iscsi_target_util.c
-> +++ b/drivers/target/iscsi/iscsi_target_util.c
-> @@ -354,6 +354,45 @@ struct iscsit_cmd *iscsit_find_cmd_from_itt(
->  }
->  EXPORT_SYMBOL(iscsit_find_cmd_from_itt);
-> =20
-> +struct iscsit_cmd *iscsit_find_text_cmd_from_itt(struct iscsit_conn *con=
-n,
-> +						 struct iscsi_hdr *hdr)
-> +{
-> +	struct iscsit_cmd *cmd;
-> +
-> +	spin_lock_bh(&conn->cmd_lock);
-> +	list_for_each_entry(cmd, &conn->conn_cmd_list, i_conn_node) {
-> +		if (cmd->init_task_tag !=3D hdr->itt)
-> +			continue;
-> +
-> +		spin_lock(&cmd->istate_lock);
-> +		if (cmd->iscsi_opcode =3D=3D ISCSI_OP_TEXT &&
-> +		    cmd->i_state =3D=3D ISTATE_SENT_STATUS &&
-> +		    cmd->targ_xfer_tag =3D=3D be32_to_cpu(hdr->ttt) &&
-> +		    !ntoh24(hdr->dlength)) {
-> +			cmd->i_state =3D ISTATE_SEND_TEXTRSP;
-> +			spin_unlock(&cmd->istate_lock);
-> +			spin_unlock_bh(&conn->cmd_lock);
-> +			return cmd;
-> +		}
-> +		spin_unlock(&cmd->istate_lock);
-> +	}
-> +	spin_unlock_bh(&conn->cmd_lock);
-> +
-> +	pr_err("Text Request ITT: 0x%08x TTT: 0x%08x does not continue a Text R=
-esponse on CID: %u\n",
-> +	       hdr->itt, be32_to_cpu(hdr->ttt), conn->cid);
-> +	return NULL;
-> +}
-> +EXPORT_SYMBOL(iscsit_find_text_cmd_from_itt);
-
-[Severity: High]
-Can requiring cmd->i_state =3D=3D ISTATE_SENT_STATUS here break legitimate
-multi-part SendTargets discovery across all three transports?
-
-In TCP and cxgbit, iscsit_response_queue() transmits the partial Text
-Response via iscsit_send_text_rsp() before acquiring cmd->istate_lock and
-setting cmd->i_state =3D ISTATE_SENT_STATUS.  If the initiator's continuati=
-on
-Text Request arrives on the RX thread before that transition, this
-regression rejects it and tears down the connection:
-
-tx_thread (iscsit_response_queue) rx_thread (iscsi_target_rx_opcode)
-iscsit_send_text_rsp()
-  (partial Text Response on wire)
-                                  initiator sends continuation
-                                  iscsit_find_text_cmd_from_itt()
-                                    sees ISTATE_SEND_TEXTRSP
-                                    returns NULL  <-- false rejection
-                                  iscsit_add_reject() -> closes conn
-spin_lock_bh(&cmd->istate_lock)
-cmd->i_state =3D ISTATE_SENT_STATUS
-spin_unlock_bh(&cmd->istate_lock)
-
-On iSER the race window is even wider because isert_send_done() defers the
-ISTATE_SENT_STATUS update to isert_do_control_comp() on isert_comp_wq.  If
-isert_recv_done() -> isert_rx_opcode() runs first,
-iscsit_find_text_cmd_from_itt() returns NULL and isert_rx_opcode() returns
--EINVAL, which isert_recv_done() ignores without sending a response or
-reposting rx_desc, hanging discovery and leaking the receive descriptor.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209005237.4176=
-6-1-tomas@solveintelligence.com?part=3D1
+--- linux-next-20261207.orig/include/uapi/linux/blkpg.h
++++ linux-next-20261207/include/uapi/linux/blkpg.h
+@@ -5,8 +5,50 @@
+ #include <linux/compiler.h>
+ #include <linux/ioctl.h>
+ 
++#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
++#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
++#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
++#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
++#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
++#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
++#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
++#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
++#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
++#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
++#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
++#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
+ #define BLKPG      _IO(0x12,105)
+ 
++#if 0
++/* Some people are morons.  Do not use sizeof! */
++
++#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
++#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
++/* This was here just to show that the number is taken. */
++#endif
++/* A jump here: 108-111 have been used for various private purposes. */
++#define BLKBSZGET  _IOR(0x12,112,size_t)
++#define BLKBSZSET  _IOW(0x12,113,size_t)
++#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
++#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
++#define BLKTRACESTART _IO(0x12,116)
++#define BLKTRACESTOP _IO(0x12,117)
++#define BLKTRACETEARDOWN _IO(0x12,118)
++#define BLKDISCARD _IO(0x12,119)
++#define BLKIOMIN _IO(0x12,120)
++#define BLKIOOPT _IO(0x12,121)
++#define BLKALIGNOFF _IO(0x12,122)
++#define BLKPBSZGET _IO(0x12,123)
++#define BLKDISCARDZEROES _IO(0x12,124)
++#define BLKSECDISCARD _IO(0x12,125)
++#define BLKROTATIONAL _IO(0x12,126)
++#define BLKZEROOUT _IO(0x12,127)
++#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
++/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
++/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
++#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
++/* 143-145 are used by storage element management for zoned block devices. */
++
+ /* The argument structure */
+ struct blkpg_ioctl_arg {
+         int op;
+--- linux-next-20261207.orig/include/uapi/linux/fs.h
++++ linux-next-20261207/include/uapi/linux/fs.h
+@@ -272,54 +272,6 @@ struct file_attr {
+ #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
+ #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
+ 
+-/* the read-only stuff doesn't really belong here, but any other place is
+-   probably as bad and I don't want to create yet another include file. */
+-
+-#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
+-#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
+-#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
+-#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
+-#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
+-#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
+-#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
+-#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
+-#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
+-#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
+-#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
+-#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
+-#if 0
+-#define BLKPG      _IO(0x12,105)/* See blkpg.h */
+-
+-/* Some people are morons.  Do not use sizeof! */
+-
+-#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
+-#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
+-/* This was here just to show that the number is taken -
+-   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h. */
+-#endif
+-/* A jump here: 108-111 have been used for various private purposes. */
+-#define BLKBSZGET  _IOR(0x12,112,size_t)
+-#define BLKBSZSET  _IOW(0x12,113,size_t)
+-#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
+-#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
+-#define BLKTRACESTART _IO(0x12,116)
+-#define BLKTRACESTOP _IO(0x12,117)
+-#define BLKTRACETEARDOWN _IO(0x12,118)
+-#define BLKDISCARD _IO(0x12,119)
+-#define BLKIOMIN _IO(0x12,120)
+-#define BLKIOOPT _IO(0x12,121)
+-#define BLKALIGNOFF _IO(0x12,122)
+-#define BLKPBSZGET _IO(0x12,123)
+-#define BLKDISCARDZEROES _IO(0x12,124)
+-#define BLKSECDISCARD _IO(0x12,125)
+-#define BLKROTATIONAL _IO(0x12,126)
+-#define BLKZEROOUT _IO(0x12,127)
+-#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
+-/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
+-/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
+-#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
+-/* 143-145 are used by storage element management for zoned block devices. */
+-
+ #define BMAP_IOCTL 1		/* obsolete - kept for compatibility */
+ #define FIBMAP	   _IO(0x00,1)	/* bmap access */
+ #define FIGETBSZ   _IO(0x00,2)	/* get the block size used for bmap */
+--- linux-next-20261207.orig/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ linux-next-20261207/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -87,8 +87,7 @@ Code  Seq#    Include File
+ 0x10  00-0F  drivers/char/s390/vmcp.h
+ 0x10  10-1F  arch/s390/include/uapi/sclp_ctl.h
+ 0x10  20-2F  arch/s390/include/uapi/asm/hypfs.h
+-0x12  all    linux/fs.h                                                BLK* ioctls
+-             linux/blkpg.h
++0x12  all    linux/blkpg.h                                             BLK* ioctls
+              linux/blkzoned.h
+              linux/blk-crypto.h
+              linux/blkdev.h
