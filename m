@@ -1,66 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747485;
-	b=rtyOY9Tg+ZQixSIkyvgPV2LwwseeVWjfjfrm0KBak/8tNopjKqPTDPyoan4bEjJGr+Qc
-	 g5ZHw0G4+48o+On87Hg5soTouONud2/W/xm/0oa+usXqxGKUoNiJmBgSFIoBhwvzbNO0U
-	 BFJoP7Ovf5+dkZDYlb2Na32oefUCfd9mb85EQJ18CWDYwcenR03c3dx4XzYsr/cicpeWM
-	 99yvUYPgWf8tHBA3UtzUYBW72A3xblGN2IsjNqZeeNLB84ME88jDAwZGwTxtvOc3vYZT1
-	 HIhWUhYR2CkqedN1f2uD0/y/FF7Ew6JdVsl2l750+3LdeQ0F5+0yr+IiGnZk9xUYwDQ==
+	t=1796777563;
+	b=MoKqX9UfzSmD0eFrMmfdGk+0PwinG+1T2Qi/tbLxBGq5YB9/iNLJK+OaWthLX/uqlChP
+	 wNh6C3idpRPfUnH7Vn5ppCsVFEjGUO6QM7ir5LAVBfI4Y2le34/y2xulpZkUk3Pid+GaT
+	 7tCrOFXrlbMTCxWTwO8LuX63JoBmlAsjqmpOkOy97NiN50RMOYn4gCmctCbY8uZRS/Ve7
+	 cGYOibSQImebfD3JIGtS4A6TAmS553eTsHPGpkt5zhzS6hYVAynHIUkhsfhtUwofenSIi
+	 X5CJqzdRu4uo5/UTNixjJclRQuLBIkYrjiLp2DL2HxWybHae6bmERBsUoXx1t4a48iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747485;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777563;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ECVNMkaOqwN55yXuWTAQzN/EbJfPr8e3xpnpON1xJDE=;
-	b=mUSmreJPvxkpP1Fuz9Qbz5ujluAUO9vwZa1vKhzPn237dpR37AokAe5MWCrQy1/8HrR9
-	 dxA97i+QVVBz9RklrF4CEIxJwFGlbqweC6uReWJkcVrA9NfuJbgZElk85Um/kk1fwidVc
-	 SEvoTFp8kvBsZ3i9KbM+7393UTODD5eRhGYC/cNhPGevrF83V4qx/S0XPIFLQAxgqKLxl
-	 nG/11WM2YRGvhhRxD1WDWeZPHSqXh+6S5poqOOuLbuSr2nCEggUXrPSGlW1tgagkO7YJx
-	 caU6Rq5Jtetkvpjw47QSAG/ldyWfODHedpv/M6issxGb+Os8AI9LMUjaHZ+fQe0qUqw==
+	bh=j6OG5bIFp9poNYXEbEsClypeJt+kTQGZrfCgcDz5hmY=;
+	b=3+9AdAmciZOhKYkd/bldartsPTEWD3RS7UqPSxXem75TdM9DL4IsVPmg5Mmx5m2OFnqT
+	 ofKbnMQ4ZnR70MummzO3blLmgmYWKId2q7wuSADm8QGw48AnNNx6Ml7rbL/FOnHbsyfSx
+	 rxVf/SxPbMhX5Ej4S3PZ1Xhk7NLAV5NrWFqjsV3xIEOGCjA7Y7f0zvQOgUey+1mIrSVGW
+	 yN/YCZBa04ByBDSNIwKVHMyE0cHOx2RkYfidY4KqDmDO2RfO4Lq2MpZlBP4naq/WtBjC8
+	 IlHEZzlFcRv0JLZ96sD9JikRW6Q7swGCfTGFZDzC2BSblFgqEuAmUjT3rSF9eIJiF6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=1s3UNbS4;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=solveintelligence.com;
+	spf=pass smtp.mailfrom=solveintelligence.com;
+	dkim=pass header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=LbboGtL4;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CF5606A68B;
-	Tue,  8 Dec 2026 16:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CF5606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061F0606A31D
+	for <linux-scsi@vger.kernel.org>; Wed,  9 Dec 2026 00:52:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061F0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=solveintelligence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=solveintelligence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=1s3UNbS4
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jkPcD6T1Lzlfvpx;
-	Tue,  8 Dec 2026 16:31:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796747480; x=1799339481; bh=ECVNMkaOqwN55yXuWTAQzN/E
-	bJfPr8e3xpnpON1xJDE=; b=1s3UNbS4PRMZtsa2pxeyT3NLYeY1/aIYSU8Mun8p
-	g8E249kmI5xSq0/YOXM116/FUpgsLXssYs/FAeJlnzFX3IF7thRKDkOSXMU+1HZC
-	IAqUZIQE0niKpnpW/VjsVlN+0Pj6MOE64ngRq60H4/aWrDcBTn6yuqrT4lwSSbnZ
-	9ayzIyQb8zzrqn+k9XwHDBsMqxUIe3oUsn4IovtMYmgdXDklMEPgPnYvRnHm45i+
-	ghcBgb0F0a8hhvWW5y1hXPjWtcQ6CW91rPa9lRjgdSIATUoROlRCABESoSPzkmAC
-	okU902JuQrp81M24RLjzDrPDdntPw+AxHZJ69yW8rx55Nw==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id QJv6dRSOoOIz; Tue,  8 Dec 2026 16:31:20 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:20c:4aa8:6b97:1242] (unknown [104.135.182.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jkPc76qfNzlfvpq;
-	Tue,  8 Dec 2026 16:31:19 +0000 (UTC)
-Message-ID: <43f414b8-f897-413b-9f54-5398332ab95a@acm.org>
-Date: Tue, 8 Dec 2026 08:31:15 -0800
+	dkim=pass (2048-bit key) header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=LbboGtL4
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a357b1c649so232315f8f.3
+        for <linux-scsi@vger.kernel.org>; Tue, 08 Dec 2026 16:52:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=solveintelligence.com; s=google; t=1796777560; x=1797382360; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j6OG5bIFp9poNYXEbEsClypeJt+kTQGZrfCgcDz5hmY=;
+        b=LbboGtL4OAN0WtUJu/IedZw8oRAC96gFbQ3FMbwY8wQGkXaCadOUmHNE3lYxuCqB+r
+         cl191q1TA2EAbD5I9wnR3gEuwqH6L53JqmVTauh0lXP47NoiqkdpxlecmIJprtaV07lz
+         NSHmxoWV6JCQvCD8F1M3huuLlUbqNha+4LuIuBjUumMf9rqjyjjJqvch+5HVll7UPHlz
+         PI6LSmbBA7sg9Iqb8bHGgtiS72AJ1CUQG87/mvN63fEXWQ2hcg1VRUEnU3moePTkQnh7
+         LlM7h1CYJFH0cuqUzNqeKJTWIUCMsH7zbrf6vEqGwSMlsBD7s8o6E80jTj8iZBL6FIFe
+         MZ8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796777560; x=1797382360;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=j6OG5bIFp9poNYXEbEsClypeJt+kTQGZrfCgcDz5hmY=;
+        b=T0eNaNPY9kTFOvgCy8qYZrTkX2G1+IfpQwhRmBkxIPA3Tt9fo4Vhz+nS7hyx+CtTQA
+         gPtok1Q2b/JbaX22C3HHXJYzEJt5X577GMkaW8GdHT6KJvdevgRFmNWTzwpMhd9xC+XJ
+         q1knIP/qO1bLyvOC/b9t0z/p0y4sQXnDorMxc3ZxbxxiFn0Ok4zGEMPU/QHfFNuBAeIx
+         gPOw95K3kCw0KtOdxmuNOsoqSdV0OHj+HjQBCOf2MpDaHGLkanVfbMJfqAh8BTHqiAaz
+         1q9ruCdZB2MvwvwTV4Yms4cKK32ygxrB+iE2OwJgzyMhWQVfifD09GXkwa6H1rcZJhdO
+         8+vw==
+X-Gm-Message-State: AB4q+uG5beObaO1MSBE48LAmcDyysQqu49ZyTgJEZSRSYX0WxJNzLVXd
+	pcrAwHLRy/WmB7rVMqbV8UAzGiS6sz37pr+Wt7kwjvvvXaoSgEDYSNoTvh7ui8ybO0k=
+X-Gm-Gg: AZFdTZemX8e6IlLea69sX8Pt4Cw7i1fRdO+wcffN78w7k134aUDeyH1udcGk7honB+z
+	EgrHp7wDuL6d8ut7hH5GJULtAYejQ+uLtrwBPgb5B3HUFoMI3FsxwE17GEXSUhvlKp226DHCwdE
+	g3Kzx8BTnRAkbOlYWEQHq6SMlvUoxWoT5uXHuBVSVG6v07ckaFVkZfo339SWooKztHja5Of0A2b
+	yWJgtbMd6bPf4TZxXrDcdvflyvDueSM1Fp8eLtO0eLpsKerWrH731DNzgcXbpUpL2vvYzdLlX1T
+	GbG1T4Q4EE0pwxwpFE68Wd2rFeXY0/p6Gy1uZm4tHNVM/e9nykB6wHluOAGbJjkuMCGUXLpmhPr
+	Td7xGKhdRmtDR8FCYFEtzvv/gezshuY0KrvYDd4vFaLbrdQaGX3reXhs511fSrLnWH1O8M4EhqF
+	Q9bixmt1wsktB8WYeXKMo3yIcbjJ5BtPTblmPrwy6E/T25+AHYxjgaym87ETJoM+n+HUeJuCr34
+	RO3agRUER154/2tGtKLqaNIDgiNZbOix7UxBPG/XIY9gS43krJm8XEgYtyLnDKDfloxCFX/qt1f
+	mEBUiBqBNfyfKdxszkTAtLHXiLdnmOQs9nyaDonCiZOcCHPySvF0cmlBYay1pr4SslswWk46nBf
+	s53noda5H38te65KAtUxGZ1TIr7R/F1EQFVEPnmNyRtXEoyq+UOQMd9CjKfTFkrOM62z/mbo01O
+	M7Lo4XDO0UKrS9HbAqDXj/q3+CXg==
+X-Received: by 2002:a05:6000:29c9:b0:4a4:4229:c3a2 with SMTP id ffacd0b85a97d-4e0453c741emr1407214f8f.11.1796777560382;
+        Tue, 08 Dec 2026 16:52:40 -0800 (PST)
+Received: from localhost.localdomain ([213.86.244.133])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca70e7sm2856613f8f.2.2026.12.08.16.52.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 16:52:40 -0800 (PST)
+From: =?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>
+To: mkp@kernel.org,
+	sagi@grimberg.me,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	=?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>
+Subject: [PATCH 0/3] scsi: target: iscsi: fix Text continuation handling
+Date: Wed,  9 Dec 2026 00:52:33 +0000
+Message-ID: <20261209005237.41766-1-tomas@solveintelligence.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -70,78 +101,86 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] scsi: ufs: core: Support multi-run FOM averaging
- during TX EQTR
-To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>,
- Randall Huang <huangrandall@google.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
- Bean Huo <beanhuo@iokpp.de>, Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>,
- Peter Wang <peter.wang@mediatek.com>, linux-kernel@vger.kernel.org
-References: <20261208023330.1546554-1-powenkao@google.com>
- <20261208023330.1546554-3-powenkao@google.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261208023330.1546554-3-powenkao@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 12/7/26 6:33 PM, Po-Wen Kao wrote:
- > +static unsigned int txeq_meas_loops = 1;
- > +module_param_cb(txeq_meas_loops, &txeq_meas_loops_ops, 
-&txeq_meas_loops, 0644);
- > +MODULE_PARM_DESC(txeq_meas_loops, "Number of measurement iterations 
-per preset during TX EQTR (default: 1, range: 1-100)");
+A Text Request with a valid Target Transfer Tag continues a SendTargets
+response that did not fit into one Text Response.  The target matches
+it to a command by Initiator Task Tag alone, and that goes wrong in
+more than one way.  This series fixes the ones I could reproduce:
 
-Since use_txeq_presets (default: false) defines "Presets" as the 8
-M-PHY pre-defined combinations, saying "per preset" here could be read
-as applying only when use_txeq_presets=true. Consider phrasing this as
-"per TX EQ setting" or "per (PreShoot, DeEmphasis) combination".
+  1/3  The request is accepted for any command with that tag, in any
+       state, and also a second time for the same part.  A discovery
+       session, which needs no authentication by default, can use this
+       to make the TX thread free a Text command twice, or use it after
+       it has been freed.  Checking the opcode and the Target Transfer
+       Tag does not prevent that; the state of the command has to be
+       checked as well.
 
- > +struct tx_eqtr_fom_ctx {
- > +	struct tx_eqtr_fom_accum host;
- > +	struct tx_eqtr_fom_accum device;
- > +	u32 best_host_fom_sum[UFS_MAX_LANES];
- > +	u32 best_device_fom_sum[UFS_MAX_LANES];
- > +};
+  2/3  An initiator that follows the protocol crashes the TX thread when
+       the reply to SendTargets=<name> needs more than one part, because
+       the text of the request is freed when it is continued.
 
-This mixes two different lifetimes in one structure: host/device are
-per-setting accumulators reset on every call to
-ufshcd_measure_tx_eqtr_fom(), whereas best_{host,device}_fom_sum are
-per-sweep state only used by ufshcd_evaluate_tx_eqtr_fom().
+  3/3  Every continued part leaks the buffer of the previous one.
 
-Since struct ufshcd_tx_eqtr_data is only allocated transiently for
-__ufshcd_tx_eqtr() and already tracks the best host/device settings,
-storing best_{host,device}_fom_sum there (or keeping them separate from
-the per-setting accumulator) would let ufshcd_measure_tx_eqtr_fom()
-work solely on the per-setting accumulator and let
-ufshcd_evaluate_tx_eqtr_fom() take a const pointer to it.
+Patch 1 overlaps with James Sawyer's "reject Text data on a
+continuation request" [1], and it tries to take into account what the
+Sashiko reviews said about that patch and about two of Andrew
+Stellman's [2][3][4].  The command that was looked up is never turned
+into a Reject, and a request that does not qualify is handled like one
+with an unknown Initiator Task Tag: a Reject from a new command, and
+the connection is dropped, so no data segment is left unread.
 
- > +static void ufshcd_accumulate_tx_eqtr_fom(struct tx_eqtr_iter *iter,
- > +					  struct tx_eqtr_fom_accum *accum,
- > +					  int num_lanes)
+Tested on mainline a881f0a88e12 and with the series applied to 7.3.8,
+arm64 under QEMU, iSCSI over TCP, with KASAN and with a non-debug
+configuration:
 
-@iter is not modified here and can be const.
+ - The reproducers for patches 1 and 2 trigger without the series and
+   no longer do with it.
+ - SendTargets=All and SendTargets=<name> complete in one part and in
+   several (12 targets, one of them with 24 portals,
+   MaxRecvDataSegmentLength=512), and SendTargets=All returns the same
+   bytes as before the series.
+ - 3000 SendTargets=All exchanges of five parts each grow kmalloc-512
+   by 12012 objects without the series and by none with it.
+ - About 20000 sessions sending a random mix of valid and invalid Text
+   Requests (15500 of them against KASAN kernels), and 13 minutes of a
+   protocol fuzzer in three guests (about 6500 tests, 60000 PDUs), left
+   nothing in the kernel log with the series.  Without it the same mix
+   triggers the double free of patch 1 within seconds.
 
- > +	for (lane = 0; lane < num_lanes; lane++) {
- > +		u8 avg_fom = (u8)(accum->fom_sum[lane] / meas_loops);
- > +
- > +		iter->fom[lane] = avg_fom |
- > +			(accum->precode_en[lane] ? RX_FOM_PRECODING_EN_BIT : 0);
- > +	}
+isert and cxgbit are compile-tested only (W=1, no new warnings).
 
-Consider using DIV_ROUND_CLOSEST(accum->fom_sum[lane], meas_loops)
-instead of truncating division. Truncation introduces a downward bias
-of up to (meas_loops - 1) / meas_loops in the stored and debugfs FOM
-values, and combined with "if (fom_value && ...)" in
-ufshcd_evaluate_tx_eqtr_fom() it rejects a setting whose average is
-between 0.5 and 1.0 (e.g., 19/20 -> 0). DIV_ROUND_CLOSEST() still
-stays in [0, 127] (<= RX_FOM_VALUE_MASK) and is unchanged when
-meas_loops == 1.
+Not addressed: when a target has several portals, the later parts of a
+split reply repeat entries that an earlier part already carried, as far
+as I can tell because iscsit_build_sendtargets_response() subtracts the
+TargetName line from skip_bytes once per portal.  The series does not
+change that.
 
-Thanks,
+The reproducer for patch 1 goes to the maintainers separately.
 
-Bart.
+I used an AI assistant (Claude) to find and analyze these problems, to
+write the patches and to run the tests above.
+
+[1] https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v3-1-75dd3ef9ce30@jamessawyer.co.uk
+[2] https://lore.kernel.org/r/sashiko-outbox-247965@kernel.org
+[3] https://lore.kernel.org/r/sashiko-outbox-246280@kernel.org
+[4] https://lore.kernel.org/r/sashiko-outbox-250522@kernel.org
+
+Tomás Perestrelo (3):
+  scsi: target: iscsi: only continue a Text command that is waiting for
+    it
+  scsi: target: iscsi: keep the SendTargets key across Text
+    continuations
+  scsi: target: iscsi: free the previous part of a SendTargets response
+
+ drivers/infiniband/ulp/isert/ib_isert.c     |  8 ++---
+ drivers/target/iscsi/cxgbit/cxgbit_target.c |  2 +-
+ drivers/target/iscsi/iscsi_target.c         | 24 ++++++++-----
+ drivers/target/iscsi/iscsi_target_util.c    | 39 +++++++++++++++++++++
+ include/target/iscsi/iscsi_target_core.h    |  2 ++
+ 5 files changed, 61 insertions(+), 14 deletions(-)
+
+-- 
+2.47.3
+
