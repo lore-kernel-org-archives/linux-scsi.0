@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900823;
-	b=AkZDXdEs4ceJjIMiHA9HFaLVzFwOedxxF2VGX0rNquvpXdvvBQIaioIVtmaHRwlp8ca2
-	 EQKqz4YD3r3XcmSn0w64q8Gj3MS95TbJbp9ahCY3O3OAtGLV5McCinEeWNmT7lQot/gSK
-	 jjjroFMl/T40yezaxEysHSzIIUxGuBB6RCoacF44Sm4Pl1oVgMFCKj0mXXJHftV/e3cOJ
-	 3T2gMMx/1hsyTnaQH8tSl9YHwAotbbsVePSUc+3I1rI4eZ/2PMy6IuIP2454a2J9BAYny
-	 q/i/qTrT7uLCLREP3uwGqQlWn7h5BP/myXFPznUFge/MMx0mTVvJ/WmHiXxgN/rZa1Q==
+	t=1796901941;
+	b=ZC0kdPQqXYojZqEp0P+Pu1RErGxVxN4oixiMQ6vea5z/Yo+3iUeWx7QHdJ+lCGdCDa7z
+	 GBp5kDJq7jRJyc0J2WFUpd1/vWynoKaUuZmtuRzTtoCEa+avWKrBiHEPaV8zrvIum0fPx
+	 3MVXFnkNnLwedw+G5XCIUHAUb7DiZfE9DmT+c2Qhuotpj47Mjo3mgPG4iUSl91SmbjdkO
+	 v+yo91JhZMOD8gS+m1SqSu9VvVZpfS8ixKD1M9PB0kpPb59tL5G6XJj6dQoqnGrjNhvPk
+	 sKHnjz3LE9uk72VUsNrLjXaib/PBKoGRat93QtB6LhT3UWon4WV8tA8qbMppNhXW8LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900823;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=SqQjJ9P+bGhF3ZXH5Uie084Ew4VL5hwCh7qValbjH4c=;
-	b=pYZpJfmmHL+dopEuBZqiJKxb4/rvzU9UI6GChh7EHgKmjwpwtseqP6bshtExODd7XPfv
-	 EucQ/dFYhXYcNije6uqTLJ/i1BhUn0hHG24avaEqbCbL/fX1+OQBwAgHqvTOAOqWEhrNm
-	 0PEir4k9poRtwkmCAMcwmg4jPP0rUudV0uMtY/ZGXWyknMu3jarrkWQvhWmJUHubpZUB1
-	 52u7YA5riJSPCU9v3AygvmKnOkGzZYtvznqWBfXL01pSu+20Ua5JL6F/pue17qbO1gUC2
-	 B04GqQ6rScG2/7xLFCZdpjj/2O/fjyuiw/z/ZTAXZh6c3G5GSWhIcdcKOJC5QwGkRNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901941;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dNDy0Mem8DoJ0QnA8jbF0BMj+oLJZFytC9Hwgtsx3wc=;
+	b=oZhpG1djN0pdwXxDtigyGMvX9eBx+LKV/VsopaWjQ4uOY2DfTkpCAF3ZxtZufG+9fdq6
+	 8Wt6GSZXiYSxh8jIZBe8oTOoCdM7Md1Dx0tsvWGfz1h8ghft498vQm9dUcWey6xyrhnKJ
+	 AvwUAYzOBqHw+dvT9a+yCf2amsuekYfsegCB/VjQvoBh6nGWRXscW1eCNGsSYEMmcabhy
+	 JF8Pt/P3iaL/vgWwTeTxMZ4x5OBVzwerRqi8+yXEuv2duIQ3KLEhZM8y2ODvkz/7hI1dm
+	 yRzwmWeCryCH/aPR+dwLeqIxWj0dJpoBuI5AY6ljvMV3jnoahDjLdagQI/LcncAoqLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Y0hxnj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buF+4gWA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1D9606A31A;
-	Thu, 10 Dec 2026 11:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E77606A687;
+	Thu, 10 Dec 2026 11:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Y0hxnj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD4A1F0092B;
-	Thu, 10 Dec 2026 11:06:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buF+4gWA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23F291F00A06;
+	Thu, 10 Dec 2026 11:25:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796900823;
-	bh=SqQjJ9P+bGhF3ZXH5Uie084Ew4VL5hwCh7qValbjH4c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=i2Y0hxnjbG5vjJ5qN4SBKeQQZSTR/IeO6paPA895zjamrHjbFN7oR7MET63g5I+38
-	 aNP629xHWnc9Faq6X90MDT2drtc/WKXL4kTJAj0vwockfh8Uf9pfYCil5OXYOKSfzx
-	 gHssm+HD9QC08RvUJTD9HVHYv740L19GbYKlSnNWIx0280JPg7vKyBJZPHv0Tod5GH
-	 q1MIP9T90kVgLRW08TvrRIgFdWoroTqx9NpPuunk9CyDnqpfwNUDln4HErdpgnckcS
-	 4cwH66WAAxpSSFxQTqHnLjdZIY0hFNxY7+69mFDIpIWZl259MbNABr/iIbnvUoyJdV
-	 GRZvvLoVqHJng==
-From: Yixun Lan <dlan@kernel.org>
-Date: Thu, 10 Dec 2026 11:06:32 +0000
-Subject: [PATCH v11 2/2] scsi: ufs: spacemit: k3: Add UFS Host Controller
- driver
+	s=k20260515; t=1796901941;
+	bh=dNDy0Mem8DoJ0QnA8jbF0BMj+oLJZFytC9Hwgtsx3wc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=buF+4gWAO6UdV6n8HyhzX/MSjZj0cABE1M0GPGi3yVBUbfZQkccHc0IFXdtgmJ1Wf
+	 A+fsGQm+9jkCfILseZ5jkFqh8QHwL+NNQKSKIbFcLc0ktmcJLXzZ3lTdVXNBB9hsox
+	 0avNf8YDN4gUXCogYDU9AldEgfHw+D8fdKCiqX4nTKATd0O0ytSvpzkjGFuwiaIbv/
+	 b1vNnn6OL22RhL2eNB61/k/avU5r3xPLxgjRSK5MThKWFzmS0kC9oaUWfuDekY6Aj0
+	 28RXyQc2TCt1/60sJ+uZBKlZxMKhG+761S/YtleTHvQZ37tb5nSHLgXsmMe9/RyCX3
+	 tshBhTYLi16JA==
+Message-ID: <sashiko-outbox-260905@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/2] scsi: ufs: spacemit: k3: Add UFS Host
+ Controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yixun Lan" <dlan@kernel.org>
+Cc: linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
+References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+ <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -53,773 +61,147 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
-References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
-In-Reply-To: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Avri Altman <avri.altman@sandisk.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
- Aurelien Jarno <aurelien@aurel32.net>, 
- Jennifer Berringer <jberring@redhat.com>, 
- Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Yixun Lan <dlan@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=22788; i=dlan@kernel.org;
- h=from:subject:message-id; bh=7gyZrpYsxJIECX75uix9WiLbigYt60ygtYak97BWAK8=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrGofBXqdCGW/3EP5+2Z1jWafntIqCkXSDHzb7O
- 0E+AAjQKVyJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaxqHwRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+1DGg//c1YMvnfJfc1kk9NAqIetMVrTuVlR7kIUMyM6x16d8Ef5VqQzKyUa+
- dw5F+mHG6zZgbdqGCoUUWhDM/M4dg6e1OEelEDoUuLLJ7+JtKH3JsA4LXCX6pAznSZ+8CVTtgnp
- OxFe27r2rp13ZIG5OzlP33oV8ESozmAeV7NGUTqUpjQoAOD99rCWsLQ76pHvsss5jS2YvhoTrLL
- 3jei0LiL+uuCUbFLBJmes65/xkwl8a391y3k+OsOfb5JEZHfe+jxP+29fSRCkKpiT5tiSf1PkMO
- d5MSi2hYx/LTvoO/TPG3rmOF3sKBost1LXMQ+tUFeiydJ8BCcz4PcCR/NorJIl9XlqIavYcxQ2y
- 1kWiVFqescTxQNqkEFX1ENkKs7L14BQPysj8hiPYFho/TpqQlbfvWVrOTkBDFFtGDC1Wde97A/Z
- xpTLPn2hmYhPkqtJsjiChNr108PwXKQrQQey55xjP6WOC/cVawvo9abWFfoP/AhWmcS4AF08PPu
- 6nqLsUHWYzVPDal5i7NScPZJyBDSdRqnY5/YN0+ysds/cPiJri2Mm/zVpplVjqYl1021ZQk8MBI
- jl8Mjw2bd3NVj0Ch/d8hCeXFpdndeC+DfiiDi2qm4xqnj9GNzBZ5F3s/cmkfLkpCHU1DAMUMlLR
- Lnj2zn38Gqmuo6nF3qaTJCk3ZIGTHA=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
+Date: Thu, 10 Dec 2026 11:25:40 +0000
 
-SpacemiT K3 SoC consist of UFS (Universal Flash Storage) Host Controller
-which has features compatible with JEDEC UFS 2.2, MIPI UniPro v1.61 and
-M-PHY v3.0 standard.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] scsi: ufs: spacemit: broken timeout recheck in
+  ufs_spacemit_check_hibern8()
+- [Medium] scsi: ufs: spacemit: zero clk_gating_wait_us passed to
+  fsleep() on UFS 2.x
+- [Medium] scsi: ufs: spacemit: hardcoded 2-lane poll in
+  ufs_spacemit_check_hibern8()
+--
 
-Tested-by: Aurelien Jarno <aurelien@aurel32.net>
-Tested-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
-Signed-off-by: Yixun Lan <dlan@kernel.org>
----
- drivers/ufs/host/Kconfig        |  13 +
- drivers/ufs/host/Makefile       |   1 +
- drivers/ufs/host/ufs-spacemit.c | 610 ++++++++++++++++++++++++++++++++++++++++
- drivers/ufs/host/ufs-spacemit.h |  52 ++++
- 4 files changed, 676 insertions(+)
+commit d14bfe8dfbc68c82afa214578e87263121a9fc57
+Author: Yixun Lan <dlan@kernel.org>
 
-diff --git a/drivers/ufs/host/Kconfig b/drivers/ufs/host/Kconfig
-index ff170c0b6da0..fbc0ecaa3bb4 100644
---- a/drivers/ufs/host/Kconfig
-+++ b/drivers/ufs/host/Kconfig
-@@ -132,6 +132,19 @@ config SCSI_UFS_VARIABLE_SG_ENTRY_SIZE
- 	bool
- 	default y if SCSI_UFS_EXYNOS && SCSI_UFS_CRYPTO
- 
-+config SCSI_UFS_SPACEMIT
-+	tristate "SpacemiT UFS controller driver"
-+	depends on SCSI_UFSHCD_PLATFORM && (ARCH_SPACEMIT || COMPILE_TEST)
-+	depends on RESET_CONTROLLER
-+	help
-+	  This selects the SpacemiT specific additions to UFSHCD platform driver.
-+	  UFS host on SpacemiT needs some vendor specific configuration before
-+	  accessing the hardware which includes PHY configuration and vendor
-+	  specific registers.
-+
-+	  Select this if you have UFS controller on SpacemiT chipset.
-+	  If unsure, say N.
-+
- config SCSI_UFS_SPRD
- 	tristate "Unisoc specific hooks to UFS controller platform driver"
- 	depends on SCSI_UFSHCD_PLATFORM && (ARCH_SPRD || COMPILE_TEST)
-diff --git a/drivers/ufs/host/Makefile b/drivers/ufs/host/Makefile
-index 7d8db67eb23c..a3c447b8fc21 100644
---- a/drivers/ufs/host/Makefile
-+++ b/drivers/ufs/host/Makefile
-@@ -13,6 +13,7 @@ obj-$(CONFIG_SCSI_UFS_HISI) += ufs-hisi.o
- obj-$(CONFIG_SCSI_UFS_MEDIATEK) += ufs-mediatek.o
- obj-$(CONFIG_SCSI_UFS_RENESAS) += ufs-renesas.o
- obj-$(CONFIG_SCSI_UFS_ROCKCHIP) += ufs-rockchip.o
-+obj-$(CONFIG_SCSI_UFS_SPACEMIT) += ufs-spacemit.o
- obj-$(CONFIG_SCSI_UFS_SPRD) += ufs-sprd.o
- obj-$(CONFIG_SCSI_UFS_TI_J721E) += ti-j721e-ufs.o
- obj-$(CONFIG_SCSI_UFS_AMD_VERSAL2) += ufs-amd-versal2.o ufshcd-dwc.o
-diff --git a/drivers/ufs/host/ufs-spacemit.c b/drivers/ufs/host/ufs-spacemit.c
-new file mode 100644
-index 000000000000..3f1dd14388cd
---- /dev/null
-+++ b/drivers/ufs/host/ufs-spacemit.c
-@@ -0,0 +1,610 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2026 SpacemiT (Hangzhou) Technology Co. Ltd
-+ */
-+
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/reset.h>
-+
-+#include <ufs/ufshcd.h>
-+#include <ufs/ufshci.h>
-+#include <ufs/ufs_quirks.h>
-+#include <ufs/unipro.h>
-+
-+#include "ufshcd-pltfrm.h"
-+#include "ufs-spacemit.h"
-+
-+struct ufs_spacemit_dme_attr_val {
-+	u32 attr_sel;
-+	u32 mib_val;
-+};
-+
-+static int ufs_spacemit_dme_set(struct ufs_hba *hba,
-+				const struct ufs_spacemit_dme_attr_val *v,
-+				int n)
-+{
-+	int ret = 0;
-+	int attr_node = 0;
-+
-+	for (attr_node = 0; attr_node < n; attr_node++) {
-+		ret = ufshcd_dme_set(hba, v[attr_node].attr_sel,
-+				     v[attr_node].mib_val);
-+
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int ufs_spacemit_get_tx_fsm(struct ufs_hba *hba,
-+				   u32 *tx_fsm_stat0,
-+				   u32 *tx_fsm_stat1)
-+{
-+	u32 attr_sel;
-+	int err;
-+
-+	attr_sel = UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
-+				   UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0));
-+
-+	err = ufshcd_dme_get(hba, attr_sel, tx_fsm_stat0);
-+	if (err)
-+		return err;
-+
-+	attr_sel = UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
-+				   UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1));
-+
-+	return ufshcd_dme_get(hba, attr_sel, tx_fsm_stat1);
-+}
-+
-+static int ufs_spacemit_check_hibern8(struct ufs_hba *hba)
-+{
-+	unsigned long timeout = jiffies + msecs_to_jiffies(HBRN8_POLL_TOUT_MS);
-+	u32 stat0 = 0, stat1 = 0;
-+	int err = 0;
-+
-+	do {
-+		err = ufs_spacemit_get_tx_fsm(hba, &stat0, &stat1);
-+		if (err || (stat0 == TX_FSM_HIBERN8 &&
-+			    stat1 == TX_FSM_HIBERN8))
-+			break;
-+
-+		usleep_range(100, 200);
-+	} while (time_before(jiffies, timeout));
-+
-+	/*
-+	 * we might have scheduled out for long during polling so
-+	 * check the state again.
-+	 */
-+	if (time_after(jiffies, timeout))
-+		err = ufs_spacemit_get_tx_fsm(hba, &stat0, &stat1);
-+
-+	if (err) {
-+		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
-+			__func__, err);
-+	} else if (stat0 != TX_FSM_HIBERN8 ||
-+		   stat1 != TX_FSM_HIBERN8) {
-+		err = -ETIMEDOUT;
-+		dev_err(hba->dev,
-+			"%s: invalid TX_FSM_STATE, lane0 = %u, lane1 = %u\n",
-+			__func__, stat0, stat1);
-+	}
-+
-+	return err;
-+}
-+
-+static u32 ufs_spacemit_get_sys1clk_1us(struct ufs_hba *hba)
-+{
-+	struct ufs_clk_info *clki, *clka = NULL;
-+	struct list_head *head = &hba->clk_list_head;
-+	unsigned long rate_hz = 0;
-+
-+	if (list_empty(head))
-+		return 0;
-+
-+	list_for_each_entry(clki, head, list) {
-+		if (clki->name && !strcmp(clki->name, "axi") && clki->clk) {
-+			clka = clki;
-+			break;
-+		}
-+	}
-+
-+	if (clka && clka->clk)
-+		rate_hz = clk_get_rate(clka->clk);
-+
-+	if (!rate_hz)
-+		return 0;
-+
-+	return DIV_ROUND_CLOSEST(rate_hz, 1000000);
-+}
-+
-+static int ufs_spacemit_wait_mphy_pll_lock(struct ufs_hba *hba)
-+{
-+	u32 val;
-+	int err;
-+
-+	err = read_poll_timeout(ufshcd_readl, val, val & MPHY_PLL_LOCK_BIT,
-+				10, MPHY_PLL_LOCK_TIMEOUT_US, false, hba,
-+				UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+	if (err)
-+		dev_err(hba->dev, "M-PHY PLL lock timeout\n");
-+
-+	return err;
-+}
-+
-+static int ufs_spacemit_mphy_init(struct ufs_hba *hba)
-+{
-+	int ret;
-+
-+	/* reset all mphy logical */
-+	ufshcd_writel(hba, 0x003, UFS_PHY_MNG_BASE + UFS_MPHY_RST_CTRL);
-+
-+	/* power up all */
-+	ufshcd_writel(hba, MPHY_PU_ALL, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+	/* asserted ana_rx_hb8_reset */
-+	ufshcd_writel(hba, MPHY_PU_WITH_HB8_RESET,
-+		      UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+	fsleep(500);
-+
-+	/* deasserted ana_rx_hb8_reset */
-+	ufshcd_writel(hba, MPHY_PU_ALL, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+	/* Enable reference clock & deassert ufs device reset */
-+	ufshcd_writel(hba, MPHY_DEVICE_REFCLK_OE | MPHY_DEVICE_HW_RESET,
-+		      UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+
-+	fsleep(1000);
-+
-+	ret = ufs_spacemit_wait_mphy_pll_lock(hba);
-+	if (ret < 0)
-+		return ret;
-+
-+	dev_dbg(hba->dev, "M-PHY PLL locked successfully\n");
-+
-+	ufshcd_writel(hba, 0x1, UFS_PHY_MNG_BASE + UFS_MPHY_BKDR_CTRL);
-+
-+	ufshcd_writel(hba, 0x40, UFS_ATOP_BASE + (0xC2 << 2));
-+
-+	ufshcd_writel(hba, 0x0, UFS_PHY_MNG_BASE + UFS_MPHY_BKDR_CTRL);
-+
-+	fsleep(2000);
-+
-+	dev_dbg(hba->dev, "M-PHY init completed\n");
-+
-+	return 0;
-+}
-+
-+static int ufs_spacemit_uniprov1p6_init(struct ufs_hba *hba)
-+{
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		{ UIC_ARG_MIB(PA_TXHSG1SYNCLENGTH), 0x4f },
-+		{ UIC_ARG_MIB(0x1553), 0xf }, /* PA_TXHSG1PREPARELENGTH */
-+		{ UIC_ARG_MIB(PA_TXHSG2SYNCLENGTH), 0x4f },
-+		{ UIC_ARG_MIB(0x1555), 0xf }, /* PA_TXHSG2PREPARELENGTH */
-+		{ UIC_ARG_MIB(PA_TXHSG3SYNCLENGTH), 0x4f },
-+		{ UIC_ARG_MIB(0x1557), 0xf }, /* PA_TXHSG3PREPARELENGTH */
-+		{ UIC_ARG_MIB(0x155A), 0x0 }, /* PA_TXMK2EXTENSION */
-+		{ UIC_ARG_MIB(0x155B), 0x1}, /* PA_PEERSCRAMBLING */
-+		{ UIC_ARG_MIB(0x155C), 0x1 }, /* PA_TXSKIP */
-+		{ UIC_ARG_MIB(0x155D), 250 }, /* PA_TXSKIPPERIOD */
-+		{ UIC_ARG_MIB(PA_LOCAL_TX_LCC_ENABLE), 0x0 },
-+		{ UIC_ARG_MIB(0x155F), 0x0 }, /* PA_PEER_TX_LCC_ENABLE */
-+		{ UIC_ARG_MIB(0x1585), 0x1 }, /* PA_SCRAMBLING */
-+		{ UIC_ARG_MIB(PA_GRANULARITY), 0x1 },
-+		{ UIC_ARG_MIB(0x15AB), 0x0 }, /* PA_MK2EXTENSIONGUARDBAND */
-+		{ UIC_ARG_MIB(PA_STALLNOCONFIGTIME), 15 },
-+		{ UIC_ARG_MIB(PA_TACTIVATE), 0x64 },
-+		{ UIC_ARG_MIB(PA_TXTRAILINGCLOCKS), 0x64 },
-+		/* RX_LS_PREPARELEN_TIME RX0 */
-+		{ UIC_ARG_MIB_SEL(0x008D, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x0B },
-+		/* RX_LS_PREPARELEN_TIME RX1 */
-+		{ UIC_ARG_MIB_SEL(0x008D, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x0B },
-+		/* RX_HIBERNATE_BKEN RX0 */
-+		{ UIC_ARG_MIB_SEL(0x00F4, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x9F },
-+		/* RX_HIBERNATE_BKEN RX1 */
-+		{ UIC_ARG_MIB_SEL(0x00F4, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x9F },
-+		/* PWM_BURST_closure_length */
-+		{ UIC_ARG_MIB_SEL(0x008E, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)),   15 },
-+		{ UIC_ARG_MIB_SEL(0x008E, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)),   15 },
-+		/* min_stall_not_config_time */
-+		{ UIC_ARG_MIB_SEL(0x0088, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0xFF },
-+		{ UIC_ARG_MIB_SEL(0x0088, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0xFF },
-+		{ UIC_ARG_MIB_SEL(TX_HIBERN8TIME_CAPABILITY,
-+				  UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0x64 },
-+		{ UIC_ARG_MIB_SEL(TX_HIBERN8TIME_CAPABILITY,
-+				  UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1)), 0x64 },
-+		{ UIC_ARG_MIB_SEL(RX_HIBERN8TIME_CAPABILITY,
-+				  UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x64 },
-+		{ UIC_ARG_MIB_SEL(RX_HIBERN8TIME_CAPABILITY,
-+				  UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x64 },
-+		/* TX EQ 3DB */
-+		{ UIC_ARG_MIB_SEL(0x00CD, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)),  0x5 },
-+		/* RX garbage cnt = 32 SI */
-+		{ UIC_ARG_MIB_SEL(0x00F2, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x9F },
-+		{ UIC_ARG_MIB_SEL(0x00F2, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x9F },
-+	};
-+
-+	return ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+}
-+
-+static int ufs_spacemit_link_startup_pre_change(struct ufs_hba *hba)
-+{
-+	u32 value, sys1clk_1us;
-+	int err;
-+
-+	err = ufs_spacemit_mphy_init(hba);
-+	if (err < 0)
-+		return err;
-+
-+	err = ufs_spacemit_uniprov1p6_init(hba);
-+	if (err)
-+		return err;
-+
-+	/* config sysclk and tx symbol clk before link startup */
-+	value = UFS_MAX_LINKSTARTUP_TIMER;
-+
-+	/* clear bit0~bit3, select b0 design */
-+	value &= ~0xf;
-+
-+	ufshcd_writel(hba, value, UFS_PA_LINK_STARTUP_TIMER);
-+
-+	sys1clk_1us = ufs_spacemit_get_sys1clk_1us(hba);
-+	if (!sys1clk_1us)
-+		sys1clk_1us = DIV_ROUND_CLOSEST(UFS_AXI_CLK_LOW_FREQ_HZ, 1000000);
-+	ufshcd_writel(hba, sys1clk_1us, UFS_SYS1CLK_1US);
-+	ufshcd_writel(hba, UFS_TX_SYMBO_CLK, UFS_TX_SYMBOL_CLK_NS_US);
-+
-+	dev_dbg(hba->dev, "REG_UFS_SYS1CLK_1US: 0x%x\n",
-+		ufshcd_readl(hba, UFS_SYS1CLK_1US));
-+	dev_dbg(hba->dev, "REG_UFS_TX_SYMBOL_CLK_NS_US: 0x%x\n",
-+		ufshcd_readl(hba, UFS_TX_SYMBOL_CLK_NS_US));
-+
-+	return 0;
-+}
-+
-+static int ufs_spacemit_link_startup_post_change(struct ufs_hba *hba)
-+{
-+	/* Add 0xe8 make UFS2.1 run GEAR3 + 2Lane@409M */
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		{ UIC_ARG_MIB_SEL(0xe8, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0x97 },
-+		{ UIC_ARG_MIB_SEL(0xe8, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0xd7 },
-+		{ UIC_ARG_MIB_SEL(0xe8, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0x17 },
-+		{ UIC_ARG_MIB(DL_AFC0REQTIMEOUTVAL), UFS_DL_AFC0REQTIMEOUTVAL_MAX },
-+	};
-+
-+	return ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+}
-+
-+static int ufs_spacemit_link_startup_notify(struct ufs_hba *hba,
-+					    enum ufs_notify_change_status status)
-+{
-+	int err = 0;
-+
-+	switch (status) {
-+	case PRE_CHANGE:
-+		err = ufs_spacemit_link_startup_pre_change(hba);
-+		break;
-+	case POST_CHANGE:
-+		err = ufs_spacemit_link_startup_post_change(hba);
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return err;
-+}
-+
-+static int ufs_spacemit_negotiate_pwr_mode(struct ufs_hba *hba,
-+					   const struct ufs_pa_layer_attr *dev_max_params,
-+					   struct ufs_pa_layer_attr *dev_req_params)
-+{
-+	struct ufs_host_params host_params;
-+	int ret;
-+
-+	ufshcd_init_host_params(&host_params);
-+	ret = ufshcd_negotiate_pwr_params(&host_params, dev_max_params,
-+					  dev_req_params);
-+	if (ret) {
-+		dev_err(hba->dev, "Failed to negotiate power params: %d\n", ret);
-+		return ret;
-+	}
-+
-+	dev_dbg(hba->dev,
-+		"Power mode config - gear_rx:%d, gear_tx:%d, lane_rx:%d, lane_tx:%d, pwr_rx:%d, pwr_tx:%d, hs_rate:%d\n",
-+		dev_req_params->gear_rx, dev_req_params->gear_tx, dev_req_params->lane_rx,
-+		dev_req_params->lane_tx, dev_req_params->pwr_rx, dev_req_params->pwr_tx,
-+		dev_req_params->hs_rate);
-+
-+	return ret;
-+}
-+
-+static int ufs_spacemit_pwr_change_notify(struct ufs_hba *hba,
-+					  enum ufs_notify_change_status status,
-+					  struct ufs_pa_layer_attr *dev_req_params)
-+{
-+	int ret = 0;
-+
-+	switch (status) {
-+	case PRE_CHANGE:
-+		/* Pre-Configure M-PHY HS rate/gear to lock PLL */
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB(ANA_HSGEAR_CTRL_ATTR), 0x25);
-+		if (ret)
-+			return ret;
-+
-+		ret = ufs_spacemit_wait_mphy_pll_lock(hba);
-+		break;
-+	case POST_CHANGE:
-+		/* Reset register, hand control back to M-PHY */
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB(ANA_HSGEAR_CTRL_ATTR), 0x00);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return ret;
-+}
-+
-+static int ufs_spacemit_quirk_host_pa_saveconfigtime(struct ufs_hba *hba)
-+{
-+	int err;
-+	u32 pa_vs_config_reg1;
-+
-+	err = ufshcd_dme_get(hba, UIC_ARG_MIB(UFS_PA_VS_CONFIG_REG1), &pa_vs_config_reg1);
-+	if (err)
-+		return err;
-+
-+	/* Allow extension of MSB bits of PA_SaveConfigTime attribute */
-+	return ufshcd_dme_set(hba, UIC_ARG_MIB(UFS_PA_VS_CONFIG_REG1),
-+			      (pa_vs_config_reg1 | (1 << 12)));
-+}
-+
-+static int ufs_spacemit_apply_dev_quirks(struct ufs_hba *hba)
-+{
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		/* LCC_DISABLE */
-+		{ UIC_ARG_MIB_SEL(TX_LCC_ENABLE, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0 },
-+		{ UIC_ARG_MIB_SEL(TX_LCC_ENABLE, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1)), 0 },
-+		/* TX_Min_ActivateTime */
-+		{ UIC_ARG_MIB_SEL(TX_MIN_ACTIVATETIME, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0x0 },
-+		{ UIC_ARG_MIB_SEL(TX_MIN_ACTIVATETIME, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1)), 0x0 },
-+	};
-+	int err;
-+
-+	if (hba->dev_quirks & UFS_DEVICE_QUIRK_HOST_PA_SAVECONFIGTIME) {
-+		err = ufs_spacemit_quirk_host_pa_saveconfigtime(hba);
-+		if (err)
-+			return err;
-+	}
-+
-+	if (hba->dev_info.wmanufacturerid == UFS_VENDOR_WDC)
-+		hba->dev_quirks |= UFS_DEVICE_QUIRK_HOST_PA_TACTIVATE;
-+
-+	return ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+}
-+
-+static void ufs_spacemit_advertise_quirks(struct ufs_hba *hba)
-+{
-+	hba->quirks |= UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8;
-+}
-+
-+static int ufs_spacemit_init(struct ufs_hba *hba)
-+{
-+	struct device *dev = hba->dev;
-+	struct reset_control *rst;
-+
-+	rst = devm_reset_control_get_exclusive_deasserted(dev, NULL);
-+	if (IS_ERR(rst))
-+		return dev_err_probe(dev, PTR_ERR(rst), "Failed to get reset control\n");
-+
-+	ufs_spacemit_advertise_quirks(hba);
-+
-+	hba->caps |= UFSHCD_CAP_RPM_AUTOSUSPEND;
-+	hba->caps |= UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND;
-+
-+	return 0;
-+}
-+
-+/**
-+ * ufs_spacemit_device_reset - Toggle device reset line
-+ * @hba: per-adapter instance
-+ *
-+ * Toggles the reset line to reset the attached UFS device.
-+ *
-+ * Returns: 0 on success
-+ */
-+static int ufs_spacemit_device_reset(struct ufs_hba *hba)
-+{
-+	u32 val;
-+	/* Disable reference clock & asserted ufs device reset */
-+	ufshcd_writel(hba, 0x000, UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+	fsleep(10);
-+
-+	/* Enable reference clock */
-+	val = MPHY_DEVICE_REFCLK_OE;
-+	ufshcd_writel(hba, val, UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+	fsleep(10);
-+
-+	/* Deassert ufs device reset */
-+	val |= MPHY_DEVICE_HW_RESET;
-+	ufshcd_writel(hba, val, UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+	fsleep(10);
-+
-+	return 0;
-+}
-+
-+/**
-+ * ufs_spacemit_event_notify - Handle UFS error events
-+ * @hba: host controller instance
-+ * @evt: event type
-+ * @data: event-specific data
-+ *
-+ * Handles error events from UFS core, print warning messages
-+ */
-+static void ufs_spacemit_event_notify(struct ufs_hba *hba, enum ufs_event_type evt, void *data)
-+{
-+	switch (evt) {
-+	case UFS_EVT_PA_ERR:
-+		if (data)
-+			dev_warn_ratelimited(hba->dev, "PA error event, INT errors:0x%x, PA_ERR_CODE:0x%x\n",
-+					     hba->errors, *(u32 *)data);
-+
-+		break;
-+	case UFS_EVT_DL_ERR:
-+		if (data)
-+			dev_warn_ratelimited(hba->dev, "DL error event, INT errors:0x%x, DL_ERR:0x%x\n",
-+					     hba->errors, *(u32 *)data);
-+
-+		break;
-+	case UFS_EVT_ABORT:
-+		dev_warn_ratelimited(hba->dev, "Abort event, INT errors:0x%x\n",
-+				     hba->saved_err);
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
-+static void ufs_spacemit_pre_hibern8(struct ufs_hba *hba, enum uic_cmd_dme cmd)
-+{
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x84 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x84 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x85 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x85 },
-+	};
-+	int ret;
-+
-+	if (cmd == UIC_CMD_DME_HIBER_EXIT) {
-+		/* Enable reference clock & deassert ufs device reset */
-+		ufshcd_writel(hba, MPHY_DEVICE_REFCLK_OE | MPHY_DEVICE_HW_RESET,
-+			      UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+
-+		/* Power up all */
-+		ufshcd_writel(hba, MPHY_PU_ALL, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+		/* Assert ana_rx_hb8_reset */
-+		ufshcd_writel(hba, MPHY_PU_WITH_HB8_RESET,
-+			      UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+		fsleep(500);
-+
-+		/* Deassert ana_rx_hb8_reset */
-+		ufshcd_writel(hba, MPHY_PU_ALL, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+		ret = ufs_spacemit_wait_mphy_pll_lock(hba);
-+		if (ret < 0)
-+			return;
-+
-+		ufshcd_dme_set(hba, UIC_ARG_MIB(0xdd), 0x57);
-+		ufshcd_dme_set(hba, UIC_ARG_MIB(0xe8), 0x57);
-+	}
-+
-+	if (cmd == UIC_CMD_DME_HIBER_ENTER)
-+		ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+}
-+
-+static void ufs_spacemit_post_hibern8(struct ufs_hba *hba, enum uic_cmd_dme cmd)
-+{
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x84 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x84 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x80 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x80 },
-+		{ UIC_ARG_MIB(0xdd), 0x57 },
-+		{ UIC_ARG_MIB(0xdd), 0xd7 },
-+		{ UIC_ARG_MIB(0xe8), 0x57 },
-+		{ UIC_ARG_MIB(0xe8), 0xd7 },
-+	};
-+	int err;
-+
-+	if (cmd == UIC_CMD_DME_HIBER_ENTER) {
-+		err = ufs_spacemit_check_hibern8(hba);
-+		if (err)
-+			dev_err(hba->dev, "ufs_spacemit_check_hibern8 error\n");
-+
-+		ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+
-+		/* Power down M-PHY */
-+		ufshcd_writel(hba, 0x0, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+		fsleep(hba->dev_info.clk_gating_wait_us);
-+
-+		/* Disable reference clock, keep device reset deasserted */
-+		ufshcd_writel(hba, MPHY_DEVICE_HW_RESET,
-+			      UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+	}
-+}
-+
-+/**
-+ * ufs_spacemit_hibern8_notify - Handle hibernate enter/exit
-+ * @hba: host controller instance
-+ * @cmd: UIC command (HIBER_ENTER or HIBER_EXIT)
-+ * @status: notification status
-+ *
-+ * Manages M-PHY power state during hibernate transitions.
-+ */
-+static void ufs_spacemit_hibern8_notify(struct ufs_hba *hba, enum uic_cmd_dme cmd,
-+					enum ufs_notify_change_status status)
-+{
-+	if (status == PRE_CHANGE)
-+		ufs_spacemit_pre_hibern8(hba, cmd);
-+
-+	if (status == POST_CHANGE)
-+		ufs_spacemit_post_hibern8(hba, cmd);
-+}
-+
-+static const struct ufs_hba_variant_ops ufs_hba_spacemit_vops = {
-+	.name = "ufshcd-spacemit",
-+	.init = ufs_spacemit_init,
-+	.link_startup_notify = ufs_spacemit_link_startup_notify,
-+	.negotiate_pwr_mode = ufs_spacemit_negotiate_pwr_mode,
-+	.pwr_change_notify = ufs_spacemit_pwr_change_notify,
-+	.device_reset = ufs_spacemit_device_reset,
-+	.event_notify = ufs_spacemit_event_notify,
-+	.apply_dev_quirks = ufs_spacemit_apply_dev_quirks,
-+	.hibern8_notify = ufs_spacemit_hibern8_notify,
-+};
-+
-+static const struct of_device_id __maybe_unused ufs_spacemit_of_match[] = {
-+	{ .compatible = "spacemit,k3-ufshc" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, ufs_spacemit_of_match);
-+
-+static int ufs_spacemit_probe(struct platform_device *pdev)
-+{
-+	return ufshcd_pltfrm_init(pdev, &ufs_hba_spacemit_vops);
-+}
-+
-+static void ufs_spacemit_remove(struct platform_device *pdev)
-+{
-+	ufshcd_pltfrm_remove(pdev);
-+}
-+
-+static const struct dev_pm_ops ufs_spacemit_pm_ops = {
-+	SET_SYSTEM_SLEEP_PM_OPS(ufshcd_system_suspend, ufshcd_system_resume)
-+	SET_RUNTIME_PM_OPS(ufshcd_runtime_suspend, ufshcd_runtime_resume, NULL)
-+	.prepare	 = ufshcd_suspend_prepare,
-+	.complete	 = ufshcd_resume_complete,
-+};
-+
-+static struct platform_driver ufs_spacemit_pltform = {
-+	.probe	= ufs_spacemit_probe,
-+	.remove	= ufs_spacemit_remove,
-+	.driver	= {
-+		.name	= "ufshcd-spacemit",
-+		.of_match_table = of_match_ptr(ufs_spacemit_of_match),
-+		.pm	= &ufs_spacemit_pm_ops,
-+	},
-+};
-+module_platform_driver(ufs_spacemit_pltform);
-+
-+MODULE_DESCRIPTION("SpacemiT UFS Host Driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/ufs/host/ufs-spacemit.h b/drivers/ufs/host/ufs-spacemit.h
-new file mode 100644
-index 000000000000..36e5a5fccee6
---- /dev/null
-+++ b/drivers/ufs/host/ufs-spacemit.h
-@@ -0,0 +1,52 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * SpacemiT UFS Host Controller driver
-+ *
-+ * Copyright (c) 2026 SpacemiT (Hangzhou) Technology Co. Ltd
-+ */
-+
-+#ifndef _UFS_SPACEMIT_H_
-+#define _UFS_SPACEMIT_H_
-+
-+/* Spacemit K3 UFS host controller vendor specific registers */
-+#define UFS_SYS1CLK_1US			0xC0
-+#define UFS_TX_SYMBOL_CLK_NS_US		0xC4
-+#define UFS_PA_LINK_STARTUP_TIMER	0xD8
-+
-+/* MPHY control registers */
-+#define UFS_PHY_MNG_BASE		0x1B00
-+#define UFS_MPHY_RST_CTRL		0x0
-+#define UFS_MPHY_PU_CTRL		0x4
-+#define UFS_MPHY_BKDR_CTRL		0x8
-+#define UFS_DEVICE_IO_CTRL		0xC
-+
-+/* ATOP base*/
-+#define UFS_ATOP_BASE			0x1C00
-+
-+#define UFS_TX_SYMBO_CLK		0x800
-+#define UFS_MAX_LINKSTARTUP_TIMER	0xFFFFFFFF
-+#define UFS_DL_AFC0REQTIMEOUTVAL_MAX	0xFFFF
-+
-+#define TX_FSM_HIBERN8			0x1
-+#define HBRN8_POLL_TOUT_MS		100
-+
-+#define UFS_PA_VS_CONFIG_REG1			0x9000
-+
-+/* Special analog register */
-+#define ANA_HSGEAR_CTRL_ATTR		0x00C1
-+
-+#define UFS_AXI_CLK_LOW_FREQ_HZ		409600000UL
-+
-+/* PHY register magic values */
-+#define MPHY_PU_ALL			0x87f
-+#define MPHY_PU_WITH_HB8_RESET		0xb7f
-+#define MPHY_DEVICE_REFCLK_OE		BIT(8)
-+#define MPHY_DEVICE_HW_RESET		BIT(0)
-+
-+#define MPHY_PLL_LOCK_BIT		BIT(31)
-+#define MPHY_PLL_LOCK_TIMEOUT_US	10000
-+
-+/* M-PHY FSM states */
-+#define MPHY_TX_FSM_STATE	0x41
-+
-+#endif /* _UFS_SPACEMIT_H_ */
+scsi: ufs: spacemit: k3: Add UFS Host Controller driver
 
--- 
-2.56.0
+This commit adds the SpacemiT K3 UFS Host Controller platform driver,
+including M-PHY and UniPro v1.61 initialization, power mode negotiation,
+device reset, and Hibern8 power management hooks.
 
+> diff --git a/drivers/ufs/host/ufs-spacemit.c b/drivers/ufs/host/ufs-space=
+mit.c
+> new file mode 100644
+> index 0000000000000..3f1dd14388cd9
+> --- /dev/null
+> +++ b/drivers/ufs/host/ufs-spacemit.c
+> @@ -0,0 +1,610 @@
+
+[ ... ]
+
+> +static int ufs_spacemit_get_tx_fsm(struct ufs_hba *hba,
+> +				   u32 *tx_fsm_stat0,
+> +				   u32 *tx_fsm_stat1)
+> +{
+> +	u32 attr_sel;
+> +	int err;
+> +
+> +	attr_sel =3D UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
+> +				   UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0));
+> +
+> +	err =3D ufshcd_dme_get(hba, attr_sel, tx_fsm_stat0);
+> +	if (err)
+> +		return err;
+> +
+> +	attr_sel =3D UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
+> +				   UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1));
+> +
+> +	return ufshcd_dme_get(hba, attr_sel, tx_fsm_stat1);
+> +}
+
+[Severity: Medium]
+Can this poll lane 1 on a 1-lane UFS link?
+
+ufs_spacemit_get_tx_fsm() unconditionally reads MPHY_TX_FSM_STATE for
+lane 1, and ufs_spacemit_check_hibern8() requires stat1 =3D=3D TX_FSM_HIBER=
+N8
+without checking hba->pwr_info.lane_tx.  On a 1-lane device (permitted by
+ufs-common.yaml via lanes-per-direction =3D <1>), inactive lane 1 does not
+enter TX_FSM_HIBERN8, so every Hibern8 entry during runtime autosuspend
+or suspend stalls for the full 100 ms timeout and logs errors.  Checking
+hba->pwr_info.lane_tx before querying lane 1 would avoid this.
+
+> +static int ufs_spacemit_check_hibern8(struct ufs_hba *hba)
+> +{
+> +	unsigned long timeout =3D jiffies + msecs_to_jiffies(HBRN8_POLL_TOUT_MS=
+);
+> +	u32 stat0 =3D 0, stat1 =3D 0;
+> +	int err =3D 0;
+> +
+> +	do {
+> +		err =3D ufs_spacemit_get_tx_fsm(hba, &stat0, &stat1);
+> +		if (err || (stat0 =3D=3D TX_FSM_HIBERN8 &&
+> +			    stat1 =3D=3D TX_FSM_HIBERN8))
+> +			break;
+> +
+> +		usleep_range(100, 200);
+> +	} while (time_before(jiffies, timeout));
+> +
+> +	/*
+> +	 * we might have scheduled out for long during polling so
+> +	 * check the state again.
+> +	 */
+> +	if (time_after(jiffies, timeout))
+> +		err =3D ufs_spacemit_get_tx_fsm(hba, &stat0, &stat1);
+
+[Severity: Medium]
+Can the post-loop timeout check here both miss the exact timeout boundary
+and re-run after an early break?
+
+The loop exits when jiffies >=3D timeout, so if it terminates at
+jiffies =3D=3D timeout, time_after(jiffies, timeout) is false and the final
+ufs_spacemit_get_tx_fsm() re-check is skipped, which can report a spurious
+-ETIMEDOUT from stale pre-sleep values.
+
+Conversely, if ufshcd_dme_get() times out inside the loop (a single UIC
+command timeout is 500 ms, exceeding HBRN8_POLL_TOUT_MS), the loop breaks
+with err !=3D 0 while time_after(jiffies, timeout) is true, issuing a second
+pair of ufshcd_dme_get() calls that stalls for another 500 ms and
+overwrites err.  Using read_poll_timeout() or guarding the re-check with
+time_after_eq() and checking that the loop did not already finish or fail
+would fix both.
+
+[ ... ]
+
+> +static void ufs_spacemit_post_hibern8(struct ufs_hba *hba, enum uic_cmd_=
+dme cmd)
+> +{
+
+[ ... ]
+
+> +	if (cmd =3D=3D UIC_CMD_DME_HIBER_ENTER) {
+> +		err =3D ufs_spacemit_check_hibern8(hba);
+> +		if (err)
+> +			dev_err(hba->dev, "ufs_spacemit_check_hibern8 error\n");
+> +
+> +		ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
+> +
+> +		/* Power down M-PHY */
+> +		ufshcd_writel(hba, 0x0, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
+> +
+> +		fsleep(hba->dev_info.clk_gating_wait_us);
+> +
+> +		/* Disable reference clock, keep device reset deasserted */
+> +		ufshcd_writel(hba, MPHY_DEVICE_HW_RESET,
+> +			      UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
+> +	}
+
+[Severity: Medium]
+Can fsleep(hba->dev_info.clk_gating_wait_us) execute with a zero delay on
+UFS 2.x devices?
+
+ufshcd_get_ref_clk_gating_wait() in drivers/ufs/core/ufshcd.c only
+populates hba->dev_info.clk_gating_wait_us when
+hba->dev_info.wspecversion >=3D 0x300, leaving it at 0 on UFS 2.0/2.1/2.2
+devices.  Calling fsleep(0) runs udelay(0) with no wait before clearing
+MPHY_DEVICE_REFCLK_OE, which can violate the device reference clock gating
+wait timing and cause Hibern8 exit failures or link errors.  Falling back
+to a non-zero delay when clk_gating_wait_us is 0 (as ufs-qcom and
+ufs-mediatek do) would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-08-k3-ufs-=
+support-v11-0-de2596340591@kernel.org?part=3D2
