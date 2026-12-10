@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893907;
-	b=XcoefTLfjJlgMxX3EnDSZh2IJllNn1ELV7zUo5PKmy4yqx6+oXcizIDspdzYYmukDVA1
-	 kBk+BlT1aMGRKm6pKu/21+RxbycxLwBphHNyBC1NF0cHLM1uWAODSeW/bvUGt6R0wPMOJ
-	 4kEaGD66GIWp+6WEXg3P/Se2M3BCZbNifVzo0FwvPX8liw6qhJWvrzioen5x36oYC1nn5
-	 Lfqj9Gutn/J0qSUNtrtwkY9Cex0dFOlaULkZowc4y1GBE0Ba5+2k0LOPEciOUwwZ1p374
-	 R16fA7BTsWYrAgKcnLgZpRdQKZfhzXUj9pO1/kDftNt4hnr6LmB7xiInlw4j3hoIH1Q==
+	t=1796894319;
+	b=DGLXfOtL34jrKJWbgN5zCNn7FyWkVZnAG8LiJ19KftQHzjpQJbw2Ffnyf1rNeNik9svp
+	 LgJ/knSS16ZGJ7i+oluaNCAcTkUyfU/PnCJVAz7BWcclO7lN93CetP7c6GoInYrNcDn+N
+	 C+QcdaoNHkf+qpivg22BkM3yzujuXZdiJXYKY9lSir5M+vArLf0f+laXEs3FiYj7XBOh/
+	 j5bESbBixrTZbKBfSkVGoOvfxa4bLk4GAdoGduJdPfD8kzXaNq91wc3SPYoHwt+5P2j+o
+	 kkE9yZjyXSPlQnZrRy1l1HbDQhUAsNXpXNe+i8zvF/1hOO9Cpr5Ww8+IPhN+F07ohNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893907;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pmcj5daXFL03Ixhg6FfuLMSp5I1uXL0Y2mPNS0mTnZw=;
-	b=khuH14JZegjtqkKqGxkRtt+3C+rp47JUh9ayOQ0Pi0Ud7lOZteVPBlCyAEF5KX7Ouq1S
-	 MtDwwR13mLVxBxK1ZQJFeNDFtcgzOtbqYLaglzEct0TsH/s4HW6huJlzu3LGda56mym0Q
-	 zVCiF2xAXyudyUHIdnm2jwEW4duc+PbJc+obHH09ebB/NrJtBX9s0abXPGEgh+dzXMYV3
-	 94/kPib3roOjYnzszwPPS/FtyPFo9SGdvq6QGDDERgX536zEE9B7GhO/yA5+d9gAUiUb2
-	 cT16rd2MFPFDz0fjgspiyXKOBXPju4jwnM1sacU/x7E6j0QGW1SrL2dOCGppKJ1e03Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894319;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=6h2XVly/t+youWY6YmS8hU1OUECratCnmwz0FNBCcTw=;
+	b=42/W46srtilHZRmX9d/381KA0bzhKp2E+gSH0LgYEjbbprVYIWtFM15vXcILz9AseABv
+	 ByORpPnouSYPYAkydUW9GdGXYr7/fOrKyiXAZoK3i4uY6R/IyCy7+f+7ezF6TTMUEKia4
+	 ngUOtaRq0bPFByxQ1gOGMFWWfFrYMk38d4PCyRxi15ZZPxgB+EcrWe4DShEVH3Kzxxkcq
+	 NZ0Sf/uNYfXd5oaMwVEWztgceGl/jN42oHTy7UWgYQiPyOknCgDDPtkr23Ddfs+T/zJvB
+	 H3l8bAwAOxHTvi/8P0pTPWMt/tHrJV79aPM27qcsA/pM4psAKVVEDDQbVKZ4azQbWJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=CVxa2r92;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=n3H6XBVg;
+	arc=none smtp.remote-ip=23.251.234.3
+Received: from e234-3.smtp-out.ap-northeast-1.amazonses.com (e234-3.smtp-out.ap-northeast-1.amazonses.com [23.251.234.3])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F40606A31A;
-	Thu, 10 Dec 2026 09:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F40606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: b5f40fa8f47911f19a56ed5b684f684d-20261210
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:6d717f5d-f0e6-4754-89b7-6d7495b01ced,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:20
-X-CID-META: VersionHash:7db8b62,CLOUDID:e3780f799372b525e8088d62a870123e,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|83|102|850|865|898,TC:nil,Content:0|15|50|99
-	|100|102|151,EDM:5,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,CO
-	L:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: b5f40fa8f47911f19a56ed5b684f684d-20261210
-X-User: wangyibo@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <wangyibo@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 564762785; Thu, 10 Dec 2026 17:11:40 +0800
-From: Wang Yibo <wangyibo@kylinos.cn>
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ming Lei <ming.lei@redhat.com>,
-	David Gow <david@davidgow.net>,
-	Keith Teeple <keithrteeple@gmail.com>,
-	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] lib/sbitmap: test that free() clears alloc_hint and ws
-Date: Thu, 10 Dec 2026 17:11:37 +0800
-Message-Id: <20261210091137.242559-1-wangyibo@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261210090523.241907-1-wangyibo@kylinos.cn>
-References: <20261210090523.241907-1-wangyibo@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0107B606A323
+	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 09:18:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0107B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=CVxa2r92;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=n3H6XBVg
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796894317;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=6h2XVly/t+youWY6YmS8hU1OUECratCnmwz0FNBCcTw=;
+	b=CVxa2r92v4P7wZ8AisnupQc6I8o5d34Iv59gfQqBaDVxjmlOaweiP0gfQXVf6c6W
+	whWV8MhYgftWaV4WhiF8SgWqqm77fvY9qW4u9TRU6HMmbHgn9QMOBMELiX2X9a7fer0
+	m2y7jRYuUqKCtHqmZYEu1et01loeoK60FkT0KXgN3R+w2zjonQj690ckM83uY5gNcYS
+	4ZyKHhYdAOscNp4xzk7Pj3Fpz6rdmpTX2PlL/4+8LvJDMZLcq7DoHJpJ3OVK9oadqJk
+	4TdPSmqOVM63NlUdoM89rNCbIOLAUl1hpc9O+BcaRBPgO5Bf9OaQytt/Ww0th1iNqSS
+	DnxPgWPzKg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796894317;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=6h2XVly/t+youWY6YmS8hU1OUECratCnmwz0FNBCcTw=;
+	b=n3H6XBVgewKFLn5OgLrL/6d/Wl+hmQE4rrnxmlu2uu+nDBf/2y3gpldfhw97Xoe+
+	z9EQgh9w+kTavkHGoTbRTViBDwXuN1UIiPS2n9AUZat022B3pp02wM2cbnyOWFtyxJg
+	trNhrd8RwP2bWCPsBV13CLDOXJNA3wG4/bcgQWuU=
+From: Customer Care <care@chinamailservice.com>
+To: linux-scsi@vger.kernel.org
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8B?=
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -76,23 +65,24 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f3f5c83-1d8d5517-b82d-49f1-9403-5d8fceae9786-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 09:18:37 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.3
 
-Hi Bart,
+Hello,
 
-Thank you very much for taking the time to review this patch in such
-detail. All of your comments were correct, and I have addressed every
-one of them in v4, which I am posting as a follow-up to this thread.
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-In particular, thanks for pointing out that the SCSI error-cleanup path
-frees only once and relies on sbitmap_init_node() clearing alloc_hint on
-its failure path, and for catching the bare commit hash in the commit
-message. I have also added the sb.map, sbq.sb.alloc_hint and sbq.sb.map
-checks you suggested, switched sbq.ws to KUNIT_EXPECT_NOT_NULL(), and
-included the zero-depth poisoning test.
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
-I really appreciate the careful review. Please let me know if anything
-in v4 still needs adjustment.
+Kind regards,
+Customer Care
 
-Best regards,
-Wang Yibo
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8C=E2=80=8C
