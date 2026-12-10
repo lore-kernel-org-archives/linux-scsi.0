@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908429;
-	b=NycxMj4bNDILAyeCmN4o+z2krQTJBaLPHe+5xcFQTHgkPrcJ6YQ2EpkOygfUvOqyLVV0
-	 Udi/x4ifbqzVDXAlDFyXJ3018+IeYLDJjMRhPQsN85McQd9GurEMvYqgw3pKmbHTxVwkP
-	 v6MP5F00Est52fvpy8H0EBIeGKG6mZubqBLP8XQNVn/dMxRsaoB9xbXlYRYMMGIzq/fTD
-	 erL7+RZHrRc7tQogePO6F5mFapA0C6MUNdfT3J6zi1YWeChN7jXKl+FvczjP8aQ3TneYE
-	 0XHaUTY+QMN404iCJPczYddtCDwsxSpbXbYFemItXK2Z5ARtJe9JCbIP3//fgXo/gbA==
+	t=1796908435;
+	b=mpwms+0idNXheaBSiFqNldwPWCfP9CDajXVwG1sAEu2Oed4RXosALm6b96LTqSiG+sEI
+	 T6m1RT2aRGVco3WaNtWFXp5INMgzQVjHZ2SNf3ddRA3oDUlsyZyKW4LT5e8NM6DZ7iJYu
+	 uyqqEdwZvrGZpAb9nL9fitAnpf0YR0+2RgvMscikFAW6VCAoDiTWRR1ntr2IXPD9FyhyX
+	 f00qb3p3tadYayQL1M+8aeh+zRBsnPtLs32aetHAodw7kG8zYBkl1nLJbW56yxmeQFWz6
+	 WSrf7KX0+04cGaRYyjcx1NXIldC+nDJ6aiocOQRtOd/tupItWNpA1Svj5Pdn2+oU9pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908435;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Gw7UqOKxzmMIL7qkzqlNrwyz5TTO5eIQYyIOvn+uTvw=;
-	b=nbZpvbKasORCqP+MJ9gytVUcjc8JDHkxfnfQ6zAr/LC/JWS2oGq5MGogG+FlGuIxl4sb
-	 JZIHxZ5D3iu9tvJv+hVIAoDgGIM9ZhQeqx+0DVHzu3E363lq6boLM/x2SjEwuXcWqkY+m
-	 Dns0aJtYFswb5HvsoPupCTyMeeyQ4ubTUiJvD8rkBxYFG/OqspYfw4X04MXcY4dvalTPn
-	 pKt7mItel0+SXCg5MK663BKdgtK6/iLZoNmjfRXr6dn8iIABn5nAGPKAtfLC2x8n6yTfN
-	 59Rc85VzSfNTMxQzQWar0x9DcbpYOORe7+ASO3JJuJ2O+FuREIzC+dyWy7UhKlzKZSg==
+	bh=qYozLNiBmwb3gYGAZirNtgQkkSbdAiro/7E52hbrbBU=;
+	b=pGVYZ1K8mMu5prjQyKwt8wqd4xjLhw0LcSa8ECwZ4MrbKOta0FfaWTTp7SzbKN5DabkF
+	 8+l92OsEl3Rc99lFAaQUE6yY7I7VMoEfOJQb+snmBsCuYVZHChmyAJ8kAauhgyDpJF7R7
+	 Pf92jHqHalm6YGeqyxJ5iiTjKg9oTahUlL7HZMlTDdw3W382Dr73HjHNtZjn5a/bApIxT
+	 RfMwFs3BSrX7erF+WBsFOf6lNCgLhl9zj3naG5DhyMdkLUl23nZ8G0TDBuiG9VGBit3sz
+	 swXYLGt7ZKq+S2tOuE2LGPhR+0IQQkn6+XUJPUEbCBD/VjDko/1NEiMJTmMKmJsX7Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNqPyd4P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtmPXCEk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD027606A33B;
-	Thu, 10 Dec 2026 13:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC31606A336;
+	Thu, 10 Dec 2026 13:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNqPyd4P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210FA1F00936;
-	Thu, 10 Dec 2026 13:13:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtmPXCEk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040C41F00A04;
+	Thu, 10 Dec 2026 13:13:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908429;
-	bh=Gw7UqOKxzmMIL7qkzqlNrwyz5TTO5eIQYyIOvn+uTvw=;
+	s=k20260515; t=1796908435;
+	bh=qYozLNiBmwb3gYGAZirNtgQkkSbdAiro/7E52hbrbBU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MNqPyd4PZR+lWR0yMAQn/ipBbAhOLYjUA6TVL4R56xtYJP+pouNV89NCLQGCxUYCN
-	 jHeO4C9UJYnDeqCktNHzT/Ir5zLx+BNr6VjkpBAXrsoBSuI4UACVVW72sHAdGdQmq7
-	 /SNgjeGfDBrBFdtidhsdjS5wXEQmfCfYX3ASXa05D3epdZrwm/KVupIUsPSwHoOhCm
-	 qyuYmZCg8EnBfnAj8tTK0yNTRY8Ter2DLH6qhlMz5NJkkO3veSWmIlLkh+PlP4rJPg
-	 l9ySA97syR6Ii3M451EqtDd3USVl77Ycm+1wtz1xe196+52Ng+iQDm6l5pbJo7P8uP
-	 JjdwnmPcG8MBQ==
+	b=FtmPXCEkD0ZfeHm1s2Exa53agAKeup9iaYDjo3QHxiPxaF6Kw7Ek3VG0Bhp+1c6TK
+	 jYcpb3WcKClCBxZWtLWPhg8qRhV+C/8V1//DXX9S1BIiCHtr1PuOhkHuyNGLiwmt+a
+	 7JD5695yL4DkW7AwktALWBSnTx7yXAZitCcVSYlaCsJ8jmIFXzwIejaWtYcWzwCyJ9
+	 Km6/IwIKrerRSytADIgpWsR3IIQnc0Y9vwZn3oIUwOyaJj6jJohDfw050Zzq9BL7Vw
+	 SC8oZHz09yIIzMZaii+FlRLJ5g94mf30SFmS7ASWLzClyJ+arWJiPWDA1kSCFxs/UE
+	 Df0Qbhf5JFmKQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Sathya Prakash <sathya.prakash@broadcom.com>,
-	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
-	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
-	Ranjan Kumar <ranjan.kumar@broadcom.com>,
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>,
-	Louis Sautier <sautier.louis@gmail.com>,
-	MPT-FusionLinux.pdl@avagotech.com,
-	MPT-FusionLinux.pdl@broadcom.com,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Chandra Seetharaman <sekharan@us.ibm.com>,
+	James Bottomley <JBottomley@Parallels.com>,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH v2 10/12] scsi: mpt3sas: Clamp trigger entry counts before copying to stack pages
-Date: Thu, 10 Dec 2026 13:11:19 +0000
-Message-ID: <20261210131226.2354828-11-lee@kernel.org>
+Subject: [PATCH v2 11/12] scsi: scsi_dh_rdac: Validate array_uniq_id_len against UNIQUE_ID_LEN
+Date: Thu, 10 Dec 2026 13:11:20 +0000
+Message-ID: <20261210131226.2354828-12-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210131226.2354828-1-lee@kernel.org>
 References: <20261210131226.2354828-1-lee@kernel.org>
@@ -70,54 +66,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The sysfs trigger store handlers pass user-supplied event, SCSI, and MPI
-trigger structures to mpt3sas_config_update_driver_trigger_pg2(), _pg3(),
-and _pg4() before clamping ValidEntries to NUM_VALID_ENTRIES.  Each
-helper uses ValidEntries directly as the loop bound when populating a
-fixed-size stack array of NUM_VALID_ENTRIES elements, allowing an
-out-of-bounds read and kernel stack buffer overflow.
+get_lun_info() copies inqp->array_uniq_id_len bytes from VPD page 0xC8
+into the caller's UNIQUE_ID_LEN-byte array_id stack buffer without
+checking the device-supplied length.  A target returning a length larger
+than UNIQUE_ID_LEN causes an out-of-bounds read and stack buffer
+overflow.
 
-Clamp count with min_t(u32, ..., NUM_VALID_ENTRIES) in all three helpers.
+Reject VPD page 0xC8 responses whose array_uniq_id_len exceeds
+UNIQUE_ID_LEN.
 
-Fixes: 9211faa39a03 ("scsi: mpt3sas: Update persistent trigger pages from sysfs interface")
-Closes: https://sashiko.dev/#/bug/linux-56f89c86-ddbf-4ce5-ada6-324e7c1dad8e
+Fixes: a53becc9a9db ("[SCSI] dh_rdac: Use WWID from C8 page instead of Subsystem id from C4 page to identify storage")
+Closes: https://sashiko.dev/#/bug/linux-6da16e95-579c-43ab-b361-5e48e5ce5c18
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/scsi/mpt3sas/mpt3sas_config.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/scsi/device_handler/scsi_dh_rdac.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_config.c b/drivers/scsi/mpt3sas/mpt3sas_config.c
-index b0d5ef893600..b30fe10a2c34 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_config.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_config.c
-@@ -2277,7 +2277,7 @@ mpt3sas_config_update_driver_trigger_pg2(struct MPT3SAS_ADAPTER *ioc,
- 	}
+diff --git a/drivers/scsi/device_handler/scsi_dh_rdac.c b/drivers/scsi/device_handler/scsi_dh_rdac.c
+index 0986a6e2a6ae..7537862c211b 100644
+--- a/drivers/scsi/device_handler/scsi_dh_rdac.c
++++ b/drivers/scsi/device_handler/scsi_dh_rdac.c
+@@ -372,6 +372,8 @@ static int get_lun_info(struct scsi_device *sdev, struct rdac_dh_data *h,
+ 		if (inqp->page_id[0] != 'e' || inqp->page_id[1] != 'd' ||
+ 		    inqp->page_id[2] != 'i' || inqp->page_id[3] != 'd')
+ 			return SCSI_DH_NOSYS;
++		if (inqp->array_uniq_id_len > UNIQUE_ID_LEN)
++			return SCSI_DH_NOSYS;
+ 		h->lun = inqp->lun[7]; /* Uses only the last byte */
  
- 	if (set) {
--		count = event_tg->ValidEntries;
-+		count = min_t(u32, event_tg->ValidEntries, NUM_VALID_ENTRIES);
- 		tg_pg2.NumMPIEventTrigger = cpu_to_le16(count);
- 		for (i = 0; i < count; i++) {
- 			tg_pg2.MPIEventTriggers[i].MPIEventCode =
-@@ -2436,7 +2436,7 @@ mpt3sas_config_update_driver_trigger_pg3(struct MPT3SAS_ADAPTER *ioc,
- 	}
- 
- 	if (set) {
--		count = scsi_tg->ValidEntries;
-+		count = min_t(u32, scsi_tg->ValidEntries, NUM_VALID_ENTRIES);
- 		tg_pg3.NumSCSISenseTrigger = cpu_to_le16(count);
- 		for (i = 0; i < count; i++) {
- 			tg_pg3.SCSISenseTriggers[i].ASCQ =
-@@ -2594,7 +2594,7 @@ mpt3sas_config_update_driver_trigger_pg4(struct MPT3SAS_ADAPTER *ioc,
- 	}
- 
- 	if (set) {
--		count = mpi_tg->ValidEntries;
-+		count = min_t(u32, mpi_tg->ValidEntries, NUM_VALID_ENTRIES);
- 		tg_pg4.NumIOCStatusLogInfoTrigger = cpu_to_le16(count);
- 		for (i = 0; i < count; i++) {
- 			tg_pg4.IOCStatusLoginfoTriggers[i].IOCStatus =
+ 		for(i=0; i<ARRAY_LABEL_LEN-1; ++i)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
