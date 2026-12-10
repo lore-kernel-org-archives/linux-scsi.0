@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909450;
-	b=JikmEj/aMA8kUbr6VWlbn5WCJvyJPTxsilAkFRHF0QRf3D/a/0EqYTjqRbfvnzxoTzNv
-	 MHmW0BRxtqnyh9B/DMoYP1G6d02fUwu1HLYqypc0fXoQYHEQdAlPlIKQdIxwY+FjV1mlf
-	 EaLOS5PhEM+6oK1X9qNZO2pWDxG1iZcri/aiH5OhMDFxDWm0eeycQeJkWr78oIXSIJKkg
-	 JKhpEkLjhwewZtowjIYvzbSGzKpoOsETS6rvR3v/cV1oMhyxizDUoTnS+R5CixG5ZXLJu
-	 XFUHclRc9u8fA7uIzZY3WKimC7MC6pHgbgmqwOCuCmVhywDQpQLEfUDo8aIC7tRzp5Q==
+	t=1796915798;
+	b=OE8B6ZJZFocQNC6BpNDMhPvvW6Nkt0X5J6HCAvgJn5mRdvu5pCfWEzqs9AqGvEXWrmZR
+	 VlyRx0llxHnHcFgbMwdXKJpVR6iEbkDX4DORUioUWBUFmSqj98sTu1VdFtZOdjs+h0uM+
+	 o5acxXGyzyPLOYhav/d0DSLG/QI/ONjEj2d9+XEExXs/K1KH7pLEepWkKv6RHqtqv+riB
+	 oey6cTPzZWbDRMFNCh7cCWhIKknyCWQa47sgdb5c1zyQpoEtnhz6iMMyIG1xW2Ihbmr7f
+	 RqIo5cw6bpbDxMzbwvb9oSIa6Zoc07j9Hh/nOEbztgntM2JMKDmVCaaHf2mH4nBk96w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909450;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Q/ZG9qWIwuViPKwQcllYGclGOxyZn5FRzQYnLiVY4oE=;
-	b=Zp30H37IddTWV31r8l3AFeMtoGqbitLIfTfpjuZbl1VrexMBUKaxv5BwR3yqK5Qjj3L1
-	 MhrJzgvchztJIt/dWvQpE32XhHr3GRfvU+3OT+nK/GjbWr0K/nsIM7iOFRMAsJzlILJ5C
-	 NoSOZg9QjkVrJqiAsWv35l9s8lp/0S7pxsvdnRyPMjkacJito+dJw1k0OtcLA1vHptWF3
-	 R3D1cfShYN0wyggywJ9XmbJy2AUSDEpDNxCMiSFkOKleNy4K7P1a1prZE0yIxFE3N1yjo
-	 wTzBoiqESwRDtpjml+WChANbTSOZt/G9ohNffGweXCOlVQCPnLbOqUlzqsJlIqXCCKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915798;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
+	bh=cUOcuKZI1oisajxIZExpTTZjqyeSPREAT06PvB5JhHw=;
+	b=ZIxohhP3h2OhGlZkvAlcjWmzxAxW+JEXOLRd9TTuKCa2lfR73r0v22A2NAEt6qE0m81c
+	 zJzITrg2tKSsS3sJl6mTDLUAzncZpMTNm6osrtWmMCqh9CpZj4lLiK0B8cgmnWYsUUNrQ
+	 VYrv34s6zQh8lSQwpHerW54HyPYe7p2CDEMuD5AjQ2OnevyyXI7eD1HfjF+k9eTaXcvcD
+	 p5xeJ8JrCLPVFTd5aOeLm874QFPjVkxBlkPzwiPbLipCjI3hs/4uuvOurt6aV9lNwFWwi
+	 +IJ+rVPFUMkM5G/PN1ZbSBxtDzfyO+x3oJXA74KyQgAeO8JUu7kxbKa4eWdsrx0h1lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKoylf2f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=hPl5zRlj;
+	arc=none smtp.remote-ip=67.231.148.174
+Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C47D606A31A
-	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 13:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95181606A327
+	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:16:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95181606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKoylf2f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06A8F1F00936;
-	Thu, 10 Dec 2026 13:30:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909450;
-	bh=Q/ZG9qWIwuViPKwQcllYGclGOxyZn5FRzQYnLiVY4oE=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=LKoylf2fe0iegrt54sdiaGBovD5lwu/5JOEmBL1+gSTczBfDtJDfMqIj9Gs1TuaD/
-	 ChPUhlaCZxzHRMd6Ps0bMC5NnNSibH2l0wqNcjOHbevg5/FPvHbOWnXtYRxcGYrOu/
-	 UotZT9wWpqRYy0QrwgVPYs4GAhZdv0iXkFCEoAPojRDnBF0SliJIlYKB0njUEFfQYS
-	 YYdQ/bbtKVABVugdb9plTnQEBsg9Zm79w+KWqluDNIwfTgC80ilMdg+pQ7HujP2xDY
-	 I6Wf/kggPvFd46wjncYkn5yYRNimXbZX9GtnMBhrE0p2x9S6WWy/23wVZWUjp/BdIQ
-	 0PR11oYxYmeLw==
-Message-ID: <sashiko-outbox-261161@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/12] scsi: scsi_debug: Mark COMPARE AND WRITE as a
- write access
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261210131226.2354828-2-lee@kernel.org>
-References: <20261210131226.2354828-1-lee@kernel.org>
- <20261210131226.2354828-2-lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=hPl5zRlj
+Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
+	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8ewN42743398;
+	Thu, 10 Dec 2026 07:16:32 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pfpt0220; bh=cUOcuKZI1oisajxIZExpTTZ
+	jqyeSPREAT06PvB5JhHw=; b=hPl5zRljjkYaxXG8dt3JsXAUrCPmu+WSHjM9658
+	c2Ml6DjC2L5JCf+Zn0gLXV8ptOu77qFiOMlr1sQOUUP1dx3RDirzrQFeYKYDodjk
+	HWOnjZcJ9wBuGyWF9jmiqni8Ny3V5NC+IX8xPKeipbjLrwkCSZDsimqIEdKE28mw
+	UJ3al1D6PtZ2/DOLxZFsIpsF5LEMhl8sSrfNiJnqL9R0Wd1kQP2pFJDSoyBqycq0
+	kFbTMxaunZ7PlHQMsPO2dB2f6pmG5ieDrnHv0oGMlVwa0euZGE1SSoIdT9V5TbTs
+	GdeE8BvrKkrXtFHedq3IiTNZySr+7sPZYA+yRgOgkx4Kbeg==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jfrsc1fg2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 07:16:32 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Thu, 10 Dec 2026 07:16:31 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Thu, 10 Dec 2026 07:16:31 -0800
+Received: from stgdev-a5u16.punelab.marvell.com (stgdev-a5u16.punelab.marvell.com [10.31.33.164])
+	by maili.marvell.com (Postfix) with ESMTP id 89AF53F705B;
+	Thu, 10 Dec 2026 07:16:28 -0800 (PST)
+From: Nilesh Javali <njavali@marvell.com>
+To: <mkp@kernel.org>
+CC: <linux-scsi@vger.kernel.org>, <GR-FC-Storage-Upstream@marvell.com>,
+        <emilne@redhat.com>, <jmeneghi@redhat.com>, <hare@suse.com>,
+        <loberman@redhat.com>
+Subject: [PATCH 00/12] scsi: qla2xxx: Bug fixes for vport, scan and GNL
+Date: Thu, 10 Dec 2026 20:45:54 +0530
+Message-ID: <20261210151606.843445-1-njavali@marvell.com>
+X-Mailer: git-send-email 2.23.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,85 +79,67 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:30:49 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-ORIG-GUID: kM5jS8V9hiFilCQBtHIcFNapWTyU6KAR
+X-Authority-Analysis: v=2.4 cv=LK7z05W9 c=1 sm=1 tr=0 ts=6b1ac250 cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=TtqV-g6YmW1Jfm2GSLaY:22 a=B2EfqJ0cy5WLCkTfhxoA:9
+X-Proofpoint-GUID: kM5jS8V9hiFilCQBtHIcFNapWTyU6KAR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MCBTYWx0ZWRfX+ROVhNbkQ1nU
+ bqaoVBjN7FovetzqvRT0DuhL1qDjf4SDulxMi0cnvAOgxnFf1Gir8BXnJyo1Wxta4T1lo4/EZHm
+ YS9ttW4+4y74K9ScWyWwtV7AzXEFc1nbGpA3TKgSospS+V+Xw+SCJTzRz6UbdHzTt1iqZxPnT9/
+ MYWIJwQzUv1RlktaF4BWIvWM2DxVvOg0qP4ry7ryBw82bjoTJ91k+UDs38mFSgOd6sHgO07prPw
+ X6JYBC/JHtO381XraiHAz7POby8o7BC/qmzZjd0KZYYLrj4FYY9Plfgp3QExY2/cRIqNVtMpH4a
+ OuC8kMzn8E4afxPlSGKbMbb+Xx+M2IzKf8Jm/cNyd2def3Mi7ntoYgipqHXnAc4fVFQe+eTD+6E
+ q0IvfQaBTCInzFuXbOE/mEEJDChQY//7MtHJ9A9dT8f9sen4ru1WBfqKIrPlKCLzY0pAAxZxx01
+ JWgB/qfVNNZD4wrpsIg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MCBTYWx0ZWRfX6dbdUsb+K0hG
+ q6lnDdvKqa9W5Q3wtWwZ0/fMD+2Gt0FCddIO5pdOt7yZokXgJ/kUUoNAMAO9RXax0vQ9vMnsiYU
+ qSV4/Z6zNsPN1+7GuToEGYhlQUDU9OI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: scsi_debug: resp_comp_write() allocates and locks
-  before CDB checks
-- [Medium] scsi: scsi_debug: resp_comp_write() opens ZBC zone before
-  compare check
---
+This series collects qla2xxx fixes for NPIV (vport) list walks, fabric
+scan state, Get Name List (GNL), and PCI error / ISP abort paths on FWI2
+adapters (82xx, 8031, 8044). It closes use-after-free in vp_list
+iterators, hard lockups on stale list successors, stuck FCF_ASYNC_ACTIVE,
+and fabric-scan SRB / CT DMA leaks found during review and fuzzing.
+Also fix 29xx FLASH_BLOCK/MPI BSG request_len.
 
-commit b36008d2f9ccfa5a505e5a44c6dac1cc68e856a2
-Author: Lee Jones <lee@kernel.org>
+Thanks,
+Nilesh
 
-scsi: scsi_debug: Mark COMPARE AND WRITE as a write access
+Nilesh Javali (12):
+  scsi: qla2xxx: Refresh tvp in remaining vp_list walkers
+  scsi: qla2xxx: Wait out vref_count after deallocate timeout
+  scsi: qla2xxx: Clear FCF_ASYNC_ACTIVE when GNL is skipped
+  scsi: qla2xxx: Do not requeue a linked GNL fcport
+  scsi: qla2xxx: Unmap scan SRBs when alloc_work refuses
+  scsi: qla2xxx: Hold SF_SCANNING until fabric scan ends
+  scsi: qla2xxx: Skip vports already being deleted
+  scsi: qla2xxx: Drop vport vref after reloading tvp
+  scsi: qla2xxx: Unlink GNL fcports on PCI error and update
+  scsi: qla2xxx: Free fabric scan SRB if defer unmap fails
+  scsi: qla2xxx: Fix 29xx BSG request_len against vendor header
+  scsi: qla2xxx: Update version to 12.00.00.2612b1
 
-This commit moves check_device_access_params() under sdeb_meta_write_lock()
-in resp_comp_write() with write set to true, and advances the ZBC write
-pointer with zbc_inc_wp() after a successful write.
+ drivers/scsi/qla2xxx/qla_attr.c    |   1 +
+ drivers/scsi/qla2xxx/qla_bsg.c     |  47 +++++++---
+ drivers/scsi/qla2xxx/qla_gbl.h     |   2 +
+ drivers/scsi/qla2xxx/qla_gs.c      | 116 ++++++++++++++----------
+ drivers/scsi/qla2xxx/qla_init.c    | 137 ++++++++++++++++++++++++++---
+ drivers/scsi/qla2xxx/qla_mbx.c     |   1 +
+ drivers/scsi/qla2xxx/qla_mid.c     |  59 +++++++++----
+ drivers/scsi/qla2xxx/qla_os.c      | 124 ++++++++++++++++++++++++--
+ drivers/scsi/qla2xxx/qla_target.c  |   2 +
+ drivers/scsi/qla2xxx/qla_version.h |   4 +-
+ 10 files changed, 396 insertions(+), 97 deletions(-)
 
-> diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-> index 8fe37cc0be4ed..7920de867b0ab 100644
-> --- a/drivers/scsi/scsi_debug.c
-> +++ b/drivers/scsi/scsi_debug.c
-> @@ -5759,9 +5759,6 @@ static int resp_comp_write(struct scsi_cmnd *scp,
->  	    (cmd[1] & 0xe0) =3D=3D 0)
->  		sdev_printk(KERN_ERR, scp->device, "Unprotected WR "
->  			    "to DIF device\n");
-> -	ret =3D check_device_access_params(scp, lba, num, false);
-> -	if (ret)
-> -		return ret;
->  	dnum =3D 2 * num;
->  	arr =3D kcalloc(lb_size, dnum, GFP_ATOMIC);
->  	if (NULL =3D=3D arr) {
 
-[Severity: Medium]
-Should the capacity and write-protect checks still run before kcalloc() and
-do_dout_fetch()?
+base-commit: 4ff20abe28d65a0c52f0b280008fcfb93c3ee2b2
+-- 
+2.52.0
 
-With check_device_access_params() moved below the allocation and under
-sdeb_meta_write_lock(), an out-of-range or write-protected command allocates
-and zeroes up to 2 MiB with GFP_ATOMIC, copies the scatter-gather buffer,
-and takes the store-wide metadata write lock before failing.
-
-This also changes error precedence: an allocation failure or a
-do_dout_fetch() error now returns INSUFFICIENT_RESOURCES or DID_ERROR
-instead of LOGICAL_BLOCK_ADDRESS_OUT_OF_RANGE or LU_SOFTWARE_WRITE_PROTECTE=
-D.
-Keeping the lockless capacity and sdebug_wp checks before kcalloc() avoids
-both the wasted work and the changed error codes.
-
-> @@ -5779,6 +5776,9 @@ static int resp_comp_write(struct scsi_cmnd *scp,
->  			    dnum * lb_size, ret);
-> =20
->  	sdeb_meta_write_lock(sip);
-> +	retval =3D check_device_access_params(scp, lba, num, true);
-> +	if (retval)
-> +		goto cleanup_meta_unlock;
->  	sdeb_data_write_lock(sip);
->  	if (!comp_write_worker(sip, lba, num, arr, false)) {
->  		mk_sense_buffer(scp, MISCOMPARE,
-
-[Severity: Medium]
-Can calling check_device_access_params() before comp_write_worker() leave a
-ZBC zone implicitly open on miscompare?
-
-On a zoned device, check_device_access_params() -> check_zbc_access_params()
-calls zbc_open_zone() for a ZC1_EMPTY or ZC4_CLOSED sequential zone, which
-can also evict another implicitly open zone when max_open is reached.
-
-If comp_write_worker() then fails with MISCOMPARE, no blocks are written but
-the zone stays in ZC2_IMPLICIT_OPEN.  A later finish-zone command with ALL=
-=3D1
-then matches ZC2_IMPLICIT_OPEN in zbc_finish_zone() and marks the empty zone
-as ZC5_FULL instead of skipping it.
-
-Validating the ZBC parameters before the compare while deferring
-zbc_open_zone() until the compare succeeds would avoid mutating zone state
-on miscompare.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210131226.2354=
-828-1-lee@kernel.org?part=3D1
