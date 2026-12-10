@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869674;
-	b=3pAgCzDZDkqIytYZjSZ3JOOagHI6v6Isy4YvgJJ85fqRdKm8c9UwDolcx2de4Osikzro
-	 ipDnBJ4OqEgejqSF0U0tdkYqP6ZgWBlTNjfaYlDmOtygloFLdE41bH9jzQh7qFtpmohVg
-	 OspJvNt81ba2xussD5uw3GqnFhEOcWpmdg1M0iVT/2DbMXg1vgyaPqZBs4HTiE2AKQH3U
-	 WnSIwIhGugAeu79NxQHJHoBEMkaGZfaPtnLLB7Zmq8xlok+yL3csJJ5L5u4WFajyXRB4F
-	 tFGbRzBxTbNCx96Xz3BlRD62s0xK54iIx6T29I/Hx5UvAWldYCD25bcwdqvPg6/r8zQ==
+	t=1796878160;
+	b=LquKgGWxHKJBWSCj+nS9zFiEJZ9AbjBAmYSll9tN3Z9bQE59yFj2cteOvsfF+ML8fB2d
+	 1jh0HjPIaWHbzKjtc9Kou0HfwVTd+IntCkfMzuwMQ4vAI/7gaeU80Ly6TOSeO/LyBexc4
+	 I07blHcBvsqc28iiffA2ca8i3Ok2XYG5P+8NjbZI7Z+QWjTH88EM5dI68yUW7XMF1bH1a
+	 0QWaD91kYyg5IxG57j8LNjP9nSjzLfzAAtDapjOXSoLBq5azRrMr2pyltHljK3miauDKg
+	 DqNew+qOpuNxrjODj+ar1fudu9jdaZzbG2hMYIdeTzK6bg3WQ4Q4U5x3Vxw5/AnqPEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869674;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=PNQaJQmWqOZe8TEF7vNbuS4L5o9Gnh+WOed2+Gn+wJQ=;
-	b=T8XGvp1PThB5Q55zts08wWNpqPyFxHAwbcVArSLmK1nmbiDNmwfurc550lmbuGJKwTzV
-	 oOn7Uz8noqpqYNZCH18OLCnuLHMQVa2SadX4FbsdJdD5+E8v0MGnDYeXC5g5MUEgIwv4a
-	 suFBEUDabwdMZ2AuZBWO99ngA/1XrOrd/qQoK71xUbZU3s3+7kiX/nz7NOLhdvVZllXe0
-	 zMbZeZCRLCUrV6O+/0z+vC4sIEEp36Rl9BS+VMNWdGYFVMaa22rXS+S5tg40e8VjvzBQW
-	 4Wo5d97kx3koTenw/p4jbJH3FtT/yq4oYkbzMAUya2inFac8xNackxkn7C6GnXu7lVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796878160;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=q/4JlK0/kCaTOFYD8GAig1IMaeBGc/lkDO4Yc7LVbWM=;
+	b=O38YPMCWwK1G+hV8Psde9gfyKG8MBUIMkgZOYbq4vvJmBa9vvJVrAST8LPxTi8WwqzUT
+	 WzXe5HS9fIyAGMaoPZlwZkJQF+hvhw6Ncn1gH2Nbwc2ZGZh1USnIDSEsuw06Es4gxzj3l
+	 D10P3huGjBg22bVcpJddJBkU9UZ0zysW1iBrsf+J7ryNPgSIocTfb45JUh3McLGUfTO9p
+	 LBTrxV53LlMqQlc17gO+4l6r8lR1RjdQvp277GkfOSHvw5hKatB6MTMNxemxu9Oj3ww1Q
+	 EROmWbLfqz7j4XAf0M87PCqxW8EMSSPQ0DuEH8+fs3kaOwMjFJ9I3xpANbLUDG7TBvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEnQZAjl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DZ+8wB9e;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E36606A31A;
-	Thu, 10 Dec 2026 02:27:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43C0606A31D
+	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 04:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43C0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEnQZAjl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801441F00A06;
-	Thu, 10 Dec 2026 02:27:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869674;
-	bh=PNQaJQmWqOZe8TEF7vNbuS4L5o9Gnh+WOed2+Gn+wJQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GEnQZAjlkRyQb1AUutqpczUR15Q9B0gwF5fEuLyPoTS4JnU0MBPF8/XvWkj0MXl+i
-	 BU83vrYbdklqwz+WQ5gtT/e/E4UbldMfjoXXwBsSxOEE/HgIw2GDlWvgUxP3U2WjDX
-	 8DVN7EaFe16RV/eBJgF2DkGJbR/tYgOcdQmKH2Ep8cp568e6s6gL3FcLNjLA6l5B1u
-	 kGm0FQVxmIFeYd9zkgogu8NJSzZgdPeb6pCY6hH/QgVLSWr/2psqmzKWl7t+46bG92
-	 SvrE0UX+oXqWE9LEvdEYJenLsywzXUV8DZAzDBwHRd01sruQV5iJwsJzX+hldRM6ed
-	 maZ4UHniXiIFw==
-Message-ID: <7c19f6d0-7c40-46a4-be5e-af0cc4ad9792@kernel.org>
-Date: Thu, 10 Dec 2026 11:27:52 +0900
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DZ+8wB9e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796878159;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=q/4JlK0/kCaTOFYD8GAig1IMaeBGc/lkDO4Yc7LVbWM=;
+	b=DZ+8wB9e5xEKUgAwi+2j/aYGrAIpRx3mWNdFioGwMCJa9LHumnxK5BwVHhlKrjN+imwjU/
+	iUBlXscX9by0g47IWdUN/PUDaUkjNIN0Jj85wJ6MAuH/3CarXRURQrXhL0pFvM+hemIMPu
+	ASmZxhcNpodeTNNRi+4mtCvv7KKYtyQ=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-439-LA72a5AmNJaLtTyK_hlANw-1; Thu,
+ 10 Dec 2026 04:49:11 +0000
+X-MC-Unique: LA72a5AmNJaLtTyK_hlANw-1
+X-Mimecast-MFC-AGG-ID: LA72a5AmNJaLtTyK_hlANw_1796878149
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9CE46187EE84;
+	Thu, 10 Dec 2026 04:49:09 +0000 (UTC)
+Received: from snishika-thinkpadp16vgen1.tokyo.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B196318046D3;
+	Thu, 10 Dec 2026 04:49:06 +0000 (UTC)
+From: Seiji Nishikawa <snishika@redhat.com>
+To: paely@redhat.com
+Cc: paul.ely@broadcom.com,
+	Seiji Nishikawa <snishika@redhat.com>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mkp@kernel.org,
+	James.Bottomley@hansenpartnership.com,
+	Nigel.Kirkland@broadcom.com
+Subject: Re: [PATCH] scsi: lpfc: Put Fabric Controller ndlp initial kref only in UNUSED state
+Date: Thu, 10 Dec 2026 13:48:58 +0900
+Message-ID: <20261210044858.2960240-1-snishika@redhat.com>
+In-Reply-To: <CA+dkvxQ7t52q5iyRd=uLrQrP+7paGY=6GQq48O2gOJGKUXHWyg@mail.gmail.com>
+References: <20261130073409.232816-1-snishika@redhat.com> <CA+dkvxQ7t52q5iyRd=uLrQrP+7paGY=6GQq48O2gOJGKUXHWyg@mail.gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -51,64 +83,34 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] scsi: core: Fix cdl_enable sysfs write reporting success
- on failure
-To: Nick Spooner <nicholas.spooner@seagate.com>,
- "Martin K . Petersen" <mkp@kernel.org>,
- "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
- linux-scsi@vger.kernel.org
-Cc: Niklas Cassel <cassel@kernel.org>, Hannes Reinecke <hare@suse.de>,
- linux-ide@vger.kernel.org, stable@vger.kernel.org
-References: <20261209181739.10532-1-nicholas.spooner@seagate.com>
-From: Damien Le Moal <dlemoal@kernel.org>
-Content-Language: en-US
-Organization: Western Digital Research
-In-Reply-To: <20261209181739.10532-1-nicholas.spooner@seagate.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On 12/10/26 03:17, Nick Spooner wrote:
-> When the MODE SELECT command issued by scsi_cdl_enable() fails with a SCSI
-> error, scsi_mode_select() still returns a positive SCSI result value and
-> scsi_cdl_enable() passes it back to the caller unchanged. The positive SCSI
-> result ends up being reported to user space as the number of bytes written
-> since sdev_store_cdl_enable() returns any non-zero value it gets from
-> scsi_cdl_enable(). Therefore, the write appears to succeed even though the
-> CDL state of the device was not changed.
-> 
-> For example, attempting to enable CDL on an ATA drive while NCQ priority is
-> enabled gives a zero shell exit status and no error message:
-> 
->   # echo 1 > /sys/block/sda/device/ncq_prio_enable
->   # echo 1 > /sys/block/sda/device/cdl_enable
->   # echo $?
->   0
->   # cat /sys/block/sda/device/cdl_enable
->   0
-> 
-> The failure is only visible in dmesg:
-> 
->   ata2.00: NCQ priority must be disabled to enable CDL
->   sd 1:0:0:0: [1:0:0:0] Sense Key : Illegal Request [current]
->   sd 1:0:0:0: [1:0:0:0] Add. Sense: Invalid field in parameter list
-> 
-> Fix this by converting a positive return value of scsi_mode_select() into
-> -EINVAL in scsi_cdl_enable(). Negative error codes are still returned
-> unchanged. The only other caller, scsi_cdl_check(), ignores the return
-> value and is not affected. With this change, the example now fails with
-> "write error: Invalid argument" and a non-zero exit status.
-> 
-> Fixes: 1b22cfb14142 ("scsi: core: Allow enabling and disabling command duration limits")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nick Spooner <nicholas.spooner@seagate.com>
+> How was this uncovered and how did you test the fix? This has been an
+> area of focus for Broadcom and I need to test it.
 
-Good catch! I will check the cdl-tools tests and cdladm because that should
-have been caught before but obviously was not.
+Hi Paul,
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+The vmcore analysis revealed that lpfc_dev_loss_tmo_callbk() hit the
+NULL pointer dereference for DID xfffffd. The log shows that the Fabric
+Controller ndlp on the crashing port had NLP_DROPPED set and refcnt 2 at
+rport unregister, while the one on the other port had refcnt 3. The
+missing reference comes from the path in lpfc_cmpl_els_disc_cmd() that
+puts the initial reference while the REG_LOGIN is not finished.
 
+This path was found while looking into the NULL pointer dereference
+fixed by commit 8dbdaf88f4b9 ("scsi: lpfc: Update correct ndlp refcnt
+when rejecting an unsolicited PLOGI"). The NULL pointer dereference in
+lpfc_dev_loss_tmo_callbk() happened again on a kernel that already has
+8dbdaf88f4b9. The vmcore of that crash showed DID xfffffd, not DID
+xfffc01 as in the crash fixed by 8dbdaf88f4b9. Starting from this, the
+crash was found to be a use-after-free that comes from commit
+0b8b15a0b74d ("scsi: lpfc: Modify kref handling for Fabric Controller
+ndlps").
 
--- 
-Damien Le Moal
-Western Digital Research
+I tested the fix by building it only. I do not have lpfc hardware to
+reproduce the crash or to test the fix.
+
+Thanks,
+Seiji
+
