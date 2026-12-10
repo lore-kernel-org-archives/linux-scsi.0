@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916796;
-	b=ciRgZ+zXYlTsbv3VJQOTk9cZUiNJjD9wg21KjN2KgoKx4CkUk5nwvAjKI8u26nSmnpdE
-	 p8M5ngRltPF3EzR5AVmboW7u91wze287nS56Ts0IL/99VORIx0/OdPnGbmAZ6Gy/emXdE
-	 kHomhOHd7tdoQeefiISU583GxAYuj375wPZ/nDzVOuag2Fsc0kyhAbdyQ4j9tDILGfBIz
-	 CM+a67saVVTIjbTdxBg0dz4WqgUsGb9u6QaxerU+uNdYsDDevQHQRWxTlw859e6SnN50d
-	 TWefVGz8Pw0JheL6Plvw0Ia2uK9bNytvWcw+Abx5XRxtK/uG5or95UM0i6vF7KbdHxw==
+	t=1796916843;
+	b=d6znWOjXaqrSL1Ep9yHTphN1FxxkqddCGUO43mwTUiWmHvYuwvTimJBU13+VMDgRyeyS
+	 J6iWju48ptC79GfEAjMKndM2YIrm7zQkOHdyvs822b2u39NZRCtBySKeknZvUzryMDhTC
+	 ydy4ouYzTRrS9vcR/LDxGzKR8wmFd3zXp3WlwiGDY81FiXUzrDS9rdWTboUtkNf0sSplg
+	 uRAOGCjYvjpemRVFUncgYwf7SuIbss6omIF1xlNtLvndhM/E5NNaQH6OOnxPsC1di5R6J
+	 3XLm69Z9rxHQAff2LHEywkklBRhcALAulKIT1RqLDiTsCbT/NqcpVadjHEURHuCVqUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916843;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Pl5EparjFDRA+cYmKHznfsT3uollPUwjLOusnGndE7g=;
-	b=ZP3N1eVMUYfzjaNkeysr/g7I7VEAFNYmxMFIfxQZQkH7yrRk9SZNv3vAU23Uznadqp+u
-	 yMl2Rw2XtzP6yf1HcaKmShormtG7PV8jf+bJJ5fZ6oU9pD1pa4jfmeAPtwIVfBUoEB8er
-	 8q1P7StHUXM45MGfUn36Wf2df+oFMHJ8W1H4hYClVAT5oUT+mncjtWn1ADYqRa5vrIAyx
-	 OsbRbST0cwt0Wea+Dn2AQT/4tIrADSTovycMkZtz49TV9rhSFHE4Q4MmwIx2IFGG7rGHm
-	 QreZ+1ro5g6+7dFgfeVZ8Dlw9wbLZnC3Yo2LH2g0WGVmoFJNYGtK7BOS6qwwEYTYahw==
+	bh=yv8sgQRM+TLG1hltjp1Vrg/RtOAUpz5AXmlau2Ukzjk=;
+	b=uPaez3hm8+sEOfXvuDiV/c6Vszx/v4DMqkwDgQTssCh3Pb7+kepWRSPHcg5Z75Ptqvie
+	 jMP+Dk0oVJR32Iw2w0kYeJlUhuP8YsYJlEIOlqDos7lBM3loqEq8UBxIwuM7kvLPgDEri
+	 uvfJ80fO6lIgxlbUOVU/MRF0aYG24/JGiTxQoFOlhhQ9GYyk58GE5MNi3UL7dfUeFrrBb
+	 K3IVOGEKeJfd2K1KofLDhRmFXc/QiEjSCyZ04p0G9fEQ3Fg3zEGT2hW09VfpA1XtE2nzO
+	 +oGRMdPzJPm4a8p+DkxSilOLFbmwa7uL+oqRI+eBHPwLd1BnS4FwUukTCWL1a3/EfzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9zXUQI5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQw+V2bx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F4B606A31D
-	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:33:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3CEC606A32D
+	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9zXUQI5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13B141F00A06;
-	Thu, 10 Dec 2026 15:33:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQw+V2bx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE331F00A07;
+	Thu, 10 Dec 2026 15:34:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916796;
-	bh=Pl5EparjFDRA+cYmKHznfsT3uollPUwjLOusnGndE7g=;
+	s=k20260515; t=1796916843;
+	bh=yv8sgQRM+TLG1hltjp1Vrg/RtOAUpz5AXmlau2Ukzjk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n9zXUQI5SgD8rgCs1dtkQjwlm/n7SyYbNZs6dmU5nadWCloot0doOZXtGwJyoI2w7
-	 SeX+TdI2+dVQC0Or4o18dNpwPmshzuT0f4jcxIchZY+OtT+umpy+SkKsm9ui54VNLj
-	 7wXV+ocbWQsO+iM6Zia/PevZJ7bj61J1G2N2G0Cmzmw7R2LX8KUn27jBbiYDyfZL2i
-	 gV2IL5A6Tt4THV+6MM67PT8iLuTtMElwafVAZfB/Vdu5sIQsgV0+qCjNnKuR0nOajc
-	 NA5D4x1tgyaOJRlxD51jwNYASj0rMD1t1SYDDhU/LCoypG6oEWVvuI7m5hxVDa/9ah
-	 CbswvaTfpP9uQ==
-Message-ID: <sashiko-outbox-261469@kernel.org>
+	b=BQw+V2bxHIkFN97uvbarZ3M0MYtZSv9PO/8kDLZP4+787+vhCIwi/bf1d8RW7160W
+	 yqv5tB2JXISOtFLfYTs+P9Z1VDHZ1qM1WRnRnkd8M903CpqH0UIn7YXLgZboztrJHC
+	 ZNORhhJ/1MasbnQP3aQJdTyeFabc9v+I3PqmVIOgIR2pwRTNSz35soOfax70ikKdTF
+	 Hy8MJOBpriIB6TDhWhCFVYk1+CxesfeLGMliJWV6xgsOUeStgP1xPpa/MlJJvWZw0+
+	 oxstROBCDRxOC+/ngeC8TDU2tSDbg7lNrsWUry2/Zf/l2IYmCvaqh63zrC2N87pNyR
+	 3xZlZLdVmyozA==
+Message-ID: <sashiko-outbox-261472@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/12] scsi: qla2xxx: Clear FCF_ASYNC_ACTIVE when GNL is
- skipped
+Subject: Re: [PATCH] scsi: pm80xx: Fix potential resource leaks on CCB setup
+ failure
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nilesh Javali" <njavali@marvell.com>
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261210151606.843445-4-njavali@marvell.com>
-References: <20261210151606.843445-1-njavali@marvell.com>
- <20261210151606.843445-4-njavali@marvell.com>
+In-Reply-To: <20261210151720.428976-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210151720.428976-1-liguangshuo@mail.sdu.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -61,91 +60,78 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:33:15 +0000
+Date: Thu, 10 Dec 2026 15:34:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: qla2xxx: unlocked fcport->flags update in
-  qla24xx_async_gnl()
-- [Low] scsi: qla2xxx: Fixes trailer cites unknown commit SHA
-  aef96223c40f
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: pm8001: race with active ISR/tasklets in
+  err_out_ha_free rollback
 --
 
-commit 82ffe9abf23bd4f8e0ac0ebfd85cba394857647a
-Author: Nilesh Javali <njavali@marvell.com>
+commit e15d6fc790b2382294573336cc99510e878f21bf
+Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-> scsi: qla2xxx: Clear FCF_ASYNC_ACTIVE when GNL is skipped
->
-> qla24xx_post_gnl_work() sets FCF_ASYNC_ACTIVE before the work item
-> runs qla24xx_async_gnl(). If another command already owns
-> FCF_ASYNC_SENT, returning QLA_SUCCESS skips done and never queues
-> the port on vha->gnl.fcports. The other completion clears
-> FCF_ASYNC_SENT only, so FCF_ASYNC_ACTIVE stays set.
-> qla24xx_fcport_handle_login() and qla2x00_relogin() then defer
-> login indefinitely.
->
-> Drop the lock and goto done, which clears FCF_ASYNC_ACTIVE. Leave
-> the vha->gnl.sent path alone; that port is already queued and GNL
-> completion clears both flags.
->
-> Cc: stable@vger.kernel.org
-> Fixes: aef96223c40f ("scsi: qla2xxx: Fix double addition of fcport to gnl=
-.fcport list")
-> Reported-by: Sashiko <sashiko-dev@google.com>
-> Signed-off-by: Nilesh Javali <njavali@marvell.com>
+scsi: pm80xx: Fix potential resource leaks on CCB setup failure
 
-[Severity: Low]
-The Fixes tag references an unknown commit SHA.  Should this be:
+This commit moves CCB and device array cleanup into pm8001_free() and
+routes pm8001_init_ccb_tag() failures through err_out_ha_free, which now
+disables interrupts, resets the chip, and tears down IRQs and tasklets.
 
-  Fixes: ce95a64f06d0 ("scsi: qla2xxx: Fix double addition of fcport to gnl=
-.fcport list")
+> diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm80=
+01_init.c
+> index 5af81c73a8f87..d709855e76656 100644
+> --- a/drivers/scsi/pm8001/pm8001_init.c
+> +++ b/drivers/scsi/pm8001/pm8001_init.c
 
-> diff --git a/drivers/scsi/qla2xxx/qla_init.c b/drivers/scsi/qla2xxx/qla_i=
-nit.c
-> index d714753b76908..6bc4f415947be 100644
-> --- a/drivers/scsi/qla2xxx/qla_init.c
-> +++ b/drivers/scsi/qla2xxx/qla_init.c
-> @@ -1167,7 +1167,7 @@ int qla24xx_async_gnl(struct scsi_qla_host *vha, fc=
-_port_t *fcport)
->  	spin_lock_irqsave(&vha->hw->tgt.sess_lock, flags);
->  	if (fcport->flags & FCF_ASYNC_SENT) {
->  		spin_unlock_irqrestore(&vha->hw->tgt.sess_lock, flags);
-> -		return QLA_SUCCESS;
-> +		goto done;
->  	}
->  	fcport->flags |=3D FCF_ASYNC_SENT;
->  	qla2x00_set_fcport_disc_state(fcport, DSC_GNL);
+[ ... ]
+
+> @@ -1228,7 +1241,13 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
+>  err_out_shost:
+>  	scsi_remove_host(pm8001_ha->shost);
+>  err_out_ha_free:
+> +	PM8001_CHIP_DISP->interrupt_disable(pm8001_ha, 0xFF);
+> +	PM8001_CHIP_DISP->chip_soft_rst(pm8001_ha);
+> +	pm8001_free_irq(pm8001_ha);
+> +	pm8001_kill_tasklet(pm8001_ha);
+>  	pm8001_free(pm8001_ha);
 
 [Severity: Medium]
-Can jumping to done after dropping sess_lock race on fcport->flags with
-the in-flight command's completion?
+Can an in-flight ISR or tasklet race with chip_soft_rst() and re-enable
+hardware interrupts here?
 
-fcport->flags is a plain non-atomic uint32_t, and the done label clears
-FCF_ASYNC_ACTIVE without holding vha->hw->tgt.sess_lock.  Because
-FCF_ASYNC_SENT is set on this path, another command can complete in
-interrupt context at the same time:
+On a late probe failure such as sas_register_ha(), interrupts and tasklets
+are already active when execution reaches err_out_ha_free.  Because
+interrupt_disable() and chip_soft_rst() run before pm8001_free_irq() and
+pm8001_kill_tasklet(), a racing handler can execute during the soft reset:
 
-CPU0                                    CPU1
-qla24xx_async_gnl()
-  spin_lock_irqsave(&sess_lock)
-  fcport->flags & FCF_ASYNC_SENT
-  spin_unlock_irqrestore(&sess_lock)
-  done:
-  load fcport->flags (SENT|ACTIVE)
-                                        qla2x00_async_nack_sp_done()
-                                          spin_lock_irqsave(&sess_lock)
-                                          fcport->flags &=3D ~FCF_ASYNC_SENT
-                                          spin_unlock_irqrestore(&sess_lock)
-  store fcport->flags &=3D ~ACTIVE  <-- resurrects FCF_ASYNC_SENT
+CPU0                                CPU1
+pm8001_pci_probe()
+  scsi_remove_host()
+  interrupt_disable(..., 0xFF)
+  chip_soft_rst()
+                                    pm8001_tasklet()
+                                      pm80xx_chip_isr()
+                                        process_oq()
+                                          pm80xx_fatal_error_uevent_emit()
+                                          <-- GFP_KERNEL in atomic context
+                                        pm80xx_chip_interrupt_enable()
+                                          <-- re-enables hardware interrupts
+  pm8001_free_irq()
+  pm8001_kill_tasklet()
 
-Writing back the stale value leaves FCF_ASYNC_SENT permanently set with
-no command in flight, wedging login and relogin for that fcport.  If
-qla24xx_async_gnl_sp_done() completes and queues follow-up work before
-done runs, this can also clear FCF_ASYNC_ACTIVE for the new work item.
+Both pm80xx_chip_isr() and pm8001_chip_isr() unconditionally re-enable
+hardware interrupts on exit, so a tasklet completing after
+interrupt_disable() or pm8001_free_irq() leaves controller interrupts
+enabled on teardown.
 
-Clearing FCF_ASYNC_ACTIVE before spin_unlock_irqrestore() avoids this
-race.
+On pm80xx controllers, process_oq() also sees MSGU_SCRATCH_PAD_1 cleared
+by chip_soft_rst() and calls pm80xx_fatal_error_uevent_emit(), which
+allocates with GFP_KERNEL and emits a uevent on the unregistered
+shost_dev.kobj in atomic context, and queues IO_FATAL_ERROR work.
+
+Tearing down IRQs and tasklets before chip_soft_rst(), and disabling
+interrupts again afterward, would avoid this race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210151606.8434=
-45-1-njavali@marvell.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210151720.4289=
+76-1-liguangshuo@mail.sdu.edu.cn?part=3D1
