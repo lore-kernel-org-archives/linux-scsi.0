@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916770;
-	b=SXY7HbcIgNMChX6SXoWKAvSF+A8v+Pyw770amaxyo3YPUXigJr/8qGhnl5ZUKYhyPnVM
-	 7qlNmjnoEou35/pOCeZ/42So767Zsv4rUvPkrne1eKcRw7f+6sBZ0nEuXBZxpOzi16NtI
-	 seqh1BM69xQ7qGo4EfSrBNR7IpkP5wb4dmNtFpauSRk9lHwrX9bsnmp50vsZycsahAmHN
-	 FQx4jjR8nw3bf+5c2ecFbSKkJ2gSd20jgOWJLXS9f5J93LR98fFNOHTP18ARNe2xzbOIh
-	 27DxbZXR+VvUwdVKzeVMjwWur1wOrbAAbPvusUEvjQDjNNWR4xSNx8BHNpV4tlrKVKQ==
+	t=1796916796;
+	b=ciRgZ+zXYlTsbv3VJQOTk9cZUiNJjD9wg21KjN2KgoKx4CkUk5nwvAjKI8u26nSmnpdE
+	 p8M5ngRltPF3EzR5AVmboW7u91wze287nS56Ts0IL/99VORIx0/OdPnGbmAZ6Gy/emXdE
+	 kHomhOHd7tdoQeefiISU583GxAYuj375wPZ/nDzVOuag2Fsc0kyhAbdyQ4j9tDILGfBIz
+	 CM+a67saVVTIjbTdxBg0dz4WqgUsGb9u6QaxerU+uNdYsDDevQHQRWxTlw859e6SnN50d
+	 TWefVGz8Pw0JheL6Plvw0Ia2uK9bNytvWcw+Abx5XRxtK/uG5or95UM0i6vF7KbdHxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916796;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Tw4eyWQoSC8wWDRg4ilO4BsXzI7p3/yWRsBHyL1OD0o=;
-	b=Z/ReDU63xrCMDV55Xq2e37bHkQy8v5PgANHt2IBTNmbDQ7IFRGoP7Ded/lyHU5xDNqkm
-	 JOpecYDBgcOxrAFYPJBU+Vl3q8jNEn8DYzxPKnRUYe8CfFnJS1NqNPQb/IIaM2tYqJBPU
-	 wrmpcIGUp49VPXfqbX258hwx986ZRgDUeD/UYNmOnx+kbAa195suhQT9PrzzaL6211YyU
-	 4xyb/StGjPfR3NotRLKhA/9VAt3D2ja7HJ4To1g3DsCeTjeav9+ZfDbIhu5epGSN9CI47
-	 o9keqlHPE6/bQ3o659lL0BHoeNElpbLNIONOcj4JU0cczQuGgoqweVwFEwICT80veLQ==
+	bh=Pl5EparjFDRA+cYmKHznfsT3uollPUwjLOusnGndE7g=;
+	b=ZP3N1eVMUYfzjaNkeysr/g7I7VEAFNYmxMFIfxQZQkH7yrRk9SZNv3vAU23Uznadqp+u
+	 yMl2Rw2XtzP6yf1HcaKmShormtG7PV8jf+bJJ5fZ6oU9pD1pa4jfmeAPtwIVfBUoEB8er
+	 8q1P7StHUXM45MGfUn36Wf2df+oFMHJ8W1H4hYClVAT5oUT+mncjtWn1ADYqRa5vrIAyx
+	 OsbRbST0cwt0Wea+Dn2AQT/4tIrADSTovycMkZtz49TV9rhSFHE4Q4MmwIx2IFGG7rGHm
+	 QreZ+1ro5g6+7dFgfeVZ8Dlw9wbLZnC3Yo2LH2g0WGVmoFJNYGtK7BOS6qwwEYTYahw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sx3GLyWU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9zXUQI5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA53606A31A
-	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F4B606A31D
+	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:33:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sx3GLyWU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8FEF1F0092B;
-	Thu, 10 Dec 2026 15:32:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9zXUQI5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13B141F00A06;
+	Thu, 10 Dec 2026 15:33:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916769;
-	bh=Tw4eyWQoSC8wWDRg4ilO4BsXzI7p3/yWRsBHyL1OD0o=;
+	s=k20260515; t=1796916796;
+	bh=Pl5EparjFDRA+cYmKHznfsT3uollPUwjLOusnGndE7g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Sx3GLyWUW6d3o0RFpsFzb2AuXEsyd5k9ZPPryEi6KB44yyL1EM6hmqbYBn5INsScR
-	 N60pXXPssxFpFytlseTij3mA3iqNAd/a64MIhauypUtKsCFXfdGZCWNe+YwPUf1+io
-	 m8CqZkR1G2HMk1b6JokMbmF6u44hE8H5cj7D1sKFJrRuQce5fjpm3T9/iTVOP6q1S9
-	 TNriFmh29Z6NHvQ/wXof9XhvVgFUDpFde4shqASXPAYJ9BV3FxXCuFQoKSaeJiqDb2
-	 QPmD4EE50SMwSbCDiyGLGBL2eLQy50LoJccQ5aHkCQ8YIIzEodK5y2B3gvwSXGjZAF
-	 j5fGt8f4pTM/w==
-Message-ID: <sashiko-outbox-261466@kernel.org>
+	b=n9zXUQI5SgD8rgCs1dtkQjwlm/n7SyYbNZs6dmU5nadWCloot0doOZXtGwJyoI2w7
+	 SeX+TdI2+dVQC0Or4o18dNpwPmshzuT0f4jcxIchZY+OtT+umpy+SkKsm9ui54VNLj
+	 7wXV+ocbWQsO+iM6Zia/PevZJ7bj61J1G2N2G0Cmzmw7R2LX8KUn27jBbiYDyfZL2i
+	 gV2IL5A6Tt4THV+6MM67PT8iLuTtMElwafVAZfB/Vdu5sIQsgV0+qCjNnKuR0nOajc
+	 NA5D4x1tgyaOJRlxD51jwNYASj0rMD1t1SYDDhU/LCoypG6oEWVvuI7m5hxVDa/9ah
+	 CbswvaTfpP9uQ==
+Message-ID: <sashiko-outbox-261469@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/12] scsi: qla2xxx: Refresh tvp in remaining vp_list
- walkers
+Subject: Re: [PATCH 03/12] scsi: qla2xxx: Clear FCF_ASYNC_ACTIVE when GNL is
+ skipped
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nilesh Javali" <njavali@marvell.com>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261210151606.843445-2-njavali@marvell.com>
+In-Reply-To: <20261210151606.843445-4-njavali@marvell.com>
 References: <20261210151606.843445-1-njavali@marvell.com>
- <20261210151606.843445-2-njavali@marvell.com>
+ <20261210151606.843445-4-njavali@marvell.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -61,100 +61,91 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:32:49 +0000
+Date: Thu, 10 Dec 2026 15:33:15 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] scsi: qla2xxx: break on unlinked vp skips healthy vports
-  after ISP reset
-- [Low] scsi: qla2xxx: Fixes trailer cites unknown SHA f285c7d1bb38
+- [Medium] scsi: qla2xxx: unlocked fcport->flags update in
+  qla24xx_async_gnl()
+- [Low] scsi: qla2xxx: Fixes trailer cites unknown commit SHA
+  aef96223c40f
 --
 
-commit 8a9e1a94d80ff858d54c4aab2cf9cf180a507788
+commit 82ffe9abf23bd4f8e0ac0ebfd85cba394857647a
 Author: Nilesh Javali <njavali@marvell.com>
 
-> scsi: qla2xxx: Refresh tvp in remaining vp_list walkers
+> scsi: qla2xxx: Clear FCF_ASYNC_ACTIVE when GNL is skipped
 >
-> list_del_init() leaves a removed vport's list.next pointing at itself.
-> list_for_each_entry_safe samples tvp before dropping vport_slock and
-> does not hold a reference on that successor. After the lock is taken
-> again the iterator follows the stale tvp, which is a use-after-free
-> once scsi_host_put() has run, or a hard lockup with the lock held and
-> interrupts disabled when the self-pointer never matches the list head.
+> qla24xx_post_gnl_work() sets FCF_ASYNC_ACTIVE before the work item
+> runs qla24xx_async_gnl(). If another command already owns
+> FCF_ASYNC_SENT, returning QLA_SUCCESS skips done and never queues
+> the port on vha->gnl.fcports. The other completion clears
+> FCF_ASYNC_SENT only, so FCF_ASYNC_ACTIVE stays set.
+> qla24xx_fcport_handle_login() and qla2x00_relogin() then defer
+> login indefinitely.
 >
-> qla2x00_do_dpc_all_vps() and qla2x00_alert_all_vps() already reload tvp
-> after re-locking. Do the same in qla2x00_quiesce_io(),
-> qla2x00_abort_isp_cleanup(), qla2x00_abort_isp(),
-> qla82xx_restart_isp(), and qla_pci_error_cleanup(). If the current vp
-> was unlinked, stop the walk.
+> Drop the lock and goto done, which clears FCF_ASYNC_ACTIVE. Leave
+> the vha->gnl.sent path alone; that port is already queued and GNL
+> completion clears both flags.
 >
 > Cc: stable@vger.kernel.org
-> Fixes: f285c7d1bb38 ("scsi: qla2xxx: Fix use-after-free races during vpor=
-t deletion")
+> Fixes: aef96223c40f ("scsi: qla2xxx: Fix double addition of fcport to gnl=
+.fcport list")
 > Reported-by: Sashiko <sashiko-dev@google.com>
 > Signed-off-by: Nilesh Javali <njavali@marvell.com>
 
 [Severity: Low]
-The commit referenced in the Fixes tag does not exist in the repository.
-Should it be updated to:
+The Fixes tag references an unknown commit SHA.  Should this be:
 
-  Fixes: 6efeebad338c ("scsi: qla2xxx: Fix use-after-free races during vpor=
-t deletion")
+  Fixes: ce95a64f06d0 ("scsi: qla2xxx: Fix double addition of fcport to gnl=
+.fcport list")
 
 > diff --git a/drivers/scsi/qla2xxx/qla_init.c b/drivers/scsi/qla2xxx/qla_i=
 nit.c
-> index bd98de1d50a86..167e132cec4d0 100644
+> index d714753b76908..6bc4f415947be 100644
 > --- a/drivers/scsi/qla2xxx/qla_init.c
 > +++ b/drivers/scsi/qla2xxx/qla_init.c
-
-[ ... ]
-
-> @@ -7810,6 +7834,14 @@ qla2x00_abort_isp(scsi_qla_host_t *vha)
->  				/* Reference held under vport_slock keeps vp valid. */
->  				atomic_dec(&vp->vref_count);
->  				wake_up(&vp->vref_waitq);
-> +				/*
-> +				 * list_del_init() makes a removed successor point
-> +				 * at itself. Reload tvp or the safe iterator spins
-> +				 * with vport_slock held.
-> +				 */
-> +				if (list_empty(&vp->list))
-> +					break;
-> +				tvp =3D list_next_entry(vp, list);
->  			}
->  		}
->  		spin_unlock_irqrestore(&ha->vport_slock, flags);
+> @@ -1167,7 +1167,7 @@ int qla24xx_async_gnl(struct scsi_qla_host *vha, fc=
+_port_t *fcport)
+>  	spin_lock_irqsave(&vha->hw->tgt.sess_lock, flags);
+>  	if (fcport->flags & FCF_ASYNC_SENT) {
+>  		spin_unlock_irqrestore(&vha->hw->tgt.sess_lock, flags);
+> -		return QLA_SUCCESS;
+> +		goto done;
+>  	}
+>  	fcport->flags |=3D FCF_ASYNC_SENT;
+>  	qla2x00_set_fcport_disc_state(fcport, DSC_GNL);
 
 [Severity: Medium]
-Can breaking out of the ha->vp_list walk here leave healthy vports offline
-after an ISP reset?
+Can jumping to done after dropping sess_lock race on fcport->flags with
+the in-flight command's completion?
 
-If a concurrent vport deletion times out waiting for vp->vref_count and
-forcibly unlinks vp while qla2x00_abort_isp() is inside
-qla2x00_vp_abort_isp(vp), list_empty(&vp->list) becomes true and the loop
-terminates early:
+fcport->flags is a plain non-atomic uint32_t, and the done label clears
+FCF_ASYNC_ACTIVE without holding vha->hw->tgt.sess_lock.  Because
+FCF_ASYNC_SENT is set on this path, another command can complete in
+interrupt context at the same time:
 
-CPU0                                CPU1
-qla2x00_abort_isp()
-  lock(&ha->vport_slock)
-  atomic_inc(&vp->vref_count)
-  unlock(&ha->vport_slock)
-  qla2x00_vp_abort_isp(vp)
-                                    qla24xx_vport_delete(vp)
-                                      qla24xx_deallocate_vp_id(vp)
-                                        wait for vref_count =3D=3D 0 (10s)
-                                        timeout -> list_del_init(&vp->list)
-  lock(&ha->vport_slock)
-  if (list_empty(&vp->list))
-    break;  <-- skips remaining vports
+CPU0                                    CPU1
+qla24xx_async_gnl()
+  spin_lock_irqsave(&sess_lock)
+  fcport->flags & FCF_ASYNC_SENT
+  spin_unlock_irqrestore(&sess_lock)
+  done:
+  load fcport->flags (SENT|ACTIVE)
+                                        qla2x00_async_nack_sp_done()
+                                          spin_lock_irqsave(&sess_lock)
+                                          fcport->flags &=3D ~FCF_ASYNC_SENT
+                                          spin_unlock_irqrestore(&sess_lock)
+  store fcport->flags &=3D ~ACTIVE  <-- resurrects FCF_ASYNC_SENT
 
-Unlike qla2x00_do_dpc_all_vps(), qla2x00_abort_isp() is a one-shot
-post-reset recovery path.  Any healthy vports after vp never get
-qla2x00_vp_abort_isp() and qla24xx_enable_vp() called, so they stay
-disabled in firmware until manual intervention or another ISP reset.
+Writing back the stale value leaves FCF_ASYNC_SENT permanently set with
+no command in flight, wedging login and relogin for that fcport.  If
+qla24xx_async_gnl_sp_done() completes and queues follow-up work before
+done runs, this can also clear FCF_ASYNC_ACTIVE for the new work item.
 
-The same issue applies to qla82xx_restart_isp().
+Clearing FCF_ASYNC_ACTIVE before spin_unlock_irqrestore() avoids this
+race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210151606.8434=
-45-1-njavali@marvell.com?part=3D1
+45-1-njavali@marvell.com?part=3D3
