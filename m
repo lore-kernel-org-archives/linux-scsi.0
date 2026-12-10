@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860424;
-	b=YLFQZvUsincaf6jQmlGZBS0GUzX7ZAS5ranuzCNrHBou4/T+oMImnQQbbqXsy9N7Ui3D
-	 EresfTqWLHDLqcqU7oGjs7ZMu4A9CXU9RA2p7pXQ6Hsh5MRTQOHuQ/CFiMaF5ufoOOdsL
-	 MI+1GtsNOOzyu6BzGFP/DqcFfEraw+6SpD2dKwNTCNk3wVVnY4nLOe82PPvglizgVnGxE
-	 rNDsPEUhSzyRkbvSkFJnztOZ05QYgio3xQ+4cCSs3T8UjBl60gNTfxcnqIx7n2JCdLpic
-	 KBJYiyjwHNEenTiYnlauWdmsADdsrxLyuMGdooK+3BuLActg/iZiarlCtDacIApCErQ==
+	t=1796869674;
+	b=3pAgCzDZDkqIytYZjSZ3JOOagHI6v6Isy4YvgJJ85fqRdKm8c9UwDolcx2de4Osikzro
+	 ipDnBJ4OqEgejqSF0U0tdkYqP6ZgWBlTNjfaYlDmOtygloFLdE41bH9jzQh7qFtpmohVg
+	 OspJvNt81ba2xussD5uw3GqnFhEOcWpmdg1M0iVT/2DbMXg1vgyaPqZBs4HTiE2AKQH3U
+	 WnSIwIhGugAeu79NxQHJHoBEMkaGZfaPtnLLB7Zmq8xlok+yL3csJJ5L5u4WFajyXRB4F
+	 tFGbRzBxTbNCx96Xz3BlRD62s0xK54iIx6T29I/Hx5UvAWldYCD25bcwdqvPg6/r8zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860424;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=n+J5OjGvlGeNNZRVwSmmvYEyZJ3qSPLQWlVJ01bnks8=;
-	b=ufLXkUlaj2uCM7AXtxVqU8o65rJbA7q/14nzVbhzb3N3j5wXEB6qfiVybu0XR5Vy9Fjw
-	 lZtvm0Ijg1GkwwTjG6K49+c0bMqyVwAnnznc5lzpSigwYBfvnzMKIC3uAW75zWrro1Bma
-	 tYIKiG8Co1MVaXDUGDNglaXdouU2DZ4EzGDAKZE1ArkA+N3qC0bP2pSGuSNnpQyjlWAQ6
-	 3PpPffCPGKF7IcLNFXOm5Rv8KUeJm9sWNBf3gI+t7sVraJjM5lX/wxaPA684lDaxv+keO
-	 w2mGNnz0io+yIKJRDlZQEr/cqFT572kh061SZ4zQ+l/PgU1p5ZOLNkuU9X/K71MR27w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869674;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=PNQaJQmWqOZe8TEF7vNbuS4L5o9Gnh+WOed2+Gn+wJQ=;
+	b=T8XGvp1PThB5Q55zts08wWNpqPyFxHAwbcVArSLmK1nmbiDNmwfurc550lmbuGJKwTzV
+	 oOn7Uz8noqpqYNZCH18OLCnuLHMQVa2SadX4FbsdJdD5+E8v0MGnDYeXC5g5MUEgIwv4a
+	 suFBEUDabwdMZ2AuZBWO99ngA/1XrOrd/qQoK71xUbZU3s3+7kiX/nz7NOLhdvVZllXe0
+	 zMbZeZCRLCUrV6O+/0z+vC4sIEEp36Rl9BS+VMNWdGYFVMaa22rXS+S5tg40e8VjvzBQW
+	 4Wo5d97kx3koTenw/p4jbJH3FtT/yq4oYkbzMAUya2inFac8xNackxkn7C6GnXu7lVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNFTMwIB;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEnQZAjl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B153606A31A;
-	Wed,  9 Dec 2026 23:53:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B153606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E36606A31A;
+	Thu, 10 Dec 2026 02:27:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNFTMwIB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=n+J5OjGvlGeNNZRVwSmmvYEyZJ3qSPLQWlVJ01bnks8=; b=jNFTMwIB6HDg+yburCLcpuf8PR
-	CgYqSdoe0gw4m2psT4T4eEIqfCdMUveO3NgJ7tWaecxOf8HV+Ym/JXCA2OMVcC/zAf68k4e+3RKSI
-	0r1Ghb9m2B5B6At1q7HNk3SJlA2c8giEzma4g/PKiTzKxjaiqd9FQOLi13xgrsv++mvCiagMILpX9
-	6zAN5kmbqD4929B32VJfBUA+/D+E3pilX12e7hH5KVDIgn9Ph1Seu7sp/B9luRF9REw/ggCoPKDiU
-	GqCTqllULVKk5YPf00hvDKF+SrHELXxDQK7k0KqoNneJPD+ONMdiJHGtj56GzqzejMq2Df4I/rTSb
-	tmP8irvg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbRTh-0000000DT0D-1USG;
-	Wed, 09 Dec 2026 23:53:41 +0000
-Message-ID: <ef34e7b7-84a8-42d2-aec4-f83e725bcb0f@infradead.org>
-Date: Wed, 9 Dec 2026 15:53:40 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEnQZAjl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801441F00A06;
+	Thu, 10 Dec 2026 02:27:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796869674;
+	bh=PNQaJQmWqOZe8TEF7vNbuS4L5o9Gnh+WOed2+Gn+wJQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GEnQZAjlkRyQb1AUutqpczUR15Q9B0gwF5fEuLyPoTS4JnU0MBPF8/XvWkj0MXl+i
+	 BU83vrYbdklqwz+WQ5gtT/e/E4UbldMfjoXXwBsSxOEE/HgIw2GDlWvgUxP3U2WjDX
+	 8DVN7EaFe16RV/eBJgF2DkGJbR/tYgOcdQmKH2Ep8cp568e6s6gL3FcLNjLA6l5B1u
+	 kGm0FQVxmIFeYd9zkgogu8NJSzZgdPeb6pCY6hH/QgVLSWr/2psqmzKWl7t+46bG92
+	 SvrE0UX+oXqWE9LEvdEYJenLsywzXUV8DZAzDBwHRd01sruQV5iJwsJzX+hldRM6ed
+	 maZ4UHniXiIFw==
+Message-ID: <7c19f6d0-7c40-46a4-be5e-af0cc4ad9792@kernel.org>
+Date: Thu, 10 Dec 2026 11:27:52 +0900
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,51 +52,63 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
-To: Jan Kara <jack@suse.cz>
-Cc: linux-kernel@vger.kernel.org, Jens Axboe <axboe@kernel.dk>,
- linux-block@vger.kernel.org, Doug Gilbert <dgilbert@interlog.com>,
- linux-scsi@vger.kernel.org,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, David Howells <dhowells@redhat.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>
-References: <20261209011104.2861034-1-rdunlap@infradead.org>
- <20261209011104.2861034-5-rdunlap@infradead.org>
- <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
+Subject: Re: [PATCH] scsi: core: Fix cdl_enable sysfs write reporting success
+ on failure
+To: Nick Spooner <nicholas.spooner@seagate.com>,
+ "Martin K . Petersen" <mkp@kernel.org>,
+ "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+ linux-scsi@vger.kernel.org
+Cc: Niklas Cassel <cassel@kernel.org>, Hannes Reinecke <hare@suse.de>,
+ linux-ide@vger.kernel.org, stable@vger.kernel.org
+References: <20261209181739.10532-1-nicholas.spooner@seagate.com>
+From: Damien Le Moal <dlemoal@kernel.org>
 Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
+Organization: Western Digital Research
+In-Reply-To: <20261209181739.10532-1-nicholas.spooner@seagate.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-
-
-On 12/9/26 1:33 AM, Jan Kara wrote:
-> On Tue 08-12-26 17:11:04, Randy Dunlap wrote:
->> David wrote in 2012 in fs.h
->> (607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
->>   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
->>
->> Move the block IO controls from fs.h to a more appropriate place
->> in blkpg.h.
->>
->> After this move, I did multiple cross-ARCH builds and found 3 drivers
->> that need to include blkpg.h. They are patched separately (prior to
->> this patch).
->>
->> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+On 12/10/26 03:17, Nick Spooner wrote:
+> When the MODE SELECT command issued by scsi_cdl_enable() fails with a SCSI
+> error, scsi_mode_select() still returns a positive SCSI result value and
+> scsi_cdl_enable() passes it back to the caller unchanged. The positive SCSI
+> result ends up being reported to user space as the number of bytes written
+> since sdev_store_cdl_enable() returns any non-zero value it gets from
+> scsi_cdl_enable(). Therefore, the write appears to succeed even though the
+> CDL state of the device was not changed.
 > 
-> Makes sense to me although I'm somewhat wondering whether this won't break
-> some userspace compilation (similarly as it broke some in kernel drivers)?
+> For example, attempting to enable CDL on an ATA drive while NCQ priority is
+> enabled gives a zero shell exit status and no error message:
+> 
+>   # echo 1 > /sys/block/sda/device/ncq_prio_enable
+>   # echo 1 > /sys/block/sda/device/cdl_enable
+>   # echo $?
+>   0
+>   # cat /sys/block/sda/device/cdl_enable
+>   0
+> 
+> The failure is only visible in dmesg:
+> 
+>   ata2.00: NCQ priority must be disabled to enable CDL
+>   sd 1:0:0:0: [1:0:0:0] Sense Key : Illegal Request [current]
+>   sd 1:0:0:0: [1:0:0:0] Add. Sense: Invalid field in parameter list
+> 
+> Fix this by converting a positive return value of scsi_mode_select() into
+> -EINVAL in scsi_cdl_enable(). Negative error codes are still returned
+> unchanged. The only other caller, scsi_cdl_check(), ignores the return
+> value and is not affected. With this change, the example now fails with
+> "write error: Invalid argument" and a non-zero exit status.
+> 
+> Fixes: 1b22cfb14142 ("scsi: core: Allow enabling and disabling command duration limits")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nick Spooner <nicholas.spooner@seagate.com>
 
-Yes, sashiko mentioned that also, and then provided a fix as well.
-I'll send a v2...
-Thanks.
+Good catch! I will check the cdl-tools tests and cdladm because that should
+have been caught before but obviously was not.
+
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+
 
 -- 
-~Randy
-
+Damien Le Moal
+Western Digital Research
