@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915852;
-	b=N12hprhEaTNQjRfEg17iZdXd3kZGwkpfhNnEdJNK2DTGBKtXMLdtZyrBXKWXO4pmk9/Y
-	 yWeYVeSrp7Lww7K2aqugZowVR6RkwWgnlfzW0chZKj8D7hXCQ81nM08/XmFArdsOYGyDo
-	 uX4fUD9HbeSMMagFP5zkQwX1DRUpuwQYHQnRvU3+ETFsUJaNLcWgR9pfQVRWc9CV0WkAL
-	 pc8vOvTAuTKaXxLQo/iP2wv++owMOeZS5okjlOnojjtA085X5Xn9SI4jxxKJ+K4rhHWvR
-	 aETxprAsz+3M0ZXysduf213yEoaT3yr41jat4zq/ZDRPcK8tkNa4U1qInEIogGLCtpw==
+	t=1796916662;
+	b=2OA0vVE/gyYbvlJwH1vB1wnU3yxG92qLjifZ1goaX2WC+2VMdRt8Mf1l/jKblgkZZLjF
+	 GPvz6xwnYhxVr4C14TXkBFf4nYP2UciPKEaPTY5KuKXb/UDKNG3M284HASuQpCdRVShdc
+	 05f+Ulft9K5ZWjgZr/neGxBV7HTTy8IIFaSGCuMv8Zq+SuxKrVznq/NVolxS7ya9eOfj+
+	 qMLByPnEGFzBfaeB2oqYAcNA1qotNKYDNMFffz8/uBIOwhrcy1PVuWq14rl1cnOKTjQD5
+	 mnY/46NOeggqL4tGhiHdqHorQxbtopjRSEtxnQvE5MXNrHnZGOCH5SGYkotE8+4KoCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915852;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=5qHDvLGFFGG4pAP91CXWmW0ZnDnc6gtj0Dv18hkfFcg=;
-	b=CLHnUDDdUEMmUv7F/4QMIJL86+p5QzqvbC3K797x1Q6RFBKt070FlQXibkFt5XyTZLfV
-	 DgW1MaRkv6xQ+eHQS64n+fZVL5e/Dsj445U9CyEt3qvZWJjvBxlKKfVMdRFEO2X12z0lQ
-	 YnDmz0MHF4x9lMvok9jd4b34LUB6sw5KbTmYfRxLnPJ42ljs73L/uT+nmGs+JNbfDR7lS
-	 d1Rjm1/bGUdZ0I2xieLdHKRuzgQDtSsUNnL435djCaKAXlK3tj63TwMe98x/zSp3uxy31
-	 50L66aMcBMyJfOHPvf4XCT8UV6wSmI8h9H/heHLiTjwcUzV7KHbAEJNbGiXAhBTiULg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916662;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WvZQGI33wuaFjEzDrB6PcfOChtopHERfCYvOjvTH7pI=;
+	b=SnFirKGj8UbvQIXDs42U5MbdbS2therlD8G7mzpHhn91cMbDW0e6Y4LES9/Ad/CepFCz
+	 apZbdY5eN5M50tnaNaftcIdtfrfM3oyH4JXvVRIrdxQxlOEl7q18MWMHORuxJwjU0LaGN
+	 MPdlFHYDk6kqce1uD/lXvl8l1amUCBqw7ID4Y05weRRrQkYeCEekA9gE+SgvpZpOcu4/M
+	 +ywzikOJ7qcYZQvY8y1KhzzPmSJ+9mBGBO/dPiaeOLRp4/9J2bhDy2oSu+16UwCy4nfsT
+	 yNXs/RnSfcrmGe82+mwJsYRSQ2U2K9S3Y657QDY9wEjm0nusY+dMpZ2VbN3wMGs5X8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=czL1Wqo3;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpAycU4g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1827E606A690;
-	Thu, 10 Dec 2026 15:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1827E606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31D0606A327
+	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:31:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=czL1Wqo3
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7079acb8e;
-	Thu, 10 Dec 2026 23:17:21 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: jinpu.wang@cloud.ionos.com
-Cc: james.bottomley@hansenpartnership.com,
-	mkp@kernel.org,
-	viswas.g@microchip.com,
-	ruksar.devadi@microchip.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: pm80xx: Fix potential resource leaks on CCB setup failure
-Date: Thu, 10 Dec 2026 23:17:20 +0800
-Message-ID: <20261210151720.428976-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpAycU4g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EB9B1F0092B;
+	Thu, 10 Dec 2026 15:31:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916662;
+	bh=WvZQGI33wuaFjEzDrB6PcfOChtopHERfCYvOjvTH7pI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bpAycU4gsOPO63+U9ll72zH/15DdwHcxIA4JfG56SVVTdyItArr6YxvLkEYLpRSsB
+	 K+Ho3WqQcSu8essdFNf65RN1oGh9hDja7NiWM5Pv2hjXtvysskrZ1bZZtZyeb2Jh3W
+	 +m9cVxVGHSYDUvdUqXUubLW/95FaSuNn8Y3HcyB6i3K0HSTvbtlNH942sHPpNu2kkV
+	 IEaVsfQEzb/gcSqkAjxPhIsNnteuHrxBfk1uf+tS5/O6y2uGTiiTFZY4Y8drOLJYE2
+	 lSBHF/7+USEtG7RuXqdrBLcQqIy0LyTCZZ8uZlZ/uWO6GGAdFIgYnsyCFL/5zhlFxe
+	 7L/JufKp/DL4w==
+Message-ID: <sashiko-outbox-261450@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 08/12] scsi: qla2xxx: Drop vport vref after reloading
+ tvp
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nilesh Javali" <njavali@marvell.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <20261210151606.843445-9-njavali@marvell.com>
+References: <20261210151606.843445-1-njavali@marvell.com>
+ <20261210151606.843445-9-njavali@marvell.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -57,123 +61,201 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26087c8f303a1kunm33fed4319a561
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQhlNVh5MGUsaTEJNTh4aSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=czL1Wqo30XBXROzcyUmgG2H4lQj67t2BkiR0UWEl+FgXPvGmEevZGr2/ly6mAEWmzSjMBwyA3evRT0vqRnMmGEvD9xxWJPzNzx1AsLGX3MKtx/vA5ZFqgOa40qybGN4etBK2d60aRpiC1vmF65igVPk/WnOUpNUlNNgSxbF/x2o=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=5qHDvLGFFGG4pAP91CXWmW0ZnDnc6gtj0Dv18hkfFcg=;
-	h=date:mime-version:subject:message-id:from;
+Date: Thu, 10 Dec 2026 15:31:01 +0000
 
-CCB initialization errors return directly from probe, bypassing HBA
-cleanup. Later probe errors do run pm8001_free(), but that helper
-omits the CCB array and its PRD buffers.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] scsi: qla2xxx: UAF of vp->vref_waitq in wake_up() after
+  atomic_dec()
+- [Medium] scsi: qla2xxx: early break on list_empty() skips remaining
+  vports
+- [Low] scsi: qla2xxx: Fixes trailer cites unknown commit SHA
+  fb6fecddd605
+- [Low] scsi: qla2xxx: 12-line vref release and tvp reload duplicated 9
+  times
+--
 
-Move CCB and device storage cleanup into the common destructor and
-allow partially allocated CCB arrays. Route CCB setup errors through
-probe rollback, stopping interrupts and tasklets before freeing the
-HBA, and release the SAS PHY and port arrays.
+commit 3d10f86a441c0c12ef8d718ec46b6f51c9e39d48
+Author: Nilesh Javali <njavali@marvell.com>
 
-This issue was found by our static analysis tool under development.
+> scsi: qla2xxx: Drop vport vref after reloading tvp
+>
+> qla24xx_deallocate_vp_id() unlinks a vport on timeout and waits
+> until vref_count is zero before qla24xx_vport_delete() reaches
+> scsi_host_put(). The vp_list walks wake that waiter and then read
+> vp->list. The delete path can free the vport before list_empty()
+> or list_next_entry() runs.
+>
+> Reload tvp while the reference is still held. Decrement and wake
+> afterwards, including when the current vport was already unlinked.
+>
+> Fixes: fb6fecddd605 ("scsi: qla2xxx: Wait out vref_count after deallocate=
+ timeout")
+> Cc: stable@vger.kernel.org
+> Reported-by: Sashiko <sashiko-dev@google.com>
+> Signed-off-by: Nilesh Javali <njavali@marvell.com>
 
-Fixes: 5a141315ed7c ("scsi: pm80xx: Increase the number of outstanding I/O supported to 1024")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/scsi/pm8001/pm8001_init.c | 35 ++++++++++++++++++-------------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+[Severity: Low]
+The Fixes: tag cites commit fb6fecddd605, which does not exist in the
+repository and looks like a stale commit id for the earlier unmerged
+commit "scsi: qla2xxx: Wait out vref_count after deallocate timeout" in
+this series.
 
-diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm8001_init.c
-index 5af81c73a8f8..d709855e7665 100644
---- a/drivers/scsi/pm8001/pm8001_init.c
-+++ b/drivers/scsi/pm8001/pm8001_init.c
-@@ -198,6 +198,19 @@ static void pm8001_free(struct pm8001_hba_info *pm8001_ha)
- 	}
- 	PM8001_CHIP_DISP->chip_iounmap(pm8001_ha);
- 	flush_workqueue(pm8001_wq);
-+	if (pm8001_ha->ccb_info) {
-+		size_t prd_size = sizeof(struct pm8001_prd) * PM8001_MAX_DMA_SG;
-+
-+		for (i = 0; i < pm8001_ha->ccb_count; i++) {
-+			struct pm8001_ccb_info *ccb = &pm8001_ha->ccb_info[i];
-+
-+			if (ccb->buf_prd)
-+				dma_free_coherent(&pm8001_ha->pdev->dev, prd_size,
-+						  ccb->buf_prd, ccb->ccb_dma_handle);
-+		}
-+		kfree(pm8001_ha->ccb_info);
-+	}
-+	kfree(pm8001_ha->devices);
- 	bitmap_free(pm8001_ha->rsvd_tags);
- 	kfree(pm8001_ha);
- }
-@@ -1178,7 +1191,7 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
- 
- 	rc = pm8001_init_ccb_tag(pm8001_ha);
- 	if (rc)
--		goto err_out_enable;
-+		goto err_out_ha_free;
- 
- 
- 	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
-@@ -1228,7 +1241,13 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
- err_out_shost:
- 	scsi_remove_host(pm8001_ha->shost);
- err_out_ha_free:
-+	PM8001_CHIP_DISP->interrupt_disable(pm8001_ha, 0xFF);
-+	PM8001_CHIP_DISP->chip_soft_rst(pm8001_ha);
-+	pm8001_free_irq(pm8001_ha);
-+	pm8001_kill_tasklet(pm8001_ha);
- 	pm8001_free(pm8001_ha);
-+	kfree(sha->sas_phy);
-+	kfree(sha->sas_port);
- err_out_free:
- 	kfree(sha);
- err_out_free_host:
-@@ -1268,7 +1287,7 @@ static int pm8001_init_ccb_tag(struct pm8001_hba_info *pm8001_ha)
- 	if (!pm8001_ha->ccb_info) {
- 		pm8001_dbg(pm8001_ha, FAIL,
- 			   "Unable to allocate memory for ccb\n");
--		goto err_out_noccb;
-+		goto err_out;
- 	}
- 	for (i = 0; i < ccb_count; i++) {
- 		pm8001_ha->ccb_info[i].buf_prd = dma_alloc_coherent(dev,
-@@ -1287,8 +1306,6 @@ static int pm8001_init_ccb_tag(struct pm8001_hba_info *pm8001_ha)
- 
- 	return 0;
- 
--err_out_noccb:
--	kfree(pm8001_ha->devices);
- err_out:
- 	return -ENOMEM;
- }
-@@ -1297,7 +1314,6 @@ static void pm8001_pci_remove(struct pci_dev *pdev)
- {
- 	struct sas_ha_struct *sha = pci_get_drvdata(pdev);
- 	struct pm8001_hba_info *pm8001_ha = sha->lldd_ha;
--	int i;
- 
- 	sas_unregister_ha(sha);
- 	sas_remove_host(pm8001_ha->shost);
-@@ -1309,15 +1325,6 @@ static void pm8001_pci_remove(struct pci_dev *pdev)
- 	pm8001_kill_tasklet(pm8001_ha);
- 	scsi_host_put(pm8001_ha->shost);
- 
--	for (i = 0; i < pm8001_ha->ccb_count; i++) {
--		dma_free_coherent(&pm8001_ha->pdev->dev,
--			sizeof(struct pm8001_prd) * PM8001_MAX_DMA_SG,
--			pm8001_ha->ccb_info[i].buf_prd,
--			pm8001_ha->ccb_info[i].ccb_dma_handle);
--	}
--	kfree(pm8001_ha->ccb_info);
--	kfree(pm8001_ha->devices);
--
- 	pm8001_free(pm8001_ha);
- 	kfree(sha->sas_phy);
- 	kfree(sha->sas_port);
+Reading vp->list after atomic_dec() and wake_up() was already present in
+qla2x00_alert_all_vps() and qla2x00_do_dpc_all_vps() since 85f4829959b3
+("scsi: qla2xxx: Re-acquire vport_slock and refresh tvp during vport DPC"),
+while the other seven walkers were introduced in commit "scsi: qla2xxx:
+Refresh tvp in remaining vp_list walkers" in this series.  Should this be
+folded into the earlier patches in the series, or have the Fixes: trailer
+updated?
 
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+> diff --git a/drivers/scsi/qla2xxx/qla_init.c b/drivers/scsi/qla2xxx/qla_i=
+nit.c
+> index 07ae45d3a9f80..cbe0bf6719660 100644
+> --- a/drivers/scsi/qla2xxx/qla_init.c
+> +++ b/drivers/scsi/qla2xxx/qla_init.c
+> @@ -7525,17 +7525,19 @@ qla2x00_quiesce_io(scsi_qla_host_t *vha)
+>  				qla2x00_mark_all_devices_lost(vp);
+> =20
+>  				spin_lock_irqsave(&ha->vport_slock, flags);
+> -				/* Reference held under vport_slock keeps vp valid. */
+> -				atomic_dec(&vp->vref_count);
+> -				wake_up(&vp->vref_waitq);
+>  				/*
+> -				 * list_del_init() makes a removed successor point
+> -				 * at itself. Reload tvp or the safe iterator spins
+> -				 * with vport_slock held.
+> +				 * Read the list while vref is still held.
+> +				 * deallocate waits for vref_count =3D=3D 0, then
+> +				 * delete can free this vport.
+>  				 */
+> -				if (list_empty(&vp->list))
+> +				if (list_empty(&vp->list)) {
+> +					atomic_dec(&vp->vref_count);
+> +					wake_up(&vp->vref_waitq);
+>  					break;
+> +				}
+>  				tvp =3D list_next_entry(vp, list);
+> +				atomic_dec(&vp->vref_count);
+> +				wake_up(&vp->vref_waitq);
+>  			}
+>  		}
+>  		spin_unlock_irqrestore(&ha->vport_slock, flags);
+
+[Severity: Medium]
+Can wake_up(&vp->vref_waitq) after atomic_dec(&vp->vref_count) still
+use-after-free vp->vref_waitq?
+
+When qla24xx_deallocate_vp_id() times out, it unlinks vha->list, drops
+ha->vport_slock, and waits in wait_event_timeout() on vha->vref_waitq for
+vref_count to hit zero.  Neither qla24xx_deallocate_vp_id() nor its callers
+(qla24xx_vport_delete() and qla24xx_vport_create()) re-acquire
+ha->vport_slock before scsi_host_put(vha->host) frees vp and its embedded
+vref_waitq:
+
+CPU0                                  CPU1
+qla2x00_quiesce_io()                  qla24xx_vport_delete()
+  spin_lock_irqsave(&ha->vport_slock)   qla24xx_deallocate_vp_id()
+  list_empty(&vp->list) =3D=3D true           ... (timeout, list_del_init)
+  atomic_dec(&vp->vref_count) -> 0        wait_event_timeout(...) =3D=3D tr=
+ue
+                                          returns
+                                        scsi_host_put(vha->host)
+                                          /* frees vp and vref_waitq */
+  wake_up(&vp->vref_waitq)  <-- use-after-free
+
+Even if CPU1 is already asleep on vref_waitq, autoremove_wake_function()
+unlinks its wait entry so finish_wait() skips vref_waitq.lock and can free
+vp before __wake_up_common_lock() unlocks vref_waitq.lock.  This affects
+all nine modified vp_list walkers as well as qla24xx_report_id_acquisition()
+in qla_mbx.c.
+
+Using wait_var_event_timeout()/wait_var_event() with atomic_dec_and_test()
+and wake_up_var(&vp->vref_count), or moving the waitqueue onto ha, avoids
+dereferencing the freed vport.
+
+> @@ -7632,17 +7634,19 @@ qla2x00_abort_isp_cleanup(scsi_qla_host_t *vha)
+>  				qla2x00_mark_all_devices_lost(vp);
+> =20
+>  				spin_lock_irqsave(&ha->vport_slock, flags);
+> -				/* Reference held under vport_slock keeps vp valid. */
+> -				atomic_dec(&vp->vref_count);
+> -				wake_up(&vp->vref_waitq);
+>  				/*
+> -				 * list_del_init() makes a removed successor point
+> -				 * at itself. Reload tvp or the safe iterator spins
+> -				 * with vport_slock held.
+> +				 * Read the list while vref is still held.
+> +				 * deallocate waits for vref_count =3D=3D 0, then
+> +				 * delete can free this vport.
+>  				 */
+> -				if (list_empty(&vp->list))
+> +				if (list_empty(&vp->list)) {
+> +					atomic_dec(&vp->vref_count);
+> +					wake_up(&vp->vref_waitq);
+>  					break;
+> +				}
+>  				tvp =3D list_next_entry(vp, list);
+> +				atomic_dec(&vp->vref_count);
+> +				wake_up(&vp->vref_waitq);
+>  			}
+>  		}
+>  		spin_unlock_irqrestore(&ha->vport_slock, flags);
+
+[Severity: Low]
+This isn't a bug, but this same 12-line list check, tvp reload,
+atomic_dec(), and wake_up() block is duplicated verbatim across nine
+vp_list walkers in qla_init.c, qla_mid.c, and qla_os.c.  Extracting a
+small inline helper under ha->vport_slock would remove the duplication and
+keep future fixes to this protocol in one place.
+
+[ ... ]
+
+> @@ -7885,17 +7891,19 @@ qla2x00_abort_isp(scsi_qla_host_t *vha)
+>  				qla2x00_vp_abort_isp(vp);
+> =20
+>  				spin_lock_irqsave(&ha->vport_slock, flags);
+> -				/* Reference held under vport_slock keeps vp valid. */
+> -				atomic_dec(&vp->vref_count);
+> -				wake_up(&vp->vref_waitq);
+>  				/*
+> -				 * list_del_init() makes a removed successor point
+> -				 * at itself. Reload tvp or the safe iterator spins
+> -				 * with vport_slock held.
+> +				 * Read the list while vref is still held.
+> +				 * deallocate waits for vref_count =3D=3D 0, then
+> +				 * delete can free this vport.
+>  				 */
+> -				if (list_empty(&vp->list))
+> +				if (list_empty(&vp->list)) {
+> +					atomic_dec(&vp->vref_count);
+> +					wake_up(&vp->vref_waitq);
+>  					break;
+> +				}
+>  				tvp =3D list_next_entry(vp, list);
+> +				atomic_dec(&vp->vref_count);
+> +				wake_up(&vp->vref_waitq);
+>  			}
+>  		}
+>  		spin_unlock_irqrestore(&ha->vport_slock, flags);
+
+[Severity: Medium]
+Can breaking out of the loop when list_empty(&vp->list) is true leave the
+remaining vports on ha->vp_list unrecovered?
+
+If qla24xx_deallocate_vp_id() times out and unlinks one vport while
+ha->vport_slock is dropped, hitting break skips every healthy vport after
+it on ha->vp_list.  In qla2x00_abort_isp() and qla82xx_restart_isp(),
+those vports never run qla2x00_vp_abort_isp() and stay disabled after an
+adapter reset; the other modified walkers similarly drop device-lost
+cleanup, async events, or pending DPC work (VP_DPC_NEEDED is already
+cleared before the loop in qla2x00_do_dpc_all_vps()).
+
+Since qla24xx_deallocate_vp_id() now waits unconditionally for vref_count
+to reach zero, keeping the vport linked on ha->vp_list until vref_count
+hits zero (while VPORT_DELETE and delete_progress prevent new walkers from
+visiting it) avoids stranding active walkers mid-list.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210151606.8434=
+45-1-njavali@marvell.com?part=3D8
