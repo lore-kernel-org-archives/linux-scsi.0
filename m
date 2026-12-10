@@ -1,98 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796899415;
-	b=AvSDKMxW6FiuIymyzF6e4RSPt1GUc+YSyllOHxQwsVaKw2gWDsUh291BPHwKUwPvBVhk
-	 o+ZVQa1XgFzI8lN4ruzBHT6NTqoobZ+7Zfw4RlHL44LjVObXwASSCW3RS9Dod1x8iBHlD
-	 shgqcS90mObN8zaRfKGUdJG6hSNmQNN6HsqDb2SzG2JCQfqixZAsD4uatZ+KvZLjB0ab5
-	 ZE6NkWTDJfhfEP43CtNTQqK5jry7qcDxsvV582eQb9Yl9tuIoyFIaEvyAKWH4Orvj5SIN
-	 YEzaz4dNj0ppmwvOhqz+RUPH5w9F3nWNJiZHlBZCq5YaYlZFCTYYk97ErZaugLS47ww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899415;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=eF5Nr2LLi7p3J4GJxTHZCF9uco29aQitsSIOVci633c=;
-	b=X+u9MTKc6m+12ggxp8Ict3T89XYdBk5+QztMWAVo0D9X77ywZ9hyS5HovOjIoekrqWcE
-	 E1tVHGRtneOEC0MrHkJsKWysp6uE2IH5YEMj1ZWlgwv12Yz3PSwDeX5NtN8FGGlnhJnWu
-	 1Z4C0z8KRajhFte+z/tU89d3Wwk7DAsBM9wZ50scoj0oH/+COayjv3tkvAz8jtezsXNFw
-	 0hrGrDpxkBMRfetiuxhxaMQqaavmNgfHebEZ3CyI9eE8JhM2tQQ4pMEuRS8oY8aOYn5Ap
-	 xXeHNQhD09UNNIdwDB97CG4VAaoluU/rWqaYtHms1J1yTnGr9CMMizN8dfc7C2Dl8vw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S64sBmM9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796900810;
+	b=jP56aWWrWfg7qe5O71rCeLVP/Gq1Ly69tt+rSMuy4fxvYRKwYeiB654kZxyPJoIx5cJj
+	 EAMvDqPz3aQi0dTPB2RQFs3Q8QkzzLgi8FvNPSVGowX2Kcaie044AF4p2uopDXoCGnbsR
+	 FC0dIYsZL/F4OdXEk64Pdt+rmGNulFEOSA8c1rhIbsFwNEjSsPoMME6L3WOgkwNb8N5c6
+	 a3exjVROe0erA6qwjGH22NGpqR6WJ6N19BD7QKQJJLF/zrKLdFKpY5ERhIQKBRd9XUnol
+	 SKsBEXzOMJqycR20sNZA7BCs78FFnmEjI5Tw+ZgEuf+EX6a9LNv5jnkznma+gJ6OPGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900810;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=gslX8uo8bmDEVHGJhH797mnlU1SfJPxIJFPw2w3H85c=;
+	b=X1JA9jW+yaJid8N9Kz5nGF7ZUF2pT8As6ARP0McOcKR0YxLdiCTlnrL3eMXkaPaxIf7K
+	 du919invVm5rWcj3KqBctoi8dtQNUugPw9Z7h1DOx7XHgQjVfThqOofLa6onqkwNRzFbg
+	 HIwl/fTstOZkxDxF+147hY/heeLqpbNa/0hUD0FL+zwvf5K5BxrFC1neVU0i9kDKI4Kps
+	 hk72wMtj8L5l0MweCsmc9My7rKutDmsIXa/bC6OHxTWP4oGQDnLEJ3Nxehu+8CIcWPqKT
+	 a9iiWx1Al3RqlPlvW1OBbPPt7uHkaTdpXMRdUmpfRDGMN+8ktm2QzyEr9GP3t1wh+6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjlw4ig6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FEA606A31D
-	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 10:43:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3FEA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01BA606A339;
+	Thu, 10 Dec 2026 11:06:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S64sBmM9
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb5e3cbf45so2603865e9.1
-        for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 02:43:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796899413; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i7YKOlUcTYDjzdub3ITHbEiPocRxFWCW0x6BXgLEtmyxFleEuUbtM01oeSirtZQEeZ
-         3+4NehiiCYvI8TpphYIU1RxC1DWaErZq0wwvqqgWxIYXpZPkHBZs2E+2s9G03pCawX4u
-         uG+nYx6LdrReHX/fPG0qddQzG7QBpQR6dhVYrP/Y1UEh9vjspIiSag/5FuvrSlUWWBGz
-         mz9tIQnslUq3rnkp3oD/h2INVlRCdcbRxYT+awxhyjRvGXDAVoiPAQSJ7LlQkfnTvMtB
-         g3YMNOTQ7PZ8brPuP1iDTBSTR7F6AQPmxhsj3XETMj84vNwkb2bsJXEnaMb+9ahJPtq0
-         vO5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=eF5Nr2LLi7p3J4GJxTHZCF9uco29aQitsSIOVci633c=;
-        fh=V9WkYzPsyLghVo+At8pl13EOgYAyIy/N0exeZUC2VeA=;
-        b=INPzR1FGZD4JCKHoF0faF5k+wIr7WhWworx0t67dk5ywM22lZOiiKYTlmyw2Hm/gb7
-         1iQ6ACkP28ee/fuGy/M/FNvFQels2TCYSYFvtg4noh/rcTKPfRQHLiAhW3DHL2CXQumk
-         V7TBpRLCqRkg/0rX0Jefu3snFu9AyCmC0BvHb//EdAkRxSVPZt7dNZpGbt3KpLwIvz53
-         vPiiVf8J8bG1g8fJFYdAsqKpcCGBMYsAQ/jKlUO8+VCgwHF/+ipfwa9o5p1bX3MzUy8S
-         wNMzTbKzF9Jnlj/iDkKHzFwJerpTOR7lr6viN0K2e7rYvIZRgSfMcfbXyEYY+SlSPpDm
-         HtiA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796899413; x=1797504213; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eF5Nr2LLi7p3J4GJxTHZCF9uco29aQitsSIOVci633c=;
-        b=S64sBmM98QpD4uSYi9qe6FyCFoEBFdT+FuF6ua3SogqKNNT5fSWsYL+GOU+Y6OP357
-         BoYU6s61y2hfkEqPdtXGhdtHBGpaoEN/fiurDHv8hviaJ2DVPSDV7NvN8VXweC92OwwY
-         oOAps+hA/khspK/57Qd98RC07t8hzQLSEiOcwEjSgSmoErv1vZqpbuiIBF9KJpL4UD8h
-         xtDR9vM+YheQRZIkmAVOFWhX1x/kKcoSFR0WNvQaQpwTdM9DQ4MmUuvA2UnBjEW0nj12
-         hlrzkr73orepwvYN9ONE5PxyQN1f3i7vm/opBGJZztLGL7b0wURTJTXF36SF59dDhAF/
-         Bt3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899413; x=1797504213;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eF5Nr2LLi7p3J4GJxTHZCF9uco29aQitsSIOVci633c=;
-        b=0AkEnrtJAGdZd3RHLVRAjLnNbivAPcBIjal9SyumMH5EtT/AoAiabse/GHnwuTxbGS
-         mcANLqbkCq55wpvyvyF3krlwFef05DjFPSkkh5ngeRLj7lek1kEXYqHJmA3J8VOyOJMa
-         2DtPfPGA5tfyZebjJIEtHdnyyBYbFkKYKBeTEAWgSVzVLK9C/fdartDU9q1on/nYIYS0
-         7/2zBn7ps9sgbYAiiJo/BTMeP/8sRdSU8iZrBXYO1e4EjCOcAayCsY4JFXy75681rgU9
-         RZD8jdY08+pz7J3Gl9VpoCY5u0psGeOvu5Li+IzhPF1uXtCf0T8qo5cXGVUuFQnPmuKq
-         vaEQ==
-X-Gm-Message-State: APuU4Z8xgfBiBd6HqDs2d+Pz4saWwuRQNPso6mwJjnyqt5RykqL7s5u4
-	IBWuXW/s1a0UtQWP0cFY9xS0aw/Noy7jsDeOZbriTt9HLNSZCtIKB/1UjUsnIlFU7qkIw8XPv7d
-	rIvAEBP+Q0uf/FTwy9C1b6ConqyLs4LI=
-X-Gm-Gg: AZFdTZd6MT2MQKtPqDx406YxOiCj7Eo9I7vvnvlqxvaDzczCo9qjZuAKsBoKsFq4pLK
-	/b5CIkHIHAsHUyqGvaX/EkxW73HVM5DHk1cx24Tskg9INHllKuMP0o7EVYfdCn+il2B9NlNs7II
-	F5pbuD8KP2xHWm6vT3N1tJbWBZRMvA4fTpwWKLpu8L+OOG3f1w3IPR7IiIQmelWFmV4s+v1Lloe
-	rCLxFd58R7B7npR6Nl1MN2xLsxnN6+HGN2OgagtSoIT0MFVraSK0Li4y8lUtuGdvRkw6irQAYHF
-	j0U8K8KmHGscXGnnkrZDMjkV2Qgkin1VuvkmgZ/FqIl3oO59i4H7L+n1lcPYwDQgTHZe6j32MLI
-	K5Wp7MfNue/qejJpDh7A3CxVUvFcMArtBXn8r
-X-Received: by 2002:a05:600c:5343:b0:4bb:7ad8:99f2 with SMTP id
- 5b1f17b1804b1-4bc11e2c971mr50822835e9.0.1796899412611; Thu, 10 Dec 2026
- 02:43:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjlw4ig6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5701C1F00936;
+	Thu, 10 Dec 2026 11:06:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796900810;
+	bh=gslX8uo8bmDEVHGJhH797mnlU1SfJPxIJFPw2w3H85c=;
+	h=From:Subject:Date:To:Cc;
+	b=mjlw4ig6ou/8h3S8XFDt+DsM5uHZ6HFCLsxVoZRgkwAuFfadmW5OkABny83+62y0F
+	 7no6KmTR5nxhLTAE3TdkkbG8vTnZJZxQ/Bc9MMwuxB5aa+6ckSMSqHVBusJJ749Rq/
+	 TeklIBba3SJSOTzv9+22t2ii53shZPtN2/wzKrPTpMfPzmTbBRKLpoDQLlKyx8GiLO
+	 qGFtFhyfcqr0bh34a2nPEEpWKQ02i+9JUOqukXEwnitp7taOtyoRaSmw1VIyfpI+5Y
+	 547T/kfaKKQxI49ve6jJRWs6Q+FtFoFowG5CG8ErSVIq5dzfRORYDS8ewe/8SDhJOO
+	 ic+5H4XJdLciQ==
+From: Yixun Lan <dlan@kernel.org>
+Subject: [PATCH v11 0/2] Add UFS Host driver support for SpacemiT K3 SoC
+Date: Thu, 10 Dec 2026 11:06:30 +0000
+Message-Id: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -102,61 +53,175 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130092742.61003-1-ziyuzhang201@gmail.com> <20261208150806.3485-1-benj.saiz@gmail.com>
-In-Reply-To: <20261208150806.3485-1-benj.saiz@gmail.com>
-From: ziyu zhang <ziyuzhang201@gmail.com>
-Date: Thu, 10 Dec 2026 18:43:19 +0800
-X-Gm-Features: Aa3M54r3BYnZWGIvPBT0tg23UUpFV6eDpyTP8414v-MLcjyVaovXJbIhaOE0TeA
-Message-ID: <CACPoYJwUSNi52dqRbLGWP42rQGpPtizm0OWOtYO--Eqj+4OEGw@mail.gmail.com>
-Subject: Re: [RFC PATCH] scsi: aacraid: Fix reset_host deadlock behind a
- pending ioctl
-To: Benjamin Saiz <benj.saiz@gmail.com>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, mkp@kernel.org, 
-	James.Bottomley@hansenpartnership.com, aacraid@microsemi.com, 
-	baijiaju1990@gmail.com, Sagar.Biradar@microchip.com, bvanassche@acm.org, 
-	thenzl@redhat.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23SS27DIBAA0KtEXpdqPphPV71H1QUYSNxWcWQnV
+ qsody9OpNoVLAdmHsPAtZni2MepedldmzHO/dQPxxwgPu2a7uCO+yj6kBcaAlKgoBVgxCeLS5r
+ EdDmdhvEsOuMZTJTYRmpy3WmMqf++o2/vj3i6+I/YnRdoyTj003kYf+6nzrjkPXwNVPFnFCDQK
+ enYeSSTXj/jeIxfz8O4b5YDZtoQVGtxzq6QLbBy5EiiKQheCQOqRnAmgHXyTOS64AtCroTN9RV
+ CZiIXO/LB6sAl0W4IrHbRLrNIbdCYEEiHglAbgrBGZFew1FYr44isLQj9RyDUX0Rnwnu2ADol6
+ 2JBmJXA+kXygERkT62ymkKQBWE3BFXHaTMR8gyiB6sCll0grAYBV/8WLIjO2x59ZIZ/yO12+wX
+ rwTs1IwMAAA==
+X-Change-ID: 20260605-08-k3-ufs-support-c8b308e415e2
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Avri Altman <avri.altman@sandisk.com>, Bart Van Assche <bvanassche@acm.org>, 
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ Aurelien Jarno <aurelien@aurel32.net>, 
+ Jennifer Berringer <jberring@redhat.com>, 
+ Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Yixun Lan <dlan@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5258; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=6PpQEBgn/Gk/27YCFXiXdarAzhw36FGrLA9DDOVgrGI=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrGoe7wjUQIGjBHwH6Q2v/cBjofQmUTv7dsYt9B
+ kSBJVQvmlSJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaxqHuxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+29TQ/8DvlbXLAqjzBAQJn9/WPT75IkwWht1T4LypmGf9SuqC4vqbwiaJv8H
+ jnaS6zUOFbnOzdHwYjoOMMRC6BQ2etya3hEmYlm71D9FQL9ICNayrFo6VVx+tXIJUUJxLg62qkF
+ jhsuEZ2b3jIeZp/qJR+iQJY7sYWGt2uuz9FV/31zZR/c/W6ChbEAFIjL43fIIES8SpQZt0HZFzd
+ mWR4FJKA03qOOBuRTIpx8eUlPu3V5Ie2z56HdeKbbC/28VgoGMTqTQbJq9zM6FFxU6hy1RVBNdJ
+ vJmpTq5kDmtnReIVfHymCjwJQkxAY7b4K6LTcqmtOG7CFjveeZ18+A4plfqxVU8xfs7eiTKeoRd
+ OEXJDf4EZh6oO0G7lWQA4jCjj2OPMb5x/0mGxAWtI+oCmUTH26LDw5UlRmKaFM2PtgfCqENw/uL
+ fMWBAAzJ2i0nTaTn5Pzi1TkVFn/G4D7e2bmjc94g3yk+GlchwDRU9mGSUpK2SAuuqgVvOLJD3Js
+ aup6OfBKcaxeiZUGGbsRqf7VEqOc/Oh5u7+umtTc6ERj5kr6HthdMJ61TC3Ogplj56OlevIfpfP
+ UX9KBUfniWRp0c7+8ESM8o2sOm+XsFra+2EpZnbxyJWGfmCxq8yg37a3nK61SFSL8f5uvi1rsml
+ MtRfJqNlyyFTPNzZppASL9XaYt4yA8=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-On Tue, 8 Dec 2026 at 23:08, Benjamin Saiz <benj.saiz@gmail.com> wrote:
->
-> Hi Ziyu,
->
-> Your RFC leaves out "a rule for when an aborted FIB returns to the
-> pool". I raised the same question from another path two weeks ago,
-> and it is still open [1].
->
-> In my case a signal interrupts a management ioctl: aac_fib_send()
-> marks the FIB as aborted (done = 2), and on SRC controllers
-> aac_intr_normal() completes it on the late reply but never frees it,
-> so the 8 management FIBs leak one by one (reproduced on an Adaptec
-> 6805). The reset flush in your scenario reaches the same state: it
-> calls complete() without setting done = 1, so the woken waiter marks
-> the FIB as aborted too and returns -ERESTARTSYS. aac_fib_setup() then
-> rebuilds the free list from all FIBs, so the FIB is not lost there,
-> but who owns it during the reset is just as unclear.
+This series try to add UFS support for SpacemiT K3 SoC, the controller
+components consists of System Bus Interface Unit, UFS Host Controller
+Interface, UFS Transport Protocol Layer, UFS Host Registers, Device
+Management Entity (DME), Transport Layer, Network Layer, Data Link
+Layer, PHY Adapter Layer, and M-PHY Interface. A more detail functional
+block diagram can be found in SpacemiT website, chapter 9.7.3 [1]
 
-Hi Benjamin,
+The DTS patch has been set in this series [2], Please grab and apply
+if want to test.
 
-Thanks for pointing this out. I agree that reset needs to know when
-the woken ioctl has finished using the FIB before the slot can be
-reused.
+Enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND,
+This allows the device auto-bkops to be always enabled except
+during suspend (both runtime and suspend), with this feature,
+the BKOPS interrupt (log below) isn't reported anymore.
 
-Thanks,
-Ziyu
+[  806.710763] ufshcd-spacemit c0e00000.ufshc: ufshcd_bkops_exception_event_handler: device raised urgent BKOPS exception for bkops status 1
 
->
-> In [1] I proposed two directions: (a) a scoped handover for
-> ioctl_send_fib() on its plain path, freed once by aac_intr_normal()
-> under event_lock; or (b) a series that first fixes each caller, then
-> frees every aborted FIB on completion. A completion the waiter can
-> tell apart from a firmware response, as you suggest, would belong
-> in (b).
->
-> Adding Sagar, Bart and Tomas from the earlier thread.
->
-> Martin, James: both fixes depend on this rule. Which direction would
-> you accept?
->
-> [1] https://lore.kernel.org/all/20261124124758.3485-1-benj.saiz@gmail.com/
->
-> Benjamin
+Link: https://spacemit.com/community/document/info?nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/09_memory_storage.md&lang=en [1]
+Link: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org [2]
+Signed-off-by: Yixun Lan <dlan@kernel.org>
+---
+Changes in v11:
+- depend RESET_CONTROLLER
+- use warn limited print
+- handle return value of ufshcd_dme_set()
+- drop ufs_spacemit_host which not used
+- make ufs_spacemit_dme_attr_val as vendor specific
+- rework ufs_spacemit_pwr_change_notify() for configuring M-PHY
+- rework ufs_spacemit_check_hibern8(), use jiffies time delay
+- Link to v10: https://patch.msgid.link/20261203-08-k3-ufs-support-v10-0-d7120b1be330@kernel.org
+
+Changes in v10:
+- clean up some unncessary documentation comments
+- fix check of ufs_spacemit_uniprov1p6_init()
+- drop header files and macros
+- drop a duplicate tag
+- Link to v9: https://patch.msgid.link/20261128-08-k3-ufs-support-v9-0-d27deb096d1e@kernel.org
+
+Changes in v9:
+- return check of ufs_spacemit_dme_set()
+- drop spacemit_ufs_set_dev_cap()
+- log ->saved_err 
+- sort macro definition
+- Link to v8: https://patch.msgid.link/20261116-08-k3-ufs-support-v8-0-e3b256972dd4@kernel.org
+
+Changes in v8:
+- enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND
+- rename to "ref_clk", see explanation in patch
+- add delay between enable clk & deassert reset
+- respect bRefClkGatingWaitTime, add wait delay
+- drop comment of ufs_hba_spacemit_vops, which got CI complaint
+- rebase to v7.4-rc1
+- Link to v7: https://patch.msgid.link/20261002-08-k3-ufs-support-v7-0-bb39007ff9ae@kernel.org
+
+Changes in v7:
+- check err return value of ufs_spacemit_quirk_host_pa_saveconfigtime()
+- Link to v6: https://patch.msgid.link/20260921-08-k3-ufs-support-v6-0-3479768a2299@kernel.org
+
+Changes in v6:
+- drop unused macro and dev_req_params
+- use global PX_xx macros
+- fix axi clock name
+- drop dts patch
+- collect tags
+- Link to v5: https://patch.msgid.link/20260916-08-k3-ufs-support-v5-0-1f5d71f1027d@kernel.org
+
+Changes in v5:
+- adjust clock names
+- add runtime power support
+- collect tags
+- Link to v4: https://patch.msgid.link/20260908-08-k3-ufs-support-v4-0-22aa2bd97d3b@kernel.org
+
+Changes in v4:
+- fix clock and reset settings
+- drop function which retrieve value of tx_lanes
+- propagate return error of ufs_spacemit_dme_set()
+- check return value ufs_spacemit_check_hibern8()
+- drop call to ufshcd_vops_phy_initialization()
+- handle compiling warning if CONFIG_OF not enabled
+ add __maybe_unused to ufs_spacemit_of_match
+- Link to v3: https://patch.msgid.link/20260806-08-k3-ufs-support-v3-0-037fb322acdb@kernel.org
+
+Changes in v3:
+- collect tags
+- fix dt-binding warning reported-by sashiko
+- fix low freq in opp-2 table
+- fix err checking in check_hibern8()
+- propagate err code in link_startup_notify()
+- update documents for event_notify()
+- ufs clock driver is merged into v7.3-rc1, update cover letter
+- Link to v2: https://patch.msgid.link/20260725-08-k3-ufs-support-v2-0-45036a2a2418@kernel.org
+
+Changes in v2:
+- fix missing interrupts property
+- move ufs node to k3-com260.dtsi
+- convert freq-table-hz to operating-points-v2
+- rework reset_control, fix header and drop global variable
+- drop dump_host_regs() debug interface
+- converge and refactor dme_set() operations
+- massive reduce of busy delay() loops
+- drop vendor specific hce_enable_notify(), fallback to default
+- drop unused member from struct ufs_spacemit_host
+- add COMPILE_TEST support to Kconfig
+- comment style fix
+- Link to v1: https://patch.msgid.link/20260702-08-k3-ufs-support-v1-0-1a64a3ab128f@kernel.org
+
+---
+Yixun Lan (2):
+      scsi: ufs: spacemit: dt-bindings: Add UFS controller for K3 SoC
+      scsi: ufs: spacemit: k3: Add UFS Host Controller driver
+
+ .../devicetree/bindings/ufs/spacemit,k3-ufshc.yaml |  56 ++
+ drivers/ufs/host/Kconfig                           |  13 +
+ drivers/ufs/host/Makefile                          |   1 +
+ drivers/ufs/host/ufs-spacemit.c                    | 610 +++++++++++++++++++++
+ drivers/ufs/host/ufs-spacemit.h                    |  52 ++
+ 5 files changed, 732 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260605-08-k3-ufs-support-c8b308e415e2
+
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
+
