@@ -1,90 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944060;
-	b=MgSmme+Zr+ZuCzXJ7N2zpFKR/njKwhKYZ4/MisFIJ7NGEj1qshUKph40J5dsrL4NRo5p
-	 EvUHvM+iA4mJbkz080skdgBwAqoExMeAcdO0D7uXBeW1xl/K2XB0cw0myPg3D6mmF8N8j
-	 dbaqJib2gRpuVlMapxUD4RGAmbMdMeDEHwHbsCBPvG+EsdFJj/LYT76QKpVQxWICr6oAQ
-	 fW+WCdJFADE07Y540o+1o92oA1bjdG98j7BT4jyfmepXXe7K/ygh9bMHIEF8RP3sKgPqV
-	 pjLdtjK1/WAdZrZyRSxp6BU+9waUei7m8ChA6RCLPZzSRy1MsGVKCboLm3b+pf135ng==
+	t=1796944135;
+	b=LgeZiAt+hkaW8icgJCvnfDKDAP385Xf++h61tPZTtrWEunl96A25SAVWfKWv1Ie+ATvd
+	 I+Y2CFdqW+QJRnETJblpnCXEWXlgz6gZl+wVoyEM4kRRZjUMQxoSW93yQBokoEMB0VD7G
+	 7OQ/7W9e4xVc0k9Tmri9hpz/+lkCSwlkyXM4sM2xllY0emjPIll1Fa39KM+agzKeXox43
+	 Q9EpcQ2AD0VpGjC8Egi9thhtZJkJ+PRCubZ6uRSAUXTSnah4q1ucQ36afU839iH2lSzK6
+	 wh9fM7/KJRTU+B4adFekEt3ExLamayHn3peoldm+Q6efU9IfTNiScVp3ccsNqzfL+NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=kzib8pTFhPQ2rf67B/obLA5eavaPAAp2G6WMbr/y7AY=;
-	b=0ngl33BUikVBA+Wj4MjUH1mFkT/v0v7FY20GqqouHf8rqIoAvK0gTOFRuPKxniUQ0CWl
-	 mHG5Lg1mA3uPtMiHxqapPlaYRv8gSEm46MR3Q0riNWvnNHfVGUoQf8Tvc1HwyvVFuEltv
-	 1VSoqwfBMDVl3xK1pWg3Rk+wJ5euwjYBPTIifuLefXs72u3aC/b/DcpgOhEFJpLH2gia7
-	 QduB/n3XXw24GP6deuBc9zAxnSFMElhBQEfoK/Q0ngUqq3ZBPJuBudYEW/AM33qwSzJvN
-	 x+F1aA4zgfpk7aB5EFPsmaIylRuLuHA8XcJ9YeB8yO4VtKusnRXDsrc2INgxG/Zm1mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YJNsbO/lg50WNDIIewR4SWCVCGMGCf7hU2LWJrVY9YI=;
+	b=wLxSCu/PMg+7Nw1kGzid5hOyCYIyg8FotpFg6s+U9Lxl9vbAKs2Udii16GA5HchbrUn1
+	 3dAmQzHeMdITXvtcGEo3YQev5OFXLRGc8nGdhQh5rj8xQ/TMCtcY4Wl3N8Kmwve6kHGaC
+	 uN6N8DRW6I0bjUrJKvndEQCJJJ88gm9yyCfDTCstCDprdWGa1bVikPKFP2NmIwAvxvTYh
+	 n+o9SbpZSBlBYzbHMowBgsDKKMekmKNgATtIUlPYsa6khMdHj2FX1PPR1Vl3IL6KNd9n9
+	 37OBMiOfIq02726D7F0qwvCHNiSQ3dUzmLxDJ+aiTBrw/hjQT/yPBK0AQs0z+wJdS7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=PLayS82J;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=MLIJ05kH;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4908D606A31D
-	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 23:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4908D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA994606A325;
+	Thu, 10 Dec 2026 23:08:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA994606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=PLayS82J
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c553eed3da8so50702066b.1
-        for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:07:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796944057; x=1797548857; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kzib8pTFhPQ2rf67B/obLA5eavaPAAp2G6WMbr/y7AY=;
-        b=PLayS82JB1dICUzGbxq/Zyl8Sq9+NVUDTGGWv52xz8u00ukyjo1UGTwUEj8yrdbThU
-         vgGDtHxW/hmSiJGZHQ+ekdYBD6j8rxHICH0EZ2McfghpZskFIEJuuvRDDE7Ruu4Dgaym
-         ptB5IIuyqJaPv9qrLN1J+siFe6h9HuLAIMK2w=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796944057; x=1797548857;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kzib8pTFhPQ2rf67B/obLA5eavaPAAp2G6WMbr/y7AY=;
-        b=v1xixwnsILAIzYUXNJQdJN0yH4uz3i9CFq5JTFOHE443Ehw72rMbt5Po9+5d/+KOIv
-         2JyA4kFLZniplZnKvOXCJ2ut6hs+sLISEqF71fYcE2iahvc+lGNKRRuwuiGWuFKtFQI2
-         0LVRsdd4yb1kSvV+bh+J4a+YMDhVdk7bSrKSJLjpdvY0zEd8uIv67PmHaAz90Tq42tVv
-         ZNGwxEYw5gaSMYXYKwdjkHnFm6TLvdJyAYnHqTna+uy94MRfSauxzdsZoEL3CMeWcb0g
-         iNH6eGGRFDYRozvalp279/5Rf52wLV3FOo1jjoDbHKgr2AJ4RhcWRW6NTTUQJ8X+7dJz
-         JSLg==
-X-Forwarded-Encrypted: i=1; AL+hErEGTzQ5nVum3B4g4fXdiXGt59v4pmgYkIKwxGocTxJwUuPKg5OLJFWQZ6INmQFza33VFuZGUTuFyqKR@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTyVwQ98QOS08eafTHYf6E6gXWFJ7RUuWCnQtczUDt9PuUeEzW
-	uYriA2n/gUQnAmqtoAP2NvDl9Ya0bul7Ylvy6/1853Vem2dxWM3eNKyl552CvGs7Mx/6SPy7UhV
-	xXHGHK6Y=
-X-Gm-Gg: AZFdTZftbh6qidN7qotKzx3zxlRSOnC9A/LOxToXXI81IZ7jqpma13OGA/agwlbvFVy
-	wL//dEKnYIKx5SWO1C1qdBrhS7u0FX4swpyBN7QBqmFwWyChTJmIncNKDEIkXjhUTNWNK5SZYpx
-	afqWg5UTgTaHqGzX1du3LsNaSvEPazFWsqgegdvWL1sDSKgyOZ4Ys0hAIPAWQc+I3zKb2Znd5fh
-	QnJbIMTYRlCodebEYYZqNFLMhYD6R8vJPKX+trhoCLXRlJaj614WL73ioH+6Fh7O5LcOdyhmqyx
-	evrGadP8Hb8t6iXanVQJPFAYM90D+jw+zdhA9LQb4MkUOtZGqrp8aFAtwNIu3tosZ4y+oiojDWI
-	V8sQ4wDUB8GOrdIu8Zc01lhISvnJHkbVEiINrsm2UGuT6a/Fq+DoaSLnipQGprl21ikTuZ5dEtE
-	b3wDsvEANjtlhmv7fvP2PiJCOjmWLON0RicnFGEzuw+rlKxtX1eAjYQtUbXHADTYLYTGtipnTD/
-	bGZ3GWwrzPFmMXhOsCjHxwZIUAjgADeqimoG9lTCqM1ysC3QYNd0AS9EDJgkXkmZ6tnwNSqejXx
-	9DGygFn8GdcxkZg51sF7TXGm6F7eD8lYtUFiFLXReLh4eUdUxxeC3Cx+dnWtki6ryBRhOVauOsu
-	lX2o=
-X-Received: by 2002:a17:907:96ab:b0:c52:5afc:7baf with SMTP id a640c23a62f3a-c55d0cc29c4mr44753066b.7.1796944057532;
-        Thu, 10 Dec 2026 15:07:37 -0800 (PST)
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com. [209.85.208.43])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0950148sm21926866b.29.2026.12.10.15.07.37
-        for <linux-scsi@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 15:07:37 -0800 (PST)
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so338058a12.0
-        for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:07:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHel3Rb3cwgHPI2H5+ZoN1WieFCrlDSlWXRi7xAdS/3/7CkliL5MsHRef9D7zDATqbo2V9Hsp/a4zEn@vger.kernel.org
-X-Received: by 2002:aa7:c508:0:b0:6ba:90b8:6584 with SMTP id
- 4fb4d7f45d1cf-6c16be0a880mr363893a12.27.1796944056723; Thu, 10 Dec 2026
- 15:07:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=MLIJ05kH
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jlpKr4Sqczlfl5W;
+	Thu, 10 Dec 2026 23:08:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796944126; x=1799536127; bh=YJNsbO/lg50WNDIIewR4SWCV
+	CGMGCf7hU2LWJrVY9YI=; b=MLIJ05kH5AD/nVrDMbp6HfQ0Ihhva+AUed9D+q70
+	5wMWhSrSRU0Y4s2ouz5Stnzt5knd+g1C4YzcHYwblTjRUA2jG8M7S6rI8OqJ9zUT
+	6So/REry8wEncTK32fqD9IymjFmOHa5Pfh/kCOtG5rPOW6upTk6fcUDYFh+5dIe8
+	BnQEU567PAognQXo3KZBoSZO+uKCL2YQ4QBoERVqS5MA7QbAK+Xki4wNpqQRSzLx
+	4wXhGPUPSpQYz668mm16t3qDCwC5HwHIx8zbQbeG5cUFA/AyHxKL6D1/I27+YMde
+	mWV8aWBvxcRyEFp7ztqEQ1hmnTQMe+P/QCq6F+HDcrcP1g==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id u3a27D1cEjem; Thu, 10 Dec 2026 23:08:46 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:6ae6:8fcf:9bef:b26c] (unknown [104.135.182.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jlpKn6qhRzlfh97;
+	Thu, 10 Dec 2026 23:08:45 +0000 (UTC)
+Message-ID: <8e9e0f22-3069-411e-98f8-5af896582f76@acm.org>
+Date: Thu, 10 Dec 2026 15:08:45 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -94,37 +70,43 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
-In-Reply-To: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Thu, 10 Dec 2026 15:07:20 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wj3knYw9QrA_pD2uGJ3GiiwrzzU9tVJ_Sh+q4ZOAfA9kg@mail.gmail.com>
-X-Gm-Features: Aa3M54oM5vTI7HJyDlbpnpxoRESz-G-3II43pTcLuqxpnsjDdttExx9ONWfm8HI
-Message-ID: <CAHk-=wj3knYw9QrA_pD2uGJ3GiiwrzzU9tVJ_Sh+q4ZOAfA9kg@mail.gmail.com>
-Subject: Re: [GIT PULL] SCSI fixes for 7.4-rc6+
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-scsi <linux-scsi@vger.kernel.org>, 
-	linux-kernel <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] lib/sbitmap: test that free() clears alloc_hint and ws
+To: Wang Yibo <wangyibo@kylinos.cn>, Jens Axboe <axboe@kernel.dk>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Ming Lei
+ <ming.lei@redhat.com>, David Gow <david@davidgow.net>,
+ Keith Teeple <keithrteeple@gmail.com>,
+ thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
+ linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261207010704.283431-1-wangyibo@kylinos.cn>
+ <20261210090501.241825-1-wangyibo@kylinos.cn>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261210090501.241825-1-wangyibo@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 at 13:56, James Bottomley
-<James.Bottomley@hansenpartnership.com> wrote:
->
-> Note: my signing key has changed from P-256 to P-384 but the new key
-> should be in the kernel keyring (if not you can do DANE auto locate
-> again).  I know you are prone to yelling at people for changing gpg
-> keys, so I got AI to prod the NSA into thinking someone had found a
-> viable cube root attack and issue the P-256 warning so you couldn't
-> blame me for being forced to do this.
+On 12/10/26 1:05 AM, Wang Yibo wrote:
+ > v4:
+ > - Describe the SCSI error path accurately: it frees once and relies on
+ >   sbitmap_init_node() clearing alloc_hint on its failure path.
 
-I'd like to note that if you hadn't been the crypto twat and just
-stayed with good old RSA, this wouldn't have happened in the first
-place.
+The SCSI error-cleanup path description was removed from
+the commit message and code comments rather than reworded. This is
+fine since the new tests do not exercise the kvzalloc_node() failure 
+path in sbitmap_init_node().
 
-Christ, people
+ > +/*
+ > + * A zero depth takes an early return in sbitmap_init_node(). 
+Poison the
+ > + * struct first so that leftover pointers are caught: both map and
+ > + * alloc_hint must be cleared before the return makes a later free safe.
+ > + */
 
-And yes, the make-believe people will force us off that due to -
-checks magic 8-ball - those non-existent quantum computer improvements
-in a few years.
+"before the return makes a later free safe" is a bit awkward;
+consider "...before the return so that a later free is safe."
 
-               Linus
+Since the code looks good to me:
+
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
