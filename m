@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902157;
-	b=NkTuvQmWe0pNLmKZ8t0G0xFQQHRdE8/g5mvGionopN3tS72+c9RKpiJUYmC4qowFnZov
-	 fuI9gJ9QVVOmT1Eq4PQaXLqD4doH3HLLL8UEAlUwgFSa4Hiekl5DkGgiuri4AvtaU+gDm
-	 OwTf1JelNQjSeIajjc20ZBDiPKDiqx2gp5Am+WVhNYtLQm04EHdz1x3KLS7eOqEDwkeFK
-	 PVF7GVrarDA81QzaARybohm7+TZH0Df/5Pm9nFp8Y5Q/zfAkSTl1+PZPQHP21SPhVht22
-	 zGTee4n6Y9lJcpvcuYJ9PLIUxZQ2OcqnBM9/raaOVhaRg/8PQs6dPiCTAPJ9Iert18w==
+	t=1796903111;
+	b=u6JBLzJAzqZvzW18qPGhuqJtKF0uwBJIMj6FXD9SLI/6LQaIefc0NmiN8cDkhzcmQAOe
+	 jOGrWlcQ1JsWybVT4mPJVpSXbC3jeiwJFziVDP7z/ek24SMh7o3q2GIblcuukylcl570x
+	 VqTNXn+B7FyXOmvxX2y4+W9rwJ+KMaUgtt/kV5+W2q8y5Bh/zgndm/bmm3yuVaoyawnic
+	 7uBNO9R9jkzk7zZHeUSYM89pt/T2qXTKUDl1oBnp46LzbIMq7pxYTXo/jK+BSDl2Di3/a
+	 CAvTgduVaVnDcSM/msVPxv8kOlNyQYS3P5chyZKKhM0phkLIoyGo4vnjxLCy6un3Rqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902157;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Subject:Date:
-	 Message-Id:Mime-Version:To:Cc:From:X-Lms-Return-Path:X-Mailer:
-	 X-Original-From:Content-Type;
-	bh=TucbHqr/CWefoM7huDlGG8uuBwFzdRfj++M895Hfnig=;
-	b=VFmkol2fyJndZr6PeTgWdhEknYA0bFw+CHBmuEOj8X0+xc607UC0V1iYL0rdkr+cNNnB
-	 eBx+r0x9S0WwBf9u6ARllqIeTL0bQGMVBOs7excSLcoG+zlrbFt7qvH1MeYfsFSJz3Ucx
-	 hfsjdbVuJmga2w7tnqu7zViKKm+/MHW81Pq8rHi0xTL73NlqTrFh9aHnW4bwxqlyju/g7
-	 zjFQ4K00NKTS87bTvKvgx1RidQ3v+BoZ3tthJMUyHShz2mDvp7s4G/admDUwEWamrcZYJ
-	 fMV0yLZRya5Uqq3OLJkdOV2eB7calxUJN4IWzIpA+M8zS11MZhr4LptxKpLX/iwLksw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903111;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CA80vRkw9lcczS2ZMm2ciz8Dxao1XXMBSe9eG9Y6CNA=;
+	b=DDZP/NXhPmW2A9InSuwqYFVNiXnh0UYMgEiH0u++MW8V2zp+0t9rAkimjHJfuLrw5KHT
+	 GialR2RTPcmsnuOthrtFaLk0BA32LzqCFpVEVeyXbryRzj2NKmM8oyJy69bW9wXQGZz4n
+	 W9BvmCMxkaJTWI09a+Q5vn09QgNmykwt3eLsylIC37eSMv/MVarn0VJ9lrE5fOae+qbc1
+	 yWAZURUGIu8uDWqw0XQf67HpUGZNOz7y/uqygs2nieJM54V48KDNVv0XH2btlwfUegIam
+	 lSAdh5qsZSD4DFp/2SgnDazZowwYoChO36mMKqB05VB2VYzXXbZUA+RDal08sURqgrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Z786uJHs;
-	arc=none smtp.remote-ip=209.127.231.112
-Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Te8GDCKF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC8EF606A31D
-	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 11:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC8EF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9530B606A32F
+	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 11:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Z786uJHs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796902151; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=TucbHqr/CWefoM7huDlGG8uuBwFzdRfj++M895Hfnig=;
- b=Z786uJHspyKsee4Nd8n29QIYRc+m9OmW2KnRaJVzdHE8eNmpeQz4FtaSbv52RgT/G1TWjH
- tGwrNTzXB2qqHNqT84F1d1103Gk0Kxy9N4rxoRRHmGlE++DpNFZDtgT37dhBWfSoyllqQT
- M4k3+0meR8NRK7xPCsQ2i3dpd2Qm+M/KvitSPYm1yb4/hLlfRJ804Lpv3Zq7850PogMFfx
- GyRxki+3Xq4HPIvxm8OmEc/pJnTgeiAU3vTMlb+Ni2QIAz5gkKXqzchEbd0VeItHHs3nRo
- zkLItZMMrYQyVntYFxAZfhz726LDCU6amtddzw8f+tU76ZOphhwCYWmOQUw1mw==
-Content-Transfer-Encoding: 7bit
-Subject: [PATCH] scsi: scsi_debug: check device type for leaf commands
-Date: Thu, 10 Dec 2026 19:28:30 +0800
-Message-Id: <20261210112830.87485-1-zhaogongyi@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Te8GDCKF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21E4F1F00936;
+	Thu, 10 Dec 2026 11:45:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903111;
+	bh=CA80vRkw9lcczS2ZMm2ciz8Dxao1XXMBSe9eG9Y6CNA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Te8GDCKF+jBMnwaBlmhRp5xwGA9ilQgZzRRP1Mmd/zmhP4JBx4LEZsvdedA5eEACX
+	 xzORA1ipIq4kY7Mx62Yr9ciCN44GlImCvgSoxleYkg/It94VbHvud3gK/NR/h1Tndo
+	 RtwFQ05DKQaQW0lGO50wd0np297nVFZuUJJn59vZdXrjmiWP/1vDzfAxZCQDJtxlj6
+	 HXRgTYnd3pduzE163aKW/C/s7cintQT0FxeKBFo0VuaWDhtNhBkjkLcquAzQOazE+8
+	 +01UBUQr75l6bi98Auv1mY2SWyuG6OrLJegDkIpVeVh0eGH3a4AuzL3IohkUYLHBhH
+	 YdQDrgcpfZlMQ==
+Message-ID: <sashiko-outbox-260936@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: scsi_debug: check device type for leaf commands
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <20261210112830.87485-1-zhaogongyi@bytedance.com>
+References: <20261210112830.87485-1-zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -55,51 +58,50 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-To: <James.Bottomley@HansenPartnership.com>, <mkp@kernel.org>
-Cc: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<Kai.Makisara@kolumbus.fi>, <jmeneghi@redhat.com>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b1a8d05+59b420+vger.kernel.org+zhaogongyi@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 11:45:10 +0000
 
-scsi_debug_queuecommand() checks the device-type mask for opcodes with
-attached definitions, but skips it for leaf entries. A FORMAT MEDIUM
-command sent to a disk therefore reaches partition_tape() with a NULL
-tape_blocks[0] pointer:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] scsi: scsi_debug: Fixes trailer cites 23f4e82bb9eb instead of
+  eaa326f5a8e8
+--
 
-  scsi_debug_queuecommand() -> resp_format_medium() -> partition_tape()
+commit 7192e5b5cd12a47cd34b347a55e5d92a4f11433e
+Author: Zhao Gongyi <zhaogongyi@bytedance.com>
 
-Check the mask for leaf entries and return INVALID OPCODE when it does
-not match the device type. This also covers other device-specific leaf
-commands.
+> scsi: scsi_debug: check device type for leaf commands
+>
+> scsi_debug_queuecommand() checks the device-type mask for opcodes with
+> attached definitions, but skips it for leaf entries. A FORMAT MEDIUM
+> command sent to a disk therefore reaches partition_tape() with a NULL
+> tape_blocks[0] pointer:
+>
+>   scsi_debug_queuecommand() -> resp_format_medium() -> partition_tape()
+>
+> Check the mask for leaf entries and return INVALID OPCODE when it does
+> not match the device type. This also covers other device-specific leaf
+> commands.
+>
+> Fixes: 23f4e82bb9eb ("scsi: scsi_debug: Add support for partitioning the =
+tape")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 
-Fixes: 23f4e82bb9eb ("scsi: scsi_debug: Add support for partitioning the tape")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
- drivers/scsi/scsi_debug.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+[Severity: Low]
+Should the Fixes tag cite eaa326f5a8e8 ("scsi: scsi_debug: Enable different
+command definitions for different device types") instead of 23f4e82bb9eb
+("scsi: scsi_debug: Add support for partitioning the tape")?
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index c5c4312e23aac..d1108f82ea97f 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -9749,7 +9749,10 @@ static enum scsi_qc_status scsi_debug_queuecommand(struct Scsi_Host *shost,
- 				mk_sense_invalid_opcode(scp);
- 			goto check_cond;
- 		}
--	}	/* else (when na==0) we assume the oip is a match */
-+	} else if ((devsel & oip->devsel) == 0) {
-+		mk_sense_invalid_opcode(scp);
-+		goto check_cond;
-+	}
- 	flags = oip->flags;
- 	if (unlikely(F_INV_OP & flags)) {
- 		mk_sense_invalid_opcode(scp);
+In the cited commit, resp_format_medium() still rejected non-tape devices
+with sdebug_ptype !=3D TYPE_TAPE, and oip->devsel did not exist yet, so this
+patch will not compile on stable trees without the devsel commit.
 
-base-commit: aa4c3f7f1c683cbe2da332774e439376d651faa0
--- 
-2.39.5 (Apple Git-154)
+The missing leaf-entry check in scsi_debug_queuecommand() was introduced by
+eaa326f5a8e8 and exposed when 5b0cb8c984bf ("scsi: scsi_debug: Move some
+tape-specific commands to separate definitions") removed the guard from
+resp_format_medium().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210112830.8748=
+5-1-zhaogongyi@bytedance.com?part=3D1
