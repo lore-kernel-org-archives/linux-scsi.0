@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915817;
-	b=xcFdle0b9uKumC9KVuWw7cW3DUuWqCWutJQe2JPjKMmaJ9KSKwMKTnRGS4r4362hlv6Y
-	 clw9r0bCEwlaSPoVJ522gGR0KLMi3DlcZQuc8SsxDuXeejvSvKWx0dvJz69rwBPuBbloa
-	 6pQxmXJrUW8AnaWXqePICuaEmDP5kqI9uGpxZhBbzbq+TRJqXSuYiMD1fHtTjv1+35Eif
-	 XNl1fDSOHHPXvwqMyrV4Sch7DCr+4YaVu065oIgnyqlL7A0WQgynyJIcpp9jzNAWn8oWW
-	 Z4Uc1s+My1knDF84gQetjIyOi6qeXV0qvWBPdhb/29eucYYHJHqWrQd36wtfhFUD5rg==
+	t=1796915819;
+	b=Os4OV9nMeuYYtnOCfMzdiLBL4wMm2aaPTVEKaosl5+atW0Bk2Zti93giJqiStLOvb6/s
+	 bgbNS0CaWF/iZGjvj860Yffj+oBCkDwxFrVn7pZF7v18O27qJnb7bUZxsLeoU8cFkmhtq
+	 En0m2NXdRorjKTDWcgLFA7GibAomOhi5UO1TBpNnG2KnqCc0XfftqZ0ItaPdP3iEOuxuS
+	 RqmYBYPOOMzLFe83dLgX07Cp5si2qMngyEQ2IMvsNDAdk+mVmkTQ+H7yO5npU1fWZjULt
+	 Tifv4gd0wAyQbbQPu/iLEW2so8e74Rv7vG9XeTu7h16vcrxa5fewZY5CiVcFf5ul8vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915819;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version;
-	bh=4s42gb6S/AYD4IACZPEv7nIn4Y/C2E21p46+HO3RB9o=;
-	b=EBbCAVfs51EDcdUvMDxrT4rTaF/Zk4/CJ+uWuKJQM32QYVNMWFvfZBFlP5txPv4bN+iy
-	 2x+KHsBrvLYcIEvTWbdItk4V97Pl33P1Be5FN8Rix1VQvhbwq0fPdTtyP4uVaLm08g/7y
-	 EPdbQ368QA5VuaC4bah0cf/WD0uY0CYPWh5QMRtUumvZwhQZDac5REhJOM4YhnoCLK4ce
-	 SBXhI4MvkoyWexxzgj+w8Nb1NbEGJWmxWFMMk1nNa48aMN+LPoCByq493SPGOgvARJOcM
-	 ekEXXYu9Zli5IzpTAXEngl0pACbS7MLH6p7dtfakXlQzxxPYRFyeleJMOcjtbD+8wKA==
+	bh=ioHkB47ayRQXS5KO1PPtXBkf4kPb5h/ccPQpHZUszAE=;
+	b=C5ebXItfJoLkrK29uF+t99gjDEm6B+zASfLrP+ilEyDB0+ZkECz+Jpv/NndJFoLO5kvF
+	 UBd6wLDYAJr5ArHIlFYPLVem5QNKE3paNupHpPccGpyLP9HQTEGbXewp6WLwWMkA2+Vfe
+	 Cz/2KcDgNXqiSuUdg5OeD9eYaAXr7C+u+8ZIERN0L6ywXFa/gT/vyW3GjQYN83gF44mmO
+	 oHQgn5SQvQvhugUQ9OGUc8/hYWnz71/FPwFomqPbWZ1SMR9lPgjwUxBvAF5sp0X15nOyS
+	 Fk1T7nIp1bg15nQJswtGcOO9v2oMGe646lI9abj9JvGBN/HRLvqlzQdJpGr5cqOk8KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=marvell.com;
 	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b="Umq/aYFv";
-	arc=none smtp.remote-ip=67.231.148.174
-Received: from mx0b-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=F7c7NsrD;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEEE606A31A
-	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:16:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEEE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED75606A32F
+	for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 15:16:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED75606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Umq/aYFv
-Received: from pps.filterd (m0045849.ppops.net [127.0.0.1])
-	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8jw0P3579661;
-	Thu, 10 Dec 2026 07:16:50 -0800
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=F7c7NsrD
+Received: from pps.filterd (m0431383.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAFh8l009346;
+	Thu, 10 Dec 2026 07:16:53 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=4
-	s42gb6S/AYD4IACZPEv7nIn4Y/C2E21p46+HO3RB9o=; b=Umq/aYFvmq3kR8JCd
-	GybSAU0N+PMFt7+neGAvvxm+czubrzjbt5LWqVUI54lJTgd8iLiFkvNDHFnaLjYR
-	t9TA5hnnYkK0RnSCzMje2dBlDGDdYCFNcRmhojkW9FNQ/D2yvk+OWG0EpeQrsjjk
-	2CYVIFzn4TtDhZ1AGyImRgu/4sbuBwaCzsZiZ+9scPf6OkXx9HbskkVmIzfeW6oK
-	Ed8/GmfswdWAr4URMV5wv3LCjkVvfFrsXpSnSHwOVLQLgWSDk7Kuw8wS2c+XseE2
-	TpqizYZuPYKEJhlbXNPfDElIuNisFhwcb9hLSokGAJdX0NzafiyCF4EyDg0K02H2
-	fIR9A==
-Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
-	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jfrujhepg-1
+	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=i
+	oHkB47ayRQXS5KO1PPtXBkf4kPb5h/ccPQpHZUszAE=; b=F7c7NsrDXXwoBuhgL
+	twao89Rqz32CGA61YBn9JSU/beSy25I6Yt/SHaM6uJbbN7EUl3WdzL13q4mB3bob
+	+ZIDQnhGejpa7IcPu6yz1abAFkeaqB51if2gmGcuNWpDvGhH7SNj1j0eXjNUwcLm
+	OyhNoRzhZsxOVAF8SHC5lxW59O+OvOiFzo5KIVFhE8agBbwkDQ0Xii4qFLx/JNQb
+	tPlLjkztPixW4d2brB+eDyx43ta/84fztRxfud/QWRaQ0APoWfifKXCPsqZoxIW3
+	3aqrYadAzXBkaM8F9ux1m/NaUTJBvlgdok95co/GevaalK6gOPMOj2YDr4xnSQ0O
+	DDlUg==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jft5us4q2-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 07:16:50 -0800 (PST)
-Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
- DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+	Thu, 10 Dec 2026 07:16:53 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Thu, 10 Dec 2026 07:16:49 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
- (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Thu, 10 Dec 2026 07:16:49 -0800
+ 15.2.2562.17; Thu, 10 Dec 2026 07:16:52 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Thu, 10 Dec 2026 07:16:52 -0800
 Received: from stgdev-a5u16.punelab.marvell.com (stgdev-a5u16.punelab.marvell.com [10.31.33.164])
-	by maili.marvell.com (Postfix) with ESMTP id 1B6423F705B;
-	Thu, 10 Dec 2026 07:16:46 -0800 (PST)
+	by maili.marvell.com (Postfix) with ESMTP id 227383F70BB;
+	Thu, 10 Dec 2026 07:16:49 -0800 (PST)
 From: Nilesh Javali <njavali@marvell.com>
 To: <mkp@kernel.org>
 CC: <linux-scsi@vger.kernel.org>, <GR-FC-Storage-Upstream@marvell.com>,
         <emilne@redhat.com>, <jmeneghi@redhat.com>, <hare@suse.com>,
         <loberman@redhat.com>
-Subject: [PATCH 06/12] scsi: qla2xxx: Hold SF_SCANNING until fabric scan ends
-Date: Thu, 10 Dec 2026 20:46:00 +0530
-Message-ID: <20261210151606.843445-7-njavali@marvell.com>
+Subject: [PATCH 07/12] scsi: qla2xxx: Skip vports already being deleted
+Date: Thu, 10 Dec 2026 20:46:01 +0530
+Message-ID: <20261210151606.843445-8-njavali@marvell.com>
 X-Mailer: git-send-email 2.23.1
 In-Reply-To: <20261210151606.843445-1-njavali@marvell.com>
 References: <20261210151606.843445-1-njavali@marvell.com>
@@ -85,120 +85,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MCBTYWx0ZWRfX7L0E5nSacy0l
- oPScLjAK8m7vfKVpgNVfW20lj3Q9our1A9SLOtCXxmSIYpVjRJ4ogmuOSiUhK1KDTPH64U/+oz9
- xAy+zxR52tydhsGlbi0HCR5kPNIqUK5mDI3vGD13QyKREW5XHY9CkS9yltrCmWRwZ6wKGtZEaWL
- Es+sxhjCuApa9t3jOwvdyl1mSAOxMZzpz6An7GRfCEJ8/JYCQSbjxN6Ewaa5awSLn4JvKwr8qNn
- zs/HhISmoc9DmvWIfNOzWwvCgQGQGgWo2LTWHtr7vXmK8Ms9ARcmlPUSGJtZrO6pbC1wx9kS1z7
- eCoEG3ImjEJYGWzapqhmCTkdLt0qfnFBSWyMirhX+Al2+ba3A/JSG0LOwA+D9yYCyjZIpF6qq5H
- MscU1qjVcH3a+FeUaemoIDe9PSp6FUZGOLCQ1UTZiOECemz4glFOUp7D+meVXJ+Fv6C5RNniM4F
- yM2WmHaeg0QqcSO3PeA==
-X-Proofpoint-ORIG-GUID: rowf-qkV0Hye0XvE8TKhCMgX6ZBqyjfX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MCBTYWx0ZWRfX/DYvqOvoiJW1
- SjT+Cj7vkOI736O7mTPiaiSFH5HXtrGWdYctQ9y3BkQ5X/1YC8tfZHX6yqe3uPrrow1fLyCvt7w
- NjKLAyh/MtCOiKCSXjMDOJ8la8TdYqc=
-X-Authority-Analysis: v=2.4 cv=Y+RtIReN c=1 sm=1 tr=0 ts=6b1ac262 cx=c_pps
- a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MCBTYWx0ZWRfXzcrD6VO/cN+O
+ dJOX1ZitwUrSyfGEpFtJARoGm9MzdeE+/A52o4gaMXm9oJR/MlADWMYyZ6fjxfTMvaO/6v2gmG1
+ 3BS9Kf4+dDzdisZGJ7FGmwurB+XqrHRLOwea3iYN9ByOOpz6ENuEHZLRqBnzdC0fN8Em/KnsCb2
+ skzSmveZ8Edr9Jl4R4LQRlpiJTjo86hvS9OGTsLLzmYsEViZSFhPI2ZiKW/8/H+N+4L+omdj2dL
+ jWr83hPMh58nyVHEqICwLPDugqjQTE3gPLlYKQWh4hTftKsjz1zw1Sk0vVW8DrcRoA552cysoUm
+ i1+6mZkk+fKHKDAK/xwUZS5BzFIUw49iYk7UvA4tAkfiG0a4gaeM5V/UAtpYNZNft4PgMTmsr8x
+ Q45SWFUJyqu7Q9KLlYvEW3vNvc+kL8ZVLwruse3kUkCw7oMzQnWJCmmk6SYNGu7SKDIExr/3318
+ c1Bs2QARQLhv6nfsLwA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MCBTYWx0ZWRfX8qdTwSqLhqbV
+ ewGOa7Z39PsYr7oVOIJREhCEGly6KDIS7ShTptV5M6uGvN1exyvbL4WEjS2Uym/v7ahOXHdoiUY
+ 3FPCG7ICCjQNZrMFaBJ2JYOEjUeb4Bs=
+X-Proofpoint-GUID: 4CVfaBDpLy8ZIbMqhuWLPWBvOPIzDMBN
+X-Proofpoint-ORIG-GUID: 4CVfaBDpLy8ZIbMqhuWLPWBvOPIzDMBN
+X-Authority-Analysis: v=2.4 cv=RpdQvymK c=1 sm=1 tr=0 ts=6b1ac265 cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
- a=EAYMVhzMl8SCOHhVQcBL:22 a=VwQbUJbxAAAA:8 a=1XWaLZrsAAAA:8 a=M5GUcnROAAAA:8
- a=PN_8ZSSl9WIBq2QhowsA:9 a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-GUID: rowf-qkV0Hye0XvE8TKhCMgX6ZBqyjfX
+ a=qit2iCtTFQkLgVSMPQTB:22 a=VwQbUJbxAAAA:8 a=1XWaLZrsAAAA:8 a=M5GUcnROAAAA:8
+ a=U6jKRmj4tAWRLxO7jR8A:9 a=OBjm3rFKGHvpk9ecZwUJ:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-qla_async_scan_sp_done() cleared SF_SCANNING before posting the next
-scan step. A new qla_fab_scan_start() could then reset vha->scan and
-zero scan.l while the first scan still posted SCAN_CMD or
-SCAN_FINISH. done_free_sp also cleared the flag when a second start
-was rejected, dropping the in-flight scan's claim.
+qla2x00_quiesce_io() drops vport_slock and marks every vp_list
+entry lost without checking vp_idx or delete_progress.
+qla82xx_restart_isp() checks vp_idx only. deallocate_vp_id() does
+not clear vp_idx, and vport_delete() sets delete_progress before
+freeing vp_fcports. NPIV on 8031, 82xx, and 8044 can run either
+walk while a vport is deleted.
 
-Keep SF_SCANNING set from the initial claim until
-qla_fab_scan_finish() or this scan's own abort. A start that finds a
-scan already active returns without touching the flag. A continuation
-whose scan is gone frees its SRB without clearing a flag another scan
-may have claimed.
+Match abort_isp_cleanup(): take the vref only when vp_idx is set
+and delete_progress is clear. Keep the vref wake and tvp reload.
 
+Fixes: b42d4888f2f6 ("scsi: qla2xxx: Fix use-after-free races during vport deletion")
 Cc: stable@vger.kernel.org
-Fixes: 30969c4b95bf ("scsi: qla2xxx: Fix scan state machine race and IRQ-unsafe sp_unmap")
 Reported-by: Sashiko <sashiko-dev@google.com>
 Signed-off-by: Nilesh Javali <njavali@marvell.com>
 ---
- drivers/scsi/qla2xxx/qla_gs.c | 30 +++++++++++++++++++++++-------
- 1 file changed, 23 insertions(+), 7 deletions(-)
+ drivers/scsi/qla2xxx/qla_init.c | 33 ++++++++++++++++++---------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/scsi/qla2xxx/qla_gs.c b/drivers/scsi/qla2xxx/qla_gs.c
-index 160786e4d404..4616d84d849d 100644
---- a/drivers/scsi/qla2xxx/qla_gs.c
-+++ b/drivers/scsi/qla2xxx/qla_gs.c
-@@ -3577,7 +3577,6 @@ static void qla_async_scan_sp_done(srb_t *sp, int res)
+diff --git a/drivers/scsi/qla2xxx/qla_init.c b/drivers/scsi/qla2xxx/qla_init.c
+index a464c398ea34..07ae45d3a9f8 100644
+--- a/drivers/scsi/qla2xxx/qla_init.c
++++ b/drivers/scsi/qla2xxx/qla_init.c
+@@ -7518,22 +7518,25 @@ qla2x00_quiesce_io(scsi_qla_host_t *vha)
  
- 	spin_lock_irqsave(&vha->work_lock, flags);
- 	step = vha->scan.step;
--	vha->scan.scan_flags &= ~SF_SCANNING;
- 	spin_unlock_irqrestore(&vha->work_lock, flags);
+ 		spin_lock_irqsave(&ha->vport_slock, flags);
+ 		list_for_each_entry_safe(vp, tvp, &ha->vp_list, list) {
+-			atomic_inc(&vp->vref_count);
+-			spin_unlock_irqrestore(&ha->vport_slock, flags);
++			if (vp->vp_idx && !vp->flags.delete_progress) {
++				atomic_inc(&vp->vref_count);
++				spin_unlock_irqrestore(&ha->vport_slock, flags);
  
- 	switch (step) {
-@@ -3612,6 +3611,9 @@ static void qla_async_scan_sp_done(srb_t *sp, int res)
- 			ql_log(ql_log_warn, vha, 0x202a,
- 			       "%s: Failed to schedule sp_unmap, sp leaked\n",
- 			       __func__);
-+		spin_lock_irqsave(&vha->work_lock, flags);
-+		vha->scan.scan_flags &= ~SF_SCANNING;
-+		spin_unlock_irqrestore(&vha->work_lock, flags);
- 		set_bit(LOCAL_LOOP_UPDATE, &vha->dpc_flags);
- 		set_bit(LOOP_RESYNC_NEEDED, &vha->dpc_flags);
- 		return;
-@@ -3626,6 +3628,7 @@ int qla_fab_async_scan(scsi_qla_host_t *vha, srb_t *sp)
- 	struct ct_sns_pkt *ct_sns;
- 	u32 rspsz = 0;
- 	unsigned long flags;
-+	bool release_scan = true;
+-			qla2x00_mark_all_devices_lost(vp);
++				qla2x00_mark_all_devices_lost(vp);
  
- 	ql_dbg(ql_dbg_disc + ql_dbg_verbose, vha, 0x200c,
- 	    "%s enter\n", __func__);
-@@ -3635,15 +3638,25 @@ int qla_fab_async_scan(scsi_qla_host_t *vha, srb_t *sp)
+-			spin_lock_irqsave(&ha->vport_slock, flags);
+-			atomic_dec(&vp->vref_count);
+-			wake_up(&vp->vref_waitq);
+-			/*
+-			 * list_del_init() makes a removed successor point at
+-			 * itself. Reload tvp or the safe iterator spins with
+-			 * vport_slock held.
+-			 */
+-			if (list_empty(&vp->list))
+-				break;
+-			tvp = list_next_entry(vp, list);
++				spin_lock_irqsave(&ha->vport_slock, flags);
++				/* Reference held under vport_slock keeps vp valid. */
++				atomic_dec(&vp->vref_count);
++				wake_up(&vp->vref_waitq);
++				/*
++				 * list_del_init() makes a removed successor point
++				 * at itself. Reload tvp or the safe iterator spins
++				 * with vport_slock held.
++				 */
++				if (list_empty(&vp->list))
++					break;
++				tvp = list_next_entry(vp, list);
++			}
+ 		}
+ 		spin_unlock_irqrestore(&ha->vport_slock, flags);
+ 	} else {
+@@ -10465,7 +10468,7 @@ qla82xx_restart_isp(scsi_qla_host_t *vha)
  
- 	spin_lock_irqsave(&vha->work_lock, flags);
- 	if (vha->scan.scan_flags & SF_SCANNING) {
-+		if (!sp) {
-+			spin_unlock_irqrestore(&vha->work_lock, flags);
-+			ql_dbg(ql_dbg_disc + ql_dbg_verbose, vha, 0x2012,
-+			       "%s: scan active for sp:%p\n", __func__, sp);
-+			return rval;
-+		}
-+	} else if (!sp) {
-+		vha->scan.scan_flags |= SF_SCANNING;
-+		vha->scan.step = FAB_SCAN_START;
-+	} else {
-+		/*
-+		 * Continuation of a scan that no longer owns
-+		 * SF_SCANNING. Free the SRB without clearing a
-+		 * flag another scan may have claimed.
-+		 */
-+		release_scan = false;
- 		spin_unlock_irqrestore(&vha->work_lock, flags);
--		ql_dbg(ql_dbg_disc + ql_dbg_verbose, vha, 0x2012,
--		    "%s: scan active for sp:%p\n", __func__, sp);
- 		goto done_free_sp;
- 	}
--	vha->scan.scan_flags |= SF_SCANNING;
--	if (!sp)
--		vha->scan.step = FAB_SCAN_START;
--
- 	spin_unlock_irqrestore(&vha->work_lock, flags);
+ 		spin_lock_irqsave(&ha->vport_slock, flags);
+ 		list_for_each_entry_safe(vp, tvp, &ha->vp_list, list) {
+-			if (vp->vp_idx) {
++			if (vp->vp_idx && !vp->flags.delete_progress) {
+ 				atomic_inc(&vp->vref_count);
+ 				spin_unlock_irqrestore(&ha->vport_slock, flags);
  
- 	switch (vha->scan.step) {
-@@ -3823,6 +3836,9 @@ int qla_fab_async_scan(scsi_qla_host_t *vha, srb_t *sp)
- 		kref_put(&sp->cmd_kref, qla2x00_sp_release);
- 	}
- 
-+	if (!release_scan)
-+		return rval;
-+
- 	spin_lock_irqsave(&vha->work_lock, flags);
- 	vha->scan.scan_flags &= ~SF_SCANNING;
- 	if (vha->scan.scan_flags == 0) {
 -- 
 2.52.0
 
