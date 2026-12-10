@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893511;
-	b=xUYGvthyjMTKW8MXhj09RVcaQ6Y7VEarQX1RljVNpxilxJRsreib9kbYVJjZuaVRiZlG
-	 jtOlzcPklsBX4qtrKep7JU1yP+DTjkWlYIzfSavJq/SnFBwLrRVXiVQPoSGEfMuxBoy81
-	 O+bf3b8tGRtfOxAPebqRgkHIFezpykgGQcqc4HTc1ujZ5LIX4APQga1cbrt3yyOut1eE+
-	 jCnmAW5ji/YLmM6SVGaxPwAKhQsmpC6tmROpB4ASXfONVfv7h5PUdUJ8nicqj39SMej3s
-	 PacUoSpMvAKJ0TbMtvxekg6NUyufcT4CFFk/d3xjKHkxE8daj5VP1R72AXxebH3DnLw==
+	t=1796893532;
+	b=KDVWCekhmactoraMC0Y9hRKoAaHu4KHQHGJvGa9go5ec9Bm8qfUN5v1fDCYZ8/+V8ODJ
+	 YLYDnR/YrMzjFzDiVAzAXCk5+xT8u5UZG9HP0eck6pDW22VOrz3SlWdNbxqk/OBFTtgY+
+	 SRy8xshuro1ddIPp2GipDTymAVQ89kQW/swin+VfCABfQhu6q4Zu4nxTQe2qm/sxGRsBC
+	 kBDExVU9F9dfvhHsbDyiGuL5/tU3CfJ2fnOMFxf2ZtRbVWzw1JshoocXgOCCz/Ai9Xn+U
+	 fkSEWUJLkIh/NjlmeFW8wYnbjJlrbe6G0TCGdxWzfi47mOlfSImGKAEFpSBN3nMjmeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893511;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893532;
+	h=DMARC-Filter:X-UUID:X-CID-CACHE:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
 	bh=3UNIU7PmwwklAlM4dGL5dpprVgVEoCVCwFnuqIm3A70=;
-	b=C2EjA3DgpeTAZzfBXhDG3pISrQMS5BSHS9nDF9KwaqkvJ1lnC1EenfSXHtLYB4JB65kl
-	 qph0xzkAVQlTLdeDTnz9gPwAkzFJDe+0ORNpMEIqNdp/JquFUV0cnfK7ElCGandSms6jE
-	 GfZBsC8St0eqiJ2jfQzEhl+r1/7UOpW8II5FjB0+8Wgl7Wqh+St+FywA5ZI2OokkelIYI
-	 aLH+KyG6iwRRtwFaXNkgKeFh2rRbxopwKXk7fNFk1ztLvXeaPf/6Mm9ep+2+XPkSU+IjG
-	 UzdV7wHbwxfsi+ubUY8GTtcm3VfMOJ5pJoyq9AuS/Ejeniy/iglILuUk5ODYigfLekw==
+	b=D8H2QS0hkNUxAnpT58xd/7gBRTwGY1JJxn+Zox+EJ7aPJO+FxLuy2X8FzW1CEENGQtQU
+	 BrpPeHgNhBIWtrC9GzVCzOcOeKVjP+uce1jIkfv+31AzsZteY5PsnNbbOLd98+257eKfL
+	 /ogSMWkdSr36wMEoy67UITveJ7EfrfepoiwGrTE5u6nD4/zb+L6wumokG7Oci9CFkYSUg
+	 Hc2GGDFB3Jvqoxme7h1hXTsCIfsmK5MMPfkkYRa+Zt9T3QJ/jF+MAhCR7s6VtCdlFe1Qj
+	 sOAOWImmvsmjs6V0mHNYlNVcMKaMAflf29GmlroITbE4jW22g8sgZRPq/ymFsu51wVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,14 +26,15 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C43606A31A;
-	Thu, 10 Dec 2026 09:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41C43606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4788A606A31D;
+	Thu, 10 Dec 2026 09:05:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4788A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: c9710e06f47811f19a56ed5b684f684d-20261210
+X-UUID: d6eed982f47811f19a56ed5b684f684d-20261210
+X-CID-CACHE: Type:Local,Time:202612101705+08,HitQuantity:1
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:462f3a81-2934-4147-a82e-3108476db700,IP:0,U
+X-CID-O-INFO: VERSION:1.3.19,REQID:3de1d798-264f-48b4-9ec9-81b6aa955167,IP:0,U
 	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
 	ON:release,TS:0
 X-CID-META: VersionHash:7db8b62,CLOUDID:3baa9ca942014b254d7d79a3570e2b83,BulkI
@@ -44,12 +45,12 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: c9710e06f47811f19a56ed5b684f684d-20261210
+X-UUID: d6eed982f47811f19a56ed5b684f684d-20261210
 X-User: wangyibo@kylinos.cn
 Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
 	(envelope-from <wangyibo@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 363330830; Thu, 10 Dec 2026 17:05:03 +0800
+	with ESMTP id 1293184694; Thu, 10 Dec 2026 17:05:26 +0800
 From: Wang Yibo <wangyibo@kylinos.cn>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -62,8 +63,8 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Subject: [PATCH v4] lib/sbitmap: test that free() clears alloc_hint and ws
-Date: Thu, 10 Dec 2026 17:05:01 +0800
-Message-Id: <20261210090501.241825-1-wangyibo@kylinos.cn>
+Date: Thu, 10 Dec 2026 17:05:23 +0800
+Message-Id: <20261210090523.241907-1-wangyibo@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261207010704.283431-1-wangyibo@kylinos.cn>
 References: <20261207010704.283431-1-wangyibo@kylinos.cn>
