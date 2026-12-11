@@ -1,64 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956645;
-	b=TQePjW4Y0Nf8QZUVweHdRkXFsiS4IaNItEg4e84KlusIvvgfPtpQ1SYczSJ8+FZUfPPd
-	 DTUtvZ+3WsGIFKwstbuXc/usPG+9+ueaT7DVcc0YigPCasmVaW06xH4/tb6JEG09jqD60
-	 EiIZ1sGRvU7qYSVhBfN/qrjO5HJ8uZSM8NKwnExBI60ilVVg0tgqlNYLCdxIG0s3/IlLb
-	 z6II3GJaKXecQEjC+vn8VxP12fnpCsQwDkJRU8mfLSAzQ7Mi5aQoYq0MijkrjZ179ShYE
-	 b1gjjNCFT1MIpLAjQGn1m67Bld1eoiG1rNE0ABBQaxdlfKuitFpqqJHPl+f1Ubc3TbQ==
+	t=1796967477;
+	b=IcgqrTV0y5OqaNYHH1mv70HVpBPmGRSgHzJCkQjIFre9qiMSk6mmyZ2tkXcJxeoTNiH6
+	 oOlnhkD66B6lm3eFl80WxrYtiTAgY8QPoulZOoky5jw4TIAgSPlgkWZcRLjZO5PWQJBXR
+	 TxJ71JFgDIU91l/mXBbDrolS0gwll+e4ZucxlsluzVuSIp4WvO2HewBL7NGJnNxCiVn2f
+	 zZA59cp/86XUI6/RKAQEgvVWhczb+qiD0SuTi+Qqoxo7EWCX7IytqGB0lgin56GYFzQ2P
+	 YotEOMzWtzSrH4A6kJoC/x8QSyPGzcLTybnDRxOd6G1hTTmi7JFtviTNuQKMh7Nokaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956645;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=U6U9ynnzQktHdJOxjzKaS9E/OdTJb0lw1cvtS3/erwA=;
-	b=cV3ZZxHlYxSuoZn2Jxj4QXlu270p8MHkdSYliCdLLrkA16QCxGwKqSI03Hw+k54i00lt
-	 7Em1WFjdM/qS+BAhgJHXj0/V5pHf4Tkkh6/dBGkmsmEmqFRhhhC4LuJiu2WJFFbweP3if
-	 J0JcphjZ5EgEOxFZaLFA7oXdH0jAbH3w9sXDyvziKyD8VIBKiyOxoUABkaDpbLO3HfD5k
-	 HwrKHHiyN+uJNjQzDbbvyQuBlAFJ3vC+XgPz1CN5F9aGq5MIj/7FAfw8XHFPRzSeKvRqA
-	 vQKdIpFnZv0+28a/71o88pe0aRq1Z0VClvaJ5LiWI0t0OfyFsR15y52wQfTDil9OPuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796967477;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=xkiHOlXz+BbEJZLTCyDuB9vilQX4TTiCKDsoqAsW1r0=;
+	b=IjUCfzSmqfdxY6RjsZl/epnJOM3KbUNNUmLTg8xjVr0lS8Zn53J9xSLDnEgulKfWqr3u
+	 Mmm1VNRDiAwhJ9P3N6592XQQCUhO+3OrB3c8UpyFXm2xisSGFp58Vxl/mZyfjpn8hr25O
+	 JZ/99ULKgg6Z+u94B/dStLIMvne+TWkPfqupLeaplX2PM4Hvj8UOKjNp57Z51IaXGiFyQ
+	 +oqzcoUU4JCgQGib9ajw+qSood8igRJMoUDEIloYeO3f5gT4tabbs4Die/+YuYympYpC+
+	 Tvixk1DQunCUbctB1enBLiwDyAAdZ3k0HWyL9A8XBa+ANaG0MUuU5RTsW6t0EFc92Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIipZk9a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LGD+yNW8;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C53606A31A;
-	Fri, 11 Dec 2026 02:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FEB606A327
+	for <linux-scsi@vger.kernel.org>; Fri, 11 Dec 2026 05:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66FEB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIipZk9a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269001F00A04;
-	Fri, 11 Dec 2026 02:37:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796956645;
-	bh=U6U9ynnzQktHdJOxjzKaS9E/OdTJb0lw1cvtS3/erwA=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=HIipZk9avP4lu1JFUK2GAdXHU5tprDQg7fmdSly2ZoQyHIrY7YkysfKPLKSqkJQC7
-	 nj8s6c5VXKe4zofAt2ohosHCgsxqD4JFaIhXDN5bV9mmLcnOSCKjPionrk/3LMZ6nu
-	 aXTmQdS7RtsyEfNoZhUqkx8gqw4TTtyJdgjYQMHCYJiGTC1b4/ndeYBZQcrcQn9Gf3
-	 eQelKKUKSeh+X0F5hI5j70Zx5MOufM3F20RpdPvpIEEMtXLhDImmxRMKEyqLY5oq62
-	 67kcP+N8qZGdkbPdZS/hF8SRE9VQ5Myz68XpchH4WvQfnsXhj7IPh6kxdRGhibZUm+
-	 nRNyRpM4TDx3A==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CBF8380331C;
-	Fri, 11 Dec 2026 02:37:25 +0000 (UTC)
-Subject: Re: [GIT PULL] SCSI fixes for 7.4-rc6+
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
-References: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git/ tags/scsi-fixes
-X-PR-Tracked-Commit-Id: aa4c3f7f1c683cbe2da332774e439376d651faa0
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 4f92b4eb53d9cd3f0ecc51983758621efbae9307
-Message-Id: <179695664378.4018488.912415932465980810.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 02:37:23 +0000
-To: James Bottomley <James.Bottomley@HansenPartnership.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Linus Torvalds <torvalds@linux-foundation.org>, linux-scsi <linux-scsi@vger.kernel.org>, linux-kernel <linux-kernel@vger.kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LGD+yNW8
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71ade585746so894447eaf.0
+        for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 21:37:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796967476; x=1797572276; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xkiHOlXz+BbEJZLTCyDuB9vilQX4TTiCKDsoqAsW1r0=;
+        b=LGD+yNW8oDFKdG9Z6rbGj6bBR8XnFNUgNgLgeGpqyB2O0CjW7xjh36Woz+qR6prssV
+         UiZQnNX/DnkoWNaCCdsy/uyUZ0JaUl4KQlJXj3CBDE34FRUHwrN+lYMnDtNouiVuspS9
+         Iqm8hzWzWQNik8el9fhFNq9EAbPNx1xA7pkKTEznt0wLAo2CjlFBiKOxMt4cc9WoitCW
+         fsQvbkmm0Us0NQUJ6eQwHHwoYc8i1LbD+rNkykN+5p21ks+NtcSepmAbaKvSmbkMMeep
+         OR4XNQ5YppwMYZsLfL8leBvD5NNMPFXk63SLMHJja7L1DZ7fTOCDCw18LHWtWcCI7Ykl
+         20Kw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796967476; x=1797572276;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xkiHOlXz+BbEJZLTCyDuB9vilQX4TTiCKDsoqAsW1r0=;
+        b=Jr62t2RpXMs5BQtEjRSgxaz+DfZgjJOKgv1YseiZ+v72w/+Upn6Q9EgoY1tnGhSdCP
+         8oNZonASsO+AgkZ7POHa+iI2iKB+pnEsEasCc45jS1mFLcbbyfQ0NaP4qONYZoiwgXSt
+         AErb9JKn00ouV9+MvusP2/T0WyXy4BRMWhK/x+wNX2gwInrJDIIAAYEXx4iFtKgdL2+q
+         6p8+cbRCii6OyLj+lQVBihKDZRl6zg8R1cwV8XElWHjQvoXZVvDBm7EPQn1ogxnShC/J
+         EMJTHTf7WlYRk9pFmAcYW/RNes81dU1RVeAnikGgJdBvgwqEHn1Es8UgbTbOw6Wxx32E
+         MqGA==
+X-Gm-Message-State: APuU4Z9gmhOLtF8+3XGVfbvFoTuwPhpC1V9AhocHE+JXTkJRAG8JLAA6
+	K9LEeyyqWpUuP+Wo2NttzCwazqbBzGD+Vti4pHXbK2v3ewKdXC/h9k3sXXG47JRZEzEXPlF0lVn
+	yGeaKSbxekQ==
+X-Received: from oaeh6.prod.google.com ([2002:a05:6870:1706:b0:4a6:98a5:8dea])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1896:b0:71b:40c:9d86
+ with SMTP id 006d021491bc7-71c4cf25902mr985279eaf.44.1796967476180; Thu, 10
+ Dec 2026 21:37:56 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:37:30 -0800
+In-Reply-To: <20261211053731.819146-1-irogers@google.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -67,16 +76,73 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+References: <20261211053731.819146-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211053731.819146-2-irogers@google.com>
+Subject: [PATCH v2 1/2] scsi: qla2xxx: Format SFP EEPROM vendor strings with %.*s
+From: Ian Rogers <irogers@google.com>
+To: Nilesh Javali <njavali@marvell.com>, GR-QLogic-Storage-Upstream@marvell.com, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-The pull request you sent on Thu, 10 Dec 2026 16:56:51 -0500:
+In qla2xxx_print_sfp_info(), the verbose logging path passes the 16-byte
+SFF-8472 transceiver EEPROM fields a0->vendor_name and a0->vendor_pn
+directly as the format string argument to snprintf(). Per SFF-8472, these
+ASCII fields are space-padded rather than NUL-terminated, and their bytes
+originate from pluggable SFP optics over I2C; any '%' byte in EEPROM data
+or a corrupted I2C read is interpreted as a printf format specifier with
+no variadic arguments supplied.
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git/ tags/scsi-fixes
+Format a0->vendor_name and a0->vendor_pn directly in ql_dbg() using "%.*s"
+bounded by sizeof(), matching the non-verbose ql_dbg() call immediately
+above in the same function.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/4f92b4eb53d9cd3f0ecc51983758621efbae9307
+Discovered via Clang's -Wformat-security on an x86_64 LLVM=1 allyesconfig
+build; Gemini assisted with triaging the warning, drafting the fix and
+changelog, and writing the QEMU KUnit test harness. Verified with a local
+KUnit harness calling qla2xxx_print_sfp_info() in QEMU (CONFIG_KASAN=y,
+CONFIG_KASAN_STACK=y, CONFIG_FORTIFY_SOURCE=y,
+CONFIG_STACKPROTECTOR_STRONG=y): before this patch, 16-byte non-NUL-
+terminated "ACME%08x%08xTEST" and "PART%08x%08xNUMB" vendor fields
+expanded "%08x%08x" into unpassed register values ("ACME000000000340" /
+"PART000000000340"); after this patch, both print verbatim. Build-tested
+with LLVM=1 W=1 and -Wformat-security; not tested on QLogic Fibre Channel
+hardware.
 
-Thank you!
+Fixes: e4e3a2ce9556 ("scsi: qla2xxx: Add ability to autodetect SFP type")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ drivers/scsi/qla2xxx/qla_init.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/scsi/qla2xxx/qla_init.c b/drivers/scsi/qla2xxx/qla_init.c
+index bd98de1d50a8..c231b6bac95c 100644
+--- a/drivers/scsi/qla2xxx/qla_init.c
++++ b/drivers/scsi/qla2xxx/qla_init.c
+@@ -4130,15 +4130,13 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
+ 	if (!(ql2xextended_error_logging & ql_dbg_verbose))
+ 		return;
+ 
+-	memset(str, 0, STR_LEN);
+-	snprintf(str, SFF_VEN_NAME_LEN+1, a0->vendor_name);
+ 	ql_dbg(ql_dbg_init, vha, 0x015a,
+-	    "SFP MFG Name: %s\n", str);
++	    "SFP MFG Name: %.*s\n",
++	    (int)sizeof(a0->vendor_name), a0->vendor_name);
+ 
+-	memset(str, 0, STR_LEN);
+-	snprintf(str, SFF_PART_NAME_LEN+1, a0->vendor_pn);
+ 	ql_dbg(ql_dbg_init, vha, 0x015c,
+-	    "SFP Part Name: %s\n", str);
++	    "SFP Part Name: %.*s\n",
++	    (int)sizeof(a0->vendor_pn), a0->vendor_pn);
+ 
+ 	/* media */
+ 	memset(str, 0, STR_LEN);
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.56.1.987.g2ec0ab4260-goog
+
