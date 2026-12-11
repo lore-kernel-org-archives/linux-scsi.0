@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.69
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796982106;
-	b=Tf/68oH09lnsagOvbZIR76zCakZgpEJPh0FezY1cDsMe16fiOUOvdI0m0dnkchKO2Bbe
-	 5hvWYKztPwaFbwwElvfQbnBAsia+kWku65aoAfp2gQm0n5T59Zyq2uhCbLy0Q8mQlh0OV
-	 XkCL9eCssP8odUZO4kUpcR0sf2v5dsAvRDz1WpqP5k1aHqocA5zRIlNc09N0JPxqvwUKe
-	 FYvpjEbjjjjEZFwDat8ZHw6kKnOaPeAdLy9yKZIXoOdKfp5Dv2eJOKFrL+tygFeVOB7/F
-	 GQogPT7MYHFn04kbt6LyMFE/cb4Z7Oq6cn2K2zB7gpxlYkqE2NuTC6G9c82DldmvEvA==
+	t=1796982109;
+	b=x/CUhP09ePcPLwUJmigMi8/KWEdFNMiJLTTtskNftQ8aIw20he570KLDI3EyMuIiBBgI
+	 7d6LmOdVOjStge9i1LvTpcizdp3yEHzPPKzMZxX2rMt17Ty5C76QyFvqCr92mnzXtS4ua
+	 rDjufJU9qLyau7/Y94ejPchjowEIlIzKl2oGv5dYN948Jn/2VXEx+SSbSe9rR/RU8NXBQ
+	 oD55cyj5bSCwVaehQ3Rdoq13tfLvL9qjNM6SFuQVtrgd2Djg3CAaLKfkxLxdhvMGPyo5T
+	 L3yAjI+DGi3fUZKgkhHptN2yrnCHRO2e5s2IA9PAW9+seAarIWkNCJkXpkKE6wlkXCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982109;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -28,59 +28,59 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ApA8pq811NsTV6qyMHdsWvUCB2dDISjHzr1gWZkuBnU=;
-	b=Z5gFvyyHTgl8O63kMKqx4uXPaZtrzt/wAm1qNJmAdL16OoYRE1mrdbHIPuMVL5EWf5K5
-	 B+ZidyDLiZ3K/p+43pzj51fgJ4fPVPRtM8C7XCOkNOPfdBQZ3QrzK3QUHb/TNPsKWU3xq
-	 wPQtZCDHFctGQFpHoeUS1tveQgzASunPBOB4l4IJIBir/ZwKGea15epbPdXPCnrKY0/b8
-	 7sBcSkPTu3OYDygC5vcT8JGWGqKqupNFM2dfMAaxU/pG91F5FZEHYcOhWvChjlngIsXqx
-	 TKiuF27LD117ePGXQM0s5QeI9nClLWh7yU63apXz0hn+d5Gwq/XCPKxYkTBDuA7BZcw==
+	bh=KTpjzHNcWzZytjir3ccZwOo6tlg7YWH9nz15GXx7v8o=;
+	b=4aYKMkHvsQ68R15wpRgby2pzA5SHjh7QkuzlqJG4V3gmI52zHrFiI1fJ39wz3j4Y1oLo
+	 V+Y/Y2SkysnoK7H8IDQOhPZEPa25R4H22a+NeajEpp/GSTFjkYZ64FjaC0gDL4gIrWsNJ
+	 FLlaLXLw/pE2Ll8MuQ+toHTQsQlWsJq3hH63nPzqD7EKv6HvvVMdEXXzBlsb6Gn/5S5An
+	 cpw6Tk5ddze0Y4eQch3MMzvcS8Xz8D8DEQM9aO4subBv6Bip8405m3O+hf7pTJVN/YkBP
+	 2CO/x49ReRZuM3fqXuXlqMjdURqtwg8eHUJaYiD0SA7ZwokPzsyod73ggMS5BjcecEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AatU4REd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.69
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012069.outbound.protection.outlook.com [52.101.66.69])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rQ2dzjyz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.52
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013052.outbound.protection.outlook.com [40.107.159.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2976960A2608;
-	Fri, 11 Dec 2026 09:41:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2976960A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1667C60A260F;
+	Fri, 11 Dec 2026 09:41:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1667C60A260F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AatU4REd
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rQ2dzjyz
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fDsS3H1xxpepEYfS0p8TFDP/EHPbmMaLAuai5SmAtUO6+OFyk52DQqO4ApeH1c16UJuFJdQCXuaABBdOytKYN/iLHkbHwL+xbqRmQvbfY+aNMTY3OPPp8VjSBe8YokvP2OEbjKDQyU0Mze9tJfZ+1ZK6dXctw/gWRa0WMxwSKU3ibbT4g4cOusg3kWG0+iLP66/aP0r2Cz7fIusSZBdNM/RofWcbmUZ0gYbC/ZdCOj0064ZSXdJ9vysFfjVCEmQZY86318sBd2i2A7c8tXJraWDPtGpeBGsNRSHoCEJPE5IptHBCKC0gJyE6ti1hIqJ9EItmNW+Ahmy/cJIWvSNoOg==
+ b=y/XDs44xLIkiYakwbtkVHYvqXv50dswY8RtAp+B0s+7lSfTow4iwXckHIJJHA9+ygKBmM1GvddSTcivHbbgdGzqFt1rNt+p8F5a1UO2bMqNqQdEm6WzUubTqaj+SwfSMmWVXhQkUwdjkAq7tvsbXV4FkroEN8WzRVcTIgSvaH8igdWN9HPFlbgkusRx+/jA4Wi1HNKTTlhgDSxmunoQ7Uslq7iWOTPWicSOcUNAkK8v7fFw8tDzMaityQOhiNMhzLhJbo0esc67yhChx9OWff7YvmOXgLFQExh4aQyPb12ig0fCz65MwODGpz9vQQY9G1raBGYf8C+Blo8tjWp6yCw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ApA8pq811NsTV6qyMHdsWvUCB2dDISjHzr1gWZkuBnU=;
- b=kO2WsmxZ65OpGAOqfC1fEuK6cguX+23bZ2eQ4B9ujADrtZcdvayaZksHBH5DsFJYkdIdUZiE/SAPhvLO7vCcMqxEQy9//oECUmRxZL2Xjei0i33NKIAcQE1kk5ThcqVhsLDo6jkrWHihPp1cKwEZGg70l+036lyy24hlsWv6KEK8s5rutvdpsbgPDBvLiFZWo54ryQleEw82hPQz/nPflUv8vMKXvyB3jrnTiG/zU3lXWcbzE2Ahc8PSajfNZupSgoQi6x8FJdknRYvfGKq6EL0z7Ov1Es4o3zBZfxV1dFmCezEsBkPxZcVguUTVLWCw23H2CyBP5TomxzwYLuH6Iw==
+ bh=KTpjzHNcWzZytjir3ccZwOo6tlg7YWH9nz15GXx7v8o=;
+ b=G169tHTs8CX2hn/Y0yjb4W6zPiWzkHFxLD/aZ/bngb2vekYWkrXhTetStJp9+nwhILXeua/Doqv/WMLXfQ2SelqpjKtcF3J1AwQf1hQEkW/dDz1pGaqqOoF6Ti8n4xyH8S2Uq/8FQH2lclS1dZfxHIviWk4LtHkdiqagCwxyTBG84GSbBBuBiPe6KWodi4CgawU2KUOIGvsBpnqypDsvUSC2e8SDV/UaoBp8xr/x5iRpFy5IryQef4KgE3dYd2NoapWpmfwDPaXQimRkbtFdzL26q0xNtGiV+08Qoq03RvXf4eJhHT2dzF9guI+4vL54/U2cu/QPuKwToJzZoFrGJw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ApA8pq811NsTV6qyMHdsWvUCB2dDISjHzr1gWZkuBnU=;
- b=AatU4REdhqNi80Km21PTtvCOphswcOD9wCIgVbA4Qh8xH9Tax69auxww124XYk0UMOZdy7jV4TiL21HRWH6FmaHcvWMg5hyYZbWDhjKz9lM/WaBDS00jj5+BPKKQ8WhYnv9Io1f6dFaa3O69G+bIWdI4WA22SG2Q/C9Vp8gBl0HY/7tUP7Pn6VHJCiXhFsHMZOLX7HLKoFJ8yJGcUCKfgRW2K49oXOdgopR4ux0wHWjIjwxl0yugUnSWNssDYhb23iFywR4G5tC6MEKFFry/bcl9rkSjJq7wqBC50JgZGM94roeaSzOvcLPB8BCPwTzqztY1BOtywbbIvIxJfG4Hrw==
+ bh=KTpjzHNcWzZytjir3ccZwOo6tlg7YWH9nz15GXx7v8o=;
+ b=rQ2dzjyzSCwrJ49mQ7eS8D00Q7/lvXB9UMsdAnJgstAWiETkLpwTfhc9GAUFfcYro8XQxoH3MaRxGC/PUqaYK0Dxti4UWfKQ5PcN9CmHtYj9ebTA9qOLoqIe/IugBou7cHOwnFtAU1orkrW0K4sCOBcJZfHy3wjHOFkDVZqV0O6FvZN70VX4dvjiEyI6kiVVf5+wGh6RQj0Mv4obi52Kg/ZPrmuw9zX5p+Vczgb6atlvTvWvN7smJ3Hv0f7RGisgm1wDBm5uZP8CFSC+ZjXxJd3BH5PwXCGxkCn1129WTJ27PFfyJbZj8tLq04ZZY1Qco4AhsScXBKTDqoK+3GNeYg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MIYPR04MB12551.eurprd04.prod.outlook.com (2603:10a6:290:78::24)
- by AM9PR04MB8065.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 09:41:38 +0000
+ by DU4PR04MB10316.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 09:41:36 +0000
 Received: from MIYPR04MB12551.eurprd04.prod.outlook.com
  ([fe80::d6bc:8ad8:510:5fd7]) by MIYPR04MB12551.eurprd04.prod.outlook.com
  ([fe80::d6bc:8ad8:510:5fd7%6]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 09:41:38 +0000
+ 09:41:36 +0000
 From: Larisa Grigore <larisa.grigore@oss.nxp.com>
-Date: Fri, 11 Dec 2026 10:41:16 +0100
-Subject: [PATCH v13 06/15] ufs: dwc: Move Versal2 M-PHY CREG access helpers
- into ufshcd-dwc
+Date: Fri, 11 Dec 2026 10:41:15 +0100
+Subject: [PATCH v13 05/15] ufs: core: Add common Hibern8 TX FSM polling
+ helper
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-b4-ufs-s32n7-v13-6-9c196a0a00a8@oss.nxp.com>
+Message-Id: <20261211-b4-ufs-s32n7-v13-5-9c196a0a00a8@oss.nxp.com>
 References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
 In-Reply-To: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -111,18 +111,17 @@ Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
  imx@lists.linux.dev, devicetree@vger.kernel.org, 
- Larisa Grigore <larisa.grigore@oss.nxp.com>, eballetb@redhat.com, 
- Frank Li <Frank.Li@nxp.com>
+ Larisa Grigore <larisa.grigore@oss.nxp.com>, eballetb@redhat.com
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796982081; l=10425;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796982081; l=9462;
  i=larisa.grigore@oss.nxp.com; s=20261114; h=from:subject:message-id;
- bh=9RAKmLFhADjt+6uzQJ+UzFSzjkAffJGQInKNZDFX7po=;
- b=XKwKFkveBenQ8WFIYNpyUQctFr97cCtPEQWRlVACtvTxLh6rK+hv+B59LmHX0NmowY7bbWY4C
- 4dodvz3WVqeDi+YjPRWEmcdy5sxf4yvXsNtoKhvoB4g1tM3Pjb91WOK
+ bh=b+XIcgR5xVxfqMYAv0gggchuUtRSvrbDpZ9A9vMqSLg=;
+ b=0iIHFQPjNfsPUYZSIT9RRMqou6KNPENOgnQ2jwOI4HaX+N4nhXL5o0LjF8joLJSQNlkl1A+ML
+ 1FJSJmJlSFABcyhjUSrAMCGGKCrZiTDxJNLFk8nxhfXNKPev7hJmHiz
 X-Developer-Key: i=larisa.grigore@oss.nxp.com; a=ed25519;
  pk=Jpt52sb6ETKTtvWjUzhz5Sv5FjB9AEg9QKCcbpWFx3w=
-X-ClientProxiedBy: AS4P189CA0041.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:5dd::15) To MIYPR04MB12551.eurprd04.prod.outlook.com
+X-ClientProxiedBy: AS4P189CA0036.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dd::7) To MIYPR04MB12551.eurprd04.prod.outlook.com
  (2603:10a6:290:78::24)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -134,368 +133,361 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: MIYPR04MB12551:EE_|AM9PR04MB8065:EE_
+X-MS-TrafficTypeDiagnostic: MIYPR04MB12551:EE_|DU4PR04MB10316:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: d6988ba3-386b-48ff-8098-45473b0b4d4c
-request-id: 0cc9ed8a-28ad-480d-5513-08df576af3e0
-X-MS-Office365-Filtering-Correlation-Id: 0cc9ed8a-28ad-480d-5513-08df576af3e0
+client-request-id: 50ba7c6d-9f64-41d4-bbb3-5cb1ed8ad1da
+request-id: 0bb799fe-08e5-42aa-ac89-08df576af2e3
+X-MS-Office365-Filtering-Correlation-Id: 0bb799fe-08e5-42aa-ac89-08df576af2e3
 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|1800799024|23010399003|7416014|366016|376014|11063799006|56012099006|6133799003|3023799007|921020|22082099003|18002099003|10067099003|261026140227099003|261026121527099003|261102123227099003|261102130727099003|261021123027099003|261022105027099003|261009223027099003|261021121427099003|261022075727099003|261028144727099003;
+	BCL:0;ARA:13230040|1800799024|19092799006|376014|7416014|23010399003|366016|56012099006|11063799006|18002099003|6133799003|921020|22082099003|261026140227099003|10067099003|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261022075727099003|261102123227099003|261009223027099003|261022105027099003|261102130727099003;
 X-Microsoft-Antispam-Message-Info:
-	ZqxmNr22C5lq6tth/NSj12cwjKnqQ8LUKAL9xczTDODBuqdgWpUJgRkMkGANBy0VvnR7+3gCwjWqPRPdyA2RlfVbTiUSgpcrkgeOAyMmNREWpdrR7AlyRE2wEVODC/9QpDUotSsHTWLDMRZ86Uqym7jsiea/qfVP71W5LlExSe0P8+yajj4ZFAAd6IIOQMF1NTgJdTSos2FTX1ODcsrG7wDRy22+cUcQz58hY/hdp5iENv2KQupg3riEfMdMc8U0eOF5ZJ9i5zZhnRD8WwkLzFLECPxSYE9hcdbspssepXbvAIK57PJbU//20dpYS6v6nhFmDvJ3NdPdLvGV1xETMhszA5W/AhOheC/Eq7RxghcdfeSEGDhh1gLV3N4zAPPNFYiGnjzlOm+9upVkS8o3wK67lszeGcIYycZ2vz6j541D2npYIlqkFk/pgJJLhfpKPa3Kc+B1ySyAg53sHX+3h5FPBTNr3NaNsdjISKj7FDHg6cV3NgBNZnXW/Z80n2xuWtufIrZf/WusYyQfmLoXouLdfW9eS8O1CR39JfCm5d60KKdnOk/2NH/4IgiOv9Qfl0/tU5OvtrcmMwxwZmpklZPKOHh+26a1Qki8g5boWXggrSEiiBFvsiAWJknV2mbhJtPejyGznyZe0tg8dyf86DgyNn8dfduBn92+2DUlctQ7y9//vpFazu1kPPW7zpKOXZsVCvp8x8XSsEexyz2Pfg==
+	LTvM28NMzn7qQEC9qZs7mOedY6Ex5r0pttxnt8LZCAdFLeODqFHyxqTRblm2rcYq+/5edeQVLQhb1c88P4ELJ7wwZP6D4b06KyGkMV4txLFlFQpOygrnUVdLwLKe+ic5YutZGHHPw5MeCez9URnCOmW6V9NQnlbCDVqRKIHqsiDv6Go+nmWpvIjx+zqgCVRezHCO9SU42NG0B35WRXVoUHZq5ZNnQSq28k5NEY1symN1OsOlMGbPWEnPT2OW5SgFP188pPp6a+XKmvRwM9Uip0cxxO4oK5sssI9WJP/btdEoDAMXdtRy/wrR13c6A9FEdaqtsJpE4etSallvkboOg3XSrO2BvLFSpnASqP4S0eyyjkubELTTHRuzGJDkfdhRDiXrPTu8wdyNukmzmc5DgEjZ/MN11TxG968O2qgZqhSlyS8po18r46fKV0rU2UufnWEuARF3576q7wOfTUNLiSSTnXc5RUtw7x1okm6ZND1w19WJ0SR8+Tm9O2P+mdAZgUUZGWxLxRh9jeDbGCG8nvYuFZr8OqzulAaVqOKQpkfMN1+Kc5Yye1JWPDK33CQ6QjQF2PZW6OwFBJltoVuJKGNw/QCQZDzaXdUOD+V40zn9qOpeFFgGLsJufuICkYM2TmfsieBIJcAQSWNiOYe/ea8YhC0ZZDI3J08cAmZeFXDTSBM+NaUZKJeNfCPsnCHL+kSPV/0mFPqukZeT39tfpQ==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(23010399003)(7416014)(366016)(376014)(11063799006)(56012099006)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261102123227099003)(261102130727099003)(261021123027099003)(261022105027099003)(261009223027099003)(261021121427099003)(261022075727099003)(261028144727099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(376014)(7416014)(23010399003)(366016)(56012099006)(11063799006)(18002099003)(6133799003)(921020)(22082099003)(261026140227099003)(10067099003)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022075727099003)(261102123227099003)(261009223027099003)(261022105027099003)(261102130727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QnBCeEhyTWlFZmNCUmJSam1ZUldSbnBMV2hBVkJSYVYzU0RHc0VnNlNOMEVn?=
- =?utf-8?B?RkgrQjkrU1E2UDJ0cmdTNVo1ZndqeWNoRExWdldwdDJGTVNkdmdzWUp0TXhm?=
- =?utf-8?B?STY2VFRaaVFhRHQ3YXBHbi82VU95RU1kVE0wc2k1T1Z3c1d0bHNGY3lMR3Rp?=
- =?utf-8?B?K09qVkxMQUx5T3dmZEsrMytoOUQzUERSdGxGcm04ZUlKL2xTcE5OUENUditJ?=
- =?utf-8?B?cXd2RnBIRFpFaCs3aW82dERKcXg1V2w2a215UDJsU09hcDNtdUk1ak1DQlpn?=
- =?utf-8?B?WFc3c1BsK1pYNXc0SlphNHdrMnNsSkFJQzJOQis5elNFM0JpRHRDQkV1RjAw?=
- =?utf-8?B?ZjlLZ1RxVmlPeCtMcHFmL0dSYkRwQ1N0eXh5R2RGVHZTcEU4a1pWTElnRmRJ?=
- =?utf-8?B?MS9saWJQNy9RUHNoa2paeU5Db1JnRGZQdUhFV05DYmxvQzVuQmsvRHdKM1cx?=
- =?utf-8?B?bm1RUU5tbXhxUmtrNXhFaUFpTHlPZmZIREk4a3FkNC8wQ2xQV0lOTHBpak1O?=
- =?utf-8?B?WVh0b3lwREdjSnVKakhUVEYrVDA2R0FaODRVMnplbnRsZWxKSGxzblppS05J?=
- =?utf-8?B?aHZMQmdKR2lGSXM4MzdUVmhsQmRRR2FUQ2JnRXJwa0JNRVN6WWF2aXFOYXBx?=
- =?utf-8?B?Z2dpNjNUUWlvOGEzVS9tZVk1MGVYaW4wZElRMFFuYzhoUmlnb3VWOUduN2ha?=
- =?utf-8?B?Z082Yno0cjJZdkdVUHBzeU9jOFRRWVRVSnFXQkRPOFcwQitNSVZOYS91RWRE?=
- =?utf-8?B?TVFUT25paGZScmZFZWFvOGVzNS93UWhvUU1CRkNYYzlDR3VMaFNaeER5R2M5?=
- =?utf-8?B?NkxiR2drNm5YTHUzTEQxWEhwSEtUaUMvSmZmRXdEem5YMmxocDZCbEVPYWhm?=
- =?utf-8?B?RUErSDg0QmxHYVA3eWpRalhaSGx4b1YyNXRsUTN5OHEwUTdYL2srTGhXcUY5?=
- =?utf-8?B?emNuOVlrdlMyYjRwcTlaVlEyZFEzbzFqUjVTcWRpeTdYakwrV215ZFBvSU5N?=
- =?utf-8?B?V2pwanBTTHJPNkkvRkFWTUFsc2hkcm9xNXVBczhXeHMvdFpOSkVtQXFLVFAz?=
- =?utf-8?B?L3ZvTk9aa0lJQWdoRXZ6U0I4b093anNOR0t6bWhBRzkzeHQyY1hDVHlkRU5s?=
- =?utf-8?B?V2ZBSTA4ci9YZWM0Mi9VOTJTR1JCVEJWMUIxV2dCZnNldERya1Q5NjhkdkFl?=
- =?utf-8?B?Vis3Qm90aUpIZ2E1MmVFUUZNTGpIQUN2SUp3TEZCdnF4N3hyTTU0bUlBUnZV?=
- =?utf-8?B?ajU1NmdtdmFKYng2MDF2OEJZRkEzQWhrZlBjalllN0VsdjNDcHJzR1R2dk1h?=
- =?utf-8?B?Wmk1RndHeVRCQlFqWEhPb3hiYk1OZjczMUZkK0oxK0V1N1p2SlgxLzgyVWdt?=
- =?utf-8?B?M2taUG05R0FLck8xSUh5ZllESnpQSFgzWlhFSlpzTTFVbU4wN3FwbXV3VDB4?=
- =?utf-8?B?RGUvRjloNXpYd3RuVm9rRGlRajYzbENtSGUwdVhBck5sWmFIMkhkM1JtbzAv?=
- =?utf-8?B?QzN1amU1WTR2QURreVdRK0p3elA0d0g2TUd4WjB4b3JEOWZiYWtwTWR0elhs?=
- =?utf-8?B?QVFQeitFZHoxSmJuM1g0Q3Z0OEx0ZlVLVUlrRVFQNTBjOGdhL2JzV1ZMZTJw?=
- =?utf-8?B?MDd1WDR2UExxb1VvNzdUZko1UWhRdWtIQ3k4WFIrZk1aK0t5cFRYK3JQc3Mr?=
- =?utf-8?B?NWZ4WGtHTEN4eWcvL0RwU01IRWtRQmh2Qlc2STlDbGFXVzR1Y09kL1hIOEdV?=
- =?utf-8?B?SVhMOU1jQTVXUVpKcjZuakdJWm41MWFmTldNYzZKeE1DeVdzRW90Y3NTRFJV?=
- =?utf-8?B?UFZrTG04VllLNTRiTFpkSVR5MW5YRHBiUE13Q3lsWkl6VzZVMlhsdWVGSDNU?=
- =?utf-8?B?aC8xUjFMUmltNVl3LzlFRmtPREpVa0h6S0EzMjFjZjgyT2xyTlc1TXRVM2M5?=
- =?utf-8?B?NVM0bExpT3ovR3FWR1RRYkFpQ2F6bDV4QWc2dXNMb21YaVdsQytMMUNKbm0v?=
- =?utf-8?B?eTBKWE5lSTRvUy9pY0lZTDBYQlg4R3VNdlZ0TkpWSFF4d3cyeWpsY0ZadWQ2?=
- =?utf-8?B?eWtBUVhwMG0wMGtpcFhUdUNwNm5DMTBMTjVHTnc1WUxYRkg5K3ZqR0ZFN1By?=
- =?utf-8?B?RFRlWXlKMDFFeS9vb0I3L215dzJsclRJNHdmalQwYlZBc0oyQzFrSFFNNWxh?=
- =?utf-8?B?L3crbzRkNGkyOEtSdFVxMDdQRlpTSUxMY0p2QnNGSldtdGJMWThyYkRDQ1dr?=
- =?utf-8?B?aXhkeVRJOUVzanlGcDQzQ3BvVmoxT2VVejg5ZlgrdUxOYWYrUTRIQ1dlaXFX?=
- =?utf-8?B?Zyt3SVFHYUJHamlFbGdoQVlVZ1ZRTEdIeCtKYUlqYTJ3czRFMjdUTmVkclN0?=
- =?utf-8?Q?VWGLqM99ueq0ZsPY=3D?=
+	=?utf-8?B?TWFYWWxxZnh6TFFGSWRyVXJCendsMlpkK241UkgzUm84d1N4aklDbUpoenBC?=
+ =?utf-8?B?Vndub0U3b0dWdU9XMHVFaTB5RWVMbnVERlNZSjI4czBmY05UbFBKMlFkV0xi?=
+ =?utf-8?B?NHc0STltR0lycmFTSFdhbWp2L0hEZW9qOFQ1QXZ0RndiY2RsWnVGaTZjTmps?=
+ =?utf-8?B?dk1JRUpNZmh2UHkwYlB6and5MHgwVkdOeG56NVNyZHNnUTRxV3JLbXlsbUJP?=
+ =?utf-8?B?aEdGU09TNmRmaXMvWE5yNW4yVUtBZlpMNEw3V1VIM1ZPNUYrQ1V2K0JVRHJS?=
+ =?utf-8?B?NVl4ODBSS2tuSERqaHRqYnpya3A5V1FRcTVFZGJMRUdCVU93a2JOcThvNGJa?=
+ =?utf-8?B?cGZnL2tNYkF1UzFXem5aSFpucU0xNDQ3U1ltOG5QYmFjT2xwVGRDeTlBSlI5?=
+ =?utf-8?B?VDVUaFJEQUE1ei9hcGEyNVNVWDhkdHE2anp0bHlhbEpuSlJoWW4rL3M4QXdB?=
+ =?utf-8?B?a1AybnNCc1M4bWJxUmREbTFaa1pOdllyWjRua01QeGZSaFVsd2JscXY3ZDU1?=
+ =?utf-8?B?OWxZL053VmhMVjJ5M2R3VHdFRDh6SURvWVE2c3dtRnlITnRKRmp3bHlud1Bn?=
+ =?utf-8?B?cUZzRnhiMGR2VWVORkFEWWk5K3p0amJVbnIrNmVwRktaa09ZdS9qaGRLWUNG?=
+ =?utf-8?B?b09hRHg0aFVReVJIVys3UWlDazM4bVcxR0ErZkxRSGgrdFFoN0J4Qm50ZHM5?=
+ =?utf-8?B?dTlQb1RKOVJZSnJ1UEs5SGJkdzVaNzFJMkorQVZheFAwOFpYZlBvN1NEVm9F?=
+ =?utf-8?B?Z2hlUjZoOEtteFlQN2FqYm5OdHRBNkZka09nNGxJRWhHYU9KTjFETzJEQjho?=
+ =?utf-8?B?amhqVkhlYytMR1oxSjhXbWVjQU92a3BRTFpmZThBU2lvMVpzd2VZdEpQTU1a?=
+ =?utf-8?B?a3hLNmlKeXFhK05TbjFwa2tKT3Q0Y2UrdmhaRXROeHF0K3AzaWhLMTZ2T0w3?=
+ =?utf-8?B?U3hwS2ZheEZoS01vaW9uTGJEaEE0b2Fyc3hjZ0RCVDBZdnVaWThuVWhHaFhj?=
+ =?utf-8?B?UjZBeXNSeGJwT1R3MkVCL2w1OW0yUm53aW9DSjZoOEhxenQ1NXA2K0dnOElx?=
+ =?utf-8?B?bHhiZUZoQXlyanRXNW5rVjFpODFsNDlNaE5qbzVYZHZiTnl0RUpselFxbTJE?=
+ =?utf-8?B?Qk85UDFOVFVlV1RHRG9FV3g2ZGZsOTFUTDI0aUJuMkRsckhCS2dFeTY0TDR2?=
+ =?utf-8?B?MW5TaTRaQkRNU28xamZkS2VMQ1NlVGJ6VGVxb3BsbXY3YmpQTE5UeWZJVjlP?=
+ =?utf-8?B?K1UyUnVMdWJrZSs3a2pUS1ZObjJKK0p5ZVNNV05EUlVNSEdqVjV0SmVxOE5T?=
+ =?utf-8?B?ZlY5S01hL2MweGl6cFRaVmxDWWtIekNFT0trcUhpdjBKUS9mNFd5VCt5SHdu?=
+ =?utf-8?B?SEYxMm9CeTFvMGJ1SWhTMTFETFdGV1p5S0FJcVZTa0Exd3QwSWs4S3pkaG8z?=
+ =?utf-8?B?Z1dHeHFvVHJwTG0vNzZWdDZKMGVMWTdTaWlzWHJpT0t2elp2TDhSY3dva25w?=
+ =?utf-8?B?ZE1UUk5SQWVGQTNzSHl5emttdTcrNU05TXRYSUViUXdBNGdjN1hvWkJURW9E?=
+ =?utf-8?B?Rk5DeVV4bWJxWXB4V2xJMGNyeHpsNlJyanpicms0SjR5dFRzTkJmNGNDamtr?=
+ =?utf-8?B?VXNDYzIzeEwxaHBucGlTWW13S3pFejY1Q0ZUVmpCTnZ0ZVlBVUg0aWU1bUZD?=
+ =?utf-8?B?ZkEzY2dXSVlaZ1M1OTBCMG1xQ0hsSEVRd0JOa0FSVFVQcVoyakZvQ2xNLzA3?=
+ =?utf-8?B?UGI5OVJhWFFIQWI3Rk1GN0hUZ1pBQU1IbnpLbnZEZnV2R0NWdnpmMG1GL25J?=
+ =?utf-8?B?bmw2UUdkTGFWM3lGdWZEaVJKSG1oRUpvTnVmVFNNRFI4ZjFNR3FGc2ZsZXpF?=
+ =?utf-8?B?R2VncEdDa0NaendjNm95V2pSeUt2bndvT2Z5Q21iaHhzNHBkd0wvaTBScVJC?=
+ =?utf-8?B?b2ZDZjcrQ2ZZdm5EUC94NUtvZEhqMWZaNWVqQm1ZRE9tZHZPaHBqYmVNbHE1?=
+ =?utf-8?B?bVVlZnRGblFQSTQ2b1g1S2ttR1N4SVZCQWdCbmVBSUpRRW9SczdwaDd6bjhT?=
+ =?utf-8?B?WFR0bnQ1NjRBazRrdmtrckRNc0pBWUlqSlg1Y1oxMFIyMmVmdzl0TXc2QlJn?=
+ =?utf-8?B?emQ1THdXMElMR0F2SHYyQ1RYSXJGVlE5ZVFpZ3dzK3Y5UW0wK0VvTjY0YWhT?=
+ =?utf-8?B?TVJBNk40WDlMY012d0xFTmZlR3p6SG40dEk4RmljOGNnaGxJdmUrcGlNY3N5?=
+ =?utf-8?B?OWlpSlFRc0I4aFY0UnJaU2NnRG8wcEtzSkhEcW5DbFZtWG4wNU11dWtubnFt?=
+ =?utf-8?B?emxZeStua1VDZEo0OVVLU25LdlJJcS9TQkZNT1pJNUpqcSsvSEFLSzZycGJr?=
+ =?utf-8?Q?11QcpE97LWyOWVZw=3D?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0cc9ed8a-28ad-480d-5513-08df576af3e0
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0bb799fe-08e5-42aa-ac89-08df576af2e3
 X-MS-Exchange-CrossTenant-AuthSource: MIYPR04MB12551.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:41:38.0197
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:41:36.3634
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7ENWD1fRWp9dFlakPAWRmL78ieJJb8K3pedjiUB+19wFfoDMGetME7gRBIrtWu30PPYLPSGGBObcawBDWDpWBQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8065
+X-MS-Exchange-CrossTenant-UserPrincipalName: wVzUq0H3qOPZz/DrY6p8gTTGyENKTYs0fo16KbdN/rzMNFtD+Gj+t4p1KIjur1Z3sdrtMf5U6/+1UOnWO4xvhg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10316
 
-The AMD Versal Gen 2 UFS platform driver carries local helpers to access
-M-PHY control registers through the UniPro CREG interface.
+Factor out the common logic used to poll TX_FSM_STATE until the TX lanes
+enter Hibern8 into ufshcd_dme_check_tx_hibern8().
 
-Move these helpers into the common Synopsys DWC layer as
-ufshcd_dwc_phy_reg_read() and ufshcd_dwc_phy_reg_write(). This avoids code
-duplication in DWC-based glue drivers and provides a single implementation
-for future reuse.
+The HiSilicon and Qualcomm drivers currently implement similar checks
+using the M-PHY TX_FSM_STATE attribute after PHY bring-up. Move this logic
+to a common helper in ufshcd so it can be shared across host controller
+drivers.
 
-Drop the static storage class from phy_write_attrs[] and phy_read_attrs[].
-In the Versal2 driver these were static arrays whose mib_val fields were
-modified on every call, so two concurrent callers (e.g. two host
-instances) could overwrite each other's address/value. Building the
-arrays on the stack with the values filled in at initialization removes
-this shared mutable state.
+Switch the HiSilicon and Qualcomm drivers to use the new helper and drop
+their local implementations. While at it, normalize the "TX lane failed to
+reach Hibern8" error path to return -ETIMEDOUT instead of the raw
+TX_FSM_STATE value (qcom) or -1 (hisi), so all callers get a proper errno.
+A failed TX_FSM_STATE read that completes with a positive UIC result code
+is reported as -EIO. This is an intentional, harmless change of the
+returned error value; the pass/fail behaviour at the call sites is
+unchanged.
 
-Update the AMD Versal2 glue driver to use the new ufshcd-dwc helpers.
+This also prepares for reusing the same M-PHY specific Hibern8 check in
+a subsequent commit.
 
 Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/ufs/host/ufs-amd-versal2.c | 85 ++++++++------------------------------
- drivers/ufs/host/ufshcd-dwc.c      | 69 +++++++++++++++++++++++++++++++
- drivers/ufs/host/ufshcd-dwc.h      |  2 +
- 3 files changed, 88 insertions(+), 68 deletions(-)
+ drivers/ufs/core/ufshcd.c   | 109 ++++++++++++++++++++++++++++++++++++++++++++
+ drivers/ufs/host/ufs-hisi.c |  48 +------------------
+ drivers/ufs/host/ufs-qcom.c |  42 +----------------
+ include/ufs/ufshcd.h        |   2 +
+ 4 files changed, 113 insertions(+), 88 deletions(-)
 
-diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
-index 45403c2a9b05..4d6e08ac6ced 100644
---- a/drivers/ufs/host/ufs-amd-versal2.c
-+++ b/drivers/ufs/host/ufs-amd-versal2.c
-@@ -43,57 +43,6 @@ struct ufs_versal2_host {
- 	u8 ctlecompval1;
- };
- 
--static int ufs_versal2_phy_reg_write(struct ufs_hba *hba, u32 addr, u32 val)
--{
--	static struct ufshcd_dme_attr_val phy_write_attrs[] = {
--		{ UIC_ARG_MIB(CBCREGADDRLSB), 0, DME_LOCAL },
--		{ UIC_ARG_MIB(CBCREGADDRMSB), 0, DME_LOCAL },
--		{ UIC_ARG_MIB(CBCREGWRLSB), 0, DME_LOCAL },
--		{ UIC_ARG_MIB(CBCREGWRMSB), 0, DME_LOCAL },
--		{ UIC_ARG_MIB(CBCREGRDWRSEL), 1, DME_LOCAL },
--		{ UIC_ARG_MIB(VS_MPHYCFGUPDT), 1, DME_LOCAL }
--	};
--
--	phy_write_attrs[0].mib_val = (u8)addr;
--	phy_write_attrs[1].mib_val = (u8)(addr >> 8);
--	phy_write_attrs[2].mib_val = (u8)val;
--	phy_write_attrs[3].mib_val = (u8)(val >> 8);
--
--	return ufshcd_dwc_dme_set_attrs(hba, phy_write_attrs, ARRAY_SIZE(phy_write_attrs));
--}
--
--static int ufs_versal2_phy_reg_read(struct ufs_hba *hba, u32 addr, u32 *val)
--{
--	u32 mib_val;
--	int ret;
--	static struct ufshcd_dme_attr_val phy_read_attrs[] = {
--		{ UIC_ARG_MIB(CBCREGADDRLSB), 0, DME_LOCAL },
--		{ UIC_ARG_MIB(CBCREGADDRMSB), 0, DME_LOCAL },
--		{ UIC_ARG_MIB(CBCREGRDWRSEL), 0, DME_LOCAL },
--		{ UIC_ARG_MIB(VS_MPHYCFGUPDT), 1, DME_LOCAL }
--	};
--
--	phy_read_attrs[0].mib_val = (u8)addr;
--	phy_read_attrs[1].mib_val = (u8)(addr >> 8);
--
--	ret = ufshcd_dwc_dme_set_attrs(hba, phy_read_attrs, ARRAY_SIZE(phy_read_attrs));
--	if (ret)
--		return ret;
--
--	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(CBCREGRDLSB), &mib_val);
--	if (ret)
--		return ret;
--
--	*val = mib_val;
--	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(CBCREGRDMSB), &mib_val);
--	if (ret)
--		return ret;
--
--	*val |= (mib_val << 8);
--
--	return 0;
--}
--
- static int ufs_versal2_enable_phy(struct ufs_hba *hba)
- {
- 	u32 offset, reg;
-@@ -162,64 +111,64 @@ static int ufs_versal2_setup_phy(struct ufs_hba *hba)
- 	u32 reg;
- 
- 	/* Bypass RX-AFE offset calibrations (ATT/CTLE) */
--	ret = ufs_versal2_phy_reg_read(hba, FAST_FLAGS(0), &reg);
-+	ret = ufshcd_dwc_phy_reg_read(hba, FAST_FLAGS(0), &reg);
- 	if (ret)
- 		return ret;
- 
- 	reg |= MPHY_FAST_RX_AFE_CAL;
--	ret = ufs_versal2_phy_reg_write(hba, FAST_FLAGS(0), reg);
-+	ret = ufshcd_dwc_phy_reg_write(hba, FAST_FLAGS(0), reg);
- 	if (ret)
- 		return ret;
- 
--	ret = ufs_versal2_phy_reg_read(hba, FAST_FLAGS(1), &reg);
-+	ret = ufshcd_dwc_phy_reg_read(hba, FAST_FLAGS(1), &reg);
- 	if (ret)
- 		return ret;
- 
- 	reg |= MPHY_FAST_RX_AFE_CAL;
--	ret = ufs_versal2_phy_reg_write(hba, FAST_FLAGS(1), reg);
-+	ret = ufshcd_dwc_phy_reg_write(hba, FAST_FLAGS(1), reg);
- 	if (ret)
- 		return ret;
- 
- 	/* Program ATT and CTLE compensation values */
- 	if (host->attcompval0) {
--		ret = ufs_versal2_phy_reg_write(hba, RX_AFE_ATT_IDAC(0), host->attcompval0);
-+		ret = ufshcd_dwc_phy_reg_write(hba, RX_AFE_ATT_IDAC(0), host->attcompval0);
- 		if (ret)
- 			return ret;
- 	}
- 
- 	if (host->attcompval1) {
--		ret = ufs_versal2_phy_reg_write(hba, RX_AFE_ATT_IDAC(1), host->attcompval1);
-+		ret = ufshcd_dwc_phy_reg_write(hba, RX_AFE_ATT_IDAC(1), host->attcompval1);
- 		if (ret)
- 			return ret;
- 	}
- 
- 	if (host->ctlecompval0) {
--		ret = ufs_versal2_phy_reg_write(hba, RX_AFE_CTLE_IDAC(0), host->ctlecompval0);
-+		ret = ufshcd_dwc_phy_reg_write(hba, RX_AFE_CTLE_IDAC(0), host->ctlecompval0);
- 		if (ret)
- 			return ret;
- 	}
- 
- 	if (host->ctlecompval1) {
--		ret = ufs_versal2_phy_reg_write(hba, RX_AFE_CTLE_IDAC(1), host->ctlecompval1);
-+		ret = ufshcd_dwc_phy_reg_write(hba, RX_AFE_CTLE_IDAC(1), host->ctlecompval1);
- 		if (ret)
- 			return ret;
- 	}
- 
--	ret = ufs_versal2_phy_reg_read(hba, FW_CALIB_CCFG(0), &reg);
-+	ret = ufshcd_dwc_phy_reg_read(hba, FW_CALIB_CCFG(0), &reg);
- 	if (ret)
- 		return ret;
- 
- 	reg |= MPHY_FW_CALIB_CFG_VAL;
--	ret = ufs_versal2_phy_reg_write(hba, FW_CALIB_CCFG(0), reg);
-+	ret = ufshcd_dwc_phy_reg_write(hba, FW_CALIB_CCFG(0), reg);
- 	if (ret)
- 		return ret;
- 
--	ret = ufs_versal2_phy_reg_read(hba, FW_CALIB_CCFG(1), &reg);
-+	ret = ufshcd_dwc_phy_reg_read(hba, FW_CALIB_CCFG(1), &reg);
- 	if (ret)
- 		return ret;
- 
- 	reg |= MPHY_FW_CALIB_CFG_VAL;
--	return ufs_versal2_phy_reg_write(hba, FW_CALIB_CCFG(1), reg);
-+	return ufshcd_dwc_phy_reg_write(hba, FW_CALIB_CCFG(1), reg);
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index 73d645cee6f9..b05683405ceb 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -4496,6 +4496,115 @@ int ufshcd_dme_get_attr(struct ufs_hba *hba, u32 attr_sel,
  }
- 
- static int ufs_versal2_phy_init(struct ufs_hba *hba)
-@@ -384,7 +333,7 @@ static int ufs_versal2_phy_ratesel(struct ufs_hba *hba, u32 activelanes, u32 rx_
- 
- 	for (lane = 0; lane < activelanes; lane++) {
- 		time_left = TIMEOUT_MICROSEC;
--		ret = ufs_versal2_phy_reg_read(hba, RX_OVRD_IN_1(lane), &reg);
-+		ret = ufshcd_dwc_phy_reg_read(hba, RX_OVRD_IN_1(lane), &reg);
- 		if (ret)
- 			return ret;
- 
-@@ -394,12 +343,12 @@ static int ufs_versal2_phy_ratesel(struct ufs_hba *hba, u32 activelanes, u32 rx_
- 		else
- 			reg &= ~MPHY_RX_OVRD_VAL;
- 
--		ret = ufs_versal2_phy_reg_write(hba, RX_OVRD_IN_1(lane), reg);
-+		ret = ufshcd_dwc_phy_reg_write(hba, RX_OVRD_IN_1(lane), reg);
- 		if (ret)
- 			return ret;
- 
- 		do {
--			ret = ufs_versal2_phy_reg_read(hba, RX_PCS_OUT(lane), &reg);
-+			ret = ufshcd_dwc_phy_reg_read(hba, RX_PCS_OUT(lane), &reg);
- 			if (ret)
- 				return ret;
- 
-@@ -461,12 +410,12 @@ static int ufs_versal2_pwr_change_notify(struct ufs_hba *hba, enum ufs_notify_ch
- 
- 		/* Remove rx_req override */
- 		for (lane = 0; lane < dev_req_params->lane_tx; lane++) {
--			ret = ufs_versal2_phy_reg_read(hba, RX_OVRD_IN_1(lane), &reg);
-+			ret = ufshcd_dwc_phy_reg_read(hba, RX_OVRD_IN_1(lane), &reg);
- 			if (ret)
- 				return ret;
- 
- 			reg &= ~MPHY_RX_OVRD_EN;
--			ret = ufs_versal2_phy_reg_write(hba, RX_OVRD_IN_1(lane), reg);
-+			ret = ufshcd_dwc_phy_reg_write(hba, RX_OVRD_IN_1(lane), reg);
- 			if (ret)
- 				return ret;
- 		}
-diff --git a/drivers/ufs/host/ufshcd-dwc.c b/drivers/ufs/host/ufshcd-dwc.c
-index 71433b4d04aa..37876e863672 100644
---- a/drivers/ufs/host/ufshcd-dwc.c
-+++ b/drivers/ufs/host/ufshcd-dwc.c
-@@ -144,6 +144,75 @@ int ufshcd_dwc_link_startup_notify(struct ufs_hba *hba,
- }
- EXPORT_SYMBOL(ufshcd_dwc_link_startup_notify);
+ EXPORT_SYMBOL_GPL(ufshcd_dme_get_attr);
  
 +/**
-+ * ufshcd_dwc_phy_reg_write() - Write a DWC M-PHY CREG register
-+ * @hba: private structure pointer
-+ * @addr: M-PHY CREG register address
-+ * @val: value to write
++ * ufshcd_get_tx_fsm_state - Read TX_FSM_STATE of a TX lane
++ * @hba: host controller instance
++ * @lane: TX lane index
++ * @state: returned TX_FSM_STATE value
 + *
-+ * Write a 16-bit M-PHY CREG register through the Synopsys DesignWare
-+ * UniPro indirect register access interface.
-+ *
-+ * Return: 0 on success, non-zero value on failure.
++ * Return: 0 on success, negative errno on failure.
 + */
-+int ufshcd_dwc_phy_reg_write(struct ufs_hba *hba, u32 addr, u32 val)
++static int ufshcd_get_tx_fsm_state(struct ufs_hba *hba, unsigned int lane,
++				   u32 *state)
 +{
-+	const struct ufshcd_dme_attr_val phy_write_attrs[] = {
-+		{ UIC_ARG_MIB(CBCREGADDRLSB), (u8)addr,        DME_LOCAL },
-+		{ UIC_ARG_MIB(CBCREGADDRMSB), (u8)(addr >> 8), DME_LOCAL },
-+		{ UIC_ARG_MIB(CBCREGWRLSB),   (u8)val,         DME_LOCAL },
-+		{ UIC_ARG_MIB(CBCREGWRMSB),   (u8)(val >> 8),  DME_LOCAL },
-+		{ UIC_ARG_MIB(CBCREGRDWRSEL), 1,               DME_LOCAL },
-+		{ UIC_ARG_MIB(VS_MPHYCFGUPDT), 1,              DME_LOCAL }
-+	};
++	int err;
 +
-+	return ufshcd_dwc_dme_set_attrs(hba, phy_write_attrs,
-+					ARRAY_SIZE(phy_write_attrs));
-+}
-+EXPORT_SYMBOL(ufshcd_dwc_phy_reg_write);
-+
-+/**
-+ * ufshcd_dwc_phy_reg_read() - Read a DWC M-PHY CREG register
-+ * @hba: private structure pointer
-+ * @addr: M-PHY CREG register address
-+ * @val: pointer where the read value is stored
-+ *
-+ * Read a 16-bit M-PHY CREG register through the Synopsys DesignWare
-+ * UniPro indirect register access interface.
-+ *
-+ * Return: 0 on success, non-zero value on failure.
-+ */
-+int ufshcd_dwc_phy_reg_read(struct ufs_hba *hba, u32 addr, u32 *val)
-+{
-+	const struct ufshcd_dme_attr_val phy_read_attrs[] = {
-+		{ UIC_ARG_MIB(CBCREGADDRLSB), (u8)addr,        DME_LOCAL },
-+		{ UIC_ARG_MIB(CBCREGADDRMSB), (u8)(addr >> 8), DME_LOCAL },
-+		{ UIC_ARG_MIB(CBCREGRDWRSEL), 0,               DME_LOCAL },
-+		{ UIC_ARG_MIB(VS_MPHYCFGUPDT), 1,              DME_LOCAL }
-+	};
-+	u32 mib_val;
-+	int ret;
-+
-+	ret = ufshcd_dwc_dme_set_attrs(hba, phy_read_attrs,
-+				       ARRAY_SIZE(phy_read_attrs));
-+	if (ret)
-+		return ret;
-+
-+	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(CBCREGRDLSB), &mib_val);
-+	if (ret)
-+		return ret;
-+
-+	*val = mib_val;
-+	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(CBCREGRDMSB), &mib_val);
-+	if (ret)
-+		return ret;
-+
-+	*val |= (mib_val << 8);
++	err = ufshcd_dme_get(hba,
++			     UIC_ARG_MIB_SEL(TX_FSM_STATE,
++					     UIC_ARG_MPHY_TX_GEN_SEL_INDEX(lane)),
++			     state);
++	if (err) {
++		dev_err(hba->dev,
++			"%s: unable to get TX_FSM_STATE for lane %u, err %d\n",
++			__func__, lane, err);
++		/* A positive value is a UIC result code, not an errno. */
++		return err > 0 ? -EIO : err;
++	}
 +
 +	return 0;
 +}
-+EXPORT_SYMBOL(ufshcd_dwc_phy_reg_read);
 +
- MODULE_AUTHOR("Joao Pinto <Joao.Pinto@synopsys.com>");
- MODULE_DESCRIPTION("UFS Host driver for Synopsys Designware Core");
- MODULE_LICENSE("Dual BSD/GPL");
-diff --git a/drivers/ufs/host/ufshcd-dwc.h b/drivers/ufs/host/ufshcd-dwc.h
-index 0406f2bb576b..d8673cd54d4c 100644
---- a/drivers/ufs/host/ufshcd-dwc.h
-+++ b/drivers/ufs/host/ufshcd-dwc.h
-@@ -45,4 +45,6 @@ int ufshcd_dwc_link_startup_notify(struct ufs_hba *hba,
- 					enum ufs_notify_change_status status);
- int ufshcd_dwc_dme_set_attrs(struct ufs_hba *hba,
- 				const struct ufshcd_dme_attr_val *v, int n);
-+int ufshcd_dwc_phy_reg_write(struct ufs_hba *hba, u32 addr, u32 val);
-+int ufshcd_dwc_phy_reg_read(struct ufs_hba *hba, u32 addr, u32 *val);
- #endif /* End of Header */
++/**
++ * ufshcd_tx_lanes_in_hibern8 - Check TX_FSM_STATE of all TX lanes once
++ * @hba: host controller instance
++ * @num_lanes: number of TX lanes to check
++ *
++ * Read TX_FSM_STATE for every lane and verify it reached Hibern8.
++ *
++ * Return: 0 if all lanes are in Hibern8, -EAGAIN if at least one lane is
++ * not in Hibern8 yet, or a negative errno if reading TX_FSM_STATE failed.
++ */
++static int ufshcd_tx_lanes_in_hibern8(struct ufs_hba *hba,
++				      unsigned int num_lanes)
++{
++	u32 tx_fsm_val = 0;
++	unsigned int i;
++	int err;
++
++	for (i = 0; i < num_lanes; i++) {
++		err = ufshcd_get_tx_fsm_state(hba, i, &tx_fsm_val);
++		if (err)
++			return err;
++
++		if (tx_fsm_val != UFS_TX_STATE_HIBERN8)
++			return -EAGAIN;
++	}
++
++	return 0;
++}
++
++/**
++ * ufshcd_dme_check_tx_hibern8 - Check if all TX lanes entered Hibern8 state
++ * @hba: host controller instance
++ * @num_lanes: number of TX lanes to check
++ * @timeout_ms: overall timeout in milliseconds shared by all lanes
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++int ufshcd_dme_check_tx_hibern8(struct ufs_hba *hba, unsigned int num_lanes,
++				unsigned int timeout_ms)
++{
++	unsigned int i;
++	int err, ret;
++	u32 state;
++
++	if (!num_lanes)
++		return -EINVAL;
++
++	/*
++	 * Poll every lane until ufshcd_tx_lanes_in_hibern8() stops returning
++	 * -EAGAIN, i.e. all lanes reached HIBERN8 (err == 0) or a real error
++	 * was hit. A read error has already been reported by the helper.
++	 */
++	ret = read_poll_timeout(ufshcd_tx_lanes_in_hibern8, err,
++				err != -EAGAIN, 200,
++				(u64)timeout_ms * USEC_PER_MSEC, false,
++				hba, num_lanes);
++	if (!ret)
++		return err;
++
++	/*
++	 * Timed out. The poll helper stops at the first lane that is not in
++	 * HIBERN8, so read every lane again to report each one that is stuck,
++	 * together with its TX_FSM_STATE.
++	 */
++	ret = 0;
++	for (i = 0; i < num_lanes; i++) {
++		err = ufshcd_get_tx_fsm_state(hba, i, &state);
++		if (err)
++			return err;
++		if (state != UFS_TX_STATE_HIBERN8) {
++			dev_err(hba->dev,
++				"%s: TX lane %u stuck in TX_FSM_STATE %u\n",
++				__func__, i, state);
++			ret = -ETIMEDOUT;
++		}
++	}
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(ufshcd_dme_check_tx_hibern8);
++
+ /**
+  * ufshcd_dme_rmw - get modify set a DME attribute
+  * @hba: per adapter instance
+diff --git a/drivers/ufs/host/ufs-hisi.c b/drivers/ufs/host/ufs-hisi.c
+index 3e3d44ee0c14..5217e2e294f8 100644
+--- a/drivers/ufs/host/ufs-hisi.c
++++ b/drivers/ufs/host/ufs-hisi.c
+@@ -22,50 +22,6 @@
+ #include <ufs/ufshci.h>
+ #include <ufs/ufs_quirks.h>
+ 
+-static int ufs_hisi_check_hibern8(struct ufs_hba *hba)
+-{
+-	int err = 0;
+-	u32 tx_fsm_val_0 = 0;
+-	u32 tx_fsm_val_1 = 0;
+-	unsigned long timeout = jiffies + msecs_to_jiffies(HBRN8_POLL_TOUT_MS);
+-
+-	do {
+-		err = ufshcd_dme_get(hba, UIC_ARG_MIB_SEL(TX_FSM_STATE, 0),
+-				      &tx_fsm_val_0);
+-		err |= ufshcd_dme_get(hba,
+-		    UIC_ARG_MIB_SEL(TX_FSM_STATE, 1), &tx_fsm_val_1);
+-		if (err || (tx_fsm_val_0 == UFS_TX_STATE_HIBERN8 &&
+-			tx_fsm_val_1 == UFS_TX_STATE_HIBERN8))
+-			break;
+-
+-		/* sleep for max. 200us */
+-		usleep_range(100, 200);
+-	} while (time_before(jiffies, timeout));
+-
+-	/*
+-	 * we might have scheduled out for long during polling so
+-	 * check the state again.
+-	 */
+-	if (time_after(jiffies, timeout)) {
+-		err = ufshcd_dme_get(hba, UIC_ARG_MIB_SEL(TX_FSM_STATE, 0),
+-				     &tx_fsm_val_0);
+-		err |= ufshcd_dme_get(hba,
+-		 UIC_ARG_MIB_SEL(TX_FSM_STATE, 1), &tx_fsm_val_1);
+-	}
+-
+-	if (err) {
+-		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
+-			__func__, err);
+-	} else if (tx_fsm_val_0 != UFS_TX_STATE_HIBERN8 ||
+-			 tx_fsm_val_1 != UFS_TX_STATE_HIBERN8) {
+-		err = -1;
+-		dev_err(hba->dev, "%s: invalid TX_FSM_STATE, lane0 = %d, lane1 = %d\n",
+-			__func__, tx_fsm_val_0, tx_fsm_val_1);
+-	}
+-
+-	return err;
+-}
+-
+ static void ufs_hisi_clk_init(struct ufs_hba *hba)
+ {
+ 	struct ufs_hisi_host *host = ufshcd_get_variant(hba);
+@@ -224,9 +180,7 @@ static int ufs_hisi_link_startup_pre_change(struct ufs_hba *hba)
+ 
+ 	/* Unipro VS_mphy_disable */
+ 	ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0xD0C1, 0x0), 0x0);
+-	err = ufs_hisi_check_hibern8(hba);
+-	if (err)
+-		dev_err(hba->dev, "ufs_hisi_check_hibern8 error\n");
++	err = ufshcd_dme_check_tx_hibern8(hba, 2, HBRN8_POLL_TOUT_MS);
+ 
+ 	if (!(host->caps & UFS_HISI_CAP_PHY10nm))
+ 		ufshcd_writel(hba, UFS_HCLKDIV_NORMAL_VALUE, UFS_REG_HCLKDIV);
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 339209e43e13..059be29f32c6 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -413,46 +413,6 @@ static int ufs_qcom_init_lane_clks(struct ufs_qcom_host *host)
+ 	return 0;
+ }
+ 
+-static int ufs_qcom_check_hibern8(struct ufs_hba *hba)
+-{
+-	int err;
+-	u32 tx_fsm_val;
+-	unsigned long timeout = jiffies + msecs_to_jiffies(HBRN8_POLL_TOUT_MS);
+-
+-	do {
+-		err = ufshcd_dme_get(hba,
+-				UIC_ARG_MIB_SEL(TX_FSM_STATE,
+-					UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)),
+-				&tx_fsm_val);
+-		if (err || tx_fsm_val == UFS_TX_STATE_HIBERN8)
+-			break;
+-
+-		/* sleep for max. 200us */
+-		usleep_range(100, 200);
+-	} while (time_before(jiffies, timeout));
+-
+-	/*
+-	 * we might have scheduled out for long during polling so
+-	 * check the state again.
+-	 */
+-	if (time_after(jiffies, timeout))
+-		err = ufshcd_dme_get(hba,
+-				UIC_ARG_MIB_SEL(TX_FSM_STATE,
+-					UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)),
+-				&tx_fsm_val);
+-
+-	if (err) {
+-		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
+-				__func__, err);
+-	} else if (tx_fsm_val != UFS_TX_STATE_HIBERN8) {
+-		err = tx_fsm_val;
+-		dev_err(hba->dev, "%s: invalid TX_FSM_STATE = %d\n",
+-				__func__, err);
+-	}
+-
+-	return err;
+-}
+-
+ static void ufs_qcom_select_unipro_mode(struct ufs_qcom_host *host)
+ {
+ 	ufshcd_rmwl(host->hba, QUNIPRO_SEL, QUNIPRO_SEL, REG_UFS_CFG1);
+@@ -638,7 +598,7 @@ static int ufs_qcom_hce_enable_notify(struct ufs_hba *hba,
+ 		break;
+ 	case POST_CHANGE:
+ 		/* check if UFS PHY moved from DISABLED to HIBERN8 */
+-		err = ufs_qcom_check_hibern8(hba);
++		err = ufshcd_dme_check_tx_hibern8(hba, 1, HBRN8_POLL_TOUT_MS);
+ 		ufs_qcom_enable_hw_clk_gating(hba);
+ 		ufs_qcom_ice_enable(host);
+ 		ufs_qcom_config_ice_allocator(host);
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+index be62165b785e..09ad11f7165f 100644
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
+@@ -1505,6 +1505,8 @@ int ufshcd_make_hba_operational(struct ufs_hba *hba);
+ void ufshcd_remove(struct ufs_hba *);
+ int ufshcd_uic_hibern8_enter(struct ufs_hba *hba);
+ int ufshcd_uic_hibern8_exit(struct ufs_hba *hba);
++int ufshcd_dme_check_tx_hibern8(struct ufs_hba *hba, unsigned int num_lanes,
++				unsigned int timeout_ms);
+ void ufshcd_delay_us(unsigned long us, unsigned long tolerance);
+ void ufshcd_parse_dev_ref_clk_freq(struct ufs_hba *hba, struct clk *refclk);
+ void ufshcd_update_evt_hist(struct ufs_hba *hba, u32 id, u32 val);
 
 -- 
 2.43.0
