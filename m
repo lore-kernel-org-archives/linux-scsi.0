@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011361;
-	b=i+xjHlfjkCjXm7qNS4ZRXjGLW8i2tzUPsuAQrm882PaOlcpftZDqbz81tSbrQ1gt560g
-	 DWjNFvpLhU6ez1vZO6rHCvYneEsMJ5A7zh26UbLE8tydWlXK9ModUKTwHaABz1gWbeKX1
-	 weDUy15gBz6Ouuj8FJ9SJlIjtVo3PcHEh35RhaVQO2dWSHVkbvb6QuI82gna7ck6aTui0
-	 QCNR2N0L+DEFU/1xLSELoGf03FffCbV/gWaPBzyzlh+ejyPIqi2Xt7iVTZIOs85x5dzE7
-	 W4qTyhXaFb2CWz5G3k/XKXl3FIIXcjHytTsVkEVnVDObpAhBG/2eOXWcGAloVr49QhA==
+	t=1797011381;
+	b=fbWJ6DZWDauJzuuwYZkIpkSlkrg+nOjla/h2mBKq34NDWyUV5we7J7a1M1MjhR25L77q
+	 nQmj+NlywrSANmo5TlG2VJm3CgXAof46U79I19O4JwfoSv3AfJaE96pxDb9tF6wfqU8Lk
+	 XJaIc3qDenwzmXum7yjd31+UW2GSUcnbEMiC+5kog5B2O9UBpeyFt8BZDSlpHLCEKinWB
+	 UibplqjGlU95DlC3wZEan/1uLNtvDWUYwI2boH578gpPeIiDPLEggc9A4/KO64TSVxnzf
+	 VRaDsrdxFIbzb5e17/emhJMvYWSp+GViuOY4eMqwIUSTwiy4+r1n6K3rAR8FZo/KTdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4eWiL7hvsQJJrtnp2k4F5zePLSLC3iBZtD9eTCnflCo=;
-	b=ACu8reeqK7fnxtvNLTUSOYD4pARuePYTMzfqTmBjNDYRnHQEAy2G7yVt+6ogh6Y32mdN
-	 6vzNb+8mPqtHvoEe8AQagJo9cE3QVK9ScPd0QvyHXZzOAOlQWqVax8M4QevvZNeMyCK5t
-	 vc/A8DJvvl/zgcp9k3oBZgY6D8nHrz8Gi5ASRVZ1nGLWet97EMU2ZxxHBfRhmgCzqisY8
-	 MLzStxQZcsQTTSQgeHlGcDW0J0g2iTljFy2MbNvg5KBDzAxr1NszfkMsgElBuUApCZwbp
-	 7Ct+v/qsyGblUmJbf8yC3sDSsQIlejuqo2IPDy760KKeWDmvoSz66PCDOMdmsM02Ngw==
+	bh=nhKWeWqxiq1e2oiONvMqAv4mBCBtB3ACfOUOYjMw4t0=;
+	b=bZJSJWzzNFh2WAPFbHkyY39fhXnIudx/m491q5wh0dPV3yu2cqLSyYft0TPcwY//58NP
+	 CW8QBCqgNcYSBIeVLa3evI5obZHIprblv7UI0W1Q5p9vHclHmUbSeRt0HOV1VYwbmR16C
+	 yNG9UBpgyplC2u4SGdsutvHUOEiZjDR71vNlMiOo1Qq6ynRU+CvzuqVt03Oeibb4kqGAM
+	 GkkQm+9C91eIyU67B1eI/T+7iTH+1oJ0ddAnJsJUiew2QNeQPowFpFwkDmZxg9oEmG2Yx
+	 SgaldHzzEGdkGCsV/gN8fr4YRF3BW0faMNCxV4vHJw8/UlEmc+2F8UZ9NXpUKealIxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=usV7lf3J;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=yG5+vZ4j;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498B5606A32E;
-	Fri, 11 Dec 2026 17:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 498B5606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BADA4606A31D;
+	Fri, 11 Dec 2026 17:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BADA4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=usV7lf3J
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=yG5+vZ4j
 Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmHBl6ST0z1XM0nt;
-	Fri, 11 Dec 2026 17:49:19 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jmHC82x98zlfftS;
+	Fri, 11 Dec 2026 17:49:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:content-type:content-type:in-reply-to
 	:from:from:content-language:references:subject:subject
 	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797011353; x=1799603354; bh=4eWiL7hvsQJJrtnp2k4F5zeP
-	LSLC3iBZtD9eTCnflCo=; b=usV7lf3JWj8s36DvC/J4n/Sobv42kNGusMoosJ/f
-	31EEtJ9HZoNISHpduu8Z31DpZi8v+NV4nw4EaYgJ8+remWg4IWQoSZ9loL2YVhur
-	8IQ1LgXfpqKRf33EXlufIa8UR/FeoKx+Oh69YqVVDJFcNOFWM5PtHKijkj5rgOsl
-	cpaVXd18yNvfjXn2JS7O0Kcfq0lf09O9Q5fbOZjxyCEZj4Ob26ExECpU5010NZJC
-	NYv9g/jrp7xQggAbqRBVLmwHuIvSwScSKzqFi51sHaBMR2EDfmUlSNnny228fNks
-	8X9T1bZOglTRTe+HlDUAJAWQ1/poNzbFv0qWH37yg7mnnQ==
+	 s=mr01; t=1797011374; x=1799603375; bh=nhKWeWqxiq1e2oiONvMqAv4m
+	BCBtB3ACfOUOYjMw4t0=; b=yG5+vZ4jesZNcfs4RTeu8mb5Hy0IO/L1u9ebgINI
+	cXTVgiyMYskcBrm8xeY/tIiYFcTGkxv6Q0YSE9fRfjyZbJ/eEWClZ+FZ6uwlDI0N
+	NReaniGflPM4G8wG2UdVlOOhr8MVW6ye9wmqqy17vp+6YKVZ52m5R5FkiE3+bU4t
+	vcvBY1xqiCAC3BcKQcWqrxyEs7LzwMTXc2AZWRer1Uw3pHlIOGCSdt+5ypnznPxC
+	BRXgus4gJUKopuqgFwrsRmc2/sfr9UJj+hAhnghJw21rYJDRSHVfcOmzBp3scNCv
+	Nx7MbZAmoIsQNq28smbYDmlR8IE7Ea2S+5NydvlPrlbDkg==
 X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id v1Zce5nYHyHq; Fri, 11 Dec 2026 17:49:13 +0000 (UTC)
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id O0UyHI3YL2jA; Fri, 11 Dec 2026 17:49:34 +0000 (UTC)
 Received: from [IPV6:2a00:79e0:2ed2:d:84ef:7533:5981:7d5] (unknown [104.135.182.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmHBb30kcz1XM30h;
-	Fri, 11 Dec 2026 17:49:11 +0000 (UTC)
-Message-ID: <9cfcd68c-8717-4b50-bd54-5c519167e9d8@acm.org>
-Date: Fri, 11 Dec 2026 09:49:10 -0800
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jmHC02ZZtzlfvq2;
+	Fri, 11 Dec 2026 17:49:32 +0000 (UTC)
+Message-ID: <f5bbdaab-727d-4dda-b301-8c334cd4bed9@acm.org>
+Date: Fri, 11 Dec 2026 09:49:31 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -71,8 +71,8 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 07/15] ufs: dwc: Export common clock divider and link
- status helpers
+Subject: Re: [PATCH v13 08/15] ufs: dwc: Sort CBCRCTRL and CBREFCLKCTRL2 by
+ offset
 To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
  Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
  Stanley Jhu <stanleyjhu@google.com>,
@@ -102,16 +102,20 @@ Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
  imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com,
  Frank Li <Frank.Li@nxp.com>
 References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
- <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
+ <20261211-b4-ufs-s32n7-v13-8-9c196a0a00a8@oss.nxp.com>
 Content-Language: en-US
 From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-8-9c196a0a00a8@oss.nxp.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/11/26 1:41 AM, Larisa Grigore wrote:
-> Make ufshcd_dwc_program_clk_div() and ufshcd_dwc_link_is_up() available to
-> DWC-based platform glue drivers. These helpers are needed by platform
-> drivers that must program the controller HCLK divider and verify link state
-> during their vendor-specific initialization flows.
+> The RMMI attribute defines in ufshcd-dwc.h are otherwise listed in
+> ascending register-offset order, but CBREFCLKCTRL2 (0x8132) and
+> CBCRCTRL (0x811F) were placed at the top out of order. Move them down
+> into their sorted position next to the other CBCREG* attributes.
+> 
+> Pure cleanup, no functional change.
+
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+
