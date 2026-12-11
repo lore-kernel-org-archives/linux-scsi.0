@@ -1,73 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796967479;
-	b=yGCbCXneUDtfUfCTX5VB/Q6OTtRd0sQKqtvCL5BFyXnJGKcbY/4vTkoq2DsHi2IUrlpF
-	 t0aIa+iuMAanuiE1xIgBBvqmc4xUrbwYk/eoh21MyK0YQYZ6QcCqxxFlWbnusXhGyFj8U
-	 lVt4pxy1Q6XynqvVGyYk72ndF4qrrD/RSrEnPcPvvZgpc5yq8fHVrJoa8O1M93eIuehYf
-	 VpK+HEizLVNNvWh1xRI0iRz9HaxXo4mGagO7CeXrt9J1E0V43eFMx6NpNrYQgONRDfn6S
-	 66s/vb/SeYYLU2hsetwjsdMwfT6G+OXVxUUcRwA+HtNfkLiklqbP03wgqH7IOa1HKqQ==
+	t=1796967482;
+	b=bXOcLE5KzrnzAZv48WJo2MGLHh/DMgCKBAV24JLTVnpqZ9UDCusdcuhqjicub0KlegNw
+	 9CLk3NHy0MpE0cxQiF+qQOwjZu7bhcrIO8vNJVD+zV6NuHigebBsaGH4QVvccoUiqT0Zv
+	 V1j5gS9zMpM6CBjnG0XCOz1SCIBzMIafmNmbTVMh5aQQ54B2LJwGHNd+WQWj+VUksdbIo
+	 tADXeG2LZixXdWQhVnAjfpsoiVlVhu7AKGyPXHjGr32RbpinuyoCEWp5otq2evAFyT82D
+	 KzQ/m14Rd7rEdnAECvAtvzN0qnqNSaN60OCh8sm7kDOQktnk5KAPqpLDRL3rg8qUm/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796967479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796967482;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Uyj2ict1O/MLFl7QzEJUIEm9nm2ZH6Ov2V0rxAnLVME=;
-	b=w/+lPO82HhcqVGMhqnrVUZiQUrce394zTERXfi5AMsvtZRNdbKc0lgjzz4cB3Q8Ai6bv
-	 O1MjSfUY5v+X+uIEmw2CnZc+GsgA7pLw2uQkK1Q8fb/ArLuQhNjoOK378MBN7THUO5LZJ
-	 LrOsrMc7F8TEteUssAij8gRIqi5MgAZ8OwToqU+IIAtu5rDpgaVEDP9wGoQF6dZ+o3qvB
-	 BQ6T82Y9nNrASUpzGvECiQ8PC9bdsGpjvGfec/RFKEcvj15JGYyQcr3/nF5YMZILGqOLS
-	 Kmwxkwg8qbxXu3hjqa2+EdvFw4fBKt6joiRsZwcOURL49sjuFngSVeLn5Tdbx2FG9fg==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=82PRIdwDOiBH6dw+6ZHcH6HKACoioBpsvhDa3M5FO50=;
+	b=3lauMLGlXJKqbPuDWf+WC9vS2AapwPH3OR8QTOcOUwf6RnS0RlVMYwiWYmxHMyAe8GDd
+	 x8fYA3qxqPRQQnnbUj0JdbjjVTXzHtT74mnVaWghGAipr+rjw2L4PWKS6kIKGql/RUhOc
+	 urjzMhDgT2EynWGpuSP5DmdXgCfDsASyiyE86BtrpQ4mxRK8HyIIeOaUPPG7AddCc1d6p
+	 chOAmni4wdszB+GP2+w98XG7wGEcpUA9CP31dnm75jiSF/KeeER3Wojyk/KWp61obeWIw
+	 +t0+FM04Rf9E/LT1T015BjTa87g6prIqhypdyi1Djs5+S6tATVv9ckXVX8O+93GtfwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=REidENrA;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZK89e+ZL;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EC5606A681
-	for <linux-scsi@vger.kernel.org>; Fri, 11 Dec 2026 05:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45EC5606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BEA7606A681
+	for <linux-scsi@vger.kernel.org>; Fri, 11 Dec 2026 05:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BEA7606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=REidENrA
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d6036854so1271559c88.1
-        for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 21:37:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZK89e+ZL
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-864316c3591so462757a34.1
+        for <linux-scsi@vger.kernel.org>; Thu, 10 Dec 2026 21:38:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796967478; x=1797572278; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Uyj2ict1O/MLFl7QzEJUIEm9nm2ZH6Ov2V0rxAnLVME=;
-        b=REidENrA8PHu2+SnLG23kWd5vvIqUugJy0IdSv7jazBBFtk1K4BrVuIwxCnePrBRTY
-         ILJtaEZhVsJr0JULsDvv2frCX4wOekOgwH1aGlkhnd1dbR8HnQcrIGlL0Jkmjs/sxjAC
-         R40lTzZnIt/u16ygfuwbRfVHiR5p8qY2wJrOAU8BgPgMc6k3wqFrW9gdrY864KvUqiR3
-         g8uwEMOWb6GncGp7trokZ3gt9G74G78d9rPNlAab7KCwRIQ/D2gPRIgGd20HS18oIzf8
-         ICdKYHH2Me4xvnG4Adilkr1Wh8wRA9olRwtvro8L6lXVn8WbKIDD7OSbvqQOMLyLPO/p
-         C+Kg==
+        d=google.com; s=20260707; t=1796967481; x=1797572281; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=82PRIdwDOiBH6dw+6ZHcH6HKACoioBpsvhDa3M5FO50=;
+        b=ZK89e+ZLZhPvAsstVqa2zdIhXoGeaj+bwhwv5ZmSjNJhsnk2rqbb5GyI3zCZWP2rZ0
+         n8GDeXoQvprP07jdKzK/T6P5qgA2sdHLvOzW+KLod3SfuF55bZ+mMCIDflWYx3o2RrQY
+         r6SPXLZO+5LUXBr5JF9PUjR0MlHjXT1NHUSnxswtLoQATTCGJSv8TLEoXALKKLDQ9PZK
+         m03r+XlhpXfvMTkPCFlJIUN/PV2nME6ohW5fGkT0sJPyrx+f3y1MAnzZiwlpR69aoQt0
+         FI9kZscN7jlEdldGvJKLI8jLOaij0+azZ7t2Qyy+hpV6KnEBPpbpqtPC00Vp/4O6d5u3
+         A2Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796967478; x=1797572278;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Uyj2ict1O/MLFl7QzEJUIEm9nm2ZH6Ov2V0rxAnLVME=;
-        b=X0/ii9AacTxN5FjHw9FvlO0z5KOpHotwRWGU31vth0KmJzSeEZ4QcNjkV0PBbZP7Cq
-         uYEEOKzgNZJu8T9LPxozJsp/bhjzQrJVCpYEAz7zuuUNA39fGFqxWb/xP9pS2198iIiQ
-         D/QLbfJs+RSX4ixTLopI07FlVX2FtlyU2cOgx+f9+KXezEaqSYX8SGfgPpKm7oyUbUDN
-         SAaSjx6MCfAqoLHv5yUuOkK5Hpbbi1xgRnFOn7Og6yeP6qiDuRJpe4FMAri64AVvPS/z
-         1wGfNK3/HNMxlQ0ICSzo0NjzAzLv1ASWPFLwuUFRDY27Bff3uIpRG14YOwN/XzZwh3fd
-         OOyA==
-X-Gm-Message-State: APuU4Z/gHpBd19h8h0Sikq/OSZIO8tvsANhMMz0iLbX9J1ogTcqjH8uA
-	LdvAIRL62MIf1Gd/Eq5YnvPfmIuiMIj8y7IyWIeOKGjLRO9+GG4kyUWLjE3Bgse5mmwMn0rgDvi
-	+W2doqtr8qA==
-X-Received: from dldnz14.prod.google.com ([2002:a05:701a:ca0e:b0:184:6cc9:b13c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc55:10b0:1b6:15cc:b7ef
- with SMTP id a92af1059eb24-1b615ccbe27mr990355c88.25.1796967478075; Thu, 10
- Dec 2026 21:37:58 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:37:31 -0800
-In-Reply-To: <20261211053731.819146-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796967481; x=1797572281;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=82PRIdwDOiBH6dw+6ZHcH6HKACoioBpsvhDa3M5FO50=;
+        b=MxtM+qdSlSCDSY0t33Oq2qJ0+QV5ESM2R507W7T2YIFHyn2zMyzOyUdgcMPHXtG+A7
+         92c/t/Cm1EF+Jam7jXx9UH/XshYCU3FeFwjHzisFb6eOBrELVIB5Ggq8+c3YFPkIrSdj
+         KaL7o+l1jLbKkS8e9zA0+slQI2ivBJ2Upoofe830CMiyqwu5c9jKNwBmB1Oyti9r+e/P
+         E5dlHqeVxCmB2a//EnE5hqZh5GJjGi3dhwIR+oZMNw813rDSAtjPfA+1uITWGLIG+JVX
+         oAYWB12mrU+yXAWb9+RWrZjSrnSklDRbOIOXFEcSwx1ZqSxpxQ+P5M/YtP2tjtside4m
+         qipg==
+X-Gm-Message-State: APuU4Z+mbr7TpEz5Sz9qO/KO3deFbyrgMQctvagBg6dbdOm8SWfzr9NJ
+	By4Hb8/VU6GA8QVR+7JMNKhPJD8YVAd64FrhLFfvMykh1t66imMk7KfvISewtnX+qP0uwLs2VUD
+	TGyDzQs8TZg==
+X-Received: from otmm8-n2.prod.google.com ([2002:a05:6830:60c8:20b0:863:ee9a:4882])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:4424:b0:834:b015:ae9e
+ with SMTP id 46e09a7af769-8645bf4b81cmr1813227a34.12.1796967474237; Thu, 10
+ Dec 2026 21:37:54 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:37:29 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -77,10 +75,10 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261211053731.819146-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211053731.819146-3-irogers@google.com>
-Subject: [PATCH v2 2/2] scsi: qla2xxx: Fix stack buffer overflow in qla2xxx_print_sfp_info()
+Message-ID: <20261211053731.819146-1-irogers@google.com>
+Subject: [PATCH v2 0/2] scsi: qla2xxx: Fix format-string and stack overflow
+ bugs in qla2xxx_print_sfp_info()
 From: Ian Rogers <irogers@google.com>
 To: Nilesh Javali <njavali@marvell.com>, GR-QLogic-Storage-Upstream@marvell.com, 
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
@@ -89,143 +87,48 @@ Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
 	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-In qla2xxx_print_sfp_info(), PRINT_FIELD() appends "|"-separated flag
-names into a 64-byte stack buffer (u8 str[64]) using strcat() and
-snprintf() while decrementing a signed leftover counter by snprintf()'s
-return value and advancing ptr by the same amount.
+v1 fixed the -Wformat-security bug where qla2xxx_print_sfp_info() passed
+SFF-8472 transceiver EEPROM strings directly as snprintf() format strings.
+Sashiko AI review on v1 [1] flagged a pre-existing stack buffer overflow
+immediately below in the same function's PRINT_FIELD() media block
+(leading to changes-requested in linux-scsi patchwork).
 
-Because snprintf() returns the length that would have been written rather
-than the truncated length, two blocks exceed the 64-byte buffer when all
-flags are set in SFP EEPROM data:
+v2 expands this into a 2-patch series addressing both issues in
+qla2xxx_print_sfp_info():
 
-- The media block (a0->fc_med_cc9, 7 flags) totals 83 characters plus the
-  NUL terminator (84 bytes). The sixth PRINT_FIELD() drives leftover
-  negative (-8) and advances ptr past str[64], so the seventh
-  PRINT_FIELD()'s strcat(ptr, "|") writes out-of-bounds on the stack (or
-  panics under CONFIG_FORTIFY_SOURCE=y) and snprintf() passes a negative
-  size to vsnprintf().
-- The FC Link Tech block (a0->fc_ll_cc7 and a0->fc_tec_cc8, 5 flags)
-  totals 76 characters plus the NUL terminator (77 bytes), truncating
-  "Long Wave (LL)" to "L" and leaving leftover negative (-12) and ptr
-  past str[64].
+1. Format a0->vendor_name and a0->vendor_pn directly with "%.*s" in
+   ql_dbg() (unchanged code from v1).
+2. Fix the PRINT_FIELD() stack buffer overflow and truncation by
+   enlarging str to char str[128] and switching PRINT_FIELD() from
+   strcat() + snprintf() + manual leftover/ptr tracking to bounded
+   scnprintf().
 
-Enlarge str to char str[128] and rewrite PRINT_FIELD() to append with
-scnprintf(str + pos, sizeof(str) - pos, "%s%s", pos ? "|" : "", _str),
-which always returns the number of bytes actually written (strictly less
-than sizeof(str) - pos), keeps str NUL-terminated, and cannot overflow
-even if additional flags are added later. Undefine PRINT_FIELD after
-qla2xxx_print_sfp_info().
+Both patches were verified before and after in QEMU (CONFIG_KASAN=y,
+CONFIG_KASAN_STACK=y, CONFIG_FORTIFY_SOURCE=y,
+CONFIG_STACKPROTECTOR_STRONG=y) using a local KUnit harness invoking
+qla2xxx_print_sfp_info() on synthetic SFF-8472 EEPROM buffers (reproducing
+both the "%08x%08x" format-string expansion and the FORTIFY_SOURCE
+__fortify_panic() in strcat() before the fixes, and confirming clean
+output with zero sanitizer/WARN splats after). Neither patch was tested on
+QLogic Fibre Channel hardware.
 
-The media block overflow was flagged by Sashiko AI review on v1; Gemini
-assisted with auditing the adjacent blocks, drafting the fix and
-changelog, and writing the QEMU KUnit test harness. Verified before and
-after via a local KUnit harness calling qla2xxx_print_sfp_info() in QEMU
-with CONFIG_KASAN=y, CONFIG_KASAN_STACK=y, CONFIG_FORTIFY_SOURCE=y, and
-CONFIG_STACKPROTECTOR_STRONG=y:
-- Before: setting all FC_MED_* bits hit "strcat: detected buffer
-  overflow: 2 byte write of buffer size 0" and __fortify_panic() (kernel
-  BUG at lib/string_helpers.c:1044) inside qla2xxx_print_sfp_info();
-  setting all FC Link Tech bits truncated output to "...|Short Wave
-  (SL)|L".
-- After: all four KUnit cases (format strings, all media flags, all link
-  length and FC link tech flags, and empty flags) pass with zero KASAN,
-  FORTIFY, or WARN reports and emit the full 83-character SFP Media and
-  76-character SFP FC Link Tech strings.
-Build-tested with LLVM=1 W=1 and -Wformat-security; not tested on QLogic
-Fibre Channel hardware.
+Changes since v1:
+  - Add patch 2/2 fixing the PRINT_FIELD() stack buffer overflow in the
+    SFP Media block (84 bytes > 64) and truncation in the SFP FC Link Tech
+    block (77 bytes > 64) flagged by Sashiko AI review [1].
+  - Add before/after QEMU KUnit harness verification details for both
+    patches.
 
-Fixes: e4e3a2ce9556 ("scsi: qla2xxx: Add ability to autodetect SFP type")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- drivers/scsi/qla2xxx/qla_init.c | 43 ++++++++++++---------------------
- 1 file changed, 15 insertions(+), 28 deletions(-)
+v1: https://lore.kernel.org/r/20261119170511.1515433-1-irogers@google.com
+[1] https://lore.kernel.org/r/sashiko-outbox-223648@kernel.org
 
-diff --git a/drivers/scsi/qla2xxx/qla_init.c b/drivers/scsi/qla2xxx/qla_init.c
-index c231b6bac95c..c516e66ae99f 100644
---- a/drivers/scsi/qla2xxx/qla_init.c
-+++ b/drivers/scsi/qla2xxx/qla_init.c
-@@ -4093,26 +4093,17 @@ qla2x00_alloc_outstanding_cmds(struct qla_hw_data *ha, struct req_que *req)
- 	return QLA_SUCCESS;
- }
- 
--#define PRINT_FIELD(_field, _flag, _str) {		\
--	if (a0->_field & _flag) {\
--		if (p) {\
--			strcat(ptr, "|");\
--			ptr++;\
--			leftover--;\
--		} \
--		len = snprintf(ptr, leftover, "%s", _str);	\
--		p = 1;\
--		leftover -= len;\
--		ptr += len; \
--	} \
--}
-+#define PRINT_FIELD(_field, _flag, _str) do {			\
-+	if (a0->_field & (_flag))				\
-+		pos += scnprintf(str + pos, sizeof(str) - pos,	\
-+				 "%s%s", pos ? "|" : "", _str);	\
-+} while (0)
- 
- static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- {
--#define STR_LEN 64
- 	struct sff_8247_a0 *a0 = (struct sff_8247_a0 *)vha->hw->sfp_data;
--	u8 str[STR_LEN], *ptr, p;
--	int leftover, len;
-+	char str[128];
-+	size_t pos;
- 
- 	ql_dbg(ql_dbg_init, vha, 0x015a,
- 	    "SFP: %.*s -> %.*s ->%s%s%s%s%s%s%s\n",
-@@ -4139,10 +4130,8 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- 	    (int)sizeof(a0->vendor_pn), a0->vendor_pn);
- 
- 	/* media */
--	memset(str, 0, STR_LEN);
--	ptr = str;
--	leftover = STR_LEN;
--	p = len = 0;
-+	str[0] = '\0';
-+	pos = 0;
- 	PRINT_FIELD(fc_med_cc9, FC_MED_TW, "Twin AX");
- 	PRINT_FIELD(fc_med_cc9, FC_MED_TP, "Twisted Pair");
- 	PRINT_FIELD(fc_med_cc9, FC_MED_MI, "Min Coax");
-@@ -4154,10 +4143,8 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- 	    "SFP Media: %s\n", str);
- 
- 	/* link length */
--	memset(str, 0, STR_LEN);
--	ptr = str;
--	leftover = STR_LEN;
--	p = len = 0;
-+	str[0] = '\0';
-+	pos = 0;
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_VL, "Very Long");
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_S, "Short");
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_I, "Intermediate");
-@@ -4166,10 +4153,8 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- 	ql_dbg(ql_dbg_init, vha, 0x0196,
- 	    "SFP Link Length: %s\n", str);
- 
--	memset(str, 0, STR_LEN);
--	ptr = str;
--	leftover = STR_LEN;
--	p = len = 0;
-+	str[0] = '\0';
-+	pos = 0;
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_SA, "Short Wave (SA)");
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_LC, "Long Wave(LC)");
- 	PRINT_FIELD(fc_tec_cc8, FC_TEC_SN, "Short Wave (SN)");
-@@ -4198,6 +4183,8 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- 		    "SFP Distant (OM3): %d m\n", a0->length_om3_10m * 10);
- }
- 
-+#undef PRINT_FIELD
-+
- 
- /**
-  * qla24xx_detect_sfp()
+Ian Rogers (2):
+  scsi: qla2xxx: Format SFP EEPROM vendor strings with %.*s
+  scsi: qla2xxx: Fix stack buffer overflow in qla2xxx_print_sfp_info()
+
+ drivers/scsi/qla2xxx/qla_init.c | 53 ++++++++++++---------------------
+ 1 file changed, 19 insertions(+), 34 deletions(-)
+
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
