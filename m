@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072915;
-	b=ieQ5xzxdW2/Cziv8Gy1/+0BsckxYQZpPyLMWu3FJczriE14OTLAXUnyIjF2h6/9HeuZ2
-	 D/A9/YK2VMS/YqZWwM1W7ZsfoB2qynQJn4RVrtibxLn0Yl/q7nNXoSLDtH2mF9IeAhcVY
-	 exVHMU8rXywyEeGmUFJTzwkq63z2sKiDmG2nhpQ64KjezDU4vl3rUdnwj5cV3FU2e4U++
-	 GyjpPrRoKir3Cm29lXcsXB2KMH+hFUHixEukgCFV32pmsf0E2f2kyWlab3hUPiaQemXYd
-	 GQNgasfu2bSBXa4qGavPavRUdzIFNouK0HEzvmHpLV4km/RzaB+BID1IhG5R1cbBLaQ==
+	t=1797072914;
+	b=hNNFLZMgYdS+Rq2HP9JTTx9m0r3OOWWfAsL7L+ghqPpUkBNP3F5SYdP+CAW51CJHzyBy
+	 VlS3cmKs35+pUIZ4A1BJdsVjgn3CwhJ/BipSaXDYyCwPacsr06ojCluDsUEMcDiP+bxT1
+	 rMyXpCeKMHzS6ZOsr7wEYS7c0TusXKh1tlt+UzDbWzBKqeXG57ySL/XOrOrMjsP6+rkVM
+	 w/GqlZw3G2cQ/hXttXaJ6CItzlnMT+V0AP9K66dPWc6trAIHQukVX6sw4ivSSFVBGS7Ja
+	 62cUTjHPMpNrtwAOmkLuR2UjLgZ8BhmWpFI9P2cchg+s67RMXV3BcK7V0D2zf3WDAzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072914;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=KBz1NPHnGQelQLdEw5hhBIl+6fjxi5BBW3w/NoflJ84=;
-	b=C//hfzYyleF59U8f9jZKs4Uvmc82UdCgB+MOLhBeW1c4+PtyPOZVCKHsB9CoTSbwIgkf
-	 2XfzxNXLRWvxHSiqbL6V/8fdD75UwHfQBW3G0lv8PZmIb4IE1Fr1bgS7OARQW9qt+qmI8
-	 3ivgksVtYliEZpMD+9gFYcX3Sw3xQ01eM+pHxnsyW8BbhJG+Cak5axyYY6682ovlNBE+S
-	 sQWfuTgTzy5zBI7ZRnfdDtha2RZG3Du3V97gCjxo1wp+KxnheFnnSJPBBkI2K/QyU8VSe
-	 jHJ2AEI04CPRqJY6zJEqgNh3jM81nXquWH9SesFQAHIzmxLaaQcwB/e41REE/gz8XKw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GbZOtTf+OmQLSeZRoRey6+F+tI3NqoQ4zCMm0SwOhWc=;
+	b=kX421/El1TKffI9NwkqIvOwU7J/6kwQtaTajX0W6Quz7HSv9j8X5OuX36/OVdFPUnU0I
+	 H6gMgXFEdsPGh10GHlfM830lOHz/iF2Y2gVUVVH64vraWF/uFbnbP784ejL7IuKK7Anhr
+	 fJRLl+BcrNS8eIbMv0seKt/FpFMQ815r6ARY5YvRMVEKjeFvm4umX6qe3/Lf7pOrG3QYq
+	 UKV4urJSmn9Yq0tIUIcZGLOQXQzwj+OrQhzO1H7ws1QuJssYvNPq5Re4KfTjPAMMh70SH
+	 66kTpxYBwDFF6bNgwSUGbiVtx+7nKIYIKJFjc7suQBpkkpZN4QEUyDZsGwdsqYlcA2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WU0R9xpG;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F6axPh0j;
 	arc=none smtp.remote-ip=117.135.210.4
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25463606A31A;
-	Sat, 12 Dec 2026 10:55:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25463606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D56606A31D;
+	Sat, 12 Dec 2026 10:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47D56606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WU0R9xpG
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F6axPh0j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KB
-	z1NPHnGQelQLdEw5hhBIl+6fjxi5BBW3w/NoflJ84=; b=WU0R9xpGhdM6VU79YU
-	mNnm4Ul+Y8oEkALitjoBvYxP4LyQaMuYU5Oo3NdhQAF9QTjTTHGKNSBY/tdtA7kV
-	97IC5oK+dXgVbh/I+JWMXTXm2SqTcA84aqSPYjP3eH3Qf0RKiBrYdztAxt9wUR/M
-	lEY87NPWTNqmy9Dqh09PzgxW4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gb
+	ZOtTf+OmQLSeZRoRey6+F+tI3NqoQ4zCMm0SwOhWc=; b=F6axPh0jR9fyZzNGz4
+	zRDDJ0fiMo5OJX/0TOvX9018Jyrq3CXbWtFW/yu5bD7/zgBR5JxaAtqtl4zVhlIo
+	JDYzSqFONlOtlZU1fMPYnHFQ5/ZSH4nzCOcTruHMmngCcCa7AwmalHrw2URWmINM
+	+NIEus2GV8GfIe8m5R1+kHb84=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3Rx77Jx1rjXvVOQ--.8413S3;
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3Rx77Jx1rjXvVOQ--.8413S2;
 	Sat, 12 Dec 2026 18:54:52 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
 To: Hannes Reinecke <hare@kernel.org>,
@@ -50,12 +49,10 @@ To: Hannes Reinecke <hare@kernel.org>,
 Cc: linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] scsi: myrb: disable and free IRQ before unmapping in myrb_cleanup()
-Date: Sat, 12 Dec 2026 18:54:50 +0800
-Message-ID: <20261212105450.82961-2-junlin_0118@163.com>
+Subject: [PATCH 1/2] scsi: myrs: pass io_base to disable_intr() and free IRQ before unmapping
+Date: Sat, 12 Dec 2026 18:54:49 +0800
+Message-ID: <20261212105450.82961-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212105450.82961-1-junlin_0118@163.com>
-References: <20261212105450.82961-1-junlin_0118@163.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -66,58 +63,64 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3Rx77Jx1rjXvVOQ--.8413S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr15AF45tr1fuFWfZF1DZFb_yoW8Xr1kpF
-	WfWayYkw4xXr129wsrJw18CFy5Aay5Cr9YkrWFq3Z3KF1YyFyYya4IyF9FqF93tr97AF47
-	trn5Z3W8Cr18AwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jEpBfUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9xwrvmsdJ-yeJQAA3o
+X-CM-TRANSID:_____wD3Rx77Jx1rjXvVOQ--.8413S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw1xWw43Ary5Kw47Xr13urg_yoW8AFyxpa
+	yxX3yayr4xXFWS9a1DG3WkCF1YqaykGrykWFyaga9IyF45GFyYyry8tasFqF9xKrykAF47
+	XrWvq348ury8Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jgsqXUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3BwrvmsdJ-wZkwAA3y
 
-myrb_cleanup() frees DMA mailboxes via myrb_unmap() and unmaps MMIO via
-iounmap() before calling free_irq(cb->irq, cb). An in-flight interrupt
-handler during probe failure or device removal can dereference freed DMA
-buffers or unmapped registers.
+In myrs_cleanup(), cs->disable_intr(cs) passes struct myrs_hba * instead
+of the MMIO register base cs->io_base (void __iomem *). Because the
+disable_intr callbacks write to base + IRQMASK_OFFSET, this corrupts
+struct myrs_hba instead of masking interrupts.
 
-Disable interrupts and call free_irq() before myrb_unmap() and
-iounmap().
+In addition, myrs_cleanup() calls myrs_unmap() and iounmap() before
+free_irq(), allowing an active interrupt handler to touch freed DMA
+mailboxes or unmapped MMIO registers during probe rollback or removal.
+
+Pass cs->io_base to cs->disable_intr() and disable/free the IRQ before
+releasing DMA buffers and unmapping MMIO.
 
 LLM assistance was used for code review.
 Runtime testing was not performed due to lack of the required hardware.
 
-Fixes: 081ff398c56c ("scsi: myrb: Add Mylex RAID controller (block interface)")
+Fixes: 77266186397c ("scsi: myrs: Add Mylex RAID controller (SCSI interface)")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/scsi/myrb.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/scsi/myrs.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/scsi/myrb.c b/drivers/scsi/myrb.c
-index 95df6e534..e219779c3 100644
---- a/drivers/scsi/myrb.c
-+++ b/drivers/scsi/myrb.c
-@@ -1236,16 +1236,16 @@ static void myrb_cleanup(struct myrb_hba *cb)
+diff --git a/drivers/scsi/myrs.c b/drivers/scsi/myrs.c
+index 1192b01fa..2d37cd849 100644
+--- a/drivers/scsi/myrs.c
++++ b/drivers/scsi/myrs.c
+@@ -2268,17 +2268,18 @@ static void myrs_cleanup(struct myrs_hba *cs)
  {
- 	struct pci_dev *pdev = cb->pdev;
+ 	struct pci_dev *pdev = cs->pdev;
  
-+	if (cb->mmio_base && cb->disable_intr)
-+		cb->disable_intr(cb->io_base);
-+	if (cb->irq)
-+		free_irq(cb->irq, cb);
++	if (cs->io_base && cs->disable_intr)
++		cs->disable_intr(cs->io_base);
++	if (cs->irq)
++		free_irq(cs->irq, cs);
 +
  	/* Free the memory mailbox, status, and related structures */
- 	myrb_unmap(cb);
+ 	myrs_unmap(cs);
  
--	if (cb->mmio_base) {
--		if (cb->disable_intr)
--			cb->disable_intr(cb->io_base);
-+	if (cb->mmio_base)
- 		iounmap(cb->mmio_base);
--	}
--	if (cb->irq)
--		free_irq(cb->irq, cb);
- 	if (cb->io_addr)
- 		release_region(cb->io_addr, 0x80);
+ 	if (cs->mmio_base) {
+-		if (cs->disable_intr)
+-			cs->disable_intr(cs);
+ 		iounmap(cs->mmio_base);
+ 		cs->mmio_base = NULL;
+ 	}
+-	if (cs->irq)
+-		free_irq(cs->irq, cs);
+ 	if (cs->io_addr)
+ 		release_region(cs->io_addr, 0x80);
  	pci_set_drvdata(pdev, NULL);
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
 2.43.0
 
