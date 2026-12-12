@@ -1,91 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071449;
-	b=Dnjv3y/SO+GT1CPnzHtSuauWfto6GZqtsg8n+o1tootti1Shj9T+k1ikk1HVUZRg7d9N
-	 PA7eXFqqPk+ZLz8ZWgTGn1CGwkHKQz6No7Ig1E/6/2boQ2REf33sMn3yegqOcHe9LmGJz
-	 cytH9HtkgBrtrz8qlg4bYoA9Fgxe54pQSawcHREmiXNA/znAXK3JR4BztgUINyd1MuWKb
-	 +SfVtrc/cpcQ2JxR15F+WMX+LzhJmYHG4TkJtauWTCrV3ebzJLi7XoosY6Fpdy/whJcnF
-	 WLSrkL0Z/yhdIKAKUn7F0C5wFSm2gT5R70e9bBk0kL7yEPRiZ2nh7uCz6YHc0+ZdQug==
+	t=1797071526;
+	b=BfG3WlJ7/bNioUydWpjj7bZ4AquPxyY/3xf+iEjTlnr3ygFkv6lzEMsIPcsT2a20KOiO
+	 k21Pyfcxx0XndirkA3PFRyZFfxh0E0XBUAkv6u0DyQlxyL5Zs5bDVPbKZkC75+qCuGLKJ
+	 0Falw/u8of1rzUbPZtLI+SkPbv9Bco59TKl8VTnuGy1AvzVrmYc0ncPK/yiuuGf9Hjpbu
+	 txzuyXOTENtiCD3IdJMyWlihKj6ZZfF9Bm9Y+xpG5oiQIEvJJIiB1y1u/n3QTpnVprD4+
+	 JNNFsbkL404TIUa9TnbpIu3OqbrdFUNThUlWR22pOJXxWUy9ZueJCvV8pzO849FxFWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071526;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=asfI7Aq7UwLUtmgcxoFUyvzgN2Ei1UZ8KGdRaZM9alk=;
-	b=ncgRDCauDRnR448c1PRj48y47XiNkXBBu9F+ns4JazZp5X64gk2Ka64VZj6YPH6WXOi0
-	 MAmMj7H5iwejX7b8qOwVoL8DtollZd0o8INiB6U7uWAp3Fs0cuPXV2u+A5E3ZCeMRSQ1k
-	 W8NlafsuettyngL6RZMida7YxPHMMCFvzGjaxdv5N0IVvaPuCPLp737VeJrn9Qd+ICZlM
-	 v7IQo/y1iz2dXPnWL+9GTQiSgD/YdaX20wkVkQPmwIu9pSFXu9kydO8crp2YBfnf1VMJH
-	 EQVPhi4BlPqO6dmsHf2qp3TnPRb2Nqo1xDkkzDMAnCTBTPgcokNYpF+wLbbgj0EvrtA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=O3IX6Cg94V4hVIKYVe7e+wmZexEMkJFBnCSDb86Qapo=;
+	b=CmEl97wQCzWK9WOHdH6uBVLNcBLSm0fmmmRq5H285BCKPlxpfIyQ0QZmSdPN0EigLGGH
+	 G2DnzdyfT/g1ZN3L5c2cjV9i+ltjXRK+rntJGoYsPUuN/ya2REPZsBxXlaKu08vcTy0Bq
+	 ASp3P6u1cFspjBFwaz3f//5qph3dVCUJQNGtdeXTZUlSFgoGm47lbEvUjzbvc76THL7vT
+	 0Pd8YaHcMqB18Yvl+EzGGflx8v6H94Dcg/NoUl66ehnJGxncxT2k3h72WE0bTm9u6QOck
+	 l4BBOVObT4jCcrJ7s7/Uo42Q4MDhTZe20nNDzJKtnfRg/h1wUs78mAfTpO2j0VFJtWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWMjpgYo;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KLL5aT1q;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02DB606A31A
-	for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 10:30:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E02DB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE21606A31A
+	for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 10:32:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE21606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWMjpgYo
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso938426b3a.3
-        for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 02:30:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KLL5aT1q
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f4b1592265so239345ad.3
+        for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 02:32:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797071448; x=1797676248; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797071525; x=1797676325; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=asfI7Aq7UwLUtmgcxoFUyvzgN2Ei1UZ8KGdRaZM9alk=;
-        b=NWMjpgYo+s1LN0RKvslqyk0yqgATusM/RXIn8HuC8jb0PdYjASOzQG/R3A2UhCPVpR
-         WWd/JV8WZe/vQZdnzGOXnnSv/hAiNx9DzsmOECbk/B713YV4L3gDUAecobgUKr7S1AZe
-         /1aXlQqvkDGKZHuep4B3Mf+H0L4cxcFNf5v6avzTf1IeSF6aT6MQCyIdGXs5P0ZQ/t8z
-         Ke/4PBsHARCZc/tMYdCebTULwSAzgzquMhqMxhYApYqnbI3tRc45HqER3kxUlgTrJTZl
-         LnJJG5601T6l/zg0g56Xk/fmLuAz3J8VkrHHLpNTBW0WEhMTiCd3sRvWpPxNXvMJaDC5
-         E84g==
+        bh=O3IX6Cg94V4hVIKYVe7e+wmZexEMkJFBnCSDb86Qapo=;
+        b=KLL5aT1qkg4hftE1Kn7LT4M6x3//f8+EHrxA918O++FzVcO6i0tMR2sxLLMB/XQ+1v
+         XcQLTUy8s2V7gig07sMSwMgRMg0QvDwdWWzYPxR9Rovx6EOyUH92B+037zUU3UAerg+D
+         E3KOpQq7R2GLmvGGuzlQatqo6PiDysZxBf8zCZLDf5+XnsCxo24kEcC5HTQqC77AHZ7g
+         gjVkQLsgLc8KxKhHtbofLcJBOD0snoa0CfkkrtXrhBAFeBWIE7byiUu0FAX53PFK8SEt
+         Y9TWlYIru+R/pulqKKhYHBdeb5arGyrzNDERye7gY1Sk8HlR1fPELv3KfI8Gk2IzgiJC
+         UK0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071448; x=1797676248;
+        d=1e100.net; s=20260707; t=1797071525; x=1797676325;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=asfI7Aq7UwLUtmgcxoFUyvzgN2Ei1UZ8KGdRaZM9alk=;
-        b=p2J+b/sAkUPQApudA2sUqxX11jxeFGrG2rZwTrQrphiIRGQp2EUnPP1xjWufwm7onH
-         IgpP3qgIDhi5ZR9QZ1oc2qjhMA9aJTR7s53qvo3EntiC5KfbCGmnc+kibJ/SZFHCLwCG
-         Zz2V1NbIHndLHA4JHo7V5Cu8nly7O12yAhGvb4DcSOx7Y7tTkZ11ZcB/tB6Vdyr1OwRH
-         ZAuWu/I9N3QXFnpu0wZLydjJbM1jcgbzbeV4YdoOcledefGCf9czLMr50wU89C4jklAj
-         O4hA9iLrx3LqNZbL4Fti3B7/xeBO+3j95iAftMfxhGhzMiDEVgcGo9Dt0pVbBmsKiSxz
-         dJBg==
-X-Forwarded-Encrypted: i=1; AL+hErGDdQoOFapimnyCjOlpiwNN3vtQAzxTWc4c0gLYVdVydFAQEUZUI5OOlMXjG5YJzq3BIPPRrl7jBuG/@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9HdY6bCSTGCrjsBzTmRyNK9k51rPzLTKozf1FyDmqQGvphAL3
-	6YutY7LwtPvvqjaMhtOc0AcC/0R2NI1Rm4gG6QlReaDMGwaFiMX42sI7
-X-Gm-Gg: AZFdTZcMcNSvkMBxAFAKkYxOTEn1c6W87w3DYkJ7DfohLUCx4AT2LwByxSHQqRG+rMY
-	vpj69OYhzt2igxmhbMjQwA2klN9xYRjGk9hckmWcdC9I3zQO6J93wS4lsCjD+47FdzgiTmh6vVK
-	iSVMGTpG9Ecq9j38wXaPxKkM8NhwNhEY6S89LV09RkgE3Q9E1mYLBxEaq9C/VOJL0D91Bjismae
-	OImE8leYielUyNLm9ofSaEjRYEvisSpVOjob0S+PiOz9bQs9IDvA1juFQPVFsmw1oHd324W640J
-	ITbKPAPueoQ5n9q8zvUc7yuDDBKfyw5eE4LGJze9gSojRj21bDc7v4nYsdVcocAzEu8VBr9ck1b
-	nCJNJtLIuZ/DXd3+S4uZoanIA6kj6ONS4Zt2zLOvw6d1uCgSTFnKzKrGjbQQ3zCu+q0O/RFZSmt
-	0RnkIoetpKMfU8tSMjJU2TFsTAi2xgw3PO0/5FwbBOSk+BO4Ch9niG+bAUsfvfqkGBZgTtg+zTv
-	0yJeUmSgqTirgvsdre9seGOD6Yt2WBud+d6FKyHoXC60t+ygiTQCxby7282l5hb0osDLJtwxrHm
-	/5RNo4ygF3r6RpV5VL51oXJOzCInNw==
-X-Received: by 2002:a05:6a00:179a:b0:8e0:2018:1480 with SMTP id d2e1a72fcca58-8e98402d1eamr1142503b3a.42.1797071447547;
-        Sat, 12 Dec 2026 02:30:47 -0800 (PST)
+        bh=O3IX6Cg94V4hVIKYVe7e+wmZexEMkJFBnCSDb86Qapo=;
+        b=lZUNZKBcSbE7fy5Mz04plnQVbPgDYNhUoW0p/UutZAnZW3sOPUm8P9gcMPgCTW3ogX
+         ejPFQ8AXlguR3Ea/V0syJxl4CE8ECYhtkm6nOIlV5OJv5YnGIuNrxix/CErPbw0iTxSM
+         iWxxYAtzt7aMoRDfZD3bh1qaSN3XlRinPzxrOplyJsYwL+Mo965YhJH6LHyzGp0i+Ms4
+         rXKE4xQQ5mbApHXbxSgKNqOuXcD7nW2owYaGh8hcVNWHKvi3mo4h2SkxKhdaabsUmmhC
+         vSMgD5FDK4xpz81QKB0gu5RnZtuUOAG+uBjzRAV/KdqjBzi7eRSCTv8fxQhqbOdIaiQW
+         yLkw==
+X-Gm-Message-State: AB4q+uFA5qGGhRyylk+A62oAU3fXlXpF8CyqVGLqOksHKdZuT5ZVwP7f
+	LdvFmRAK4YU5rJa2aEKp5iA5TDL8hIjGZaKppBlq/uFURchhlEtrtGBQ
+X-Gm-Gg: AZFdTZcdFXH/8fpWsjhp6UP27xCuh4Q/Tqa0BjbpCVYxZF9qb5x9R6aCUQp+ZZpFy3b
+	fNROgDUHceoxGZHYK1Aip5VSfOZwPVJ68wA+M5VPRZncZS6bAsIv12+aA/etXlNkIwroLr8Miqx
+	NLgOwYTfd40dk718gnCBDz8ke1JQmsZu+V2DooXKCFjUrr/esO2ulUCd2M21GeXnVpiqQK7jbeh
+	0/gVnmEspW4EY6cZz8uvY1lqmNh/gXGfORX8kZG7m4GMTq2oAUlOp6FNREeKL/1aHN+kuqfA47D
+	BJ6096OCWQkIlRvBDA0MScIox8BFpnerPYa9Q/L5Ij9mVcd4eLJq8W9Qh/ZxJUcWqlhWnmurzc2
+	r1Sl8H1EpvmoPXnxrhl+XmSAiS6w/N9By2mKEtbEaAwQqua3lopqiKR+kM9mzToM2YZpMWx+Eb3
+	+wNIWKsE57Kh5WjhsTPd+Wyx2stWZffgr4D7JivGRqL6BLjjsepDV87I0rpXoURB3GmkGOHldLC
+	84klCzGh+rgUT7hsVY+Vca4SvAsN86jSVNzb38rv5roE1gh8Ndhwn6YlRpTDPM3PJeVIPdhDvh+
+	F+FqORkQfjbKEkANXBLl6WzD7wedJQ==
+X-Received: by 2002:a17:902:fc44:b0:2f0:4dea:d2b9 with SMTP id d9443c01a7336-2f49f544f67mr9707675ad.28.1797071524292;
+        Sat, 12 Dec 2026 02:32:04 -0800 (PST)
 Received: from dbg-srv ([185.220.239.100])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44d93828sm9724b3a.31.2026.12.12.02.30.45
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm433095ad.18.2026.12.12.02.32.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:30:47 -0800 (PST)
+        Sat, 12 Dec 2026 02:32:04 -0800 (PST)
 From: Jia Jia <physicalmtea@gmail.com>
 To: "Martin K . Petersen" <mkp@kernel.org>
-Cc: Sagi Grimberg <sagig@mellanox.com>,
-	linux-scsi@vger.kernel.org,
+Cc: linux-scsi@vger.kernel.org,
 	target-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: target: reject undersized passthrough data scatterlists
-Date: Sat, 12 Dec 2026 10:30:36 +0000
-Message-ID: <20261212103036.13461-1-physicalmtea@gmail.com>
+Subject: [PATCH] scsi: target: sbc: reject protected WRITE SAME before DIF processing
+Date: Sat, 12 Dec 2026 10:31:53 +0000
+Message-ID: <20261212103153.13627-1-physicalmtea@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -98,18 +95,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-transport_generic_map_mem_to_cmd() relies on SCF_OVERFLOW_BIT to reject
-short fabric buffers. For protected I/O, sbc_check_prot() overwrites
-cmd->data_length with the CDB data length before target_cmd_size_check()
-runs. A short data SGL can therefore reach the backend and software DIF
-processing without the overflow flag being set.
-
-Check that the supplied data SGL covers cmd->data_length before accepting
-it. Bound the walk by sgl_count and use the existing failure path for
-short lists.
-
-A protected WRITE(10) requesting one 512-byte block with 256-byte and
-100-byte data SG entries overruns the second entry:
+WRITE SAME carries one logical block, but sbc_setup_write_same() passes
+the destination block count to sbc_check_prot(). With WRPROTECT set,
+this can inflate cmd->data_length beyond the supplied data SGL. A
+protected WRITE SAME spanning multiple blocks produces this report
+before the backend is reached:
 
   BUG: KASAN: use-after-free in crc_t10dif_update+0x91/0xf0
   Read of size 1
@@ -123,43 +113,33 @@ A protected WRITE(10) requesting one 512-byte block with 256-byte and
    __target_submit+0x93/0x190 [target_core_mod]
    target_queued_submit_work+0x56/0x160 [target_core_mod]
 
-Fixes: e2a4f55c6498 ("TARGET/sbc,loopback: Adjust command data length in case pi exists on the wire")
+The fileio and iblock backends already reject non-normal protection
+operations for WRITE SAME. Reject them in sbc_setup_write_same(), before
+protection SGL allocation or DIF processing, using the same sense reason.
+Checking prot_op also covers protection insertion with WRPROTECT=0.
+
+Fixes: afd73f1b60fc ("target: Perform PROTECT sanity checks for WRITE_SAME")
 Signed-off-by: Jia Jia <physicalmtea@gmail.com>
 ---
- drivers/target/target_core_transport.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/target/target_core_sbc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index e029b8303aa2..85107acd5f2e 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -1678,6 +1678,10 @@ sense_reason_t
- transport_generic_map_mem_to_cmd(struct se_cmd *cmd, struct scatterlist *sgl,
- 		u32 sgl_count, struct scatterlist *sgl_bidi, u32 sgl_bidi_count)
- {
-+	struct scatterlist *sg;
-+	u32 remaining = cmd->data_length;
-+	unsigned int i;
-+
- 	if (!sgl || !sgl_count)
- 		return 0;
+diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
+index d50be66d32b9..e8b4c17a7994 100644
+--- a/drivers/target/target_core_sbc.c
++++ b/drivers/target/target_core_sbc.c
+@@ -342,6 +342,11 @@ sbc_setup_write_same(struct se_cmd *cmd, unsigned char flags,
+ 	if (ret)
+ 		return ret;
  
-@@ -1692,6 +1696,15 @@ transport_generic_map_mem_to_cmd(struct se_cmd *cmd, struct scatterlist *sgl,
- 		return TCM_INVALID_CDB_FIELD;
- 	}
- 
-+	/* CDB parsing may have increased data_length without setting overflow. */
-+	for_each_sg(sgl, sg, sgl_count, i) {
-+		remaining -= min(remaining, sg->length);
-+		if (!remaining)
-+			break;
++	if (cmd->prot_op) {
++		pr_err_ratelimited("WRITE_SAME: Protection information not supported\n");
++		return TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
 +	}
-+	if (remaining)
-+		return TCM_INVALID_CDB_FIELD;
 +
- 	cmd->t_data_sg = sgl;
- 	cmd->t_data_nents = sgl_count;
- 	cmd->t_bidi_data_sg = sgl_bidi;
+ 	cmd->execute_cmd = ops->execute_write_same;
+ 	return 0;
+ }
 
 base-commit: 0caf783ff13f7742f816097f9beab830026a5983
 -- 
