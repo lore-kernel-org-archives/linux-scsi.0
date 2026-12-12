@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065311;
-	b=bv79/VgHSA1rAYzPklGV5xlDggs7Fs6Z1PjUZTQOg0pvMyiRQLrJM7Cfa3OZKCMiIYYO
-	 Xi/FYHH71Dz5AOoxzw2ERBsYT42uEXsvGY7Y2OH3nHeoMnDFp5JnKOqGTnUw3H5sJb8W+
-	 tXeSlzhGftUtqEgjtJMI07Cnb3/7CiRGEZFjk8CKWWnPedqiCEYg05QPUS124X3CA2MbJ
-	 qTK+YSRFRIjBa7zcw5yBh659N5HHtl/m+sB5JKBoYon94W11QpdMRXVgOd581GfIb+apf
-	 pvJUELDGT2ChMkY3q8o+Xebfr1HPZ4SesLfPhNrsK3gsVEmWk4EpNjaQeHkGNjb1j7g==
+	t=1797066687;
+	b=lxttCwqccpXTsbprTQy2bH6yTEvxGcZYktyZe7CdnNSwhv6Z3DLrmVXb4/C08SySArQw
+	 d7fjht9+3cfBTslMDFR9YzXQt0tx9CYNCy6f/kZ2WtmtshC/bsHj1rTC5ky5ua9L9/+sg
+	 aOKFHBuOeHemEjxsEGOFTM0KFNJU6k+bAZCCDb3hdMTFqb6sIu3h+5F4o3kxgUanBN0a4
+	 GcqU5Ef+1wt0XydNQvb1KlzufTmDxYRkaQppKO6pA7b5+dPUGzo+NkMD7Jyig5G1oTfvL
+	 WjSpk/9rue3WL81g+JwQZlpXqDzAdYW7lq4EhSLZNzOwIQX/nj1ejVjwk98okq8Wb8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065311;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Fg6KHxbxE2Bt6yAYUJh3qGALBtjAWYnbCLrmFzQGW6I=;
-	b=lFnRwA0g9DOHT9/pWNtho4ILRrJQv7hoDrsMFxpKcQ7Tq12Tj86Q3AA9uEqUUGUQjCYB
-	 7PUsl3ZPVMfdJaH70FCkWTEs4/caDhqv0NNa86tV6eTciA1ferPavlXMDKHo6SapSrJjT
-	 RihvV6b8t8YtGUgIhVZipYuqgucB6VbS0owip3VFYp20I9EOsKdsrg4vye4UyXvjUipgN
-	 sY6TCt2qZ7Qe924aiWzn8MB80SwCUnF7dXp//+iyjDtY1o9ijfre+U6MKGo1sv/kqOJZA
-	 V3ENp0r8ctmTNotnqx/pQlMFHaOIQ9fFBB1ZIPJVQJFtbqsT0QSajdZ0Kf92tRpYL4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066687;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Qxn8j3gMfuXpqC2SRcZR+L9/tHqm4MnAoMolKvIPOqM=;
+	b=Tbr+3bzwn7Y8PiCAh4+7Avg0DxlFDHH2Hm7ndZfuOu3NKac827Nsuv326dbFJhHIJ984
+	 zyDzgSxEZD5v3F1Zw0K9sHDbsGI9HjCEm2pkWRmrgZrfyHsiH0v6BYotmQoxe10gL9M0S
+	 2cAmaE7tuyJWKk6uOCBJxUjlibY5wF6D5inFeu8b7SlRt5+WV0CAbVW2VP13xqIUWp+0l
+	 DneufPHbLuT0B6etHT04wepb4iY618LA0AaV5nYZHsg4RUgHfH/G3QaSxEAXQDmh5Bzsy
+	 LJM4lW7XIZlDN95CenUSAmP/Ayi9QNUXGAKkPJov0UDIwlKMqGvObwiTkXmYhKNCi8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OcxbIzOw;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/jsMlWW";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9101D606A689;
-	Sat, 12 Dec 2026 08:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9101D606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47BD606A31A
+	for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 09:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OcxbIzOw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fg
-	6KHxbxE2Bt6yAYUJh3qGALBtjAWYnbCLrmFzQGW6I=; b=OcxbIzOww0m+3BpeE0
-	QyEwLf8LFJCaZ1MengL0Y/fkYoPPN5pL0NyqitLSEF7ldRR2wgkVHUiR1YYDXR2/
-	HRdlX8ioqCw1ruc4jishssc7547WyXOlnLO9gujO+sdjVfNDaliNdIH36cmNRbDh
-	b5FQg9VNZETIXPOH0BD1l9CJI=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3nyg6Ch1rinKxOA--.64034S2;
-	Sat, 12 Dec 2026 16:47:56 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Nilesh Javali <njavali@marvell.com>,
-	Manish Rangankar <mrangankar@marvell.com>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] scsi: qla4xxx: guard and synchronize fw_ddb_index during session teardown
-Date: Sat, 12 Dec 2026 16:47:54 +0800
-Message-ID: <20261212084754.58853-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/jsMlWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9851F00936;
+	Sat, 12 Dec 2026 09:11:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797066687;
+	bh=Qxn8j3gMfuXpqC2SRcZR+L9/tHqm4MnAoMolKvIPOqM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U/jsMlWWcy+DOLk8BsWqhbMuK/jBR+ZkvQ+E9eHNX4gQSsyCfmu1XjUUUj8pQIBv1
+	 rWrGPem90c5ETv9EAh8k71GGBNWdA9m+M5FL76t2+2PRP9NvYUjUQPAD9sb227Fkyt
+	 ZPkoKKB6OG7yYHOw7eQBwlF/Dz3jTsUfuRjRKpVcbL5M+Q/EEsyzxqQDjAdrv99OTH
+	 rh5ViRlTyHEgj0demujavkxlW2+piHbptRCGG3qRIprFW2Mjpi5Bu7z8/ySqbiRWmn
+	 wwX455JFzNYtJ3h4ONWrRRRmT0Dig8U79IDGfEAAnrEzLqBQO38DF0gp4sXzbkKhW9
+	 Yx10Un2otnwrA==
+Message-ID: <sashiko-outbox-265264@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] scsi: qla4xxx: guard and synchronize fw_ddb_index
+ during session teardown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ziheng Wei" <zihengw03@163.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <20261212084754.58853-1-zihengw03@163.com>
+References: <20261212084754.58853-1-zihengw03@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -63,384 +60,184 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3nyg6Ch1rinKxOA--.64034S2
-X-Coremail-Antispam: 1Uf129KBjvAXoW3uw17WF4fWr48ZF1DWr4fAFb_yoW8Wr1rXo
-	W7G3W3Xay8G3WUJw4kKF1kJFWrta98J393CF4kZrZxWF47ZFWayas2yw13uasIqF10vFsr
-	Ary7t390qryIyr1Un29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU6v38DUUUU
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h2zBGsdCj1OoQAA3q
+Date: Sat, 12 Dec 2026 09:11:27 +0000
 
-qla4xxx_setup_flash_ddb_entry() initializes ddb_entry->fw_ddb_index to
-INVALID_ENTRY (0xFFFF).  If qla4xxx_sysfs_ddb_logout_sid() or
-qla4xxx_session_destroy() runs on a session that never obtained a valid
-firmware DDB index, passing fw_ddb_index == 0xFFFF to
-qla4xxx_get_fwddb_entry(), qla4xxx_session_logout_ddb(),
-qla4xxx_clear_ddb_entry(), qla4xxx_free_ddb(), and
-clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map) sends invalid
-mailbox commands and writes out of bounds past both
-ha->fw_ddb_index_map[MAX_DDB_ENTRIES] and ha->ddb_idx_map.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] scsi: qla4xxx: stale AEN clears newly reallocated
+  ha->ddb_idx_map bit
+- [Medium] scsi: qla4xxx: unlocked fw_ddb_index_map publish in
+  qla4xxx_session_create()
+- [Medium] scsi: qla4xxx: missing login_mutex sync in
+  qla4xxx_destroy_fw_ddb_session()
+--
 
-Additionally, qla4xxx_login_flash_ddb() (invoked both from ha->dpc_work
-and directly from qla4xxx_probe_adapter()) allocates and publishes
-ddb_entry->fw_ddb_index without checking DF_DISABLE_RELOGIN or
-serializing with session teardown, while qla4xxx_process_ddb_changed()
-looks up ha->fw_ddb_index_map[], clears ha->ddb_idx_map[] on NULL, and
-invokes ddb_entry->ddb_change() (which also clears ha->ddb_idx_map[]
-while the mapping is still live) without holding ha->hardware_lock or
-taking a session reference.  Finally, qla4xxx_sysfs_ddb_logout_sid()
-calls clear_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags) after
-iscsi_session_teardown(ddb_entry->sess), writing to freed memory.
+commit 545c93810514841c86e419dea4fb842c4535f41f
+Author: Ziheng Wei <zihengw03@163.com>
 
-Fix these issues by:
-- Adding a per-DDB login_mutex initialized on session setup and held
-  across qla4xxx_login_flash_ddb().  Checking DF_DISABLE_RELOGIN under
-  login_mutex ensures no new index is allocated or published once
-  teardown starts, and waiting on login_mutex in teardown synchronizes
-  with both DPC-queued and direct probe-time login calls without
-  flushing adapter-wide ha->dpc_work under rx_queue_mutex.
-- Publishing ddb_entry->fw_ddb_index, ha->fw_ddb_index_map[], and
-  ha->tot_ddbs under ha->hardware_lock inside qla4xxx_login_flash_ddb().
-- Skipping firmware mailbox commands during teardown when
-  fw_ddb_index >= MAX_DDB_ENTRIES, and performing qla4xxx_free_ddb(),
-  clear_bit(fw_ddb_index, ha->ddb_idx_map), and fw_ddb_index reset
-  atomically under login_mutex and ha->hardware_lock after
-  qla4xxx_clear_ddb_entry() (removing premature clear_bit() from
-  qla4xxx_ddb_change() so index ownership is always released at
-  teardown).
-- Taking ha->hardware_lock in qla4xxx_process_ddb_changed() across the
-  map lookup, NULL-map clear_bit(), and get_device(&cls_sess->dev), then
-  serializing ddb_entry->ddb_change() under login_mutex (rechecking
-  fw_ddb_index and DF_DISABLE_RELOGIN) so in-flight AEN callbacks cannot
-  race with teardown or index reuse.
-- Removing the post-teardown clear_bit(DF_DISABLE_RELOGIN, ...) UAF
-  write in qla4xxx_sysfs_ddb_logout_sid().
+scsi: qla4xxx: guard and synchronize fw_ddb_index during session teardown
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 with
-W=1; no QLogic ISP4xxx/ISP8xxx hardware available for runtime testing.
+This commit adds a per-DDB login_mutex and ha->hardware_lock synchronization
+around flash DDB login, AEN processing, and session teardown, guards firmwa=
+re
+mailbox calls against invalid fw_ddb_index values, and removes a post-teard=
+own
+clear_bit() in qla4xxx_sysfs_ddb_logout_sid().
 
-Fixes: 13483730a13b ("[SCSI] qla4xxx: fix flash/ddb support")
-Fixes: 99c6a33b47c8 ("[SCSI] qla4xxx: Allow removal of failed session using logout.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-Changes in v3:
-- Replace flush_work(&ha->dpc_work) and the lockless login rollback path
-  with a per-DDB login_mutex held across qla4xxx_login_flash_ddb(),
-  qla4xxx_process_ddb_changed() callbacks, and teardown index release.
-  This avoids flushing an uninitialized ha->dpc_work during probe,
-  avoids stalling global rx_queue_mutex on adapter-wide DPC work, covers
-  direct probe-time login calls, and eliminates the v2 rollback AEN race.
-- Serialize qla4xxx_process_ddb_changed() with ha->hardware_lock,
-  get_device(&cls_sess->dev), and login_mutex; keep qla4xxx_free_ddb(),
-  unconditional clear_bit(), and fw_ddb_index = INVALID_ENTRY together
-  under login_mutex + ha->hardware_lock after qla4xxx_clear_ddb_entry();
-  and drop the premature clear_bit() in qla4xxx_ddb_change().
-- v2: https://lore.kernel.org/r/20261209100351.204443-1-zihengw03@163.com
-- v1: https://lore.kernel.org/r/20261206075110.91357-1-zihengw03@163.com
- drivers/scsi/qla4xxx/ql4_def.h  |  1 +
- drivers/scsi/qla4xxx/ql4_init.c | 48 ++++++++++++++++------
- drivers/scsi/qla4xxx/ql4_os.c   | 70 +++++++++++++++++++++++++++------
- 3 files changed, 93 insertions(+), 26 deletions(-)
+> diff --git a/drivers/scsi/qla4xxx/ql4_init.c b/drivers/scsi/qla4xxx/ql4_i=
+nit.c
+> index 301bc09c83650..14ea4ed9aee08 100644
+> --- a/drivers/scsi/qla4xxx/ql4_init.c
+> +++ b/drivers/scsi/qla4xxx/ql4_init.c
 
-diff --git a/drivers/scsi/qla4xxx/ql4_def.h b/drivers/scsi/qla4xxx/ql4_def.h
-index 5e683ba49..830c97127 100644
---- a/drivers/scsi/qla4xxx/ql4_def.h
-+++ b/drivers/scsi/qla4xxx/ql4_def.h
-@@ -296,6 +296,7 @@ struct ddb_entry {
- 	struct iscsi_cls_session *sess;
- 	struct iscsi_cls_conn *conn;
- 
-+	struct mutex login_mutex;	/* serialize DDB login, AEN & teardown */
- 	uint16_t fw_ddb_index;	/* DDB firmware index */
- 	uint32_t fw_ddb_device_state; /* F/W Device State  -- see ql4_fw.h */
- 	uint16_t ddb_type;
-diff --git a/drivers/scsi/qla4xxx/ql4_init.c b/drivers/scsi/qla4xxx/ql4_init.c
-index 301bc09c8..14ea4ed9a 100644
---- a/drivers/scsi/qla4xxx/ql4_init.c
-+++ b/drivers/scsi/qla4xxx/ql4_init.c
-@@ -1043,7 +1043,6 @@ int qla4xxx_ddb_change(struct scsi_qla_host *ha, uint32_t fw_ddb_index,
- 			status = QLA_SUCCESS;
- 			break;
- 		case DDB_DS_NO_CONNECTION_ACTIVE:
--			clear_bit(fw_ddb_index, ha->ddb_idx_map);
- 			status = QLA_SUCCESS;
- 			break;
- 		}
-@@ -1169,25 +1168,36 @@ int qla4xxx_process_ddb_changed(struct scsi_qla_host *ha,
- 				uint32_t state, uint32_t conn_err)
- {
- 	struct ddb_entry *ddb_entry;
-+	struct iscsi_cls_session *cls_sess;
-+	unsigned long flags;
- 
- 	/* check for out of range index */
- 	if (fw_ddb_index >= MAX_DDB_ENTRIES)
- 		goto exit_ddb_event;
- 
--	/* Get the corresponging ddb entry */
-+	/* Get the corresponding ddb entry */
-+	spin_lock_irqsave(&ha->hardware_lock, flags);
- 	ddb_entry = qla4xxx_lookup_ddb_by_fw_index(ha, fw_ddb_index);
- 	/* Device does not currently exist in our database. */
- 	if (ddb_entry == NULL) {
--		ql4_printk(KERN_ERR, ha, "%s: No ddb_entry at FW index [%d]\n",
--			   __func__, fw_ddb_index);
--
- 		if (state == DDB_DS_NO_CONNECTION_ACTIVE)
- 			clear_bit(fw_ddb_index, ha->ddb_idx_map);
-+		spin_unlock_irqrestore(&ha->hardware_lock, flags);
- 
-+		ql4_printk(KERN_ERR, ha, "%s: No ddb_entry at FW index [%d]\n",
-+			   __func__, fw_ddb_index);
- 		goto exit_ddb_event;
- 	}
-+	cls_sess = ddb_entry->sess;
-+	get_device(&cls_sess->dev);
-+	spin_unlock_irqrestore(&ha->hardware_lock, flags);
- 
--	ddb_entry->ddb_change(ha, fw_ddb_index, ddb_entry, state);
-+	mutex_lock(&ddb_entry->login_mutex);
-+	if (ddb_entry->fw_ddb_index == fw_ddb_index &&
-+	    !test_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags))
-+		ddb_entry->ddb_change(ha, fw_ddb_index, ddb_entry, state);
-+	mutex_unlock(&ddb_entry->login_mutex);
-+	put_device(&cls_sess->dev);
- 
- exit_ddb_event:
- 	return QLA_ERROR;
-@@ -1208,6 +1218,8 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
- 	struct dev_db_entry *fw_ddb_entry = NULL;
- 	dma_addr_t fw_ddb_dma;
- 	uint32_t mbx_sts = 0;
-+	unsigned long flags;
-+	u16 ddb_index;
- 	int ret;
- 
- 	sess = cls_session->dd_data;
-@@ -1220,9 +1232,14 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
- 	if (ddb_entry->ddb_type != FLASH_DDB) {
- 		DEBUG2(ql4_printk(KERN_INFO, ha,
- 				  "Skipping login to non FLASH DB"));
--		goto exit_login;
-+		return;
- 	}
- 
-+	mutex_lock(&ddb_entry->login_mutex);
-+
-+	if (test_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags))
-+		goto exit_login;
-+
- 	fw_ddb_entry = dma_pool_alloc(ha->fw_ddb_dma_pool, GFP_KERNEL,
- 				      &fw_ddb_dma);
- 	if (fw_ddb_entry == NULL) {
-@@ -1230,20 +1247,24 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
- 		goto exit_login;
- 	}
- 
--	if (ddb_entry->fw_ddb_index == INVALID_ENTRY) {
--		ret = qla4xxx_get_ddb_index(ha, &ddb_entry->fw_ddb_index);
-+	ddb_index = ddb_entry->fw_ddb_index;
-+	if (ddb_index == INVALID_ENTRY) {
-+		ret = qla4xxx_get_ddb_index(ha, &ddb_index);
- 		if (ret == QLA_ERROR)
- 			goto exit_login;
- 
--		ha->fw_ddb_index_map[ddb_entry->fw_ddb_index] = ddb_entry;
-+		spin_lock_irqsave(&ha->hardware_lock, flags);
-+		ddb_entry->fw_ddb_index = ddb_index;
-+		ha->fw_ddb_index_map[ddb_index] = ddb_entry;
- 		ha->tot_ddbs++;
-+		spin_unlock_irqrestore(&ha->hardware_lock, flags);
- 	}
- 
- 	memcpy(fw_ddb_entry, &ddb_entry->fw_ddb_entry,
- 	       sizeof(struct dev_db_entry));
--	ddb_entry->sess->target_id = ddb_entry->fw_ddb_index;
-+	ddb_entry->sess->target_id = ddb_index;
- 
--	ret = qla4xxx_set_ddb_entry(ha, ddb_entry->fw_ddb_index,
-+	ret = qla4xxx_set_ddb_entry(ha, ddb_index,
- 				    fw_ddb_dma, &mbx_sts);
- 	if (ret == QLA_ERROR) {
- 		DEBUG2(ql4_printk(KERN_ERR, ha, "Set DDB failed\n"));
-@@ -1251,7 +1272,7 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
- 	}
- 
- 	ddb_entry->fw_ddb_device_state = DDB_DS_LOGIN_IN_PROCESS;
--	ret = qla4xxx_conn_open(ha, ddb_entry->fw_ddb_index);
-+	ret = qla4xxx_conn_open(ha, ddb_index);
- 	if (ret == QLA_ERROR) {
- 		ql4_printk(KERN_ERR, ha, "%s: Login failed: %s\n", __func__,
- 			   sess->targetname);
-@@ -1261,5 +1282,6 @@ void qla4xxx_login_flash_ddb(struct iscsi_cls_session *cls_session)
- exit_login:
- 	if (fw_ddb_entry)
- 		dma_pool_free(ha->fw_ddb_dma_pool, fw_ddb_entry, fw_ddb_dma);
-+	mutex_unlock(&ddb_entry->login_mutex);
- }
- 
-diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
-index c9d9fc7c8..539afdc44 100644
---- a/drivers/scsi/qla4xxx/ql4_os.c
-+++ b/drivers/scsi/qla4xxx/ql4_os.c
-@@ -3122,6 +3122,7 @@ qla4xxx_session_create(struct iscsi_endpoint *ep,
- 
- 	sess = cls_sess->dd_data;
- 	ddb_entry = sess->dd_data;
-+	mutex_init(&ddb_entry->login_mutex);
- 	ddb_entry->fw_ddb_index = ddb_index;
- 	ddb_entry->fw_ddb_device_state = DDB_DS_NO_CONNECTION_ACTIVE;
- 	ddb_entry->ha = ha;
-@@ -3145,6 +3146,7 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
- 	struct dev_db_entry *fw_ddb_entry = NULL;
- 	dma_addr_t fw_ddb_entry_dma;
- 	uint32_t ddb_state;
-+	u16 fw_ddb_index;
- 	int ret;
- 
- 	sess = cls_sess->dd_data;
-@@ -3153,6 +3155,18 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
- 	DEBUG2(ql4_printk(KERN_INFO, ha, "%s: host: %ld\n", __func__,
- 			  ha->host_no));
- 
-+	if (ddb_entry->ddb_type == FLASH_DDB) {
-+		set_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags);
-+		mutex_lock(&ddb_entry->login_mutex);
-+		mutex_unlock(&ddb_entry->login_mutex);
-+	}
-+
-+	spin_lock_irqsave(&ha->hardware_lock, flags);
-+	fw_ddb_index = ddb_entry->fw_ddb_index;
-+	spin_unlock_irqrestore(&ha->hardware_lock, flags);
-+	if (fw_ddb_index >= MAX_DDB_ENTRIES)
-+		goto destroy_session;
-+
- 	fw_ddb_entry = dma_alloc_coherent(&ha->pdev->dev, sizeof(*fw_ddb_entry),
- 					  &fw_ddb_entry_dma, GFP_KERNEL);
- 	if (!fw_ddb_entry) {
-@@ -3163,7 +3177,7 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
- 
- 	wtime = jiffies + (HZ * LOGOUT_TOV);
- 	do {
--		ret = qla4xxx_get_fwddb_entry(ha, ddb_entry->fw_ddb_index,
-+		ret = qla4xxx_get_fwddb_entry(ha, fw_ddb_index,
- 					      fw_ddb_entry, fw_ddb_entry_dma,
- 					      NULL, NULL, &ddb_state, NULL,
- 					      NULL, NULL);
-@@ -3178,12 +3192,20 @@ static void qla4xxx_session_destroy(struct iscsi_cls_session *cls_sess)
- 	} while ((time_after(wtime, jiffies)));
- 
- destroy_session:
--	qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
--	if (test_and_clear_bit(DDB_CONN_CLOSE_FAILURE, &ddb_entry->flags))
--		clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
-+	if (fw_ddb_index < MAX_DDB_ENTRIES)
-+		qla4xxx_clear_ddb_entry(ha, fw_ddb_index);
-+
-+	mutex_lock(&ddb_entry->login_mutex);
- 	spin_lock_irqsave(&ha->hardware_lock, flags);
--	qla4xxx_free_ddb(ha, ddb_entry);
-+	fw_ddb_index = ddb_entry->fw_ddb_index;
-+	if (fw_ddb_index < MAX_DDB_ENTRIES) {
-+		qla4xxx_free_ddb(ha, ddb_entry);
-+		clear_bit(fw_ddb_index, ha->ddb_idx_map);
-+		clear_bit(DDB_CONN_CLOSE_FAILURE, &ddb_entry->flags);
-+		ddb_entry->fw_ddb_index = INVALID_ENTRY;
-+	}
- 	spin_unlock_irqrestore(&ha->hardware_lock, flags);
-+	mutex_unlock(&ddb_entry->login_mutex);
- 
- 	iscsi_session_teardown(cls_sess);
- 
-@@ -6934,6 +6956,7 @@ static int qla4xxx_sess_conn_setup(struct scsi_qla_host *ha,
- 	module_put(qla4xxx_iscsi_transport.owner);
- 	sess = cls_sess->dd_data;
- 	ddb_entry = sess->dd_data;
-+	mutex_init(&ddb_entry->login_mutex);
- 	ddb_entry->sess = cls_sess;
- 
- 	cls_sess->recovery_tmo = ql4xsess_recovery_tmo;
-@@ -7628,6 +7651,8 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
- 	unsigned long flags;
- 	unsigned long wtime;
- 	uint32_t ddb_state;
-+	u16 fw_ddb_index;
-+	bool relogin_disabled;
- 	int options;
- 	int ret = 0;
- 
-@@ -7659,10 +7684,24 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
- 		goto exit_ddb_logout;
- 	}
- 
--	if (test_and_set_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags))
-+	relogin_disabled = test_and_set_bit(DF_DISABLE_RELOGIN,
-+					    &ddb_entry->flags);
-+	mutex_lock(&ddb_entry->login_mutex);
-+	mutex_unlock(&ddb_entry->login_mutex);
-+
-+	spin_lock_irqsave(&ha->hardware_lock, flags);
-+	fw_ddb_index = ddb_entry->fw_ddb_index;
-+	spin_unlock_irqrestore(&ha->hardware_lock, flags);
-+	if (fw_ddb_index >= MAX_DDB_ENTRIES) {
-+		atomic_set(&ddb_entry->retry_relogin_timer, INVALID_ENTRY);
-+		atomic_set(&ddb_entry->relogin_timer, 0);
-+		goto ddb_logout_clr_sess;
-+	}
-+
-+	if (relogin_disabled)
- 		goto ddb_logout_init;
- 
--	ret = qla4xxx_get_fwddb_entry(ha, ddb_entry->fw_ddb_index,
-+	ret = qla4xxx_get_fwddb_entry(ha, fw_ddb_index,
- 				      fw_ddb_entry, fw_ddb_entry_dma,
- 				      NULL, NULL, &ddb_state, NULL,
- 				      NULL, NULL);
-@@ -7693,7 +7732,7 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
- 	memset(fw_ddb_entry, 0, sizeof(*fw_ddb_entry));
- 	wtime = jiffies + (HZ * LOGOUT_TOV);
- 	do {
--		ret = qla4xxx_get_fwddb_entry(ha, ddb_entry->fw_ddb_index,
-+		ret = qla4xxx_get_fwddb_entry(ha, fw_ddb_index,
- 					      fw_ddb_entry, fw_ddb_entry_dma,
- 					      NULL, NULL, &ddb_state, NULL,
- 					      NULL, NULL);
-@@ -7708,7 +7747,8 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
- 	} while ((time_after(wtime, jiffies)));
- 
- ddb_logout_clr_sess:
--	qla4xxx_clear_ddb_entry(ha, ddb_entry->fw_ddb_index);
-+	if (fw_ddb_index < MAX_DDB_ENTRIES)
-+		qla4xxx_clear_ddb_entry(ha, fw_ddb_index);
- 	/*
- 	 * we have decremented the reference count of the driver
- 	 * when we setup the session to have the driver unload
-@@ -7718,14 +7758,18 @@ static int qla4xxx_sysfs_ddb_logout_sid(struct iscsi_cls_session *cls_sess)
- 	try_module_get(qla4xxx_iscsi_transport.owner);
- 	iscsi_destroy_endpoint(ddb_entry->conn->ep);
- 
-+	mutex_lock(&ddb_entry->login_mutex);
- 	spin_lock_irqsave(&ha->hardware_lock, flags);
--	qla4xxx_free_ddb(ha, ddb_entry);
--	clear_bit(ddb_entry->fw_ddb_index, ha->ddb_idx_map);
-+	fw_ddb_index = ddb_entry->fw_ddb_index;
-+	if (fw_ddb_index < MAX_DDB_ENTRIES) {
-+		qla4xxx_free_ddb(ha, ddb_entry);
-+		clear_bit(fw_ddb_index, ha->ddb_idx_map);
-+		ddb_entry->fw_ddb_index = INVALID_ENTRY;
-+	}
- 	spin_unlock_irqrestore(&ha->hardware_lock, flags);
-+	mutex_unlock(&ddb_entry->login_mutex);
- 
- 	iscsi_session_teardown(ddb_entry->sess);
--
--	clear_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags);
- 	ret = QLA_SUCCESS;
- 
- exit_ddb_logout:
+[ ... ]
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+> @@ -1169,25 +1168,36 @@ int qla4xxx_process_ddb_changed(struct scsi_qla_h=
+ost *ha,
+>  				uint32_t state, uint32_t conn_err)
+>  {
+>  	struct ddb_entry *ddb_entry;
+> +	struct iscsi_cls_session *cls_sess;
+> +	unsigned long flags;
+> =20
+>  	/* check for out of range index */
+>  	if (fw_ddb_index >=3D MAX_DDB_ENTRIES)
+>  		goto exit_ddb_event;
+> =20
+> -	/* Get the corresponging ddb entry */
+> +	/* Get the corresponding ddb entry */
+> +	spin_lock_irqsave(&ha->hardware_lock, flags);
+>  	ddb_entry =3D qla4xxx_lookup_ddb_by_fw_index(ha, fw_ddb_index);
+>  	/* Device does not currently exist in our database. */
+>  	if (ddb_entry =3D=3D NULL) {
+> -		ql4_printk(KERN_ERR, ha, "%s: No ddb_entry at FW index [%d]\n",
+> -			   __func__, fw_ddb_index);
+> -
+>  		if (state =3D=3D DDB_DS_NO_CONNECTION_ACTIVE)
+>  			clear_bit(fw_ddb_index, ha->ddb_idx_map);
+> +		spin_unlock_irqrestore(&ha->hardware_lock, flags);
+> =20
+> +		ql4_printk(KERN_ERR, ha, "%s: No ddb_entry at FW index [%d]\n",
+> +			   __func__, fw_ddb_index);
+>  		goto exit_ddb_event;
+>  	}
 
+[Severity: Medium]
+Can a stale DDB_DS_NO_CONNECTION_ACTIVE AEN clear a newly allocated bit in
+ha->ddb_idx_map here?
+
+qla4xxx_session_destroy() now clears ha->ddb_idx_map unconditionally without
+draining queued AENs in ha->aen_q[], so a freed index can be reallocated
+before its logout AEN runs.  Holding ha->hardware_lock here does not
+synchronize with qla4xxx_get_ddb_index(), which claims a bit without
+ha->hardware_lock and sleeps in qla4xxx_req_ddb_entry() while
+ha->fw_ddb_index_map[idx] is still INVALID_ENTRY (and qla4xxx_ddb_login_st()
+never populates ha->fw_ddb_index_map[] at all).
+
+CPU0 (teardown / create)           dpc_work (stale AEN)
+qla4xxx_session_destroy()
+  qla4xxx_free_ddb(ha, ddb)
+  clear_bit(idx, ha->ddb_idx_map)
+qla4xxx_session_create()
+  qla4xxx_get_ddb_index()
+    test_and_set_bit(idx, ...)
+    qla4xxx_req_ddb_entry(...)
+                                   qla4xxx_process_ddb_changed(ha, idx, ...)
+                                     qla4xxx_lookup_ddb_by_fw_index() -> NU=
+LL
+                                     clear_bit(idx, ha->ddb_idx_map)
+                                       <-- clears new owner's bit
+
+A third caller can then allocate the same index in ha->ddb_idx_map while it
+is still live, colliding on firmware DDB ownership and overwriting
+ha->fw_ddb_index_map[] entries.
+
+> +	cls_sess =3D ddb_entry->sess;
+> +	get_device(&cls_sess->dev);
+> +	spin_unlock_irqrestore(&ha->hardware_lock, flags);
+> =20
+> -	ddb_entry->ddb_change(ha, fw_ddb_index, ddb_entry, state);
+> +	mutex_lock(&ddb_entry->login_mutex);
+> +	if (ddb_entry->fw_ddb_index =3D=3D fw_ddb_index &&
+> +	    !test_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags))
+> +		ddb_entry->ddb_change(ha, fw_ddb_index, ddb_entry, state);
+> +	mutex_unlock(&ddb_entry->login_mutex);
+> +	put_device(&cls_sess->dev);
+
+[Severity: Medium]
+Can ddb_entry->ddb_change() still race with qla4xxx_destroy_fw_ddb_session()
+and trigger a use-after-free?
+
+qla4xxx_remove_adapter() calls qla4xxx_destroy_fw_ddb_session() before
+qla4xxx_free_adapter() disables interrupts or destroys ha->dpc_thread.
+Unlike qla4xxx_session_destroy() and qla4xxx_sysfs_ddb_logout_sid(),
+qla4xxx_destroy_fw_ddb_session() does not set DF_DISABLE_RELOGIN, take
+ddb_entry->login_mutex or ha->hardware_lock, or reset
+ddb_entry->fw_ddb_index to INVALID_ENTRY before calling qla4xxx_free_ddb()
+and iscsi_session_teardown().
+
+CPU0 (adapter remove)              dpc_work (AEN)
+qla4xxx_destroy_fw_ddb_session()
+  qla4xxx_destroy_ddb()
+                                   qla4xxx_process_ddb_changed()
+                                     lookup -> ddb_entry
+                                     get_device(&cls_sess->dev)
+  qla4xxx_free_ddb()
+  iscsi_session_teardown()
+    destroy session->workq
+    kfree(cls_conn), session strs
+                                     mutex_lock(&ddb_entry->login_mutex)
+                                     fw_ddb_index & flags checks pass
+                                     ddb_entry->ddb_change()
+                                       <-- use-after-free
+
+get_device(&cls_sess->dev) only pins the outer iscsi_cls_session, not
+session->workq, ddb_entry->conn, or the session strings freed synchronously
+by iscsi_session_teardown().  When qla4xxx_flash_ddb_change() then queues
+work on session->workq or updates parameters via ddb_entry->conn, it hits a
+use-after-free.  A concurrent qla4xxx_login_flash_ddb() from
+DPC_RELOGIN_DEVICE can also race with qla4xxx_destroy_fw_ddb_session() for
+the same reason.
+
+[ ... ]
+
+> diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
+> index c9d9fc7c81fb9..539afdc442e43 100644
+> --- a/drivers/scsi/qla4xxx/ql4_os.c
+> +++ b/drivers/scsi/qla4xxx/ql4_os.c
+> @@ -3122,6 +3122,7 @@ qla4xxx_session_create(struct iscsi_endpoint *ep,
+> =20
+>  	sess =3D cls_sess->dd_data;
+>  	ddb_entry =3D sess->dd_data;
+> +	mutex_init(&ddb_entry->login_mutex);
+>  	ddb_entry->fw_ddb_index =3D ddb_index;
+>  	ddb_entry->fw_ddb_device_state =3D DDB_DS_NO_CONNECTION_ACTIVE;
+>  	ddb_entry->ha =3D ha;
+
+[Severity: Medium]
+Should qla4xxx_session_create() also hold ha->hardware_lock when publishing
+ha->fw_ddb_index_map[] and incrementing ha->tot_ddbs?
+
+This patch wraps the matching publication in qla4xxx_login_flash_ddb() with
+ha->hardware_lock and has qla4xxx_process_ddb_changed() take
+ha->hardware_lock before dereferencing ddb_entry->sess and locking
+ddb_entry->login_mutex.  Right below the quoted lines,
+qla4xxx_session_create() still publishes without the lock:
+
+drivers/scsi/qla4xxx/ql4_os.c:qla4xxx_session_create() {
+    ...
+	ha->fw_ddb_index_map[ddb_entry->fw_ddb_index] =3D ddb_entry;
+	ha->tot_ddbs++;
+}
+
+Without ha->hardware_lock, ha->tot_ddbs++ has a data race with locked updat=
+es
+in qla4xxx_login_flash_ddb() and qla4xxx_free_ddb().  On weakly-ordered
+architectures, a concurrent qla4xxx_process_ddb_changed() can also observe
+the published ddb_entry pointer before ddb_entry->sess and
+ddb_entry->login_mutex initialization is visible, causing a NULL pointer
+dereference in get_device(&cls_sess->dev) or locking an uninitialized mutex.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212084754.5885=
+3-1-zihengw03@163.com?part=3D1
