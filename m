@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079117;
-	b=1xdTV5vBtwcbRLwlNQmDDWc4JAaZ2jBGPQKBEx6O8QcWVEjOjt9jCinp1cWEum9ZoC66
-	 J31PgBgLKNPpLdDCywXtEQcXkwGQ+M4F4MH4058Tx9mpdAiaU48wByLmaCzakt8/0nU+3
-	 /lEgcN/KHWoykDpfQIP/12BZlvkKn3sQ8Q3VilkSSNA24xBasePA4jQmGdPKgPr5jeIpu
-	 9WDudDdCKBLifpfnDMzK5XJ4/Cyfb7Wc5VfVw0tv9D2Z1i8HdEdqex0tGNOngA+EHSJCD
-	 jOrzQS+ImK2quuMyCkKRe3djR7gSjfi0KyR4w1mEgFBUcPRb3DEhLbgpRPoPaHo6rKg==
+	t=1797079317;
+	b=o11HshjkHpj0rDNJqi0+iisrqOsquR4lixX02AZte03i6hbiaw9EsG01hGElJOsb4XFf
+	 59pLgMETfZYUsHoj1hA0tN2ndyj47hwC0HaXlAfBB8JJo0upqT7QqgVInF4hNKOk6hlSW
+	 +TiXQGa5MqYUDPBE4qMt0mGOUpIHFsjK2ju+RVGwGr2HBOHHjvYwAjCZeAT24W8F+qFc7
+	 boW4V+5VQ3lA93fOuP+93LDaDvSu2YPxtOeu+oOV0N7YhbKwPS6ijTZMkqFs5vBGUwMei
+	 foHy9UOUtKALDXXQV8abSn4EHK302eRiHTtw/KlGbFtvvYF2CC0QyRDsUExyKQUuVbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079117;
-	h=DMARC-Filter:Received:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=CChxXuo5zsR7ImHU6Y+7eV5K7q70NTQ3IMM1XLFtbXQ=;
-	b=3jSnAMGp0oXTsnikHFJUQZ2T8RUyKFOXjMvlViTk+qtBiTjZBX+X2HToFurd+/oi9DcH
-	 2gpghMd0W0VOijEtxAi6rip6d8OA+V2jmkV0iVY7VE1wI4OZRRgX8Ue4WthhpS1T7LIsj
-	 QRYnNgpwhV1PGcVPj4JYW7z+rutF3eetbiMa3tSw1qnTytTBrCwuuEV7A5/+StP997iGF
-	 BvlgPnD/3sGMQp59eTj3X1ZQWEJuga+wtnjqnXjAcJZCHpAY2tUPKb51VEphM+5OMIwYh
-	 IM3SPjnk+baV1q2k8eY0h7fO+uqusuuL0Kis4SmzOfyMbtwlt1Uh9qQAJSmX9Rqgvmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079317;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=W6ByZw+xCRrhVpnQvtMgTGjsvmo7sZ5a4TvaQDC910U=;
+	b=3Waf6AjZzZMqIGDUSJyorzqhxaYIEQvQ4cksAGNyS/S6psk/6sFNDgXabcFrVq9zIFbM
+	 W/ZeHI4hr2GmuQGfdFDc6EgtE1CmZuUvAQPisILr+cf9Lmx0tZpDa5WSQ5zvASiU9zUDw
+	 hDAHvoGTKB0OenhdHQr5asKQlaIFcC1qdkzoGTjgPDzrXK3gKsaFDacpXHnZAIkPhjK7k
+	 LjpbBrVGs5Q4InJgub1zvig2XXJ3PRzMJauMTIIh+47QxtrethZGUhL2Wt+DxbaPig5hp
+	 HrfaGCehbgTck+TflviLx3TvQFqHPE+r6pbhJaqnYjL2QflYE7XBxPF04kxz2BmRU+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=A5Y3DdAP;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4IgYMUZ;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E141606A31A;
-	Sat, 12 Dec 2026 12:38:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E141606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFB8606A31D
+	for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 12:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFFB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=A5Y3DdAP
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:7168:3a4c:c0e6:a2a1])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70af54c65;
-	Sat, 12 Dec 2026 20:38:29 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: Ram Vegesna <ram.vegesna@broadcom.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Guanxin Li <202635561@mail.sdu.edu.cn>,
-	Hannes Reinecke <hare@suse.de>,
-	James Smart <jsmart2021@gmail.com>,
-	Daniel Wagner <dwagner@suse.de>,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org
-Subject: [PATCH] scsi: elx: efct: Fix I/O leaks on WQE and xfer_rdy allocation failures
-Date: Sat, 12 Dec 2026 20:38:27 +0800
-Message-ID: <20261212123827.1105396-1-202635561@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4IgYMUZ
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f05b465cd1so11004015ad.3
+        for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 04:41:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797079316; x=1797684116; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W6ByZw+xCRrhVpnQvtMgTGjsvmo7sZ5a4TvaQDC910U=;
+        b=r4IgYMUZ9z3xWHWU+O95fu6hRww6+XFl5dQ9t/XvDXy4rXvpR6f0IgpjTk2JdSSJGL
+         JLsad5a/G5fCXkJ2isbYc3CEfg9LS+CAs9K3ksfAdIk48XDm5K1nFqPoV0Vm8hkJZP4c
+         5gDzYKL7HkpSto2OmB0IZ17MwpoCXNQV36ZC4boLIX8b1XJQbV85oLeo2WGqSDgcFg6Z
+         QFsv+vQNEJWIf2J+ZRZmUKxFnGXADIyQ3BTqFrkZUsqMX1TmvCAEeK+eJSinG3PP1wBZ
+         9OgcW/BgKXMscjBD4tXcjl5bdTm6KMvm1tzUDoLCriV3ygFG+HeGwvKJ5HVQbVXDcy9T
+         IG1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797079316; x=1797684116;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W6ByZw+xCRrhVpnQvtMgTGjsvmo7sZ5a4TvaQDC910U=;
+        b=l05zJERrdwb+KxtR+9lCtVpja2Sxe4nCPB1p+pWLzZkBmIaUlxduahg65nnzvm5D00
+         hvNsxPGtkEEmXG8va/qK5ka9U3H0gAyh4byjRb0YwAmZ4fkYGG6efUOugFkTySxUiI+C
+         es7E6ZliSBe0se1CSLMRhNVaUfKBZ8x1jeIuc+7ADhcx5F947Y18XbheSOamMJLHUw21
+         coKQcCcrgrNNUIzzSUlhXwKZdW0PfIrQ6sY70uoIH3dN5iZ9bo5+yZNKSxtDvEvH2b31
+         LLeMp1ifgdJyhpoQ7d1w/YTaN6ffoLTadGG6oldQ6AXSKoL3EcFzBS2jRl3xnAZxJKEP
+         NRZQ==
+X-Gm-Message-State: AB4q+uF0eiAVrr2M2kgev3JhcYhVlabLFafEh4H32DWOC3omvjzDaMsW
+	jVreWl31JsblKVSyx2iVuPwa0yVYdWJu4uqhRwfontqTVKCjicrDcpfG
+X-Gm-Gg: AZFdTZcdadFS8ChDXJTokcblRXuT1udPFtcOgdWsvsAtmlQDwL9ytJVPZkrJKcCA9s3
+	4yFWMxJhSQK8YDIEe2v+05XWOYR+tD1eQZVBrkSNV/0aEwZdel4FUmSdySQkJpNDVuA9LQuMdlP
+	zGxc1m+U4Os+O1AjDEv+R6IvzCnrgV+hOwHByW3Q0O4LxaPSHl2oaSTnjZKIyUN4s3K8MWbaF6X
+	udya4wVLWDDZTh6ADj9AUCZZReJfSKJq6px4SxtiMAfcSfzl8QA903zY95XpL7i9erkJAMWJIp7
+	t1NUKP5Xm+0IKd1skdHoRcOh9EKoWBAk+jrTSj/vF6p37UC3CE9y/7HiO8GcSYcU85ajsa3HbcF
+	iYdtWrMriVoQuLABBYk/htUHtwPJbnX/MpcZG81lYP7uzqgTVZoq3Nl4ue02hJ1C7HlSPpWzyhh
+	/FmSRkVyy2jRydGgsWHlxGY+6Djf42SrPKVZTX8sOhWm85arx4LjF4fkITiMGwapNNEAnR1mhTd
+	5W3pg+L1/xV65KCd9fBS7GnZ+6YhsfrAuvflrD/z7fzG109ggBGjYvBrtV2iNVv3hg6m5uRyDod
+	HPYMhajKA4rtvtUmNCaNMEcUuTtk
+X-Received: by 2002:a17:902:ef50:b0:2ed:2475:e413 with SMTP id d9443c01a7336-2f49f589469mr11136005ad.74.1797079315224;
+        Sat, 12 Dec 2026 04:41:55 -0800 (PST)
+Received: from dbg-srv ([111.194.74.218])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b70e18sm2471935ad.44.2026.12.12.04.41.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 04:41:54 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: "Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] scsi: target: sbc: reject protected WRITE SAME before DIF processing
+Date: Sat, 12 Dec 2026 12:41:32 +0000
+Message-ID: <20261212124132.16230-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212103153.13627-1-physicalmtea@gmail.com>
+References: <20261212103153.13627-1-physicalmtea@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,65 +98,70 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26a430f9c03a1kunmfadf163a11a69c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxkdVhhDSh1LTENISkxJT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUxKTUNBSBpPGEEYSx5NQRpJGk
-	pZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=A5Y3DdAPalqFLjgy3XtVR86iikszI5EbNDLFOMBPsoUn/zyYZaL3LBzCHbnJC0tmUIf0xSnaIGxK8ifapCqcXqwi3ezyqHPDmpN4OMQsxBZ878EbO7SjwUwcH7ls5AFu3c9TY894TfnCIBAw92z5sRvqZaN1LpqKdPkCSIUsxyI=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=CChxXuo5zsR7ImHU6Y+7eV5K7q70NTQ3IMM1XLFtbXQ=;
-	h=date:mime-version:subject:message-id:from;
 
-If WQE buffer allocation fails in efct_hw_setup_io(), the driver frees
-the pointer array but leaks the I/O objects it points to and leaves
-hw->io pointing to freed memory. If WQE allocation succeeds but
-xfer_rdy allocation fails, the I/O objects, pointer array and WQE
-buffer all remain allocated.
+WRITE SAME carries one logical block, but sbc_setup_write_same() passes
+the destination block count to sbc_check_prot(). With WRPROTECT set,
+this can inflate cmd->data_length beyond the supplied data SGL. A
+protected WRITE SAME spanning multiple blocks produces this report
+before the backend is reached:
 
-Use the existing error path to free the I/O objects and clear hw->io.
-On xfer_rdy failure, first clear the DMA descriptor and free the WQE
-buffer. Both allocations precede per-I/O resource initialization.
+  BUG: KASAN: use-after-free in crc_t10dif_update+0x91/0xf0
+  Read of size 1
 
-Fixes: 4df84e846624 ("scsi: elx: efct: Driver initialization routines")
-Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+  Call Trace:
+   crc_t10dif_update+0x91/0xf0
+   sbc_dif_verify+0x549/0x790 [target_core_mod]
+   target_execute_cmd+0x16f/0x580 [target_core_mod]
+   vhost_scsi_write_pending+0xe/0x20 [vhost_scsi]
+   transport_generic_new_cmd+0x2d5/0x690 [target_core_mod]
+   __target_submit+0x93/0x190 [target_core_mod]
+   target_queued_submit_work+0x56/0x160 [target_core_mod]
+
+The fileio and iblock backends already reject non-normal protection
+operations for WRITE SAME. Reject them in sbc_setup_write_same(), before
+protection SGL allocation or DIF processing, using the same sense reason.
+Checking prot_op also covers protection insertion with WRPROTECT=0.
+
+Restore the original data length before returning the error, since
+iSCSI still uses it to allocate iovecs and drain Immediate Data after
+a CDB parse failure.
+
+Fixes: afd73f1b60fc ("target: Perform PROTECT sanity checks for WRITE_SAME")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
 ---
- drivers/scsi/elx/efct/efct_hw.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Changes in v2:
+- Restore the original data length on rejection, as suggested by Sashiko,
+  so iSCSI error handling uses the length supplied by the fabric.
 
-diff --git a/drivers/scsi/elx/efct/efct_hw.c b/drivers/scsi/elx/efct/efct_hw.c
-index b79c6a7ea791..6062c67f2875 100644
---- a/drivers/scsi/elx/efct/efct_hw.c
-+++ b/drivers/scsi/elx/efct/efct_hw.c
-@@ -502,10 +502,8 @@ efct_hw_setup_io(struct efct_hw *hw)
- 		/* Create WQE buffs for IO */
- 		hw->wqe_buffs = kzalloc((hw->config.n_io * hw->sli.wqe_size),
- 					GFP_KERNEL);
--		if (!hw->wqe_buffs) {
--			kfree(hw->io);
--			return -ENOMEM;
--		}
-+		if (!hw->wqe_buffs)
-+			goto error;
+ drivers/target/target_core_sbc.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
+index d50be66d32b9..b25f7de20e06 100644
+--- a/drivers/target/target_core_sbc.c
++++ b/drivers/target/target_core_sbc.c
+@@ -285,6 +285,7 @@ sbc_setup_write_same(struct se_cmd *cmd, unsigned char flags,
+ 	struct se_device *dev = cmd->se_dev;
+ 	sector_t end_lba = dev->transport->get_blocks(dev) + 1;
+ 	unsigned int sectors = sbc_get_write_same_sectors(cmd);
++	u32 data_length = cmd->data_length;
+ 	sense_reason_t ret;
  
- 	} else {
- 		/* re-use existing IOs, including SGLs */
-@@ -517,8 +515,12 @@ efct_hw_setup_io(struct efct_hw *hw)
- 		dma->size = sizeof(struct fcp_txrdy) * hw->config.n_io;
- 		dma->virt = dma_alloc_coherent(&efct->pci->dev,
- 					       dma->size, &dma->phys, GFP_KERNEL);
--		if (!dma->virt)
--			return -ENOMEM;
-+		if (!dma->virt) {
-+			memset(dma, 0, sizeof(*dma));
-+			kfree(hw->wqe_buffs);
-+			hw->wqe_buffs = NULL;
-+			goto error;
-+		}
- 	}
- 	xfer_virt = (uintptr_t)hw->xfer_rdy.virt;
- 	xfer_phys = hw->xfer_rdy.phys;
--- 
-2.43.0
+ 	if ((flags & 0x04) || (flags & 0x02)) {
+@@ -342,6 +343,12 @@ sbc_setup_write_same(struct se_cmd *cmd, unsigned char flags,
+ 	if (ret)
+ 		return ret;
+ 
++	if (cmd->prot_op) {
++		cmd->data_length = data_length;
++		pr_err_ratelimited("WRITE_SAME: Protection information not supported\n");
++		return TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
++	}
++
+ 	cmd->execute_cmd = ops->execute_write_same;
+ 	return 0;
+ }
 
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.53.0
