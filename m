@@ -1,56 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066687;
-	b=lxttCwqccpXTsbprTQy2bH6yTEvxGcZYktyZe7CdnNSwhv6Z3DLrmVXb4/C08SySArQw
-	 d7fjht9+3cfBTslMDFR9YzXQt0tx9CYNCy6f/kZ2WtmtshC/bsHj1rTC5ky5ua9L9/+sg
-	 aOKFHBuOeHemEjxsEGOFTM0KFNJU6k+bAZCCDb3hdMTFqb6sIu3h+5F4o3kxgUanBN0a4
-	 GcqU5Ef+1wt0XydNQvb1KlzufTmDxYRkaQppKO6pA7b5+dPUGzo+NkMD7Jyig5G1oTfvL
-	 WjSpk/9rue3WL81g+JwQZlpXqDzAdYW7lq4EhSLZNzOwIQX/nj1ejVjwk98okq8Wb8w==
+	t=1797071449;
+	b=Dnjv3y/SO+GT1CPnzHtSuauWfto6GZqtsg8n+o1tootti1Shj9T+k1ikk1HVUZRg7d9N
+	 PA7eXFqqPk+ZLz8ZWgTGn1CGwkHKQz6No7Ig1E/6/2boQ2REf33sMn3yegqOcHe9LmGJz
+	 cytH9HtkgBrtrz8qlg4bYoA9Fgxe54pQSawcHREmiXNA/znAXK3JR4BztgUINyd1MuWKb
+	 +SfVtrc/cpcQ2JxR15F+WMX+LzhJmYHG4TkJtauWTCrV3ebzJLi7XoosY6Fpdy/whJcnF
+	 WLSrkL0Z/yhdIKAKUn7F0C5wFSm2gT5R70e9bBk0kL7yEPRiZ2nh7uCz6YHc0+ZdQug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066687;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Qxn8j3gMfuXpqC2SRcZR+L9/tHqm4MnAoMolKvIPOqM=;
-	b=Tbr+3bzwn7Y8PiCAh4+7Avg0DxlFDHH2Hm7ndZfuOu3NKac827Nsuv326dbFJhHIJ984
-	 zyDzgSxEZD5v3F1Zw0K9sHDbsGI9HjCEm2pkWRmrgZrfyHsiH0v6BYotmQoxe10gL9M0S
-	 2cAmaE7tuyJWKk6uOCBJxUjlibY5wF6D5inFeu8b7SlRt5+WV0CAbVW2VP13xqIUWp+0l
-	 DneufPHbLuT0B6etHT04wepb4iY618LA0AaV5nYZHsg4RUgHfH/G3QaSxEAXQDmh5Bzsy
-	 LJM4lW7XIZlDN95CenUSAmP/Ayi9QNUXGAKkPJov0UDIwlKMqGvObwiTkXmYhKNCi8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071449;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=asfI7Aq7UwLUtmgcxoFUyvzgN2Ei1UZ8KGdRaZM9alk=;
+	b=ncgRDCauDRnR448c1PRj48y47XiNkXBBu9F+ns4JazZp5X64gk2Ka64VZj6YPH6WXOi0
+	 MAmMj7H5iwejX7b8qOwVoL8DtollZd0o8INiB6U7uWAp3Fs0cuPXV2u+A5E3ZCeMRSQ1k
+	 W8NlafsuettyngL6RZMida7YxPHMMCFvzGjaxdv5N0IVvaPuCPLp737VeJrn9Qd+ICZlM
+	 v7IQo/y1iz2dXPnWL+9GTQiSgD/YdaX20wkVkQPmwIu9pSFXu9kydO8crp2YBfnf1VMJH
+	 EQVPhi4BlPqO6dmsHf2qp3TnPRb2Nqo1xDkkzDMAnCTBTPgcokNYpF+wLbbgj0EvrtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/jsMlWW";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWMjpgYo;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47BD606A31A
-	for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 09:11:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02DB606A31A
+	for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 10:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E02DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/jsMlWW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9851F00936;
-	Sat, 12 Dec 2026 09:11:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797066687;
-	bh=Qxn8j3gMfuXpqC2SRcZR+L9/tHqm4MnAoMolKvIPOqM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U/jsMlWWcy+DOLk8BsWqhbMuK/jBR+ZkvQ+E9eHNX4gQSsyCfmu1XjUUUj8pQIBv1
-	 rWrGPem90c5ETv9EAh8k71GGBNWdA9m+M5FL76t2+2PRP9NvYUjUQPAD9sb227Fkyt
-	 ZPkoKKB6OG7yYHOw7eQBwlF/Dz3jTsUfuRjRKpVcbL5M+Q/EEsyzxqQDjAdrv99OTH
-	 rh5ViRlTyHEgj0demujavkxlW2+piHbptRCGG3qRIprFW2Mjpi5Bu7z8/ySqbiRWmn
-	 wwX455JFzNYtJ3h4ONWrRRRmT0Dig8U79IDGfEAAnrEzLqBQO38DF0gp4sXzbkKhW9
-	 Yx10Un2otnwrA==
-Message-ID: <sashiko-outbox-265264@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] scsi: qla4xxx: guard and synchronize fw_ddb_index
- during session teardown
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261212084754.58853-1-zihengw03@163.com>
-References: <20261212084754.58853-1-zihengw03@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWMjpgYo
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso938426b3a.3
+        for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 02:30:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797071448; x=1797676248; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=asfI7Aq7UwLUtmgcxoFUyvzgN2Ei1UZ8KGdRaZM9alk=;
+        b=NWMjpgYo+s1LN0RKvslqyk0yqgATusM/RXIn8HuC8jb0PdYjASOzQG/R3A2UhCPVpR
+         WWd/JV8WZe/vQZdnzGOXnnSv/hAiNx9DzsmOECbk/B713YV4L3gDUAecobgUKr7S1AZe
+         /1aXlQqvkDGKZHuep4B3Mf+H0L4cxcFNf5v6avzTf1IeSF6aT6MQCyIdGXs5P0ZQ/t8z
+         Ke/4PBsHARCZc/tMYdCebTULwSAzgzquMhqMxhYApYqnbI3tRc45HqER3kxUlgTrJTZl
+         LnJJG5601T6l/zg0g56Xk/fmLuAz3J8VkrHHLpNTBW0WEhMTiCd3sRvWpPxNXvMJaDC5
+         E84g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797071448; x=1797676248;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=asfI7Aq7UwLUtmgcxoFUyvzgN2Ei1UZ8KGdRaZM9alk=;
+        b=p2J+b/sAkUPQApudA2sUqxX11jxeFGrG2rZwTrQrphiIRGQp2EUnPP1xjWufwm7onH
+         IgpP3qgIDhi5ZR9QZ1oc2qjhMA9aJTR7s53qvo3EntiC5KfbCGmnc+kibJ/SZFHCLwCG
+         Zz2V1NbIHndLHA4JHo7V5Cu8nly7O12yAhGvb4DcSOx7Y7tTkZ11ZcB/tB6Vdyr1OwRH
+         ZAuWu/I9N3QXFnpu0wZLydjJbM1jcgbzbeV4YdoOcledefGCf9czLMr50wU89C4jklAj
+         O4hA9iLrx3LqNZbL4Fti3B7/xeBO+3j95iAftMfxhGhzMiDEVgcGo9Dt0pVbBmsKiSxz
+         dJBg==
+X-Forwarded-Encrypted: i=1; AL+hErGDdQoOFapimnyCjOlpiwNN3vtQAzxTWc4c0gLYVdVydFAQEUZUI5OOlMXjG5YJzq3BIPPRrl7jBuG/@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9HdY6bCSTGCrjsBzTmRyNK9k51rPzLTKozf1FyDmqQGvphAL3
+	6YutY7LwtPvvqjaMhtOc0AcC/0R2NI1Rm4gG6QlReaDMGwaFiMX42sI7
+X-Gm-Gg: AZFdTZcMcNSvkMBxAFAKkYxOTEn1c6W87w3DYkJ7DfohLUCx4AT2LwByxSHQqRG+rMY
+	vpj69OYhzt2igxmhbMjQwA2klN9xYRjGk9hckmWcdC9I3zQO6J93wS4lsCjD+47FdzgiTmh6vVK
+	iSVMGTpG9Ecq9j38wXaPxKkM8NhwNhEY6S89LV09RkgE3Q9E1mYLBxEaq9C/VOJL0D91Bjismae
+	OImE8leYielUyNLm9ofSaEjRYEvisSpVOjob0S+PiOz9bQs9IDvA1juFQPVFsmw1oHd324W640J
+	ITbKPAPueoQ5n9q8zvUc7yuDDBKfyw5eE4LGJze9gSojRj21bDc7v4nYsdVcocAzEu8VBr9ck1b
+	nCJNJtLIuZ/DXd3+S4uZoanIA6kj6ONS4Zt2zLOvw6d1uCgSTFnKzKrGjbQQ3zCu+q0O/RFZSmt
+	0RnkIoetpKMfU8tSMjJU2TFsTAi2xgw3PO0/5FwbBOSk+BO4Ch9niG+bAUsfvfqkGBZgTtg+zTv
+	0yJeUmSgqTirgvsdre9seGOD6Yt2WBud+d6FKyHoXC60t+ygiTQCxby7282l5hb0osDLJtwxrHm
+	/5RNo4ygF3r6RpV5VL51oXJOzCInNw==
+X-Received: by 2002:a05:6a00:179a:b0:8e0:2018:1480 with SMTP id d2e1a72fcca58-8e98402d1eamr1142503b3a.42.1797071447547;
+        Sat, 12 Dec 2026 02:30:47 -0800 (PST)
+Received: from dbg-srv ([185.220.239.100])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44d93828sm9724b3a.31.2026.12.12.02.30.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 02:30:47 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: "Martin K . Petersen" <mkp@kernel.org>
+Cc: Sagi Grimberg <sagig@mellanox.com>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: target: reject undersized passthrough data scatterlists
+Date: Sat, 12 Dec 2026 10:30:36 +0000
+Message-ID: <20261212103036.13461-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,184 +96,72 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:11:27 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] scsi: qla4xxx: stale AEN clears newly reallocated
-  ha->ddb_idx_map bit
-- [Medium] scsi: qla4xxx: unlocked fw_ddb_index_map publish in
-  qla4xxx_session_create()
-- [Medium] scsi: qla4xxx: missing login_mutex sync in
-  qla4xxx_destroy_fw_ddb_session()
---
+transport_generic_map_mem_to_cmd() relies on SCF_OVERFLOW_BIT to reject
+short fabric buffers. For protected I/O, sbc_check_prot() overwrites
+cmd->data_length with the CDB data length before target_cmd_size_check()
+runs. A short data SGL can therefore reach the backend and software DIF
+processing without the overflow flag being set.
 
-commit 545c93810514841c86e419dea4fb842c4535f41f
-Author: Ziheng Wei <zihengw03@163.com>
+Check that the supplied data SGL covers cmd->data_length before accepting
+it. Bound the walk by sgl_count and use the existing failure path for
+short lists.
 
-scsi: qla4xxx: guard and synchronize fw_ddb_index during session teardown
+A protected WRITE(10) requesting one 512-byte block with 256-byte and
+100-byte data SG entries overruns the second entry:
 
-This commit adds a per-DDB login_mutex and ha->hardware_lock synchronization
-around flash DDB login, AEN processing, and session teardown, guards firmwa=
-re
-mailbox calls against invalid fw_ddb_index values, and removes a post-teard=
-own
-clear_bit() in qla4xxx_sysfs_ddb_logout_sid().
+  BUG: KASAN: use-after-free in crc_t10dif_update+0x91/0xf0
+  Read of size 1
 
-> diff --git a/drivers/scsi/qla4xxx/ql4_init.c b/drivers/scsi/qla4xxx/ql4_i=
-nit.c
-> index 301bc09c83650..14ea4ed9aee08 100644
-> --- a/drivers/scsi/qla4xxx/ql4_init.c
-> +++ b/drivers/scsi/qla4xxx/ql4_init.c
+  Call Trace:
+   crc_t10dif_update+0x91/0xf0
+   sbc_dif_verify+0x549/0x790 [target_core_mod]
+   target_execute_cmd+0x16f/0x580 [target_core_mod]
+   vhost_scsi_write_pending+0xe/0x20 [vhost_scsi]
+   transport_generic_new_cmd+0x2d5/0x690 [target_core_mod]
+   __target_submit+0x93/0x190 [target_core_mod]
+   target_queued_submit_work+0x56/0x160 [target_core_mod]
 
-[ ... ]
+Fixes: e2a4f55c6498 ("TARGET/sbc,loopback: Adjust command data length in case pi exists on the wire")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+---
+ drivers/target/target_core_transport.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-> @@ -1169,25 +1168,36 @@ int qla4xxx_process_ddb_changed(struct scsi_qla_h=
-ost *ha,
->  				uint32_t state, uint32_t conn_err)
->  {
->  	struct ddb_entry *ddb_entry;
-> +	struct iscsi_cls_session *cls_sess;
-> +	unsigned long flags;
-> =20
->  	/* check for out of range index */
->  	if (fw_ddb_index >=3D MAX_DDB_ENTRIES)
->  		goto exit_ddb_event;
-> =20
-> -	/* Get the corresponging ddb entry */
-> +	/* Get the corresponding ddb entry */
-> +	spin_lock_irqsave(&ha->hardware_lock, flags);
->  	ddb_entry =3D qla4xxx_lookup_ddb_by_fw_index(ha, fw_ddb_index);
->  	/* Device does not currently exist in our database. */
->  	if (ddb_entry =3D=3D NULL) {
-> -		ql4_printk(KERN_ERR, ha, "%s: No ddb_entry at FW index [%d]\n",
-> -			   __func__, fw_ddb_index);
-> -
->  		if (state =3D=3D DDB_DS_NO_CONNECTION_ACTIVE)
->  			clear_bit(fw_ddb_index, ha->ddb_idx_map);
-> +		spin_unlock_irqrestore(&ha->hardware_lock, flags);
-> =20
-> +		ql4_printk(KERN_ERR, ha, "%s: No ddb_entry at FW index [%d]\n",
-> +			   __func__, fw_ddb_index);
->  		goto exit_ddb_event;
->  	}
+diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
+index e029b8303aa2..85107acd5f2e 100644
+--- a/drivers/target/target_core_transport.c
++++ b/drivers/target/target_core_transport.c
+@@ -1678,6 +1678,10 @@ sense_reason_t
+ transport_generic_map_mem_to_cmd(struct se_cmd *cmd, struct scatterlist *sgl,
+ 		u32 sgl_count, struct scatterlist *sgl_bidi, u32 sgl_bidi_count)
+ {
++	struct scatterlist *sg;
++	u32 remaining = cmd->data_length;
++	unsigned int i;
++
+ 	if (!sgl || !sgl_count)
+ 		return 0;
+ 
+@@ -1692,6 +1696,15 @@ transport_generic_map_mem_to_cmd(struct se_cmd *cmd, struct scatterlist *sgl,
+ 		return TCM_INVALID_CDB_FIELD;
+ 	}
+ 
++	/* CDB parsing may have increased data_length without setting overflow. */
++	for_each_sg(sgl, sg, sgl_count, i) {
++		remaining -= min(remaining, sg->length);
++		if (!remaining)
++			break;
++	}
++	if (remaining)
++		return TCM_INVALID_CDB_FIELD;
++
+ 	cmd->t_data_sg = sgl;
+ 	cmd->t_data_nents = sgl_count;
+ 	cmd->t_bidi_data_sg = sgl_bidi;
 
-[Severity: Medium]
-Can a stale DDB_DS_NO_CONNECTION_ACTIVE AEN clear a newly allocated bit in
-ha->ddb_idx_map here?
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.53.0
 
-qla4xxx_session_destroy() now clears ha->ddb_idx_map unconditionally without
-draining queued AENs in ha->aen_q[], so a freed index can be reallocated
-before its logout AEN runs.  Holding ha->hardware_lock here does not
-synchronize with qla4xxx_get_ddb_index(), which claims a bit without
-ha->hardware_lock and sleeps in qla4xxx_req_ddb_entry() while
-ha->fw_ddb_index_map[idx] is still INVALID_ENTRY (and qla4xxx_ddb_login_st()
-never populates ha->fw_ddb_index_map[] at all).
-
-CPU0 (teardown / create)           dpc_work (stale AEN)
-qla4xxx_session_destroy()
-  qla4xxx_free_ddb(ha, ddb)
-  clear_bit(idx, ha->ddb_idx_map)
-qla4xxx_session_create()
-  qla4xxx_get_ddb_index()
-    test_and_set_bit(idx, ...)
-    qla4xxx_req_ddb_entry(...)
-                                   qla4xxx_process_ddb_changed(ha, idx, ...)
-                                     qla4xxx_lookup_ddb_by_fw_index() -> NU=
-LL
-                                     clear_bit(idx, ha->ddb_idx_map)
-                                       <-- clears new owner's bit
-
-A third caller can then allocate the same index in ha->ddb_idx_map while it
-is still live, colliding on firmware DDB ownership and overwriting
-ha->fw_ddb_index_map[] entries.
-
-> +	cls_sess =3D ddb_entry->sess;
-> +	get_device(&cls_sess->dev);
-> +	spin_unlock_irqrestore(&ha->hardware_lock, flags);
-> =20
-> -	ddb_entry->ddb_change(ha, fw_ddb_index, ddb_entry, state);
-> +	mutex_lock(&ddb_entry->login_mutex);
-> +	if (ddb_entry->fw_ddb_index =3D=3D fw_ddb_index &&
-> +	    !test_bit(DF_DISABLE_RELOGIN, &ddb_entry->flags))
-> +		ddb_entry->ddb_change(ha, fw_ddb_index, ddb_entry, state);
-> +	mutex_unlock(&ddb_entry->login_mutex);
-> +	put_device(&cls_sess->dev);
-
-[Severity: Medium]
-Can ddb_entry->ddb_change() still race with qla4xxx_destroy_fw_ddb_session()
-and trigger a use-after-free?
-
-qla4xxx_remove_adapter() calls qla4xxx_destroy_fw_ddb_session() before
-qla4xxx_free_adapter() disables interrupts or destroys ha->dpc_thread.
-Unlike qla4xxx_session_destroy() and qla4xxx_sysfs_ddb_logout_sid(),
-qla4xxx_destroy_fw_ddb_session() does not set DF_DISABLE_RELOGIN, take
-ddb_entry->login_mutex or ha->hardware_lock, or reset
-ddb_entry->fw_ddb_index to INVALID_ENTRY before calling qla4xxx_free_ddb()
-and iscsi_session_teardown().
-
-CPU0 (adapter remove)              dpc_work (AEN)
-qla4xxx_destroy_fw_ddb_session()
-  qla4xxx_destroy_ddb()
-                                   qla4xxx_process_ddb_changed()
-                                     lookup -> ddb_entry
-                                     get_device(&cls_sess->dev)
-  qla4xxx_free_ddb()
-  iscsi_session_teardown()
-    destroy session->workq
-    kfree(cls_conn), session strs
-                                     mutex_lock(&ddb_entry->login_mutex)
-                                     fw_ddb_index & flags checks pass
-                                     ddb_entry->ddb_change()
-                                       <-- use-after-free
-
-get_device(&cls_sess->dev) only pins the outer iscsi_cls_session, not
-session->workq, ddb_entry->conn, or the session strings freed synchronously
-by iscsi_session_teardown().  When qla4xxx_flash_ddb_change() then queues
-work on session->workq or updates parameters via ddb_entry->conn, it hits a
-use-after-free.  A concurrent qla4xxx_login_flash_ddb() from
-DPC_RELOGIN_DEVICE can also race with qla4xxx_destroy_fw_ddb_session() for
-the same reason.
-
-[ ... ]
-
-> diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
-> index c9d9fc7c81fb9..539afdc442e43 100644
-> --- a/drivers/scsi/qla4xxx/ql4_os.c
-> +++ b/drivers/scsi/qla4xxx/ql4_os.c
-> @@ -3122,6 +3122,7 @@ qla4xxx_session_create(struct iscsi_endpoint *ep,
-> =20
->  	sess =3D cls_sess->dd_data;
->  	ddb_entry =3D sess->dd_data;
-> +	mutex_init(&ddb_entry->login_mutex);
->  	ddb_entry->fw_ddb_index =3D ddb_index;
->  	ddb_entry->fw_ddb_device_state =3D DDB_DS_NO_CONNECTION_ACTIVE;
->  	ddb_entry->ha =3D ha;
-
-[Severity: Medium]
-Should qla4xxx_session_create() also hold ha->hardware_lock when publishing
-ha->fw_ddb_index_map[] and incrementing ha->tot_ddbs?
-
-This patch wraps the matching publication in qla4xxx_login_flash_ddb() with
-ha->hardware_lock and has qla4xxx_process_ddb_changed() take
-ha->hardware_lock before dereferencing ddb_entry->sess and locking
-ddb_entry->login_mutex.  Right below the quoted lines,
-qla4xxx_session_create() still publishes without the lock:
-
-drivers/scsi/qla4xxx/ql4_os.c:qla4xxx_session_create() {
-    ...
-	ha->fw_ddb_index_map[ddb_entry->fw_ddb_index] =3D ddb_entry;
-	ha->tot_ddbs++;
-}
-
-Without ha->hardware_lock, ha->tot_ddbs++ has a data race with locked updat=
-es
-in qla4xxx_login_flash_ddb() and qla4xxx_free_ddb().  On weakly-ordered
-architectures, a concurrent qla4xxx_process_ddb_changed() can also observe
-the published ddb_entry pointer before ddb_entry->sess and
-ddb_entry->login_mutex initialization is visible, causing a NULL pointer
-dereference in get_device(&cls_sess->dev) or locking an uninitialized mutex.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212084754.5885=
-3-1-zihengw03@163.com?part=3D1
