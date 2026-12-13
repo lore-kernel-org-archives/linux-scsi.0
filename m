@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797203123;
-	b=uQaCf3aLmuTFNExF6GLGfx8yB5z/7mug24JpGYyG3P6FR5QK20wtVJ3fE4kD8EsQggwO
-	 RVoDOhXNXSnf4BUS5gOm7m+KBlR1x4mc5e07covjN3SWssgTFZYMAWUgBHN0+uUaaIJxH
-	 gyfVUpaHOUtGvCgzZ9ypiC1mu0HTZ8h+lIv/mt/PN5GYZje6BxiCiMZie2DFdS6UzQzyG
-	 WwWi8iZyp+TPoFOrxTKA/85T+M4E9e66hK+VfZRsQ3qNtVVMu6S1Ngql3DP1+7gQxX35/
-	 2H3GJV8cdsVO8033LDQCSxuYcN3WasBMDSrqpHxfbJ6W8lpUR19wyyPU6PPBbN0IldQ==
+	b=0HAMALws127pOJzAT5bj8PlQeCemSJJDE9vUDr8khkujbXLNYplrv/0/fQN+yibtqYbF
+	 sxwZTA3Bipa1v8YS0ZGbKcYz+QkOLszZLASS39LKIv8UBzHqUeC1LR7ivi/Xd7FbG49Xa
+	 i/AUCAygx6Hlxjzer7HmX1j6e+szkkoociXN7pObgQigQw6g0X7kMfaRq3sQzYzz/FL/F
+	 e36I5SWSDEZ0nrz3sW3q/Fy8q2ZfaCfaq0zBsMNDgs4cKGZ3L+MkmO83igIEYJuu7LQaz
+	 Ir9BbhvrVwQq+U8SFArRLgre+vf6qEEeEUoqoRCl0dR7tC4utGtCRmU27aNg4rBvOoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797203123;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AlogkJ9426FrNxOUK1W47zcbZWYzOJhPJZDzsP3Krfg=;
-	b=Rij8MdOU4sxOaikM7cm/STdJmqTBvJ5BGewZnre60+thUNu2WmbII8A/eaRWbYSYNy7n
-	 7UZXD/ZazaQBzaHMiCG1EjrAaHqfuW32nyOwaRhXuaauCEVu+8bYEpvC0hK1VaxRVDdFZ
-	 I91v/8lWUGlBdS/O1IuGEMM56XEznVN6Q4mb6ncypscSL4te9YJXl1gSR7kkMz3YjjaGW
-	 zQfaBRxvTAt9XF3RnW5PSt016ZiQmlUxcJdAjIuYI6VLQ3oobfedaXNrUh71vje6rpMhe
-	 yyu1e8kcdA2oabFcNyOIAdnVMYkq36vrdSAe943utUno5812nLcx9OzM1GOH2QxfoMQ==
+	bh=d4aJuVm/vKRVO3l5X1Qz8Jd0MXqMWlUBlUDETaswWsA=;
+	b=PjzSR4c8o4zVvqKOuNCj+wP31lEfuPx/Qxj9f3Khg1psyo95bmzI4fZ8M/K6J7DOfWIV
+	 zkzPtn3VrrwAE30OJbO0sCByQGyAQU1FXFdg0QxOkmnSAFXfAq3EjJbZT84mByZp/toRp
+	 7BLD5Dx/vFXi3efMAlDjYC1DWJWS6hd/hUAb51SLC7hoQrvuZKWeoM3CEHf56LgpLEFAE
+	 VtMgKi5uEO0OqaRn9diY4VZDm5EZELrYLdO3BilO1MBHS1dS0cBVjyBVUT+5DJc9Vvjgv
+	 NtZ7Kzoxg7gZKxE+WhTEFehKHIXrDSSiaA82wSJuRtlcdZ489PzQjd+7J6Sfy2qaDfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PfHWU+se;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBo40m6b;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9E3606A32C
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9E3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897D8606A32D
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:05:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 897D8606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PfHWU+se
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso432365eec.1
-        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 15:05:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBo40m6b
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38699cf08dfso4065831eec.1
+        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 15:05:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203122; x=1797807922; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797203123; x=1797807923; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AlogkJ9426FrNxOUK1W47zcbZWYzOJhPJZDzsP3Krfg=;
-        b=PfHWU+seRt02LnMBFSMrQBqWwbmzTPItHV8zyNW1U1c4JBVuMOdEQUJzxVnpkOVYzJ
-         9pXrfxpTk48FhTzbgGRHLo1pzQriG6mpB14Rsu4E6Yp9G93R0lkLmJseBGLCbTTyXe5P
-         xKeEUl7aKKY0RjE2AMhFN93P98IknCpLNcBleH01LFm8txPypVZEPuPZayHLalRfYN6n
-         +NBqxKTbBOsysl8nBAF2IZjwul0xRlKDHsMafeS2Qv7PBQDZ07fYRHZc5jlJtDtlbOJy
-         +U5J7R6LlvCJX8yS3QS2Mow4Kiykmz10xMfWECUbPBDcI20ogN3fjpb5vG1+PY2jBbH4
-         BOVw==
+        bh=d4aJuVm/vKRVO3l5X1Qz8Jd0MXqMWlUBlUDETaswWsA=;
+        b=sBo40m6bqHK607huyV+XCeHzYADkyZd+nCs9ftP3kewCTxwlwT1X+1DSbN+Exf8xMz
+         FDNWrCwSJPeagopj6z2SsTPd3dM7bvfWV95ykgcEnTAfOCwQVtNk+qf01xacjPY1P/Kt
+         AU3woQw4yYDjZyf+Sjf+V2SNcBtRz2n6cAR0Nno/p3Of0ESLQjO/RDkP9VvgchtEif2e
+         uGmBDwW5Ou4jw4B0KQlJj+KlcWREJIUX89Lt7X9LyEmWNppqrs9pUoZ/1ZdqlovSmMoC
+         dJrcgLrMCAc495Gig+BugkPB7pMBIHGI/Jss2Jsth9Lv0RbpRkHxQxJIIOXxLi0Dm+3h
+         ahgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203122; x=1797807922;
+        d=1e100.net; s=20260707; t=1797203123; x=1797807923;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AlogkJ9426FrNxOUK1W47zcbZWYzOJhPJZDzsP3Krfg=;
-        b=A8uOoa2+H34iaIbIBQvgnHoGPyaSuomRno4kdRGsfIJy2gsFz/qut5IyvAJKCBaqhx
-         e5lrrSkPP6E4v80DTT8Fcebd3Q83KrQWSAe9zgy3ONkBSxQbWyu028RwQ9lgi9qWy9v7
-         nAgClvUIGmj1gtEnp1YvfOlI4h4Awhcz9c7knnLorS/4Mfwb1FnQxBapapF5ctgZ/djH
-         uwjvvpyURNC/aJQLK485KTTd4DPt8+BhRTYIum9r2n+2D1cRel1szDiOyvYYRovIbiZj
-         Z6ELfF1EwPBTKElGJJMtIJ0sAq+vLjZAVHzkjC7RyYevChxSzRUWuYnKY5VGU8L5MZe3
-         08Mg==
-X-Gm-Message-State: AB4q+uHQpm1CL0VIpsmEFBqS6pM+Ii37sRdRpeszDWbU0Tqspfagy3RQ
-	urkuEXk32kD2Bg7Zco8uGwBUU/X8J+FB9efNg2HTkY9BFKIiJGvbDVK93QSL6Q==
-X-Gm-Gg: AZFdTZfHwXfVNeCMUU4+tBfPREeLVGGe3FhgrbgCDcYPeRCooafIUNNqJJ9G9wDcREG
-	xd/5HQVXfM1M+ofvE0SVUuWdGsPt7h9tyK3CwBtEujfwmFDXdvdusb7wWjYLEL7olVMnOLvF2Bl
-	ekHWCiKEqhzPjdLoUvDnwNd3jqEhxu0OFd60zgt62QjiAIcJGXDdelhOozobcOGsMjsQkiVnkdg
-	wfU/zJ4Psw53T4yxLvBDH6MGFNtQ1VIb7l6BdlHIC7jFFktS6rrI60Jc74dYlCUPEYOo+QadI0W
-	zEZvosmJV2MR9rZi8nz1s1+3aau7cPm5lMfAO7/IsjHEM5SmPfT/vy+lM0Hsy+xkwhNoOrHzRXY
-	GII2V4VJtgv6FG2zEGGQiEyqH+gsEddGTcXgnvK2YfY6VCa6teDV2I3OIqB0rIXKLHnceAJFdeT
-	MlrgkJ48Yj828BH3rpczQd+MOGSfEi4eKG1TYg4SfimYjcZkdaVK122Mtgu1T8J0c/Qc4d+Brq0
-	owqx7gt8Zxj0Q8kGVclGqQTgStaf3HymB6ZiVmDMdQfhFRgn7jrxuTD7KoUJbZy1SHENIplJGLa
-	yJf7bPHIzps7Noey/lj6AvvHmgXkeDj+92IqtmaQKX0vC+FNZSrv3PMbx0XUpnEGNxfWiX+NUvG
-	k3MONFdxR8QM8vkWcpUGYJERAnsQjHUHLOw==
-X-Received: by 2002:a05:7300:4346:b0:386:9ffb:33b4 with SMTP id 5a478bee46e88-389fc98c7c6mr5804742eec.33.1797203121639;
-        Sun, 13 Dec 2026 15:05:21 -0800 (PST)
+        bh=d4aJuVm/vKRVO3l5X1Qz8Jd0MXqMWlUBlUDETaswWsA=;
+        b=naPHM8eEvQ03hfszD0Pg3MS9uzqCL782Wq/GEBYEkVTNAa6thHVm5hHxuQb+C3DJTF
+         Xk2yGSynRiJFv3q2I9cKAIQeH+BE+44+okWLZ6oHHEBFx3PdjOMQYQ3TZwNTnLT/3qgD
+         IeTWZxBIs206Uk8JtVcX6lafKp9cCsnj2qh+mrV1/ymPOWS7pNRUirJqwnsKaX57EBGN
+         ivS4kt0PkVoMWfwsrnTvp+QrAMtaZrWMMuABK8pd5fpNv02xjl/s/R3cY64AcvCqX8cu
+         hXAdtZje6kRFOnIRoLjT0M3OOWmBPE1xocsuBd50a4NGeY7iqUArseP1Bu1b3vw5YyJE
+         4joQ==
+X-Gm-Message-State: AB4q+uFpUT6MWNpFUAMFW8zG0BBcYyX7G/MKtu3eN1OVOAyKpII4deHQ
+	wy3um38jjrycyf/3J4yqET8bCoMFubrehAFBqg9L/04M38ctArc8rK9NWoISlg==
+X-Gm-Gg: AZFdTZemB5Uk/6imtR6X38Bb0ktpzWOsvJ0PLp4n1P0QLqX+79hdOthpEGegl+q0TrR
+	KVW6HId+hA4uQlNZ6w+c2syVIQSAddhiweMxxUtKW2cAKx7UWpQTDqQ6OyoBkcJLTiuaBLKqJom
+	CMecrJf2CiaFFJBfIDXjJ5RyFWkDUkoY3lCvAFEmGYHR4+M/9v5gVM7DvX5aWWw/9lUmzQKGMEm
+	6jEEAzt5psyEtLqYfuHrcaWOSMMnAWdAcw9uUsMWsbSwwyjSdZCmwqhMmxV15B6lJG/L3OYGxDu
+	ThXjcKFcCkIjjG3bcIugEYzZEdDq6hty4sVmYmhUr+5SVvEe7aXYhSnuVr4CKTvMekhonVqaJbH
+	76VgFkrvdys+ZpAApRufik+MeUX+Vkk0V8Nh/uqwaf9/8fLasJNfJS5scUXy0FgxCqqbvpRJ/IE
+	ntpqQEjutkn/MM4SXdeovZBszc80BLS5Px9PLaboLlB2V3hc440xHtW3gashl7dNd7Cm2VQ1g5P
+	z20OJCrwTBCmueCAeghjkmR2xgeIf/1RvqUpwAoGhy+1DuymfsENVMEG7VfVIhB1rvLLpr6N/Xm
+	0Dxvf3cki58iwO2YEfEEyCC49FpEu9r6Fg8gk7LVs1GSEu6IMOuj+V6LhUyLP544wCrFfc0/912
+	9gEPhUWLq0W+ikdmkjHVZ1MIaNac/UY+fNg==
+X-Received: by 2002:a05:7300:7c17:b0:386:bc19:6a30 with SMTP id 5a478bee46e88-389fc93a7f4mr5332523eec.20.1797203122624;
+        Sun, 13 Dec 2026 15:05:22 -0800 (PST)
 Received: from dhcp-10-231-55-133.dhcp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm25873961eec.4.2026.12.13.15.05.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm25873961eec.4.2026.12.13.15.05.21
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 13 Dec 2026 15:05:21 -0800 (PST)
+        Sun, 13 Dec 2026 15:05:22 -0800 (PST)
 From: Nigel Kirkland <nkirkland2304@gmail.com>
 To: linux-scsi@vger.kernel.org
 Cc: jsmart833426@gmail.com,
 	paul.ely@broadcom.com,
 	nigel.kirkland@broadcom.com,
 	nkirkland2304@gmail.com
-Subject: [PATCH 09/16] lpfc: Improve locking in lpfc_els_abort error exit path
-Date: Sun, 13 Dec 2026 15:30:15 -0800
-Message-Id: <20261213233022.89178-10-nkirkland2304@gmail.com>
+Subject: [PATCH 10/16] lpfc: Remove VMID DALLAPP_ID command handling
+Date: Sun, 13 Dec 2026 15:30:16 -0800
+Message-Id: <20261213233022.89178-11-nkirkland2304@gmail.com>
 X-Mailer: git-send-email 2.38.0
 In-Reply-To: <20261213233022.89178-1-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
@@ -101,44 +101,147 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-        Enhance lock protection in an lpfc_els_abort error path when
-	removing an iocb from txcmplq during unload.
+        The DALLAPP_ID command for VMID is not used within the driver
+        so the related dead code can be removed.
 
 Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
 ---
- drivers/scsi/lpfc/lpfc_nportdisc.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/scsi/lpfc/lpfc.h      |  1 -
+ drivers/scsi/lpfc/lpfc_ct.c   | 52 +++++++----------------------------
+ drivers/scsi/lpfc/lpfc_hw.h   |  3 --
+ drivers/scsi/lpfc/lpfc_init.c |  3 +-
+ 4 files changed, 11 insertions(+), 48 deletions(-)
 
-diff --git a/drivers/scsi/lpfc/lpfc_nportdisc.c b/drivers/scsi/lpfc/lpfc_nportdisc.c
-index 7d53d3c88aa7..45758a39727b 100644
---- a/drivers/scsi/lpfc/lpfc_nportdisc.c
-+++ b/drivers/scsi/lpfc/lpfc_nportdisc.c
-@@ -271,7 +271,6 @@ lpfc_els_abort(struct lpfc_hba *phba, struct lpfc_nodelist *ndlp)
- 		spin_lock_irq(&phba->hbalock);
- 		list_del_init(&iocb->dlist);
- 		retval = lpfc_sli_issue_abort_iotag(phba, pring, iocb, NULL);
--		spin_unlock_irq(&phba->hbalock);
+diff --git a/drivers/scsi/lpfc/lpfc.h b/drivers/scsi/lpfc/lpfc.h
+index b67ea1730dcf..433eb89f3a9a 100644
+--- a/drivers/scsi/lpfc/lpfc.h
++++ b/drivers/scsi/lpfc/lpfc.h
+@@ -605,7 +605,6 @@ enum lpfc_load_flag {
+ 	FC_UNLOADING,			/* HBA in process of unloading drvr */
+ 	FC_ALLOW_FDMI,			/* port is ready for FDMI requests */
+ 	FC_ALLOW_VMID,			/* Allow VMID I/Os */
+-	FC_DEREGISTER_ALL_APP_ID	/* Deregister all VMIDs */
+ };
  
- 		/* An abort that fails here is just cancelled when the driver is
- 		 * going offline.  However, if the abort failure is because the
-@@ -280,9 +279,17 @@ lpfc_els_abort(struct lpfc_hba *phba, struct lpfc_nodelist *ndlp)
- 		 */
- 		if (test_bit(FC_UNLOADING, &phba->pport->load_flag) &&
- 		    retval && retval != IOCB_ABORTING) {
-+			if (phba->sli_rev == LPFC_SLI_REV4)
-+				spin_lock(&pring->ring_lock);
- 			list_del_init(&iocb->list);
-+			if (iocb->cmd_flag & LPFC_IO_ON_TXCMPLQ)
-+				pring->txcmplq_cnt--;
-+			iocb->cmd_flag &= ~LPFC_IO_ON_TXCMPLQ;
- 			list_add_tail(&iocb->list, &drv_cmpl_list);
-+			if (phba->sli_rev == LPFC_SLI_REV4)
-+				spin_unlock(&pring->ring_lock);
- 		}
-+		spin_unlock_irq(&phba->hbalock);
+ struct lpfc_vport {
+diff --git a/drivers/scsi/lpfc/lpfc_ct.c b/drivers/scsi/lpfc/lpfc_ct.c
+index e08645eba157..c4db8cb1e40b 100644
+--- a/drivers/scsi/lpfc/lpfc_ct.c
++++ b/drivers/scsi/lpfc/lpfc_ct.c
+@@ -3574,33 +3574,22 @@ lpfc_cmpl_ct_cmd_vmid(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 	__be16 rsp = ctrsp->CommandResponse.bits.CmdRsp;
+ 	struct app_id_object *app;
+ 	struct lpfc_nodelist *ndlp = cmdiocb->ndlp;
+-	u32 cmd, hash, bucket;
+-	struct lpfc_vmid *vmp, *cur;
++	u32 cmd, hash;
++	struct lpfc_vmid *vmp;
+ 	u8 *data = outp->virt;
+-	int i;
+ 
+ 	cmd = be16_to_cpu(ctcmd->CommandResponse.bits.CmdRsp);
+ 
+-	if (lpfc_els_chk_latt(vport) || get_job_ulpstatus(phba, rspiocb)) {
+-		if (cmd != SLI_CTAS_DALLAPP_ID)
+-			goto free_res;
+-	}
++	if (lpfc_els_chk_latt(vport) || get_job_ulpstatus(phba, rspiocb))
++		goto free_res;
++
+ 	/* Check for a CT LS_RJT response */
+ 	if (be16_to_cpu(rsp) == SLI_CT_RESPONSE_FS_RJT) {
+-		if (cmd != SLI_CTAS_DALLAPP_ID)
+-			lpfc_printf_vlog(vport, KERN_DEBUG, LOG_DISCOVERY,
+-					 "3306 VMID FS_RJT Data: x%x x%x x%x\n",
+-					 cmd, ctrsp->ReasonCode,
+-					 ctrsp->Explanation);
+-		if ((cmd != SLI_CTAS_DALLAPP_ID) ||
+-		    (ctrsp->ReasonCode != SLI_CT_UNABLE_TO_PERFORM_REQ) ||
+-		    (ctrsp->Explanation != SLI_CT_APP_ID_NOT_AVAILABLE)) {
+-			/* If DALLAPP_ID failed retry later */
+-			if (cmd == SLI_CTAS_DALLAPP_ID)
+-				set_bit(FC_DEREGISTER_ALL_APP_ID,
+-					&vport->load_flag);
+-			goto free_res;
+-		}
++		lpfc_printf_vlog(vport, KERN_DEBUG, LOG_DISCOVERY,
++				 "3306 VMID FS_RJT Data: x%x x%x x%x\n",
++				 cmd, ctrsp->ReasonCode,
++				 ctrsp->Explanation);
++		goto free_res;
  	}
  
- 	lpfc_sli_cancel_iocbs(phba, &drv_cmpl_list, IOSTAT_LOCAL_REJECT,
+ 	switch (cmd) {
+@@ -3640,22 +3629,6 @@ lpfc_cmpl_ct_cmd_vmid(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 				 be32_to_cpu(app->app_id),
+ 				 be32_to_cpu(app->port_id));
+ 		break;
+-	case SLI_CTAS_DALLAPP_ID:
+-		lpfc_printf_vlog(vport, KERN_DEBUG, LOG_DISCOVERY,
+-				 "8856 Deregistered all app ids\n");
+-		read_lock(&vport->vmid_lock);
+-		for (i = 0; i < phba->cfg_max_vmid; i++) {
+-			vmp = &vport->vmid[i];
+-			if (vmp->flag != LPFC_VMID_SLOT_FREE)
+-				memset(vmp, 0, sizeof(struct lpfc_vmid));
+-		}
+-		read_unlock(&vport->vmid_lock);
+-		/* for all elements in the hash table */
+-		if (!hash_empty(vport->hash_table))
+-			hash_for_each(vport->hash_table, bucket, cur, hnode)
+-				hash_del(&cur->hnode);
+-		set_bit(FC_ALLOW_VMID, &vport->load_flag);
+-		break;
+ 	default:
+ 		lpfc_printf_vlog(vport, KERN_DEBUG, LOG_DISCOVERY,
+ 				 "8857 Invalid command code\n");
+@@ -3774,11 +3747,6 @@ lpfc_vmid_cmd(struct lpfc_vport *vport,
+ 		retry = 1;
+ 		break;
+ 
+-	case SLI_CTAS_DALLAPP_ID:
+-		ctreq->un.PortID = cpu_to_be32(vport->fc_myDID);
+-		size = DALLAPP_ID_SIZE;
+-		break;
+-
+ 	default:
+ 		lpfc_printf_vlog(vport, KERN_DEBUG, LOG_DISCOVERY,
+ 				 "7062 VMID cmdcode x%x not supported\n",
+diff --git a/drivers/scsi/lpfc/lpfc_hw.h b/drivers/scsi/lpfc/lpfc_hw.h
+index 6326f7353dd6..515c00ec0ffc 100644
+--- a/drivers/scsi/lpfc/lpfc_hw.h
++++ b/drivers/scsi/lpfc/lpfc_hw.h
+@@ -1447,8 +1447,6 @@ struct fc_qfpa_res {
+ #define SLI_CTAS_RAPP_IDENT    0x0200	/* Register Application Identifier */
+ #define SLI_CTAS_DAPP_IDENT    0x0300	/* Deregister Application */
+ 					/* Identifier */
+-#define SLI_CTAS_DALLAPP_ID    0x0301	/* Deregister All Application */
+-					/* Identifier */
+ 
+ struct entity_id_object {
+ 	uint8_t entity_id_len;
+@@ -1481,7 +1479,6 @@ struct lpfc_vmid_gallapp_ident_list {
+ #define RAPP_IDENT_OFFSET  (offsetof(struct lpfc_sli_ct_request, un) + 4)
+ #define DAPP_IDENT_OFFSET  (offsetof(struct lpfc_sli_ct_request, un) + 4)
+ #define GALLAPPIA_ID_SIZE  (offsetof(struct lpfc_sli_ct_request, un) + 4)
+-#define DALLAPP_ID_SIZE    (offsetof(struct lpfc_sli_ct_request, un) + 4)
+ 
+ /******** FDMI ********/
+ 
+diff --git a/drivers/scsi/lpfc/lpfc_init.c b/drivers/scsi/lpfc/lpfc_init.c
+index 7352cb6e584b..12288443cef6 100644
+--- a/drivers/scsi/lpfc/lpfc_init.c
++++ b/drivers/scsi/lpfc/lpfc_init.c
+@@ -5182,8 +5182,7 @@ lpfc_vmid_poll(struct timer_list *t)
+ 	}
+ 
+ 	/* Is the vmid inactivity timer enabled */
+-	if (phba->pport->vmid_inactivity_timeout ||
+-	    test_bit(FC_DEREGISTER_ALL_APP_ID, &phba->pport->load_flag)) {
++	if (phba->pport->vmid_inactivity_timeout) {
+ 		wake_up = 1;
+ 		phba->pport->work_port_events |= WORKER_CHECK_INACTIVE_VMID;
+ 	}
 -- 
 2.38.0
 
