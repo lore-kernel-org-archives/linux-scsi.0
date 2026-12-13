@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203126;
-	b=VG/RFU3W2gaUPqMzDsjIZUeCy1AD33N0RcvaXgjNUQR+GF1BXKErJ3FEDlmC1LiOZMI1
-	 e0dqwuOnD+j4K3Uml1yRrJo/2F/JxdEoAtRUTUWMRyntjnLus1xxBtk+vla+ZjKLH6M4k
-	 PfnKwJbctDIjPDA7IDWjBlh7sRI+YM3kPyyvTvtLLHvHu5kTTOUKQiWpYFjAoyZjV+r9I
-	 OTJizhn73FAMc3YOwyQLF5QuCGPdPLMMezUyGQUs1omt2AgvtPi5i+/UPsXmkkWwSouNC
-	 8cGRZwEDRqKVnYCTSkM3K32y/mibdVTBqlMEeFpgZjCuuS2Cae6P2d/BH0jvWmpA2Yw==
+	t=1797203127;
+	b=QXd6epebYEFQ7BsQqopolN0Mp2IsvBHQWVXvn7RF7ce6P7quyzgmR5XWkZybrNy+KjTC
+	 61s9l7SjAPg553BDJvLa7YqqWY3X5kMSFZGncNKh/AMvzn/EBwupnT1+FEFIN5llDPVFg
+	 /Y4FitWFkxuj5EEzSvNMxdAhsgCtkfQVaHiQVdaHHTI3XcvwOS3C4GUWKYv4hXQp9RgCM
+	 zkr5nNq8BMhaO1+G1xnILPc9NL1O6oL1RYCgVt9DYk5XK5FoyuqdYOT0Gl4ueMoWXkgCB
+	 2+fiIzERoA/BG1n+z0nZkCBHw5SkRq2Ol//zdvQiELlSskmeyx8iFoX3usiQHcClXPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203127;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qd3dtisUv5ONZQLXRiaFFkQtak5FXGHi4kyD2V67CY0=;
-	b=ZdY8waG4djcFyp5p9R6ETNltsVeXEFjlbu57D/c6aae+P5Z642YuAsSCoJSxUizzvlKE
-	 YvOabLOn+nYfV0G/MCmwf7eiW/qShvzKkiXBLEFL+1bzKaZt+MkEliOedl134KSFjy+ej
-	 n4fH2OhW5+KDYTwc0JGw1EWC0f+kxAtnW4zzHuHQ65roCe6GYMU+CRFvVuwW5f/Wqmsy6
-	 A0qI2cOqHk9zPzrPSfTngp45yqKqHjusc56+b3VE5ALAlLjxlSkb4Zt5xZL3CHGBX6PY6
-	 ZdW2Ca2YNHZI2wEzyM5k8KXLq2SITe4bD0NyGRC6qa+nOUMTEo1KAUlKYo4h16VOt/Q==
+	bh=5JHgYiv2O+SxhtE35vuUh8GCs64seHgI3lCYoBt5bbI=;
+	b=AkuCUNUc3ozIk4eJWEyEM8VcDJrlJgInrX6kJ05jJ+M4meXMMl/I3leR6EIUencvySUZ
+	 t7meiYiTaHk6imuFwouqu22iFqxDFbgX1c8eRPRHLn7z0fbqAlTMIMQYRAS3067+S2d93
+	 PA0HY6Elp+5sNkvYj3kPWNrg3yzCvs92qbTsAG1LAJKe05lVkRp0je2dcI+k7qhpIUPpP
+	 4rKcRUm6IPwR4ia3ujydZrqrX3dH58wtbjGySR88mMosNNT+DKYNDFCL0aG3WS091mIGM
+	 WaGGg9qZG8lTyY9/RMecyefMChDUq5l6H7gB20csDz/6ruld2heiHTnREAprcIdkp7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQu6qRAK;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rnd5wwhi;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFDD606A329
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:05:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFDD606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9DE606A32F
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D9DE606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQu6qRAK
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7170305eec.0
-        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 15:05:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rnd5wwhi
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso5496419c88.1
+        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 15:05:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203126; x=1797807926; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797203127; x=1797807927; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qd3dtisUv5ONZQLXRiaFFkQtak5FXGHi4kyD2V67CY0=;
-        b=MQu6qRAKt9O9qlvxVdBxqnaqBGxEds9HCuMh54dwwvsuy543u56xW2OFdRVRcE6HjZ
-         yvxJfP0WjCc4vxPThAdF0VoFOEZ88OiisOJM/qUplqxfLYZ6r4ZkfjGKS++OqYVq+MM8
-         1dVdigboqqAs3Mf3OsKIfWDQYyBcpf4UwLaDLj/5MBgnVzzMq3rbTDHNPvKMIavQSX8O
-         42yEdT5nc+qAlToMxcoyI0RT9BKe5Hd8JCzxDvWT6p213AfWE3MbL19azornefHV/daK
-         AnEyaHWJTWxL1BpfMZpMkU/fO2t/I6Jgp0iGHsMeQpoD5KIDLgawftquXe64EDoEx8RX
-         NeEQ==
+        bh=5JHgYiv2O+SxhtE35vuUh8GCs64seHgI3lCYoBt5bbI=;
+        b=rnd5wwhioCQAxm7UKt5yLApm2cOjXdIi6rGeOv8EgOPsYHmgCG91beQnBtA4Oaaiao
+         /ZQBJeaB5tjXTBEzlNw3aNsta6MJKn110DJ+SDV8te8iu1/ASDuRo/nx/Pnj7pqYFLfv
+         pV4PVlDZ6N1sre2pe8Klcz13KXdaXmgK5eKG+xJajHwanlMx4viubHvz8dUckPrMTMpH
+         YY9XpPjsQ5qU+sSF0zcyZa6XZCYF6W/RjyQMpssKdNRvNnNzAFRP9NPzIJbVRTD+6fZJ
+         mirC+THtjA7kLlCop2CsdiAXe9oshqD/kP2LavnWw8RvV1FBueliU+0nGxiWUk4hOz7c
+         RnPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203126; x=1797807926;
+        d=1e100.net; s=20260707; t=1797203127; x=1797807927;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qd3dtisUv5ONZQLXRiaFFkQtak5FXGHi4kyD2V67CY0=;
-        b=xO9l0N5eptBImAU0ujLOApvyZe3QJBjO4ehFEp/m2xobwngS2eJ2UFdGqrDPRVfekZ
-         +bAuDArm8PDssbJRDnrb3jfxDee2EPoKmlV9SgXf+dj6qsTpvUAfflj/4KvMgfoUW2qz
-         wpYQlQzkLXy5olRk/xZEkosLAaxoLu0WH7xLGQgYUR6OaiZypkc8MyXApT1+unGvbP0X
-         tWZDQ2EXVFjBXgHiGEz49qCW09pMZmFu9NRd0bvPgw2v312Zf6IH9DkpBMFiza5VrGRz
-         pVW4vQWAZUad7jhz6vlyFduNZlle522dNCNBLxG/chtxvGbp4HXaxoz0jssr/PJ8vr+z
-         tdaA==
-X-Gm-Message-State: AB4q+uGqXnoOWMNPTU+hivNRGnm+dK+R0bBXtM3mrBva3O/w46YRkfFT
-	JZ1m4EupZJ3CsbH74uel8hNg45DWLBjCM4kIac4rUjR9tf7owXLDEdDM9AB66A==
-X-Gm-Gg: AZFdTZe9u91TxUfV3vRID6y+NLSRc37/PTEG7r7rJRPhlEjbIln9pwYSmGuxBJ6lv8L
-	yXxCfmnkliUKr92vdioMyoHJjyJTl+SZee68Jczxur21QDNjheUAJifonsc9OY0o6DnUYYRMdca
-	sFswQBl0p5XlDJGOANcKQDOwn2Av8xg7aZqCl5Q1/vS+A6TGU0r3HzO9JGaSanhswn3dRVKAvAJ
-	ie0xJQOM7S3Rq64tKPXjVJnWKYDin/oB9Wuhc5TlvQYLzMSnFPHYODvC8a8Lx7Kv+2uoIiGZykM
-	tDXE8Saqg7YS0SzK+qDF5DACNDZxhQBs5Ak10VMkDV68qG/9i3UD2yxmtRWSATI9znYsquR0AQ6
-	wJSZWjxmvcqUtvTEE7D4pp0nJqtTe5LdUQ7zCLBrltYz+DbDSCkQcK6aGIkgvwrYRaWac0EMm8k
-	zEexDw0L46PStup3BZaZD4ND5B0U201vyuWWlBVxppzDLFw+1KXyhBJtxQaaz1n37FVC5+qNP8r
-	WTU8FBJ4F27R2nbY1p4+o1fTMl9lU1fWbgOLLSauzyUIm7nZ/rwA3y5Ut1aEfJoKyhD1ZJAWmta
-	/62TinIzZNdVw1Ty7SfgYnyVLzhZwPnRI6CaFGfy+mA6Fhe0yhx3rDs788vC1F2mbNMlikEMpEA
-	GOISNdZIvqqJk
-X-Received: by 2002:a05:7300:7f9f:b0:386:bc42:b5bd with SMTP id 5a478bee46e88-389fc953100mr5594521eec.25.1797203125599;
-        Sun, 13 Dec 2026 15:05:25 -0800 (PST)
+        bh=5JHgYiv2O+SxhtE35vuUh8GCs64seHgI3lCYoBt5bbI=;
+        b=r/k6yCOrn5dbLNmuRfevWnaU16sTY0/HVhTVRbfbKlJIEK7rXpfRW+ToZCZQr1vmoH
+         FX/4+hcSKh7hfRdmVr2GEdOu5EGJKd59rKIRYQn9YUXxlULt3O3u+2IaTJ5NmxRK0a3H
+         aJKmyJjxhaL+iZij2PSYK5AKa5CLomVC8fsFDzAMlkXQk7FpcnVIbZ/Ah9Yf86tnqVXG
+         61uBUzHWT2FvJYS+JaO5BOoQWfDomzo/hEnR7dIeiB8+tw6emxc8VUFWOuQqe982dyIX
+         sLSA7B3xuecYNelTypxj++Bom053x4FKrbp6hMfTSk4Mn5mLSTUVA4/DJoAC/zoDktMK
+         O0Bw==
+X-Gm-Message-State: AB4q+uELip6hMV/65rF4UF6i/eWxctR9iaYluPTH3iltad1YfKv/lpxN
+	Ds3I/AVeZtOn/haTMQ+WQ8NftQ0TP/iehXtQu7qCJnoGUW7d9fgp/f2rQz6PwQ==
+X-Gm-Gg: AZFdTZfExOa9qnHxe/HK1C/Xf/YlkQYpuw4KLY6JOhbIvHd3gLdKgxNb2zI1VHhG4ws
+	uOIdqmadeTqE0Xp2e7tLxScn0Q/3k0IaeoNq1mAInzSXJHiGDe8bCoyvMGbY8Ko0jK9p4es5E2/
+	Gb5ciMRXrjb+8bNTvoEOaTDcDKj0DKAq+p4K8Ti5DLbHZFHg2/SM+NHJUTILGpOxbhj5uibazko
+	OSVDMctJiyRDT4VQWO9hd3yM0tLpuS/OUqLg94xuOONoViA3MFg6gwqsjDA4SdmijO6ACAjhGm1
+	1WBTq8cvM1A+I8mrmdDgCNBSFTTVLW+xzZHVqAbscOVucdwDZ8K5HiYEqUrH3WrEwLLxjyhGw4z
+	cD9euudxjiM2XhznmKabBOmHXHLKRq8atjpi7wALYc5iJf7voiJv4NQNqto0db7NIVjX6gS3Zgp
+	P+rH27ICeg1Vacgd8dvF9Scv2dLDTmHFOg18l7RdnCrQpQjqSRLcx3au1KGt07zDmcZQKLlzxGE
+	VxHS9HI20bzHfDDnksxKX64QQPMJHnsyRl7O3GZyw+41od4u+vcD47xMR9e/0RRJDf5M9RsWL8Z
+	UmYDKUhAya2gXZdqaBTK4DAa3/5uH70G/BX9WX2CexFHWXzbiNl5aPa4hmwywG1fwPVl0oAnK/6
+	2ScAom4edGinANrNlkjMMSCedYXC4HjTW0g==
+X-Received: by 2002:a05:7300:7c0d:b0:389:9f31:5600 with SMTP id 5a478bee46e88-389f640099amr7125374eec.38.1797203126544;
+        Sun, 13 Dec 2026 15:05:26 -0800 (PST)
 Received: from dhcp-10-231-55-133.dhcp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm25873961eec.4.2026.12.13.15.05.24
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm25873961eec.4.2026.12.13.15.05.25
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 13 Dec 2026 15:05:25 -0800 (PST)
+        Sun, 13 Dec 2026 15:05:26 -0800 (PST)
 From: Nigel Kirkland <nkirkland2304@gmail.com>
 To: linux-scsi@vger.kernel.org
 Cc: jsmart833426@gmail.com,
 	paul.ely@broadcom.com,
 	nigel.kirkland@broadcom.com,
 	nkirkland2304@gmail.com
-Subject: [PATCH 13/16] lpfc: Use the fc_nodes_list_lock in nodelist lookup helpers
-Date: Sun, 13 Dec 2026 15:30:19 -0800
-Message-Id: <20261213233022.89178-14-nkirkland2304@gmail.com>
+Subject: [PATCH 14/16] lpfc: Increase the max_luns default value to 65535
+Date: Sun, 13 Dec 2026 15:30:20 -0800
+Message-Id: <20261213233022.89178-15-nkirkland2304@gmail.com>
 X-Mailer: git-send-email 2.38.0
 In-Reply-To: <20261213233022.89178-1-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
@@ -101,181 +101,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-	This patch corrects fc_nodes_list helper routines acquiring
-	the wrong lock before accessing the list. It also corrects
-	the watchdog routine lpfc_els_timeout_handler unnecessarily
-	calling lpfc_findnode_rpi.
+    The lpfc driver has defaulted the max_luns driver parameter to
+    255 for many years.  To meet the product asks from other OEM
+    solutions, increase the default value to 65535.  Customers
+    that need a lower value can still rebuild the initrd and
+    force the value lower.
 
 Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
 ---
- drivers/scsi/lpfc/lpfc_els.c     | 65 +++++++++++++++++++-------------
- drivers/scsi/lpfc/lpfc_hbadisc.c | 16 ++++----
- 2 files changed, 46 insertions(+), 35 deletions(-)
+ drivers/scsi/lpfc/lpfc_attr.c | 48 ++++++++++++++++++++---------------
+ 1 file changed, 27 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-index fb4c2994d2ff..05b7e10f7454 100644
---- a/drivers/scsi/lpfc/lpfc_els.c
-+++ b/drivers/scsi/lpfc/lpfc_els.c
-@@ -9449,13 +9449,12 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
- 	struct lpfc_hba  *phba = vport->phba;
- 	struct lpfc_sli_ring *pring;
- 	struct lpfc_iocbq *tmp_iocb, *piocb;
--	IOCB_t *cmd = NULL;
- 	struct lpfc_dmabuf *pcmd;
- 	uint32_t els_command = 0;
- 	uint32_t timeout;
--	uint32_t remote_ID = 0xffffffff;
- 	LIST_HEAD(abort_list);
--	u32 ulp_command = 0, ulp_context = 0, did = 0, iotag = 0;
-+	u32 ulp_command = 0, did = 0, iotag = 0, ndlp_did = 0;
-+	struct lpfc_nodelist *ndlp;
+diff --git a/drivers/scsi/lpfc/lpfc_attr.c b/drivers/scsi/lpfc/lpfc_attr.c
+index bb5c84f0b787..cf5476188940 100644
+--- a/drivers/scsi/lpfc/lpfc_attr.c
++++ b/drivers/scsi/lpfc/lpfc_attr.c
+@@ -5430,28 +5430,34 @@ LPFC_VPORT_ATTR(discovery_threads, 32, 1, 64, "Maximum number of ELS commands "
+ 		 "during discovery");
  
+ /*
+-# lpfc_max_luns: maximum allowed LUN ID. This is the highest LUN ID that
+-#    will be scanned by the SCSI midlayer when sequential scanning is
+-#    used; and is also the highest LUN ID allowed when the SCSI midlayer
+-#    parses REPORT_LUN responses. The lpfc driver has no LUN count or
+-#    LUN ID limit, but the SCSI midlayer requires this field for the uses
+-#    above. The lpfc driver limits the default value to 255 for two reasons.
+-#    As it bounds the sequential scan loop, scanning for thousands of luns
+-#    on a target can take minutes of wall clock time.  Additionally,
+-#    there are FC targets, such as JBODs, that only recognize 8-bits of
+-#    LUN ID. When they receive a value greater than 8 bits, they chop off
+-#    the high order bits. In other words, they see LUN IDs 0, 256, 512,
+-#    and so on all as LUN ID 0. This causes the linux kernel, which sees
+-#    valid responses at each of the LUN IDs, to believe there are multiple
+-#    devices present, when in fact, there is only 1.
+-#    A customer that is aware of their target behaviors, and the results as
+-#    indicated above, is welcome to increase the lpfc_max_luns value.
+-#    As mentioned, this value is not used by the lpfc driver, only the
+-#    SCSI midlayer.
+-# Value range is [0,65535]. Default value is 255.
+-# NOTE: The SCSI layer might probe all allowed LUN on some old targets.
++# lpfc_max_luns: maximum allowed LUN ID. The SCSI midlayer requires the
++#    LLD to set this value in its scsi_host template. This is the highest
++#    LUN ID that the midlayer allows on the LLD's shost when parsing a
++#    REPORT_LUNS response. It is also the highest LUN ID the SCSI midlayer
++#    scans when sequential scanning is used.  In modern linux distributions,
++#    REPORT_LUNS is the default behavior and sequential scan is only used
++#    when the target's REPORT_LUNS response is invalid. This value used to
++#    be 255 for three reasons.
++#    (1) It bounded the sequential scan loop. A higher LUN ID can take
++#        minutes of wall clock time. This was a concern when many targets
++#        did not support SPC-3 so sequential scan was a concern.
++#    (2) There were FC targets, such as JBODs, that only recognized 8-bits of
++#        LUN ID. When they received a value greater than 8 bits, these targets
++#        removed the high order bits and only saw LUN IDs 0, 256, 512,
++#        and so on as LUN ID 0. This caused the linux kernel, which sees
++#        valid responses at each of the LUN IDs, to believe there are multiple
++#        devices present, when in fact, there is only 1.
++#    (3) The work-around for customers that wanted larger LUN_IDs was
++#        to increase the lpfc_max_luns value and rebuild their initrd.
++#    This value now defaults to 65535 as production targets support SPC-3
++#    REPORT_LUNS and competitive FC solutions default to 65535.
++#
++# Value range is [0,65535]. Default value is 65535
++# NOTE: There is a chance the SCSI layer might execute sequential scan for a
++# target that does not support REPORT_LUNS.  For those customers, the work-around
++# is to set this value to 255 and rebuild the initrd.
+ */
+-LPFC_VPORT_ULL_ATTR_R(max_luns, 255, 0, 65535, "Maximum allowed LUN ID");
++LPFC_VPORT_ULL_ATTR_R(max_luns, 65535, 0, 65535, "Maximum allowed LUN ID");
  
- 	timeout = (uint32_t)(phba->fc_ratov << 1);
-@@ -9473,15 +9472,6 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
- 
- 	list_for_each_entry_safe(piocb, tmp_iocb, &pring->txcmplq, list) {
- 		ulp_command = get_job_cmnd(phba, piocb);
--		ulp_context = get_job_ulpcontext(phba, piocb);
--		did = get_job_els_rsp64_did(phba, piocb);
--
--		if (phba->sli_rev == LPFC_SLI_REV4) {
--			iotag = get_wqe_reqtag(piocb);
--		} else {
--			cmd = &piocb->iocb;
--			iotag = cmd->ulpIoTag;
--		}
- 
- 		if ((piocb->cmd_flag & LPFC_IO_LIBDFC) != 0 ||
- 		    ulp_command == CMD_ABORT_XRI_CX ||
-@@ -9492,6 +9482,7 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
- 		if (piocb->vport != vport)
- 			continue;
- 
-+		els_command = 0;
- 		pcmd = piocb->cmd_dmabuf;
- 		if (pcmd)
- 			els_command = *(uint32_t *) (pcmd->virt);
-@@ -9509,15 +9500,6 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
- 			continue;
- 		}
- 
--		remote_ID = 0xffffffff;
--		if (ulp_command != CMD_GEN_REQUEST64_CR) {
--			remote_ID = did;
--		} else {
--			struct lpfc_nodelist *ndlp;
--			ndlp = __lpfc_findnode_rpi(vport, ulp_context);
--			if (ndlp)
--				remote_ID = ndlp->nlp_DID;
--		}
- 		list_add_tail(&piocb->dlist, &abort_list);
- 	}
- 	if (phba->sli_rev == LPFC_SLI_REV4)
-@@ -9525,15 +9507,46 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
- 	spin_unlock_irq(&phba->hbalock);
- 
- 	list_for_each_entry_safe(piocb, tmp_iocb, &abort_list, dlist) {
--		lpfc_printf_vlog(vport, KERN_ERR, LOG_TRACE_EVENT,
--			 "0127 ELS timeout Data: x%x x%x x%x "
--			 "x%x\n", els_command,
--			 remote_ID, ulp_command, iotag);
--
- 		spin_lock_irq(&phba->hbalock);
-+		if (phba->sli_rev == LPFC_SLI_REV4)
-+			spin_lock(&pring->ring_lock);
- 		list_del_init(&piocb->dlist);
-+
-+		/* Skip iocbs that completed after the first loop dropped
-+		 * the locks.  Completion clears LPFC_IO_ON_TXCMPLQ under
-+		 * ring_lock (SLI4) and the ndlp ref may already be gone.
-+		 */
-+		if (!(piocb->cmd_flag & LPFC_IO_ON_TXCMPLQ)) {
-+			if (phba->sli_rev == LPFC_SLI_REV4)
-+				spin_unlock(&pring->ring_lock);
-+			spin_unlock_irq(&phba->hbalock);
-+			continue;
-+		}
-+
-+		/* Snapshot the log data while the iocb and its ndlp ref are held */
-+		els_command = 0;
-+		if (piocb->cmd_dmabuf)
-+			els_command = *(uint32_t *)piocb->cmd_dmabuf->virt;
-+		ulp_command = get_job_cmnd(phba, piocb);
-+		did = 0xffffffff;
-+		if (ulp_command != CMD_GEN_REQUEST64_CR)
-+			did = get_job_els_rsp64_did(phba, piocb);
-+		if (phba->sli_rev == LPFC_SLI_REV4)
-+			iotag = get_wqe_reqtag(piocb);
-+		else
-+			iotag = piocb->iocb.ulpIoTag;
-+		ndlp = piocb->ndlp;
-+		ndlp_did = ndlp ? ndlp->nlp_DID : 0;
-+
-+		/* The abort takes ring_lock itself; only hbalock may be held */
-+		if (phba->sli_rev == LPFC_SLI_REV4)
-+			spin_unlock(&pring->ring_lock);
- 		lpfc_sli_issue_abort_iotag(phba, pring, piocb, NULL);
- 		spin_unlock_irq(&phba->hbalock);
-+
-+		lpfc_printf_vlog(vport, KERN_ERR, LOG_TRACE_EVENT,
-+				 "0127 ELS timeout Data: x%x x%x x%x x%x x%x\n",
-+				 els_command, did, ndlp_did, ulp_command, iotag);
- 	}
- 
- 	/* Make sure HBA is alive */
-diff --git a/drivers/scsi/lpfc/lpfc_hbadisc.c b/drivers/scsi/lpfc/lpfc_hbadisc.c
-index af27b8960837..be45fa28aaad 100644
---- a/drivers/scsi/lpfc/lpfc_hbadisc.c
-+++ b/drivers/scsi/lpfc/lpfc_hbadisc.c
-@@ -5636,13 +5636,12 @@ __lpfc_findnode_did(struct lpfc_vport *vport, uint32_t did)
- struct lpfc_nodelist *
- lpfc_findnode_did(struct lpfc_vport *vport, uint32_t did)
- {
--	struct Scsi_Host *shost = lpfc_shost_from_vport(vport);
- 	struct lpfc_nodelist *ndlp;
- 	unsigned long iflags;
- 
--	spin_lock_irqsave(&shost->host_lock, iflags);
-+	spin_lock_irqsave(&vport->fc_nodes_list_lock, iflags);
- 	ndlp = __lpfc_findnode_did(vport, did);
--	spin_unlock_irqrestore(&shost->host_lock, iflags);
-+	spin_unlock_irqrestore(&vport->fc_nodes_list_lock, iflags);
- 	return ndlp;
- }
- 
-@@ -6443,12 +6442,12 @@ __lpfc_findnode_rpi(struct lpfc_vport *vport, uint16_t rpi)
- struct lpfc_nodelist *
- lpfc_findnode_wwpn(struct lpfc_vport *vport, struct lpfc_name *wwpn)
- {
--	struct Scsi_Host *shost = lpfc_shost_from_vport(vport);
- 	struct lpfc_nodelist *ndlp;
-+	unsigned long iflags;
- 
--	spin_lock_irq(&shost->host_lock);
-+	spin_lock_irqsave(&vport->fc_nodes_list_lock, iflags);
- 	ndlp = __lpfc_find_node(vport, lpfc_filter_by_wwpn, wwpn);
--	spin_unlock_irq(&shost->host_lock);
-+	spin_unlock_irqrestore(&vport->fc_nodes_list_lock, iflags);
- 	return ndlp;
- }
- 
-@@ -6460,13 +6459,12 @@ lpfc_findnode_wwpn(struct lpfc_vport *vport, struct lpfc_name *wwpn)
- struct lpfc_nodelist *
- lpfc_findnode_rpi(struct lpfc_vport *vport, uint16_t rpi)
- {
--	struct Scsi_Host *shost = lpfc_shost_from_vport(vport);
- 	struct lpfc_nodelist *ndlp;
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&shost->host_lock, flags);
-+	spin_lock_irqsave(&vport->fc_nodes_list_lock, flags);
- 	ndlp = __lpfc_findnode_rpi(vport, rpi);
--	spin_unlock_irqrestore(&shost->host_lock, flags);
-+	spin_unlock_irqrestore(&vport->fc_nodes_list_lock, flags);
- 	return ndlp;
- }
- 
+ /*
+ # lpfc_poll_tmo: .Milliseconds driver will wait between polling FCP ring.
 -- 
 2.38.0
 
