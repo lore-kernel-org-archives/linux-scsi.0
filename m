@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203872;
-	b=vlUDEZ9k2GM/mDbCoe4vJt5gxiGmTmu+JwbSNGDHspQPtoabHVgfq2Z8fSMqytbC7Mrp
-	 EzKeB5ZlNl9KfU0miOCOm6cUkwptNg6Y4ur9bwIqisa14gNPyRTNGwwpX7vFVVIlReKdm
-	 P11CObV9D7IXRgP0Gdn1VdnMmscmKCH2p9I5I6RSiD9yWD3o6B3SQqhJkdgEc/LiCF8Jk
-	 Op1qoFz5wyYg15MNT22kLjql2ZnZhrq5HBWSenw38MggK/OtEVD3AjwIlJbVqyNN9EMnQ
-	 uy2sR4LEz2euo5PO3jFuXdGy2NZnMu1ZK7TF6BA/ML0N0PwRGZgL2KBKKx0p4keVXbw==
+	t=1797203921;
+	b=MIElkenv4Ohoxc0mIgbAfeN984KwxchYW9JfcCSs+AdHbzgfBXIjuoIx9VB5aLYK5ZNp
+	 vTN+t2bt9kRm4cfgX/PU4OK41c9EkidEREWHT5yhlgNWQFOxgUgolukzds6QbKu8pFlJ9
+	 8G4HQZOBz6TK+GK6Ls5QDSDlT0cWeFcdP/1dWlksih6Y2o0ONBUh7Nw5OI2P8cYvgQ8Rn
+	 tjvMrovqwknc72NjdonTHmQOGtdbrBBXImLuoz3x7gX87wasQjgclmAPOFD8c3duJhjfI
+	 Nm1o8voSerHKd6VD7VPbIpX5UbGz56jOWFZatHgfZCZdRlCZvA10wsEvHmSxN3fbA6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203921;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5MRazopy/ZEyn/qU9r+L3bJvSJdSNc/iB+oqZo6mW2M=;
-	b=eJthGuehDCSHCtfEidNhwtJxPokCM2Oed/BagjV+Pm2LGcEKUW0BYcGq1GPc9r8NUtxL
-	 0dyi3wNlbWYyiSo/dyzFWRbenAK0nwsfqyKTQywxuqJ3/VFhGmF+G3a3XBcUopC21twqc
-	 Pc6DMyvu44r+6zQkFUcfxb33YBrHMceYXbPBLt5l5YygI3PMDwGQzoCssqYYyLm/n2BG1
-	 9hb+ZC8LPWXMoceud6jwslg44nMeuj/xjCOdGuIj9S/Q7naOtaJWFH3Ock9z+NY3cg7J7
-	 xq9vs7YU0LOr6DefpgWIIAmfIl0XHtjjEaIW8BGCG8M+gQklk5Ka4O7Mm7MO1aFiK5g==
+	bh=543rNrUzVxVD1x0RMo1PuG5tYsneMHDvNde6UeekygA=;
+	b=TG1+sdNT3++29GYBeB1TZc1qjK84gF3pdcboEQgikBv9ghVFdqiPRc0r8ekGcRHRutD+
+	 wivpmwxyJlk76klf0QvzZLC2qnXOMf/JnXMHT/tMCqffwWmV3f7jOA3bE/QegLET0Y88s
+	 OqblCdGJ08cItEFsIgvAEWdUsU8Vx5J+Fo7I7UYXTfXxT7+9pmDZghb5P4yQ8Mt0m/wZZ
+	 2/aTYV2kCp4yBw0CuLkuC/bkmYp+P1w1y0H/GFNgWva6XZ2CI91kNTkwtxct+SjPPJum1
+	 Z4z/AnyqBZNEDP9Hl9dKASIECShbN0wYBkVQL2DdfXej1PfGQ9L36+s0qMm3bARfHGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WorJE5F7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUOQSVHO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAF7606A31D
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F95606A31D
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:18:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WorJE5F7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA4F1F01562;
-	Sun, 13 Dec 2026 23:17:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUOQSVHO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43A611F00936;
+	Sun, 13 Dec 2026 23:18:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797203872;
-	bh=5MRazopy/ZEyn/qU9r+L3bJvSJdSNc/iB+oqZo6mW2M=;
+	s=k20260515; t=1797203921;
+	bh=543rNrUzVxVD1x0RMo1PuG5tYsneMHDvNde6UeekygA=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=WorJE5F7RJZOv3K8C1Jm1Sxxb4/dQ4lovDDdSTli9pwpkQ2VoDgbI+xpRjPZXub4x
-	 UVP4xruC9h0l12r2DBJzxaLPE4ZjSHF5DF5PisIO60oLezmEf/NvIJJWfVziVZkaZ4
-	 OxHV10wPjORWdnS6BovGvTSJW3SCJCsPhgrkQRiVbXh5n7uegzFM5Cl68grGLI7LI3
-	 Op3I9C0Z+dHMVb8SM9j7Heam0zMEIcDubbsHzl4b8aYEt7aYTt8WTxlGc/SkpLIJzY
-	 CPq8rjY43/hyu0whrZAXbsBcdfeTdMhjjHe6HtFet/qsk1OhlkPAdAiZbv5adRW1Zb
-	 b+uVAXiw+z1dQ==
-Message-ID: <sashiko-outbox-267429@kernel.org>
+	b=FUOQSVHOgRfsZubM5JPKBzYp7QkLbD+F2N7E/IpwVoZ0b+YJuyK4G90NdRZDyi+hq
+	 d2LdZnovcq+5awJtA5PBuoZNuYjcDJEe3VyIvpbH82MVBiGH09Sd0ANurYtztP/IXC
+	 4eG9cnKN/Q8NIQfc2vYnhF9KA0Q9RHsofIl4t/5xEVL/TnewDtM2jaIORi7+Fu6/+P
+	 mObSBvv1S/Ju919Q9D20bupog5GYWWev186BYComl8Y8w2O6bZqXozIT3FryOg4PBR
+	 Vi0jJRsiCFmN5a5J7VdonS16iyTicLe70zqpXF86YU9of3HHmVTDCwn5T8Ck1cNQUV
+	 NrIeDLP1RLgNA==
+Message-ID: <sashiko-outbox-267432@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/16] lpfc: Improve locking in lpfc_els_abort error
- exit path
+Subject: Re: [PATCH 01/16] lpfc: Prevent premature fabric controller node
+ release in dev-loss
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nigel Kirkland" <nkirkland2304@gmail.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261213233022.89178-10-nkirkland2304@gmail.com>
+In-Reply-To: <20261213233022.89178-2-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
- <20261213233022.89178-10-nkirkland2304@gmail.com>
+ <20261213233022.89178-2-nkirkland2304@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,134 +60,62 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:17:52 +0000
+Date: Sun, 13 Dec 2026 23:18:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] scsi: lpfc: unconditional list removal in lpfc_els_abort() on
-  unload error
-- [Medium] scsi: lpfc: disjoint-lock cmd_flag data race can underflow
-  txcmplq_cnt on SLI4
-- [Low] scsi: lpfc: missing Fixes trailer for bf81e9cd1767 in commit
-  message
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] lpfc: leak Fabric_Cntl_DID ndlp and stall lpfc_cleanup() on
+  SCR/RDF error
 --
 
-commit b9a9f36f3fe66c470251292af6c410c350f10f4e
+commit 855341c77466a7f98ee81409bf5f44533ecc3660
 Author: Nigel Kirkland <nkirkland2304@gmail.com>
 
-> lpfc: Improve locking in lpfc_els_abort error exit path
->
->         Enhance lock protection in an lpfc_els_abort error path when
->         removing an iocb from txcmplq during unload.
->
-> Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+lpfc: Prevent premature fabric controller node release in dev-loss
 
-[Severity: Low]
-This fixes unlocked txcmplq removal and missing queue accounting in
-lpfc_els_abort().  Should it include:
+This commit removes the extra lpfc_nlp_put() call on SCR and RDF error
+completions in lpfc_cmpl_els_disc_cmd().
 
-  Fixes: bf81e9cd1767 ("scsi: lpfc: Clear deferred RSCN processing flag whe=
-n driver is unloading")
-
-> diff --git a/drivers/scsi/lpfc/lpfc_nportdisc.c b/drivers/scsi/lpfc/lpfc_=
-nportdisc.c
-> index 7d53d3c88aa72..45758a39727b6 100644
-> --- a/drivers/scsi/lpfc/lpfc_nportdisc.c
-> +++ b/drivers/scsi/lpfc/lpfc_nportdisc.c
-> @@ -271,7 +271,6 @@ lpfc_els_abort(struct lpfc_hba *phba, struct lpfc_nod=
-elist *ndlp)
->  		spin_lock_irq(&phba->hbalock);
->  		list_del_init(&iocb->dlist);
->  		retval =3D lpfc_sli_issue_abort_iotag(phba, pring, iocb, NULL);
-> -		spin_unlock_irq(&phba->hbalock);
-> =20
->  		/* An abort that fails here is just cancelled when the driver is
->  		 * going offline.  However, if the abort failure is because the
-> @@ -280,9 +279,17 @@ lpfc_els_abort(struct lpfc_hba *phba, struct lpfc_no=
-delist *ndlp)
->  		 */
->  		if (test_bit(FC_UNLOADING, &phba->pport->load_flag) &&
->  		    retval && retval !=3D IOCB_ABORTING) {
-> +			if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
-> +				spin_lock(&pring->ring_lock);
->  			list_del_init(&iocb->list);
-> +			if (iocb->cmd_flag & LPFC_IO_ON_TXCMPLQ)
-> +				pring->txcmplq_cnt--;
-> +			iocb->cmd_flag &=3D ~LPFC_IO_ON_TXCMPLQ;
->  			list_add_tail(&iocb->list, &drv_cmpl_list);
-> +			if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
-> +				spin_unlock(&pring->ring_lock);
->  		}
-> +		spin_unlock_irq(&phba->hbalock);
+> diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+> index 8d5bf2510d7a0..feaa0ee17c0bb 100644
+> --- a/drivers/scsi/lpfc/lpfc_els.c
+> +++ b/drivers/scsi/lpfc/lpfc_els.c
+> @@ -3489,15 +3489,6 @@ lpfc_cmpl_els_disc_cmd(struct lpfc_hba *phba, stru=
+ct lpfc_iocbq *cmdiocb,
+>  		lpfc_printf_vlog(vport, KERN_WARNING, LOG_ELS | LOG_CGN_MGMT,
+>  				 "4203 ELS cmd x%x error: x%x x%X\n", cmd,
+>  				 ulp_status, ulp_word4);
+> -
+> -		/* In the case where the ELS cmd completes with an error and
+> -		 * the node does not have RPI registered, the node is
+> -		 * outstanding and should put its initial reference.
+> -		 */
+> -		if ((cmd =3D=3D ELS_CMD_SCR || cmd =3D=3D ELS_CMD_RDF) &&
+> -		    !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
+> -		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
+> -			lpfc_nlp_put(ndlp);
+>  		goto out;
 >  	}
 
 [Severity: Medium]
-Can this queue an already-completed iocb onto drv_cmpl_list for double
-completion?
+Can removing this lpfc_nlp_put() leak a newly created Fabric_Cntl_DID node
+and stall lpfc_cleanup()?
 
-LPFC_IO_ON_TXCMPLQ only gates txcmplq_cnt--, while list_del_init() and
-list_add_tail() run unconditionally.  During unload, lpfc_do_work is still
-active and on SLI4 lpfc_sli_process_sol_iocb() dequeues the iocb under
-pring->ring_lock alone:
+When lpfc_issue_els_rdf() creates a Fabric_Cntl_DID node, it enqueues it in
+NLP_STE_UNUSED_NODE without calling lpfc_reg_fab_ctrl_node().  If that RDF
+completes with an error, lpfc_cmpl_els_disc_cmd() now only drops the IOCB
+reference, leaving the initial kref held with no transport registration.
 
-CPU0 (unload)                     CPU1 (lpfc_do_work)
-lpfc_els_abort()
-  unlock(ring_lock); unlock(hbalock)
-                                  lpfc_sli_process_sol_iocb()
-                                    lock(ring_lock)
-                                    lpfc_sli_iocbq_lookup()
-                                      del from txcmplq
-                                      clear LPFC_IO_ON_TXCMPLQ
-                                    unlock(ring_lock)
-                                    cmd_cmpl(iocb)
-  lock(hbalock)
-  lpfc_sli_issue_abort_iotag() -> err
-  lock(ring_lock)
-  list_del_init(&iocb->list)      <-- already dequeued
-  list_add_tail(&iocb->list, &drv_cmpl_list)
-  unlock(ring_lock); unlock(hbalock)
-  lpfc_sli_cancel_iocbs()         <-- double completion / release
+Commit 0b8b15a0b74d ("scsi: lpfc: Modify kref handling for Fabric Controller
+ndlps") removed the Fabric_Cntl_DID NLP_STE_UNUSED_NODE cleanup from
+lpfc_cleanup(), and lpfc_device_rm_unused_node() returns NLP_STE_FREED_NODE
+without calling lpfc_nlp_put().
 
-Running lpfc_sli_cancel_iocbs() on an iocb whose completion is already in
-flight can double free its ELS DMA buffers or splice stack-local
-drv_cmpl_list into phba->lpfc_iocb_list when lpfc_sli_release_iocbq()
-returns it to the free pool.
-
-Moving list_del_init(), the LPFC_IO_ON_TXCMPLQ clear, and list_add_tail()
-inside the LPFC_IO_ON_TXCMPLQ check would avoid touching already-dequeued
-entries.
-
-[Severity: Medium]
-Can a data race on iocb->cmd_flag resurrect LPFC_IO_ON_TXCMPLQ and
-underflow pring->txcmplq_cnt on SLI4?
-
-cmd_flag is a plain u32 updated under disjoint locks on SLI4:
-lpfc_sli_issue_abort_iotag() clears LPFC_DRIVER_ABORTED on error under
-phba->hbalock alone (after dropping pring->ring_lock), while
-lpfc_sli_iocbq_lookup() clears LPFC_IO_ON_TXCMPLQ under pring->ring_lock:
-
-CPU0 (unload)                     CPU1 (lpfc_do_work)
-lpfc_sli_issue_abort_iotag()
-  [holds hbalock only]
-  unlock(ring_lock)
-  load cmd_flag (0x208)
-                                  lpfc_sli_process_sol_iocb()
-                                    lock(ring_lock)
-                                    lpfc_sli_iocbq_lookup()
-                                      cmd_flag &=3D ~LPFC_IO_ON_TXCMPLQ
-                                      pring->txcmplq_cnt--
-                                    unlock(ring_lock)
-  cmd_flag =3D 0x200                <-- resurrects LPFC_IO_ON_TXCMPLQ
-lpfc_els_abort()
-  lock(ring_lock)
-  if (cmd_flag & LPFC_IO_ON_TXCMPLQ)
-    pring->txcmplq_cnt--          <-- double decrement / underflow
-
-If that write-back restores LPFC_IO_ON_TXCMPLQ, the new check in
-lpfc_els_abort() observes the bit still set and decrements the u16
-pring->txcmplq_cnt a second time, underflowing it (and defeating the
-LPFC_IO_ON_TXCMPLQ guard).
+During teardown, the stranded node (and its SLI4 RPI index) is leaked on
+vport->fc_nodes, stalling lpfc_cleanup() for ~30 seconds per affected vport
+before logging "0233 Nodelist not empty".  Restoring the NLP_STE_UNUSED_NODE
+cleanup in lpfc_cleanup() would avoid this regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233022.8917=
-8-1-nkirkland2304@gmail.com?part=3D9
+8-1-nkirkland2304@gmail.com?part=3D1
