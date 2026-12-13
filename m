@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129256;
-	b=K1jwioZAy9u+D0cLv/7tTMST1SZUxPpyJrFYc9vQePh0mbXnR7tiK/Ae1atxMrWi9aef
-	 B5DBbeDST7DjvhPaFG4j7HBgeFr/kdV9vQiTPfM4qqbyKUsSs7m2EwOhLtGvIk1tVUVBf
-	 fbFjmDHsIz1A+twQO+JXUalIIzxu83l8DCWk6tnbU1SHD1VYvDCM3U/TeR0Cjv1SOguEI
-	 ++BPI29PfzhoWGlLQPsWvKawnxHPwZCVZUITbngrccz9Sjrbg+tknln3mkojolVhz0jMl
-	 3S2J8c5lzzeGmdz9LAWrTTZypJLizrtti7hXAN/iqOyW8+HOtLkjoEhd2vMHii+oTSg==
+	t=1797129258;
+	b=M85TR02F3QRotbZtdXpZCRmNKjb12xQBwcXe4X6fdXVsXb2lKpKnaO6jnPX6y9s0oZKw
+	 S1SxZ3gvGg4IPdtFj02pGP/LZXKbQsJP+27zew0GRRRbW4TNXIjAMkMVeRwuDWeUpL8kd
+	 N8oKrUAkp9ZBNk7MXjrjLVPA8aii6jaOtcW8/xYhnQ3QEJBphS+B6qEzl5cRCTgylyNuI
+	 HF7BuWq+QZuqm3wsiaMWnhxg569A7PpMhKoAGIxWZ80p5OFHMRjKj2GEzVPfwWb7KzAda
+	 xVfXF5bRqKd99DYOOaKJYm17GjhrNo18ThEXTTaTPSEJCqXyUgchUavcU4/FtCXoN8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129258;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BHZhCzt/Sc+KlxVqu7hTMToIlF53u+h/SfKi8SNhZT8=;
-	b=McwxGTU6ACsU6gYpB9GnfhtUxW0mTkdFjeSCO7ILaoplc8vYqtpJfK5VwCxttGWPbrzo
-	 t78eBvy1njIAY8BoZ9L7xJW2oVgJjQC+8iQ5OPp3u/t43CPSZaqp131glb8z0ZCZkiygi
-	 BGDK16peZc64+FfibQU9PddF8qRystHuQJjTx9RDZH4Dwk19vKtAJLxrYYzDr44y9EyX9
-	 +R1WunzO29DZiwxL5jpiBPCHFC8ILrSJaDdrhHshOaH1BLccNjH7vNDpwVCESc38LbOQy
-	 BsyhwVmpVEyhqrLeeu7/kNAEZBzmIILAXBVx5ZJ1DWapeEWYxxYdCVuIul6R/BZhsrA==
+	bh=qOGhdsRka6bPXlvqcSgSBXRiNUgpKH7dFbPLW3bFvJA=;
+	b=KIE3hl8RMsRbiRh9KvV0JoCRSe6uglFrK8MsRK7oRm9oRbHNLuW1ADeADJ66FVVBsLxu
+	 c4NqeVra8VzIa/qLZeMxphis94vbXsnAYlyLA3/EVLfsKrnnotmHmLW916qPf9ExJ8a4d
+	 8lwgEwTGxsSGSnEwQR12Y4n7TFS/81NbFrR75fm8I8iLwd2cqcvpCeMtyMjnmXi02iA0q
+	 6F/KdfriYRczcpHwKK3/V3oTVvUtX5XskqwDvKThz+93EKitP5Ayf93J8VFwb2I682UUx
+	 yqMFssXocMPdg/fp3j734ytat45pG66bVDjWZ0IFI3jP6Yd63xqBi+KjlR8BRjNNvGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iAjAhHFU;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TxmoyCWF;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC68B606A685
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 02:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC68B606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5EBF606A32F
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 02:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5EBF606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iAjAhHFU
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55d846e884eso15204331cf.2
-        for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 18:34:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TxmoyCWF
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55e6cf94434so25722911cf.3
+        for <linux-scsi@vger.kernel.org>; Sat, 12 Dec 2026 18:34:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797129255; x=1797734055; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797129257; x=1797734057; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BHZhCzt/Sc+KlxVqu7hTMToIlF53u+h/SfKi8SNhZT8=;
-        b=iAjAhHFUxKv58x9c2UAb2TJm9LH5TGOzHEdXvoHxC6Mal7FyUeVd+BLLK59wHhliYH
-         jTndHcHMoS0icsHQqpr9nHyLeJi7rreUF9oggWCOBMIs4C6eQtegqeI2jyrW8nBk2GlK
-         MekcrQMIfnpt47gRGO81h6Z0XiiXJ7eEw8BD9SDWmHgJHBH5tKXhYfKRm8CAM4+BGmHK
-         XZRijCUgB6ea7eIvOc6ZRmWqFhT5OYzb2IMV+FgMoE40H+XVVtok7horlXOSUWfnQV2K
-         D70P3/LSutgp0q5uz4ueRkbQN+GIhG6Vd0e+8plizOi+kG+ZuRrnedy5hEX2OeDhmv+Y
-         6vuA==
+        bh=qOGhdsRka6bPXlvqcSgSBXRiNUgpKH7dFbPLW3bFvJA=;
+        b=TxmoyCWFbaBQYluKYv8g3iOKYsrr4yfB4K9natWTPXw0s1FLEKVMHanj/2vj6HGX2Q
+         1XKCYrqaI9qhDg83x2KA/Q5+UrtyI5gUsBHQJ4OZLs2Slt/8y6XQpFUuaaVoBusIn1az
+         Dx0as9hbi2/X6OcEKXthNjwcDqkxT8fod2CR7BUb93ZA3mnYGPz5/Hqeq54vWFnf01Vq
+         Gbeklfg/TPRY3UdcnKnTEMF/lEzIIqr6Wov1tzENDMoF/MvHXKkvh8C5QcA+oSfwkoQN
+         4E//7Q5NXTrcnckvcX8gPgH7PfAd9tjJJsUQ9EN5lOJ+CJ1G4nffw/hWzlo7cPrfccbc
+         Hheg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797129255; x=1797734055;
+        d=1e100.net; s=20260707; t=1797129257; x=1797734057;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BHZhCzt/Sc+KlxVqu7hTMToIlF53u+h/SfKi8SNhZT8=;
-        b=xuzZb3M1hY0gbLCeSOuMYNRnn6iwg9TW6qGEZfWOswGo8/quUOlgO+KVuG5IKRbwkq
-         UIifTfHSUTyVfOjeGD9y4ZNfvAFElbyJTJHRL20bEKpGX8u/CxKQiU9BjjcywgjVMSbe
-         3zWsV6xlHvMt0GnwB1+nH2G6VKdTsyWGgCID3VmP4SHmBouJEqbL85HDWF+td+pgQpLa
-         UFU8ihPB5sd1W2bA2JmWrp53VXB1QTgXE2/ZAO4mRorbol3NPqFFh+l+SRNYnuMXa2Hf
-         vlJY7gsAed5ldcDyrhzgj+mpIVdP28NxuOW6Ugoz2fvD0ANvcpmZtGK9XIEf+3W71RPn
-         SJfQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2790HZz4t5FRXcmpzTeChzm9fONKadAlCpYdy9A+AJiOKDMttzzzPUbjaswYn1zYaRjNikHSAt3jJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z9uf5dJHpZHiyE0B0zMSXorzBeiXkqAiRQQszEyULiXtHsj3Bkz
-	gHergPmNHSf+uPGAtvt2ilBSU2W0PlJ1bItgJ3IOkUeVxNpS8m7p7Fo29dMdK6Q8HOQ=
-X-Gm-Gg: AZFdTZcoNKirIUqvwxYQygVesOVezMdwHNZVizc99/IdpN67jLiyFdlZ3ZaIxD4RT65
-	aERC0B/ESAW+Tqft0GHC4HByYlI6gFBD44aNkpxpUZ9F0zdcVMB44ZFWAw8jvoVWNPAcOa7XK1T
-	gBPl9S5Fkz9zhVKgqT87lEEw795AzEDj8aGoeoWaAuE4q3aLeU+5NVaQDNB5TJe2NkkE8uNWN3e
-	DS4EbHOVJPvHzaLI4kGeEbC41v/jwb+Up9hXcNZ3xl8zAH1l9lvLHJRJVrBCQDLl0cQ2XbzWRmC
-	ahwOMSeEesdcPwTgL/iW2QECIazYtQar5DNor2+uk5+kXKiSlaMw/fZzS1titKAriAVcqrAf3Pa
-	jKCFKqtHYQjnSv4ZR6aaDvv+5hIMWU3s0DyLhW03LKpsTKc+VvJ6tB5X1HiHzu8HyNF23vyGjAz
-	Hf7532WyHu/pn66rHTXp3ntldwZeBRg516XfOTfs3MO/2CX53NK7e9E2uno0hUxMHBdRVI+BmDX
-	0Xh+7KnRxhH5iNdEq/27dUOiwe9rJpJixF6x/In2+i2gj8XqgqPo4AwrRRCg697YPhnGLgZk/V8
-	eL6y84HvFAQo/pTeCEkKrjRABz3Ys1tRMQQvnjXaejHe3OGYFaTZDF8GduNT8Dm1OGyqUu5y1cO
-	jLDhK021QLo2skuk6CCX7oiM=
-X-Received: by 2002:ac8:6190:0:b0:55e:ada1:bf17 with SMTP id d75a77b69052e-55eada1bfe1mr25958281cf.6.1797129255018;
-        Sat, 12 Dec 2026 18:34:15 -0800 (PST)
+        bh=qOGhdsRka6bPXlvqcSgSBXRiNUgpKH7dFbPLW3bFvJA=;
+        b=VN3Vh6LNN0WAaPjgx6gKT3yIriOHlqAU9GsTlRYWtFSh0c00v5M1pSKIsw+2qDpPF1
+         SlcLSg9fP1AhORAdlWhI24RlY0nnTc+nw+gNVK4b2H/hF/9BCBBfbsTHnhoN5QdwQILg
+         aBSB1CcKIJxURyXqIiH2bGf1t2KAOWp0ebmyZlK9OBpzfInckPV4MCAgLnsV/YIoesk7
+         0CahqQ09DIfUpz73uIsUV7RKfCd9qtQ/Cu3Q1DArjBSyIJrukKH2nDZmQsI71M3A/kqS
+         gq2kSIMqHS7DBrpdIBPCugJmShcU1ti9lWJh6zbo0K1MAL++MWF/tXu63TNqhKcM51ay
+         NlIA==
+X-Forwarded-Encrypted: i=1; AL+hErG7F6/fk9/7fgsK5lde7gvGvknbczklFgcxCo5fCpv/f3hJ02Iy1y0Al64XRoruKsrsHIcc4/q8JkML@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tWnJ8fwTdLCALunyan/hE36W74gftFLyueRlO62eDExaIwwto
+	8a5m8Ye2jbc3Fur4tpM8sJmNLD9TzKKJ+BmiNuMKL5qoHFVn0NC2SkY6+5R1NNzSzsipOEo8DjW
+	6ZuC2vME=
+X-Gm-Gg: AZFdTZdRHRPOlBqlEBTv2zpTFiG9gyJ72/lh82hpBWi/mnGlVsyk1f6jr6Q9LIukgs6
+	sIuH5zJ7ctP0rkalxIdWXd/5mZ2xN8a8BDsIOJDPGfVpu7TWDqAoa+DriVIOTeNqZs3j8Nnr+TP
+	m7b7TGh56hgmZQ+qpCmUMyBtQ89PSO479i2Ch6mmUq8YOXy9bWHRGvZHcntA2+vrOnnWB7PJVZC
+	6kRCcdFBDc+f9AR7fchH7HERHAYsS0xpgbUyCps1UHAA8vz9IRowX/3MYVEwKS3TuQJR8/qfb9O
+	aHufyInzOYpOMvnSDfqkTgPCJxcunKFKdmytFCy//3gaiYrqYTCFekdqIbFeqMELoc1CzGzVTFg
+	Fj10e5Fi587zYEq9aqxst/dJcpPuPbjXY9MNkk43JTn+w+r9mMjs9xcPlWKf93vHm5ymg1sQqm9
+	87890Vymeqvr65RcHpIgrh7vj1MzUf1YCtuqUXR9xSeoyy+J9ZAZPVVX1CJuH4ylg9rHY9BXPLv
+	Hx2FUkORHbROdnXMeoWX2++/evvto92XUBeGjOOY4V09eAeRqnqlXneEeHcRNlL+HGM4jN0tPQ0
+	9nq+gQyyiQs/fyV+UKrpKPzjrjC+L90QU3TDAkrMd5c7DyG1x1rMrElELYzgtj8m1dzVAJAnNXS
+	FeQ==
+X-Received: by 2002:ac8:5a4b:0:b0:55e:ee19:b2b8 with SMTP id d75a77b69052e-55eee19b5f6mr15288251cf.26.1797129256968;
+        Sat, 12 Dec 2026 18:34:16 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:296d:bead:b9ad:301b])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd7a40bsm4598211cf.24.2026.12.12.18.34.14
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd28d1fsm4684791cf.9.2026.12.12.18.34.16
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 18:34:14 -0800 (PST)
+        Sat, 12 Dec 2026 18:34:16 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: "Martin K . Petersen" <mkp@kernel.org>
 Cc: target-devel@vger.kernel.org,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 7.5/scsi-staging] scsi: target: core: Fix the MODE SENSE long block descriptor length
-Date: Sat, 12 Dec 2026 21:34:13 -0500
-Message-ID: <20261213023413.86839-1-bugs@stellman-greene.com>
+Subject: [PATCH 7.5/scsi-staging] scsi: target: core: Reject SPEC_I_PT REGISTER of a registered nexus
+Date: Sat, 12 Dec 2026 21:34:15 -0500
+Message-ID: <20261213023415.86861-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -100,40 +101,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-spc_modesense_long_blockdesc() writes a 20-byte header and block
-descriptor but returns 17. When LLBAA is set on a LUN with 2^32 or more
-blocks, MODE SENSE(10) overwrites the last three bytes of BLOCK LENGTH
-with the first mode page and reports a MODE DATA LENGTH that's three
-bytes too short. Return 20 instead of 17.
+core_scsi3_decode_spec_i_port() skips a TransportID if its I_T nexus is
+already registered, so PR OUT REGISTER with SPEC_I_PT succeeds and
+registers the requesting nexus. T10 proposal 08-025r4 requires the
+command to fail with CHECK CONDITION (ILLEGAL REQUEST, INVALID FIELD IN
+PARAMETER LIST) in this case. Return TCM_INVALID_PARAMETER_LIST instead
+of skipping the TransportID. The status of that command changes from
+GOOD to CHECK CONDITION.
 
-The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
-Quality Playbook, an LLM-driven code review tool:
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 
-Fixes: d4b2b867193c ("target: Refactor MODE SENSE emulation")
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on 368c8aaaef5e in arm64 QEMU with KASAN: LLBAA=1 on a 2^32+11
-block LUN gave length 39 and block size 528900 before, 42 and 512 after.
+Tested on 368c8aaaef5e in arm64 QEMU with KASAN: the REGISTER returned
+GOOD and added a key before the fix, CHECK CONDITION and no key after.
 A reproducer is available on request.
 
- drivers/target/target_core_spc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/target/target_core_pr.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
-index 904e9a6b0a1e..e56d3b980dc5 100644
---- a/drivers/target/target_core_spc.c
-+++ b/drivers/target/target_core_spc.c
-@@ -1045,7 +1045,7 @@ static int spc_modesense_long_blockdesc(unsigned char *buf, u64 blocks, u32 bloc
- 	buf += 12;
- 	put_unaligned_be32(block_size, buf);
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 7b0a32876610..996397482aad 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -1731,7 +1731,7 @@ core_scsi3_decode_spec_i_port(
+ 			dest_node_acl->initiatorname, dest_se_deve->mapped_lun);
  
--	return 17;
-+	return 20;
- }
- 
- static sense_reason_t spc_emulate_modesense(struct se_cmd *cmd)
+ 		/*
+-		 * Skip any TransportIDs that already have a registration for
++		 * Reject any TransportIDs that already have a registration for
+ 		 * this target port.
+ 		 */
+ 		pr_reg_e = __core_scsi3_locate_pr_reg(dev, dest_node_acl,
+@@ -1741,10 +1741,8 @@ core_scsi3_decode_spec_i_port(
+ 			core_scsi3_lunacl_undepend_item(dest_se_deve);
+ 			core_scsi3_nodeacl_undepend_item(dest_node_acl);
+ 			core_scsi3_tpg_undepend_item(dest_tpg);
+-			ptr += tid_len;
+-			tpdl -= tid_len;
+-			tid_len = 0;
+-			continue;
++			ret = TCM_INVALID_PARAMETER_LIST;
++			goto out_unmap;
+ 		}
+ 		/*
+ 		 * Allocate a struct pr_transport_id_holder and setup
 -- 
 2.53.0
 
