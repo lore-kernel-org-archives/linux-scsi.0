@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204341;
-	b=TGeNk0g7lPTDYOikQN8THb2VxdKfQSBLxSCl8uf43e31PFKy3bh7z5R9CFYTHjuOzyHK
-	 E+k/KsRugRTZ2yi63LVm0GjVJJMEP1INhAqhsUzKU9GPrJ6SuQg6cuuX8Oo7cfearawSZ
-	 71x6Bdzc+h8nnii1L+FhPXPW46DOKmnWkpLV0BQHHLpDweZ0UCkGPWFpOkFtot1zvw6A6
-	 +LVsCcsuh+B+F2eMIZ8ykbL0mtahrwE5LM29eTBnHJZLrPmmXUV+0RMtxfY1L9Pzc/ULW
-	 we6QbJDUePTtKVftW4apBKvA3uLg1KEsudMCrqb7f/DD7FgriqdcTJXSoUKQhu5EepQ==
+	t=1797204394;
+	b=XRDvkYzg66sdBGWZc0SS4FuAGbKENYR+LfX8GPDVrp7g08RNvXJq0swXeiCw2PATX3hI
+	 KFJgqFCAIT+yPBgCXFYBHzjgFIvno9ggh21qt848qdxxLkSZKdO/5YMgT5aKFJm+L3tvi
+	 8blmZrddksjj557Ure1ePYT+UESlKXcDXJIc2UITR25wBum1NAD2Qar/MlC+Qf5MIOv17
+	 aVryio1OyL/njkrksrRo8K28Wn4QUzU7Q411c6oOEf2ut1uR4+dGc8qoOmIAcWFmVQZ5p
+	 VwtTt3N6+PClVp2NE1rrSCiXPuktvj9AseawxD6tQCOViuTCPLBbSwMOA0Qn2oKSnuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204394;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vX4qCWK6tOk40JXqKEzXiI77ZHJwG11Lyn0QLs/gq7Q=;
-	b=lE5dVHapqyYVZEl0l/vkANmc+IZU7Ntmez0aOyUNlBS2KorhoGq7UPRLYShtX4IOpH+6
-	 l4pvU9hqFEpCbsYCTBilpVf+cJitAV7+aHXf0IrKSsd4jRDJlkc1n6PI4p4ts/6n9fDj+
-	 dlYryWdyBpZ3e+YBK8q1M7rVqb0VjhdydNDIxGiijwmwlnq+aH1tbdkS54YDe/VMViDjG
-	 NnDhjseBc99sA9ub9Sf4OEqsxXkoTjg8IO/1O6ukLiKr8Y92GoL+Tlaa4ARvylVPThjMP
-	 52VH1lQejT2qIJ4m8lJrtDeaQwgpNoLXSBZusfI2HBGxUYhBob86NGFP9+HurEJjAOA==
+	bh=pK6NQ/xLOucoXN35J9lTrA9QybifohTixWiezfH3a1c=;
+	b=A7n1szqaPb+Q7KgSaYsL1+Mgkek9X1RMOY5vVX6fY+rsnC/rSBeSd9jfJPrDBIAo65hm
+	 4ahvJwCQbb7904IAD8Oha/yW7D6a4IC4NWKFAZFPAe1NRlN+XHGjWZwieM3LOPXnx6Zq9
+	 Ltw33lAbtk/UmMrftTYnXGSbT9QyfS9hK6+RrIljLg2MFrsfms/doXFOuHihe2WYTMJaT
+	 YEpLsAcBIQ20U8g71hptMIiHZKPrCnwqhQs4otQRuGNcDN7hMg7RQ7kitkEbJyZXI/jLD
+	 AV/SdRNScBasVOYagp/UvtFv4lPinTxblaRNBp+Ijp4s5LlwSNFMB3boNFvzIBoEjfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5mt9XBU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXWxtqgo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F460606A31D
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0A6606A327
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:26:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5mt9XBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B36731F01562;
-	Sun, 13 Dec 2026 23:25:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXWxtqgo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A88E71F01562;
+	Sun, 13 Dec 2026 23:26:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797204340;
-	bh=vX4qCWK6tOk40JXqKEzXiI77ZHJwG11Lyn0QLs/gq7Q=;
+	s=k20260515; t=1797204393;
+	bh=pK6NQ/xLOucoXN35J9lTrA9QybifohTixWiezfH3a1c=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=G5mt9XBUphZCnjUzGa4wU92z3zA2KZGTrwGm00TQRgn6qCGJpkSeaG+gwXXXKqZaU
-	 OwZQ9FqfNkJxpHi9ionPAl481WN27pZtoA29Hk+4KlJMX9xi8buypjnt3AVZlr8H8Q
-	 3GOVrmnLqLJvCmryEoKp/ZoqGa8hRBNxO5tKwqqweGwAaxLtmpzlYJq+IcU/H/tcfG
-	 pQol0BQVnSeaa31qt5/T4wVROxyUiOR4nSBs0Hcq9oAjMmTRIWqm6/z3vQAMrOCFNq
-	 lCzwUhDCQVw9kFAnj4gptuaeNE/L5h2Yh7Vwas3/CBlPv2j/XIVaI5GRM7trehtJ4i
-	 h8xfUBgN6oNmQ==
-Message-ID: <sashiko-outbox-267442@kernel.org>
+	b=ZXWxtqgo9z5ArIYETdSVuSaebHJ60NWzD4k9aSMlN6VOZ0E0WtapHS7qjK42Rr19B
+	 EBJt4oej0UI4N23A/ySAMj+afwvIOKQtrsfAmsmaVLD2yIbmGtXsaHVHq+QJ+5ZDS/
+	 nPcDfnDOdkH6UNq7h8dluioXdib8QPwTLsHG/ISpOvkyHJGcAjq+6hdtJP5Zv1m3+O
+	 R8w4pHfXRH9BmvfbiADdMf9YzwU3HszLkzTIylvlJyxLkzIb0rBl+sFF/eQir2e/rO
+	 BhF9TyS+2InsfqA3Pwsu50MPgSCWoMEShWcJ5i6Fk4Mv8KFUwpJvYo2NhAp42GoLCD
+	 R4t2zdUWSYZjQ==
+Message-ID: <sashiko-outbox-267444@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/16] lpfc: Refactor VMID locking and resource cleanup
+Subject: Re: [PATCH 13/16] lpfc: Use the fc_nodes_list_lock in nodelist
+ lookup helpers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nigel Kirkland" <nkirkland2304@gmail.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261213233022.89178-12-nkirkland2304@gmail.com>
+In-Reply-To: <20261213233022.89178-14-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
- <20261213233022.89178-12-nkirkland2304@gmail.com>
+ <20261213233022.89178-14-nkirkland2304@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -59,113 +60,213 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:25:40 +0000
+Date: Sun, 13 Dec 2026 23:26:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] scsi: lpfc: unlocked premature teardown in
-  lpfc_vmid_vport_cleanup()
-- [Low] scsi: lpfc: missing Fixes trailers on VMID bug-fix commit
+- [High] lpfc: UAF in lpfc_els_timeout_handler() via stale
+  LPFC_IO_ON_TXCMPLQ
+- [Medium] lpfc: IOCB pool ABA race defeats LPFC_IO_ON_TXCMPLQ guard
+- [Low] lpfc: missing Fixes trailer for commit 9bb36777d0a2
+- [Low] lpfc: inaccurate commit message and undisclosed 0127 log format
+  change
+- [Low] lpfc: __lpfc_findnode_rpi() left non-static in lpfc_crtn.h
 --
 
-commit 01d9b58e1929c2a5c359a702e1e4bbef95a44558
+commit 89c51e358ef8e079ce613e1da0099c57720e19cb
 Author: Nigel Kirkland <nkirkland2304@gmail.com>
 
-> lpfc: Refactor VMID locking and resource cleanup
+> lpfc: Use the fc_nodes_list_lock in nodelist lookup helpers
 >
->         VMID changes are made to stengthen locking and harden
->         other operations
->         - Use hash_for_each_safe and move hash table cleanup before
->           the kfree calls in lpfc_vmid_vport_cleanup.
->         - Make improvements to vmid_lock usage to close gaps where
->           VMID info was accessed or modified in lpfc_cmpl_ct_cmd_vmid
->           and lpfc_vmid_get_appid.
->         - Set vmp->last_io_time to NULL after per-cpu free to prevent
->           possible memory leakage, UAF or double free.
->
+>         This patch corrects fc_nodes_list helper routines acquiring
+>         the wrong lock before accessing the list. It also corrects
+>         the watchdog routine lpfc_els_timeout_handler unnecessarily
+>         calling lpfc_findnode_rpi.
+
+[Severity: Low]
+Is the commit message accurate and complete for the changes in
+lpfc_els_timeout_handler()?
+
+The removed call was to unlocked __lpfc_findnode_rpi(), not
+lpfc_findnode_rpi().  The patch also makes undisclosed behavioral changes in
+lpfc_els_timeout_handler(): it changes the "0127 ELS timeout Data:" log
+format from 4 to 5 hex fields (shifting ulp_command and iotag, and logging 0
+instead of 0xffffffff when piocb->ndlp is NULL), moves that log after
+lpfc_sli_issue_abort_iotag(), adds SLI-4 ring_lock re-acquisition and
+LPFC_IO_ON_TXCMPLQ skipping in the second loop, moves field snapshotting to
+the second loop, and resets els_command per iteration.
+
 > Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
 
 [Severity: Low]
-Each hunk here fixes a pre-existing bug (use-after-free and per-cpu leak
-in lpfc_vmid_vport_cleanup(), unlocked hashtable lookup in
-lpfc_cmpl_ct_cmd_vmid(), and post-unlock access plus dangling
-last_io_time in lpfc_vmid_get_appid()).  Should this include:
+This fixes the lock mismatch introduced when commit 9bb36777d0a2 ("scsi: lp=
+fc:
+Protect vport fc_nodes list with an explicit spin lock") converted
+vport->fc_nodes to fc_nodes_list_lock but missed lpfc_findnode_did(),
+lpfc_findnode_wwpn(), and lpfc_findnode_rpi().  Should this include:
 
-  Fixes: 5e633302ace1 ("scsi: lpfc: vmid: Add support for VMID in mailbox c=
-ommand")
-  Fixes: 742b0cf87a8f ("scsi: lpfc: vmid: Implement CT commands for appid")
-  Fixes: 33c79741deaf ("scsi: lpfc: vmid: Introduce VMID in I/O path")
+  Fixes: 9bb36777d0a2 ("scsi: lpfc: Protect vport fc_nodes list with an exp=
+licit spin lock")
+
+> diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+> index db33bba891b3c..8fa6f4dcc320b 100644
+> --- a/drivers/scsi/lpfc/lpfc_els.c
+> +++ b/drivers/scsi/lpfc/lpfc_els.c
 
 [ ... ]
 
-> diff --git a/drivers/scsi/lpfc/lpfc_scsi.c b/drivers/scsi/lpfc/lpfc_scsi.c
-> index 3f39cc0650298..0bb9553107db4 100644
-> --- a/drivers/scsi/lpfc/lpfc_scsi.c
-> +++ b/drivers/scsi/lpfc/lpfc_scsi.c
-> @@ -5477,18 +5477,25 @@ void lpfc_vmid_vport_cleanup(struct lpfc_vport *v=
-port)
->  {
->  	u32 bucket;
->  	struct lpfc_vmid *cur;
-> +	struct hlist_node *tmp;
+> @@ -9526,15 +9517,6 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
+>  			continue;
+>  		}
 > =20
->  	if (vport->port_type =3D=3D LPFC_PHYSICAL_PORT)
->  		timer_delete_sync(&vport->phba->inactive_vmid_poll);
+> -		remote_ID =3D 0xffffffff;
+> -		if (ulp_command !=3D CMD_GEN_REQUEST64_CR) {
+> -			remote_ID =3D did;
+> -		} else {
+> -			struct lpfc_nodelist *ndlp;
+> -			ndlp =3D __lpfc_findnode_rpi(vport, ulp_context);
+> -			if (ndlp)
+> -				remote_ID =3D ndlp->nlp_DID;
+> -		}
+>  		list_add_tail(&piocb->dlist, &abort_list);
+>  	}
+
+[Severity: Low]
+Should __lpfc_findnode_rpi() be made static (or inlined into
+lpfc_findnode_rpi()) and its declaration removed from
+drivers/scsi/lpfc/lpfc_crtn.h?  Removing this call leaves lpfc_findnode_rpi=
+()
+in lpfc_hbadisc.c as its only caller, and keeping an unlocked vport->fc_nod=
+es
+traversal helper globally exported invites future unlocked callers unlike i=
+ts
+static siblings __lpfc_findnode_did() and __lpfc_find_node().
+
+[ ... ]
+
+> @@ -9542,15 +9524,46 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
+>  	spin_unlock_irq(&phba->hbalock);
 > =20
-> +	if (!hash_empty(vport->hash_table)) {
-> +		hash_for_each_safe(vport->hash_table, bucket, tmp, cur, hnode) {
-> +			if (cur->last_io_time) {
-> +				free_percpu(cur->last_io_time);
-> +				cur->last_io_time =3D NULL;
-> +			}
-> +			hash_del(&cur->hnode);
-> +		}
-> +	}
-> +
->  	kfree(vport->qfpa_res);
->  	kfree(vport->vmid_priority.vmid_range);
->  	kfree(vport->vmid);
-> =20
-> -	if (!hash_empty(vport->hash_table))
-> -		hash_for_each(vport->hash_table, bucket, cur, hnode)
-> -			hash_del(&cur->hnode);
+>  	list_for_each_entry_safe(piocb, tmp_iocb, &abort_list, dlist) {
+> -		lpfc_printf_vlog(vport, KERN_ERR, LOG_TRACE_EVENT,
+> -			 "0127 ELS timeout Data: x%x x%x x%x "
+> -			 "x%x\n", els_command,
+> -			 remote_ID, ulp_command, iotag);
 > -
->  	vport->qfpa_res =3D NULL;
->  	vport->vmid_priority.vmid_range =3D NULL;
->  	vport->vmid =3D NULL;
+>  		spin_lock_irq(&phba->hbalock);
+> +		if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
+> +			spin_lock(&pring->ring_lock);
+>  		list_del_init(&piocb->dlist);
+> +
+> +		/* Skip iocbs that completed after the first loop dropped
+> +		 * the locks.  Completion clears LPFC_IO_ON_TXCMPLQ under
+> +		 * ring_lock (SLI4) and the ndlp ref may already be gone.
+> +		 */
+> +		if (!(piocb->cmd_flag & LPFC_IO_ON_TXCMPLQ)) {
+> +			if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
+> +				spin_unlock(&pring->ring_lock);
+> +			spin_unlock_irq(&phba->hbalock);
+> +			continue;
+> +		}
+> +
+> +		/* Snapshot the log data while the iocb and its ndlp ref are held */
+> +		els_command =3D 0;
+> +		if (piocb->cmd_dmabuf)
+> +			els_command =3D *(uint32_t *)piocb->cmd_dmabuf->virt;
+> +		ulp_command =3D get_job_cmnd(phba, piocb);
+> +		did =3D 0xffffffff;
+> +		if (ulp_command !=3D CMD_GEN_REQUEST64_CR)
+> +			did =3D get_job_els_rsp64_did(phba, piocb);
+> +		if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
+> +			iotag =3D get_wqe_reqtag(piocb);
+> +		else
+> +			iotag =3D piocb->iocb.ulpIoTag;
+> +		ndlp =3D piocb->ndlp;
+> +		ndlp_did =3D ndlp ? ndlp->nlp_DID : 0;
 
 [Severity: High]
-Can this newly added free_percpu(cur->last_io_time) and hash cleanup race
-with active VMID users because lpfc_vmid_vport_cleanup() neither holds
-vport->vmid_lock nor runs after concurrent callers are quiesced?
+Can this dereference freed piocb->cmd_dmabuf and piocb->ndlp when a
+cancellation path tears down piocb without clearing LPFC_IO_ON_TXCMPLQ?
 
-In lpfc_pci_remove_one_s4(), lpfc_cleanup() calls
-lpfc_vmid_vport_cleanup() before lpfc_nvme_destroy_localport() and
-lpfc_sli4_hba_unset() stop the worker thread and abort IOCBs.  Deleting
-inactive_vmid_poll does not flush an already-running
-lpfc_check_inactive_vmid() on phba->worker_thread (and for NPIV vports in
-lpfc_vport_delete(), the timer is not stopped at all):
+CPU0 (lpfc_do_work)               CPU1 (lpfc_vport_delete / eratt)
+lpfc_els_timeout_handler()
+  list_add_tail(&piocb->dlist,
+                &abort_list)
+  spin_unlock(&pring->ring_lock)
+  spin_unlock_irq(&phba->hbalock)
+                                  lpfc_els_flush_cmd()
+                                    list_move_tail(&piocb->list,
+                                                   &cancel_list)
+                                    /* LPFC_IO_ON_TXCMPLQ still set */
+                                    lpfc_sli_cancel_iocbs()
+                                      piocb->cmd_cmpl()
+                                        lpfc_nlp_put(ndlp) /* frees ndlp */
+                                        lpfc_els_free_iocb()
+                                          lpfc_els_free_data(cmd_dmabuf)
+  spin_lock_irq(&phba->hbalock)
+  spin_lock(&pring->ring_lock)
+  if (!(cmd_flag & LPFC_IO_ON_TXCMPLQ))
+    /* false: flag still set */
+  *(u32 *)piocb->cmd_dmabuf->virt  <-- use-after-free
+  ndlp->nlp_DID                    <-- use-after-free
 
-CPU0 (teardown)                   CPU1 (worker thread)
-lpfc_pci_remove_one_s4()          lpfc_check_inactive_vmid()
-  lpfc_cleanup()                    lpfc_check_inactive_vmid_one()
-    lpfc_vmid_vport_cleanup()         write_lock(&vport->vmid_lock)
-      /* no vmid_lock */              ...
-      if (cur->last_io_time)
-                                      free_percpu(ht->last_io_time)
-      free_percpu(cur->last_io_time)  <-- double free
-      kfree(vport->vmid)
+lpfc_els_flush_cmd() moves piocb to cancel_list without clearing
+LPFC_IO_ON_TXCMPLQ (and on SLI-3, lpfc_hba_clean_txcmplq() similarly splices
+txcmplq onto completions without clearing it).  lpfc_sli_cancel_iocbs() runs
+cmd_cmpl() with no locks held, where lpfc_nlp_put() can free ndlp and
+lpfc_els_free_iocb() frees cmd_dmabuf without NULLing elsiocb->cmd_dmabuf;
+cmd_flag is not cleared until lpfc_sli_release_iocbq() at the end of teardo=
+wn.
 
-In-flight ELS/CT completions such as lpfc_cmpl_els_uvem() can also write
-through vmid_context->vmp into freed vport->vmid memory before IOCBs are
-aborted.  Because vport->max_vmid is left non-zero, concurrent
-lpfc_vmid_get_appid() calls before NVMe localport teardown can see
-cur_vmid_cnt < max_vmid and dereference NULL vport->vmid.
+Clearing LPFC_IO_ON_TXCMPLQ under the appropriate lock whenever an IOCB is
+removed from txcmplq onto a cancel or completions list would close this
+window.
 
-Taking write_lock(&vport->vmid_lock), clearing vport->max_vmid, and
-moving lpfc_vmid_vport_cleanup() after I/O, in-flight IOCBs, and the
-worker thread are quiesced would close these races.
+> +		/* The abort takes ring_lock itself; only hbalock may be held */
+> +		if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
+> +			spin_unlock(&pring->ring_lock);
+>  		lpfc_sli_issue_abort_iotag(phba, pring, piocb, NULL);
+>  		spin_unlock_irq(&phba->hbalock);
+
+[Severity: Medium]
+Can an IOCB pool ABA race defeat the LPFC_IO_ON_TXCMPLQ check and cause this
+loop to abort an unrelated live I/O?
+
+CPU0 (lpfc_do_work)               CPU1 (cancel + resubmit)
+lpfc_els_timeout_handler()
+  list_add_tail(&piocb->dlist,
+                &abort_list)
+  spin_unlock(&pring->ring_lock)
+  spin_unlock_irq(&phba->hbalock)
+                                  lpfc_sli_cancel_iocbs()
+                                    lpfc_sli_release_iocbq(piocb)
+                                      /* dlist untouched; back in pool */
+                                  lpfc_nvme_gen_req()
+                                    lpfc_sli_get_iocbq() /* same piocb */
+                                    lpfc_sli4_issue_wqe()
+                                      /* sets LPFC_IO_ON_TXCMPLQ on
+                                       * nvmels_wq */
+  spin_lock_irq(&phba->hbalock)
+  spin_lock(&pring->ring_lock)    /* els_wq ring_lock, not nvmels_wq */
+  if (!(cmd_flag & LPFC_IO_ON_TXCMPLQ))
+    /* false: recycled piocb */
+  lpfc_sli_issue_abort_iotag()     <-- aborts unrelated live I/O
+
+__lpfc_sli_release_iocbq_s4() and __lpfc_sli_release_iocbq_s3() zero fields
+starting at wqe/iocb, leaving piocb->dlist linked on abort_list when piocb
+returns to phba->lpfc_iocb_list.  If another CPU reallocates and submits th=
+at
+same piocb before the second loop reacquires the locks, LPFC_IO_ON_TXCMPLQ =
+is
+set again and loop 2 aborts the new command without verifying ring membersh=
+ip,
+vport, or timeout state.
+
+When recycled onto a different SLI-4 ring such as nvmels_wq, holding the ELS
+pring->ring_lock also does not serialize against nvmels_wq IRQ completion
+dropping the ndlp reference, allowing use-after-free when snapshotting
+piocb->cmd_dmabuf->virt and piocb->ndlp->nlp_DID.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233022.8917=
-8-1-nkirkland2304@gmail.com?part=3D11
+8-1-nkirkland2304@gmail.com?part=3D13
