@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203708;
-	b=5jtr8xkdJAePxGN/wr1+4IG0RTz/rUqXeknrpPISkKF7yH+a7iME+6zpGqlCs9lUJEM7
-	 2Qrw96Sb19MceplKv0bwx8Lh2F+4p6JEFFOMdKVInZAkeXnB/AcG71n5HF3+CmBjCB9rU
-	 uUOkP2u/eME7lK903OrHOZUh5KMWKYroCEQQvy8bEPiWVOtE6Q6Hsmq4vteQ600wF8ho4
-	 jPsn5xyfmewXEYIVRw2GJA887dS8gWy0uSO/1eWc492gvJxXly53MET/EA8TzvzXZu3qe
-	 5mszU2Z+egL/4k7Vlin+rTzAD/S7ClB6BdKV9/rPOP521XFSKfCszsognvC+yERp04A==
+	t=1797203728;
+	b=WCuRgnU2Fct1JunSiKg8KMvyAfgLLLmeJ8CIwbneRN4XhSkmUEHKcE6PIsVCm8Ej6k7E
+	 CBxIjlfgCFmO2UbZoQ0wuVW9U8+pUU3nXdtnFsqh9QbdgA/n3BiIDrGnumCMac2uA/Y9Y
+	 rBHO13F98EathyAXEhRURzROY2FLgY5d7xM0Jk5TZUEXuAE/On+Yhc+PPXyCvYXxvv7DW
+	 uE3debFNaSlKYOidqaG1msN+7zeGp1uzdRKkd8k5XNloKqtq0o+kAQRVqmDPdNF7OAHIo
+	 zaNupoh5NBx07Ac53TWKM71rZeWHr149cXrh4dcs9X+WrgnQvS57GX61Kp9BG9cNDGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203708;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+xSTODdhM4RGDUjbZAjpy4ZdSlqc2bMzeIgvT/4zOoE=;
-	b=2RoD3VXfz09KSeQHoMjKygweWulF/CewC1MCjt6NPlaXwZDKRmgZUSzypb8OjR0v/gJE
-	 hr/DLLob0Tb85SOGqiWBAirpmeC6nxzKVGfC6n5GGMvfPW5usfz3urC16LS9GN0z8ssng
-	 PaxTxJOWq2oascN9HI02f+bh/wmVv/MIU3qsg+EwKOSB+3zHQs/6U/ArSfehljD3vSrJO
-	 xkbM7GRgQIdzUMQ5zYelkkjjDgo4qot21uT/7hzFLJA6ZnJrbGKcEo6kYe7cTgUIO4ivs
-	 AQHJer+h1Hf3Se/AJ0Nn9tSe2gS/mn1rVY0UPdO54oYAvcMCaT9Sp0VsiOGTAUuvAcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203728;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
+	b=Ubz/Pfsum/lmKsbJt4T+SVkSIZ7CyjY1bKHZDbolr7Svk+vxUmCYVzxmM2VbHOd3UQuI
+	 4Lko0+EM3J99TxIXZQ6QVYO0ErZ2UcaiFyt76JIB22pTN+YU/Zo+CPpBpO4f5zwVzvziZ
+	 P5HtwJA9NkLrANrGZWssMrCSJIaZ9ldoeMR7rxKc073s3FcZ0qvq1mosmsH/b2aaNwwSp
+	 Ga59soaMVCy8PabpB/R3mD/1QC3nt0t6bkbPAIEUgJQR0JTxycZCX1VN+6kjZk6lmVINH
+	 b49ykwEEh+b+BQdyKVpFPrljWcOBc4cD4KPDbViJ1T8wKrNIfEVZl8Tz6tFqHAMotcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKj2CB8+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qEbmZK9;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83408606A31D
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:15:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7E0606A329
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7E0606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKj2CB8+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A6D71F00936;
-	Sun, 13 Dec 2026 23:15:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797203708;
-	bh=+xSTODdhM4RGDUjbZAjpy4ZdSlqc2bMzeIgvT/4zOoE=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=BKj2CB8+9wlQzX0RoaUuEIUylX/Upoipfrt+nkBRB5m+yippFEI5qrGPOYt4xfBkw
-	 ENokx/DvaMxaa2oUpTBLazi6LX4g4K3gRKtWsMrILGDfXjT86IkCIESqGAUmucf2Ax
-	 p8l0BhZSzZD6qSz2GAl+EhsT0AFuHefamCEJ55Eod8vq5gksz2k4NePLRv1R86EVV+
-	 2TiTHXruHUiN6D6BIvmh2SU5+cEvoCtBQK6UXedp7xk6NUGFDdjuK5vtOeOQYhRL93
-	 eRhbtqtDj61AOE2Yuu3Kz5dm50jbWHOg5oMyZy+GFXsu8H8oUABHR74ZCc9iDewK3X
-	 a6am4IMR+B/Tw==
-Message-ID: <sashiko-outbox-267422@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/16] lpfc: Range check user provided tag before use in
- lpfc_issue_ct_rsp
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nigel Kirkland" <nkirkland2304@gmail.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261213233022.89178-7-nkirkland2304@gmail.com>
-References: <20261213233022.89178-1-nkirkland2304@gmail.com>
- <20261213233022.89178-7-nkirkland2304@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qEbmZK9
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3396829c88.1
+        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 15:15:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797203727; x=1797808527; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
+        b=0qEbmZK92k6LV4RqmP90DAf9nHsU8ovoQg7C81ggWGVrD8Yz6hU1HEq0g3noo6ZeDb
+         VSsw8gnIKBUeawYCnYnsvYMX7V/UZO8VHt4ociRWMpchcVOy4HX1mcnp0ARzmNmboULj
+         co4rW5qoq0/FwUto01MeQTMj7IZjXNEp7LGrvdNsr8I0ofF/xUHTuEMKGJnGX1tgCAfb
+         nH/OHQBvMvM9m1CjP2gcWUuVuaaYvkHG6eKGqDX8rFX00NBhCGejdJDdFuuoQMn6NsWS
+         +dx3uqiZXlmKIVHs+03UKFqS/16bUPw0G88zqc2M7W/OKskYrYEkKQIXTRWt9XYCkirh
+         4Kdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797203728; x=1797808528;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
+        b=z9W8lgOyVxlk/0jZVeRcWkonbIuUUqGNUoWjdCkEiriqPUIb5BiU0hUa5Araj09pcn
+         mmD2MIHiFDyj4iXbpGFfMvmXxnpfRAUl4A2hPVQZh/xOoIUH8ingIoGflikXEDUROB0b
+         JSkdx/SGYn+NjZwd+DOIoRs1IaQAw0JpGSJ4PCyOULUeWPNGK5IU0bhFoG4+gACfMWex
+         lfp0nOc1j2l4Mb0QUbUda0atFAi8e5fBRDlbIW9BsW56zs0/tCt609wWCgYQp32L/Jn3
+         ND68YlDtlbLVmIMJczPiiFMhGf9vdPO9CGunuKdRp+QlwYqnRYAuDWUC/EeHxvHtQMGM
+         sdHQ==
+X-Gm-Message-State: APuU4Z/V7jCgn4daGR/K5+prsjgzFx9TNfSuDikmR0Y/DityOuXQFxBl
+	KhA59ifGpKcVc1dM5gpEmAREDmdJFqeRVSeNLTa6J2zNqTHwlsKe4ccR
+X-Gm-Gg: AZFdTZfE46UQTnxEA6nbZs3rt9o8RsyX6tcSYGCO9LypUIxIpjMwQqBkn2YycClq2Ox
+	ahyqv1M+3RQhfekBi2/n9LE9R5jL2ZIWizabWGNMHp1iATqiz/QKOk5W2aYWZg06ukuVEoi2pPA
+	7axVvrkiXpyMDMFYaF6kWvF7nDlONGnAB3uAjfAsHsAORx9nBKaZFYWMNAN5UK6AVbVhTR6klHk
+	mLjo4kmHoAbaDKW6JsxZ1ko505wFE21a7qtOzTk7IvIyhXio9qdBTwMWkmPgDBmpmBHonx7cKZs
+	5m0SioZk/SpypY0+JVh/II4YWv54coDjLvok3U2E9bAv+Ri5BlYLjrQiaRIk4uHLXEuQ/LsWzIa
+	9THGevGSUuTi1thIZLO1fFgTlKfHJXj4beLJhhuYWiuY8Hciwzr6FT9b+jwnOsX+sEN6G1k/55h
+	mq+DUb0PbytjiDan7CZyEVllbR3jqOlN7Fu4HKaMbqEmwisHHzC24EYwA7DzziYdQkl73TPmC67
+	4tMS2sK1jk/1bWQp5EH9hwGMJIgkXRv7gBCRaUzGawD2v9MpZVuYL85rkpNPtGNweABrDTiam3D
+	5gwMYIRWycAcFWxA66prhAwer7RRygOUgTfpT2Kr
+X-Received: by 2002:a05:7023:e54:10b0:1b5:43f6:74ee with SMTP id a92af1059eb24-1b6250e20e4mr2885065c88.1.1797203727525;
+        Sun, 13 Dec 2026 15:15:27 -0800 (PST)
+Received: from kq.cs.ucr.edu (kq.cs.ucr.edu. [169.235.27.223])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622138eabsm17068229c88.7.2026.12.13.15.15.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 15:15:27 -0800 (PST)
+From: Zhengchuan Liang <zcliangcn@gmail.com>
+To: Bodo Stroesser <bostroesser@gmail.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	Andy Grover <agrover@redhat.com>,
+	Nicholas Bellinger <nab@linux-iscsi.org>,
+	Zhengchuan Liang <zcliangcn@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: target: tcmu: Fix kernel address leak via UIO sysfs
+Date: Sun, 13 Dec 2026 15:15:19 -0800
+Message-Id: <20261213231519.1506827-1-zcliangcn@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,69 +97,57 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:15:07 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] lpfc: unconditional tag check in lpfc_bsg_send_mgmt_rsp()
-  rejects SLI-3 tags
-- [Low] lpfc: missing Fixes trailer for unchecked ct_ctx tag indexing
-  bug fix
---
+TCMU copies the mailbox pointer returned by vzalloc() to
+uio_info.mem[0].addr. UIO exposes this value through the world-readable
+maps/map0/addr sysfs attribute, leaking a live kernel virtual address
+after a TCMU device is configured.
 
-commit 2fa86e772cda3497070949df3d7948962f3c7c59
-Author: Nigel Kirkland <nkirkland2304@gmail.com>
+This copy is unnecessary. TCMU handles mmap faults itself and already
+keeps the pointer in udev->mb_addr. Use that pointer in tcmu_vma_fault()
+and remove the assignment to mem[0].addr, which remains zero-initialized.
 
-> lpfc: Range check user provided tag before use in lpfc_issue_ct_rsp
->
->         A user provided 'tag' is now range checked in
->         lpfc_bsg_send_mgmt_rsp before calling lpfc_issue_ct_rsp
->         where it is used.
->
-> Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+UIO uses only the address's page offset bits for its mmap length check.
+Since vzalloc() returns a page-aligned address, zero preserves the mapping
+behavior.
 
-[Severity: Low]
-This looks like a bug fix for unchecked phba->ct_ctx[tag] indexing.
-Should this include:
+Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+---
+ drivers/target/target_core_user.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-  Fixes: 3b5dd52aaffd ("[SCSI] lpfc 8.3.8: (BSG4) Add new vendor specific B=
-SG Commands")
+diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+index 481b16f3e61e..6348a5ef0457 100644
+--- a/drivers/target/target_core_user.c
++++ b/drivers/target/target_core_user.c
+@@ -1892,7 +1892,6 @@ static void tcmu_vma_close(struct vm_area_struct *vma)
+ static vm_fault_t tcmu_vma_fault(struct vm_fault *vmf)
+ {
+ 	struct tcmu_dev *udev = vmf->vma->vm_private_data;
+-	struct uio_info *info = &udev->uio_info;
+ 	struct page *page;
+ 	unsigned long offset;
+ 	void *addr;
+@@ -1910,7 +1909,7 @@ static vm_fault_t tcmu_vma_fault(struct vm_fault *vmf)
+ 
+ 	if (offset < udev->data_off) {
+ 		/* For the vmalloc()ed cmd area pages */
+-		addr = (void *)(unsigned long)info->mem[mi].addr + offset;
++		addr = (void *)udev->mb_addr + offset;
+ 		page = vmalloc_to_page(addr);
+ 		get_page(page);
+ 	} else {
+@@ -2258,7 +2257,6 @@ static int tcmu_configure_device(struct se_device *dev)
+ 	info->version = __stringify(TCMU_MAILBOX_VERSION);
+ 
+ 	info->mem[0].name = "tcm-user command & data buffer";
+-	info->mem[0].addr = (phys_addr_t)(uintptr_t)udev->mb_addr;
+ 	info->mem[0].size = data_size + udev->cmdr_size + CMDR_OFF;
+ 	info->mem[0].memtype = UIO_MEM_NONE;
+ 
+-- 
+2.34.1
 
-> diff --git a/drivers/scsi/lpfc/lpfc_bsg.c b/drivers/scsi/lpfc/lpfc_bsg.c
-> index 4d3759bf4d17a..5441fd88a0084 100644
-> --- a/drivers/scsi/lpfc/lpfc_bsg.c
-> +++ b/drivers/scsi/lpfc/lpfc_bsg.c
-> @@ -1600,6 +1600,12 @@ lpfc_bsg_send_mgmt_rsp(struct bsg_job *job)
->  	/* in case no data is transferred */
->  	bsg_reply->reply_payload_rcv_len =3D 0;
-> =20
-> +	/* validate tag is within range */
-> +	if (tag >=3D LPFC_CT_CTX_MAX) {
-> +		rc =3D -ERANGE;
-> +		goto send_mgmt_rsp_exit;
-> +	}
-> +
->  	if (!reqbfrcnt || (reqbfrcnt > (80 * BUF_SZ_4K))) {
->  		rc =3D -ERANGE;
->  		goto send_mgmt_rsp_exit;
-
-[Severity: Medium]
-Does this reject valid management responses on SLI-3 adapters?
-
-On SLI-4 adapters, lpfc_bsg_ct_unsol_event() returns a phba->ct_ctx[]
-index in 0..LPFC_CT_CTX_MAX - 1.  On SLI-3 adapters, it returns the
-16-bit hardware ulpContext from get_job_ulpcontext() instead.
-
-Checking tag >=3D LPFC_CT_CTX_MAX (64) unconditionally fails valid SLI-3
-responses with -ERANGE whenever firmware assigns a ulpContext >=3D 64,
-even though lpfc_issue_ct_rsp() passes tag directly to
-lpfc_sli_prep_xmit_seq64() on SLI-3.
-
-Gating the LPFC_CT_CTX_MAX check on phba->sli_rev =3D=3D LPFC_SLI_REV4 (and
-checking tag <=3D U16_MAX on SLI-3) would preserve SLI-3 support, provided
-the unconditional phba->ct_ctx[tag] lookup in lpfc_issue_ct_rsp() is
-also moved under phba->sli_rev =3D=3D LPFC_SLI_REV4.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233022.8917=
-8-1-nkirkland2304@gmail.com?part=3D6
