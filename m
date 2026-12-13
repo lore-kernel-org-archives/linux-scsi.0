@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203807;
-	b=K1WPiM0iKhQtlvPBLyWwXbjbEDddv92vq+sBr+LIhq0AwO5QGUO4gIs8mSO/pIdEqpKv
-	 AXy93Z49nQoC+jh6aIXA3fWehemYK0KXg4jzm0eugUBIH0/Tgybmgb7eBfRQGBRYcIOt+
-	 mKghzIHxNt4Yjb5nttJNcmTWhLd6Q8WK96jAEnGHqPT7VyYOIWxGQsHU6HjBtYc0nGevN
-	 szuGNw7R6rqeu9ndroSX6tbr9wqjyaqS4AcBDllY2MqLoFAN+O5noihyJAvSc5DYr81HX
-	 ya4XM+Od6XtVTXNIPEaXQ1QBpxx+qd1JYbrA1zotZJlATa7W5g9fXwIAJhpqnuHwLIg==
+	t=1797203851;
+	b=Fwnyruo3kb9M8C5OBtqIyVwb20OvbnfRDM/lB+Eoa0E6hAp38EEgpKa+bLPAU14lE0tt
+	 /6uSBI0rpArFXSUaGxGsK1yafTwl9BoeEyKqagXgb/I9OcmvgwgFqjbQlYSfWtzn6HUKy
+	 Ygc8BJWO9cPvXKno5su2LZ/1cNV++t2m0Oj1WCJKAAWXO8oe5JVazfw6BBR/vaxo0KYLx
+	 0Ju0d99nPBbKl4Lcn3DBiRSQ3lYD3cIdU7FyGa3GNYK6NQN0BvJ63CezqompKhoT5jcl5
+	 B2GK8NmQmZqzOemhcYVY+fLsupvMwoF5+d7xGM+cCxbXcIHFFOb649q+Qu/SdGYLRuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203851;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=T6AVipe59YMm+mPBz+/Otg42m2/BMYDmcicyf58gpAY=;
-	b=a0IzEypmlJzmP870aAz+faP2JPTCpYN7HSZurMzcv4hexyfe1aenEr3v6QDNczPt9R99
-	 eQUBgzyXwY8Ag0edk1hAyfJ2ApcLaavMz2AFhfpt/fbM+n8FxsfswIPMCzHbnKixM5DE0
-	 7sFLY03rC3Ot5ntu20J/irsi6hcGP3eTfb3QskVwL9AMeFx42hQwdVfrygkw4NQx3LCXo
-	 Gk9hHQ7fvMgh9oN76kRPCQm5mWgIbLvQAGDxUpvWqfAa07oBEChwaafsu5untqDWldpAs
-	 exMJUotL96laWiPhEcxqGTrvbHsBZMIGpTAX2d9ItO+CEvujw3QzsTER3Non+EAJUJg==
+	bh=LSWOHvGcsbge+ulis8lEcNUo5wUptUV/vjGIuvZX1CE=;
+	b=5pZtpR2vfsoSKfkorRH3qZCzgKKt/jCGJsjcLEvWbNxBV/32i1cBOoYWwx6JoJII7oym
+	 QQ0P0B9XGdjyqznAXJcvwZzBMIxlD5008uRAukVxB3A08lZAgoEfevDNGZn9Utc+3Dfjg
+	 9N6/JGV5a8QB32GZCgfLZr1OzBpmj3pb20fin7i8Km2/GJZ4et4pW57E855hbQC3TC2JQ
+	 n2oCULTf3fwJSNJWa1/hnDha/U6Svckd+36/WwdU9f0xYSLpXP2V7+hPFrmk/SI+n3pPv
+	 PPMHIoL5gc6HqIChKhwqQkKyK99SPJqNy5pgFgsvJ74mzYb6Sk/fVffSOo/akZ+DVPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CAZ5Ipb3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOKohFtL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493C1606A31D
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B901E606A680
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:17:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CAZ5Ipb3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4B71F00936;
-	Sun, 13 Dec 2026 23:16:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOKohFtL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 765641F00936;
+	Sun, 13 Dec 2026 23:17:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797203806;
-	bh=T6AVipe59YMm+mPBz+/Otg42m2/BMYDmcicyf58gpAY=;
+	s=k20260515; t=1797203851;
+	bh=LSWOHvGcsbge+ulis8lEcNUo5wUptUV/vjGIuvZX1CE=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=CAZ5Ipb33IGvIDh+5eHQ16JTX9jrz+ZPwKYyRaxSJUyw2l/nFeo4T0jqZMxgOHG77
-	 8m72axyegX5/jjDv4YG3R0+xcu8UlpO+EXtZhcCx4EErKQT+9weSaU4AVl95AaOz9e
-	 v/aUVeIWUOMUplRmf9cL2galN5wA3XNyQdr9FwdDyb0GxA0Wjhm91UbDyhVsX2ssGl
-	 AgyBOO1nc+B7JNfkJr9Suk6Br33XJY8W8/UYJivh5W/NAsy2Zvcyzv1SJOwZw/nu3K
-	 oDPObcUmaGsVkHnrAsIbMtfvR9ijm4oQjEavY7o7wqEARha3la/GteCQkZN1Vcttha
-	 ZTmyv+x38ElQA==
-Message-ID: <sashiko-outbox-267425@kernel.org>
+	b=GOKohFtLFGTctedjHJ2RrTpHGpZjmc/5sGPn7Xq6a7cjMusvgd7PX8FCYGuj0DWWt
+	 oj9Ms/A4+VegFBOF6BbvO+xQDno4mUI8JVAMnsNYyIgTzoPRCv2WK1HGsBX443yR+1
+	 /Nwm/xH3ieMUmHm92HJG0qiq7Khw7onA8JpVsXpfakJ5PL5nDRT29LwFkJDBEtfKEt
+	 pZ759K1brZwM8UrN319X9BRS/oTfkIzOlCKv181x8Oyi6Wkjf+xpMjs9aao7Y0T2e6
+	 fWYNPNjjLFJMGl99jwkTc/gWWBadBQMAV4jPXCVxjmTEC31fFU0fTkfJO5Foc+sy3A
+	 wJJpcfsrI1I+A==
+Message-ID: <sashiko-outbox-267428@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/16] lpfc: Improve lpfc_issue_ct_rsp error exit paths
+Subject: Re: [PATCH 10/16] lpfc: Remove VMID DALLAPP_ID command handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nigel Kirkland" <nkirkland2304@gmail.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261213233022.89178-6-nkirkland2304@gmail.com>
+In-Reply-To: <20261213233022.89178-11-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
- <20261213233022.89178-6-nkirkland2304@gmail.com>
+ <20261213233022.89178-11-nkirkland2304@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -59,97 +59,40 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:16:46 +0000
+Date: Sun, 13 Dec 2026 23:17:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] lpfc: unlocked job->dd_data clear in lpfc_issue_ct_rsp()
-  races with timeout
-- [Low] lpfc: missing Fixes trailers for lpfc_issue_ct_rsp() bug fixes
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] scsi: lpfc: FC_ALLOW_VMID flag left unused after DALLAPP_ID
+  removal
 --
 
-commit 361b2eaeee5eba36fb3d8590fc5e5f02c7947e54
+commit 1f64b0f3668fe4f3443a65fc6ef08f9c25473df6
 Author: Nigel Kirkland <nkirkland2304@gmail.com>
 
-> lpfc: Improve lpfc_issue_ct_rsp error exit paths
->
->         Multiple corrections are made to lpfc_issue_ct_rsp
->         error exit paths.
->         - Add missing node refcnt release in exit path.
->         - Two -IOCB_ERROR status returns are changed to IOCB_ERROR.
->           The caller only checks for SUCCESS or otherwise.
->         - Set job->dd-data to NULL in lpfc_issue_ct_rsp error exit
->           path before dd_data is freed to avoid potential bad access
->           in the event of a race with a BSG_TIMEOUT.
->
-> Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+lpfc: Remove VMID DALLAPP_ID command handling
+
+This commit removes the unused SLI_CTAS_DALLAPP_ID VMID command handling,
+its protocol definitions, and the FC_DEREGISTER_ALL_APP_ID load flag.
+
+> diff --git a/drivers/scsi/lpfc/lpfc.h b/drivers/scsi/lpfc/lpfc.h
+> index b67ea1730dcf0..433eb89f3a9a7 100644
+> --- a/drivers/scsi/lpfc/lpfc.h
+> +++ b/drivers/scsi/lpfc/lpfc.h
+> @@ -605,7 +605,6 @@ enum lpfc_load_flag {
+>  	FC_UNLOADING,			/* HBA in process of unloading drvr */
+>  	FC_ALLOW_FDMI,			/* port is ready for FDMI requests */
+>  	FC_ALLOW_VMID,			/* Allow VMID I/Os */
+> -	FC_DEREGISTER_ALL_APP_ID	/* Deregister all VMIDs */
+>  };
+> =20
+>  struct lpfc_vport {
 
 [Severity: Low]
-This fixes concrete error-path bugs in lpfc_issue_ct_rsp().  Should this
-include the corresponding Fixes tags?
-
-  Fixes: 4430f7fd09ec ("scsi: lpfc: Rework locations of ndlp reference taki=
-ng")
-  Fixes: 9940b97bb30d ("[SCSI] lpfc 8.3.22: Add support for PCI Adapter Fai=
-lure")
-  Fixes: a33c4f7bff84 ("[SCSI] scsilpfc 8.3.38: Fixed bsg timeout handling =
-issues that would result in crashes")
-
-> diff --git a/drivers/scsi/lpfc/lpfc_bsg.c b/drivers/scsi/lpfc/lpfc_bsg.c
-> index 7354ae9ba8e51..4d3759bf4d17a 100644
-> --- a/drivers/scsi/lpfc/lpfc_bsg.c
-> +++ b/drivers/scsi/lpfc/lpfc_bsg.c
-
-[ ... ]
-
-> @@ -1542,7 +1542,9 @@ lpfc_issue_ct_rsp(struct lpfc_hba *phba, struct bsg=
-_job *job, uint32_t tag,
-> =20
->  	if (phba->cfg_poll & DISABLE_FCP_RING_INT) {
->  		if (lpfc_readl(phba->HCregaddr, &creg_val)) {
-> -			rc =3D -IOCB_ERROR;
-> +			job->dd_data =3D NULL;
-> +			lpfc_nlp_put(ndlp);
-> +			rc =3D IOCB_ERROR;
->  			goto issue_ct_rsp_exit;
->  		}
->  		creg_val |=3D (HC_R0INT_ENA << LPFC_FCP_RING);
-
-[Severity: Medium]
-Can clearing job->dd_data here without phba->ct_ev_lock still race with
-lpfc_bsg_timeout() and cause a use-after-free on dd_data?
-
-bsg_queue_rq() starts the request timer via blk_mq_start_request() before
-calling job_fn(), so lpfc_bsg_timeout() can run concurrently with
-lpfc_issue_ct_rsp().  Both lpfc_bsg_timeout() and lpfc_issue_ct_rsp_cmp()
-synchronize access to job->dd_data under phba->ct_ev_lock, whereas
-lpfc_issue_ct_rsp() publishes job->dd_data before the DISABLE_FCP_RING_INT
-block and clears it here (as well as on the lpfc_sli_issue_iocb() failure
-path) without taking phba->ct_ev_lock:
-
-CPU0                            CPU1
-lpfc_issue_ct_rsp()
-  job->dd_data =3D dd_data
-  lpfc_readl() fails
-                                lpfc_bsg_timeout()
-                                  spin_lock_irqsave(&phba->ct_ev_lock)
-                                  dd_data =3D job->dd_data
-  job->dd_data =3D NULL
-  lpfc_sli_release_iocbq(...)
-  kfree(dd_data)
-                                  dd_data->set_job =3D NULL  <-- use-after-=
-free
-
-Even if lpfc_bsg_timeout() finishes reading dd_data first, ctiocb can be
-reallocated from the pool to another in-flight command before
-lpfc_bsg_timeout() takes phba->hbalock, causing it to abort the wrong IOCB
-and double-complete the job.
-
-Publishing job->dd_data after the DISABLE_FCP_RING_INT block avoids exposing
-dd_data on the lpfc_readl() failure path, and clearing job->dd_data under
-phba->ct_ev_lock before releasing ctiocb and freeing dd_data closes the rac=
-e.
+Should FC_ALLOW_VMID be removed here as well?  Deleting the
+SLI_CTAS_DALLAPP_ID case in lpfc_cmpl_ct_cmd_vmid() removes the only
+remaining reference to FC_ALLOW_VMID in the tree.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233022.8917=
-8-1-nkirkland2304@gmail.com?part=3D5
+8-1-nkirkland2304@gmail.com?part=3D10
