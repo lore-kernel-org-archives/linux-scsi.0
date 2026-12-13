@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797203126;
-	b=mWplwVjkqYVVPere/KGRPIPxed+nZoyMVR/1nFpzSbV+9FDa4exJpsw+0H2vMek2aMk9
-	 l4fVQIV4ajJn88MLNPsGm2oO10okLjjSjOQ0vsGj5rOnfqV3tsRKCrnC7GaWnUoeBs9Fr
-	 NGL1Zj/c1zFtRCWc/V53RTR4p43ztCbIyCcpb1Pohv5PXZMZBYt3CrUmExGMVxZk9Fdj1
-	 L8jyUW8LE06+xToDHAotMcY88+ckLuKRqQ2eZJEbFFQzRsITs7R3YeuLWxEFZGlRJoyxw
-	 UM283Ax9dq86sU38NAOBUAJiMlZslsK8sIZtsG8e1uDWnuGnnpcX+HjF6y1HgGamF5g==
+	b=VG/RFU3W2gaUPqMzDsjIZUeCy1AD33N0RcvaXgjNUQR+GF1BXKErJ3FEDlmC1LiOZMI1
+	 e0dqwuOnD+j4K3Uml1yRrJo/2F/JxdEoAtRUTUWMRyntjnLus1xxBtk+vla+ZjKLH6M4k
+	 PfnKwJbctDIjPDA7IDWjBlh7sRI+YM3kPyyvTvtLLHvHu5kTTOUKQiWpYFjAoyZjV+r9I
+	 OTJizhn73FAMc3YOwyQLF5QuCGPdPLMMezUyGQUs1omt2AgvtPi5i+/UPsXmkkWwSouNC
+	 8cGRZwEDRqKVnYCTSkM3K32y/mibdVTBqlMEeFpgZjCuuS2Cae6P2d/BH0jvWmpA2Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797203126;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IoManN124UVS5IooaogN+Ln/U6qAs1P8yPJ/4wRLXuc=;
-	b=U4/Kzb7hvqsF1uCNtmMolD9ODtpTNzQ3IDp0sQCBXwIVTUKF435WO6WfoEAcghF0BNgh
-	 5YZ16ORGH2u4HpYrLBMkBgl8n2ftWvpweW8TqeEP+hP9zNbRZA4VlZSy1lf4bya01b5yn
-	 s0nTEEf6IRiQhUHbhjvUaeDy1PV9g7auHWL3mK2Qb20sBrdj3egsm2ZyBV1uqSk+f1eGk
-	 Ebz653Dx5VAinZcY9y0oG09C7f1cT5FzlLXClpnk6lhiwqoGtSaeAJbBj9k8PRYqWO5YR
-	 EZ4i/WY2IA624tyk1fsNq5e04PHJANMJ5k9t98w/qnkkeKFc9D/WRH/ghxyPkeDD9YQ==
+	bh=qd3dtisUv5ONZQLXRiaFFkQtak5FXGHi4kyD2V67CY0=;
+	b=ZdY8waG4djcFyp5p9R6ETNltsVeXEFjlbu57D/c6aae+P5Z642YuAsSCoJSxUizzvlKE
+	 YvOabLOn+nYfV0G/MCmwf7eiW/qShvzKkiXBLEFL+1bzKaZt+MkEliOedl134KSFjy+ej
+	 n4fH2OhW5+KDYTwc0JGw1EWC0f+kxAtnW4zzHuHQ65roCe6GYMU+CRFvVuwW5f/Wqmsy6
+	 A0qI2cOqHk9zPzrPSfTngp45yqKqHjusc56+b3VE5ALAlLjxlSkb4Zt5xZL3CHGBX6PY6
+	 ZdW2Ca2YNHZI2wEzyM5k8KXLq2SITe4bD0NyGRC6qa+nOUMTEo1KAUlKYo4h16VOt/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZGKDNss;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQu6qRAK;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A10606A32E
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A10606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFDD606A329
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:05:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFDD606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZGKDNss
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7170289eec.0
-        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 15:05:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQu6qRAK
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7170305eec.0
+        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 15:05:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203125; x=1797807925; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797203126; x=1797807926; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IoManN124UVS5IooaogN+Ln/U6qAs1P8yPJ/4wRLXuc=;
-        b=UZGKDNssdeVO5CrHlGxkOKEhWCNca16S8f5emcVj5cEV+JPM6QbuKFzhXnpANoDPbO
-         oPheLcBpfSQf0xyroPt2bY8/eoE3DsbFwKgYExeiMS0k31AMtbpxRZCKIefZGNaev8rn
-         oOL3eczOLHG6n4SucM/yjoqhkbiOkiI0U/aDao9holnaTvMAtBr1cEdL4jrpwIyCRkAZ
-         8hJ/wb060PBxFWFiXydAIxw+LEJE+FepChA2zN3we7hZ0RSbLs6j3P6AV0oEQUSgHgfA
-         boaHOdNgyA4Cr0nW9U8BnrsBzVOM1KMJGbXhWSYL8xH+N4Q6+B948nSZM+YN+kgPzEHH
-         jJlA==
+        bh=qd3dtisUv5ONZQLXRiaFFkQtak5FXGHi4kyD2V67CY0=;
+        b=MQu6qRAKt9O9qlvxVdBxqnaqBGxEds9HCuMh54dwwvsuy543u56xW2OFdRVRcE6HjZ
+         yvxJfP0WjCc4vxPThAdF0VoFOEZ88OiisOJM/qUplqxfLYZ6r4ZkfjGKS++OqYVq+MM8
+         1dVdigboqqAs3Mf3OsKIfWDQYyBcpf4UwLaDLj/5MBgnVzzMq3rbTDHNPvKMIavQSX8O
+         42yEdT5nc+qAlToMxcoyI0RT9BKe5Hd8JCzxDvWT6p213AfWE3MbL19azornefHV/daK
+         AnEyaHWJTWxL1BpfMZpMkU/fO2t/I6Jgp0iGHsMeQpoD5KIDLgawftquXe64EDoEx8RX
+         NeEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203125; x=1797807925;
+        d=1e100.net; s=20260707; t=1797203126; x=1797807926;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IoManN124UVS5IooaogN+Ln/U6qAs1P8yPJ/4wRLXuc=;
-        b=0yKlAMmTDhji1qjM0dm/RohbPSusze1dD5jMD+Zzcv/d52N8onLf8YWnygFfEoJOY6
-         IY8otK2PWex05dgeWDFP2CJyJQMAmPT5YtQRb/A6r1JsjBr+GRrKjqWPPhgSi3vBLhsI
-         aaNdSCOuIuYmfcURlnVG+mPal/XDikxBr5+3Ioc0I4AnKFXRrwugmonwx10TGvrKiLNN
-         x/Iei7f+AoyyIoFq1NG/hs2gQ5g7kPNWTRb5mAuJKX+T/RVzre6Q08ju6diFv9YGwboZ
-         kU6vjYjL6pSEijq7/QeQI/+vHtB9EVifG1GItm8bP+E4IRxTPPGWJqgBT7taGn8FPvXR
-         RejQ==
-X-Gm-Message-State: AB4q+uFdwLhwe7Ka34lRFwf42Abw05VQ3DpYLheaCnGeTkNoDzsnk6ao
-	U3eU73cZUeNZwOlsMpjDTZGDFH/QyRnfLstBFmN+RGww5u7mwBiEi71viW1g+g==
-X-Gm-Gg: AZFdTZckUmOOxL3clHU8YfSfb9Jf7X2FhyFW6wcg87B5WAtRQBZfmQVrTqKMlw5zKjc
-	J7w/JIbtWz+1M5ctXWpdaHnmWMrSppx2d85yw1ZaqPzJdL/eWhui70LPmnxZ6tqjxcULkxJXKoQ
-	Utyv+d9DlJ/ksmi/86BiHOKKV1MRVMUR8qwyaNESmB3QsEg2pwLtce6ZxgpA0KFVp9IiloZaKx9
-	DKEjWrz/wSSoV9+GcCv2g4sucYkwjUhqz7mEXNQytUqexqNoNEkNjvTzjfjjAADFqzoNyLPmApN
-	TqFv0ph7xhs9DDH5OLEXIEgle4r/KAm+SQgpDR5jTpigJ56IWItfD7HgL5amqsxjYs0Kq3zXY90
-	mxpSwxDaugfhOM8Oxux5CDesYa7aa/4KP1YVW6CHWZoJP98i6QRI/Dw8vZE4PEsqqpzFyp/jOQo
-	PPJYyH+T77c2Zntmk8907l3bwlJiHKj4SA76Y4/0gVJHIFID+Wixkr+vqf7zImNjSOjANfIW5ED
-	lZ0Y4wZR5xJ5G6ywkkgILqZrcR+xsSBE4n7DqPEJwDlGJd7dyBbyLmFETFA0boonRCqFkRepGeU
-	GFkJNOoggUQ8ZPZhnaesQRXdGWZZXb9LWbkpEPZymYRGk5DIfQgasCWIuXThZyND3DVsa1nIs5W
-	Uc2AE1xKlT/1OAfUYWgECsrsCBWkq3Releg==
-X-Received: by 2002:a05:7300:8ba9:b0:387:27c3:7fae with SMTP id 5a478bee46e88-389fc9756d3mr5503036eec.30.1797203124590;
-        Sun, 13 Dec 2026 15:05:24 -0800 (PST)
+        bh=qd3dtisUv5ONZQLXRiaFFkQtak5FXGHi4kyD2V67CY0=;
+        b=xO9l0N5eptBImAU0ujLOApvyZe3QJBjO4ehFEp/m2xobwngS2eJ2UFdGqrDPRVfekZ
+         +bAuDArm8PDssbJRDnrb3jfxDee2EPoKmlV9SgXf+dj6qsTpvUAfflj/4KvMgfoUW2qz
+         wpYQlQzkLXy5olRk/xZEkosLAaxoLu0WH7xLGQgYUR6OaiZypkc8MyXApT1+unGvbP0X
+         tWZDQ2EXVFjBXgHiGEz49qCW09pMZmFu9NRd0bvPgw2v312Zf6IH9DkpBMFiza5VrGRz
+         pVW4vQWAZUad7jhz6vlyFduNZlle522dNCNBLxG/chtxvGbp4HXaxoz0jssr/PJ8vr+z
+         tdaA==
+X-Gm-Message-State: AB4q+uGqXnoOWMNPTU+hivNRGnm+dK+R0bBXtM3mrBva3O/w46YRkfFT
+	JZ1m4EupZJ3CsbH74uel8hNg45DWLBjCM4kIac4rUjR9tf7owXLDEdDM9AB66A==
+X-Gm-Gg: AZFdTZe9u91TxUfV3vRID6y+NLSRc37/PTEG7r7rJRPhlEjbIln9pwYSmGuxBJ6lv8L
+	yXxCfmnkliUKr92vdioMyoHJjyJTl+SZee68Jczxur21QDNjheUAJifonsc9OY0o6DnUYYRMdca
+	sFswQBl0p5XlDJGOANcKQDOwn2Av8xg7aZqCl5Q1/vS+A6TGU0r3HzO9JGaSanhswn3dRVKAvAJ
+	ie0xJQOM7S3Rq64tKPXjVJnWKYDin/oB9Wuhc5TlvQYLzMSnFPHYODvC8a8Lx7Kv+2uoIiGZykM
+	tDXE8Saqg7YS0SzK+qDF5DACNDZxhQBs5Ak10VMkDV68qG/9i3UD2yxmtRWSATI9znYsquR0AQ6
+	wJSZWjxmvcqUtvTEE7D4pp0nJqtTe5LdUQ7zCLBrltYz+DbDSCkQcK6aGIkgvwrYRaWac0EMm8k
+	zEexDw0L46PStup3BZaZD4ND5B0U201vyuWWlBVxppzDLFw+1KXyhBJtxQaaz1n37FVC5+qNP8r
+	WTU8FBJ4F27R2nbY1p4+o1fTMl9lU1fWbgOLLSauzyUIm7nZ/rwA3y5Ut1aEfJoKyhD1ZJAWmta
+	/62TinIzZNdVw1Ty7SfgYnyVLzhZwPnRI6CaFGfy+mA6Fhe0yhx3rDs788vC1F2mbNMlikEMpEA
+	GOISNdZIvqqJk
+X-Received: by 2002:a05:7300:7f9f:b0:386:bc42:b5bd with SMTP id 5a478bee46e88-389fc953100mr5594521eec.25.1797203125599;
+        Sun, 13 Dec 2026 15:05:25 -0800 (PST)
 Received: from dhcp-10-231-55-133.dhcp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm25873961eec.4.2026.12.13.15.05.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm25873961eec.4.2026.12.13.15.05.24
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 13 Dec 2026 15:05:24 -0800 (PST)
+        Sun, 13 Dec 2026 15:05:25 -0800 (PST)
 From: Nigel Kirkland <nkirkland2304@gmail.com>
 To: linux-scsi@vger.kernel.org
 Cc: jsmart833426@gmail.com,
 	paul.ely@broadcom.com,
 	nigel.kirkland@broadcom.com,
 	nkirkland2304@gmail.com
-Subject: [PATCH 12/16] lpfc: Strengthen non-atomic checks before decrementing nodelist refcnt
-Date: Sun, 13 Dec 2026 15:30:18 -0800
-Message-Id: <20261213233022.89178-13-nkirkland2304@gmail.com>
+Subject: [PATCH 13/16] lpfc: Use the fc_nodes_list_lock in nodelist lookup helpers
+Date: Sun, 13 Dec 2026 15:30:19 -0800
+Message-Id: <20261213233022.89178-14-nkirkland2304@gmail.com>
 X-Mailer: git-send-email 2.38.0
 In-Reply-To: <20261213233022.89178-1-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
@@ -101,101 +101,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-	Add locking to strengthen non-atomic checks before nodelist
-	reference count puts in lpfc_cmpl_els_flogi and
-	lpfc_sli4_seq_abort_rsp.
-
-	Add a test for NVME transport registration before dropping
-	the node in lpfc_cmpl_els_rsp.
+	This patch corrects fc_nodes_list helper routines acquiring
+	the wrong lock before accessing the list. It also corrects
+	the watchdog routine lpfc_els_timeout_handler unnecessarily
+	calling lpfc_findnode_rpi.
 
 Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
 ---
- drivers/scsi/lpfc/lpfc_els.c | 24 +++++++++++++++---------
- drivers/scsi/lpfc/lpfc_sli.c | 10 +++++++---
- 2 files changed, 22 insertions(+), 12 deletions(-)
+ drivers/scsi/lpfc/lpfc_els.c     | 65 +++++++++++++++++++-------------
+ drivers/scsi/lpfc/lpfc_hbadisc.c | 16 ++++----
+ 2 files changed, 46 insertions(+), 35 deletions(-)
 
 diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-index 19e1334a3fb6..fb4c2994d2ff 100644
+index fb4c2994d2ff..05b7e10f7454 100644
 --- a/drivers/scsi/lpfc/lpfc_els.c
 +++ b/drivers/scsi/lpfc/lpfc_els.c
-@@ -935,11 +935,14 @@ lpfc_cmpl_els_flogi(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
- 		 * trigger the release of the node.  Make sure the ndlp
- 		 * is marked NLP_DROPPED.
- 		 */
--		if (!test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
--		    !test_bit(NLP_DROPPED, &ndlp->nlp_flag) &&
--		    !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD)) {
--			set_bit(NLP_DROPPED, &ndlp->nlp_flag);
-+		spin_lock_irq(&ndlp->lock);
-+		if (!(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
-+		    !test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
-+		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag)) {
-+			spin_unlock_irq(&ndlp->lock);
- 			lpfc_nlp_put(ndlp);
-+		} else {
-+			spin_unlock_irq(&ndlp->lock);
- 		}
- 		goto out;
- 	}
-@@ -1018,11 +1021,14 @@ lpfc_cmpl_els_flogi(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
- 		 * registered with the SCSI transport, remove the initial
- 		 * reference to trigger node release.
- 		 */
--		if (!test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
--		    !test_bit(NLP_DROPPED, &ndlp->nlp_flag) &&
--		    !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD)) {
--			set_bit(NLP_DROPPED, &ndlp->nlp_flag);
-+		spin_lock_irq(&ndlp->lock);
-+		if (!(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
-+		    !test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
-+		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag)) {
-+			spin_unlock_irq(&ndlp->lock);
- 			lpfc_nlp_put(ndlp);
-+		} else {
-+			spin_unlock_irq(&ndlp->lock);
+@@ -9449,13 +9449,12 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
+ 	struct lpfc_hba  *phba = vport->phba;
+ 	struct lpfc_sli_ring *pring;
+ 	struct lpfc_iocbq *tmp_iocb, *piocb;
+-	IOCB_t *cmd = NULL;
+ 	struct lpfc_dmabuf *pcmd;
+ 	uint32_t els_command = 0;
+ 	uint32_t timeout;
+-	uint32_t remote_ID = 0xffffffff;
+ 	LIST_HEAD(abort_list);
+-	u32 ulp_command = 0, ulp_context = 0, did = 0, iotag = 0;
++	u32 ulp_command = 0, did = 0, iotag = 0, ndlp_did = 0;
++	struct lpfc_nodelist *ndlp;
+ 
+ 
+ 	timeout = (uint32_t)(phba->fc_ratov << 1);
+@@ -9473,15 +9472,6 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
+ 
+ 	list_for_each_entry_safe(piocb, tmp_iocb, &pring->txcmplq, list) {
+ 		ulp_command = get_job_cmnd(phba, piocb);
+-		ulp_context = get_job_ulpcontext(phba, piocb);
+-		did = get_job_els_rsp64_did(phba, piocb);
+-
+-		if (phba->sli_rev == LPFC_SLI_REV4) {
+-			iotag = get_wqe_reqtag(piocb);
+-		} else {
+-			cmd = &piocb->iocb;
+-			iotag = cmd->ulpIoTag;
+-		}
+ 
+ 		if ((piocb->cmd_flag & LPFC_IO_LIBDFC) != 0 ||
+ 		    ulp_command == CMD_ABORT_XRI_CX ||
+@@ -9492,6 +9482,7 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
+ 		if (piocb->vport != vport)
+ 			continue;
+ 
++		els_command = 0;
+ 		pcmd = piocb->cmd_dmabuf;
+ 		if (pcmd)
+ 			els_command = *(uint32_t *) (pcmd->virt);
+@@ -9509,15 +9500,6 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
+ 			continue;
  		}
  
- 		lpfc_printf_vlog(vport, KERN_WARNING, LOG_ELS,
-@@ -5563,7 +5569,7 @@ lpfc_cmpl_els_rsp(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
- 	 */
- 	if (phba->sli_rev == LPFC_SLI_REV4 &&
- 	    vport->port_type == LPFC_NPIV_PORT &&
--	    !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD)) {
-+	    !(ndlp->fc4_xpt_flags & (NVME_XPT_REGD | SCSI_XPT_REGD))) {
- 		if (ndlp->nlp_state != NLP_STE_PLOGI_ISSUE &&
- 		    ndlp->nlp_state != NLP_STE_REG_LOGIN_ISSUE &&
- 		    ndlp->nlp_state != NLP_STE_PRLI_ISSUE) {
-diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
-index 715b328d3d18..39231f782d46 100644
---- a/drivers/scsi/lpfc/lpfc_sli.c
-+++ b/drivers/scsi/lpfc/lpfc_sli.c
-@@ -19043,6 +19043,7 @@ lpfc_sli4_seq_abort_rsp(struct lpfc_vport *vport,
- 	uint32_t sid, fctl;
- 	union lpfc_wqe128 *icmd;
- 	int rc;
-+	unsigned long flags;
- 
- 	if (!lpfc_is_link_up(phba))
- 		return;
-@@ -19171,12 +19172,15 @@ lpfc_sli4_seq_abort_rsp(struct lpfc_vport *vport,
- 	/* if only usage of this nodelist is BLS response, release initial ref
- 	 * to free ndlp when transmit completes
- 	 */
-+	spin_lock_irqsave(&ndlp->lock, flags);
- 	if (ndlp->nlp_state == NLP_STE_UNUSED_NODE &&
--	    !test_bit(NLP_DROPPED, &ndlp->nlp_flag) &&
--	    !(ndlp->fc4_xpt_flags & (NVME_XPT_REGD | SCSI_XPT_REGD))) {
--		set_bit(NLP_DROPPED, &ndlp->nlp_flag);
-+	    !(ndlp->fc4_xpt_flags & (NVME_XPT_REGD | SCSI_XPT_REGD)) &&
-+	    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag)) {
-+		spin_unlock_irqrestore(&ndlp->lock, flags);
- 		lpfc_nlp_put(ndlp);
-+		return;
+-		remote_ID = 0xffffffff;
+-		if (ulp_command != CMD_GEN_REQUEST64_CR) {
+-			remote_ID = did;
+-		} else {
+-			struct lpfc_nodelist *ndlp;
+-			ndlp = __lpfc_findnode_rpi(vport, ulp_context);
+-			if (ndlp)
+-				remote_ID = ndlp->nlp_DID;
+-		}
+ 		list_add_tail(&piocb->dlist, &abort_list);
  	}
-+	spin_unlock_irqrestore(&ndlp->lock, flags);
+ 	if (phba->sli_rev == LPFC_SLI_REV4)
+@@ -9525,15 +9507,46 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
+ 	spin_unlock_irq(&phba->hbalock);
+ 
+ 	list_for_each_entry_safe(piocb, tmp_iocb, &abort_list, dlist) {
+-		lpfc_printf_vlog(vport, KERN_ERR, LOG_TRACE_EVENT,
+-			 "0127 ELS timeout Data: x%x x%x x%x "
+-			 "x%x\n", els_command,
+-			 remote_ID, ulp_command, iotag);
+-
+ 		spin_lock_irq(&phba->hbalock);
++		if (phba->sli_rev == LPFC_SLI_REV4)
++			spin_lock(&pring->ring_lock);
+ 		list_del_init(&piocb->dlist);
++
++		/* Skip iocbs that completed after the first loop dropped
++		 * the locks.  Completion clears LPFC_IO_ON_TXCMPLQ under
++		 * ring_lock (SLI4) and the ndlp ref may already be gone.
++		 */
++		if (!(piocb->cmd_flag & LPFC_IO_ON_TXCMPLQ)) {
++			if (phba->sli_rev == LPFC_SLI_REV4)
++				spin_unlock(&pring->ring_lock);
++			spin_unlock_irq(&phba->hbalock);
++			continue;
++		}
++
++		/* Snapshot the log data while the iocb and its ndlp ref are held */
++		els_command = 0;
++		if (piocb->cmd_dmabuf)
++			els_command = *(uint32_t *)piocb->cmd_dmabuf->virt;
++		ulp_command = get_job_cmnd(phba, piocb);
++		did = 0xffffffff;
++		if (ulp_command != CMD_GEN_REQUEST64_CR)
++			did = get_job_els_rsp64_did(phba, piocb);
++		if (phba->sli_rev == LPFC_SLI_REV4)
++			iotag = get_wqe_reqtag(piocb);
++		else
++			iotag = piocb->iocb.ulpIoTag;
++		ndlp = piocb->ndlp;
++		ndlp_did = ndlp ? ndlp->nlp_DID : 0;
++
++		/* The abort takes ring_lock itself; only hbalock may be held */
++		if (phba->sli_rev == LPFC_SLI_REV4)
++			spin_unlock(&pring->ring_lock);
+ 		lpfc_sli_issue_abort_iotag(phba, pring, piocb, NULL);
+ 		spin_unlock_irq(&phba->hbalock);
++
++		lpfc_printf_vlog(vport, KERN_ERR, LOG_TRACE_EVENT,
++				 "0127 ELS timeout Data: x%x x%x x%x x%x x%x\n",
++				 els_command, did, ndlp_did, ulp_command, iotag);
+ 	}
+ 
+ 	/* Make sure HBA is alive */
+diff --git a/drivers/scsi/lpfc/lpfc_hbadisc.c b/drivers/scsi/lpfc/lpfc_hbadisc.c
+index af27b8960837..be45fa28aaad 100644
+--- a/drivers/scsi/lpfc/lpfc_hbadisc.c
++++ b/drivers/scsi/lpfc/lpfc_hbadisc.c
+@@ -5636,13 +5636,12 @@ __lpfc_findnode_did(struct lpfc_vport *vport, uint32_t did)
+ struct lpfc_nodelist *
+ lpfc_findnode_did(struct lpfc_vport *vport, uint32_t did)
+ {
+-	struct Scsi_Host *shost = lpfc_shost_from_vport(vport);
+ 	struct lpfc_nodelist *ndlp;
+ 	unsigned long iflags;
+ 
+-	spin_lock_irqsave(&shost->host_lock, iflags);
++	spin_lock_irqsave(&vport->fc_nodes_list_lock, iflags);
+ 	ndlp = __lpfc_findnode_did(vport, did);
+-	spin_unlock_irqrestore(&shost->host_lock, iflags);
++	spin_unlock_irqrestore(&vport->fc_nodes_list_lock, iflags);
+ 	return ndlp;
  }
  
- /**
+@@ -6443,12 +6442,12 @@ __lpfc_findnode_rpi(struct lpfc_vport *vport, uint16_t rpi)
+ struct lpfc_nodelist *
+ lpfc_findnode_wwpn(struct lpfc_vport *vport, struct lpfc_name *wwpn)
+ {
+-	struct Scsi_Host *shost = lpfc_shost_from_vport(vport);
+ 	struct lpfc_nodelist *ndlp;
++	unsigned long iflags;
+ 
+-	spin_lock_irq(&shost->host_lock);
++	spin_lock_irqsave(&vport->fc_nodes_list_lock, iflags);
+ 	ndlp = __lpfc_find_node(vport, lpfc_filter_by_wwpn, wwpn);
+-	spin_unlock_irq(&shost->host_lock);
++	spin_unlock_irqrestore(&vport->fc_nodes_list_lock, iflags);
+ 	return ndlp;
+ }
+ 
+@@ -6460,13 +6459,12 @@ lpfc_findnode_wwpn(struct lpfc_vport *vport, struct lpfc_name *wwpn)
+ struct lpfc_nodelist *
+ lpfc_findnode_rpi(struct lpfc_vport *vport, uint16_t rpi)
+ {
+-	struct Scsi_Host *shost = lpfc_shost_from_vport(vport);
+ 	struct lpfc_nodelist *ndlp;
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&shost->host_lock, flags);
++	spin_lock_irqsave(&vport->fc_nodes_list_lock, flags);
+ 	ndlp = __lpfc_findnode_rpi(vport, rpi);
+-	spin_unlock_irqrestore(&shost->host_lock, flags);
++	spin_unlock_irqrestore(&vport->fc_nodes_list_lock, flags);
+ 	return ndlp;
+ }
+ 
 -- 
 2.38.0
 
