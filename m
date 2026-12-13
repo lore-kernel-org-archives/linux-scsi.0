@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203129;
-	b=rZyRYBrWiBoEpVk+/wTiIJ4tB/sbC/dnlZQNOnzTxd0FcbD7BfftiuJMkAVBXF2BqXe6
-	 uq0maqj2NHuaBKztXllKoj3nn6p+FWyBwjaI78OgWCD1tc8v21vNJnTums19AKiURz5ew
-	 FI36udZ5hztIZJ5U6ube86+vlbXOmrPEGLrqH3f2FK7i/IMeJc3dxqgzurFUe6m3mF2Lh
-	 nVnzfpBr3DktqiYn9xSPJxL3pFaa5UtRqO/uqwtI0qyv9e884nZWejPqLUkiK/EX9EYvn
-	 UbXgTaCndBDSn2DxBzfN/dlSZfR6++crolB1sbQo5KyRrHJHYQi31B5Gn3f2YsPRZiA==
+	t=1797203629;
+	b=hqnCiYRftI5NQIw/PGIizYyWh4WyrMEbGjEQ2rE9m14BOjdyuWTZKBRqXTM3NJAi5BZx
+	 J9FqSF+KLjM5iYjf3h+fO67siBVGOVfNBwzPchxISIs8cIg/XzPRuj7ZktnPbJNhxzRDW
+	 gH9H61y31mc9f2q+a9qzr4DuvkjZifVl01ozdQUFePKzYyLfTt9s/QQ1k1aKdt3+ygN9e
+	 LMt/Wa2mzwiyzxz6H95VtUcwpLvj9XHN01Xj7PcusRLTABt01glZvQG6y1qeWKNG58aqX
+	 m2cT5v3F63QQmGaf1hjxMyAYfrJ58xslGysCLb5NSPcJiG/9bL6oddtvSB1FLeHk60Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203129;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XbV5AAzocFUoXqtXCQb75lIV7fD+MCjSLeYfYwoKI0A=;
-	b=MpJBeVW9evqvTOeD/hJ0ie1WsV9jKaxN5Wx5wZEueM3G6+8FWWz09rb8iL+86wV52run
-	 W9+h6ceJ0aOTZx6kj3Kw8GpOKTs6EejzoQ85wgWW/OBpPHoPc64JwKjvvFQbn33ecepUC
-	 CelWZewNJVNyiEIeFdKNuqKhKnapLNVV9cpXMdrZoHRN5c4O4MrL81kmUiVV0fOZLpZcp
-	 aQqGutbyTwtpoUusvy6+xjQggIrl0NNuI++7oeQnoZF5Y+Ut5x/NzhFkqMcSfmvf5qBlM
-	 4LSqCgUihBL1+nTVy6za3cMERsrHmdSPH+0SAelnPbocWBt1dKQxR1u/UK/+8QlpwnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203629;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=A2oaEDSG6Wp0L5NyUgzonHLssABBzw5WsQ1dgiv2oOE=;
+	b=d5SZLbgqsUDUjOBKazx7e7l3xE7ZYTdl7/CbCaF/6JipBjxz6V+2u5u4a31F6Xz0hJe9
+	 bqgiaqNK1j24+Lj0NW4BcBBxxMCx244X8HoYNI4WvbhKzgeBJ311UFcLU0GPbdMHaoNi3
+	 G7B1lF96L2xLSuTDXoUFtcsPkV3yxPmJlSJIcRuIQAVguOqPYkh5X52q+l8H6xqC+7JvU
+	 EANHUcXTqwEBFLvyED2aNgdhrQbXKJNEyMCStKza6e78/JfrFzjtPOrVjTQ6n+QIj/oRy
+	 7fMbYTKnMqZLUj1Fd98FjWv9oQ9DpGN4T4nI2J+Hs39bVbZxxjo7rWJiyC4jUsdM5cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qK8/BLRz";
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvHWyTek;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95969606A31D
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95969606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFB3606A31D
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qK8/BLRz
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3869f03af6aso3127262eec.1
-        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 15:05:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203129; x=1797807929; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XbV5AAzocFUoXqtXCQb75lIV7fD+MCjSLeYfYwoKI0A=;
-        b=qK8/BLRzmPGLZ3PglhHbh1bvbbz9823AWdT3dkn6Vr0pDld+rWrLN6STw/AExvmlEz
-         xHAucv63ga16VZP0lxq9IVe2cXuuBwv4BMUAnqUQPyeBl1UCeO9feor2+mNuSChNuwu/
-         jsKYYiRl/GB9UwV7KY9v1uANkGN7jJ33ELsJdbyPHXfplxcMCMf7BP5vfyqlopXvhcLZ
-         46zlQOq/udSt9p+54aOWZf+YJ+2T+cpPxp8TST58m3yecelA3s2rywG1GVt9dy+70fXt
-         fekIRqzYivW2ZPpv1XISwPHil92J3ZkMl5TnIu+NrppbHqTXP3+HHCdrwIWTD458jRjo
-         6+Pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203129; x=1797807929;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XbV5AAzocFUoXqtXCQb75lIV7fD+MCjSLeYfYwoKI0A=;
-        b=Fmhs9+yT0vbNBhYvsNgg5TPfpyCzubXSAUHfPd2/arkCI+ZpMQQ6aiWxppQfVqDd24
-         Uok8/jam8QYNGbpsW1I5r2Cv2rbBml51ztqz1c8sdJy402XiCsrqlaS50QoJ/MzBGrRB
-         Xirpbu1JLDCikxrQPZCZa/wvDe9Gih5VZ7LJYByHN4rqyu4sQ5d+RQMJLVkYWsBktR9m
-         Rnz55uYaP1E7XIqGcgFGsC4MFVX/Lj4i7V9KYRUpcRJqdwMDsqXtpjV6rfgeZu7ePt7g
-         od6z78TbDrc06gkr+guE8kx4tKMpK0tBHVs0Gp/zsVkMO79dSsDt+Y9a2bDVqTZx9FrD
-         GdAw==
-X-Gm-Message-State: AB4q+uFUcU2esvTSvtkNZYcTyRiTB8cTzxLfXftigSSRcMkTswi6GX76
-	BloFlzMAoTT1makiEHYhzOKj0GTlM94W8+7D7lhtdSRyioO2Stt3hvRwzHi7lQ==
-X-Gm-Gg: AZFdTZcrbmys72V73ZK1gXrRTZC73cgvVO9eiYB0hLtxrIaf3kI6/u4RlWBfuTb4meh
-	1QcobECllNsROVkmF84MgAFD+I3Ge3PXREto6TIiymkVPEOySscKadj+W35QSUb4kQLBIPZk/rx
-	RLkbVxdw+HA2bUJfx9WYJaJ11qNaXy9gzUa2uKui2GLT9c3KbyTbR/daQ0kIj/eW9SW13IsFOjx
-	JJEagh1ak6b4wJVJPFP2tUSTRF16paGIupnleoDbRR8iumDzlh/EkfyLUikLp0ZlZ5H+er0LkPE
-	z92/eCm/OfWl5om8JHcV4QBAHceGtSDy0kW6QIVSOFKADXfp1THKb03i96w+dLcgDLU5WGIbw8L
-	vHiYTE28L9UpzS6Cx0Rxu5N5pQR/eUB/FmesaezxCtO8MYM0rmoIPlxaEhSx4xRuHOPkt5T8a9l
-	pRT0HBMjRxMt8jPfr79hXYUciFTT/OJcBdjuwFmY9lwHwnkZSoPm3M6h49iMP341u3skzTfKEZU
-	sNTuFWEfaDH/VSovAQ9rfKgC2G+P6WzPXneRx2JyWnL98ILdmY/ZwkaNBq67l1XmlONBRtOc11I
-	+BPjK1URY5vdXiJw0CYyHQ+a/3xgte0GZBhTKLk0Qomj2Ya7JHdRkY/NUqobGZ8JJkPAOAE9zFJ
-	+4RxKLS+KMmiK
-X-Received: by 2002:a05:7300:190c:b0:385:5ea7:73f with SMTP id 5a478bee46e88-389f4c1c5b2mr7747725eec.7.1797203128476;
-        Sun, 13 Dec 2026 15:05:28 -0800 (PST)
-Received: from dhcp-10-231-55-133.dhcp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm25873961eec.4.2026.12.13.15.05.27
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 13 Dec 2026 15:05:28 -0800 (PST)
-From: Nigel Kirkland <nkirkland2304@gmail.com>
-To: linux-scsi@vger.kernel.org
-Cc: jsmart833426@gmail.com,
-	paul.ely@broadcom.com,
-	nigel.kirkland@broadcom.com,
-	nkirkland2304@gmail.com
-Subject: [PATCH 16/16] lpfc: Update lpfc version to 15.0.0.2
-Date: Sun, 13 Dec 2026 15:30:22 -0800
-Message-Id: <20261213233022.89178-17-nkirkland2304@gmail.com>
-X-Mailer: git-send-email 2.38.0
-In-Reply-To: <20261213233022.89178-1-nkirkland2304@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvHWyTek
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7691F01562;
+	Sun, 13 Dec 2026 23:13:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797203629;
+	bh=A2oaEDSG6Wp0L5NyUgzonHLssABBzw5WsQ1dgiv2oOE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=NvHWyTekE9yw2wkA9iGnlYkBLEWxjDv2rIJUb/zDO/Fouy4od55WLZgAF5Lg8yOEA
+	 9mo4BCBzxnkNRn4wFNanmj48wXXSbbKxT8WNx9Nr2Qm49VgYLZoGX1qV+Fa4Fa1Gh4
+	 BHecfhMfb2IT8ogpVZjo7upiAgBBX0wbLmE7WGu/sJxp0wyWbNzJF36XCIMQxFuUG3
+	 blGE+rPVuIAZIzITdXiHhZBWC+U1dGZiMjFWmWY2hzdat6JsoXqZXLNZ79LIfIqs1L
+	 Z44qKxJxEVb+XWaYQlhyQyXlBYf7dyJP6N0gB7qPJDo0iC0okgXD+CNiKPOcBcG7/t
+	 cZ706YUIyfUtQ==
+Message-ID: <sashiko-outbox-267417@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 04/16] lpfc: Remove RPL ELS handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nigel Kirkland" <nkirkland2304@gmail.com>, linux-scsi@vger.kernel.org
+In-Reply-To: <20261213233022.89178-5-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
+ <20261213233022.89178-5-nkirkland2304@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -99,28 +59,73 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 23:13:48 +0000
 
-Update lpfc version to 15.0.0.2
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] scsi: lpfc: missing Fixes trailer for RPL ELS buffer overrun fix
+- [Low] scsi: lpfc: dead RPL definitions and elsRcvRPL counter left in
+  headers
+--
 
-Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
----
- drivers/scsi/lpfc/lpfc_version.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 9197aa851eb39fb0f60ecc1bea8cd7f581963539
+Author: Nigel Kirkland <nkirkland2304@gmail.com>
 
-diff --git a/drivers/scsi/lpfc/lpfc_version.h b/drivers/scsi/lpfc/lpfc_version.h
-index 7df63d118234..2410263a7074 100644
---- a/drivers/scsi/lpfc/lpfc_version.h
-+++ b/drivers/scsi/lpfc/lpfc_version.h
-@@ -20,7 +20,7 @@
-  * included with this package.                                     *
-  *******************************************************************/
- 
--#define LPFC_DRIVER_VERSION "15.0.0.1"
-+#define LPFC_DRIVER_VERSION "15.0.0.2"
- #define LPFC_DRIVER_NAME		"lpfc"
- 
- /* Used for SLI 2/3 */
--- 
-2.38.0
+> lpfc: Remove RPL ELS handling
+>
+>         A potential malicious sender of an RPL frame that sets the
+>         maximum size field such that a later memcpy using that same
+>         maximum size field may cause a buffer overrun in
+>         lpfc_els_rsp_rpl_acc.
+>
+>         Remove support for the obsolete Read Port List (RPL) ELS.
+>         Respond with LS_RJT if RPL RPL is received.
+>
+>         Update Log message 0115 with "unsupported" in place of
+>         "unknown", and change printk severity level to KERN_NOTICE
+>         instead of KERN_ERR.
+>
+> Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
 
+[Severity: Low]
+This fixes a buffer overrun in lpfc_els_rsp_rpl_acc().  Should this
+include:
+
+  Fixes: 7bb3b137abf2 ("[SCSI] lpfc 8.1.2: Handling of ELS commands RRQ, RP=
+S, RPL and LIRR correctly")
+
+> diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+> index a47e4c2eb7950..8e50d81d5580a 100644
+> --- a/drivers/scsi/lpfc/lpfc_els.c
+> +++ b/drivers/scsi/lpfc/lpfc_els.c
+
+[ ... ]
+
+> @@ -10773,17 +10623,6 @@ lpfc_els_unsol_buffer(struct lpfc_hba *phba, str=
+uct lpfc_sli_ring *pring,
+>  			lpfc_disc_state_machine(vport, ndlp, NULL,
+>  					NLP_EVT_DEVICE_RM);
+>  		break;
+> -	case ELS_CMD_RPL:
+> -		lpfc_debugfs_disc_trc(vport, LPFC_DISC_TRC_ELS_UNSOL,
+> -			"RCV RPL:         did:x%x/ste:x%x flg:x%lx",
+> -			did, vport->port_state, ndlp->nlp_flag);
+> -
+> -		phba->fc_stat.elsRcvRPL++;
+> -		lpfc_els_rcv_rpl(vport, elsiocb, ndlp);
+> -		if (newnode)
+> -			lpfc_disc_state_machine(vport, ndlp, NULL,
+> -					NLP_EVT_DEVICE_RM);
+> -		break;
+>  	case ELS_CMD_RNID:
+
+[Severity: Low]
+Should the now-unused RPL definitions also be removed?  With
+lpfc_els_rsp_rpl_acc(), lpfc_els_rcv_rpl(), and this case gone,
+elsRcvRPL in struct lpfc_stats (drivers/scsi/lpfc/lpfc.h) and
+ELS_CMD_RPL, RPL, PORT_NUM_BLK, and RPL_RSP in
+drivers/scsi/lpfc/lpfc_hw.h have no remaining users.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233022.8917=
+8-1-nkirkland2304@gmail.com?part=3D4
