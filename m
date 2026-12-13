@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204394;
-	b=XRDvkYzg66sdBGWZc0SS4FuAGbKENYR+LfX8GPDVrp7g08RNvXJq0swXeiCw2PATX3hI
-	 KFJgqFCAIT+yPBgCXFYBHzjgFIvno9ggh21qt848qdxxLkSZKdO/5YMgT5aKFJm+L3tvi
-	 8blmZrddksjj557Ure1ePYT+UESlKXcDXJIc2UITR25wBum1NAD2Qar/MlC+Qf5MIOv17
-	 aVryio1OyL/njkrksrRo8K28Wn4QUzU7Q411c6oOEf2ut1uR4+dGc8qoOmIAcWFmVQZ5p
-	 VwtTt3N6+PClVp2NE1rrSCiXPuktvj9AseawxD6tQCOViuTCPLBbSwMOA0Qn2oKSnuQ==
+	t=1797204564;
+	b=eLvMZqphe6Zoq4wplPGXM/R2LEBs0acMVSV7xzZrkTzHPh2pML44OWcg5hDW/2S3DWPB
+	 ycm2oaRzoS5CzUA1RBT1vqDBXPUwympBvk4kd6NkmKu47we7M1yAlmFJEYpyIgjFSCUTI
+	 5OKetixnNenUu9o/kKK+FLPi1gfU0hPuUA7BSCE0TXgIZLEENv/SezWEtAjACSFiktSpF
+	 TnL/kOqAHxAfCY4R13c+7+6cMCwwQLGXasNARbIH03jXFOHPOFLCqhqjJM3jkkK7W7Py8
+	 ZN73lr1WxrqlK5W+xkUIAizTG3+L+3/1yEy43FgPdnAJGrl5u+0R6iS6hbvmXVymtMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204564;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pK6NQ/xLOucoXN35J9lTrA9QybifohTixWiezfH3a1c=;
-	b=A7n1szqaPb+Q7KgSaYsL1+Mgkek9X1RMOY5vVX6fY+rsnC/rSBeSd9jfJPrDBIAo65hm
-	 4ahvJwCQbb7904IAD8Oha/yW7D6a4IC4NWKFAZFPAe1NRlN+XHGjWZwieM3LOPXnx6Zq9
-	 Ltw33lAbtk/UmMrftTYnXGSbT9QyfS9hK6+RrIljLg2MFrsfms/doXFOuHihe2WYTMJaT
-	 YEpLsAcBIQ20U8g71hptMIiHZKPrCnwqhQs4otQRuGNcDN7hMg7RQ7kitkEbJyZXI/jLD
-	 AV/SdRNScBasVOYagp/UvtFv4lPinTxblaRNBp+Ijp4s5LlwSNFMB3boNFvzIBoEjfA==
+	bh=c0PaEpiqQw3fJzJ1Gd6V+k6HsVEtvxL+CHJBtqyVK4U=;
+	b=nyCfoH6NnoH5BfhRX5Hhe4/mGsgcyAqDJu7SWu/JybFw67x+ayDQpRrumZvVJ5OvK6FD
+	 6EvknTd2PEgu0W8tSaNGF3GJZ5yii2iQteUm69tJCp2j3yijJVlk4IC3zvLFzN65/ld8q
+	 zEdLUyf/DpItume61RLSEfTKudbhX7gZaaPXwFqZbvBlpj5/FrQsh0ea2Bt5C8qT/gR+K
+	 eFPEQmun/sDtcKmMsIEBTXcyPC+BKgzl6SqTYfJl4wpZaQU+fQ+LVJyyPSE+hO5iqeJKa
+	 iOqyregd/M4tni+y2lu2GK8z/94Qhy3MRaFV+dEiOnfCg83m5vj0R0nXNm+eRzGYbeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXWxtqgo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHUzpJ8S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0A6606A327
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:26:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84D7606A31D
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:29:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXWxtqgo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A88E71F01562;
-	Sun, 13 Dec 2026 23:26:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHUzpJ8S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4221F00936;
+	Sun, 13 Dec 2026 23:29:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797204393;
-	bh=pK6NQ/xLOucoXN35J9lTrA9QybifohTixWiezfH3a1c=;
+	s=k20260515; t=1797204564;
+	bh=c0PaEpiqQw3fJzJ1Gd6V+k6HsVEtvxL+CHJBtqyVK4U=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ZXWxtqgo9z5ArIYETdSVuSaebHJ60NWzD4k9aSMlN6VOZ0E0WtapHS7qjK42Rr19B
-	 EBJt4oej0UI4N23A/ySAMj+afwvIOKQtrsfAmsmaVLD2yIbmGtXsaHVHq+QJ+5ZDS/
-	 nPcDfnDOdkH6UNq7h8dluioXdib8QPwTLsHG/ISpOvkyHJGcAjq+6hdtJP5Zv1m3+O
-	 R8w4pHfXRH9BmvfbiADdMf9YzwU3HszLkzTIylvlJyxLkzIb0rBl+sFF/eQir2e/rO
-	 BhF9TyS+2InsfqA3Pwsu50MPgSCWoMEShWcJ5i6Fk4Mv8KFUwpJvYo2NhAp42GoLCD
-	 R4t2zdUWSYZjQ==
-Message-ID: <sashiko-outbox-267444@kernel.org>
+	b=XHUzpJ8S0q9ArfE5/1ipCqGFgSTmwzirflpKEal3fCmCcvbejAF1dAubPFoZszgYC
+	 ydvvFWkCHGQ03nLOt+SiqIA9E7lD5qrkC7T9lRcbwYC5l4z4Tnhf5M2PRatv24EdvC
+	 lWkGlSrqQp1lyWy12vkSgzXhwPiviN2kWja9G7aL/Ebaf435TiKLHMupkPxjociQkF
+	 A4NARcQkhsmlNPOVDRdIlWFIMpWAtC6NnCkbRgoGBZrKe7wMVr+9VwaSjD0BHsOK2P
+	 ojkdr83LIOLaCCt3RtEpYGjqsChSHTmvisNlMUiAZ45G6z5UUPV+PkA05k4y9xGIpv
+	 WeFQF8i7j+bmA==
+Message-ID: <sashiko-outbox-267447@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/16] lpfc: Use the fc_nodes_list_lock in nodelist
- lookup helpers
+Subject: Re: [PATCH 02/16] lpfc: Improve handling of fabric controller FW
+ registration failure
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nigel Kirkland" <nkirkland2304@gmail.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261213233022.89178-14-nkirkland2304@gmail.com>
+In-Reply-To: <20261213233022.89178-3-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
- <20261213233022.89178-14-nkirkland2304@gmail.com>
+ <20261213233022.89178-3-nkirkland2304@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,213 +60,238 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:26:32 +0000
+Date: Sun, 13 Dec 2026 23:29:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] lpfc: UAF in lpfc_els_timeout_handler() via stale
-  LPFC_IO_ON_TXCMPLQ
-- [Medium] lpfc: IOCB pool ABA race defeats LPFC_IO_ON_TXCMPLQ guard
-- [Low] lpfc: missing Fixes trailer for commit 9bb36777d0a2
-- [Low] lpfc: inaccurate commit message and undisclosed 0127 log format
-  change
-- [Low] lpfc: __lpfc_findnode_rpi() left non-static in lpfc_crtn.h
+- [High] scsi: lpfc: UAF race in lpfc_mbx_cmpl_fc_reg_login() with
+  dev_loss_tmo
+- [Medium] scsi: lpfc: UAF and double-put in lpfc_issue_els_scr()/rdf()
+  error unwind
+- [Medium] scsi: lpfc: lpfc_reg_fab_ctrl_node() sets state after issuing
+  mailbox
+- [Medium] scsi: lpfc: lpfc_reg_fab_ctrl_node() lacks NLP_REG_LOGIN_SEND
+  guard
+- [Medium] lpfc: lpfc_mbx_cmpl_fc_reg_login() leaks
+  NLP_IN_RECOV_POST_DEV_LOSS on error
+- [Low] scsi: lpfc: commit message omits Fixes trailers for historical
+  bugs
 --
 
-commit 89c51e358ef8e079ce613e1da0099c57720e19cb
+commit 0df37ef923df81bfe3b28c2156a56707a2a22d1a
 Author: Nigel Kirkland <nkirkland2304@gmail.com>
 
-> lpfc: Use the fc_nodes_list_lock in nodelist lookup helpers
+> lpfc: Improve handling of fabric controller FW registration failure
 >
->         This patch corrects fc_nodes_list helper routines acquiring
->         the wrong lock before accessing the list. It also corrects
->         the watchdog routine lpfc_els_timeout_handler unnecessarily
->         calling lpfc_findnode_rpi.
-
-[Severity: Low]
-Is the commit message accurate and complete for the changes in
-lpfc_els_timeout_handler()?
-
-The removed call was to unlocked __lpfc_findnode_rpi(), not
-lpfc_findnode_rpi().  The patch also makes undisclosed behavioral changes in
-lpfc_els_timeout_handler(): it changes the "0127 ELS timeout Data:" log
-format from 4 to 5 hex fields (shifting ulp_command and iotag, and logging 0
-instead of 0xffffffff when piocb->ndlp is NULL), moves that log after
-lpfc_sli_issue_abort_iotag(), adds SLI-4 ring_lock re-acquisition and
-LPFC_IO_ON_TXCMPLQ skipping in the second loop, moves field snapshotting to
-the second loop, and resets els_command per iteration.
-
+>         If FW registration for the fabric controller fails, clear the
+>         NLP_REG_LOGIN_SEND flag. Conditionally call lpfc_drop_node().
+>
+>         Add NLP_DROPPED guard in lpfc_issue_els_scr and lpfc_issue_els_rdf
+>         node_created error exit paths to prevent a double put of the
+>         initial reference.
+>
+>         In lpfc_reg_fab_ctrl_node, move setting of NLP_REG_LOGIN_SEND
+>         flag after successfully taking a nodelist reference and add a
+>         corresponding clear in the MBX_NOT_FINISHED failure path.
+>
 > Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
 
 [Severity: Low]
-This fixes the lock mismatch introduced when commit 9bb36777d0a2 ("scsi: lp=
-fc:
-Protect vport fc_nodes list with an explicit spin lock") converted
-vport->fc_nodes to fc_nodes_list_lock but missed lpfc_findnode_did(),
-lpfc_findnode_wwpn(), and lpfc_findnode_rpi().  Should this include:
+This fixes three existing bugs, so should the commit message include
+Fixes: tags?
 
-  Fixes: 9bb36777d0a2 ("scsi: lpfc: Protect vport fc_nodes list with an exp=
-licit spin lock")
+  Fixes: fe83e3b9b422 ("scsi: lpfc: Fix node handling for Fabric Controller=
+ and Domain Controller")
+  Fixes: ef47575fd982 ("scsi: lpfc: Refactor cleanup of mailbox commands")
+  Fixes: 0b8b15a0b74d ("scsi: lpfc: Modify kref handling for Fabric Control=
+ler ndlps")
 
 > diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-> index db33bba891b3c..8fa6f4dcc320b 100644
+> index feaa0ee17c0bb..a47e4c2eb7950 100644
 > --- a/drivers/scsi/lpfc/lpfc_els.c
 > +++ b/drivers/scsi/lpfc/lpfc_els.c
 
 [ ... ]
 
-> @@ -9526,15 +9517,6 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
->  			continue;
->  		}
+> @@ -3380,9 +3379,12 @@ lpfc_reg_fab_ctrl_node(struct lpfc_vport *vport, s=
+truct lpfc_nodelist *fc_ndlp)
+>  	}
 > =20
-> -		remote_ID =3D 0xffffffff;
-> -		if (ulp_command !=3D CMD_GEN_REQUEST64_CR) {
-> -			remote_ID =3D did;
-> -		} else {
-> -			struct lpfc_nodelist *ndlp;
-> -			ndlp =3D __lpfc_findnode_rpi(vport, ulp_context);
-> -			if (ndlp)
-> -				remote_ID =3D ndlp->nlp_DID;
-> -		}
->  		list_add_tail(&piocb->dlist, &abort_list);
+>  	mbox->vport =3D vport;
+> +	set_bit(NLP_REG_LOGIN_SEND, &fc_ndlp->nlp_flag);
+> +
+>  	rc =3D lpfc_sli_issue_mbox(phba, mbox, MBX_NOWAIT);
+>  	if (rc =3D=3D MBX_NOT_FINISHED) {
+>  		rc =3D -ENODEV;
+> +		clear_bit(NLP_REG_LOGIN_SEND, &fc_ndlp->nlp_flag);
+>  		lpfc_nlp_put(fc_ndlp);
+>  		goto out;
 >  	}
 
-[Severity: Low]
-Should __lpfc_findnode_rpi() be made static (or inlined into
-lpfc_findnode_rpi()) and its declaration removed from
-drivers/scsi/lpfc/lpfc_crtn.h?  Removing this call leaves lpfc_findnode_rpi=
-()
-in lpfc_hbadisc.c as its only caller, and keeping an unlocked vport->fc_nod=
-es
-traversal helper globally exported invites future unlocked callers unlike i=
-ts
-static siblings __lpfc_findnode_did() and __lpfc_find_node().
+[Severity: Medium]
+Can lpfc_mbx_cmpl_fc_reg_login() run before lpfc_reg_fab_ctrl_node()
+transitions fc_ndlp to NLP_STE_REG_LOGIN_ISSUE?
+
+lpfc_reg_fab_ctrl_node() queues the mailbox without holding a local
+reference and sets NLP_STE_REG_LOGIN_ISSUE afterward.  A concurrent
+lpfc_host_reset_handler() -> lpfc_offline_prep() ->
+lpfc_sli_mbox_sys_flush() can complete the mailbox with MBX_NOT_FINISHED
+in that window:
+
+CPU0                              CPU1
+lpfc_reg_fab_ctrl_node()
+  lpfc_sli_issue_mbox(...)
+                                  lpfc_sli_mbox_sys_flush()
+                                    lpfc_mbx_cmpl_fc_reg_login()
+                                      lpfc_drop_node(vport, ndlp)
+                                      lpfc_nlp_put(ndlp)  /* frees ndlp */
+  lpfc_nlp_set_state(...,
+    NLP_STE_REG_LOGIN_ISSUE)  <-- use-after-free
+
+For an existing unregistered node (for example in NLP_STE_NPR_NODE),
+lpfc_drop_node() drops the initial reference and the mailbox put frees
+fc_ndlp before lpfc_nlp_set_state() writes to it.  For a newly created
+node still in NLP_STE_UNUSED_NODE, lpfc_drop_node() returns early without
+dropping the initial reference, and lpfc_nlp_set_state() then moves the
+failed node into NLP_STE_REG_LOGIN_ISSUE with no mailbox in flight.
+
+Setting NLP_STE_REG_LOGIN_ISSUE before lpfc_sli_issue_mbox() (reverting on
+MBX_NOT_FINISHED) and holding a local reference across the call would
+avoid both races.
+
+[Severity: Medium]
+Does lpfc_reg_fab_ctrl_node() guard against a REG_LOGIN mailbox already in
+flight?
+
+The function only checks NLP_RPI_REGISTERED on entry, not
+NLP_REG_LOGIN_SEND.  If an SCR timeout in lpfc_cmpl_els_disc_cmd() retries
+lpfc_issue_els_scr() while the first REG_LOGIN mailbox is still queued, a
+second call can clear NLP_REG_LOGIN_SEND on MBX_NOT_FINISHED even though
+the first mailbox is still pending.
+
+Similarly, if both mailboxes are queued and the first fails,
+lpfc_mbx_cmpl_fc_reg_login() clears NLP_REG_LOGIN_SEND and calls
+lpfc_drop_node() -> lpfc_unreg_rpi(), which skips unregistering the RPI
+because both NLP_RPI_REGISTERED and NLP_REG_LOGIN_SEND are now clear while
+the second REG_LOGIN is still pending.  Checking or claiming
+NLP_REG_LOGIN_SEND on entry would prevent duplicate submissions.
 
 [ ... ]
 
-> @@ -9542,15 +9524,46 @@ lpfc_els_timeout_handler(struct lpfc_vport *vport)
->  	spin_unlock_irq(&phba->hbalock);
-> =20
->  	list_for_each_entry_safe(piocb, tmp_iocb, &abort_list, dlist) {
-> -		lpfc_printf_vlog(vport, KERN_ERR, LOG_TRACE_EVENT,
-> -			 "0127 ELS timeout Data: x%x x%x x%x "
-> -			 "x%x\n", els_command,
-> -			 remote_ID, ulp_command, iotag);
-> -
->  		spin_lock_irq(&phba->hbalock);
-> +		if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
-> +			spin_lock(&pring->ring_lock);
->  		list_del_init(&piocb->dlist);
-> +
-> +		/* Skip iocbs that completed after the first loop dropped
-> +		 * the locks.  Completion clears LPFC_IO_ON_TXCMPLQ under
-> +		 * ring_lock (SLI4) and the ndlp ref may already be gone.
-> +		 */
-> +		if (!(piocb->cmd_flag & LPFC_IO_ON_TXCMPLQ)) {
-> +			if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
-> +				spin_unlock(&pring->ring_lock);
-> +			spin_unlock_irq(&phba->hbalock);
-> +			continue;
-> +		}
-> +
-> +		/* Snapshot the log data while the iocb and its ndlp ref are held */
-> +		els_command =3D 0;
-> +		if (piocb->cmd_dmabuf)
-> +			els_command =3D *(uint32_t *)piocb->cmd_dmabuf->virt;
-> +		ulp_command =3D get_job_cmnd(phba, piocb);
-> +		did =3D 0xffffffff;
-> +		if (ulp_command !=3D CMD_GEN_REQUEST64_CR)
-> +			did =3D get_job_els_rsp64_did(phba, piocb);
-> +		if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
-> +			iotag =3D get_wqe_reqtag(piocb);
-> +		else
-> +			iotag =3D piocb->iocb.ulpIoTag;
-> +		ndlp =3D piocb->ndlp;
-> +		ndlp_did =3D ndlp ? ndlp->nlp_DID : 0;
-
-[Severity: High]
-Can this dereference freed piocb->cmd_dmabuf and piocb->ndlp when a
-cancellation path tears down piocb without clearing LPFC_IO_ON_TXCMPLQ?
-
-CPU0 (lpfc_do_work)               CPU1 (lpfc_vport_delete / eratt)
-lpfc_els_timeout_handler()
-  list_add_tail(&piocb->dlist,
-                &abort_list)
-  spin_unlock(&pring->ring_lock)
-  spin_unlock_irq(&phba->hbalock)
-                                  lpfc_els_flush_cmd()
-                                    list_move_tail(&piocb->list,
-                                                   &cancel_list)
-                                    /* LPFC_IO_ON_TXCMPLQ still set */
-                                    lpfc_sli_cancel_iocbs()
-                                      piocb->cmd_cmpl()
-                                        lpfc_nlp_put(ndlp) /* frees ndlp */
-                                        lpfc_els_free_iocb()
-                                          lpfc_els_free_data(cmd_dmabuf)
-  spin_lock_irq(&phba->hbalock)
-  spin_lock(&pring->ring_lock)
-  if (!(cmd_flag & LPFC_IO_ON_TXCMPLQ))
-    /* false: flag still set */
-  *(u32 *)piocb->cmd_dmabuf->virt  <-- use-after-free
-  ndlp->nlp_DID                    <-- use-after-free
-
-lpfc_els_flush_cmd() moves piocb to cancel_list without clearing
-LPFC_IO_ON_TXCMPLQ (and on SLI-3, lpfc_hba_clean_txcmplq() similarly splices
-txcmplq onto completions without clearing it).  lpfc_sli_cancel_iocbs() runs
-cmd_cmpl() with no locks held, where lpfc_nlp_put() can free ndlp and
-lpfc_els_free_iocb() frees cmd_dmabuf without NULLing elsiocb->cmd_dmabuf;
-cmd_flag is not cleared until lpfc_sli_release_iocbq() at the end of teardo=
-wn.
-
-Clearing LPFC_IO_ON_TXCMPLQ under the appropriate lock whenever an IOCB is
-removed from txcmplq onto a cancel or completions list would close this
-window.
-
-> +		/* The abort takes ring_lock itself; only hbalock may be held */
-> +		if (phba->sli_rev =3D=3D LPFC_SLI_REV4)
-> +			spin_unlock(&pring->ring_lock);
->  		lpfc_sli_issue_abort_iotag(phba, pring, piocb, NULL);
->  		spin_unlock_irq(&phba->hbalock);
+> @@ -3618,7 +3620,7 @@ lpfc_issue_els_scr(struct lpfc_vport *vport, uint8_=
+t retry)
+>  out_free_iocb:
+>  	lpfc_els_free_iocb(phba, elsiocb);
+>  out_node_created:
+> -	if (node_created)
+> +	if (node_created && !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
+>  		lpfc_nlp_put(ndlp);
+>  	return 1;
+>  }
+> @@ -3918,7 +3920,7 @@ lpfc_issue_els_rdf(struct lpfc_vport *vport, uint8_=
+t retry)
+>  out_free_iocb:
+>  	lpfc_els_free_iocb(phba, elsiocb);
+>  out_node_created:
+> -	if (node_created)
+> +	if (node_created && !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
+>  		lpfc_nlp_put(ndlp);
+>  	return err;
+>  }
 
 [Severity: Medium]
-Can an IOCB pool ABA race defeat the LPFC_IO_ON_TXCMPLQ check and cause this
-loop to abort an unrelated live I/O?
+Can jumping to out_free_iocb when lpfc_nlp_get(ndlp) returns NULL cause a
+use-after-free and double put on ndlp at out_node_created?
 
-CPU0 (lpfc_do_work)               CPU1 (cancel + resubmit)
-lpfc_els_timeout_handler()
-  list_add_tail(&piocb->dlist,
-                &abort_list)
-  spin_unlock(&pring->ring_lock)
-  spin_unlock_irq(&phba->hbalock)
-                                  lpfc_sli_cancel_iocbs()
-                                    lpfc_sli_release_iocbq(piocb)
-                                      /* dlist untouched; back in pool */
-                                  lpfc_nvme_gen_req()
-                                    lpfc_sli_get_iocbq() /* same piocb */
-                                    lpfc_sli4_issue_wqe()
-                                      /* sets LPFC_IO_ON_TXCMPLQ on
-                                       * nvmels_wq */
-  spin_lock_irq(&phba->hbalock)
-  spin_lock(&pring->ring_lock)    /* els_wq ring_lock, not nvmels_wq */
-  if (!(cmd_flag & LPFC_IO_ON_TXCMPLQ))
-    /* false: recycled piocb */
-  lpfc_sli_issue_abort_iotag()     <-- aborts unrelated live I/O
+In lpfc_issue_els_scr(), when node_created is true, no extra local
+reference is held on ndlp.  If a concurrent lpfc_host_reset_handler() ->
+lpfc_sli_mbox_sys_flush() fails the REG_LOGIN mailbox before
+lpfc_nlp_get(ndlp), lpfc_drop_node() and the mailbox put free ndlp.
 
-__lpfc_sli_release_iocbq_s4() and __lpfc_sli_release_iocbq_s3() zero fields
-starting at wqe/iocb, leaving piocb->dlist linked on abort_list when piocb
-returns to phba->lpfc_iocb_list.  If another CPU reallocates and submits th=
-at
-same piocb before the second loop reacquires the locks, LPFC_IO_ON_TXCMPLQ =
-is
-set again and loop 2 aborts the new command without verifying ring membersh=
-ip,
-vport, or timeout state.
+lpfc_nlp_release() zeroes ndlp->nlp_flag and ndlp->vport before returning
+ndlp to phba->nlp_mem_pool.  lpfc_nlp_get(ndlp) then returns NULL and
+falls through to out_node_created, where test_and_set_bit() writes to
+freed memory, sees 0, and calls lpfc_nlp_put(ndlp) again.
 
-When recycled onto a different SLI-4 ring such as nvmels_wq, holding the ELS
-pring->ring_lock also does not serialize against nvmels_wq IRQ completion
-dropping the ndlp reference, allowing use-after-free when snapshotting
-piocb->cmd_dmabuf->virt and piocb->ndlp->nlp_DID.
+That second put dereferences NULL ndlp->vport in lpfc_debugfs_disc_trc()
+or corrupts a reused node, and lpfc_issue_els_rdf() has the same
+fallthrough on a failed lpfc_nlp_get(ndlp).  Skipping out_node_created
+when lpfc_nlp_get() returns NULL avoids touching the freed node.
+
+> diff --git a/drivers/scsi/lpfc/lpfc_hbadisc.c b/drivers/scsi/lpfc/lpfc_hb=
+adisc.c
+> index b447b9acfe7bf..96734c0e4e7cc 100644
+> --- a/drivers/scsi/lpfc/lpfc_hbadisc.c
+> +++ b/drivers/scsi/lpfc/lpfc_hbadisc.c
+> @@ -4460,6 +4460,19 @@ lpfc_mbx_cmpl_fc_reg_login(struct lpfc_hba *phba, =
+LPFC_MBOXQ_t *pmb)
+>  		lpfc_printf_vlog(vport, KERN_ERR, LOG_TRACE_EVENT,
+>  				 "0933 %s: Register FC login error: 0x%x\n",
+>  				 __func__, mb->mbxStatus);
+> +
+> +		clear_bit(NLP_REG_LOGIN_SEND, &ndlp->nlp_flag);
+> +
+> +		/* If node is not registered with either a transport or
+> +		 * fw call drop node to move the node state to UNUSED,
+> +		 * remove the initial reference and trigger node release
+> +		 * when other references are removed. If registered,
+> +		 * don't change node state.
+> +		 */
+> +		if (!test_bit(NLP_RPI_REGISTERED, &ndlp->nlp_flag) &&
+> +		    !(ndlp->fc4_xpt_flags & (SCSI_XPT_REGD | NVME_XPT_REGD)))
+> +			lpfc_drop_node(vport, ndlp);
+> +
+>  		goto out;
+>  	}
+
+[Severity: High]
+Can this check race with lpfc_dev_loss_tmo_callbk() and free ndlp while
+dev_loss_tmo is still accessing it?
+
+lpfc_unregister_remote_port() calls fc_remote_port_delete() and drops the
+transport kref immediately while leaving SCSI_XPT_REGD set.  When
+dev_loss_tmo fires, lpfc_dev_loss_tmo_callbk() runs without a kref and
+clears SCSI_XPT_REGD under ndlp->lock before calling lpfc_nlp_get(ndlp).
+
+Because lpfc_mbx_cmpl_fc_reg_login() reads fc4_xpt_flags without
+ndlp->lock and does not check NLP_IN_DEV_LOSS, a failing REG_LOGIN can
+free ndlp in that window:
+
+CPU0                              CPU1
+                                  lpfc_dev_loss_tmo_callbk()
+                                    set_bit(NLP_IN_DEV_LOSS, ...)
+                                    spin_lock_irqsave(&ndlp->lock, ...)
+                                    ndlp->fc4_xpt_flags &=3D ~SCSI_XPT_REGD
+                                    spin_unlock_irqrestore(&ndlp->lock)
+lpfc_mbx_cmpl_fc_reg_login()
+  lpfc_drop_node(vport, ndlp)
+  lpfc_nlp_put(ndlp)  /* frees ndlp */
+                                    lpfc_nlp_get(ndlp)  <-- use-after-free
+
+lpfc_nlp_get(ndlp) then acquires ndlp->lock on freed or reused mempool
+memory.  Taking ndlp->lock while testing fc4_xpt_flags and
+!test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag), as lpfc_cmpl_els_fdisc()
+does, would close this race.
+
+[Severity: Medium]
+Does this error path leave NLP_IN_RECOV_POST_DEV_LOSS set in
+ndlp->save_flags after lpfc_drop_node() drops the initial reference?
+
+If dev_loss_tmo fires while a first REG_LOGIN mailbox is in flight,
+lpfc_dev_loss_tmo_handler() sets NLP_IN_RECOV_POST_DEV_LOSS and keeps the
+initial reference.  If a second REG_LOGIN is queued via an SCR retry and
+the first fails, lpfc_drop_node() sets NLP_DROPPED and drops that ref.
+
+When the second REG_LOGIN succeeds, lpfc_check_nlp_post_devloss() sees the
+stale NLP_IN_RECOV_POST_DEV_LOSS bit and clears NLP_DROPPED without taking
+a kref.  lpfc_nlp_set_state() to NLP_STE_UNMAPPED_NODE then sees
+NLP_DROPPED clear and skips restoring the initial reference.
+
+Without that initial reference, the next lpfc_unregister_remote_port()
+drops kref to 0 and frees ndlp while rport->dd_data->pnode still points to
+it with dev_loss_tmo armed.  Clearing NLP_IN_RECOV_POST_DEV_LOSS on this
+error path prevents the missing refcount restoration.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233022.8917=
-8-1-nkirkland2304@gmail.com?part=3D13
+8-1-nkirkland2304@gmail.com?part=3D2
