@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203629;
-	b=hqnCiYRftI5NQIw/PGIizYyWh4WyrMEbGjEQ2rE9m14BOjdyuWTZKBRqXTM3NJAi5BZx
-	 J9FqSF+KLjM5iYjf3h+fO67siBVGOVfNBwzPchxISIs8cIg/XzPRuj7ZktnPbJNhxzRDW
-	 gH9H61y31mc9f2q+a9qzr4DuvkjZifVl01ozdQUFePKzYyLfTt9s/QQ1k1aKdt3+ygN9e
-	 LMt/Wa2mzwiyzxz6H95VtUcwpLvj9XHN01Xj7PcusRLTABt01glZvQG6y1qeWKNG58aqX
-	 m2cT5v3F63QQmGaf1hjxMyAYfrJ58xslGysCLb5NSPcJiG/9bL6oddtvSB1FLeHk60Q==
+	t=1797203651;
+	b=DW/CiRDIVfWZrTTFTNWbMktuTnrk+M3QuqcBXwKwVp/gyYgVSsGrQK1RifTxltSxOxve
+	 Eq8KAej4d22ilYTH23cqBYY4VZKm1DzeCzHByCKI8wxun4gpAAFGGUpkrlJ0NilE5g8zy
+	 ItlSk5ivQllBhXln20htjryxRIXk8tTtnLbRRYH/aJWQ/vvohOQaMgUJPyr2fCC783Yti
+	 IwYMO4It7HJAE1ANrbLwXR/jfOb/FG1+jX64Xm9/3BpHRq0/K/0rkfNiVjesaxYm4U6do
+	 k8S9AR2KGMPCo/yFV/E2uIF+QhXBLWhywx3RSBVDyRL4tndELkkEBgSYNhsIaO0cePw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203651;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=A2oaEDSG6Wp0L5NyUgzonHLssABBzw5WsQ1dgiv2oOE=;
-	b=d5SZLbgqsUDUjOBKazx7e7l3xE7ZYTdl7/CbCaF/6JipBjxz6V+2u5u4a31F6Xz0hJe9
-	 bqgiaqNK1j24+Lj0NW4BcBBxxMCx244X8HoYNI4WvbhKzgeBJ311UFcLU0GPbdMHaoNi3
-	 G7B1lF96L2xLSuTDXoUFtcsPkV3yxPmJlSJIcRuIQAVguOqPYkh5X52q+l8H6xqC+7JvU
-	 EANHUcXTqwEBFLvyED2aNgdhrQbXKJNEyMCStKza6e78/JfrFzjtPOrVjTQ6n+QIj/oRy
-	 7fMbYTKnMqZLUj1Fd98FjWv9oQ9DpGN4T4nI2J+Hs39bVbZxxjo7rWJiyC4jUsdM5cA==
+	bh=wKsNsnoWuwxhBC79mYl29jclHbfEgPXNUK8cJ504fTI=;
+	b=XWSXLyZYD1b08eDmt0gDTA/i5Q8yhDw7S8ost0q68zo3nzmQjfp60d24h5rkFsXYL/9a
+	 5twJAT1FwLNu6cJO4RZ1jK4GQ4xC0sgsK6M6CC/axZ/o6Ki80NwoTMgFL+3EclquCabVF
+	 RWLeQHLJMa7jBSw9+7zP200PSouDFRqXhy5Fh7VmlVk4XbjcpdGqfwdz3OjkIwhs8emom
+	 mUryaq/8k0c321UDrWgBJaJfv4ZbZFKdjFPL9adgipb9NWBag6reaRwe2BYSjb6Lqffya
+	 p9lRpwKIFGRornRIWJY/N9JznUqLkhKYGfrND4+v5qSQl6NqWART/nQdk11dghqxyTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvHWyTek;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxtty1+j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFB3606A31D
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1211D606A327
+	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvHWyTek
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7691F01562;
-	Sun, 13 Dec 2026 23:13:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxtty1+j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F2A71F01562;
+	Sun, 13 Dec 2026 23:14:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797203629;
-	bh=A2oaEDSG6Wp0L5NyUgzonHLssABBzw5WsQ1dgiv2oOE=;
+	s=k20260515; t=1797203650;
+	bh=wKsNsnoWuwxhBC79mYl29jclHbfEgPXNUK8cJ504fTI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=NvHWyTekE9yw2wkA9iGnlYkBLEWxjDv2rIJUb/zDO/Fouy4od55WLZgAF5Lg8yOEA
-	 9mo4BCBzxnkNRn4wFNanmj48wXXSbbKxT8WNx9Nr2Qm49VgYLZoGX1qV+Fa4Fa1Gh4
-	 BHecfhMfb2IT8ogpVZjo7upiAgBBX0wbLmE7WGu/sJxp0wyWbNzJF36XCIMQxFuUG3
-	 blGE+rPVuIAZIzITdXiHhZBWC+U1dGZiMjFWmWY2hzdat6JsoXqZXLNZ79LIfIqs1L
-	 Z44qKxJxEVb+XWaYQlhyQyXlBYf7dyJP6N0gB7qPJDo0iC0okgXD+CNiKPOcBcG7/t
-	 cZ706YUIyfUtQ==
-Message-ID: <sashiko-outbox-267417@kernel.org>
+	b=Pxtty1+j4RiuzhRipO6xCABRFWL0KE+kGJcmPibS03GQ3/H1j50MDDMfsMXOCskUD
+	 XyYxazyQ+EeGR0MhKtkGCeNqBi4s3yetWKaFBchQVKzhLiMictMxCn5ycdb0eKEn7M
+	 TOK+VM00haD1Z5suH5PNRoUZE7na9oTiW5MYgFaVCeu9UbC/y/WeqcdGV1OKs6IycS
+	 /WmtUN4Dh+9T9ox8USmV2HnqgI2o4hsKQ9ftWwTVhLDaa20z4Ap9+BYGforMKpCkU1
+	 8S1cvC2IerrjICruXj4v+ypB2OCJR0bbIE+e1/aSg4VF4HsDuIZc3qu3a2qc7HE1IJ
+	 RYtArP/7sKXWA==
+Message-ID: <sashiko-outbox-267418@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/16] lpfc: Remove RPL ELS handling
+Subject: Re: [PATCH 03/16] lpfc: Fix potential stack overflow in
+ lpfc_decode_firmware_rev
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nigel Kirkland" <nkirkland2304@gmail.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261213233022.89178-5-nkirkland2304@gmail.com>
+In-Reply-To: <20261213233022.89178-4-nkirkland2304@gmail.com>
 References: <20261213233022.89178-1-nkirkland2304@gmail.com>
- <20261213233022.89178-5-nkirkland2304@gmail.com>
+ <20261213233022.89178-4-nkirkland2304@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -59,73 +60,103 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:13:48 +0000
+Date: Sun, 13 Dec 2026 23:14:10 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] scsi: lpfc: missing Fixes trailer for RPL ELS buffer overrun fix
-- [Low] scsi: lpfc: dead RPL definitions and elsRcvRPL counter left in
-  headers
+- [High] lpfc: stack over-read of unterminated str[4] in
+  lpfc_decode_firmware_rev()
+- [Low] lpfc: missing Fixes trailer for lpfc_decode_firmware_rev() bug
+  fix
 --
 
-commit 9197aa851eb39fb0f60ecc1bea8cd7f581963539
+commit becc47e34b7fe8b1b71ad9e031f00043224ba627
 Author: Nigel Kirkland <nkirkland2304@gmail.com>
 
-> lpfc: Remove RPL ELS handling
+> lpfc: Fix potential stack overflow in lpfc_decode_firmware_rev
 >
->         A potential malicious sender of an RPL frame that sets the
->         maximum size field such that a later memcpy using that same
->         maximum size field may cause a buffer overrun in
->         lpfc_els_rsp_rpl_acc.
+>         lpfc_decode_firmware_rev() can cause a stack buffer overflow when
+>         called from other paths with flag =3D 1.
 >
->         Remove support for the obsolete Read Port List (RPL) ELS.
->         Respond with LS_RJT if RPL RPL is received.
+>         Change the copy loop bound from "i < 3" to "i < 4" so all 4 words
+>         (16 bytes) of the firmware name are copied. Additionally,
+>         zero-initialize str so a missing terminator in the source data
+>         cannot cause an over-read regardless of the loop bound.
 >
->         Update Log message 0115 with "unsupported" in place of
->         "unknown", and change printk severity level to KERN_NOTICE
->         instead of KERN_ERR.
+>         Replace two sprintf() calls with
+>         snprintf(fwrevision, FW_REV_STR_SIZE, ...) so a runaway/untermina=
+ted
+>         source string cannot overflow the destination buffer.
+>
+>         Update SLI4 path to ensure a correctly terminated string.
 >
 > Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
 
 [Severity: Low]
-This fixes a buffer overrun in lpfc_els_rsp_rpl_acc().  Should this
-include:
+This is a bug fix for lpfc_decode_firmware_rev().  Should it include:
 
-  Fixes: 7bb3b137abf2 ("[SCSI] lpfc 8.1.2: Handling of ELS commands RRQ, RP=
-S, RPL and LIRR correctly")
+  Fixes: dea3101e0a5c ("lpfc: add Emulex FC driver version 8.0.28")
+  Fixes: f1126688805d ("[SCSI] lpfc 8.3.3 : Fix various SLI-3 vs SLI-4 diff=
+erences")
 
-> diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-> index a47e4c2eb7950..8e50d81d5580a 100644
-> --- a/drivers/scsi/lpfc/lpfc_els.c
-> +++ b/drivers/scsi/lpfc/lpfc_els.c
+> diff --git a/drivers/scsi/lpfc/lpfc_ct.c b/drivers/scsi/lpfc/lpfc_ct.c
+> index f709e50875770..e08645eba157f 100644
+> --- a/drivers/scsi/lpfc/lpfc_ct.c
+> +++ b/drivers/scsi/lpfc/lpfc_ct.c
+> @@ -3479,12 +3479,15 @@ lpfc_decode_firmware_rev(struct lpfc_hba *phba, c=
+har *fwrevision, int flag)
+>  	lpfc_vpd_t *vp =3D &phba->vpd;
+>  	uint32_t b1, b2, b3, b4, i, rev;
+>  	char c;
+> -	uint32_t *ptr, str[4];
+> +	uint32_t *ptr, str[4] =3D {0};
+>  	uint8_t *fwname;
 
 [ ... ]
 
-> @@ -10773,17 +10623,6 @@ lpfc_els_unsol_buffer(struct lpfc_hba *phba, str=
-uct lpfc_sli_ring *pring,
->  			lpfc_disc_state_machine(vport, ndlp, NULL,
->  					NLP_EVT_DEVICE_RM);
->  		break;
-> -	case ELS_CMD_RPL:
-> -		lpfc_debugfs_disc_trc(vport, LPFC_DISC_TRC_ELS_UNSOL,
-> -			"RCV RPL:         did:x%x/ste:x%x flg:x%lx",
-> -			did, vport->port_state, ndlp->nlp_flag);
-> -
-> -		phba->fc_stat.elsRcvRPL++;
-> -		lpfc_els_rcv_rpl(vport, elsiocb, ndlp);
-> -		if (newnode)
-> -			lpfc_disc_state_machine(vport, ndlp, NULL,
-> -					NLP_EVT_DEVICE_RM);
-> -		break;
->  	case ELS_CMD_RNID:
+> @@ -3525,21 +3528,22 @@ lpfc_decode_firmware_rev(struct lpfc_hba *phba, c=
+har *fwrevision, int flag)
+> =20
+>  		ptr =3D (uint32_t*)fwname;
+> =20
+> -		for (i =3D 0; i < 3; i++)
+> +		for (i =3D 0; i < 4; i++)
+>  			str[i] =3D be32_to_cpu(*ptr++);
+> =20
+>  		if (c =3D=3D 0) {
+>  			if (flag)
+> -				sprintf(fwrevision, "%d.%d%d (%s)",
+> -					b1, b2, b3, (char *)str);
+> +				snprintf(fwrevision, FW_REV_STR_SIZE,
+> +					 "%d.%d%d (%s)",
+> +					 b1, b2, b3, (char *)str);
+>  			else
+>  				sprintf(fwrevision, "%d.%d%d", b1,
+>  					b2, b3);
+>  		} else {
+>  			if (flag)
+> -				sprintf(fwrevision, "%d.%d%d%c%d (%s)",
+> -					b1, b2, b3, c,
+> -					b4, (char *)str);
+> +				snprintf(fwrevision, FW_REV_STR_SIZE,
+> +					 "%d.%d%d%c%d (%s)",
+> +					 b1, b2, b3, c, b4, (char *)str);
 
-[Severity: Low]
-Should the now-unused RPL definitions also be removed?  With
-lpfc_els_rsp_rpl_acc(), lpfc_els_rcv_rpl(), and this case gone,
-elsRcvRPL in struct lpfc_stats (drivers/scsi/lpfc/lpfc.h) and
-ELS_CMD_RPL, RPL, PORT_NUM_BLK, and RPL_RSP in
-drivers/scsi/lpfc/lpfc_hw.h have no remaining users.
+[Severity: High]
+Can snprintf() still read past the end of str[] on the stack?
+
+str is 16 bytes (four uint32_t elements), so copying four words with i < 4
+overwrites all 16 bytes and defeats the zero-initialization whenever
+sli1FwName or sli2FwName has 16 non-zero, non-space bytes.
+
+Because %s has no precision limit, snprintf() scans past str[] until it
+hits a null byte, causing a stack out-of-bounds read and copying adjacent
+kernel stack bytes into fwrevision, which is exposed to unprivileged users
+via the fwrev sysfs attribute.
+
+Enlarging str to uint32_t str[5] =3D {0} or using %.16s would bound the
+read.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233022.8917=
-8-1-nkirkland2304@gmail.com?part=3D4
+8-1-nkirkland2304@gmail.com?part=3D3
