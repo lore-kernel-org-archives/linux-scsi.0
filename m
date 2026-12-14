@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231716;
-	b=KCbgyfIzcoupSwll1+gcBUieR5UnX7lG7iA3ifqfuCjQgl4DZ/GXYqDtqw4P032JJpSW
-	 hSAjo/tyiyW3CUOQ44SnGUU66Q/TyaP52wtxn2/Wvrh2KUMp0WEVDm/HYDWmF7671pzu8
-	 HeanUhRjvjxru84aL/+MZnteo37K025cOFzOHWtljgcvXr2gDOxYAU4sOGx/srPfZ49hK
-	 2ohy8eIfXhx30g6rywnuutfg6pdttUjEKQ1HZHEMjiT1tlARif9gRLnmW9smZbBukGcGE
-	 PzGC+AtycFw0TlEZDAtU4wNGl2+IqCA2t+91LveVlK/G+HuqvGsz2L2qvN1Tz8iRc8A==
+	t=1797232128;
+	b=AtaizzYZ2yuS48MbC92yhLYJwebNRflZCS/ovAWh0C1v6xYAZjVAXNPfF5hepPjCrOYQ
+	 eJoEDgJj6wxbsOI5dWsG++Av7uycpS+7ZqHF0AwhMop/BVAyEjdcEQYwnLdY/5gx8fBTT
+	 SCGhUpb9yDaSD6F1Wnr07eieGoa3kPeGRBn0bk/B2K5bFwkq66WaJ53FR02FYBYJPPR9a
+	 kOrbx3AD3mMctcOCXW+pR7C0Dn0eIqWBAyZLuqQwABweHB/rWc7XAxJE6BMqkfzh8Vzjl
+	 XHaJ1h1VRz7HKw6a3fK+UuDKnP5CgVfruBODOurpWE0a/3h93SLKahUlzcWXbchoH6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231716;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=WWUXplV4ij71PlVA77B8UwVCqsPC0oANiuZyCRNSsl0=;
-	b=YOHEb9ErkCY6TEFiyuGAD7puTguUSb3yx+d9pCVfz4xBjZPB2G+83iKCCGXPfx327CIv
-	 0Q6FWtcFDp6ZH+KD6hlmNMHwUvBOd0VXQz438+18+ca3eFHo6Ql4HMaJoOfD7GnR9qxef
-	 TtYNpxYLeZL/PBw42a3JHEB6TKrdoA7pXI94Pr72tr2iW+lVoT2qFyzV8rS20S+TprSx/
-	 +Ifk83Ip72QTUy583uK8gIMTVx2Mc7yhFhgsVusDZOKiGJvfgAADyCSuCYrIv3tPR5wEU
-	 xdK+2VLDaoGmRkMR33nSD3rFqd7xELBhgPRRJiGLDBFBIMcFqH0Nl8EjIbXFMTlgwVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232128;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d0muXEicF9/SDnO2gZlKtUnLbmkysL0remmq4f7F/fM=;
+	b=beX1DlE8TkaaefqlXoiIE/+3OhIQwQ4kt9yABylk6s3eAemNL0Tk/kc7RIM57YXJhkNC
+	 4EAsh3oFxzsqEaoFD8K42AMNTYJDodwYUIuH2imALSr12V3hcMe2En4E/AcZy1chsppDz
+	 kTUltk/vddDCvhM5KbsD+Yy7O4Q6J3vsp8PMXoBmC6kxHCzqIDRlxL1Dl6tX8JZbXrjq9
+	 tTCmgo+S2ydcV77UYI74L82/E/p+/G6d3t91IMzhlBRHMm5BCWXIjslcfzrFMI4ISKuoA
+	 +nu0mVhv9xzCAewakwCfmajquDi7upcJ1SYpcYm/u2+vLOdzsV3LFANcLdDkuSo8d+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52BC1606A330;
-	Mon, 14 Dec 2026 07:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52BC1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=InNx8BGn;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC71F606A327
+	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 07:08:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC71F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=InNx8BGn
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so1650480f8f.3
+        for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:08:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=WWUXplV4ij
-	71PlVA77B8UwVCqsPC0oANiuZyCRNSsl0=; b=JQKhhD2pSBHynhrNSCZjPjxRYQ
-	927q1fuXo4udD5ALNAqe75xs3Qc+6i1/bCuGWkQUC//eUIEyBpqWE+9wZ0GvtcMB
-	b4ag1lrBq4/YihFbM2mlb6hRS3lPvWDtlYPTF5yF36hsdt0NbrHEbfhdd5zLAQ4/
-	95jpLTg5XSUF1937U=
-Received: from q.localdomain (unknown [113.200.174.117])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmCZBDlB9rrUA+AA--.47837S3;
-	Mon, 14 Dec 2026 15:01:44 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] scsi: mvsas: Only unmap memory resources for the extra BAR
-Date: Mon, 14 Dec 2026 15:01:19 +0800
-Message-Id: <20261214070122.51492-2-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1797232126; x=1797836926; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d0muXEicF9/SDnO2gZlKtUnLbmkysL0remmq4f7F/fM=;
+        b=InNx8BGnmpZ3KFIGXhm7DVceCGuABXgVXRApZ13S54fKl55l+MhZTmSfSaWkYUIyCo
+         zdAf+6L1NKSm8s9kkL81JgJY+qRot7S1g53B6i5aKwFnxeSxz+bWT149RrETSV/DP+KB
+         PGkePdgK2yPQggAiMEFQkTA7LHd/SMDQA6ifrpmmThSuumTbY3QQwm5nR09cXZUDeLl5
+         +zDBFqyZg19OmSU2Q0lj/Ykv1gcjOeW+4J5pzpcabcqjpQ0SLMLeYlplBIMtOpwWuCWb
+         lulkbyqFE0tQWqsOCfiqZjA+ryDkgndKeMu2dd9LKm5DcaZV9XnfLD3xMnYDL+/fimYP
+         /rfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797232126; x=1797836926;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d0muXEicF9/SDnO2gZlKtUnLbmkysL0remmq4f7F/fM=;
+        b=VdWG2hrr+vNYnFcVaKsONXVrbdHtuvV8dm/n5X83bXYFQq8n79z0TrKajwIc8Q6C2c
+         QqrwP+BOGbTDv/CUvDvY7hFy/f/ClmEH3Z3vAbvyktNN5IQUXEtnmC0vLvsKezj51wat
+         3N3gbxPA96Lvk3i+BYgcKTmJvJRgCM+dN6N8x/A73jY0LZD2CBV5N7tbXIzz5I9X/vrg
+         PS7O8MagsxV7L0rAh2sqLrG1jnhQohlkSXWAp2WVE+EoKgMny1nIlaPRoB1x+QO3DuEa
+         wYmhigwxbMLYmwKLfZSB/0sU45fLH5Dx6sEVoiOMjXktMgF7QXfdCi7R0UowtfrZGfC7
+         g7hw==
+X-Forwarded-Encrypted: i=1; AL+hErEnr+38Nyp7dzAK45Ba9EKfRHzHx6Y0hG5BmG9ILbXgTYnCiyPyzFQao77K4CPt2QBPqByboIhLV5/t@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvba9K1FcXvz0Wkz6Ljd5aszLcDtuaCUUONjZk9/qif1d457BI
+	3fE894omGg8QdE7LgeYXI8Ru/gQeqC0mhJ8RRwDLvfLbzwqMtsj3TLVZ
+X-Gm-Gg: AZFdTZe7ZgsZaGvZWU+mc9n2CiN2EOU4Vl+7fAuxYO027X3XjMAeEzERYatbyzIPsSm
+	rrLRRWuriaks934rfgK2CZ8OoOvfJMnFUvR8fLFUyfo+KMYxINCgVjAMWLQ2yd0PXqyOZrVuL/e
+	0bHJdBWM2Te8IpFUe92OwyqYAPm6xbR0VZ5dtPF0hC0zqwGrc37uBesEu1jnoLCgVxC3I/3dtsC
+	jxKHnxePeq4nf5WemunujHd8m+GlwUpbpp29wWzoxrvs6aCObMtszLCywUUl2xCLPqo0YzN/xf8
+	xkYZvY323Fj7ov+VcT+kgJRf0dA2xUQmm09WFfR65UyXHIE5RO4y7r4ltMTOe6f/5NUch3DmKr0
+	tRyDlRkkWnAq8fzqCtLgMQBNp3csg1Co4xFhJaJCyIVK6uURgAm/BHalY2IC5ah6PhZf0C12gIz
+	3g/xQ9vVn1abDxjWrqovJ1iGBx5AxZ2weiX8YulkiKqvO1o56YqSuXwlvK0k45I0mDwJOcvHV6e
+	rNVxOVk7hlk9wp0fsLTYi7ej4e92pbYsiMIlck5EO0rn5NAKk23nujGnAihQiaj4WuD0K1ax4N9
+	MDI6txcwPaW+7V/BdoPSQRydtS8CFFQwHrQm02omBGxo6SBwvU9fJZxn578fkq3q6kgyTM5Q
+X-Received: by 2002:a5d:5885:0:b0:48e:3767:d885 with SMTP id ffacd0b85a97d-4e4e884b32amr8852611f8f.53.1797232126088;
+        Sun, 13 Dec 2026 23:08:46 -0800 (PST)
+Received: from zzz-VirtualBox.. ([94.243.13.237])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73adc9sm8035385f8f.58.2026.12.13.23.08.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:08:45 -0800 (PST)
+From: zzz4android@gmail.com
+To: Sathya Prakash <sathya.prakash@broadcom.com>
+Cc: Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	James Bottomley <James.Bottomley@SteelEye.com>,
+	Eric Moore <eric.moore@lsi.com>,
+	MPT-FusionLinux.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
+	Peter Zmanovsky <zzz4android@gmail.com>,
+	stable@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: [PATCH] scsi: message: fusion: Fix out-of-bounds access in mpt_sas_log_info()
+Date: Mon, 14 Dec 2026 12:08:43 +0500
+Message-ID: <20261214070843.4643-1-zzz4android@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,72 +103,65 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkDmCZBDlB9rrUA+AA--.47837S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7CF1fZw15uFWkXr1ktryftFb_yoW8uryxpF
-	WfWa4UCrZrtFyqgw4DGa4jgF15Ka4vkrZ0kFWfu3sxZFnrZFy2yr1xKFWDAas0yw1ktr15
-	tFn8tFyUuFWUta7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmC14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
-	x26xkF7I0E14v26r1I6r4UM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
-	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
-	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
-	C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2Iq
-	xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
-	106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
-	xVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
-	xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
-	Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUIJPiUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAADsr
 
-mvs_ioremap() maps a memory resource for regs_ex, but stores the raw port
-address when the extra BAR is an I/O resource. The 64xx removal path
-unconditionally passes that address to iounmap(), which warns about the
-invalid mapping. The main-BAR validation failure path has the same issue.
+From: Peter Zmanovsky <zzz4android@gmail.com>
 
-Only unmap regs_ex when the extra BAR is a memory resource. Keep the
-existing port access convention and the 94xx offset aliases unchanged.
+mpt_sas_log_info() uses the 4-bit originator field of the IOCLogInfo
+word as an index into originator_str[].  The array holds three entries,
+matching the defined originator values 0 (IOP), 1 (PL) and 2 (IR), but
+the field itself spans 0-15, so values 3-15 index past the end of the
+array.
 
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+The guard that is meant to reject unknown originators is inverted:
+
+	if ((sas_loginfo.dw.bus_type != 3 /*SAS*/) &&
+	    (sas_loginfo.dw.originator < ARRAY_SIZE(originator_str)))
+		return;
+
+It returns only when both conditions hold, which is precisely the case
+in which the index is already known to be in range.  Every unsafe
+combination instead falls through to:
+
+	originator_desc = originator_str[sas_loginfo.dw.originator];
+
+On the realistic path the first operand is false anyway, because the
+only caller invokes this function when ioc->bus_type is SAS, so the
+guard never fires at all.  The default: arm of the following switch
+does return on an unknown originator, but it runs only after the
+out-of-bounds element has been read.
+
+That read is not a harmless stray string pointer: an out-of-bounds
+char * is loaded from .data.rel.ro and then handed to printk() with
+%s, so a reply frame carrying an undefined originator can fault the
+kernel or expose adjacent kernel memory through the log.
+
+Fix the condition to OR the two failure cases and to use >=, so the
+function returns for a non-SAS bus type or for any originator outside
+the array.
+
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
+
+Fixes: 466544d8898f ("[SCSI] fusion SAS support (mptsas driver) updates")
+Signed-off-by: Peter Zmanovsky <zzz4android@gmail.com>
 ---
- drivers/scsi/mvsas/mv_64xx.c | 3 ++-
- drivers/scsi/mvsas/mv_init.c | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ drivers/message/fusion/mptbase.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/scsi/mvsas/mv_64xx.c b/drivers/scsi/mvsas/mv_64xx.c
-index 1f2b61de8c6326624fda0e4bdded4f77f5c4ae0b..b382568c43822ad8576589dbefda5921ab465b4f 100644
---- a/drivers/scsi/mvsas/mv_64xx.c
-+++ b/drivers/scsi/mvsas/mv_64xx.c
-@@ -414,7 +414,8 @@ static int mvs_64xx_ioremap(struct mvs_info *mvi)
- static void mvs_64xx_iounmap(struct mvs_info *mvi)
- {
- 	mvs_iounmap(mvi->regs);
--	mvs_iounmap(mvi->regs_ex);
-+	if (pci_resource_flags(mvi->pdev, 2) & IORESOURCE_MEM)
-+		mvs_iounmap(mvi->regs_ex);
- }
+diff --git a/drivers/message/fusion/mptbase.c b/drivers/message/fusion/mptbase.c
+index 9b3ba2df71c7..2977b19daff9 100644
+--- a/drivers/message/fusion/mptbase.c
++++ b/drivers/message/fusion/mptbase.c
+@@ -8076,8 +8076,8 @@ mpt_sas_log_info(MPT_ADAPTER *ioc, u32 log_info, u8 cb_idx)
+ 	char *sub_code_desc = NULL;
  
- static void mvs_64xx_interrupt_enable(struct mvs_info *mvi)
-diff --git a/drivers/scsi/mvsas/mv_init.c b/drivers/scsi/mvsas/mv_init.c
-index 5abc17a2e26109d2f0a5be17fe28259198ffc2f0..e015e8aa4a5bff07fcd4ca1eafe1a9b25d0621f4 100644
---- a/drivers/scsi/mvsas/mv_init.c
-+++ b/drivers/scsi/mvsas/mv_init.c
-@@ -299,7 +299,8 @@ int mvs_ioremap(struct mvs_info *mvi, int bar, int bar_ex)
- 	res_start = pci_resource_start(pdev, bar);
- 	res_len = pci_resource_len(pdev, bar);
- 	if (!res_start || !res_len) {
--		iounmap(mvi->regs_ex);
-+		if (res_flag_ex & IORESOURCE_MEM)
-+			iounmap(mvi->regs_ex);
- 		mvi->regs_ex = NULL;
- 		goto err_out;
- 	}
+ 	sas_loginfo.loginfo = log_info;
+-	if ((sas_loginfo.dw.bus_type != 3 /*SAS*/) &&
+-	    (sas_loginfo.dw.originator < ARRAY_SIZE(originator_str)))
++	if ((sas_loginfo.dw.bus_type != 3 /*SAS*/) ||
++	    (sas_loginfo.dw.originator >= ARRAY_SIZE(originator_str)))
+ 		return;
+ 
+ 	originator_desc = originator_str[sas_loginfo.dw.originator];
 -- 
-2.34.1
+2.43.0
 
