@@ -1,51 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236974;
-	b=g0vk7R3SPW9liJX+mL/HeCGAduHHftWxK3EGsyyzAUfLuMmrpu6oJ/03EAK6V2ljBun7
-	 ZyOcSkpKInGKZrLiHCVdpbzq9z8ckx+5mjlLwo+HiLRJbX020Eikc6MqttgOHBicjnYr9
-	 +TmG2buaTDhLaSQQBrhLQl73CVbH3l/5XHoa6PaQ/Y/59XgDmOGpc/9w1r7XnrzQHD/z6
-	 hx9YNGqQrecNO5aclkvqI5GUSP6KCu+jAaGkp9PAgkNwrEa7VfcTan5M6Pubhm7OLeZOY
-	 KjneEeS9uXCqhxH09Oji6ZgyHsI1ukDN89Ssk6wJ4SQArJMam1IsPEgLbSydPRVNyAg==
+	t=1797236990;
+	b=XRHqLdmBS0lYlDA0tJ4YKEIhysmTtlCjW+vyt8T4vAwK0YDZpckGbkpRxGeRyHqhcZRd
+	 OeNxgmP3Ap2CDq9izVd8HMmoSIuYsMZg957JPKzCMYZKY2H4e3/adrUs0YUvWOrXzCTjE
+	 tQNVRxjFYPoSbTbuKbgsBxgcU4YKF9Fae2rAF2FRePGMYYgQrOGHsnBxBKx0d1krvAwUd
+	 vRWgWvveFSoCDdaE/4pEera/kQJ/VMOfIJ8WC6jbzsgNM96xUKvxvNjjUtD+97ve9ES6G
+	 DBEIGmqro1tzZuQy1IsjtjYHGo46810/GYdUr6to9D14c12w/qVSkT+OQp/MTRKPq8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236990;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=1Z6SNjbk44zRwhme3nKAQmQl/Ys35gQTZNhtf548CQg=;
-	b=rvqpRvZglzWzhTkqAeXAF4o4NmHMCNjNjgq4R5bzUPjsPKi3znfHz4/kGGLJDtBoJjWt
-	 hKeZWAgiQcD8Y9FCxY4arFlhWSCglTTFkm+0y5nCNZIgdlq4tKsBJ+PFtkpjidxdaYz/N
-	 I8WF+FRb6sOtSzviuDdLbtIfOmqePoD2PLzLSMDr/mGZXM5LH7jHhGaioHnHk3TVNsQR5
-	 NaXdNEsupNbtdT4OwKbUbLQ2H+05qTd3rrWbKy04/E+lFYbojHqRGHlVAu5uDRl2YA9WJ
-	 unRzwZpLbROAJ5FOih483eQqZohYG50LiNu7FTKUYoD1BqdEPEk54CjQOH9sLaL8l0A==
+	bh=PsBW5XUaYv/mCixI0zBjwYJEQdiKtPwrpXi7oQmFYlY=;
+	b=2sHZmipEaMZSVMjANapGBnyJRwimmN6eSKY406YViM+y9CmgO7lXujZyWigGyZH2it5b
+	 3Ny0oGvi8NW2ffYhjS0VoIQvcqpPqtgVwl1E037M6EyNmE7zyBoJYwEbdLa6nYTX0jfWP
+	 yHChGGHARuB1YuNgiRUqpVOCVnKiaqg2CbTx/bpwkxCFGQkve5tA6JbjiAXchY6plXp9W
+	 iIrjO+x8X2rMX3pCU/ySIvEe5fR8YwIe14dQj/scvfS87+9S/ml7tDDvYBbBd1rDyF3io
+	 CyRWAuLqkUfFEyboZEXyIaHw9Ygc9uo7KPdBoKzVTjoH7qzh8ZUhgSAU112frCNfBZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S+UzJoOb;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h9tZlUDx;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B18606A6B9;
-	Mon, 14 Dec 2026 08:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B18606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4540360A2621;
+	Mon, 14 Dec 2026 08:29:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4540360A2621
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S+UzJoOb
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h9tZlUDx
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d387f70;
-	Mon, 14 Dec 2026 16:29:29 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d38b425;
+	Mon, 14 Dec 2026 16:29:46 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jack Wang <jinpu.wang@cloud.ionos.com>,
+To: Tyrel Datwyler <tyreld@linux.ibm.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
 	linux-scsi@vger.kernel.org
 Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] scsi: pm8001: register IRQs after the CCB table is allocated
-Date: Mon, 14 Dec 2026 16:29:29 +0800
-Message-ID: <20261214082929.2497433-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] scsi: ibmvscsi: init event pool before registering the CRQ
+Date: Mon, 14 Dec 2026 16:29:45 +0800
+Message-ID: <20261214082945.2497672-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -57,147 +58,74 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273abd1c203a1kunmf17720621902a8
+X-HM-Tid: 0aa273ac110a03a1kunmbe0364b7190307
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQh1JVkxKHU9DTkIeGUhCHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUlIVk0aQk8fT0xITU4eTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=S+UzJoObHLEPbNaXwS8FINHKAJzUInwUNc8zmNZ1Vj6xDTGGxJsBVUc0adG+yTZTxiBrQIjQ6G/OjUMdwRIzpfpSt5XtCbqdUI5abtPubypJRjlevPTXkFBPvn07ARJp+JUj6Iwxk5krZvRPYxzvRyUWvVFLe+8NdeemBLJlT3E=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=1Z6SNjbk44zRwhme3nKAQmQl/Ys35gQTZNhtf548CQg=;
+	b=h9tZlUDxALUXWPF1J0FlhAZv/PDmqBI/ohsbo6em45vXyfHqnXJbq9X/xrte4jrLwgmpwdXWFb439DhgGqpgdTuKc7QCIDNpxN+OttFndFG5+ch6s05gTrTMDduU2yy+d1R0ZV7LJeJPNp3tbH8UTHXoltH69lNPV0l5iHaWNEs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=PsBW5XUaYv/mCixI0zBjwYJEQdiKtPwrpXi7oQmFYlY=;
 	h=date:mime-version:subject:message-id:from;
 
-pm8001_alloc() requests the interrupt handlers before the queue locks
-are initialized, and pm8001_pci_probe() does so long before
-chip_init() and pm8001_init_ccb_tag() allocate the CCB table.  An
-interrupt in that window, on the shared INTx line or from a stale
-MSI-X vector, runs process_oq() on an uninitialized oq_lock and can
-queue IO_FATAL_ERROR work that dereferences the still-NULL ccb_info.
+ibmvscsi_probe() registers the CRQ and enables its interrupt in
+ibmvscsi_init_crq_queue() before initialize_event_pool() allocates the
+event pool.  The VIOS partner may send VIOSRP_CRQ_INIT as soon as the
+interrupt is enabled; the tasklet then runs init_adapter() and
+send_mad_adapter_info(), which find the zeroed pool and hit
+BUG_ON(!evt_struct) or dereference pool->events before it is allocated.
+Allocate the event pool before the CRQ is registered, and release it on
+the later failure paths.
 
-Split the MSI-X vector setup, which pm8001_alloc() needs to size the
-queues, from handler registration, and request the handlers in
-pm8001_pci_probe() after pm8001_init_ccb_tag() succeeded.
-
-Fixes: 05c6c029a44d ("scsi: pm80xx: Increase number of supported queues")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+Cross-compile-tested for ppc64le on v7.3 (c03c1a14507d) with the
+default and W=1 configurations: no new warnings.  The patch applies
+cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: triggering
+needs a PowerVM/VIOS partner that sends VIOSRP_CRQ_INIT right after
+the CRQ is registered.
 
-Compile-tested (default and W=1) with the patch on v7.3
-(c03c1a14507d); the patched object builds without new warnings.  The
-patch applies to v7.4-rc6 (292ac9b693fa) and to the master snapshot
-b3b75d4f18c4.  Runtime testing was not possible: the shared test kernel
-has no libsas, and there is no PMC-Sierra adapter or MPI model.  The
-resume path still goes through the combined setup-and-register helper.
-checkpatch --strict is clean.
+ drivers/scsi/ibmvscsi/ibmvscsi.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
- drivers/scsi/pm8001/pm8001_init.c | 51 +++++++++++++++++++++++++++++++------
- 1 file changed, 43 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm8001_init.c
-index 5af81c73a8f8..3ba957af8ddd 100644
---- a/drivers/scsi/pm8001/pm8001_init.c
-+++ b/drivers/scsi/pm8001/pm8001_init.c
-@@ -301,6 +301,8 @@ static irqreturn_t pm8001_interrupt_handler_intx(int irq, void *dev_id)
- 	return pm8001_handle_irq(pm8001_ha, 0);
- }
+diff --git a/drivers/scsi/ibmvscsi/ibmvscsi.c b/drivers/scsi/ibmvscsi/ibmvscsi.c
+index 609bda730b3a..43d19be3d728 100644
+--- a/drivers/scsi/ibmvscsi/ibmvscsi.c
++++ b/drivers/scsi/ibmvscsi/ibmvscsi.c
+@@ -2265,15 +2265,18 @@ static int ibmvscsi_probe(struct vio_dev *vdev, const struct vio_device_id *id)
+ 		goto init_crq_failed;
+ 	}
  
-+static u32 pm8001_setup_irq(struct pm8001_hba_info *pm8001_ha);
-+static u32 pm8001_register_irq(struct pm8001_hba_info *pm8001_ha);
- static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha);
- static void pm8001_free_irq(struct pm8001_hba_info *pm8001_ha);
- 
-@@ -322,8 +324,8 @@ static int pm8001_alloc(struct pm8001_hba_info *pm8001_ha,
- 	pm8001_dbg(pm8001_ha, INIT, "pm8001_alloc: PHY:%x\n",
- 		   pm8001_ha->chip->n_phy);
- 
--	/* Request Interrupt */
--	rc = pm8001_request_irq(pm8001_ha);
-+	/* Set up interrupt vectors */
-+	rc = pm8001_setup_irq(pm8001_ha);
- 	if (rc)
- 		goto err_out;
- 
-@@ -1041,10 +1043,10 @@ static u32 pm8001_request_msix(struct pm8001_hba_info *pm8001_ha)
- }
- 
- /**
-- * pm8001_request_irq - register interrupt
-+ * pm8001_setup_irq - set up interrupt vectors
-  * @pm8001_ha: our ha struct.
-  */
--static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
-+static u32 pm8001_setup_irq(struct pm8001_hba_info *pm8001_ha)
- {
- 	struct pci_dev *pdev = pm8001_ha->pdev;
- 	int rc;
-@@ -1060,10 +1062,6 @@ static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
- 		if (!pdev->msix_cap || !pci_msi_enabled())
- 			goto use_intx;
- 
--		rc = pm8001_request_msix(pm8001_ha);
--		if (rc)
--			return rc;
--
- 		pm8001_ha->use_msix = true;
- 
- 		return 0;
-@@ -1076,11 +1074,45 @@ static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
- 	pm8001_ha->irq_vector[0].irq_id = 0;
- 	pm8001_ha->irq_vector[0].drv_inst = pm8001_ha;
- 
-+	return 0;
-+}
-+
-+/**
-+ * pm8001_register_irq - register interrupt handlers
-+ * @pm8001_ha: our ha struct.
-+ */
-+static u32 pm8001_register_irq(struct pm8001_hba_info *pm8001_ha)
-+{
-+	struct pci_dev *pdev = pm8001_ha->pdev;
-+	int rc;
-+
-+	if (pm8001_ha->use_msix) {
-+		rc = pm8001_request_msix(pm8001_ha);
-+		if (rc)
-+			return rc;
-+		return 0;
++	rc = initialize_event_pool(&hostdata->pool, max_events, hostdata);
++	if (rc != 0) {
++		dev_err(&vdev->dev, "couldn't initialize event pool\n");
++		goto kill_kthread;
 +	}
 +
- 	return request_irq(pdev->irq, pm8001_interrupt_handler_intx,
- 			   IRQF_SHARED, pm8001_ha->name,
- 			   SHOST_TO_SAS_HA(pm8001_ha->shost));
- }
+ 	rc = ibmvscsi_init_crq_queue(&hostdata->queue, hostdata, max_events);
+ 	if (rc != 0 && rc != H_RESOURCE) {
+ 		dev_err(&vdev->dev, "couldn't initialize crq. rc=%d\n", rc);
++		release_event_pool(&hostdata->pool, hostdata);
+ 		goto kill_kthread;
+ 	}
+-	if (initialize_event_pool(&hostdata->pool, max_events, hostdata) != 0) {
+-		dev_err(&vdev->dev, "couldn't initialize event pool\n");
+-		goto init_pool_failed;
+-	}
  
-+/**
-+ * pm8001_request_irq - set up and register interrupt
-+ * @pm8001_ha: our ha struct.
-+ */
-+static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
-+{
-+	u32 rc;
-+
-+	rc = pm8001_setup_irq(pm8001_ha);
-+	if (rc)
-+		return rc;
-+
-+	return pm8001_register_irq(pm8001_ha);
-+}
-+
- static void pm8001_free_irq(struct pm8001_hba_info *pm8001_ha)
- {
- 	struct pci_dev *pdev = pm8001_ha->pdev;
-@@ -1180,6 +1212,9 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
- 	if (rc)
- 		goto err_out_enable;
- 
-+	rc = pm8001_register_irq(pm8001_ha);
-+	if (rc)
-+		goto err_out_ha_free;
- 
- 	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
- 
+ 	host->max_lun = IBMVSCSI_MAX_LUN;
+ 	host->max_id = max_id;
+@@ -2329,7 +2332,6 @@ static int ibmvscsi_probe(struct vio_dev *vdev, const struct vio_device_id *id)
+ 	scsi_remove_host(hostdata->host);
+       add_host_failed:
+ 	release_event_pool(&hostdata->pool, hostdata);
+-      init_pool_failed:
+ 	ibmvscsi_release_crq_queue(&hostdata->queue, hostdata, max_events);
+       kill_kthread:
+       kthread_stop(hostdata->work_thread);
 -- 
 2.43.0
+
