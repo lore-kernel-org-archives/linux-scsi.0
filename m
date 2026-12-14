@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244505;
-	b=x43FF9fScFGvEJ0Rns62TcCGFswr/0dxbyI6i69+EaPRZuRSZAtE5LzmfNMUJM26gQHU
-	 Raddce7GBj7agMUM6cll1tXnxPoo9im4rIKin5OxBQBou7ezVlxc31FIyDpzjq6i/ZX0i
-	 bxnJnMH8wSvSXAxpxQAcE4ACKK/mPM3H4PBy/BZFqGn+bR2RsP5fOLhYCeiye49177HDP
-	 BkpX3MmmM4sRcRvYP7Y5ym/uRx/uWvZVSeEeV7R/s2sBw4fRv96ne++VUecLItMPa6KxN
-	 giq/OlGurvFk2OzgJqapnN5duy/Pyj2aJRSSNgDoJfh6Py8Zzb6Xk9XKPWyXY6zs8uw==
+	t=1797252860;
+	b=SpkV7mexbjBpPMBgedrvJ8afK0EDihmIX/lUy7NkvfzACqgbQqlDt5L0b6d6o48bhyTQ
+	 CAPoJ4XeaUgQHHZbY8l/Vj6YaQTJ7AxIBYZxdQ3T/IALlkLlrIgg86KhclngcRUC4YNAW
+	 YJHmpB3mbPS6MN3eJJtXim+h49yXiSqbi2o9utNA8AMrmTHNn0X+Pxsbe4jQT7F7WY+JX
+	 SPr2Upr2zdf7N99RxuW8LTUTGjWW8EP/diVSoG6GhmzGV4W5P02qHb/DTFazh935w1AYZ
+	 h/Vy+cwD8+lmbSnw/ynAAWH7f9rNnEf0OAvef/mNpz8NNxPwd99HlU3by3N6mP3GfLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244505;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3s0geLEeI3erTnGGQTcVj0br8rRb5bi3yZrBI6il3bo=;
-	b=d16HJ3T+MBmFuyYs2VS9x6OeUOJ9tzVVxnRg2podmtpSL4ew4BZ2eSuCxPWqt4BiA7Og
-	 EjFzi6cIl2q4TAgrk3szOaTaONwPZ2fjkb71RVuz/tG3POfyeE5PnE6YlD3Wk9noMAUqc
-	 aA3BdiI8Riws7dTibhzqioPNArCyPUmEjMEowm0EyUAE+KXIU3X6LFlEO28p06JAMBgVb
-	 FrcaadgvxNnuw+ziVQ/asPfrH4z54T3JV9L6PzeEIbEZ6dyWYXs2db28xeR5+bqdkegyy
-	 bYsLqvtjYBe/kXYb5mJFUOWbs/gF9Xff8cN6MPMPX/6IG6mhnPrvSHenLqNQ+gMHFdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252860;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=n7sI5eKa13Ra+Aga6wtEFc/CWxCo3dD7Hyepwmv11a8=;
+	b=cEk/7vDkRnxSSdc8AMoCPiwDkfpNwUaqGmoOAFpBib+YDgdFxFuS8YIXR61PCXEXfWSI
+	 yTXGnhsdxnvzS4mqB+JEk/gq61ijUOQTsuFMxSjboHji6TYEFOIBJsZX6Knhc5s1zh552
+	 5YHixywQzB3DSMs1ueoLF/rCuE1oqzFM6qzpDGGPK82ugKakLzdjPRQ+QX6qvvzk5VPZ5
+	 6RKbqwC/VVlsSwZvIfeby91RwePHkUsV6hYmzMVoddLUl+RGOLd1HunNqCRCgeZmAFvOI
+	 LvUS8AUNI0WEVFQhZXGzD2prwzrMjte0OjKiJOM/GGMMssJk7XkNIgG4HEnxi97qWOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0RhLb4K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxZtH8Pt;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4976606A327;
-	Mon, 14 Dec 2026 10:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89322606A31D
+	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 12:54:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89322606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0RhLb4K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1371F01565;
-	Mon, 14 Dec 2026 10:35:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244504;
-	bh=3s0geLEeI3erTnGGQTcVj0br8rRb5bi3yZrBI6il3bo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l0RhLb4K9fh/s935y8K0cL5u3TsR54bJHQp/3Q8FUaYi9VYUiC75pkxfK53abnJub
-	 OIAlK7+FaoeX+JNdqlbAc70haIbbmbzIq9wK7+Fl4XPG2OM3jZnhvqLeEKxj+tnZAz
-	 +A7WkHTpHNPcRC42KNjEv1byb22IAILwDOe45IBpy5keJ2NIyBiYdxbj8UCy5x9zcY
-	 0iNa8U6q7uIikkDo98lhUxpF7ChrbqFNii6xvq7MFR9cxyJaNJ9Ahhe2azOYHwM6iF
-	 0tw0cCpKrNPL3vEI4byQtXBwL721zAJTYN90DPmqYJybraRsfUXv2N2oicLsd92np6
-	 QoJuLas+OyiTQ==
-Date: Mon, 14 Dec 2026 11:35:01 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
-	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
-	Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH v4] scsi: ufs: dt-bindings: Add compatible for Seca
- SA8787P UFS Host Controller
-Message-ID: <20261214-magnetic-supportive-ostrich-5fc7fd@quoll>
-References: <89ff7849fac80d644e36c8df4f3da3c5e79069f7.1796993526.git.yadu.mg@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxZtH8Pt
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so2157349b3a.2
+        for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 04:54:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797252860; x=1797857660; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n7sI5eKa13Ra+Aga6wtEFc/CWxCo3dD7Hyepwmv11a8=;
+        b=jxZtH8PtEjG5MM4/WvqvXn/PH7jtbWv64Ie3keacuro+HrTxhDh0F7f0NuI7Kx8Xzm
+         fUGEJZOF0ZIrlHNQIvhp9lkVBao/CWRqZzq+wNsS1X9SwYWdnqn+++u5GsJ6bO30g8YQ
+         hbDty1Vcg1xLrHpmqXx4T/d+bWnwtb5IZ0nYcXBZjt+X0m2VTjF2U7lI1I6dP0/ZBNp6
+         4yETuB578a71a35URNB5quRcsYX2L62sdV473r4UOs4Jd6gFwD/TEuWfCpLBwnzcTKw4
+         mbFFCcIwLDI22ZpzwvS4iOTDcQlLtXqqR9R1csv7PGw68DR+SvwCVMYj9KB5rTsaITo3
+         TXYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797252860; x=1797857660;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=n7sI5eKa13Ra+Aga6wtEFc/CWxCo3dD7Hyepwmv11a8=;
+        b=DWGc9SobXtFohcR8aQpYjLqixPJXQ+j9Bu6Sgp9dKCUAVAeX9IVGCTHZ6aVN+vZaw0
+         aavRbarn34P7/UvnPCgQyhHOpx2S0174yIIWFTR1y86PKWKlc5KmZa1HIygS49671qwl
+         g/CzXTgFpAjTIHYENf7vpartJg9FUys2aU8kPRSbw6hxvZh7NiFH2QrK50w1OxQdaZZo
+         kzubK/euNTJq4AfWkAtUARcMkUaRlbvsv0C8ZSpNnRHMaxZjhFnQCUMOPX36pF0Q6QXX
+         b8xaH5F6kFw2ppO3qrdGrbec5Vym5p8a4TMj8gbsonxCDO67rSrj9lp5VQkMqJvwLGHZ
+         1snA==
+X-Forwarded-Encrypted: i=1; AL+hErHISLLdYDTjv9l7Cql3qPOo9rIU2paF1VH4qJvkFeBR0zR35ZFaBIKZiLc9WOinFyQJ2sc1+u5xX/s9@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5GeTx/GZ7M6wevsGgtKm6V+377BEBn+6bFydf2iVQ4vD5v176
+	aLIa6DStCMtckyQx3/kstA+s0AhlWYbWRoV0FPx/KTvXuCZsEk05Djaf
+X-Gm-Gg: AZFdTZfyI50q8Ab/nzsB5Zj3vOTovFsx/9CxZNAWCZi+BKccO/09G+FoAvjPlxhL6uJ
+	4qs33/uP3DlLPWnchlxvu18+W6+gO/ikNEEzeKS13/YuE7bKg0R4uWyWpjPrQEQrKOlcJE+orNE
+	D2mxGIHa/VPEYA8nVuRi5W5yKdTs8v+Jf8JRt0Ew98sNND0VfPlYIMqOCnGepREZH2pAbirni48
+	/+oVePnnhGAFs3tlC1S/HZ+UTRUB/QVBnXlg35DzvnQ++0g+mbPAApxPhceF3X4TbRSkdj6TKls
+	oASBpoJ1ghgVt5d3lkYoJr0fSg7fzPgacmsPvnghL3zAcOVLw3YwIzJWxSZ4WTzL+oeuoajZQTk
+	xidc0ym37r3PsGhjDgkfzV9qN958gQLXxXeAtDYh0jqXTuKbnRDbFE2z4bTwbO1gwKR3xir3Yqo
+	rMmyFTb/WY7XPJC/kQq5lKfuodzPgMVgIiIFuuqhaMfWQyf+2DkfEp+fT0Ko4NJ7VozXdjmO00o
+	XTMDuwfk6o6R+gURQRgRjhp3okMaWvejvk/dmL8OvBlpp+ArN3lZax8wrc7pvWzgJ5OligdMQG/
+	AXeEQ2F22XV1fLt9Q/otV+PgUI8=
+X-Received: by 2002:a05:6a00:148c:b0:8e1:e0f2:4f80 with SMTP id d2e1a72fcca58-8e9ea2d50a9mr4463871b3a.43.1797252859751;
+        Mon, 14 Dec 2026 04:54:19 -0800 (PST)
+Received: from [127.0.1.1] ([182.220.65.167])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44c9e5adsm3555794b3a.26.2026.12.14.04.54.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 04:54:19 -0800 (PST)
+From: Chanho Park <parkch98@gmail.com>
+Subject: [PATCH 0/3] phy: samsung-ufs: Restore PHY state after failed
+ power-on
+Date: Mon, 14 Dec 2026 21:54:09 +0900
+Message-Id: <20261214-samsung-ufs-phy-v1-0-2a61ef0a9cf8@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -62,21 +92,44 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <89ff7849fac80d644e36c8df4f3da3c5e79069f7.1796993526.git.yadu.mg@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPLmH2sC/yXMQQqDMBBA0avIrB1IoqTSq4iLGEedQqNkTKmId
+ ze2y7f4/wChyCTwLA6I9GHhJWTosgA/uzAR8pANRhmrja5R3FtSmDCNguu8oxsa9Wgqr5y1kKs
+ 10sjf37Ht/pbUv8hv9wbO8wL+QqnOcwAAAA==
+X-Change-ID: 20261214-samsung-ufs-phy-ad80783c0a66
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, linux-phy@lists.infradead.org, 
+ linux-scsi@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Chanho Park <parkch98@gmail.com>
+X-Mailer: b4 0.16.0
 
-On Fri, Dec 11, 2026 at 06:29:06PM +0530, Yadu M G wrote:
-> Document the UFS host controller on the Qualcomm Seca SA8787P SoC,
-> where it is managed by firmware over SCMI and is compatible with the
-> SA8255P controller.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> ---
-> Seca is a Qualcomm automotive SoC. The Seca SoC and board device
+The Samsung UFS PHY can leave isolation deasserted after a clock
+enable failure and leave clocks enabled after failed calibration.
+The PHY core takes no power reference in either case. A subsequent
+power-on can also skip calibration if the first attempt timed out.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Unwind the failed power-on and keep the initial calibration state
+until all lanes are ready. Preserve the transition back to initial
+calibration after a post-HS CDR failure. The last patch simplifies
+the state transitions.
+
+---
+Chanho Park (3):
+      phy: samsung-ufs: Unwind failed PHY power-on
+      phy: samsung-ufs: Keep the initial calibration state on failure
+      phy: samsung-ufs: Simplify calibration state transitions
+
+ drivers/phy/samsung/phy-samsung-ufs.c | 46 ++++++++++++-----------------------
+ 1 file changed, 15 insertions(+), 31 deletions(-)
+---
+base-commit: 495f98f8dc61da7c5d9ad11ac7d07ee2cd2154cc
+change-id: 20261214-samsung-ufs-phy-ad80783c0a66
 
 Best regards,
-Krzysztof
+--  
+Chanho Park <parkch98@gmail.com>
 
