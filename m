@@ -1,53 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236990;
-	b=XRHqLdmBS0lYlDA0tJ4YKEIhysmTtlCjW+vyt8T4vAwK0YDZpckGbkpRxGeRyHqhcZRd
-	 OeNxgmP3Ap2CDq9izVd8HMmoSIuYsMZg957JPKzCMYZKY2H4e3/adrUs0YUvWOrXzCTjE
-	 tQNVRxjFYPoSbTbuKbgsBxgcU4YKF9Fae2rAF2FRePGMYYgQrOGHsnBxBKx0d1krvAwUd
-	 vRWgWvveFSoCDdaE/4pEera/kQJ/VMOfIJ8WC6jbzsgNM96xUKvxvNjjUtD+97ve9ES6G
-	 DBEIGmqro1tzZuQy1IsjtjYHGo46810/GYdUr6to9D14c12w/qVSkT+OQp/MTRKPq8Q==
+	t=1797237257;
+	b=IbzGGTNtX69qyLN3r0+QjiGrlAKU6cmMUkDAWLx0NqAr/5Bho+msms+J3wpgOwvrGhE2
+	 XyuEK/6atP+F306lffvoY87R77QWp3C5NdsEi+4sGAWhVvKOSrGcAkCpEtE977AjUgfKz
+	 RyPCWOyNahXilUfAJguO5ZCEBYWdxjdjyWjdaK7jePuH+w9xjoGb36UICDPLjL1XOmW9b
+	 Xyi80g3E+b+S+yip+CU+Cz9JpkYzNNe4hAV9JrwCNC3PyvcbnzR/LVKhaOLcaf83SdntP
+	 /fT37XYj3kY7/laiMIBrQX/Cq4ofS/CSaqTGpjrUVOrl964cLKNe1YXUlyk8vNTgdng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236990;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=PsBW5XUaYv/mCixI0zBjwYJEQdiKtPwrpXi7oQmFYlY=;
-	b=2sHZmipEaMZSVMjANapGBnyJRwimmN6eSKY406YViM+y9CmgO7lXujZyWigGyZH2it5b
-	 3Ny0oGvi8NW2ffYhjS0VoIQvcqpPqtgVwl1E037M6EyNmE7zyBoJYwEbdLa6nYTX0jfWP
-	 yHChGGHARuB1YuNgiRUqpVOCVnKiaqg2CbTx/bpwkxCFGQkve5tA6JbjiAXchY6plXp9W
-	 iIrjO+x8X2rMX3pCU/ySIvEe5fR8YwIe14dQj/scvfS87+9S/ml7tDDvYBbBd1rDyF3io
-	 CyRWAuLqkUfFEyboZEXyIaHw9Ygc9uo7KPdBoKzVTjoH7qzh8ZUhgSAU112frCNfBZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237257;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VSYYdVLVmxa9Gaof6UwSLU5fmpfbvq80GsQiAbJLgyU=;
+	b=PZTjF9+XCelnSWDpgfWAM50LMO+y/X2vuIOdmpr+hJnEjdaV9hsIFrleGPVapuMzeAdC
+	 L49fPATQUrn9fKmymy1HlhxBqGnNu4Guwrd9xlJboCIe0s2qEWqgj4juZS0QIcUhLXcBp
+	 U9BWktqmr9vtSI/TcFR9GZXlEf3kDUifIpojx1a/h7vaSx2FeKLuKXIng6dhBmkNlGRmC
+	 w8W/P/X3jImnuyC8Gk0hZMXffs6MFTmOhM9eCtQb+X/R0e0dli3+DScjpV5p1e84zckJy
+	 92WQxdaIUl/uGbQzBL5of+33MbMnUnp1VFZXmHu66oarCSfN19eu9urNVxMssB3YYtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h9tZlUDx;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGXCNQPi;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4540360A2621;
-	Mon, 14 Dec 2026 08:29:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4540360A2621
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F56D606A31D
+	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 08:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F56D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h9tZlUDx
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d38b425;
-	Mon, 14 Dec 2026 16:29:46 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Tyrel Datwyler <tyreld@linux.ibm.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	linux-scsi@vger.kernel.org
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	linuxppc-dev@lists.ozlabs.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGXCNQPi
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38699cf08dfso4640994eec.1
+        for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 00:34:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797237256; x=1797842056; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VSYYdVLVmxa9Gaof6UwSLU5fmpfbvq80GsQiAbJLgyU=;
+        b=qGXCNQPiGmcBkJK6lPoqu5Ko1QahsHSN/mRlb/Qr0qaPzzmIvaje9+QsOjUbc4fUt1
+         JnjvDu0397bF0iI+WSkHPXh9roHstAc7vAtoWmHMjk23VNxgA3p6djWxvQ3MPCRavudO
+         4Fu10ycsex/g7i02pcKnvvV56dAYa5PkP0oQ88fBxc81NyqUBYzWjNFEDo+JX4S2Ae7o
+         InyGJKZyRNeTZ7PXhxFlzVaYu8toMcaNXQt1o9cK0qc6myMytkKdAHk4mMRPoQ5yirwZ
+         VdXE5SCHwyhYrrkytZIaMc3oC5wtZ7Au28AbclIU7GixpKbATExOvP1qyrbqe925Q8lb
+         FZoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797237256; x=1797842056;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VSYYdVLVmxa9Gaof6UwSLU5fmpfbvq80GsQiAbJLgyU=;
+        b=QFLnNelZcuRwm0os/OQBpki1jSTA8K9hVuRapp1/N2A73d9qptlsNiG5H2WXX5/LLJ
+         GIfMedVFoHdIvKPDp+Iomsvh86vNvD8V4VgyJMu2wpWLVVmI3ycqAaUpdLpLcERoYJC7
+         tWKdMKUi3V3RXxEfmFs05JE+yVmg4tqzlUxKDp7T3PVhptLkYKBHPPlk0gDtN7mabDvr
+         EzIIKlPYLKgO85O7XFqHQY6CABJwKwDrMA1sajF2gFf1lWvvWlX2bV+z1BIquTqM9ESn
+         12kuaAjXCyvqUJE/yuar3r2W6hRmWphbzUsurnpYZGQViNRe8zTRQqazjLSgdpbhtotG
+         r+XQ==
+X-Gm-Message-State: AB4q+uFWzvOSouStVNEt3wG6UW2XSyav/yBIvXL0Zv4fOUOzImqipfxj
+	wTaylHPqk9JYAspM9oZ5meGIrjR3z01c0o+n+VDnBdNrrdcXrO5bJEtRhHFWVAOUBCc=
+X-Gm-Gg: AZFdTZc3cOwCMNnc4t4Vii7nhwhbOWl5wrKVPfKtO8TOsDJI1SIFTnzzWxkhP4lENZt
+	wR2iqVrp9R5aXWK+MUISEAztREO7upbvE3s44vPBuXT+c8ozZNDl9UsRCtX5k5PZbN64h0/a2t0
+	qYeLmGF6Q6tTvYmTgb+mWrCOvjNNgeY2Sz0agLgc3rJpiCXINqwNQogyv+FKdhrP3JXKZjK4jAk
+	Fd8J0XfIp2ht8/eMNkHmOGBUPjKjOYJTz+J+lR2HvvKMKycKNUkikP/B9O2ql4VcWWRY1GjfcAl
+	UchAe+Urk1i9uUh8Vz2twpqa+Qk1Q0OZv3gHlhAGQMl/v4/M8LHKdtqM22kI5aPGdr2Z4q1KwaQ
+	1k0bgiaqrwXIJTTH7EcHbKVOf1QPLgCdiC95d0M+NsobPrSUospmxVBxAfOUy/uS/VBoqRf4Xny
+	+InBgG80lJXPZgKrDYAc7mfbh8zfSSR1rfP83e5QxGUFZgb6XJZKpY5zEhAfqLhS7xk0J4H0frX
+	NowhH/gFmsYOsEaV3+rHriUEOEzUDigdiIEqwIMzDwfPR7oMLKVRcknYQkD98mkAdFxWNAoGRJE
+	gdtlgsjVbsBjZ56GdppPHLgD6A==
+X-Received: by 2002:a05:7300:3b1a:b0:386:b494:8642 with SMTP id 5a478bee46e88-389fc90a273mr6478330eec.13.1797237256033;
+        Mon, 14 Dec 2026 00:34:16 -0800 (PST)
+Received: from dell.vpn.host.chaitin.net ([2001:49f0:d142:0:1fa4::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm27450492eec.25.2026.12.14.00.34.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:34:15 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Nilesh Javali <njavali@marvell.com>,
+	Manish Rangankar <mrangankar@marvell.com>,
+	GR-ETH-Storage-Upstream@marvell.com,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] scsi: ibmvscsi: init event pool before registering the CRQ
-Date: Mon, 14 Dec 2026 16:29:45 +0800
-Message-ID: <20261214082945.2497672-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH] scsi: qedi: Fix double host removal on iscsi_host_add() failure
+Date: Mon, 14 Dec 2026 16:34:08 +0800
+Message-ID: <20261214083408.3846488-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -58,74 +98,69 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ac110a03a1kunmbe0364b7190307
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUlIVk0aQk8fT0xITU4eTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=h9tZlUDxALUXWPF1J0FlhAZv/PDmqBI/ohsbo6em45vXyfHqnXJbq9X/xrte4jrLwgmpwdXWFb439DhgGqpgdTuKc7QCIDNpxN+OttFndFG5+ch6s05gTrTMDduU2yy+d1R0ZV7LJeJPNp3tbH8UTHXoltH69lNPV0l5iHaWNEs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=PsBW5XUaYv/mCixI0zBjwYJEQdiKtPwrpXi7oQmFYlY=;
-	h=date:mime-version:subject:message-id:from;
 
-ibmvscsi_probe() registers the CRQ and enables its interrupt in
-ibmvscsi_init_crq_queue() before initialize_event_pool() allocates the
-event pool.  The VIOS partner may send VIOSRP_CRQ_INIT as soon as the
-interrupt is enabled; the tasklet then runs init_adapter() and
-send_mad_adapter_info(), which find the zeroed pool and hit
-BUG_ON(!evt_struct) or dereference pool->events before it is allocated.
-Allocate the event pool before the CRQ is registered, and release it on
-the later failure paths.
+In __qedi_probe(), when iscsi_host_add() fails it jumps to remove_host,
+which calls iscsi_host_remove(qedi->shost, false).  However,
+iscsi_host_add() transitions shost->shost_state to SHOST_RUNNING via
+scsi_add_host_with_dma() before device_add(&shost->shost_dev) fails and
+undoes scsi_add_host_with_dma() internally.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Calling iscsi_host_remove() afterward drops the blk_mq_tag_set and host
+references a second time, triggering a refcount underflow warning and a
+null pointer dereference in device_del() when scsi_remove_host() runs on
+the already cleaned-up Scsi_Host:
+
+  refcount_t: underflow; use-after-free.
+  WARNING: lib/refcount.c:37 at refcount_warn_saturate
+  Call Trace:
+   scsi_remove_host
+   iscsi_host_remove
+   __qedi_probe
+  Oops: general protection fault
+  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+  RIP: device_del
+
+Jump to a dedicated dbg_host_exit label before iscsi_host_remove() when
+iscsi_host_add() fails so only debugfs teardown and host freeing run.
+
+Fixes: ace7f46ba5fd ("scsi: qedi: Add QLogic FastLinQ offload iSCSI driver framework.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Cross-compile-tested for ppc64le on v7.3 (c03c1a14507d) with the
-default and W=1 configurations: no new warnings.  The patch applies
-cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: triggering
-needs a PowerVM/VIOS partner that sends VIOSRP_CRQ_INIT right after
-the CRQ is registered.
+Notes:
+  Compile-tested with `make W=1 drivers/scsi/qedi/qedi_main.o` (0 warnings).
+  Reproduced the refcount underflow and KASAN null-ptr-deref in QEMU using
+  a probe harness failing device_add() inside scsi_add_host_with_dma(),
+  and verified 10/10 iterations pass cleanly with this patch.
+ drivers/scsi/qedi/qedi_main.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
- drivers/scsi/ibmvscsi/ibmvscsi.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/scsi/ibmvscsi/ibmvscsi.c b/drivers/scsi/ibmvscsi/ibmvscsi.c
-index 609bda730b3a..43d19be3d728 100644
---- a/drivers/scsi/ibmvscsi/ibmvscsi.c
-+++ b/drivers/scsi/ibmvscsi/ibmvscsi.c
-@@ -2265,15 +2265,18 @@ static int ibmvscsi_probe(struct vio_dev *vdev, const struct vio_device_id *id)
- 		goto init_crq_failed;
- 	}
+diff --git a/drivers/scsi/qedi/qedi_main.c b/drivers/scsi/qedi/qedi_main.c
+index f394fcbb97e..b76e2cc7a95 100644
+--- a/drivers/scsi/qedi/qedi_main.c
++++ b/drivers/scsi/qedi/qedi_main.c
+@@ -2714,7 +2714,7 @@ static int __qedi_probe(struct pci_dev *pdev, int mode)
+ 			QEDI_ERR(&qedi->dbg_ctx,
+ 				 "Could not add iscsi host\n");
+ 			rc = -ENOMEM;
+-			goto remove_host;
++			goto dbg_host_exit;
+ 		}
  
-+	rc = initialize_event_pool(&hostdata->pool, max_events, hostdata);
-+	if (rc != 0) {
-+		dev_err(&vdev->dev, "couldn't initialize event pool\n");
-+		goto kill_kthread;
-+	}
-+
- 	rc = ibmvscsi_init_crq_queue(&hostdata->queue, hostdata, max_events);
- 	if (rc != 0 && rc != H_RESOURCE) {
- 		dev_err(&vdev->dev, "couldn't initialize crq. rc=%d\n", rc);
-+		release_event_pool(&hostdata->pool, hostdata);
- 		goto kill_kthread;
- 	}
--	if (initialize_event_pool(&hostdata->pool, max_events, hostdata) != 0) {
--		dev_err(&vdev->dev, "couldn't initialize event pool\n");
--		goto init_pool_failed;
--	}
- 
- 	host->max_lun = IBMVSCSI_MAX_LUN;
- 	host->max_id = max_id;
-@@ -2329,7 +2332,6 @@ static int ibmvscsi_probe(struct vio_dev *vdev, const struct vio_device_id *id)
- 	scsi_remove_host(hostdata->host);
-       add_host_failed:
- 	release_event_pool(&hostdata->pool, hostdata);
--      init_pool_failed:
- 	ibmvscsi_release_crq_queue(&hostdata->queue, hostdata, max_events);
-       kill_kthread:
-       kthread_stop(hostdata->work_thread);
+ 		/* Allocate uio buffers */
+@@ -2802,10 +2802,11 @@ static int __qedi_probe(struct pci_dev *pdev, int mode)
+ free_uio:
+ 	qedi_free_uio(qedi->udev);
+ remove_host:
++	iscsi_host_remove(qedi->shost, false);
++dbg_host_exit:
+ #ifdef CONFIG_DEBUG_FS
+ 	qedi_dbg_host_exit(&qedi->dbg_ctx);
+ #endif
+-	iscsi_host_remove(qedi->shost, false);
+ stop_iscsi_func:
+ 	qedi_ops->stop(qedi->cdev);
+ stop_slowpath:
 -- 
-2.43.0
+2.53.0
 
