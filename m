@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232599;
-	b=pqiANZvfOcLDZEE4NWBTu+dEaEtrY+Pw3cKcCgGBaaFB4JzzoDyKJoJYCo1ix0JIDCNb
-	 XbtrrDsbBMFpQ8J8Efr6rn7m7r+AA8yoiXkC9Az7+Xjw7h9SNT806lLM22+8lDJM9xA4G
-	 q5jGntReL4r7CppqEmUCTg3hHBvIuZZ/dCQKXKB0KnmoXm1LHqUb/NNpktj/eTLsBj7BD
-	 s2+xFmFls7deQrpNDvh3sjfw3Ynbo/jTTf0qZA12AB9tUVg41id5KclbfqNTT0t8cGMYW
-	 lqmjViDGzsUcYBJgTn2zfsgqFwCVI5EeA8DJwSqqVIMsREfcelin5PfZNGrMdMs+X2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232599;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9yacg+im6RO+MY6NGvPdW4DDt7vvD27eq7Rs83LQ8zI=;
-	b=zGtI39Q8v2XPM7qtgF3qQuiKuCBHEJvbuAy2mhq62xMqsZhrxLfzhsGDcrSFE2APYxUA
-	 L95juDaUxAXBtSFVC8Kjn0I6uL4WxWUBUd24g2EC8oWWxOID3kBh3APHYN/w5MqFERBRb
-	 1CVFqFs3tddJWVsiJK4jx5NRsIcoj932LNEwflKYuI85cYivQe3se584lHan76xoPrp+0
-	 qSeJOumRix+d8ubw2yaSSQX3IgBh1Bty27G3ilnswTzRrH0ny4LA2yiWMSGuSGpgK2Qtg
-	 /cZC5but/ba0dJh6YTzqg3DAIrFeh2h2s8lv1VS1Ana7Cfn+O5Y5Tl92FOs69gbgbUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWVQ2mqu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797233955;
+	b=upstaIO9QYjP/1ZeAcVlqHZFwwrNaoCksZGrAEkQDuJDekdk14CMVaSUSgtVn5oILxFx
+	 cLcILLv6esBenYA6EJfSeDaKQC3T4cferk848Lrw7G8BZJoo5PTnE3Br9Bkrvn0XRcN9x
+	 Ewc+9ciQc5KoqTK9AB3z63QIuH8cKowHeo1xxIrDmlrie9iAeylv3FrK/bpnMh5OVHrwP
+	 nKRFiLwBjRwvtMrR0+w7p8uGXwXG2VvEgPc4k1IxDYihwFgk+/PDd+1RYC5ieu7IhQR5E
+	 gp6J6cCstPCSwJButueDMlDIBvH5T0xKa9INmDvR79GNRi3FoLjS9S1hZvqOtgANIbw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233955;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=GaHQAEOGP044RJCbjEtm48dr4CtREZ55TbqKL7f3/30=;
+	b=b+KYRxLTTiBuSxb6NqbcHhGksyF1sJNpjkKDSJiQES0hUQdv39TSpNkiyYGDLPMNRHAW
+	 IbojRrPOX3o9RNBwR4HHvQc4M1MifKw8c8z3xrGT/3trwlC6I1FK8PIVbjmf4zIR6NXjM
+	 3xZucbt3kfqVp6/H8MSGlU3aG5muGuRF1aAzyVwO4dpgTCjwtXlR3dMN5QnaZw1Zdqyqq
+	 qEASbSeXzBufOK6wmFmkT2WFZQVz30HEqAA6DiVCuCF8VjmKWvlbr61C4Lrxwp8RGxcHI
+	 ++eeFMtV0956PzPDLXLz3Wops+IcFld6jEM9l33KyO8O3NA2EDLKw1W/+C/E4eqJB7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=bW5oXf1A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2218606A31D
-	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 07:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D69606A327;
+	Mon, 14 Dec 2026 07:39:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01D69606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWVQ2mqu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449421F00936;
-	Mon, 14 Dec 2026 07:16:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797232599;
-	bh=9yacg+im6RO+MY6NGvPdW4DDt7vvD27eq7Rs83LQ8zI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kWVQ2mqueLP4j4Q3kr8Z8VpJ81qqfzPwontfXVI3BtzoBu+ZvCw5gC5yxaDzIjOzf
-	 CkzEaTuywtEgRzlGKuPXZxWpzV4LBDol3NTsI8W4o6rgFSX5li2itRpugKaXo6Wbba
-	 VMtGzj/vzIh4gyNyu+aNfNlZ6D48aw0s6vfOlzVsgd9xf6q3jamx4UWP3p6+OGqVRF
-	 NvbQ5twMB2oVbzQDZuYF8gII91HhdT3+ePCHXHNIRliWy6T4oM+tB/Iw3FH5bnjnEN
-	 Vi++qs3RfeVo8sdksDiPb08/8O8RuSpx95kEj96rZ+8XZiIa5VUFYr+YQ+wIhmx05T
-	 bZn1AGqGqTxNQ==
-Message-ID: <sashiko-outbox-267966@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: message: fusion: Fix out-of-bounds access in
- mpt_sas_log_info()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: zzz4android@gmail.com
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261214070843.4643-1-zzz4android@gmail.com>
-References: <20261214070843.4643-1-zzz4android@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=bW5oXf1A
+ARC-Seal: i=1; a=rsa-sha256; t=1797233914; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=Od+grPn0bZZHrhvE2yKodLHemMK1H+kezHlj/fUgK+gpqMxOD9ubIsPTX5KyuNLEhFKw8srfyJ0YXpvJBLXkWkvw8Z0+Ho9XzHbC0munX6wv6ezvRu2EPnWBmKu5Q6WD69IzWA3YEVLVV2KETvEiMtLs2oqfVF7LIP38J+Y5BxA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797233914; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=GaHQAEOGP044RJCbjEtm48dr4CtREZ55TbqKL7f3/30=; 
+	b=TnZZYyUbx+EQIRSh93uHOhuGEeXc8mjS2ZNtEOj9dP2rN7X0UtAVjGgdmwZvirpmVL/LRurT+3j9GuiBc7BLSWmMoCdcKwOcpphj+qYAQzGZ+5yFpSNd4JW6J9CN1khQ4tYAvRGZBiigQj5X2j94Rf18NlM4WuropW8ud7lLt5k=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=bW5oXf1A8T4bc8piB2kP7B4ydgYtXFmiLHyagJrHST8ekFccGS13foDSdYM2DYJU9tIdLE4YNFG4aojfEufqTd/cgyCmJPwXhNJuI16EnAe1X1v8FePFFggqZbcq0Ag192vwVxEzfDYB6YsWBOui0xHsr7gl933ORlvXkYxPgW8=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=GaHQAEOGP044RJCbjEtm48dr4CtREZ55TbqKL7f3/30=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797233913282561.3812762097763;
+	Mon, 14 Dec 2026 13:08:33 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Mon, 14 Dec 2026 07:38:25 +0000
+Subject: [PATCH 2/2] scsi: ufs: qcom: Power down UFS during system suspend
+ on Camano
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,51 +60,52 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:16:38 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-camano-ufs-v1-2-aed11c84f7ec@inferno0230.in>
+References: <20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in>
+In-Reply-To: <20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in>
+To: Manivannan Sadhasivam <mani@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, 
+ devicetree@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: message: fusion: commit message contradicts
-  mpt_sas_log_info() code
---
+On Camano the UFS PHY GDSC is turned off on every system suspend and the
+PHY loses its register state, so exiting hibern8 on resume fails:
 
-commit 131fca861bde979fbc3e15c7a9acabe34d96c818
-Author: Peter Zmanovsky <zzz4android@gmail.com>
+ufshcd-qcom 1d84000.ufshc: pwr ctrl cmd 0x18 with (MIBattribute 0x0, mode 0x0) failed, host upmcrs:0x5
+ufshcd-qcom 1d84000.ufshc: ufshcd_uic_hibern8_exit: hibern8 exit failed. ret = 5
+ufshcd-qcom 1d84000.ufshc: __ufshcd_wl_resume: hibern8 exit failed 5
 
-scsi: message: fusion: Fix out-of-bounds access in mpt_sas_log_info()
+Use the Milos driver data, which sets no_phy_retention, so the controller
+and device are powered down during system suspend and the link is brought
+up again on resume.
 
-This commit updates the guard in mpt_sas_log_info() to return when the
-bus type is not SAS or when the originator field is outside the bounds
-of originator_str[].
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ drivers/ufs/host/ufs-qcom.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> On the realistic path the first operand is false anyway, because the
-> only caller invokes this function when ioc->bus_type is SAS, so the
-> guard never fires at all.  The default: arm of the following switch
-> does return on an unknown originator, but it runs only after the
-> out-of-bounds element has been read.
->
-> That read is not a harmless stray string pointer: an out-of-bounds
-> char * is loaded from .data.rel.ro and then handed to printk() with
-> %s, so a reply frame carrying an undefined originator can fault the
-> kernel or expose adjacent kernel memory through the log.
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 6afb8498b8c2..5fa21c247b94 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -3059,6 +3059,7 @@ static const struct ufs_qcom_drvdata ufs_qcom_sa8255p_drvdata = {
+ 
+ static const struct of_device_id ufs_qcom_of_match[] __maybe_unused = {
+ 	{ .compatible = "qcom,ufshc" },
++	{ .compatible = "qcom,camano-ufshc", .data = &ufs_qcom_milos_drvdata },
+ 	{ .compatible = "qcom,milos-ufshc", .data = &ufs_qcom_milos_drvdata },
+ 	{ .compatible = "qcom,sm8550-ufshc", .data = &ufs_qcom_sm8550_drvdata },
+ 	{ .compatible = "qcom,sm8650-ufshc", .data = &ufs_qcom_sm8550_drvdata },
 
-[Severity: Medium]
-Is the commit message accurate about the impact of the out-of-bounds
-read?
+-- 
+2.56.1
 
-In mpt_sas_log_info(), the switch on sas_loginfo.dw.originator handles
-only cases 0 through 2 and returns in the default arm for 3 through 15.
-Every out-of-bounds pointer is discarded before any printk() call, so it
-cannot be dereferenced by %s or leak adjacent kernel memory.
-
-In addition, originator_str[] is declared without const, so it lives in
-.data rather than .data.rel.ro.
-
-The preceding paragraph also conflates ioc->bus_type =3D=3D SAS in
-mpt_reply() with sas_loginfo.dw.bus_type !=3D 3 in mpt_sas_log_info(); the
-caller checks the adapter bus type, not the bus_type bitfield in the
-firmware reply word.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214070843.4643=
--1-zzz4android@gmail.com?part=3D1
