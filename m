@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235729;
-	b=ow19+SBABezB8ZtdZWdhtAYBrCOOVTZU66BYYqYXbkk+1eh4c/78d23MylRCBsMuOTLF
-	 v4JmboF3S+iTg6kvAm29Uqrx6Tejbphixbldb/v6DOMtQuKRNHO8ytsyrucXhzcb+tjfh
-	 Pdf0WOUaoXiHBu7qeH4U8FXVLOSbZ1wTfh2Cc8deRZXNEqrl6h5YrGjHQmKuVQ9K2RETJ
-	 4rhFTAg6g5VWZAIaK5z5AKlcQ+BHIohPa88L4blIvazEWeux+N/Uwzg4AxtBUxlHHGRO2
-	 3EG5T88rTL4ZeFKwMZoMnIt+ZjR0AHx+gnGiePxbVXzjaowJv0LoxM/616oM7FUgzlQ==
+	t=1797236258;
+	b=CupBX4JuAwhD/bRyesn8ZX8t5xiQJeM3ZQFnl4VA83kDMShm+nMG4sUs4GFMFy2PSW6r
+	 CtTlV4HoZbiLGH86FuczWs4PiE8965aIqCnaR2aL0wIAYU8SJazHMaB/gkQHUsftljVdk
+	 DB4MBPTr3M9iEurrdW5IibegMyPS1B1e4H9ON7+Csz45GFfqKetn0azTr2+74Zsqtfood
+	 YzZwI32s4xlcZ0b4LOpE+2c1daDsv3O6HBJ4/6avMXNy0Cm6HuJkqaxug5AHvY4iGgod4
+	 cVqp+HOj0gJBB5zTDCgQgh9ahUnISPUDFsGHq4HmMiBv6nNzSsL8YLKsmLM4a8BB0Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235729;
-	h=DMARC-Filter:DKIM-Signature:Content-Type:Subject:X-Mailer:
-	 Content-Transfer-Encoding:X-Original-From:To:Cc:Mime-Version:From:
-	 X-Lms-Return-Path:Date:Message-Id;
-	bh=fL+aknpHMXGiAUWLSXGBBmHUKXW46MXBdlJwug1owAI=;
-	b=wjaUxAaX42NqYSu2tR1y3pJrb5qNSzNjYm0raWj4RHN+vry5qYSXeu2SUmey7xoAYrOA
-	 JLZ1nvze2xu69PzifOKFxsZEAoltMjFHN8LmmZnBuVyteOdAUznnLszx5kqTtpgfPHnNz
-	 c6XkXcVeq1UxAMPBdpGSx8G5Gfge4sEqp/MLfpsFk+LDj0nHnymjFZB8lZk1iiT1vGLND
-	 fXNUgtghMgbkqXAJ2SidZAlCRfZgJIfBCp5xI7xvEPmbMKS6Lvjwxrz1b60UmcpUbbohT
-	 uvDNrRO62B3pbny0vE9qv1mZTajjgq52RmBY3CtXbdKBHD2Emtng9FGUhWLV+hOb0Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236258;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DrdAGJ9tjdOpjNxIiARzk0Mr/FsfVNc8fEPUZyXAqxg=;
+	b=q3sEPMNpwUtrSxMf5hxqB5XpbcJWk2/3PudiSjqZ3e111+4eaK6vggXYY0Tl/7NFqyrA
+	 v4dhffns2mxu6awewCe6my7G5rT9P177NfmH71sqtRacZadT7NqNOovMYzjZnhm7wpMCv
+	 qkobMmFsZMqLyJoRm4uB0JCTtaEp5R0vDqeSKNmDoYSSMyR4UAbBIOd/vrUr0fLTfSSTr
+	 YBJDS43BIrWy5R1GzStnGu54U/KGV4tceV4I5AEHt6HCi0qCu+uFBkSa/bK+ZEXcdsAk1
+	 OuxIPhJ85h4xCDrNdhFRVAUCMt74HUTGaklhNn7XMRkc87F9Ks2F1A4UJ8xYg0tHaNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ikwDa5hV;
-	arc=none smtp.remote-ip=209.127.231.111
-Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGemTWnI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465B0606A31D
-	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 08:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 465B0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B998606A682
+	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 08:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ikwDa5hV
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797235723; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=fL+aknpHMXGiAUWLSXGBBmHUKXW46MXBdlJwug1owAI=;
- b=ikwDa5hV0i2G4m22W1VS7G46jUN9s/Fqkjw3hQzeNb7jcMWxQQrlD1esbKuQ3XwcPf9bVE
- 3v3QgOUqgTjgTNoPA+1mcyOyq1HGCXnrc8SaDpJn5q3EnW8fZBRkl7DuXX4FDr/d185eu/
- plSia/puMkflsEgZmSLN9WPOEpMu6hOH4mWmby5P+Rj8wgoVwTICMOfRz480nM7IJnD1vM
- FxlhKOFtBTaU6QWTuKtj9niYrG2E9FZ2bY5Bu4cH6r5p5kwO5gF8hGMnQstmt6joP92JI+
- 8unwfh/GRh7WWRBjpnAS8JKJpRqEm0IqKN1sWRVkJBokD34FVDkge+PPFPYqWw==
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH] scsi: sd: validate mode data before MODE SELECT
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Transfer-Encoding: 7bit
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-To: <linux-scsi@vger.kernel.org>
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, <linux-kernel@vger.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGemTWnI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85D831F00936;
+	Mon, 14 Dec 2026 08:17:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797236257;
+	bh=DrdAGJ9tjdOpjNxIiARzk0Mr/FsfVNc8fEPUZyXAqxg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=kGemTWnIqzfCsZ2RzVA4mPebpj8dqfq5zgL9uZ1g6DFxnqwgnu7qWN9QruwXe4F0G
+	 y2P+3khxy1iGskEcReNiioAK0KRD5QkZPnkNNwvdnREajEbI1ooipRSPGAsX585fm3
+	 AFVWAAzTNXaTy6qMAezctD5sZ78bz3SnlgsA8p7HtG8SyaA087Ov8bG8FOzuKoQEM4
+	 ElI7GE99UwYhgqGy1wFkAMEFaWqT6YBAQzMIaMRE5gpFTeU2YeDS5Qvo6aREbNvhZh
+	 5CYxnyorXVT3/8YbzX20OjXeu0dZ+TtlCP+X2/edHEnBvjX0xpbckvPolYuNpjWyrX
+	 9YEhp1BVejbRQ==
+Message-ID: <sashiko-outbox-268076@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: sd: validate mode data before MODE SELECT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiacheng Xu" <jiacheng.98@bytedance.com>, linux-scsi@vger.kernel.org
+In-Reply-To: <20261214080807.1646-1-jiacheng.98@bytedance.com>
+References: <20261214080807.1646-1-jiacheng.98@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,73 +57,44 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-X-Lms-Return-Path: <lba+26b1fa40a+1cbc8c+vger.kernel.org+jiacheng.98@bytedance.com>
-Date: Mon, 14 Dec 2026 16:08:07 +0800
-Message-Id: <20261214080807.1646-1-jiacheng.98@bytedance.com>
+MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 08:17:36 +0000
 
-cache_type_store() uses a 64-byte stack buffer for MODE SENSE data. It
-limits the MODE SELECT payload length to the buffer size, but calculates
-the payload pointer independently from the mode header and block
-descriptor lengths.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] scsi: sd: missing Fixes trailer for cache_type_store() bug fix
+--
 
-A malformed MODE SENSE(6) response with a length of 68 bytes, a
-four-byte header, and no block descriptor makes the current code pass
-64 bytes from buffer + 4 to scsi_mode_select(). This reads four bytes
-past the end of the stack buffer.
+commit 69c1c662eb7faed8aa57872f8df165bf3875bd2c
+Author: Jiacheng Xu <jiacheng.98@bytedance.com>
 
-Bound the reported mode-data length by the size of the local buffer, and
-validate the header and block descriptor lengths against the remaining
-space before calculating the payload pointer. Reject responses that do
-not contain the cache mode-page fields instead of reading beyond the
-buffer.
+> scsi: sd: validate mode data before MODE SELECT
+>
+> cache_type_store() uses a 64-byte stack buffer for MODE SENSE data. It
+> limits the MODE SELECT payload length to the buffer size, but calculates
+> the payload pointer independently from the mode header and block
+> descriptor lengths.
+>
+> A malformed MODE SENSE(6) response with a length of 68 bytes, a
+> four-byte header, and no block descriptor makes the current code pass
+> 64 bytes from buffer + 4 to scsi_mode_select(). This reads four bytes
+> past the end of the stack buffer.
+>
+> Bound the reported mode-data length by the size of the local buffer, and
+> validate the header and block descriptor lengths against the remaining
+> space before calculating the payload pointer. Reject responses that do
+> not contain the cache mode-page fields instead of reading beyond the
+> buffer.
+>
+> Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
 
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+[Severity: Low]
+This fixes a stack out-of-bounds read/write in cache_type_store() that dates
+back to the original sysfs cache_type implementation.  Should this include:
 
----
- drivers/scsi/sd.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+  Fixes: 6bdaa1f17dd3 ("[SCSI] allow displaying and setting of cache type v=
+ia sysfs")
 
-diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index dc45df819c426a01615eeaf8ee23a3c6094bbf7c..9291e794f8ad170dfd1774b546b56ae0b763f4d1 100644
---- a/drivers/scsi/sd.c
-+++ b/drivers/scsi/sd.c
-@@ -227,6 +227,7 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
- 	char *buffer_data;
- 	struct scsi_mode_data data;
- 	struct scsi_sense_hdr sshdr;
-+	size_t avail, offset;
- 	static const char temp[] = "temporary ";
- 	int len, ret;
- 
-@@ -268,10 +269,22 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
- 	if (scsi_mode_sense(sdp, 0x08, 8, 0, buffer, sizeof(buffer), SD_TIMEOUT,
- 			    sdkp->max_retries, &data, NULL))
- 		return -EINVAL;
--	len = min_t(size_t, sizeof(buffer), data.length - data.header_length -
--		  data.block_descriptor_length);
--	buffer_data = buffer + data.header_length +
--		data.block_descriptor_length;
-+	avail = min_t(size_t, data.length, sizeof(buffer));
-+	if (data.header_length > avail)
-+		return -EINVAL;
-+
-+	offset = data.header_length;
-+	avail -= data.header_length;
-+	if (data.block_descriptor_length > avail)
-+		return -EINVAL;
-+
-+	offset += data.block_descriptor_length;
-+	avail -= data.block_descriptor_length;
-+	if (avail < 3)
-+		return -EINVAL;
-+
-+	buffer_data = buffer + offset;
-+	len = avail;
- 	buffer_data[2] &= ~0x05;
- 	buffer_data[2] |= wce << 2 | rcd;
- 	sp = buffer_data[0] & 0x80 ? 1 : 0;
-
--- 
-2.47.0
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214080807.1646=
+-1-jiacheng.98@bytedance.com?part=3D1
