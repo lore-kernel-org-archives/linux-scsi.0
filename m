@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234858;
-	b=TJQP0QLyDSe78cJDmGUQXwV7abyxDARAeX4tn5jVfKC0YAiI/zps16S7xf/HNazOTsym
-	 pLNFgIE6rQ5QpRUS9CGRfVi25waq/p1U3kdaDxI6SMSWgylbRCrdWa5a6+10iofsNEz4t
-	 EVY0CLa8XqqOtnR+Kzz37QL8XWFw4aBXpTyxRh624BagB/3pxMn2BkAuJsfFL05sKpUMO
-	 tijlJ3fS/Qtq1F30OJEdcCcsLafOIkjbgKrH5gSdbrx03+/t9Vrlm3lJ8XSDAZwr3SVTl
-	 LP9ouSG6v+AeBP3ERFEK1Td5zLfWYSr/vc+/Ewc2XoObcMW28+7i6u1pjiQPm2ISDiw==
+	t=1797235729;
+	b=ow19+SBABezB8ZtdZWdhtAYBrCOOVTZU66BYYqYXbkk+1eh4c/78d23MylRCBsMuOTLF
+	 v4JmboF3S+iTg6kvAm29Uqrx6Tejbphixbldb/v6DOMtQuKRNHO8ytsyrucXhzcb+tjfh
+	 Pdf0WOUaoXiHBu7qeH4U8FXVLOSbZ1wTfh2Cc8deRZXNEqrl6h5YrGjHQmKuVQ9K2RETJ
+	 4rhFTAg6g5VWZAIaK5z5AKlcQ+BHIohPa88L4blIvazEWeux+N/Uwzg4AxtBUxlHHGRO2
+	 3EG5T88rTL4ZeFKwMZoMnIt+ZjR0AHx+gnGiePxbVXzjaowJv0LoxM/616oM7FUgzlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234858;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=Qu6uj+oJ6tOS8A62cxv/lrXoYOx1TPOD1nhWjIKbXn8=;
-	b=hg0Ujyda0LOS/I6UUinrcQ3TrcdWrIp1PIc35QIWUE7XASOPuRgcAGmhcPpnsKqdW+f5
-	 q90us8NRRmyPkPLdMQl9c5EzkVAwq4WCS9I45BP6E8VmxRMUqslZoAwXA+FMji8Lj25MA
-	 hMwqBrbm++oHuXQoDsYFZd7k8+AWxPmrNjyTgG8MsmXw8A8EoK2hpn6fmnksUm+TYa3xC
-	 QYK1lfczwxKmRLbv25fegdqBD9gwZbWbHjTI8k+KWi/Koe49kSikIjbgRCk5x/KwAAE3B
-	 Qh6zt0dnoLH7N09VNABEQU9RvRZedXCNJcOXc5jIF0KCynsAo89DFFCWPMHx9ZzH8XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235729;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:Subject:X-Mailer:
+	 Content-Transfer-Encoding:X-Original-From:To:Cc:Mime-Version:From:
+	 X-Lms-Return-Path:Date:Message-Id;
+	bh=fL+aknpHMXGiAUWLSXGBBmHUKXW46MXBdlJwug1owAI=;
+	b=wjaUxAaX42NqYSu2tR1y3pJrb5qNSzNjYm0raWj4RHN+vry5qYSXeu2SUmey7xoAYrOA
+	 JLZ1nvze2xu69PzifOKFxsZEAoltMjFHN8LmmZnBuVyteOdAUznnLszx5kqTtpgfPHnNz
+	 c6XkXcVeq1UxAMPBdpGSx8G5Gfge4sEqp/MLfpsFk+LDj0nHnymjFZB8lZk1iiT1vGLND
+	 fXNUgtghMgbkqXAJ2SidZAlCRfZgJIfBCp5xI7xvEPmbMKS6Lvjwxrz1b60UmcpUbbohT
+	 uvDNrRO62B3pbny0vE9qv1mZTajjgq52RmBY3CtXbdKBHD2Emtng9FGUhWLV+hOb0Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=J72wcS3n;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ikwDa5hV;
+	arc=none smtp.remote-ip=209.127.231.111
+Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E6A606A329;
-	Mon, 14 Dec 2026 07:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E6A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465B0606A31D
+	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 08:08:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 465B0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=J72wcS3n
-X-UUID: 8caf7912f79311f1b9cf3d4034dccee2-20261214
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=Qu6uj+oJ6tOS8A62cxv/lrXoYOx1TPOD1nhWjIKbXn8=;
-	b=J72wcS3nrtRKL/TsT3bamt1nSfmPIz11Qwn7Xj460Fc8yCoc5nq84dB0L3aT76aMyQFXZJuTC88w8ayxfkwcR9iDC8iyyycCBsdcO9PVXhV/i7abw972COGiYTNJ2HEGUlNbSPSyR79U6gNBhr5NfwgZp5wEtVFKe/3+qGbmJY0=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:baaeea23-8a18-4fad-bdb8-2540efec60e6,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:e8edc765-4590-48ff-b272-d50ba242e6dc,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|136|160|836|865|888|898,TC:-5,
-	Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil
-	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
-	0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8caf7912f79311f1b9cf3d4034dccee2-20261214
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw01.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2067134360; Mon, 14 Dec 2026 15:54:11 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 15:54:10 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 14 Dec 2026 15:54:10 +0800
-Message-ID: <f5d0a69c3487115851745eebce892dd7912e96b4.camel@mediatek.com>
-Subject: Re: [PATCH v13 07/15] ufs: dwc: Export common clock divider and
- link status helpers
-From: Peter Wang <peter.wang@mediatek.com>
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
-	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
- Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
-	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
-	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
-	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
-	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
- Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
-	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
- Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
-	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
-	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
-	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>,
-	"Frank Li" <Frank.Li@nxp.com>
-Date: Mon, 14 Dec 2026 15:54:10 +0800
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
-References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
-	 <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ikwDa5hV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797235723; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=fL+aknpHMXGiAUWLSXGBBmHUKXW46MXBdlJwug1owAI=;
+ b=ikwDa5hV0i2G4m22W1VS7G46jUN9s/Fqkjw3hQzeNb7jcMWxQQrlD1esbKuQ3XwcPf9bVE
+ 3v3QgOUqgTjgTNoPA+1mcyOyq1HGCXnrc8SaDpJn5q3EnW8fZBRkl7DuXX4FDr/d185eu/
+ plSia/puMkflsEgZmSLN9WPOEpMu6hOH4mWmby5P+Rj8wgoVwTICMOfRz480nM7IJnD1vM
+ FxlhKOFtBTaU6QWTuKtj9niYrG2E9FZ2bY5Bu4cH6r5p5kwO5gF8hGMnQstmt6joP92JI+
+ 8unwfh/GRh7WWRBjpnAS8JKJpRqEm0IqKN1sWRVkJBokD34FVDkge+PPFPYqWw==
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH] scsi: sd: validate mode data before MODE SELECT
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Content-Transfer-Encoding: 7bit
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+To: <linux-scsi@vger.kernel.org>
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, <linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -107,19 +60,73 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MTK: N
+Mime-Version: 1.0
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
+X-Lms-Return-Path: <lba+26b1fa40a+1cbc8c+vger.kernel.org+jiacheng.98@bytedance.com>
+Date: Mon, 14 Dec 2026 16:08:07 +0800
+Message-Id: <20261214080807.1646-1-jiacheng.98@bytedance.com>
 
-On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
-> Make ufshcd_dwc_program_clk_div() and ufshcd_dwc_link_is_up()
-> available to
-> DWC-based platform glue drivers. These helpers are needed by platform
-> drivers that must program the controller HCLK divider and verify link
-> state
-> during their vendor-specific initialization flows.
->=20
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> ---
+cache_type_store() uses a 64-byte stack buffer for MODE SENSE data. It
+limits the MODE SELECT payload length to the buffer size, but calculates
+the payload pointer independently from the mode header and block
+descriptor lengths.
 
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+A malformed MODE SENSE(6) response with a length of 68 bytes, a
+four-byte header, and no block descriptor makes the current code pass
+64 bytes from buffer + 4 to scsi_mode_select(). This reads four bytes
+past the end of the stack buffer.
+
+Bound the reported mode-data length by the size of the local buffer, and
+validate the header and block descriptor lengths against the remaining
+space before calculating the payload pointer. Reject responses that do
+not contain the cache mode-page fields instead of reading beyond the
+buffer.
+
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+
+---
+ drivers/scsi/sd.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
+index dc45df819c426a01615eeaf8ee23a3c6094bbf7c..9291e794f8ad170dfd1774b546b56ae0b763f4d1 100644
+--- a/drivers/scsi/sd.c
++++ b/drivers/scsi/sd.c
+@@ -227,6 +227,7 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
+ 	char *buffer_data;
+ 	struct scsi_mode_data data;
+ 	struct scsi_sense_hdr sshdr;
++	size_t avail, offset;
+ 	static const char temp[] = "temporary ";
+ 	int len, ret;
+ 
+@@ -268,10 +269,22 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
+ 	if (scsi_mode_sense(sdp, 0x08, 8, 0, buffer, sizeof(buffer), SD_TIMEOUT,
+ 			    sdkp->max_retries, &data, NULL))
+ 		return -EINVAL;
+-	len = min_t(size_t, sizeof(buffer), data.length - data.header_length -
+-		  data.block_descriptor_length);
+-	buffer_data = buffer + data.header_length +
+-		data.block_descriptor_length;
++	avail = min_t(size_t, data.length, sizeof(buffer));
++	if (data.header_length > avail)
++		return -EINVAL;
++
++	offset = data.header_length;
++	avail -= data.header_length;
++	if (data.block_descriptor_length > avail)
++		return -EINVAL;
++
++	offset += data.block_descriptor_length;
++	avail -= data.block_descriptor_length;
++	if (avail < 3)
++		return -EINVAL;
++
++	buffer_data = buffer + offset;
++	len = avail;
+ 	buffer_data[2] &= ~0x05;
+ 	buffer_data[2] |= wce << 2 | rcd;
+ 	sp = buffer_data[0] & 0x80 ? 1 : 0;
+
+-- 
+2.47.0
