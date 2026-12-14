@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253379;
-	b=mzdrQNSvLJdu0ZEexxvhlcpC5+fEUEub9hbLx9kn5pcg9TC7l2dKSn/r2JKHLub7z3/7
-	 Nzmg08yeGwDU26zTDymIm9XQ2e5Y76wgTZLq6TaFMjo8ItpIyikUi+1d8KXPoKqXGlsLI
-	 Y6lsGjbybcZWi9Ubt+DsvCeV0nmZvTCRqRaNfL+pbw7FcJ5pcfOdpymvskvR8QtpX3UCB
-	 U6D0b58pvfDtJYPrBKLYylF0TRQU7Kf7Q2Gxhk44++USs/cMm2xkucjGVikX8GR2ji6aU
-	 VQyeQ5OWpSGrkc9RUnZF2G4TbZ/s4HgyE5Je4+h39N/NfXIWtVv6HwnUaceoDnB5mHg==
+	t=1797253381;
+	b=lIZo0wWJK4MQ03wOKMqJgRrBDxg+RLQvcs9sJxVh9RFnXUhrsROeK4o2kNaqINNaG4u3
+	 ZrsLaXrfTL2V11Sg14h5egIPv8Uh6iPUCKKBDVIagJdsjeJPNrmeaZWI/fEp2KYX44yCB
+	 C5okIgzKpURbTxEC2NkQdsPOA8vbTX/5ZCCA/vpRYN/j0zbS1CvdXCk4lBvoGwq+UlvUw
+	 tQQuPGMJsWOynl8kZh+J1/75OJ3mTJvaXFULJiRXYb5u1YkajdAohOMccvvbtkShJZndW
+	 rtkPJCSvxdVA7OavxCrERts9RPte7ALB2v4UshUpdXUbgwuspue6hipiV6X+xONGNPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=7M02CweA3gzVtXX9zxgH3iiXfqfPFHvFU3RYxRUibW8=;
-	b=Ui9hnTnF+xFKhOfjN63lpI8UA/ADC9xi6x8VTzX7OtSUhuWai0vfSwvIkPeOo4gYqq4f
-	 W0wi/j9ODDJnn1bW3MRmI2iTTW9s8dzBxC3RnDdBPBQDi2bCPm05as+o+ekdRFHACCiKB
-	 NM3XWrUIbStE5LJs0pvmj04zQuSjMUZKwgV3XeITsIuaUbFnf8vOF+rz/QeYJO4GKqsFi
-	 QAYvV+d5QLOMzXvne9ZmXi9/mOL6MVRMu46vGtmRGIoTC4mZqPGvnrcYrXXdIXih3VpaN
-	 FBOcDLkeganwEwayqUPDoxU3LcS9K3YztUJnHjGivzwKGatMNvkOQsRYl/eJ8iOiBEA==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=6iMbxkY02SrSYru5cKpZWegaumNJrJQwlc/AVS+GMD0=;
+	b=AvXri2tgtX2aUtXlgOXcAg/xq4q5zeuS6cu6faO8BaEc9r+oR5nsFMhqDNObkJrj/AqL
+	 aSSjFi8oLWGk4J2WjQfyRAf4YycYkz44JqROGUut221+wG8BgeT8ToPNiMiqVgcXELPGm
+	 DG3gx9Q5pnW87KUhnMOX40CImTftVew6/aA2Silco7CCAqqilo4pmp5jG5hKrUahO5Rd2
+	 SsNiShKaZMNLKC9W0YL4l4iWAwLergIBc7Ze3NeZRPSlTcFBONt5W+ai1bvgEX8N1KcBn
+	 0cilKghfnFohlpDI/hu94XmakflhZ89YCTOPvU727rc9sfA3HiQyD5MfUxYO36Vd9uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NFj/18YQ";
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oH+m29kN;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736A5606A68F
-	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 13:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 736A5606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8458606A686
+	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 13:03:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8458606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NFj/18YQ
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04f61282dso16632875ad.1
-        for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 05:02:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oH+m29kN
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f020d0169eso16640475ad.0
+        for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 05:03:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253377; x=1797858177; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7M02CweA3gzVtXX9zxgH3iiXfqfPFHvFU3RYxRUibW8=;
-        b=NFj/18YQCYv1iCSQrn3g+iuw3g7i/gFKdIcHL3Gi1CBJyFoJ65fG9ISGQf7F6GhCLf
-         PQH2Yhy1j1er/vq80UGmOiEnBHYNSnhBpi3zRxMexyOGopwIfWYfwV/cIIKFrZHjOn4M
-         QQDul5D+MmgJdQlRUVDAbasZfkEM3fj5lzZRX30X8AgDCY0hPh8Ii+uMf9zol/UcwVR9
-         KW1MmPFhmLaH0BjC2gWReOS+GatzwBjjBsK25lg39KW+2eAazIiFNQIUq6LbRWoJL84i
-         0Yr98X7561PO+eoj4mFuyfr4Y47SbZTYTAEy4c6u7NG/MhvVSrZ7VR3mc+41VoVuAht2
-         u7dg==
+        d=gmail.com; s=20260707; t=1797253380; x=1797858180; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6iMbxkY02SrSYru5cKpZWegaumNJrJQwlc/AVS+GMD0=;
+        b=oH+m29kNhcomooSy2P9j7viDGC6FwOWkBCM4ZcYtpc3J/KX/aYIAjIK0Y2fQlOfg/F
+         9jA6q8yMKwQhZ1ctFZJVVJylMY7dmM9rUkEysDpBq6LMZyoA2oMiP9/XmZ+GArpr/4ue
+         6uDwBhva3dUF+PtiUPTjbxLHzADth9KOlAaGaQ8++rP34OGCCLe4l8+sPpAGYL4hKZd0
+         8TBzhth6OOmzGwXLFpXZj910Cw1MKH6pJsw2hvPw1o+DKMXpKubmmj9xplGRU0bxYiIa
+         PKrkDHBG7acYLP1NtfLrJY60T+umPdi8l3nDYexnljGM4rrZ++/NGARm8ZBGNYEPhZQ3
+         ZQuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253377; x=1797858177;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7M02CweA3gzVtXX9zxgH3iiXfqfPFHvFU3RYxRUibW8=;
-        b=vOG4GrN68iGyxdbiKphq/kkH0ONWyv1O92DkY1rlG74HaBOjVYd03d1nKMY2ZkuTJW
-         7GjQGXKzGkZFo3eFfhGOafldGql4zUpqQ2EcdY6EU0NzPGhxJxkmxDeXOERIOCyfednA
-         d8Pqh5yF10dYukJ/SgaVHXl5U1PhfpHJOKzvtXDqcuMXacuYpIXvH1QwP11HM1qUK/fy
-         T03DAvRF0UHvWY61/yplR2jmoRBTWb4dYrCr/l3X9pXVyAZhimjAu1q/epRpN+rHa67m
-         cmhyGrGhaA80IE2rm9gK8ZRmnN7lG2atwhzLXSGTsRLiEMkvu+MzBueFAhPBBJbVLQ+H
-         mrxw==
-X-Forwarded-Encrypted: i=1; AL+hErHztBCIBOUM45GrF2DLeqdN+2KIYI0L4L+ZtxZsuac1rHQfPOEH4HZRlYp95diR90Je+XFLJYczrvW8@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2bsXKsSc4xomh7b60QQf2QvUKdlgvWisXC/VNfS2ppUl7yLgr
-	ZIzB+Wzf/NICgjLSah8zYwuo2Wyp2aGMUSA0urZM+p+uJCHJpTqzWCIN
-X-Gm-Gg: AZFdTZeBHfDnRYHJqecvIhm77M+Tj0sjsmIkD3nvSGXL6SoS9sTBgk72tBNPSGuU0ID
-	GAtg8oZ7r/iT7Q3aB8M2WNWEO2lyr7V3Mq3GIlk6F7YodmVW1PW+3dUqd+J8VEnLaCRgEH4++6c
-	p25AwWcd1AsqOOE5gtJOoOBNtp/XrY8K0ax3rWMtsqDUinrC+TDf6uIR+cA0cL4Vjlj6kj8jgMj
-	JgQP/dcQ5wVYGlKEvTDtEw6p78nimAo/OKnC8I9YJV9uHVialk4DRnqBjxWyecV2mDY/SMSTHxw
-	pCrPuyUn9d8k4IHBvCF78EcBdBPcLVXWZTpp1vC2dcsaGHbnNHd/T8vp/f9elrNq8tf1yJiUmYW
-	pVGX8PfkovjeNgUXPVlm40/JRFZHgbe6+3ezO3vKusd8R7CHeQxDExmI1vjKFba0CMZ37fQ0ELE
-	PGTA1Dwo7EBJh8p7LhTCAOBg7RNI1Kc98vq1OwE4NGmLx065lM8ozhMMi39UHOyOrNzW8+0qcc1
-	G6GaUK72DUh3/Uq7vAM7aHI0lAWMDimHFTiG5Lkr09aywKRNkO56UGwA1aUT3oZeAerM+ItsyNf
-	x4T/h97Z1P/UQKQ7djXJ1f/eIxw=
-X-Received: by 2002:a17:903:3da6:b0:2ed:2b43:483c with SMTP id d9443c01a7336-2f4a92da396mr38187265ad.38.1797253376479;
-        Mon, 14 Dec 2026 05:02:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797253380; x=1797858180;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6iMbxkY02SrSYru5cKpZWegaumNJrJQwlc/AVS+GMD0=;
+        b=bU73F/5BVHY5uy0ukIohq6z5mjPLyZNZwMVQxB7wjPeRWjEAAf/InstM3PbFkolZYO
+         J3jO+ytgWuEgNZKV1FTuKs8JtrtVFDMLhaMYWEHAhLiqrJeBnZqzyyS0YTsxu+5lkaHQ
+         bXuEydZfybRaQgA/htsRW6HrWReMudrRI6wIkwnIO7Hct0YrIEwtCTCklWROcaNi8hTF
+         MAe4jObeHA4kZGh3WjMDBMWNzdwlXChHqK46ayzJ0wKMsg5XhWqDtm7nehCPQBaNljHS
+         uo9ERTGzbZhobD0HugEp0Z8CXbEm3X9iSOq6nED+sNSO+VXNYSMSA0gPy2lEVzpkFrOw
+         Cnrg==
+X-Forwarded-Encrypted: i=1; AL+hErEdblvBMfOSQCiO9LEHKMrgXzzL/RP3yb2/BHFsnQ1XgbKCdoNPGIJy0WQQ0gG1Ey1hrNC9+co3rzuI@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8+FZFGz0BKzxGIXC08pzBZisoT6oRPF1Dq2g0OY6bQFvqTHt9
+	GcPryfE/b6AxnuT62aZYUwm8MoPTVhiGaFoccfGJNSz5b2h6MGDHVx+P
+X-Gm-Gg: AZFdTZfoGgB8rIhp3vQBXeLF2UF5bUr3zWFyuclSbTfJMCfxz/CigFnYK1WZWyrNS5B
+	kQ8EVvMdrCvHO1i8NA0j/hb91yPrX+lsdZaFu5Eyt3WaX3U5L4AgfEZRasNqNjyj7sga5Du14p+
+	iO7i5XXKc4broyE4pqyxny4eldzp2qV8D5gySsgMAZouHBy6y1KFLpiCLQfd4rtJDvM/s/CqHAZ
+	F1WFUvGW95DU2NTmRnlsUz8Mofu0dc82FZjPy5vt5hHQs8L433a32FBJsBptyaSusdQ8HWrBTtI
+	HE+RKwhQH98e7kYBbqaM4oXgya3/sEWArutt1SHdyYi+cbj6gIkL09ymiMDhfxmd7XCcN2UXCk6
+	c41/NVzZQFfVPsjBosK3Zh8iz7n8VFonJbZY2avzwZOrCQBKzPaVi6GL8ogFIOAGjB9UUAt+neg
+	uczbil+40FPx0iNboT+GpzB4fhixEXofMiTZwLP3IG0K2l748L8S8Iiv3ndtglzYdahQM/+DZS5
+	56IuY4Smp4rZdRYp+7VyGeWhUCjGlMEpnGezs/gdlfsq5oaulMiaORyDdCp1x8Kr/QyPk/mlqPO
+	vwWeUyu2xws0XbyjY8/81rOc2jrA
+X-Received: by 2002:a17:902:e803:b0:2ed:c9bf:9570 with SMTP id d9443c01a7336-2f4a92b91a8mr51806015ad.26.1797253379942;
+        Mon, 14 Dec 2026 05:02:59 -0800 (PST)
 Received: from [127.0.1.1] ([182.220.65.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.02.53
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.02.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:02:56 -0800 (PST)
+        Mon, 14 Dec 2026 05:02:59 -0800 (PST)
 From: Chanho Park <parkch98@gmail.com>
-Subject: [PATCH 0/6] scsi: ufs: exynos: Fix ExynosAutoV9 link setup and
- clock gating
-Date: Mon, 14 Dec 2026 22:02:45 +0900
-Message-Id: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
+Date: Mon, 14 Dec 2026 22:02:46 +0900
+Subject: [PATCH 1/6] scsi: ufs: exynos: Program the Auto v9 UniPro clock
+ period via APB
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -94,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPXoH2sC/yXMMQ6DMAxA0asgz7XkBIREr1J1CGDAHZIqThAIc
- XdCO77h/wOUo7DCszog8ioqwReYRwXD4vzMKGMxWLKtsaZB3nYf1OUU1g7zpLgETUi1Y6oNNZY
- 6KO038iTb7/t6/625//CQ7hmc5wUqobJ5eQAAAA==
-X-Change-ID: 20261214-exynosautov9-ufs-host-03ae03104209
+Message-Id: <20261214-exynosautov9-ufs-host-v1-1-e191348a384b@gmail.com>
+References: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
+In-Reply-To: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
  "Martin K. Petersen" <mkp@kernel.org>, 
  "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
@@ -108,37 +107,74 @@ Cc: Peter Griffin <peter.griffin@linaro.org>,
  Chanho Park <parkch98@gmail.com>
 X-Mailer: b4 0.16.0
 
-On ExynosAutoV9, five local DME writes fail during boot. The first
-link startup also skips PCS programming because the driver has yet
-to read the lane counts. At shutdown, accessing HCI_CLKSTOP_CTRL
-after the core clock stops can hang the system.
+Programming PA_DBG_CLK_PERIOD (0x9514) via DME fails during cold
+boot on ExynosAuto v9. The v9 UniPro block takes the clock period
+at APB offset 0x44 in units of 1/16 ns.
 
-Program the UniPro clock period over APB and skip the unsupported
-RX sync mask sequence. Read the lane counts before PCS setup and
-use the standard RX selectors. Gate and ungate the internal HCI
-clocks while the core clock is running.
+Give v9 its own UIC attributes to suppress the Exynos7 DME write.
+Program COMP_CLK_PERIOD before PCS setup and share the period
+calculation with GS101.
 
-Track PHY initialization and power references separately in the
-Exynos host driver. Serialize reference changes during suspend and
-link recovery, and protect the PCS override across all lanes.
-
+Fixes: cc52e15397cc ("scsi: ufs: ufs-exynos: Support ExynosAuto v9 UFS")
+Signed-off-by: Chanho Park <parkch98@gmail.com>
 ---
-Chanho Park (6):
-      scsi: ufs: exynos: Program the Auto v9 UniPro clock period via APB
-      scsi: ufs: exynos: Read lane counts before Auto v9 PCS setup
-      scsi: ufs: exynos: Skip RX sync mask programming on Auto v9
-      scsi: ufs: exynos: Gate Auto v9 HCI clocks while the core clock runs
-      scsi: ufs: exynos: Track the PHY references held by each host
-      scsi: ufs: exynos: Fix Auto v9 PCS lane programming
+ drivers/ufs/host/ufs-exynos.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
- drivers/ufs/host/ufs-exynos.c | 285 ++++++++++++++++++++++++++++++------------
- drivers/ufs/host/ufs-exynos.h |   8 ++
- 2 files changed, 212 insertions(+), 81 deletions(-)
----
-base-commit: 4ff20abe28d65a0c52f0b280008fcfb93c3ee2b2
-change-id: 20261214-exynosautov9-ufs-host-03ae03104209
+diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+index 3bcbc9ebbb28..3c2ed9b67e80 100644
+--- a/drivers/ufs/host/ufs-exynos.c
++++ b/drivers/ufs/host/ufs-exynos.c
+@@ -262,6 +262,11 @@ static int exynosauto_ufs_post_hce_enable(struct exynos_ufs *ufs)
+ 	return 0;
+ }
+ 
++static u32 get_mclk_period_unipro_18(struct exynos_ufs *ufs)
++{
++	return div_u64(16ULL * NSEC_PER_SEC, ufs->mclk_rate);
++}
++
+ static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
+ {
+ 	struct ufs_hba *hba = ufs->hba;
+@@ -271,6 +276,8 @@ static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
+ 	rx_line_reset_period = (RX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
+ 	tx_line_reset_period = (TX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
+ 
++	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
++
+ 	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
+ 	for_each_ufs_rx_lane(ufs, i) {
+ 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD, i),
+@@ -2007,11 +2014,6 @@ static int fsd_ufs_suspend(struct exynos_ufs *ufs)
+ 	return 0;
+ }
+ 
+-static inline u32 get_mclk_period_unipro_18(struct exynos_ufs *ufs)
+-{
+-	return (16 * 1000 * 1000000UL / ufs->mclk_rate);
+-}
+-
+ static int gs101_ufs_pre_link(struct exynos_ufs *ufs)
+ {
+ 	struct ufs_hba *hba = ufs->hba;
+@@ -2176,8 +2178,14 @@ static struct exynos_ufs_uic_attr exynos7_uic_attr = {
+ 	.pa_dbg_opt_suite1_off		= PA_DBG_OPTION_SUITE,
+ };
+ 
++static struct exynos_ufs_uic_attr exynosauto_uic_attr = {
++	.tx_trailingclks		= 0x10,
++	.pa_dbg_opt_suite1_val		= 0x30103,
++	.pa_dbg_opt_suite1_off		= PA_DBG_OPTION_SUITE,
++};
++
+ static const struct exynos_ufs_drv_data exynosauto_ufs_drvs = {
+-	.uic_attr		= &exynos7_uic_attr,
++	.uic_attr		= &exynosauto_uic_attr,
+ 	.quirks			= UFSHCD_QUIRK_PRDT_BYTE_GRAN |
+ 				  UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR |
+ 				  UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR |
 
-Best regards,
---  
-Chanho Park <parkch98@gmail.com>
+-- 
+2.43.0
 
