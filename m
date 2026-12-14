@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204732;
-	b=YHox99Wh5A5ob3dH05c9BHbeGnUaCFFk9XN1PKjzPLjHnRAaLOETI+mDo63Nag7pk7GJ
-	 0bw+fKYKe1e7jTxsWq19OLJAo0831cA1PjDdi4smQIOVQ6EW3fX771lFCq09nixuAQpWy
-	 2EtRwYso+PJM1Jr5ZxGvNdUr2ZmpNFCegQpJ5tnIp4/qUy3s5SntnPVUjgU/gNqS1MvLv
-	 FVt9M/IUO7oFncji6QOgbM+bpkin9Bjzuu4okK+CkJc4AUgNo+AmRMQITBL5hmaHIqUHf
-	 q/CJdJN++Qu+/VANSkNRi8NOzEjttkF8tTKc/su4+Q3I5rljDAZLoUF8IQiL69Lzydw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204732;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6iNAfod2NVGCDFWwUHxeDRHkqOauYX7/FS8hSQtg2w8=;
-	b=mtsDWW2B5qcdl5QOftkUiUZSAKNUlsPpRdReEPdIL185XKoQPQ/LGivXjVRsWN3TNL24
-	 A6s68TwhErZtwAjK5VJiM4wtcSS17JjdrtAjr6OmVp/7rq/94OJ7jFgfA8eDfwSrkw6YF
-	 VbXR+Ub3boRvWrBrzHjiA9CAaXXprvGdDr0yhbrgTrMkt+dj5diHlav3JeFV9prUtMuOG
-	 RCrWVv6mNb7E5IlJmApo+uvCv3OyqF1tYg9UlIbPAWjQ7MiaBoCEoaM919KDSy8zwvjdq
-	 YSpqxISBena+gaMrHQlpc/pn5bpIoqIjA1nBOIH7fzs0XjHfLckNxT1WrZUvqedNqAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYbMj7UZ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797224912;
+	b=KCTIB16IY8Pr387jmsBnWkQmme/mBQihNDwDvS+e9dIno5p6EtuMQbp8piaM/kr+oOcz
+	 uuhq1lCNDmGyjpnPb2Rcn49yG7k1GrX9vq8QW6niKqOt+bjHyoGs+1otwfF6Xei11TWZ8
+	 3phTRv0h596t8OCmglBgtJ7Fx7CqwzpCOiezJEygMNALlZY8Qpgz7Do7Ih4PVObPeqnr2
+	 ombvQE6cx6p2eILJGTUMWY+oLANBiThogyOngvrBFd7KR/R2cFkJPrtU9JeTDW1jAYigK
+	 hl6yz7P5BCQD3K7itnZFMmHnX8Gau8Dfb/BtBZLW6LIyGWvSMBNIWq5wrAGpFt849kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224912;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fiuTTedChgFfRA4Wnn16X2S75z5TxwWE3N6iyCcHSkk=;
+	b=TK17tenAkw7IEo2r4MrI5AEjFqbMp9JesR2QioiPD1e5RbMqk9EX4K1lTHWUOzeNuidW
+	 JlXd5+nzHB92AS515UK7IwEwtacFxiSsGjAP2lEPwPOE1/THcWGjt9i3o4fxyCfcXVh4E
+	 NZj6SR+ZAY1h6BOG4zaWGwO1EPIw2cfJ49qqU8mFYAuJKo5kIQBoX5o2xhoU1X2Q0TXd2
+	 p3wwuapXwLqxoXiYRo4u6sBEXv/7Bm3L2JZARLZCg9lYYo6Yb1z/RceKVfd/zLeN2fuVs
+	 9E3ILRrErEj6mPiz1Eju/e/+wV0/JqcF+Y0nOPzKei/UHjqa8rXrdwWP3r4IpIejaPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5Cd0XEE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799DA606A31D
-	for <linux-scsi@vger.kernel.org>; Sun, 13 Dec 2026 23:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB65606A31D;
+	Mon, 14 Dec 2026 05:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYbMj7UZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422581F00936;
-	Sun, 13 Dec 2026 23:32:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5Cd0XEE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797224912;
+	b=ft6M8lDkIZid6t+8k9n1Kg8RL2P2rzXEv33Mj/ck3qDUdOrePCBlz3D26o174jjrl6C1
+	 TZM79O50wIe3hE/66U4jOvqXmXNYfkwvQgoKe4SadM1sF9c0ihOJqRavk2pVzvpvfaV7j
+	 HL1QVMsk68Dcu/iNxa/sQ548Az4E4h33jLdN5s2g6lnmU14GaElslvJ1m7Pmymlm3JGmw
+	 yi0lVp1FNggIOaeTq5nNefc2yR3igODZUM7C1e2qDRkUIJnMV1OCIZ5PKndr/uGm0vhv3
+	 Cs00u2yc+4+YcwVeXKoXgNWnhMZoagwd52bm/+SXkc9UE/4b9KSOpuHNL16ac+2AyBA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797224912;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fiuTTedChgFfRA4Wnn16X2S75z5TxwWE3N6iyCcHSkk=;
+	b=Iej0mV3qy0qavs3Lnpa8usTWEu3dZjkWZWR8VDi8kxgv78T/XgccuqLYc2dPtJnqrMSD
+	 YzQ5tNAg6zGiDs5DLKu0kOFSm56t+P3MPsF2iG+JurWzx1lIig8M98tr+M6SSHh5GOBMu
+	 4ponZxZ52W8aIlwHLQz6V5T8Odd+qa+vwybq8H5tdY96amswRo5SfWEKaydeP89gKb0Aj
+	 cXgsGIY5qJdvepC6/ffy2dbK3AqcEQEktIN7JxF+h12vQBVNwibcW/YeLCfy4PnIaWfzJ
+	 3LR7KrViCZkeDI5zseZkJepsa13uMXI4iBi0C+88K8Ymn74zVFU/THGFso6kOXrM9bw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C05771F01563;
+	Mon, 14 Dec 2026 05:08:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797204732;
-	bh=6iNAfod2NVGCDFWwUHxeDRHkqOauYX7/FS8hSQtg2w8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mYbMj7UZjSa5j9R0LvHZJBcO+3Ua+E6qNwiw2S4DYQgQbadnSuOYjS6atMu3o5v3O
-	 CjwsCOv7qTy6ErsFnucaXwL8wz2VrkVbtWaFTzTMVqPBszhOrtReL9tqa/Nlaf++Oe
-	 XLZbV7VureA95RpceyzDh9jS7zRHTAPno25GfBv9jEg0ZOucnuFV3ytzyJD4EkOSxn
-	 T0+RGGHg0kksQp/KXuEaaYHmsAt4XswrJUE63aVnqYdV3ofydKjQqlaU1XGPtHrJaE
-	 Zq9UdAIQgtt4Sfv5aOTNMr+dYfVi0e38/W2swaR03SnC7aoxRHdiHePyXkgXeQkj4n
-	 iiYifTybMHnhQ==
-Message-ID: <sashiko-outbox-267453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/16] lpfc: Strengthen non-atomic checks before
- decrementing nodelist refcnt
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nigel Kirkland" <nkirkland2304@gmail.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261213233022.89178-13-nkirkland2304@gmail.com>
-References: <20261213233022.89178-1-nkirkland2304@gmail.com>
- <20261213233022.89178-13-nkirkland2304@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797224912;
+	bh=fiuTTedChgFfRA4Wnn16X2S75z5TxwWE3N6iyCcHSkk=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=M5Cd0XEEBh/HEB2BlMLgqjoFFakxdLsIom+kj+NyaTznawtI0FsxWn44ZrfkXU44X
+	 hgryGhXsd4rdBGySxpWP7R+LMCqFZhGztsp8DBRRjytbp5HKriZBhIyI9go+cUiIGv
+	 FfgJ4VG0xWjmEY3CItxXbPgQDa4hJPyUGegK6tTR31M6Bsiob7AYo77n40tnE9kiA4
+	 YyAs0dnCwEGTE3VTCAbGeQeOu4iuukQ/hwzTJNPfOEJ+GKR9Fev2qwqjKKSjDZe0dl
+	 kYWbs/GOzAdvTw79UIzz75yaTL3Rsm/H9Dp3eqTrl+YzjcgdfpK5TmmwdTh/XO9Jnq
+	 wUfiQf8n+JvIw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 381F453942;
+	Mon, 14 Dec 2026 05:08:31 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] scsi: target: core: fix use-after-free when disabling dev
+ entries
+Date: Mon, 14 Dec 2026 13:08:30 +0800
+Message-ID: <20261214050830.386-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,111 +89,120 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:32:11 +0000
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224910; l=3900;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=JRDi0hVTNIqFMQb5ROXavtIp8lr/hpwzZFXUlxtJBT8=;
+ b=/ZDANPkkQbo2g6FhBwf4orDf1vnmm+QusiPiIyDzS+EvK5tTKivkPL/id5ySqHM65yN6JffdS
+ WGwLr3eBEuaDmESfUrGjZVULcpcFl2vOAdGDpZ4eI/oMJeoL1Td05kR
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: lpfc: spin_unlock_irq() in lpfc_cmpl_els_flogi()
-  re-enables IRQs
-- [Low] scsi: lpfc: missing Fixes trailers for three pre-existing bug
-  fixes
---
+From: Bin Luo <luob87709@gmail.com>
 
-commit fd7c45e58123e9c26e3a7785b9c2f0d348cb26e6
-Author: Nigel Kirkland <nkirkland2304@gmail.com>
+Both core_free_device_list_for_node() and core_clear_lun_from_tpg() hold
+nacl->lun_entry_mutex without rcu_read_lock() and walk
+nacl->lun_entry_hlist with hlist_for_each_entry_rcu(). Inside the loop
+body, core_disable_device_list_for_node() unlinks the entry with
+hlist_del_rcu(), waits for PR references, schedules
+call_rcu(&orig->rcu_head, target_free_dev_entry) to kfree() the entry,
+and then calls core_scsi3_free_pr_reg_from_nacl() and
+target_luns_data_has_changed().
 
-> lpfc: Strengthen non-atomic checks before decrementing nodelist refcnt
->
->         Add locking to strengthen non-atomic checks before nodelist
->         reference count puts in lpfc_cmpl_els_flogi and
->         lpfc_sli4_seq_abort_rsp.
->
->         Add a test for NVME transport registration before dropping
->         the node in lpfc_cmpl_els_rsp.
->
-> Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+Because no RCU read-side critical section is held across the outer loop,
+an RCU grace period can elapse and target_free_dev_entry() can free deve
+before core_disable_device_list_for_node() returns. Advancing the loop
+cursor via hlist_next_rcu(&deve->link) then reads freed memory, causing
+a KASAN slab-use-after-free:
 
-[Severity: Low]
-This fixes three pre-existing bugs.  Should it include Fixes tags for
-the commits that introduced them?
+  BUG: KASAN: slab-use-after-free in core_clear_lun_from_tpg+0x166/0x190
+  Read of size 8 at addr ffff88800f2db510 by task test_target_tea/114
+  Call Trace:
+   core_clear_lun_from_tpg+0x166/0x190
+   core_tpg_remove_lun+0x74/0x420
+   target_fabric_port_unlink+0xee/0x1a0
+   configfs_unlink+0x30d/0x6d0
 
-  Fixes: 07caedc6a388 ("scsi: lpfc: Fix reusing an ndlp that is marked NLP_=
-DROPPED during FLOGI")
-  Fixes: 900db34ad265 ("scsi: lpfc: Add condition to delete ndlp object aft=
-er sending BLS_RJT to an ABTS")
-  Fixes: db651ec22524 ("scsi: lpfc: Correct used_rpi count when devloss tmo=
- fires with no recovery")
+  Freed by task 114:
+   kfree+0x303/0x530
+   rcu_core+0x68c/0x1de0
 
-> diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-> index 3a31b2df97d9e..db33bba891b3c 100644
-> --- a/drivers/scsi/lpfc/lpfc_els.c
-> +++ b/drivers/scsi/lpfc/lpfc_els.c
-> @@ -935,11 +935,14 @@ lpfc_cmpl_els_flogi(struct lpfc_hba *phba, struct l=
-pfc_iocbq *cmdiocb,
->  		 * trigger the release of the node.  Make sure the ndlp
->  		 * is marked NLP_DROPPED.
->  		 */
-> -		if (!test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
-> -		    !test_bit(NLP_DROPPED, &ndlp->nlp_flag) &&
-> -		    !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD)) {
-> -			set_bit(NLP_DROPPED, &ndlp->nlp_flag);
-> +		spin_lock_irq(&ndlp->lock);
-> +		if (!(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
-> +		    !test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
-> +		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag)) {
-> +			spin_unlock_irq(&ndlp->lock);
->  			lpfc_nlp_put(ndlp);
-> +		} else {
-> +			spin_unlock_irq(&ndlp->lock);
->  		}
->  		goto out;
->  	}
-> @@ -1018,11 +1021,14 @@ lpfc_cmpl_els_flogi(struct lpfc_hba *phba, struct=
- lpfc_iocbq *cmdiocb,
->  		 * registered with the SCSI transport, remove the initial
->  		 * reference to trigger node release.
->  		 */
-> -		if (!test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
-> -		    !test_bit(NLP_DROPPED, &ndlp->nlp_flag) &&
-> -		    !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD)) {
-> -			set_bit(NLP_DROPPED, &ndlp->nlp_flag);
-> +		spin_lock_irq(&ndlp->lock);
-> +		if (!(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
-> +		    !test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
-> +		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag)) {
-> +			spin_unlock_irq(&ndlp->lock);
->  			lpfc_nlp_put(ndlp);
-> +		} else {
-> +			spin_unlock_irq(&ndlp->lock);
->  		}
-> =20
->  		lpfc_printf_vlog(vport, KERN_WARNING, LOG_ELS,
+  Last potentially related work creation:
+   __call_rcu_common.constprop.0+0x7b/0x270
+   core_disable_device_list_for_node+0x2c6/0x3c0
+   core_clear_lun_from_tpg+0x10c/0x190
 
-[Severity: Medium]
-Can these spin_unlock_irq(&ndlp->lock) calls re-enable interrupts while
-phba->port_list_lock is held?
+Since all mutations to nacl->lun_entry_hlist are serialized by
+nacl->lun_entry_mutex, use hlist_for_each_entry_safe() in both
+core_free_device_list_for_node() and core_clear_lun_from_tpg() so the
+next pointer is saved before calling core_disable_device_list_for_node().
 
-lpfc_els_flush_all_cmd() holds phba->port_list_lock with interrupts
-disabled across lpfc_els_flush_cmd(), which synchronously invokes
-lpfc_cmpl_els_flogi():
+Also pass lockdep_is_held(&nacl->lun_entry_mutex) to
+hlist_for_each_entry_rcu() in target_nacl_find_deve(), which is called
+under either rcu_read_lock() or nacl->lun_entry_mutex, and update its
+stale comment accordingly.
 
-lpfc_els_flush_all_cmd()
-  spin_lock_irq(&phba->port_list_lock)
-  lpfc_els_flush_cmd()
-    lpfc_sli_cancel_iocbs()
-      lpfc_cmpl_els_flogi()
-        spin_unlock_irq(&ndlp->lock)    <-- re-enables interrupts
-        <hardirq>
-          lpfc_find_vport_by_vpid()
-            spin_lock_irqsave(&phba->port_list_lock, ...)  <-- deadlocks
+Fixes: 29a05deebf6c ("target: Convert se_node_acl->device_list[] to RCU hlist")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/target/target_core_device.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Because interrupt paths take phba->port_list_lock via
-lpfc_find_vport_by_vpid(), re-enabling interrupts here triggers lockdep
-warnings and can self-deadlock on the same CPU.  Using
-spin_lock_irqsave() and spin_unlock_irqrestore() here, as in
-lpfc_cmpl_els_fdisc() and lpfc_sli4_seq_abort_rsp(), would preserve the
-caller's interrupt state.
+diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
+index c5d5d6a91fee..7278f4c89a98 100644
+--- a/drivers/target/target_core_device.c
++++ b/drivers/target/target_core_device.c
+@@ -235,9 +235,10 @@ void core_free_device_list_for_node(
+ 	struct se_portal_group *tpg)
+ {
+ 	struct se_dev_entry *deve;
++	struct hlist_node *tmp;
+ 
+ 	mutex_lock(&nacl->lun_entry_mutex);
+-	hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link)
++	hlist_for_each_entry_safe(deve, tmp, &nacl->lun_entry_hlist, link)
+ 		core_disable_device_list_for_node(deve->se_lun, deve, nacl, tpg);
+ 	mutex_unlock(&nacl->lun_entry_mutex);
+ }
+@@ -257,13 +258,14 @@ void core_update_device_list_access(
+ }
+ 
+ /*
+- * Called with rcu_read_lock or nacl->device_list_lock held.
++ * Called with rcu_read_lock or nacl->lun_entry_mutex held.
+  */
+ struct se_dev_entry *target_nacl_find_deve(struct se_node_acl *nacl, u64 mapped_lun)
+ {
+ 	struct se_dev_entry *deve;
+ 
+-	hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link)
++	hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link,
++				 lockdep_is_held(&nacl->lun_entry_mutex))
+ 		if (deve->mapped_lun == mapped_lun)
+ 			return deve;
+ 
+@@ -490,12 +492,13 @@ void core_clear_lun_from_tpg(struct se_lun *lun, struct se_portal_group *tpg)
+ {
+ 	struct se_node_acl *nacl;
+ 	struct se_dev_entry *deve;
++	struct hlist_node *tmp;
+ 
+ 	mutex_lock(&tpg->acl_node_mutex);
+ 	list_for_each_entry(nacl, &tpg->acl_node_list, acl_list) {
+ 
+ 		mutex_lock(&nacl->lun_entry_mutex);
+-		hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link) {
++		hlist_for_each_entry_safe(deve, tmp, &nacl->lun_entry_hlist, link) {
+ 			if (lun != deve->se_lun)
+ 				continue;
+ 
+-- 
+2.43.0
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233022.8917=
-8-1-nkirkland2304@gmail.com?part=3D12
+
+
