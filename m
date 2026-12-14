@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254160;
-	b=LPU7xRcmiGTPd6eAsVmsBNEkdYKsmBVZ6LrEpJiqKNryCWUMaMUs9eckZXodT+ZHoais
-	 CRpvIuxkzPmqAd6Lgl0lF5LZXera4/f8T4x/UGvaiRAMhfRQP3XcWzLw2sxfAzb/MxSvY
-	 7D61FGx2k40dzB345gnxASFQ2GeQq2GCfR76smagVoQcOY96OX8dMLRInCVO9EotqZTQT
-	 OrBb+6flSFnr+ozbrh9cMFLviClo9+7uSgbhN3CutIvgFjqNpdp8RyhE3VSnuEjEVnyZF
-	 blUFOWk+sxSEM11tjAexLmAlD0meQhMajWRufXSfKRWQd7+5s5ioiq7PbFe8xcP7h3Q==
+	t=1797254222;
+	b=DIYlFWELc3sYYYEnc/VpPa5sWErfCsx8OwpwNZmQVWMthuGgCj0odQ41yKvLh9uxPLqJ
+	 sDTiovwYvJrMICWKm1lXlfG16L7e+8zat15hDR3tvqCOVXhVVeds6dwOuhjlazV56hbSn
+	 dI7zoYVKJdrgTyk/blLPNcmaF06gg7e4WzusnEiSkcl7zyLRThSHFUC44pQ6VsVg9mPXI
+	 ikN+c+xkTs6RcvrKwZvqi5ssNfFS4QY/IB/Slo4Mdcr5QFWDK7bFfqjs1ApnXtVwmn4oX
+	 unU3y+9kO4VOEa42thYNOl3qAQmBIL6HC9MDPIUHQS/UeRCtqfaSH+GOV0IH0SQB3ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254222;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jqvKDOxrr7VMP0jGyluwTlcJ9G4RImQcz3yVTxwZOV0=;
-	b=OWDCkFTNRRCY14AojpzmriZ6EAx0IXv8u3awB/cLwU/jW9DzYj2yjhG8ZaFCo9kNTjlm
-	 y6JRP02fSHHtSMZRMYyPp+1O0n7Jm6V16RbCmw6j7ZQMXqUmwLt9crb6zO09/Iubqxcd4
-	 8m3pnGVs0TdtyLB2jQVjACVBHb9HoVFxcjwbrQqtConHiMgaWL8at/pMJ7RI0AJx15sqX
-	 zPuDrWfj0RvQ+NI5BhuOcMagIj6HUNyjlJWkn2dO2VmcsjikrTJ/FJN7zL8gVjmhnMDb2
-	 LJmTC0OO+8gE73WODHrEyvmClBrjbnrFIlUCWLVvKnNFb9gQiuAfa1JTbnSfZ1neTtw==
+	bh=2nva7++oXLStZKJyJqPD2kbqMfbTPXfL8w9T40FM8g8=;
+	b=YIfr7fmXbfvdWv8SzXnggZID6/6osLCgjmBRowSv2QfT8DzYtnRTGzGWOiNKMtSG+/Af
+	 VMS8SESezYEoE/GJxlHLrgLXBumjbHATnvgeSvL/zNZre3VzRoQtKOxuh/pNRmA1rnVm8
+	 SE2m4KOIcVryKE2a1NfShHBOUGEij8LZY+Yf5v8JS54pAZ/zPshCvEZyUO10c1PruPFW7
+	 lVt6JZurZRnbJr7gkfyEG2eP5ooXQxRt2LX3Q8ggWzWI+3Y6Ige0nygHNCHvoVY9qUn5F
+	 2RwBfbonT7iYeFIQVVTrwX+s8PQdJKtkT/CtfOi+sCRkU6Wec3KKykVMCmNrUCwg3nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIwz25zt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qd3lnFxn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41934606A31D
-	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 13:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F8D606A32D
+	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 13:17:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIwz25zt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C64E1F00936;
-	Mon, 14 Dec 2026 13:15:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qd3lnFxn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCE0B1F01563;
+	Mon, 14 Dec 2026 13:17:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797254159;
-	bh=jqvKDOxrr7VMP0jGyluwTlcJ9G4RImQcz3yVTxwZOV0=;
+	s=k20260515; t=1797254222;
+	bh=2nva7++oXLStZKJyJqPD2kbqMfbTPXfL8w9T40FM8g8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gIwz25ztfMVZNOdA+79+nsUZcd35f1pnRE9ZzNEtkErV0DUFCLlhudA7E4b3TNJxf
-	 ZY9d+tNxlrGCfd/QuqxomHZUyhPncDPZ4XRghpdSHP2aeJc9RtNU5ifgJ7b7gSx+eg
-	 VOPpba9X5VELWVlx2H9D5fWUgfPibqojBPdWOBQ+AzDkezU67tF3DBNSYCsc8GQId3
-	 Bwmt7mxWEYLklFLJcs9IkIRP8VpXf/bQwg9lNMwkrVzlC2bLc8VmIpgoQoEiWlvUyl
-	 k+HK8I1647QMLRze5c6DydTKKzvQ47WEyMGGPzh0P7LFat+iiO4OlUOw7PLFscREoX
-	 yc2uv2tsFI00A==
-Message-ID: <sashiko-outbox-268568@kernel.org>
+	b=Qd3lnFxnPidSbsNbDHG+DWwvB3yjbIF9K7Y9j4vaxJTgizkPVdxgxh8GdD1x+DKeO
+	 tMKQNzc0KComk42DQi6e7GDQUe87WBIzvcniueoREcrSF5asqHOE6tJBNQEoydQX4Z
+	 hj/Dtvc0fU2FbQKcWGgVj4uLLKXsxViEZ28rolJFid6su0+bsCjLb30C1giRv3q/PW
+	 ZVvGVG8ZDQ0q5DQEcWyazAS1fpSdsChqyg9hluArGPSynxIwnpt9erjUwCQMGh+K12
+	 8yM/3TeAJoqXw3M/7aataK9h+CHuI/+Ip5BEXdCA+WrPuq1togRsXNS3I/DfjNn6im
+	 +lyF0oPXpXyAw==
+Message-ID: <sashiko-outbox-268569@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] scsi: ufs: exynos: Gate Auto v9 HCI clocks while
- the core clock runs
+Subject: Re: [PATCH 6/6] scsi: ufs: exynos: Fix Auto v9 PCS lane programming
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chanho Park" <parkch98@gmail.com>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261214-exynosautov9-ufs-host-v1-4-e191348a384b@gmail.com>
+In-Reply-To: <20261214-exynosautov9-ufs-host-v1-6-e191348a384b@gmail.com>
 References: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
- <20261214-exynosautov9-ufs-host-v1-4-e191348a384b@gmail.com>
+ <20261214-exynosautov9-ufs-host-v1-6-e191348a384b@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -61,67 +60,90 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:15:59 +0000
+Date: Mon, 14 Dec 2026 13:17:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: ufs: exynos: quirk in exynos_ufs_setup_clocks() skips
-  Exynos7 and FSD
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: ufs: exynos: pre_link() errors from Auto v9 PCS setup
+  are discarded
+- [Low] scsi: ufs: exynos: exynosauto_ufs_config_pcs() mixes
+  guard(mutex) with goto
 --
 
-commit 688d80ce897cfa9da939fd469b1a0e0b265a9f33
+commit 0c37edbc9211375c3c89318ea7090ced802d73f5
 Author: Chanho Park <parkch98@gmail.com>
 
-scsi: ufs: exynos: Gate Auto v9 HCI clocks while the core clock runs
+scsi: ufs: exynos: Fix Auto v9 PCS lane programming
 
-This commit splits internal clock gating out of exynos_ufs_setup_clocks()
-into exynos_ufs_control_clocks() and adds EXYNOS_UFS_OPT_HCI_NEEDS_CORE_CLK
-for ExynosAuto v9 so its internal clocks are gated on PRE_CHANGE and ungated
-on POST_CHANGE.
+This commit drops EXYNOS_UFS_OPT_BROKEN_RX_SEL_IDX for ExynosAuto v9,
+updates the PCS clock period and line-reset arithmetic, and extracts
+exynosauto_ufs_config_pcs() to hold phy_lock and handle DME errors.
 
 > diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-> index 7aaabc5183c0a..9467077aa6311 100644
+> index 0424edede80d0..030457e6365c4 100644
 > --- a/drivers/ufs/host/ufs-exynos.c
 > +++ b/drivers/ufs/host/ufs-exynos.c
-> @@ -1142,23 +1142,36 @@ static void exynos_ufs_config_intr(struct exynos_=
-ufs *ufs, u32 errs, u8 index)
+> @@ -295,58 +295,103 @@ static int exynos_ufs_get_available_lanes(struct e=
+xynos_ufs *ufs)
+>  	return 0;
+>  }
+> =20
+> -static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
+> +static int exynosauto_ufs_config_pcs(struct exynos_ufs *ufs)
+>  {
 
 [ ... ]
 
-> +static int exynos_ufs_setup_clocks(struct ufs_hba *hba, bool on,
-> +				   enum ufs_notify_change_status status)
+> +	/* Keep another link startup from closing the override mid-sequence. */
+> +	guard(mutex)(&ufs->phy_lock);
+> +	ret =3D ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
+> +	if (ret)
+> +		goto disable_override;
+
+[ ... ]
+
+> -	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x0);
+> +disable_override:
+> +	err =3D ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x0);
+> +	return ret ? ret : err;
+> +}
+
+[Severity: Low]
+This isn't a bug, but exynosauto_ufs_config_pcs() mixes guard(mutex)
+with goto-based error handling (disable_override).  Could this either
+use explicit mutex_lock()/mutex_unlock() or move the lane programming
+into a helper called under guard(mutex)?
+
+> +static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
 > +{
-> +	struct exynos_ufs *ufs =3D ufshcd_get_variant(hba);
-> +	enum ufs_notify_change_status phase;
+> +	struct ufs_hba *hba =3D ufs->hba;
+> +	int ret;
 > +
-> +	if (!ufs)
-> +		return 0;
+> +	ret =3D exynos_ufs_get_available_lanes(ufs);
+> +	if (ret)
+> +		return ret;
 > +
-> +	/* On Auto v9, the vendor HCI registers require a running core clock. */
-> +	if (ufs->opts & EXYNOS_UFS_OPT_HCI_NEEDS_CORE_CLK)
-> +		phase =3D on ? POST_CHANGE : PRE_CHANGE;
-> +	else
-> +		phase =3D on ? PRE_CHANGE : POST_CHANGE;
-> +
-> +	if (status =3D=3D phase)
-> +		exynos_ufs_control_clocks(ufs, on);
+> +	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
+> +	ret =3D exynosauto_ufs_config_pcs(ufs);
+> +	if (ret)
+> +		return ret;
 > =20
->  	return 0;
->  }
+>  	ufshcd_dme_set(hba, UIC_ARG_MIB(PA_LOCAL_TX_LCC_ENABLE), 0x0);
 
 [Severity: Medium]
-Should the POST_CHANGE / PRE_CHANGE ordering apply to all Exynos variants
-rather than being gated on EXYNOS_UFS_OPT_HCI_NEEDS_CORE_CLK?
+Does returning an error from exynosauto_ufs_pre_link() actually stop
+link startup when a PCS DME_SET fails?
 
-Exynos7 and Tesla FSD also bind core_clk to hardware gates
-(ACLK_UFS20_LINK and UFS0_TOP0_HCLK_BUS) that clk_disable_unprepare()
-turns off.  On shutdown, the else branch still accesses HCI_CLKSTOP_CTRL
-and HCI_MISC with core_clk off, risking the same stalls or dropped writes.
+exynos_ufs_pre_link() ignores the return value of
+ufs->drv_data->pre_link(ufs) and unconditionally returns 0.
+ufshcd_link_startup() also ignores the return value of
+ufshcd_vops_link_startup_notify(hba, PRE_CHANGE).
 
-No other Exynos variant relies on the old ordering, so dropping
-EXYNOS_UFS_OPT_HCI_NEEDS_CORE_CLK and using POST_CHANGE on enable and
-PRE_CHANGE on disable unconditionally would fix Exynos7 and FSD as well.
+On a DME error, exynosauto_ufs_pre_link() returns early without setting
+PA_LOCAL_TX_LCC_ENABLE or 0xa011, yet exynos_ufs_phy_init() and
+ufshcd_dme_link_startup() still proceed with partially programmed PCS
+lanes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-exynosauto=
-v9-ufs-host-v1-0-e191348a384b@gmail.com?part=3D4
+v9-ufs-host-v1-0-e191348a384b@gmail.com?part=3D6
