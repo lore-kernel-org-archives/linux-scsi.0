@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238037;
-	b=0R8oIfEl2k2lqMjJ0gea5hST40OCCOCz45LDiFQZcn8KmxqKehNW8Iz03JXzTonBL+u+
-	 wgSgXl2WRILey38KzX39RIxM5hRbtrU4YOIZ7Mb4enSClDFgVTRBQANpR6b3f4g2NDZ4X
-	 sEnxzKnMLA/D2odXJ7QglcuYczQ2d/NKHAD6uZXxmcz27UwrCaznZtzbEF+Nkjg3o4ZmS
-	 nhRUEVvs5KHU+FGk/FR+6tVhpg7kcAkTYpArMPlc4G/eVku+lh/zojb1n7B6M0UCbSgRI
-	 Qxq7D86+OECpNx33hhspAhOQqkbK1Hji54OoOFbf75ObKk0IF9PPblqQEgMrmmllEzQ==
+	t=1797239271;
+	b=Lvd+n92yYm748mw6OHY3Y7TvihyYT0TLbFAN67V0QgivlAx8IIf81a3V9MmjDArihXc0
+	 soOF6gylzntCKDyFI38kE21llPz0/h0eTdQ85gmxYqeZVlzbsGnTxtWL0ISBdLO5TzWvI
+	 EXHUSOTorQC7eamyzffvVY4PeFownWnBI53fcnLdG+gQySob0IkG4yraM24ZDmS9DwRva
+	 xICr9feBa0g8mQAkqGKQ8A5KBOsSaDu1h0tanRMHFv7ZzI3rgncZRst8VkGQmlEAYz4ky
+	 poLkW0vHmOlODbqt9fBnvybmQTXpTbCxcTQQT75FOfpKr7sGh47lprG483ZbaWghRng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238037;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RYbZBM/dz245UsWGs72T+mUkDafHpeFFo9U/9KBMup4=;
-	b=D/NL3AOr5B/NxHp/Ypa+dohtZOWBSJ2wJk7OjjEbsZPX0zgEYvpggd0TgXkt4xpp3HsJ
-	 /MP0Leg3jEK3iy+beh32jyF73GHcriCMOfxt8BfpOzIPKkMXYq0BtrzYzkbT14t0PKVZP
-	 R2vPoMN0RZdbQv5SQbvJraOGq52q2VnVSwvgZGWAIHZ6IwyJOSQC0XnwDIc/s/Sq7D52V
-	 tjOM5xD5w6FE8Aq4ARyYdigiczMnf825I/yQ7cgN1fzijWAyZVRG5QOEVsfrUyKSkrNy2
-	 YMYsDKKKPLeOHgtiVY3ffENFnNeFSo71K3jqpjH1Pl4S0LfUmtnX3ecbD5C23hPjd0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ONZ63O8ShoJLAWIb2KDU3ga25QBKtz+rygtvlKl4B1g=;
+	b=sSDrZN9+AxrT5h4OkM7Na4USi2ZSV6/+0Nj9yuYJ0+osT/l2edJTOALvx4mJj0gStPWL
+	 XBg0IQabYHW0y5VoiuVCO1odgWVlOvr1iJPLtrH4jVH5+DuE0E1l7ieu9IwmcMEKaTLyq
+	 2A4Um90BrXj6E7j1H4utgpNxWjSemngaGzm59rlJl+vF0WjRrPHlIgJeYp3UohqVCxKod
+	 M0c6+3lV+xC8IukWvymibh0w5SSA/2lJYebF+WRQPoVfRbdsutc+X1gmV3Mx46kVZDBV3
+	 EOZeQ9LYlxlKvETbly9TwA2Ozl4ZwvqhTwSSwFjKDsjxGN5EZpVxWK1g4z67qfk53RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQiomDAK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8DRZqxT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146D3606A31D
-	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 08:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6CF606A32C;
+	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQiomDAK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A270F1F00936;
-	Mon, 14 Dec 2026 08:47:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8DRZqxT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3331F01564;
+	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238036;
-	bh=RYbZBM/dz245UsWGs72T+mUkDafHpeFFo9U/9KBMup4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=EQiomDAKTqvD+ybb3veZHdWlAE5xk0hDbAk9rnfqiGP8GmnsRMYzfjuTAS0EVWBMX
-	 lzQMLLqYrCEQZ/C2Om92NoI94TeUPzYC13Dn72BQgWAOoBc6E860YdNI2rEI78gvsa
-	 01j7KV250OgzYxMSApIFyDUtjV2odpVXFcT/5x+ohSfomPXsbymTnEBJ6vuwyLvY/9
-	 EgW0ePuZ7n0rth5lrUDBwQtDU9fjcNT8jl+MzUaxL442GwxaLycwjWNSn43+BbIRFU
-	 +WUfmAaOvIvYqDVIxHP1ApGDvBH4Ncv/oL040Dnsqk5qrgU+ZMqUnS9bwUEGTdO0BQ
-	 JEKUbBe3wsSlg==
-Message-ID: <sashiko-outbox-268152@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: pm8001: register IRQs after the CCB table is
- allocated
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261214082929.2497433-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261214082929.2497433-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797239270;
+	bh=ONZ63O8ShoJLAWIb2KDU3ga25QBKtz+rygtvlKl4B1g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=g8DRZqxTwl3XpIZ4qUlcUyTWcX5A6R/o/ihJKxzTxTgmadQqhv/fO+80kp1+NoGKO
+	 6xldB7XOGhVFIrmg+AW+nLkQFWLOaXxYz4nNdLhnG4F90Og20/MI2wWmjZlvwfQPjC
+	 dg42QTp1CdNS5/O6OYFJ1DR/p0/jYC5BdNilBtPLBJjluHt4cwQ7PbSd7hiWaAPVoQ
+	 xwcZTYv9Ma97+iqFTS9Y5ajkszb2yhqKmr3riEJOAz7NykQjRcQfQF9VTN0vFuO3L4
+	 i1/ECX14hXF+FCiaJwNzFoCIOu/dflXYVse4tcVcDo757qHvGK740dBpwWz+1lZae2
+	 n4PDRuKxUkybg==
+Date: Mon, 14 Dec 2026 10:07:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, Tyrel Datwyler <tyreld@linux.ibm.com>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, linux-scsi@vger.kernel.org, 
+	"Martin K. Petersen" <mkp@kernel.org>
+Subject: Re: [PATCH] scsi: ibmvscsi: init event pool before registering the
+ CRQ
+Message-ID: <20261214-hungry-earwig-of-pizza-3d25a2@quoll>
+References: <20261214082945.2497672-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,60 +59,62 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:47:16 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214082945.2497672-1-yuanfuxie@stu.pku.edu.cn>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: pm8001: leak and DMA/tasklet UAF on
-  pm8001_register_irq() failure
---
 
-commit 94e6d4b9a3ff108b20320adf37ea73914e7a27c0
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+On Mon, 14 Dec 2026 16:29:45 +0800, Yuanfu Xie wrote:
+> ibmvscsi_probe() registers the CRQ and enables its interrupt in
+> ibmvscsi_init_crq_queue() before initialize_event_pool() allocates the
+> event pool.  The VIOS partner may send VIOSRP_CRQ_INIT as soon as the
+> interrupt is enabled; the tasklet then runs init_adapter() and
+> send_mad_adapter_info(), which find the zeroed pool and hit
+> BUG_ON(!evt_struct) or dereference pool->events before it is allocated.
+> Allocate the event pool before the CRQ is registered, and release it on
+> the later failure paths.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Cross-compile-tested for ppc64le on v7.3 (c03c1a14507d) with the
+> default and W=1 configurations: no new warnings.  The patch applies
+> cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: triggering
+> needs a PowerVM/VIOS partner that sends VIOSRP_CRQ_INIT right after
+> the CRQ is registered.
+> 
+>  drivers/scsi/ibmvscsi/ibmvscsi.c | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
+> 
 
-scsi: pm8001: register IRQs after the CCB table is allocated
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-This commit splits MSI-X vector setup from interrupt handler registration
-so that pm8001_alloc() only sets up the vectors while pm8001_pci_probe()
-registers the IRQ handlers after chip_init() and pm8001_init_ccb_tag()
-complete.
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-> diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm80=
-01_init.c
-> index b1788788b7ed9..38a176245f01e 100644
-> --- a/drivers/scsi/pm8001/pm8001_init.c
-> +++ b/drivers/scsi/pm8001/pm8001_init.c
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-[ ... ]
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
 
-> @@ -1182,6 +1214,9 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
->  	if (rc)
->  		goto err_out_enable;
-> =20
-> +	rc =3D pm8001_register_irq(pm8001_ha);
-> +	if (rc)
-> +		goto err_out_ha_free;
-> =20
->  	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
+Best regards,
+Krzysztof
 
-[Severity: Medium]
-Can jumping to err_out_ha_free here free active controller DMA memory and
-leak the CCB allocations when pm8001_register_irq() fails?
 
-By this point chip_init() has already programmed the memoryMap DMA
-addresses into the controller, and pm8001_free() calls dma_free_coherent()
-on them without first calling chip_soft_rst() to halt the HBA.
 
-The err_out_ha_free path also never frees pm8001_ha->ccb_info, its
-per-CCB buf_prd coherent DMA buffers from pm8001_init_ccb_tag(),
-pm8001_ha->devices, sha->sas_phy, or sha->sas_port.
 
-In addition, if pm8001_request_msix() fails partway through registering
-vectors, an interrupt on an earlier vector can schedule
-pm8001_ha->tasklet[j].  Because err_out_ha_free does not call
-pm8001_kill_tasklet() before unmapping BARs and freeing pm8001_ha, that
-scheduled tasklet can run as a use-after-free.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082929.2497=
-433-1-yuanfuxie@stu.pku.edu.cn?part=3D1
