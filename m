@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252868;
-	b=huzLMWPYqaW/uvBE/dEo2vZu4trBHx+WAa3QkbnPnKpzbPS1+iJDZlUk9VaXY8v/YFZd
-	 pDR4yWJMj3Y0PfqXXmG5Ytxv+zgzgh8DbcyjwD4OktcNXAcA91tmpyxpnViCJoAl37oUN
-	 FV0Tk1yGax/TKc7fUoM+yGWH68k2B33QAumLWbQFRxOegJ9YyDoBL2QvZAJUHNrhGWOdW
-	 s7wbm/THUzbpYOev7vtx6L6dfPXEirqsO0bQKw0cQhEa047RnK0/rBpfAJ/um4oOOMkqs
-	 THzTlrXfGfrCo4UwoTMR/eG4rglpWhvJvKXIodweLN1YVBqq1csdy6IaLztBKJGWuwQ==
+	t=1797252870;
+	b=mAddifl7ihqn+FtSlxrZpucG83TkRyDrWHlUZUY475urBDAlETgWivhuXSUexJZggoPh
+	 JmrVAnqEXSKG0wEIRJo1O13Br8dVuvTTZ2G/CraI7Tu8bTUGzCElyxPPY9gQSZp0QWFby
+	 mntyz9lkDBjA9IQACETdl28D/SjlQ/JxbzkDHV3Wc26f+aq0W1kRkwSocoFOPszVoyKts
+	 fnQQprGR4m7HiPR8OeYmFujcijIAYtS10I8S1mT/iKW4G2Ya23fpMBR95vx7agpf+1QLn
+	 XVFCZQCt8Oho/mHtaC1FXkU3m6Ci7nu+9rGXApkwHyTSghQAuAAg4CN7DS5xUcQKi+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252870;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=3mPK+2cpVuG1p+P7FMjD8NzO0wOKAavBUB1Pcgf0Ciw=;
-	b=I8g+x3zeki2iLEUTRWtKiCBz0LWRhnw/r9omUzGTXVB00Dm4OYMnraXEsN4noY4V7/Bu
-	 PkROSDhvFr/kt7H9XGbDaNvEvBP1Fb2VfiCvp/YGJZRXNKgW8CsR4nwQqDJj8o5C4QVH+
-	 z1D/VfYuXQKCud1zeJDRDGyvCHQbEFmVeDOImUL5aknGpa8LjYImUraKUl3aLqZlkXi/d
-	 mMRtgfiWWa2WTmTkwCTa38ukGiuklK0gC+CVektMA/t5RXpWtkvgawOx1zB6SiVEO2omf
-	 tMa3dxseAKPyAVORtf4G/5nRw57CkVx4fbqcvKaCcH+DUrQL4HsMxdEXl98ztpJ+Q4g==
+	bh=tS4pUmrfmQ3ip6v8PqLp9Zk/n7eoYrMYsrlRtJpL6CQ=;
+	b=DIV1K4tdBUbL6G/y3xUvQDYaF3mBZJM//y85TtrOT4RLks7cuLMTUaai3sleR40SoJn9
+	 l1Ksv/x5dB8V/i28slaN417gHd66T1p7eGjM8ZspXaL/FX6lmzAMF8Qw35eRK2VhmrreQ
+	 syanZjM3pl9dwJedQaOf0jdnR/3vPhkGtHLqI5zeCGmanXzh9XeeZ9+XrJLdsrYL4HHAb
+	 jfcsP00FV8N2DgFofi/Spq4hKCqsj+OCHXU/vKlxyXPGwpaS0XvTSA3a3P7yFtuS0/pPl
+	 BCi9Qodzbjt5D+I9L2XwlPXtMSZCwDVaGCXFWu0KvX49dchJDGLKyQ+96/jMj3YfyRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NNww0k6C;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uT0KOek6;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54668606A686
-	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 12:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54668606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88ACC606A685
+	for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 12:54:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88ACC606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NNww0k6C
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso2183395b3a.2
-        for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 04:54:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uT0KOek6
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1510990b3a.2
+        for <linux-scsi@vger.kernel.org>; Mon, 14 Dec 2026 04:54:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797252867; x=1797857667; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797252870; x=1797857670; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3mPK+2cpVuG1p+P7FMjD8NzO0wOKAavBUB1Pcgf0Ciw=;
-        b=NNww0k6CaNv0BhLO3FnlG3g5hbbIRzzT/mK4pQy5iySuXBc3YcDSoCqHCVIb7sXbWa
-         wm2A4IjdfARCAJ+K3Cu5HaKQqvxvxWaSh2UqdIbWEoh/SYiKr/1jIRpQopzPDCx5FV/p
-         TrgIZK8zdoUAC5QIMqPpWysuISUJ2wzT2En8OcLE3sNydmApeU18NNntmhYbJndipMT2
-         BLtjNhCtm8/O2evsVRP2fzx+VlzDWrgXX42ts28c3UtJLd2L1GUSmiLjRj8WE968zbng
-         hNhHXntD1ixTwH51AJhWYHdLN2yKs2LyQjVQNXtjqYN1r37drk2Js77YuKGu3C2sKVMm
-         FtAw==
+        bh=tS4pUmrfmQ3ip6v8PqLp9Zk/n7eoYrMYsrlRtJpL6CQ=;
+        b=uT0KOek6befcwJYM5OqGLhlNXtHLCxQYefBcRJek3/k/VOCXnZEocTSO+eDZPWOPl+
+         nceUiRHIDmNU1ksw9EQ1bVcHHfWmqt3d0jR5eYeH3b/a9bCkhI5LvwtzxutB5cShvVke
+         KCdz+bcxc/m4tMns7Xih2aA11lTFpEhUslhT1RdHkjyv3vH8xanMwRE9njYECXKRdYLF
+         ZNkMqlP6pERD/SB8RKqDm4tSs77qdK2FCraVaFZN6X9wh3GaPxGiPqVVomqScJLci+iG
+         PQ/87335jw4cdT1NydaEi5sbjaWkle0Bu4IzgwiXD2Al4IrVniYQkbdPa4+6C3/8JlkQ
+         8CSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797252867; x=1797857667;
+        d=1e100.net; s=20260707; t=1797252870; x=1797857670;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3mPK+2cpVuG1p+P7FMjD8NzO0wOKAavBUB1Pcgf0Ciw=;
-        b=B8KVjnSZjYhP3MAkeVwp80JuCml/IZBM8LTAsmSIkbHyur/HOayokq0RyeA+nDefan
-         37hriwR7rpU+en2yjfza7NqqQJbE94u2z9AbVdel0CyVbDYlh8jUY4FN5lMsObgwnTLJ
-         dptvYtQxu9JfF6PYPtSlx55hHiRKqY5PXnBr1MNUUUKYIXehrJMFVx1hdyVsaMZlF5ry
-         rRRLtRPS3b7ela2GHDmMuNf27rP8mlOK9yN5XSHkcUwMxrzrGIfP8ACsG6hrkPm/AGAg
-         OUDdirZfmY3HL6AjwGBt05tFpUksDa3XK56EhC4rlk5hth56FOxvdRiy7ZKIZ7zwx6H3
-         5DYw==
-X-Forwarded-Encrypted: i=1; AL+hErHWt2adudNKclQR398YzxSDjKahAuLFoV2yYo3J3g/kjLg2LGpeFD9MJC9YOBHPEotn2QwB7mnMluim@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpb+h9RlAnpGqWnJ75Q48XRXJ0uau/sFtxkBno2I7aXo6ToB5g
-	dMNg67pKoq+r3MHxWbnKp1lU0ZDXbpSsmV62tlqJD3VAW51SZd2zmuh2
-X-Gm-Gg: AZFdTZdwxuQccDzd7AJtpE13bK7wDzQJkmddGSlNU6yz8Klus6f9OSu8P51aU9Yy+oR
-	vSkLF1AGp8TqODkqVcT+AbRk6IpTLnhnEZnOx90yv39D+dxYtQBl/M0vwT54ORfCymexITwnNas
-	8s4/u5TMAIxF0ZhoSXIkADfHrfCLNGAJ2JolN6pXuOB8SszrB/fETdOtMb+8eNbVTeBJDOLryno
-	gN2BLDTNigKe6MgU6PLgHtXaube/FSfPHqVH7tooxufBeXZCooTvIyPdROC0+clBPEIAV3dk8Rv
-	gkMyJeInYQJ4hIzzLepPXMsO7c9HhNv/KnQe07lzTqCPBTBw+XBYPxCBSE1wrUwNbfO81RxodSE
-	HUyO9MpW28aW4O99YXqP9S+Gq60oG3rdVz36jGn+e2usaAC13/aFYxaQ3cklHOIIVcBZwJmVQNJ
-	lrXbdvgHVtUMafTYqqYuTv7LZfdLxfuDl7k5V/xBXFUor7RdSO5EMrExhm5K84kvUDa6Jp6eUmv
-	I3al1niRZPHNfwvUMheEhPKyHs1zgEg+vsE1JoFBAyc3NuWrIVYLHpFz8jxFjVd/PWyhDjgnnzQ
-	5cHBlX4FkBk1C/bVZrKLPb56E7M=
-X-Received: by 2002:a05:6a00:440a:b0:8e0:8606:43d0 with SMTP id d2e1a72fcca58-8e984bd9cc7mr4728789b3a.47.1797252866558;
-        Mon, 14 Dec 2026 04:54:26 -0800 (PST)
+        bh=tS4pUmrfmQ3ip6v8PqLp9Zk/n7eoYrMYsrlRtJpL6CQ=;
+        b=UP7UwmVEIil+j3HqkT2NrPhaz/MxWFY4cSHiJPITmu/DUttGVeORW9jy2rwalkPyAG
+         fCnLZNp0vD8qw1ohzkZ03KTgEmBl+fnyamMIUwjQQYMnauakpALWwWbtLJfnd3xQA+bv
+         dzRXXOlMtowsobIH3tNVH/tzsQM0ScSMImPo3bjkQ+jgMgRei1zn61YXHweJ7o4ldNBn
+         4muAgOjkhBaXIsETUDHnMqh1STwNoGEYnUBAdIhhMHhuHtZH/EhQMMAihdztYbuGRX2Q
+         LXsN1Sgvw7LWByO7hGi8ni9bNDIotPW/3b8mKQ24WoqHy1xlusB4QoBxYEpfIJEVwhcv
+         gsSA==
+X-Forwarded-Encrypted: i=1; AL+hErHIRZMB75pI2EK1h/gnUvJJFop2OP1mWrOXRnhGe8aRQ9iHBVRbDpK4QTu007Wd5g0OjUydPHTpas73@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMAmCTA+yT3LxEspgU/nZmEtMTiVQfV2bk3FGJROUUrgvJUDeW
+	V71c3nIzBxyirofhBc66dlnneCrqFZlVmuw4r/B2vjzqzjV+0RaqwZk3
+X-Gm-Gg: AZFdTZf+tsyxB1gGR4ovWSYyIVULPQmc8CnvQAoY+jgZL/n5IEOthO6+fIYGO/SMckU
+	X8hmEPvTYno1sJy5sdxFPRsYpt+qRDiCRlMLpXwbbIXNCq0CO0STUQfaA5auYo1w3dLgJof0VIS
+	/+FeY2wKuWI3Z38VF8ppcl/0UirVMMyHSvt0DKmu1U3SbCgGSftdh/WGGi0yh/coo6oo74+P7fq
+	BPO105GaEsKbJtafa8l1BORsCxxYLiHc9Vr/Mww4K+dSNnXB6gM1ITCMTxvCqbLSu5qvtxnKOBR
+	DKk+TyXaUljI9+ug5W9YJL0zV3J/ut6HBpdLxUJqWrZguHEQEDgKb1bH6THqTIpWERvTinXbIyi
+	cyc77xbg1cGPqSbXrlfQPhygw5he8gWoTs+Dja8jDyl6hTyTeWIxjm0LAKrHM3d2/a2Cb0SeJ2P
+	MfHG29hmskwuuAlHN71YPa/+HEH2CAx2JB3RtsBicLFjlkT6AIH/2Gi36MAetAKOquzSAC7Y1oS
+	PiDk2UGPtMNSOff0dBmIPbyM70yws6blRzCtgEbMr98PG2wYlYpsedb96wu4K0sxtwwVrHXHTyz
+	m0bLBhUhwCfUOl8adIdv4wNOD2RCrNl8WC3CQCoH/J+i7uUM
+X-Received: by 2002:a05:6a00:2e25:b0:8e2:3d05:bc21 with SMTP id d2e1a72fcca58-8e984bdcfb1mr4962198b3a.10.1797252869921;
+        Mon, 14 Dec 2026 04:54:29 -0800 (PST)
 Received: from [127.0.1.1] ([182.220.65.167])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44c9e5adsm3555794b3a.26.2026.12.14.04.54.23
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44c9e5adsm3555794b3a.26.2026.12.14.04.54.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:54:26 -0800 (PST)
+        Mon, 14 Dec 2026 04:54:29 -0800 (PST)
 From: Chanho Park <parkch98@gmail.com>
-Date: Mon, 14 Dec 2026 21:54:11 +0900
-Subject: [PATCH 2/3] phy: samsung-ufs: Keep the initial calibration state
- on failure
+Date: Mon, 14 Dec 2026 21:54:12 +0900
+Subject: [PATCH 3/3] phy: samsung-ufs: Simplify calibration state
+ transitions
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-samsung-ufs-phy-v1-2-2a61ef0a9cf8@gmail.com>
+Message-Id: <20261214-samsung-ufs-phy-v1-3-2a61ef0a9cf8@gmail.com>
 References: <20261214-samsung-ufs-phy-v1-0-2a61ef0a9cf8@gmail.com>
 In-Reply-To: <20261214-samsung-ufs-phy-v1-0-2a61ef0a9cf8@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>
@@ -106,37 +106,74 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
  linux-kernel@vger.kernel.org, Chanho Park <parkch98@gmail.com>
 X-Mailer: b4 0.16.0
 
-If a lane times out during initial calibration, the PHY advances to
-CFG_POST_INIT even though power-on fails. A subsequent power-on
-without an intervening phy_init() skips calibration because it only
-runs in CFG_PRE_INIT.
+The PHY validates the calibration state on entry and the enum lists
+the stages in the order in which they run. Advance to the next enum
+value and wrap to CFG_PRE_INIT after the last stage.
 
-Return the error from wait_for_cal() before advancing the state so
-the next power-on retries initial calibration on all lanes.
+Keep the early return on initial calibration failure. A stage without
+configuration still advances, as does the final stage on a CDR lock
+failure. In the latter case, return the error after wrapping the state.
 
-Keep the existing state transition on CDR lock failure. The host
-does not retry post-HS calibration, so the next power-on must still
-start in CFG_PRE_INIT.
-
-Fixes: a4de58a9096b ("phy: samsung-ufs: ufs: Add SoC callbacks for calibration and clk data recovery")
 Signed-off-by: Chanho Park <parkch98@gmail.com>
 ---
- drivers/phy/samsung/phy-samsung-ufs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/phy/samsung/phy-samsung-ufs.c | 33 +++++----------------------------
+ 1 file changed, 5 insertions(+), 28 deletions(-)
 
 diff --git a/drivers/phy/samsung/phy-samsung-ufs.c b/drivers/phy/samsung/phy-samsung-ufs.c
-index 98cc0b8a65ec..d67a114f36b9 100644
+index d67a114f36b9..e50d685bdf68 100644
 --- a/drivers/phy/samsung/phy-samsung-ufs.c
 +++ b/drivers/phy/samsung/phy-samsung-ufs.c
-@@ -102,7 +102,7 @@ static int samsung_ufs_phy_calibrate(struct phy *phy)
- 		    ufs_phy->drvdata->wait_for_cal) {
- 			err = ufs_phy->drvdata->wait_for_cal(phy, i);
+@@ -89,7 +89,7 @@ static int samsung_ufs_phy_calibrate(struct phy *phy)
+ 
+ 	cfg = cfgs[ufs_phy->ufs_phy_state];
+ 	if (!cfg)
+-		goto out;
++		goto next_state;
+ 
+ 	for_each_phy_cfg(cfg) {
+ 		for_each_phy_lane(ufs_phy, i) {
+@@ -109,37 +109,14 @@ static int samsung_ufs_phy_calibrate(struct phy *phy)
+ 		    ufs_phy->drvdata->wait_for_cdr) {
+ 			err = ufs_phy->drvdata->wait_for_cdr(phy, i);
  			if (err)
 -				goto out;
-+				return err;
++				goto next_state;
  		}
+ 	}
  
- 		if (ufs_phy->ufs_phy_state == CFG_POST_PWR_HS &&
+-	/**
+-	 * In Samsung ufshci, PHY need to be calibrated at different
+-	 * stages / state mainly before Linkstartup, after Linkstartup,
+-	 * before power mode change and after power mode change.
+-	 * Below state machine to make sure to calibrate PHY in each
+-	 * state. Here after configuring PHY in a given state, will
+-	 * change the state to next state so that next state phy
+-	 * calibration value can be programed
+-	 */
+-out:
+-	switch (ufs_phy->ufs_phy_state) {
+-	case CFG_PRE_INIT:
+-		ufs_phy->ufs_phy_state = CFG_POST_INIT;
+-		break;
+-	case CFG_POST_INIT:
+-		ufs_phy->ufs_phy_state = CFG_PRE_PWR_HS;
+-		break;
+-	case CFG_PRE_PWR_HS:
+-		ufs_phy->ufs_phy_state = CFG_POST_PWR_HS;
+-		break;
+-	case CFG_POST_PWR_HS:
+-		/* Change back to INIT state */
++next_state:
++	ufs_phy->ufs_phy_state++;
++	if (ufs_phy->ufs_phy_state == CFG_TAG_MAX)
+ 		ufs_phy->ufs_phy_state = CFG_PRE_INIT;
+-		break;
+-	default:
+-		dev_err(ufs_phy->dev, "wrong state for phy calibration\n");
+-	}
+ 
+ 	return err;
+ }
 
 -- 
 2.43.0
