@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371668;
-	b=2kBQToU4xbIVrPBZgOZS9z0Ogj590v0BB4gWcgJpplf7oR2v5YxvdnWQH0AWbU0FGiVI
-	 su0+N+gFysEi/OhEJwthIwdZBKti5ICaBVLkv4atYPp+cxtJmfBAUVHfsQVS6exYOFhrO
-	 7oLNUn5fxuCRJe9yjP/G84jIOFmZHYF0M5IrzAorT99q4NLlpSLPL3+CEZqAuhld78yoy
-	 DyOKmWhSsMJeM+7U0Tu1LqJj+InlxMToPxQ0FyYGZsRW3Nsa5poG0LW7XExBFZ9XOS9qp
-	 7ELm/XWHrW8VsRQjdpcx+rALlTvi4Z/vrJNFHds7/7Fclq+WOucrt7fjY6Gz9EsqgkQ==
+	t=1797371664;
+	b=gT14ZBcLzUmM96KPVxRXCNmQbXB1I5k58XCTzWpdzFxxArtwvtZ+1qBuonN8Dbpnhaa1
+	 DRUiqJcVoEgBOxkALneGWyPq6b8ZR7Diz18oahSR6k7kcCKF5UZI0Y8l5CjvCTBnYU86e
+	 lsFUrTnOsnVt4TnPB/rAyB4eEn9/CGIE24xYCUop2cNsMfjlwhgUabrn2XGrxBYXFs49S
+	 TycKBeJ+ELtbj4ezq2SwgBejGtcegF1cfY2Dzm+snwxvBUw2iirKyr065uz1ohFQ7Ofv5
+	 6uNP7goHLOb4mepUmN6JVLt6uKtgA1nUqaIwja3wPC5TVtyXEaFJ/GrKkmktmsp+ohQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371664;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=KFnduYhjFK72EHmWwde6SEkmbepZqd9D+wBHrbBaKHE=;
-	b=wEEsKRWYWKjiCJaXuFdT2WI1GMiPjeEa5g8OLSS0yKSDc1KCg2w9ceOrYlVeb8xL/qw1
-	 rnh/9VgS52i0PZJ5Szyr7FR/eI/vdV7HFN4VsjQBi7jCwEqupvymy4jTjGilWFII8JDS2
-	 GKckqS14lShrEca4QTL5H9GNKm5OmORXtXwxvi5xbatMyU10K/vmrJC8BotunuBWPtSv5
-	 7DqFsUm9FZpjIlDBQ7lyZOY69mx6W9q2SwzGB3z6neQJcBU8UjuaS2ci4BtXdztW7/XcG
-	 /0aQl7na+4+Dgqa0KuDbDaQaYbArFB/AdmcwKeAWn9L6ysHsf+IUmb8Qka/uKq27qiQ==
+	bh=oaJkEXB8Iuwc9RJF1X5HoLegsuqLA/Aq+MrYUmgZ0VQ=;
+	b=b2rpmPi/dA7MPQCzWCuBHe/N8ungMKFismUYVVSJ6SK+qbTtLZgdQve/y1OfpWugz8qv
+	 d39cxPp+cTcuyA+jjJU+TvTI2oTTqqRT1oKZsLgc5/DanbyMklp7eWHKMCxgTVQYqYqf4
+	 DY3b1fJ6/eY5PNupkyDQtNiT4qcfL3BkiHUk1DB9rA50Jj8dr2Zrlw83iifrqtwTjp9A+
+	 f4uGdKby0RxDvLKwg2BNUciGpsK6XNdgNjwltyYrnlJY1qJctVyoq/haOt4IRo75qdYWY
+	 gkTWNWLFpYEbpSXQST+7XcLrBkDRurpnIjfg+ks8C20JJfzStUsvweayUK6ojp9lHmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RTudbgoj;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aQcJZC7w;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B37F60A6F43
-	for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 21:54:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B37F60A6F43
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE07460A5BC3
+	for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 21:54:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE07460A5BC3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RTudbgoj
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71e0362f735so864412eaf.0
-        for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 13:54:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aQcJZC7w
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-448d51840c4so947482fac.1
+        for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 13:54:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371667; x=1797976467; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797371663; x=1797976463; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KFnduYhjFK72EHmWwde6SEkmbepZqd9D+wBHrbBaKHE=;
-        b=RTudbgojG1t50msZC3ovgvVsXxte5AAcAYzDu1U3CcnoqyUz6leDHlyIgIpqY3l6VN
-         rNBg7c4jScbe4mQRzTFtAR7fanvThwUQ7j35t7rvozpkqI0Q2YxznT7tD2GH3xxMNQLN
-         nNLwljjd0LiVtHH+zdGtQhbN/E2/xOLDt/eLHJpeS5XpAccHUc41jIq31Iq6MFqFg41m
-         Tkd8vn6gVx9/R5ICtatUSrzdBGy7bCAar+TAqeW0N1hU8S13UAKy4EHQJ9r6ltxDGuZO
-         c6/d+djzYUDQXPKmMFhEl425nHrCePMHht0aV2gYTSE7vifYPgSYDGTiDO6IEqQCZ0Uc
-         JiWQ==
+        bh=oaJkEXB8Iuwc9RJF1X5HoLegsuqLA/Aq+MrYUmgZ0VQ=;
+        b=aQcJZC7wDpwwjfZIFxIohGt8Rtyx7pz3uN5fEcUmYx1CJdyBc1HxjUlB4YCMMeFJx7
+         eZ6u15a0vZvwSJrxrNZCx9QwJ6KugBmV27Jw7cdaH9GdZ1tauAkC/5APv/DghkgKqNkM
+         Wj6PUHrBPbW9f9qlKFFjT60sFrcmPyvX4SF/e6//CLEcohcOISJU0kVu5jC85dVsoBcD
+         KZUNEn7v3aJn/179UCfuIRGR/qhZe14Pyz8p8cKpla7M0fICC1v6/9GJsv+SN+PHSoCh
+         zE9jlUur6nROF12VzLhVnwrLgD+haIAIeLnjhMBXc/hFVdfcZkFFH3NgFlFoG25De9/z
+         ysSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371667; x=1797976467;
+        d=1e100.net; s=20260707; t=1797371663; x=1797976463;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KFnduYhjFK72EHmWwde6SEkmbepZqd9D+wBHrbBaKHE=;
-        b=FXitttpa4Nv+FTfJ0oneILML74ksQgo22bgAjYhrXRq4y/xBR6OpG1e9AuIEx///R3
-         fHzxLxczTCu91q5Im290fz5SK1FPR058y8ZME7f+9eynpBtBLaCF5Llasu3hNUgajEgp
-         7axYUQLy3SWOBcZiYpS/ru9sKDQgy5nOG4SIS6YZb1z3l+AOdcwwJYL1yOT7z/bCCI1x
-         XAsk+ZdSsS3BDkv9Z1IYsoqeRcearsC/eF+3XAUt4wZMEr1NMyNiPEyTahoIbbJacrZs
-         fHvz/4VOvQvyfruMrYIiGmBcwTJt3f2565GqBFHOaArZFpR5aq5y+KE8lojkPhStDmx8
-         rg5g==
-X-Forwarded-Encrypted: i=1; AL+hErF5HnGxrjzVvveY/4FNfmfT/XcPOYC0E97SsLWj0ZcYPIel7lVOsEOzEzeHyz1kSTITV6/Ck/BUVWY7@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbUPAvdUUMmuTmSk2PHcbLkHYJK3nEv47sitxDjwRFjQIjl4j4
-	nHTeRxqsjsZDOkmXNikhDlSq0FL7AIC/VF0SLnsw+Fe6YtIAsHmsDrwEEiY/u0/4BNVMm7iGR/L
-	Hvo/WyuUM8kzVIA==
-X-Received: from iobgr5.prod.google.com ([2002:a05:6602:4f85:b0:9c7:85f4:7637])
+        bh=oaJkEXB8Iuwc9RJF1X5HoLegsuqLA/Aq+MrYUmgZ0VQ=;
+        b=I78ilGU5Nv1afgYSRjff1I6G0gL4ASFcKO4YaYYLonOLXZwWX1A2JJxhRLgg226ef+
+         x5NuQEltrpWHwzN9vw1tS6ZRxpf/ub2oDn68z4lciUmRwpz/z9cQ+Od4FR7BZMOtlm9D
+         ZC+adzdVJt03rNuGtsQOQL/Xy2O+nhObNIsXmUGqTg91TEt22Mpx0dt/Ev5M3Hg05xi/
+         TBg0gbVyG/mTZA+3S73auPPH9ycRId6J8JaFNqS77Lsy5LNfZ4IOQcEZDAc2mD5HYt/X
+         Tma37tr1zUV8jBR4/ptJebnP6NGUvoS+MqcrPHCz9Z8bnR48sfxf6682rdzyuZkTEkUC
+         Q6Ow==
+X-Forwarded-Encrypted: i=1; AL+hErHeGSuoN2gp9ej/JgAofwmaVnw2VDIIjzhRu8088pgrRgKzQM0cXlXUKVuVm/pjYkNQdCn4rzLF9uUy@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvW6VADfq4xck3glXuk3Ku6i0zlDxTQWwocLpObNc1Lvak8OFX
+	g6cB4dPsRH1TR/XEwVMoUu1q1oe34W8D3c589PQmkJdZC8ODv0YAR0h8NKnABhWGBxLF29gh0Ed
+	ONgWmGyD4/i1CMQ==
+X-Received: from iovs22.prod.google.com ([2002:a05:6602:2bd6:b0:9e9:e318:2af9])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:83d4:20b0:71a:e0e8:bbeb with SMTP id 006d021491bc7-71ff7ec53d8mr47730eaf.88.1797371667171;
- Tue, 15 Dec 2026 13:54:27 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:54:02 +0000
+ 2002:a05:6820:e18:b0:71a:fb85:d073 with SMTP id 006d021491bc7-71ff902cf91mr46795eaf.85.1797371662743;
+ Tue, 15 Dec 2026 13:54:22 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:58 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-17-dmatlack@google.com>
-Subject: [PATCH v3 16/20] PCI/VC: Split the VC Resource Control restore into a helper
+Message-ID: <20261215215406.985352-13-dmatlack@google.com>
+Subject: [PATCH v3 12/20] PCI/PTM: Save PTM state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -102,92 +102,87 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Move the restore of the VC Resource Control register out of
-pci_vc_do_save_buffer() and into pci_vc_restore_res_ctrl().
+Save and restore the PTM Control register through the per-device saved
+config store instead of a private pci_cap_saved_state buffer.
 
-Restoring this register is more involved than the rest of the walk: the
-enable bit has to be preserved across the write, the port arbitration
-table may have to be reloaded, and the VC may have to be re-enabled
-afterwards. Inlined in the middle of a loop that is already sizing,
-saving and restoring three kinds of register, it is hard to see where
-that sequence begins and ends.
+Reserve the register in pci_reserve_ptm_state(), called from
+pci_ptm_init(). pci_ptm_init() ignored allocation failure of the old
+buffer; a failure to allocate the store is now reported once during
+device setup.
 
-No functional change intended.
+No other functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/vc.c | 51 ++++++++++++++++++++++++++++++++----------------
- 1 file changed, 34 insertions(+), 17 deletions(-)
+ drivers/pci/pcie/ptm.c | 33 ++++++++++-----------------------
+ 1 file changed, 10 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/pci/vc.c b/drivers/pci/vc.c
-index a4ff7f5f66dd..5b507207d56d 100644
---- a/drivers/pci/vc.c
-+++ b/drivers/pci/vc.c
-@@ -168,6 +168,37 @@ static void pci_vc_enable(struct pci_dev *dev, int pos, int res)
- 		pci_err(link, "VC%d negotiation stuck pending\n", id);
+diff --git a/drivers/pci/pcie/ptm.c b/drivers/pci/pcie/ptm.c
+index bd3bd39f6372..b932d0b40b04 100644
+--- a/drivers/pci/pcie/ptm.c
++++ b/drivers/pci/pcie/ptm.c
+@@ -34,6 +34,11 @@ static struct pci_dev *pci_upstream_ptm(struct pci_dev *dev)
+ 	return NULL;
  }
  
-+/**
-+ * pci_vc_restore_res_ctrl - Restore a VC Resource Control Register
-+ * @dev: device
-+ * @pos: starting position of VC capability (VC/VC9/MFVC)
-+ * @res: VC resource number, ie. VCn (0-7)
-+ * @ctrl: saved VC Resource Control Register
-+ */
-+static void pci_vc_restore_res_ctrl(struct pci_dev *dev, int pos, int res,
-+				    u32 ctrl)
++static void pci_reserve_ptm_state(struct pci_dev *dev)
 +{
-+	int ctrl_pos = pos + PCI_VC_RES_CTRL + (res * PCI_CAP_VC_PER_VC_SIZEOF);
-+	u32 tmp;
-+
-+	/*
-+	 * For an FLR case, the VC config may remain.  Preserve enable bit,
-+	 * restore the rest.
-+	 */
-+	pci_read_config_dword(dev, ctrl_pos, &tmp);
-+	tmp &= PCI_VC_RES_CTRL_ENABLE;
-+	tmp |= ctrl & ~PCI_VC_RES_CTRL_ENABLE;
-+	pci_write_config_dword(dev, ctrl_pos, tmp);
-+
-+	/* Load port arbitration table if used */
-+	if (ctrl & PCI_VC_RES_CTRL_ARB_SELECT)
-+		pci_vc_load_port_arb_table(dev, pos, res);
-+
-+	/* Re-enable if needed */
-+	if ((ctrl ^ tmp) & PCI_VC_RES_CTRL_ENABLE)
-+		pci_vc_enable(dev, pos, res);
++	pci_saved_config_reserve(dev, dev->ptm_cap + PCI_PTM_CTRL, sizeof(u32));
 +}
 +
- /**
-  * pci_vc_do_save_buffer - Size, save, or restore VC state
-  * @dev: device
-@@ -311,23 +342,9 @@ static int pci_vc_do_save_buffer(struct pci_dev *dev, int pos,
- 			if (save)
- 				pci_read_config_dword(dev, ctrl_pos,
- 						      (u32 *)buf);
--			else {
--				u32 tmp, ctrl = *(u32 *)buf;
--				/*
--				 * For an FLR case, the VC config may remain.
--				 * Preserve enable bit, restore the rest.
--				 */
--				pci_read_config_dword(dev, ctrl_pos, &tmp);
--				tmp &= PCI_VC_RES_CTRL_ENABLE;
--				tmp |= ctrl & ~PCI_VC_RES_CTRL_ENABLE;
--				pci_write_config_dword(dev, ctrl_pos, tmp);
--				/* Load port arbitration table if used */
--				if (ctrl & PCI_VC_RES_CTRL_ARB_SELECT)
--					pci_vc_load_port_arb_table(dev, pos, i);
--				/* Re-enable if needed */
--				if ((ctrl ^ tmp) & PCI_VC_RES_CTRL_ENABLE)
--					pci_vc_enable(dev, pos, i);
--			}
-+			else
-+				pci_vc_restore_res_ctrl(dev, pos, i,
-+							*(u32 *)buf);
- 			buf += 4;
- 		}
- 		len += 4;
+ /*
+  * Find the PTM Capability (if present) and extract the information we need
+  * to use it.
+@@ -53,7 +58,7 @@ void pci_ptm_init(struct pci_dev *dev)
+ 
+ 	dev->ptm_cap = ptm;
+ 	atomic_set(&dev->ptm_enable_cnt, 0);
+-	pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_PTM, sizeof(u32));
++	pci_reserve_ptm_state(dev);
+ 
+ 	pci_read_config_dword(dev, ptm + PCI_PTM_CAP, &cap);
+ 	dev->ptm_granularity = FIELD_GET(PCI_PTM_GRANULARITY_MASK, cap);
+@@ -90,36 +95,18 @@ void pci_ptm_init(struct pci_dev *dev)
+ 
+ void pci_save_ptm_state(struct pci_dev *dev)
+ {
+-	u16 ptm = dev->ptm_cap;
+-	struct pci_cap_saved_state *save_state;
+-	u32 *cap;
+-
+-	if (!ptm)
++	if (!dev->ptm_cap)
+ 		return;
+ 
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_PTM);
+-	if (!save_state)
+-		return;
+-
+-	cap = (u32 *)&save_state->cap.data[0];
+-	pci_read_config_dword(dev, ptm + PCI_PTM_CTRL, cap);
++	pci_saved_config_save_dword(dev, dev->ptm_cap + PCI_PTM_CTRL);
+ }
+ 
+ void pci_restore_ptm_state(struct pci_dev *dev)
+ {
+-	u16 ptm = dev->ptm_cap;
+-	struct pci_cap_saved_state *save_state;
+-	u32 *cap;
+-
+-	if (!ptm)
+-		return;
+-
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_PTM);
+-	if (!save_state)
++	if (!dev->ptm_cap)
+ 		return;
+ 
+-	cap = (u32 *)&save_state->cap.data[0];
+-	pci_write_config_dword(dev, ptm + PCI_PTM_CTRL, *cap);
++	pci_saved_config_restore_dword(dev, dev->ptm_cap + PCI_PTM_CTRL);
+ }
+ 
+ /* Enable PTM in the Control register if possible */
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
