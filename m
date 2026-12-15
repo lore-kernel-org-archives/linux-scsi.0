@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308065;
-	b=u9DSdd8fk8jVhgN8c5rd/rjQlZDmI6LJmkNs3Xb5M2qW3UTGACBmU7u5FV+vv1ezYzLE
-	 ib/daoPYHTx3XcpswbYBTuaZ5llaGiRZiw3NqJkeYaU1WJkHuYMItnVlz6oorxBBL7dCm
-	 RdQ133PbuacxVapaDPOcix0UF1mhnyA84/iThYzBrHeU5bhKFMPxvCaQBR1XBLG0x/+x+
-	 hFzTawW9+sP13DVF3epidrdod00+nLofKmefcaWE+s7nv2q4ju+m5+O+80pLuK7UmpCeI
-	 l3iDDp3NrJBNtRAp7Zv8Vf2Gnpy9H9xK7b969xVuFiWu8c+G31vVYZNGAupIymjeVdg==
+	t=1797308062;
+	b=nbq4V6Hx3k5oNuuSl7xWhaEtNtSQrt3GRYSDAeXSK65SybxYJQnhzjYx5SGt7ouTZk/z
+	 55YTdpLpQvp4DPxrzfN2Hjklcnkh63akacvpOEJd28IACVwJMSvEcYg0QHVjALWbKq82c
+	 BQD+Srd2imJwdvjANbMrvr/L5r+EaeAutI35IGcTD9xpZ5SQMABwY1YL0MKpQg6J0hfpf
+	 5G/qlIseOlPLu38GrEannyFwSjN5lAGscux3jBWKXSd7MElkogx/D2YSgUaeSi6wA9kVS
+	 N9uM8UaEALoPuHkEdxKo5y5MEWp3PqPm3cdYR7ywA7yyL8OCIViwyttohSnST5gjQdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308062;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SPyRfx5LAUuwsD5mpGbEKG+xQpjq/4aQsSaJowRUvf0=;
-	b=GFjV70aDZRaTZ0+sEoV+G40oHk+9NeFhLEDPUTmuvHQy7KjF0l0j1BS7no6DbS3TTfc+
-	 OzosEyE1UcD0oF5rmjg2CFx8iBbjcGCaU90iLGHXsFvblL92r897YQkEUpUAl3RNJPQ0a
-	 CZDTudQYJQoRbHLvi+KNFSpb1pEg5QxMFiYndVf8c1UnnkHRvY4D44Vvxic5tCYnwSt44
-	 WxOj/uN4tmRvU8UeOQnTY8CrvutXujY8R97r88sCBxg6hEtPBzPIHlJ7MdwTCxWTWGyDh
-	 xfKPcb6PPvE8mq7RoG72u/oJWeZ8GnZC51fzd3Kz6cP0j4/frJyCfBg9pIqucRr0wYQ==
+	bh=B5CtCf9Qd7pHeT4kwSfKfeGtkoP3Bcz3Y/CwwDTjtvI=;
+	b=UtVKbLkpnytMt38ufcPJZeC7HP1gt4GsAayjwBLVFyJYjGZyQnTY8t4Bg9z0l4bfNueu
+	 3Bg5JglCPsncFJ2IXAu/7qSx1lnRSVkKgOMltIN+34X/rJ1M42pGe5lEDoBeg5MAEo/Ek
+	 xFL6U4eCv1SstsfIC/W5/D/9jvkQPACZWJVLpZvrdS96lZSUeLAw5RLzGdUrtaQU2d0Ft
+	 vdMeFwvRlp12At+U6CERPXtEU4sUQ9ei7XW1NtOIsoitOG72qzB392Kf5yE/FudprB1Up
+	 c1RroNROOMngJonXF+ajTvBZ4+G4h7bfP+25z8yifWAAhxNdjb5FbZIDNdYol4A4sSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e61nsV2f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1r+U64g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A0F606A6A1;
-	Tue, 15 Dec 2026 04:14:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25467606A336;
+	Tue, 15 Dec 2026 04:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e61nsV2f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D7F1F01569;
-	Tue, 15 Dec 2026 04:14:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1r+U64g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2E821F01570;
+	Tue, 15 Dec 2026 04:14:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308065;
-	bh=SPyRfx5LAUuwsD5mpGbEKG+xQpjq/4aQsSaJowRUvf0=;
+	s=k20260515; t=1797308061;
+	bh=B5CtCf9Qd7pHeT4kwSfKfeGtkoP3Bcz3Y/CwwDTjtvI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e61nsV2fc2nwdqZkRMnRaoH9CXKUfnkZIH86ArMc1WpbhA8hKCYfG5j+rrNqhG1Zr
-	 pvDF6RnTGJ0hYLagGzEG2LZEManBoqid+O1DQzyZdBotfIiuJQWbsG2eTe+n5/1uJp
-	 eQQu1q6Z5km2M6PImBgDl055fcU875PbWel1aeLSt6dzS3kcg7SoU4f0Km/ogX48c5
-	 t09Y1cDSuvndaRQWp+DuNrT8soXr31EcXOL3wY7qR0zymIbX6MFhe0F6xN/QLukLwF
-	 LhDaxE3seFpjbNmXDZRz0uVk0AqIol7MHF37RdB8BWRPOh2Um/4zTzUnagIP7Q/wKY
-	 2cLUtayBh1eIA==
+	b=W1r+U64gI63JuvO4oUCFUdV7uBkL6N6zeOyx+oSeXeUY1gZ/rem2OlHIl5UAZ3Niv
+	 8xEGt8KCSccoGwfWAEEnzFlFGK9M6l5WH/JDd0Q/45fGRddsk+ZwQOFDkAcyU5uwdh
+	 9/ApgGMTvaITBU3r9bjInlnBHO7aHPQ3NSkyw6xIrsOQNftCVvnoLhDDAuTPf3YF9z
+	 PasikhiuC6u5+sU+8JiiAf32zgPrAhCZ6PU1pCJlY5To0+ea9tWDdJ//lCB7ecj0Yq
+	 abMaGpMjosL1d/5leIsfRsTFX4polf/V1n9vVWt2FxM/T0I94H6866+2ozbiTG6don
+	 UI06rQLX/Twyw==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: Mike Christie <michael.christie@oracle.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Yu Zhang <yuz08559@gmail.com>
-Cc: target-devel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] scsi: target: fix list corruption in core_alua_free_tg_pt_gp()
-Date: Mon, 14 Dec 2026 23:14:02 -0500
-Message-ID: <179730176505.1442515.18203209308675188451.b4-ty@b4>
+To: linux-scsi@vger.kernel.org,
+	shao.mingyin@zte.com.cn
+Cc: "Martin K . Petersen" <mkp@kernel.org>,
+	James.Bottomley@HansenPartnership.com,
+	alim.akhtar@samsung.com,
+	bvanassche@acm.org,
+	beanhuo@micron.com,
+	stanleyjhu@google.com,
+	jmeneghi@redhat.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] scsi: remove dead code and redundant checks
+Date: Mon, 14 Dec 2026 23:13:59 -0500
+Message-ID: <179730176525.1442515.583094806915540729.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261019033532.73575-1-yuz08559@gmail.com>
-References: <20261019033532.73575-1-yuz08559@gmail.com>
+In-Reply-To: <20261106223604417bkuf4vbx-Ya08zJ57wNur@zte.com.cn>
+References: <20261106223604417bkuf4vbx-Ya08zJ57wNur@zte.com.cn>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -66,29 +69,30 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Mon, 19 Oct 2026 13:35:32 +1000, Yu Zhang wrote:
+On Fri, 06 Nov 2026 22:36:04 +0800, shao.mingyin@zte.com.cn wrote:
 
-> core_alua_free_tg_pt_gp() moves every se_lun off the group being freed
-> and reattaches it to the default group.  For each lun it removes the
-> membership link under tg_pt_gp->tg_pt_gp_lock, drops that lock, and only
-> then takes lun->lun_tg_pt_gp_lock to call __target_attach_tg_pt_gp().
+> This series removes checks that the surrounding code already guarantees and
+> one store that is overwritten a few lines later.  It was found while
+> reading the SCSI midlayer and the UFS and sd drivers.  There is no
+> functional change intended; every patch is independent and can be applied
+> on its own or as any subset.
 > 
-> lun->lun_tg_pt_gp still points at the group being freed across that gap.
-> A concurrent core_alua_store_tg_pt_gp_info() holds lun->lun_tg_pt_gp_lock
-> across both the detach and the attach (via target_swap_tg_pt_gp()), so it
-> can move the same lun to a third group and re-add lun_tg_pt_gp_link to
-> that group's list in the window.  When the free path then runs
-> __target_attach_tg_pt_gp(), its bare list_add_tail() links the
-> already-linked node a second time, corrupting both lists; the lun's
-> group pointer is also overwritten and tg_pt_gp_members is decremented
-> twice.
+> Patch 1 removes a repeated offset check in ufshcd_read_desc_param().  The
+> function already rejects param_offset >= buff_len before it reaches the
+> is_kmalloc block, so the inner test can never be true.
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/1] scsi: target: fix list corruption in core_alua_free_tg_pt_gp()
-      https://git.kernel.org/mkp/scsi/c/3e1bf05e8a5c
+[1/4] scsi: ufs: drop the unreachable offset check
+      https://git.kernel.org/mkp/scsi/c/5a5781f19a26
+[2/4] scsi: core: drop the dead VPD size check
+      https://git.kernel.org/mkp/scsi/c/a803c02a2919
+[3/4] scsi: sd: drop the dead nr_blocks store
+      https://git.kernel.org/mkp/scsi/c/8c929d5fc43a
+[4/4] scsi: sd: drop the dead -EOVERFLOW branches
+      (no commit info)
 
 -- 
 Martin K. Petersen
