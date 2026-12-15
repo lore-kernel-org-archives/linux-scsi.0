@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316823;
-	b=KFZMidOcmMkkuQ1gEU3c19xKy0XAqTgU3kVyT2DzDS5wHVRQh7AQm7Ds5sDQ9yQwpCd9
-	 Ko8Ua53HSQRt3TW/Xe9uFwIhUUF91dIr5lA6zgLkkrLtVUTFBuFO88h3LxgnAlt+bcUmm
-	 2KgBm9zhdJngSNQl2ESZNew+oFOmt6XRD/P05H3a5GmZ6kwpb0JzA0YHrc+L9Mb9SpHI0
-	 OhzwaVto5R1JlgUzYvPR/KzEvk8cEI8u2Ayn1Yc+jdaec0nHgg0Vb9nT1yRwDapnH2/uW
-	 9CQWQ1D5TBupcAr2O69YLPKGbEdlrtNUVK1tMBZG0oa472yu9+cdNlhU7t1X3w0tW5Q==
+	t=1797316830;
+	b=VqHX/AVppyTDRAFXOw0igss3EcpXLTQk8wyFqH8hk3gB2Abto5z9DTZ6uhxpBpMaKWei
+	 edCNPmnwgu+jjTUxpLhQ/IOZ2fKQe0cv9pNWNuKxY/Wo+vZwDP1nY/Fiksooti8+sJJi9
+	 Vaxuq3zwr2Hx5mF/6ssMkrmiwbziAYJgOzszlUvsKuMPEd1iI8r92Z3F8/G5SCTs+7jvV
+	 /9l9oXny6V3WXNIK2hUwjRoxNlLdMzGlVVUGx42TpHugJeTko0ax1lYw1a3vsEYEg4w5H
+	 ko8YzW3XvreeNcOq5XjFIh4a3r/kw1rFTptrd2cINt4IlLiYMxNTQaUoq6M3fMhWFJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316830;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=P1tNBqR+rBbIeRKemmkDu01gSU7fTnkA0dMlS7CZqE8=;
-	b=TFbM7Ayyi4M1CQIw/Wv5fL9CC5GVz868fColwZGCXXgmqmwZqga1g6G2doZ9bBXQAQKs
-	 /X//dpwln/bheryyVDjPvDhLUgqmyoyKefb6KW/RqLA6YbTW4JcHCOh9zFFReSyc+gKuj
-	 dw5y9KFcig7IIpkndPKlig3W9EltoTBRqKiFUnwJAFMGG5Ymu7WLa/eGvO8M7ShWHyZg7
-	 XuE25thfTvi8/NK3Wgh76730EboWbl94KKwaTnRWo1SP5JhIYaLO0nMHrJ78o6hTiFtzE
-	 VeIuDBhqce2kjLDt3bzkRTIcCm5dWNYrUzriPoVHmukoywJR9IoADvff9C85WLroqWg==
+	bh=Sv3kAoV81F55wv/Zbz240d3SrfSgsm47YrTR+lymOKo=;
+	b=5YWjZbWszuWYt7t8S20t1wXaRiiKH57qG6fmvW+zhoSV/ntdadJ0apH35JVKSWkO6Nv3
+	 asUut4Le2v+oa1Jns29tFqe3ynmzFr4VYdRqCEia/4GNpdWvLYCv9w9HlD5I3OdUudQGC
+	 NgocJOOj6holE8h2J6ND7YhHUxLd9zdaM3ccHVHhuwWQ1ZDL33olxpbgTHDeU7eoe7pqf
+	 ljkRQxwRUFgo/qlcnxvkEF6GTQGb13FOuMfSgiO21MgurKQW6Dwiwzg7asrejEeGFYyCI
+	 VQATksLsEjo8tTvo/N0fTlee2+NuisZwRe8kqyUzHSRiUJ6dZZjZuf8gcMuejvDUpcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EMi8ZVGa;
-	arc=none smtp.remote-ip=95.215.58.234
-Received: from mta1.migadu.com (out-234.mta1.migadu.com [95.215.58.234])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CxAu3AK5;
+	arc=none smtp.remote-ip=95.215.58.236
+Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB046606A68D
-	for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 06:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB046606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C26606A69B
+	for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 06:40:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C26606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EMi8ZVGa
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CxAu3AK5
 X-Envelope-To: linux-scsi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cVswkCK4a7SneuK7kTDKAcHnLNtnlYNx4zNfCxLvv5s=;
+DKIM-Signature: a=rsa-sha256; bh=dIqgi5s4XQ6WVHJfIx3VI8GeSP5FA0PpSWCkJmucp+I=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797316821; v=1; x=1797921621;
- b=EMi8ZVGaVT/TWg9tPa+biMKUNlX4C/ErwqeZuL/JiEiHDVQJD+Wryl1t/ep9tSgOzptMlMds
- JOg0xRPnye4Pzk2YWTyXOtzUyVSySO4u/mHvPtRF61YPcvZK2zipgA96zmC0Pzd97D0U5YKJSPA
- 1j24jcgtiKWUiUtlmaagR6hw=
+ t=1797316828; v=1; x=1797921628;
+ b=CxAu3AK5t8zaG1bGW75xYip+09nhW/DzrjMflfBQEEvDrz4za08Ya70N8P4p6GnOyzOKQEK6
+ 0ip0vNtIiMrfEoD/ywQ6ABMicjVG45tXdR+r5M6gnq3evE8LYjwXVPYxgq6joxma8JHuBID0923
+ u0rCPW6cOEVD2em+70cIbWyM=
 X-Envelope-To: linux-scsi@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 681e4b40d54eabf9;
-	Tue, 15 Dec 2026 06:40:19 +0000
-X-Mizu-Trace-ID: 681e4b40d54eabf9
+Received: by smtp.migadu.com with ESMTPS id fbd669035e2b166f;
+	Tue, 15 Dec 2026 06:40:26 +0000
+X-Mizu-Trace-ID: fbd669035e2b166f
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 15 Dec 2026 01:40:03 -0500
-Subject: [PATCH v2 1/2] scsi: scsi_debug: free error injection entries with
- kfree_rcu()
+Date: Tue, 15 Dec 2026 01:40:04 -0500
+Subject: [PATCH v2 2/2] scsi: core: skip rcu_barrier() for hosts that never
+ ran error handling
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat-scsi-host-release-barrier-v2-1-4e18ee0470aa@linux.dev>
+Message-Id: <20261215-feat-scsi-host-release-barrier-v2-2-4e18ee0470aa@linux.dev>
 References: <20261215-feat-scsi-host-release-barrier-v2-0-4e18ee0470aa@linux.dev>
 In-Reply-To: <20261215-feat-scsi-host-release-barrier-v2-0-4e18ee0470aa@linux.dev>
 To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
@@ -71,68 +71,75 @@ Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org,
  linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.13.0
 
-Removing a device frees its error injection entries with call_rcu(),
-and the callback, sdebug_err_free(), lives in the scsi_debug module
-although all it does is kfree().
+scsi_eh_scmd_add() bumps host_failed from an RCU callback, and
+scsi_host_dev_release() calls rcu_barrier() so that no such callback
+still runs when the host is freed.
 
-scsi_debug_exit() has no rcu_barrier() of its own. The callbacks are
-only known to have run before the module text goes away because
-releasing each SCSI host currently calls rcu_barrier(), which the SCSI
-core does for its own callbacks.
+The barrier runs for every host, although only hosts that had a
+command go through error handling have queued a callback. It costs
+an RCU grace period in the context that drops the last reference,
+such as an iSCSI logout, a virtio-scsi or USB storage unplug, or
+scsi_debug add_host writes.
 
-Free the entries with kfree_rcu(), which does not call into the module.
+Record in scsi_eh_scmd_add() that a callback was queued and call
+rcu_barrier() only for such hosts.
+
+Removing scsi_debug hosts by writing a negative count to add_host (40
+single-host and 5 sixteen-host removals per round) on a 32 vCPU VM,
+three rounds alternating both kernels, wall time per write (median of
+the round means, min-max in parentheses):
+
+  hosts per write  before (ms)          after (ms)           change
+                1   48.4 (46.6-51.7)    33.2 (33.1-33.9)      -31%
+               16  581.7 (467.8-595.1)  389.6 (386.7-423.2)   -33%
 
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- drivers/scsi/scsi_debug.c | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ drivers/scsi/hosts.c      | 3 ++-
+ drivers/scsi/scsi_error.c | 1 +
+ include/scsi/scsi_host.h  | 3 +++
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index c5c4312e23aac..d4d24414b97b0 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -998,14 +998,6 @@ static u32 sdebug_get_devsel(struct scsi_device *sdp)
- 	return devsel;
- }
+diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
+index e8361ba655644..9a8ecdf446079 100644
+--- a/drivers/scsi/hosts.c
++++ b/drivers/scsi/hosts.c
+@@ -356,7 +356,8 @@ static void scsi_host_dev_release(struct device *dev)
+ 	struct device *parent = dev->parent;
  
--static void sdebug_err_free(struct rcu_head *head)
--{
--	struct sdebug_err_inject *inject =
--		container_of(head, typeof(*inject), rcu);
--
--	kfree(inject);
--}
--
- static void sdebug_err_add(struct scsi_device *sdev, struct sdebug_err_inject *new)
- {
- 	struct sdebug_dev_info *devip = (struct sdebug_dev_info *)sdev->hostdata;
-@@ -1015,7 +1007,7 @@ static void sdebug_err_add(struct scsi_device *sdev, struct sdebug_err_inject *n
- 	list_for_each_entry_rcu(err, &devip->inject_err_list, list) {
- 		if (err->type == new->type && err->cmd == new->cmd) {
- 			list_del_rcu(&err->list);
--			call_rcu(&err->rcu, sdebug_err_free);
-+			kfree_rcu(err, rcu);
- 		}
- 	}
+ 	/* Wait for functions invoked through call_rcu(&scmd->rcu, ...) */
+-	rcu_barrier();
++	if (shost->eh_rcu_queued)
++		rcu_barrier();
  
-@@ -1039,7 +1031,7 @@ static int sdebug_err_remove(struct scsi_device *sdev, const char *buf, size_t c
- 	list_for_each_entry_rcu(err, &devip->inject_err_list, list) {
- 		if (err->type == type && err->cmd == cmd) {
- 			list_del_rcu(&err->list);
--			call_rcu(&err->rcu, sdebug_err_free);
-+			kfree_rcu(err, rcu);
- 			spin_unlock(&devip->list_lock);
- 			kfree(buf);
- 			return count;
-@@ -7016,7 +7008,7 @@ static void scsi_debug_sdev_destroy(struct scsi_device *sdp)
- 	spin_lock(&devip->list_lock);
- 	list_for_each_entry_rcu(err, &devip->inject_err_list, list) {
- 		list_del_rcu(&err->list);
--		call_rcu(&err->rcu, sdebug_err_free);
-+		kfree_rcu(err, rcu);
- 	}
- 	spin_unlock(&devip->list_lock);
+ 	cancel_work_sync(&shost->eh_work);
+ 	if (shost->tmf_work_q)
+diff --git a/drivers/scsi/scsi_error.c b/drivers/scsi/scsi_error.c
+index 5fc78210f0fa8..02c11d4e16aaf 100644
+--- a/drivers/scsi/scsi_error.c
++++ b/drivers/scsi/scsi_error.c
+@@ -342,6 +342,7 @@ void scsi_eh_scmd_add(struct scsi_cmnd *scmd)
  
+ 	scsi_eh_reset(scmd);
+ 	list_add_tail(&scmd->eh_entry, &shost->eh_cmd_q);
++	shost->eh_rcu_queued = true;
+ 	spin_unlock_irqrestore(&shost->host_lock, flags);
+ 	/*
+ 	 * Ensure that all tasks observe the host state change before the
+diff --git a/include/scsi/scsi_host.h b/include/scsi/scsi_host.h
+index daaf1247673ff..648874f90c6ba 100644
+--- a/include/scsi/scsi_host.h
++++ b/include/scsi/scsi_host.h
+@@ -667,6 +667,9 @@ struct Scsi_Host {
+ 	/* Don't resume host in EH */
+ 	bool eh_noresume;
+ 
++	/* scsi_eh_scmd_add() queued an RCU callback, protected by host_lock */
++	bool eh_rcu_queued;
++
+ 	unsigned active_mode:2;
+ 
+ 	/*
 
 -- 
 2.43.0
