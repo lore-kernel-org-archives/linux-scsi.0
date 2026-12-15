@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333669;
-	b=zr13wwPvFjyNT6yjI6uftcbrPac39Sd/i9K4FgA8PhZ+XYxQfseEMpv3YMHsefypIGtb
-	 kgX+ZuXz8gfhBFqL+dpLyvUrF9F0SXGhQRMBBRVB8PQYY5rbr2adiFuHJkbuUqohOcqFq
-	 AZzXu6Tp/ZfD2Wi+QZ5uICoIYHmTtHdmijcZUeKwb1DKZjbGOGtvxsy1svEu9f9U2dqrc
-	 SAfWlDEhgyuYz9dahwgO+p8NaXYPGaIfn9SjlrT2p1XBJ0k0UcAr5xvXZI1ONlqiZPX9h
-	 ugNA83CWBvSiVuCWCUVQZaaZTSwBxRMwp1XsCugZCUa4k5RVWJH+wjq8irKbPhOAR9w==
+	t=1797334446;
+	b=T3Q3lxZJ3Kon9QFG2/C952ZbcA4UeadjGcbZSm8KXD0kA/dMJm/+dmGLAiGTJ49wYrQh
+	 uKoT7mXAYm2VOpUlWXl4sVIK0CnbJ2bA71DQ7Uw+kdzxyZN7I0Y7o6gFtHlGRpUrUtyng
+	 pzPzF/BjfCKXBCvij3vGQTmr2HaEcrqAdMWJciG57gKK405TQ2RsJH3vG7lpZPdkQYrxH
+	 SQzWlHln8spckV8oAoJq/4SqUMcNv6DJk54enrnYsV55vy2TZ4ckmuZKo875p2yaDXF3x
+	 GqLzgYPakq1u0PjZ9/hzOGqU4+4UTSnX1h4Rv44aY3QRkQ2G9oDgsXQaqeWOSL/q4fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333669;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ed81DiHD+A0vtDdR6qLlBD41kjXWKhJfFr5U0H6ytGk=;
-	b=qwIfcRFckS2aQcxlbqIVbT151PBEYeZGuBei+UI4jDWxGkz7OeEi96xXQD3YHvpRejya
-	 12tXT6krXZK9lHhm7aQBA/gNKBPzl0LWA2x/pg3ovGP5+6jaPsNsjyL/Z9am8PmlO464W
-	 B/NSY3GhULXOpSYAjrzfK8o+AxCExvWiG426qrQ4QXe5okvY9rMcz5jiTQcL/o+uJeWp2
-	 4tmfKNQSZLDiHj7Vi9LGOqeNVCcs8GbbHXVzTsrSdq/YUcGBP+v98QrvdJeOgBHEZD82j
-	 EPI9alJ96Ue89u3sZ8WpBrV0eIymu5CcTLUmFyGQ04lP4LEm6lsL4wpBHW4Q7vMlADQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334446;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jELX6055cjNpwRHr8lyZilZb/5LbEPLR2BX+PEbJ3KE=;
+	b=ty1I2Y41OHPmHo2DwegnUF2lwsNts/zSh8v+3RTP4KKnHxZfgHty2gVtKEGQJEVi7Etk
+	 zZEKFRhqSigc1btfz12qSXwegbm48i4vmpaeYJdAk3m6sU+FzIl1tWhhXq4XoeHt5EyYQ
+	 58HOz/RAN6FfFxtXABwY12wOa2MQubpR5ScTrPRdbBq4antth27Bdz7uvgyqKCBiFNqS9
+	 X41Bqw1i9L/4pOstHp1gxJ0fJJG9jk3zwuGHNjIsKiZxOk3AiWBJpxxjdstt+xWaM2Jpi
+	 1PauwmeVflYD1bVoFyfsns4LphNSFR7WfZO6eliQg06eizQfo5adbCIOH/0fjXA6T8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5IHl6BV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA5C606A327
-	for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 11:21:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5IHl6BV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9BB1F00936;
-	Tue, 15 Dec 2026 11:21:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333669;
-	bh=ed81DiHD+A0vtDdR6qLlBD41kjXWKhJfFr5U0H6ytGk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=F5IHl6BV4MOs+4YoklVsANz05yf2PO9iVB+c1UojZhYJiNopgBMtXyFny1E2CLa54
-	 QKyYtCqwIe0zQLBmDBYyR8nW7va7v6u07lMMY60ssUe+l1Sp3o7EUuS0VoOfm/sSbP
-	 caM4gaIif9f2m0P1hR8aYv645LswfJRasi5oyakvxCmyu9XStwjF8j4DS+5v5uCcRZ
-	 APjGLGJFhYaiIGA1xOTm8yHob69oZfuxPZQKUPvLHH+ujuF7yyfNMcu1+MssydvZtY
-	 x+ZVfzfyxxmdEIiNDo7bCTLTdKLaJJSc0dkJgIfzbZS3sLxsJGihZVHmpHkONcKMhA
-	 FdxCvumiHkniA==
-Message-ID: <sashiko-outbox-270480@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC] scsi: libiscsi: Workaround invalid sense buffer
- length from NetApp
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jean Delvare" <jdelvare@suse.de>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261215120717.03d31ace@endymion>
-References: <20261215120717.03d31ace@endymion>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6ECC8606A31D;
+	Tue, 15 Dec 2026 11:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECC8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=jELX6055cj
+	NpwRHr8lyZilZb/5LbEPLR2BX+PEbJ3KE=; b=kAr6Sp5asgiXn2acHjBtxCCI0J
+	yfWyVCQ8U+yxi/Sf1/5YHs+ZXA0EoeAgZqXgZGuaELebJ4RSJGZYuxgYODXGAHK4
+	6wJrRUA6fRNrVvIhZqQPSfMZ5Ppy6rhbRbYgowaEYynGhgoqPuKadPiUvgZMyyjO
+	TpDvCTg6jlBiuP3To=
+Received: from q.localdomain (unknown [113.200.174.117])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmT5WcJSFrb+dNAA--.60225S2;
+	Tue, 15 Dec 2026 19:33:56 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH v2] scsi: mvsas: Only unmap memory resources for the extra BAR
+Date: Tue, 15 Dec 2026 19:33:47 +0800
+Message-Id: <20261215113347.91552-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,92 +59,79 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:21:08 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAmT5WcJSFrb+dNAA--.60225S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF1fZw15uFWkXr1ktryftFb_yoW8KFy5pF
+	WfJa4DCrZrtFyjgw4DCa4jgF15Ka4vkrZ0kF4fW3s3ZFnrZFy3A34xKFWDCF90yw1ktr15
+	tFn8tF1UuFWUta7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9K14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Gw4l42xK82IYc2Ij64vIr4
+	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
+	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
+	v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUnHq2DUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUICWsgAYCZKAABs-
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] scsi: libiscsi: datalen =3D=3D senselen check misses padded iSER
-  responses
-- [Low] scsi: libiscsi: missing Fixes trailer for regression commit
-  98b87885de4b
-- [Low] scsi: libiscsi: manual pr_warn_ratelimited() prefix in
-  iscsi_scsi_cmd_rsp()
---
+mvs_ioremap() maps a memory resource for regs_ex, but stores the raw port
+address when the extra BAR is an I/O resource. The 64xx removal path
+unconditionally passes that address to iounmap(), which warns about the
+invalid mapping. The main-BAR validation failure path has the same issue.
 
-commit 378d842a1599de9ec5ab7992c00c8639d924cbd7
-Author: Jean Delvare <jdelvare@suse.de>
+Only unmap regs_ex when the extra BAR is a memory resource. Keep the
+existing port access convention and the 94xx offset aliases unchanged.
 
-> scsi: libiscsi: Workaround invalid sense buffer length from NetApp
->
-> With the fix for CVE-2026-74557 applied (commit 98b87885de4b, "scsi:
-> libiscsi: Fix stale-data leak into the SCSI sense buffer"), we got
-> reports of failures to connect to some NetApp targets. These targets
-> return a sense buffer where datalen =3D=3D senselen =3D=3D 43.
->
-> While the proper fix would be on the NetApp side, this is still
-> perceived as a functional regression caused by a kernel update. Also,
-> deploying the fix on the NetApp side could take some time or even not
-> be possible on older models.
->
-> So we suggest detecting this case, clamping the length to the right
-> value and reporting the problem rather than plain rejecting the
-> connection.
->
-> Signed-off-by: Jean Delvare <jdelvare@suse.de>
+Fixes: 20b09c2992fe ("[SCSI] mvsas: add support for 94xx; layout change; bug fixes")
+Fixes: 0a66ac17abf2 ("mvsas: always iounmap resources")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+Changes in v2:
+- Add Fixes tags for the 64xx removal and main BAR error paths.
+- Cc stable@vger.kernel.org.
 
-[Severity: Low]
-This works around a regression from commit 98b87885de4b ("scsi: libiscsi:
-Fix stale-data leak into the SCSI sense buffer").  Should it include a
-Fixes tag so stable backports pick it up alongside that commit?
+ drivers/scsi/mvsas/mv_64xx.c | 3 ++-
+ drivers/scsi/mvsas/mv_init.c | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-  Fixes: 98b87885de4b ("scsi: libiscsi: Fix stale-data leak into the SCSI s=
-ense buffer")
+diff --git a/drivers/scsi/mvsas/mv_64xx.c b/drivers/scsi/mvsas/mv_64xx.c
+index 1f2b61de8c6326624fda0e4bdded4f77f5c4ae0b..b382568c43822ad8576589dbefda5921ab465b4f 100644
+--- a/drivers/scsi/mvsas/mv_64xx.c
++++ b/drivers/scsi/mvsas/mv_64xx.c
+@@ -414,7 +414,8 @@ static int mvs_64xx_ioremap(struct mvs_info *mvi)
+ static void mvs_64xx_iounmap(struct mvs_info *mvi)
+ {
+ 	mvs_iounmap(mvi->regs);
+-	mvs_iounmap(mvi->regs_ex);
++	if (pci_resource_flags(mvi->pdev, 2) & IORESOURCE_MEM)
++		mvs_iounmap(mvi->regs_ex);
+ }
+ 
+ static void mvs_64xx_interrupt_enable(struct mvs_info *mvi)
+diff --git a/drivers/scsi/mvsas/mv_init.c b/drivers/scsi/mvsas/mv_init.c
+index 5abc17a2e26109d2f0a5be17fe28259198ffc2f0..e015e8aa4a5bff07fcd4ca1eafe1a9b25d0621f4 100644
+--- a/drivers/scsi/mvsas/mv_init.c
++++ b/drivers/scsi/mvsas/mv_init.c
+@@ -299,7 +299,8 @@ int mvs_ioremap(struct mvs_info *mvi, int bar, int bar_ex)
+ 	res_start = pci_resource_start(pdev, bar);
+ 	res_len = pci_resource_len(pdev, bar);
+ 	if (!res_start || !res_len) {
+-		iounmap(mvi->regs_ex);
++		if (res_flag_ex & IORESOURCE_MEM)
++			iounmap(mvi->regs_ex);
+ 		mvi->regs_ex = NULL;
+ 		goto err_out;
+ 	}
+-- 
+2.34.1
 
-> diff --git a/drivers/scsi/libiscsi.c b/drivers/scsi/libiscsi.c
-> index 2d04448432a77..2b823af93ebba 100644
-> --- a/drivers/scsi/libiscsi.c
-> +++ b/drivers/scsi/libiscsi.c
-> @@ -935,6 +935,13 @@ static void iscsi_scsi_cmd_rsp(struct iscsi_session =
-*session,
->  		}
-> =20
->  		senselen =3D get_unaligned_be16(data);
-> +		/* Workaround NetApp bug */
-> +		if (datalen =3D=3D senselen) {
-
-[Severity: Medium]
-Does this exact equality check miss 4-byte-padded iSER responses?
-
-In iser_task_rsp() -> iscsi_iser_recv(), iSER passes the 4-byte-aligned IB
-payload length rx_data_len rather than ntoh24(hdr->dlength) as datalen:
-
-drivers/infiniband/ulp/iser/iscsi_iser.c:iscsi_iser_recv() {
-    ...
-	datalen =3D ntoh24(hdr->dlength);
-	if (datalen > rx_data_len || (datalen + 4) < rx_data_len) {
-    ...
-	rc =3D iscsi_complete_pdu(conn, hdr, rx_data, rx_data_len);
-}
-
-For the 43-byte NetApp response described in the commit message, datalen
-arrives as 44 while senselen is 43.  This check is skipped, datalen <
-senselen + 2 triggers invalid_datalen, and the command still fails with
-DID_BAD_TARGET over iSER.
-
-> +			pr_warn_ratelimited("connection%d:%d: Truncating invalid sense length=
- %d to %d\n",
-> +				conn->session->cls_session->sid, conn->id,
-> +				senselen, datalen - 2);
-
-[Severity: Low]
-Can this use dev_warn_ratelimited(&conn->cls_conn->dev, ...) instead of
-pr_warn_ratelimited()?
-
-Other connection messages in libiscsi.c log via iscsi_conn_printk() on
-&conn->cls_conn->dev, which already carries the "connection%d:%u" name.
-Using pr_warn_ratelimited() drops structured dev_printk() metadata and
-duplicates the prefix formatting.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215120717.03d3=
-1ace@endymion?part=3D1
