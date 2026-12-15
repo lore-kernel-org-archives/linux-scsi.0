@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303956;
-	b=gconhyj8WyjBuGu4EfZP27auLM8+4Z+R26mC0OFyF/zj5ZWi0PGw1qjmdjkoNdRjHy5Z
-	 moHdd3OP/u7G/8KRHrwmpC45g0n6xWsuDVMKhNDcHRUELThBfbvRS0N62V4j96GEebvZe
-	 Qc7BEdaj/RhEXs5iiyd8uYE3aoj4aj8i9y51t/VkNx8ygCF6Merk5ZFW2NFljHy4Ou/lD
-	 YdtUsmaGr6FStK3cfUaYT1ZH5Dc9glZVtlj1nocjprv2ylFxMydxMWwszi8nzamKKFBQz
-	 fZ9Yl4B36x0YDp3KPzqk5Em/GO9gdt5VQFSYKWn43Ga0sHvfxNgOgE5GBiiSgoq2hQg==
+	t=1797304064;
+	b=KAdA37us057vgvAxyRO61XuYHhuDUvP/Xcw7WlPJ6uVruME+x1fKBRG6lLsalpfFyTTC
+	 BmKwml0vd2aZKTBvwZ0FJke6FvwRsdi1jHK2poOdZHD40o+jnuGF89Rn0JCwwvv9PqpLl
+	 0JWYuIYiY0dtQtNfj4cf0Tgu1HAJ5hCFVAFsjIhYaF17fgFHWrORO0S7kKQ9oNGaUeQGu
+	 goybq8zVAjuSNboWIWnfz1xZJe+GuINFNzQzqj1uCQ0DV9P+AvPDUF5FLbzt2wuJQTdgp
+	 HzU1ip3w1a1ntlps4PUr7Jfxk+tSf4bNvzMHhI4hz06eerpBo+vqvR6yTl+VyUSzecQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304064;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=cDKw47ORvl5tcIPsmEJE0VbAsaxKRWCBQppiCq5+O+M=;
-	b=CT4okyjyLy+2LObAFjXYNHja9UHfNMliJD2z4M3siiiXqvx7Hw2D2XV/7grBAujGRUq7
-	 YKfmd4DJ2O/IyuGNxcrnxPMSs/iP6Dead7BRmXUhR51ltS/o64RUMqH1ti+ePdjwVM12M
-	 w6nzO1QSGZ9DE0zaEv81/ccCLOcVzCN8ysDOKmrvPm4VSTeBjVrqNXAzXGT3tP7h5s5bF
-	 qU3DEYCvcXYWm3TPjyKHucbCiGxrserGgjdB+1hSMRIX78RU1jhpan3j0WetXISJwk6w4
-	 QxKgDjgcpNUlLnjz0OTAhEj1oUZja/9xRHgwpuSiWgVSBlLFJn6MLCDkS7ISV11JOlA==
+	bh=jDyeNzdPqQ6Fd07kzYT/+b17M/WjmGfeYg8fzLjR9cE=;
+	b=bzCm9olTNmQlwnN3DpDUawzLQKOCqfYDs1ZSeE4G3YQak8pcH4WzBiN/OyDZay8J0rYK
+	 qjfDWxsBrl3UiS+UrwEeqUsBf5BzmR0dnhUv+kzlhOR6MZqaebz+0l20Kny4DMmzWPjre
+	 4E0/EGm0N0bms45yxEHVexERhusaEcpiLsoHS1mReuxkB9J8IKGlgn+undc27irpAJwZl
+	 pUopi8jRUKc/M3v992qlj7u6Zhh3bnYzWB987w5vULJOUlz4t+mh/l2s+uBtyglThCx6n
+	 PlvAK/AExcpAlDWlGHFvCbReMLNIEDY70m2A8zVuR7FWc3kgDwh2ARqpSf/rxRp5jvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDfa69NC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmbBWZ0Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56744606A31D;
-	Tue, 15 Dec 2026 03:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C284606A31D
+	for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 03:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDfa69NC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7081F01564;
-	Tue, 15 Dec 2026 03:05:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmbBWZ0Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA9C51F00936;
+	Tue, 15 Dec 2026 03:07:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303956;
-	bh=cDKw47ORvl5tcIPsmEJE0VbAsaxKRWCBQppiCq5+O+M=;
+	s=k20260515; t=1797304064;
+	bh=jDyeNzdPqQ6Fd07kzYT/+b17M/WjmGfeYg8fzLjR9cE=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=DDfa69NC51BQpjH7mcL3UGvOTxCxHGL4FcSm9R9824c49Tf1xff2MV1YHn7E+RVLU
-	 rcqjFFdCl0yiSoPpJwxDDdZ6Dfs7rcSJmJS3SPEe7XU8wIZdKbj7SqQsNESop7l3OH
-	 vtrUlu/MqPX6gjfkCsg2RzhwY8ddBlEA2yjoyXCuR0Xk+vkJT1kW/cqH85PqEboT8f
-	 FOTcDDjTqHnMI/MbJ2jEvNChwhw9k3Rz746xxpkr0XCRhfrNt3UwHw2Af6VY/RF+AI
-	 bF36XPruf21FwJ+pTOWogy7kiF4T1qRGCBaUcYib11SbwbYgkb2GuKA1zRnzrflQZD
-	 ypwN+4GDBu4wQ==
-To: Po-Wen Kao <powenkao@google.com>
-Cc: linux-scsi@vger.kernel.org,  Konstantin Vyshetsky <vkon@google.com>,
-  Randall Huang <huangrandall@google.com>,  Peter Wang
- <peter.wang@mediatek.com>,  stable@vger.kernel.org,  Alim Akhtar
- <alim.akhtar@samsung.com>,  Bart Van Assche <bvanassche@acm.org>,  Bean
- Huo <beanhuo@micron.com>,  Stanley Jhu <stanleyjhu@google.com>,  "James
- E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin K.
- Petersen" <mkp@kernel.org>,  vamshi gajjela <vamshigajjela@google.com>,
-  Chanwoo Lee <cw9316.lee@samsung.com>,  Hyeoncheol Jeong
- <hyenc.jeong@samsung.com>,  Shawn Lin <shawn.lin@rock-chips.com>,  Stanley
- Chu <stanley.chu@mediatek.com>,  Can Guo <quic_cang@quicinc.com>,  "Bao D.
- Nguyen" <quic_nguyenb@quicinc.com>,  open list
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] scsi: ufs: core: Validate CQE_UCD_BA before
- completing CQE
+	b=DmbBWZ0QtxiUMj9KeSv4y7i9iCrNa6J3XJL8m+JVRpBvFmPJ2Dh6nj+lagOu8n0I3
+	 QXbELa72KUGl5V85kLqPUbHtqg4q3msGdy5Zl7GeFVJYSqCXXD23brTEaCTOUbcLs0
+	 hdUvVe27Lt48Jkqp1m7U/UrEROPyei9D8lthp4o8g0BZYje8xOZ3K8w3vKt0SoeFjG
+	 jkr7UqjDO7B5ercBttD9WjX0ni+lia97TMROoYLT7SZgEi4oitWnlqNMhi+O+UynsO
+	 RMOcrS1HkZ/lqC/vwQWJIyNHyYVBzmX3LLR1GtbkHvIaqKWIjF83dt8toM5DhTpCMj
+	 JQRoGpdjnHTEg==
+To: Raman Singh <raman13@linux.ibm.com>
+Cc: Tyrel Datwyler <tyreld@linux.ibm.com>,  "James E . J . Bottomley"
+ <James.Bottomley@HansenPartnership.com>,  "Martin K . Petersen"
+ <mkp@kernel.org>,  linux-scsi@vger.kernel.org,  Madhavan Srinivasan
+ <maddy@linux.ibm.com>,  Michael Ellerman <mpe@ellerman.id.au>,  Nicholas
+ Piggin <npiggin@gmail.com>,  Christophe Leroy <chleroy@kernel.org>,
+  Ritesh Harjani <ritesh.list@gmail.com>,  Shrikanth Hegde
+ <sshegde@linux.ibm.com>,  linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH] scsi: ibmvfc: restrict trace attribute to root
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261209072155.24354-1-powenkao@google.com>
-Message-ID: <yq133rz8cqk.fsf@mail.kernel.org>
-References: <20261209072155.24354-1-powenkao@google.com>
-Date: Mon, 14 Dec 2026 22:05:54 -0500
+In-Reply-To: <20261209114744.281053-1-raman13@linux.ibm.com>
+Message-ID: <yq1wlpb6y2y.fsf@mail.kernel.org>
+References: <20261209114744.281053-1-raman13@linux.ibm.com>
+Date: Mon, 14 Dec 2026 22:07:42 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -71,8 +65,11 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-> In MCQ completion queue entries, command_desc_base_addr packs the UCD
-> base address in bits [63:7] as CQE_UCD_BA and the SQID in bits [4:0].
+Raman,
+
+> The ibmvfc driver exposes its internal trace buffer through the sysfs
+> binary attribute /sys/class/scsi_host/host*/trace. The attribute is
+> created with mode S_IRUGO (0444), so any local user can read it.
 
 Applied to 7.5/scsi-staging, thanks!
 
