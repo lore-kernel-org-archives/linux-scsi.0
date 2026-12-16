@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379510;
-	b=Sp49xLTD2YVLH+adL17/2ZznPt0tWNQqHYPJZAXKoCIxTsoKJHaMHYznD3LwL6shPeB/
-	 6KMl22gH8eQsRZYHtvZmvG957D+aEKyW9e6RotIMOAFQac9FFUsG9M1VokJlcX4FouQeZ
-	 GuZWx22ALg0MUn2XCx7w29XlzlQX2/+VXrWhfwR8CCeJJNWLwqTOZt3V/RZFNiAs8oXnl
-	 pX+OW+oe1CMhx33EirWRUK3mUHm+2mTEInjeORepKnwUpsXqojEp6CYeICc94YedhBrq3
-	 NsbyweeFEJCVBgTzNaIoxZM4FwfwEEdtDSRylUigqavCV/K3n9Rs396/hWwF0DfovzQ==
+	t=1797386337;
+	b=w0mVi1a8NCI2UqL0M2qWvi9CBo7Meh6MkChTTMwPiH+xEoOc74twuhQH4Ft04DKjEBhW
+	 zf+Ae42rEyt4gNjcsDokyHfbUjjqTK12IhD8BDctgIvu8BOlZvqcuFMnSJ/rOrQTylLoP
+	 nOlsZqaMCSqdrAnnpJzz5U8xKhJkOAwESEht7ttWhP0OKTBtD1e85Ki+OG1NJ2toTIGfA
+	 iCMsH8WZ8sdr33/JuKB3FdVLs6qJb/NUsuv0+m8Zu/10WMSROK3q7cT6tLq+5OEdw7XNL
+	 G48ChHorv9vK9qgifpFqbXP68oleFR2j6LBw7mPMGJqQ9X3XTkghk9yC47mszjNLRqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379510;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zCFqfBQI3QND4goIS5vD4P021KD7STFZam6JGn9pan4=;
-	b=RBS56qgIihEPGPrfe8/+K9SO6anKyf6gnJgmOPrIl1Rxa9+OFUqXHfHEpxfbOmKz34ge
-	 rJlF73qK/VQWf8e4WtX5ZD0KC1dSi5hXFgs7Byt+VzXp+YubS2h5C/qy+Ijv4nGSqRn8Z
-	 aYWQ3DWaGHr7Lo4PGUOM1KPaCT8bkME0/SKQsWrpq5AfV1DEFzLSx8SDKxdC5InIEhH+w
-	 viErCLhlA/ytfpz2gQoW2vYyJ17de9IMy05BSku8XMu2UmQNizrnQeOlS4MR0wkJ/sEPO
-	 mWqDw0uHkxiyLm9sZatqItlKj8/KEYtIPKbgcbE/up23KGUEjhdz5zvIHOMd++75Rug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386337;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=EBKKDgMk0kkz+ZXjAaHNq6pl3DfGaGwkhtvpleENuDM=;
+	b=K/163uVxdpJS8deifwxkMpYKTmhBRh3C5T6zARFhx06/kQeeWLfr5YCaetHQ8tMva8+R
+	 iSqGWZBCI2J3HIjaWgUKStAKQ08bmJYe5Zqh4sSM4koi96QKF0mZFwSexxk17GwIUc1Is
+	 P6Xh8N6hDkjhApBMmeGrwPPtvUogmt3Qqs8+DkLwVIzt6kFX4TGfpAxt4vhvVB2z+oXP8
+	 jSMSZV309TSziU7x8NGXkHLVLXqOhNNdyF9NeiR5Vh4c0mCYpT4iCbmTF1A+kG6cLxuy6
+	 BUTuMtlaGOVdsYEcJE4grOMKvCEeR89sHm2raGkNhXKYMqmESyMUcedcjFf0PsRORyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcrVASk5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FaSYOpDm;
+	arc=none smtp.remote-ip=91.218.175.75
+Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F95606A31D;
-	Wed, 16 Dec 2026 00:05:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78926606A321
+	for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 01:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78926606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcrVASk5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8CC1F01562;
-	Wed, 16 Dec 2026 00:05:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379510;
-	bh=zCFqfBQI3QND4goIS5vD4P021KD7STFZam6JGn9pan4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dcrVASk57ByxTp+WKQuEAqHcAIG3N5XP9M4kipd5TKvSDZPb8GmpzQEP48qRnVigV
-	 z2vExnVcEuSDN3QCjGW17r2tODxIdOMCDtT0RM8m94fjf9Ery7kcJ8hIM2Rygr1hyV
-	 EkXuh7DqfddpjkNYSt0skJ+fIMUKU1m0Cagr5u/xQHuCdtRctD7Qw7iLSR4yQ2EA0X
-	 R7n8IxWbf9QPvDJpwPqhSo7+O6es99UP8aNsBhhbPgccfcfHjdI0NmceyEX9fWjR/P
-	 6w2x97fqOLn/QV/HzqaRvCIqWTFfTJmjrWEOk3WM7j8ierhyCpbV8BQKag+7FD/NRT
-	 H9vgsC03KWteQ==
-Message-ID: <sashiko-outbox-271663@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: target: core: Check the I_T nexus registration
- for non-holders
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ciro Iriarte" <ciro.iriarte+software@gmail.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com>
-References: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FaSYOpDm
+X-Envelope-To: linux-scsi@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sxDk0r+XpxzNjgT+5MloqIlyajytiv8uUug+txvv78I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797386333; v=1; x=1797991133;
+ b=FaSYOpDmJd90wTFChgUo/CjvRR9vTVD+Yozz+SBJ4zvZv1T1XTQ2COoQU/U3mjC4xBBB+ZAE
+ J2pFpJnwzs2UzHBbgxllAH4LGCU3TvUCa2fK5tFjQpN3pRFUYOMZ/OFCIwRCv9OBGkEDz2SPkRM
+ z935xe4ICrN3ecAuYimgxSao=
+X-Envelope-To: linux-scsi@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a8340754c619a31f;
+	Wed, 16 Dec 2026 01:58:53 +0000
+X-Mizu-Trace-ID: a8340754c619a31f
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH v3 0/2] scsi: avoid an RCU barrier on every SCSI host
+ release
+Date: Tue, 15 Dec 2026 20:58:46 -0500
+Message-Id: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,110 +61,60 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 00:05:10 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFbwIWsC/43Nyw6CMBCF4VchXTumF0DqyvcwLgodZBICpoMNh
+ vDuFlbsdPmfxXcWwRgIWVyzRQSMxDQOKcwpE03nhicC+dRCS10qrXJo0U3ADRN0I08QsEfHCLU
+ LyQngVVlai6r2RoqEvAK2NO8H90fqjngaw2f/i2pb/6ajAgm5sc4UjamsbW89De/57DGKjY76y
+ BU/Ob1xqCpEmV+kc0duXdcvnA26JBsBAAA=
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: target: hot-path I/O regression in
-  core_scsi3_pr_seq_non_holder()
-- [Low] scsi: target: dead write-only DEF_PR_REG_ACTIVE and RCU lookup
-  on teardown
---
+Releasing a SCSI host waits for an RCU barrier, even though only hosts
+that ran error handling have a callback to wait for. This makes every
+host removal slower, for example an iSCSI logout or a virtio-scsi
+unplug.
 
-commit 2831ec735ce7616e7115a78fe71724a4d259402b
-Author: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+Patch 1 makes scsi_debug free its error injection entries with
+kfree_rcu(), so that its module exit no longer relies on the host
+release barrier. Patch 2 calls rcu_barrier() only for hosts that queued
+an error handling callback.
 
-scsi: target: core: Check the I_T nexus registration for non-holders
+Removing one scsi_debug host gets 31% faster and removing sixteen
+hosts in one write 33% faster.
 
-This commit changes core_scsi3_pr_seq_non_holder() to look up the
-per-session persistent reservation registration via
-core_scsi3_locate_pr_reg() for all non-holder commands instead of checking
-DEF_PR_REG_ACTIVE on se_dev_entry, and removes the isid_mismatch parameter.
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V2 -> V3:
+- Add a Fixes tag to patch 1 (Bart Van Assche)
+- Annotate eh_rcu_queued with __guarded_by() and refer to
+  call_rcu_hurry() in the comment above rcu_barrier() (Bart Van Assche)
 
-> diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core=
-_pr.c
-> index 7b0a328766109..376ed8cd4faee 100644
-> --- a/drivers/target/target_core_pr.c
-> +++ b/drivers/target/target_core_pr.c
+V1 -> V2:
+- Free the scsi_debug error injection entries with kfree_rcu() instead
+  of adding rcu_barrier() to scsi_debug_exit() (Sashiko review)
 
-[ ... ]
+v2: https://lore.kernel.org/r/20261215-feat-scsi-host-release-barrier-v2-0-4e18ee0470aa@linux.dev
+v1: https://lore.kernel.org/r/20261214-feat-scsi-host-release-barrier-v1-0-439a35c3899f@linux.dev
 
-> @@ -349,28 +349,15 @@ static int core_scsi3_pr_seq_non_holder(struct se_c=
-md *cmd, u32 pr_reg_type,
->  	int legacy =3D 0; /* Act like a legacy device and return
->  			 * RESERVATION CONFLICT on some CDBs */
-> =20
-> -	if (isid_mismatch) {
-> -		struct t10_pr_registration *pr_reg;
-> -
-> -		/*
-> -		 * Another I_T nexus of the holder's initiator.  DEF_PR_REG_ACTIVE
-> -		 * is shared by all of its sessions, so look for a registration
-> -		 * made through this one.
-> -		 */
-> -		pr_reg =3D core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
-> -		if (pr_reg) {
-> -			registered_nexus =3D 1;
-> -			core_scsi3_put_pr_reg(pr_reg);
-> -		}
-> -	} else {
-> -		struct se_dev_entry *se_deve;
-> -
-> -		rcu_read_lock();
-> -		se_deve =3D target_nacl_find_deve(nacl, cmd->orig_fe_lun);
-> -		if (se_deve)
-> -			registered_nexus =3D test_bit(DEF_PR_REG_ACTIVE,
-> -						    &se_deve->deve_flags);
-> -		rcu_read_unlock();
-> +	/*
-> +	 * DEF_PR_REG_ACTIVE is kept per se_dev_entry, which all sessions of
-> +	 * an initiator share, so it cannot tell whether this I_T nexus is
-> +	 * registered.  Look for a registration made through this session.
-> +	 */
+---
+Qiliang Yuan (2):
+      scsi: scsi_debug: free error injection entries with kfree_rcu()
+      scsi: core: skip rcu_barrier() for hosts that never ran error handling
 
-[Severity: Low]
-Does removing this test_bit(DEF_PR_REG_ACTIVE, &se_deve->deve_flags) leave
-DEF_PR_REG_ACTIVE and se_dev_entry.deve_flags completely write-only?
+ drivers/scsi/hosts.c      |  5 +++--
+ drivers/scsi/scsi_debug.c | 14 +++-----------
+ drivers/scsi/scsi_error.c |  1 +
+ include/scsi/scsi_host.h  |  3 +++
+ 4 files changed, 10 insertions(+), 13 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261214-feat-scsi-host-release-barrier-d16699e1bd30
 
-core_scsi3_pr_seq_non_holder() was the only reader of DEF_PR_REG_ACTIVE in
-the tree.  __core_scsi3_add_registration(),
-core_disable_device_list_for_node(), and __core_scsi3_free_registration()
-still update it, including an RCU lookup on teardown just to clear the bit.
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
-The new comment also refers to DEF_PR_REG_ACTIVE as live state.  Unless this
-cleanup is deferred to a follow-up patch to keep stable backports minimal,
-DEF_PR_REG_ACTIVE, deve_flags, and its remaining write-only sites can be
-removed.
-
-> +	pr_reg =3D core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
-> +	if (pr_reg) {
-> +		registered_nexus =3D 1;
-> +		core_scsi3_put_pr_reg(pr_reg);
->  	}
-
-[Severity: Medium]
-Can calling core_scsi3_locate_pr_reg() unconditionally here regress I/O
-throughput and tail latency on multi-initiator LUNs?
-
-Every SCSI command reaches core_scsi3_pr_seq_non_holder() via
-__target_execute_cmd() -> target_check_reservation() under the per-device
-dev->dev_reservation_lock.  Under Registrants Only, All Registrants, or
-Write Exclusive reservations, every non-holder hits this on READ and WRITE.
-
-Previously this did an RCU lookup and test_bit().  Now, inside
-dev->dev_reservation_lock, it formats the iSCSI ISID with snprintf() in
-lio_sess_get_initiator_sid(), takes nested dev->t10_pr.registration_lock,
-and linearly scans registration_list with strcmp(), stalling all LUN I/O.
-
-It also runs atomic_inc_mb() and atomic_dec_mb() on pr_reg->pr_res_holders
-without dereferencing pr_reg, dirtying the cacheline shared with
-pr_reg_nacl and pr_reg_list across CPUs, and runs even for CDBs that ignore
-registered_nexus such as TEST_UNIT_READY and INQUIRY.
-
-A boolean helper that compares the precomputed binary pr_reg_bin_isid and
-sess_bin_isid without snprintf(), strcmp(), or bumping pr_res_holders (and
-only when registered_nexus is needed) would avoid this hot-path overhead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2d7f0a3b-b11b-4787-=
-aea3-b4aabdc0f495@gmail.com?part=3D1
