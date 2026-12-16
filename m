@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400168;
-	b=d5nmQhUl/lgWo3vSLY3qNtSbdinNdZBEZHnzka9AZzOfmZG9IhaPKvUKofo3QsxGuhJ9
-	 NMr1WdrYmeT9Jg/yDVN/XwLK2Z431/zYRxH8KC6NDjBkEZxZHx1xSoAbDyqDpV/gavypl
-	 B9jUpAsO3T/5xRdAUh77Lrt7Lo1gSMrQwCExcSck1B5Ldg1rjQdvX0yYZA3MzEQgBiyA1
-	 XQXh9ULMGFRZ9EZnJD1f+mECiUzpMzkMpAgcEejx1VDUl3NY7zgEU6ZYDsqzqyab8tED/
-	 pRNAvorg3Ua5YlwAnQbaBSB2wBE8VxwJ4wk7vgGLeCc65xKF5zgOBkkHk7/quWtvl1A==
+	t=1797401482;
+	b=5iD/R8eQilGsz2F7ZIMq9kHfz+wap6JZZhkPXvc7MZdlhLd9SoZhRBeESn4WPd+wrCyN
+	 fmc59Fa4SHrpZMBP65pf7g0UQSj3PMXXgUqX16NIOJqzprulhIATutDc0EBUtkcFm74fh
+	 Vsc/t9qAR0Mkmjf/YpNjyduSUEkq4QiOL+rI0YWskBqTdhZhblXbXTZvULS2dHqu6uOqb
+	 buhMTIzaX1U2giuMT13rfc4kqO7mbe93ni1cBtzN4iJuIYtS02YI4yVkl64b5o16b786b
+	 GK2L+cxpgwIKvF2rpRsb+zGzis6X273+SC+s7s7w2FfqNzwbThFK72I645hcqQk0t1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400168;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=Ardt3n8HlUeApMhNSgWRKvJk1BGjE1l9qo+rbMVbH5A=;
-	b=aSsF3wdyu7FTrtkqLGc+tWN0AdVpxWlzhx/6I+z1RqzvFDDQVMg6J72IgaeyAl/OLIHP
-	 X71D4CE80QGkI7UDOuP0opJJog37Epb7zjSk2ovTZo3fh1fhhKltvxQp1NV4rB8n6eVJT
-	 5Fu8W/hVF0f29iwM1bi9jEYyu41kya/J2eOLN7cnuJZ4viz4+B4xAunNDq7vng3hlEpVp
-	 lgaRP5saTqCtVfUVL+0ybHuP4Z38kWltFmZiodGBmQsQCEGR0yw1JB8RTRzhFfDzebEQN
-	 No8LHG5YEBy5pSN01bkpbDsgZKzNwHG0uWQ2koJJpoU7wkZZMnTXo2CEVytzNImocPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401482;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lL0mP8EeV8M48/X5MdxCl6fsLvy3JpI3Uh+NFtPF0fk=;
+	b=B42JYSOMA1fjCO2neByc/sLcGkePcP2dQDraW7jFcjKOxezUuza/VaZBPW5Nu8u89Pvx
+	 l5lh0+n4C4ZZy+LTUhLco+XSCBJLjtU4nTmROmhLPOCQTBBRnA2dGvudzKJYRloKK/8N1
+	 3cJqhyEn4DEFi5e33ApEVLQqDu3Xm2K2PZTQ0JaZk6UUq7LW7auVlIFKxyyb/5JF81/vw
+	 9djV9YgaOa6n0KlvtMlkyafjW4ovWNc942i9hSCl+PjCVqiRctUsumloLrNBGLHT7Sj0x
+	 WJt4lUapk6Mn94eH0w6PraVwELE8+KB2f/cx2Js2ogT8JrrARvUlwwNJi5PwbSHH7Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dJVT48xn;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C2F1606A31F;
-	Wed, 16 Dec 2026 05:49:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2F1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUySMYcY;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B356606A31F
+	for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 06:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B356606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dJVT48xn
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 1CA4620B716D; Tue, 15 Dec 2026 21:49:28 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1CA4620B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797400168;
-	bh=Ardt3n8HlUeApMhNSgWRKvJk1BGjE1l9qo+rbMVbH5A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=dJVT48xnSPwHjyJifMDE5tLjZRCzPjm72zl4jsJCANVOD19G5ziN9VsgUIsVybt2I
-	 /Oi0oqDwfoZP+fxXG6X75A4xYuOLpJ1P/Opfq9VTeSYtL25P4bL2somXI19VMWz1uP
-	 ndo6UJOqfVF1a2ZNXWH5NQezvj14bcPeWm5SXEIE=
-Date: Tue, 15 Dec 2026 21:49:28 -0800
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-hyperv@vger.kernel.org, linux-scsi@vger.kernel.org
-Subject: Re: [PATCH 2/2] Drivers: hv: vmbus: Reject oversized packets and cap
- storvsc transfers
-Message-ID: <ayImaC++mlqAPrAw@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
- <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
- <sashiko-outbox-255872@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUySMYcY
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ffcf1681so2056792c88.1
+        for <linux-scsi@vger.kernel.org>; Tue, 15 Dec 2026 22:11:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797401480; x=1798006280; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lL0mP8EeV8M48/X5MdxCl6fsLvy3JpI3Uh+NFtPF0fk=;
+        b=gUySMYcYyjj04qIBwds24TRrVdSV+3zJfNukZLZW1qchlOJzkekz+s7TdV++dOutPB
+         0eIqTVLfzIjM2LCnA48a1dd0eJ0Mfi43DM2r3D15vc6+ftScs3evMZxmYj9gAI1tG/sg
+         R104NO+ho2Sf3fBRbZC6jgayPHnsv59dMsz408JYHMrhrdrE/nYjRj9kFba/Qwp+RCmW
+         Obdr+tG6sMISJwH4aek4y+R1sdIIIM9IAfnKFM5uJ4QgjquDhEKrJiZgbDyN6s+dAeHg
+         h7y7hL5JtV/YP3iyniEyFDOM3umN1m3XKuQ5enIJTSl3TMqEBMd/koyIpFq0+fBV3QLp
+         sMWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797401480; x=1798006280;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lL0mP8EeV8M48/X5MdxCl6fsLvy3JpI3Uh+NFtPF0fk=;
+        b=LNjO9oVH2Mm2FToJ/QWAilDCPFovHK0L5e7wVsdqgqAwBNDmTZOizqWwGS8kiUDV4r
+         ZnFLb4DWe7R+4LgKHUPQ3AxUjBCWjsJogU02U3kYfxW1/CH34165Xu1vkpOL4o6he9pl
+         i7827b8G9q9/sVMSowm6ejMNKSMxbnrNWU7EIycvaSWPYk/FGb80Y7Dt1tfnKcu5yhfA
+         7GQnx1OQcz+MAh/kX5bhlaL3qTWmVVWAva7pof0IjCX023phbvHaokbYVeiP0pjMSpDm
+         BujkHE/Z12FRQ1xkwDs9UUY6l+7YiMSMJFxd2nORJOwwvwI8rUwJbuB+n7Hj+Obe/Dc5
+         4aQg==
+X-Forwarded-Encrypted: i=1; AL+hErH3W86zQt0YMELuMvScpBcdqDrDFgPekcc5dyDNYq8j7O6TIuPylGZxeFUkwPDS9muL3e9c5Fpqy8NT@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoXQT4jVG42GEg9kWEpJD6S2Ggem6Phzshq7Z0MEkZlr5+jy7W
+	dipaA+0zR+ARWzU/edSnOfSm5SHIrvQJ736ym9AXZXnB6LV/YFvmmVyw
+X-Gm-Gg: AZFdTZf3zPjfgXejM+JjeFZWSC7CT53avTc7OsHav2xvcWLk1QTk/FsLAVPQB+7aMo7
+	MmdzeuD3I+fZ18hfw9C/J77LvXBRNAUBkwTSYnW7BINfS0L2fT52bBoaLBX8+5Sgt7Suvdia8gO
+	KWwFgvAqNQwdb/y/q2H8DdOVZ6BRBnvc75DELTxMRUxyHaLiNxQBu6FIBI05pS95Qk+JWegU/cJ
+	uAgrI7wfuzZoyE1DhDKyfU6jp2VASKkrl2gozximgdIg3eOY4NVFy1DjxDdyD8dMpiYHJyMaFFc
+	FW9mBC/StauubIxPuvN8FSypMzs0caFQWC3LN3AjMy9sivNbtQaq9mpM59hSjRqvhn1o4pzFecP
+	FOkvsQtngU2aI3TypZFoq9rfuVobJQHwORIILWcPxdBYWhxrzCy34wdQN2jJEwkJQ7THiNiav2h
+	BwGic5n69zp+XtcS1iHBGXlPQdT/37KUdT34bMseoJuN9LUd01Q/FMz97XH9QRdvLa8PyqP+SiW
+	3rRI4uw/wQhJVrfjVAOZ5ORBvn4xUaJ5VwrFTG/s6LOF27CXD2BOAwnVOmGj3sId3gqfy/LGuE6
+	ZMKccd5Q4/UiLord24MCgz4sBLPd+tzOg89OGREOq+pONvPua6r6YRgytiqLbmgZEGhvgThQrPO
+	r1lcuwNqhZHih+m1l9kupRyvLfvw=
+X-Received: by 2002:a05:701b:2401:b0:1b3:a89c:c456 with SMTP id a92af1059eb24-1b85744c72emr1684055c88.6.1797401480063;
+        Tue, 15 Dec 2026 22:11:20 -0800 (PST)
+Received: from Nidara (host86.190-225-170.telecom.net.ar. [190.225.170.86])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841bdb5csm8669802c88.9.2026.12.15.22.11.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:11:19 -0800 (PST)
+From: Paulneja <paulnejaoff@gmail.com>
+To: mst@redhat.com,
+	Jason Wang <jasowangio@gmail.com>,
+	Mike Christie <michael.christie@oracle.com>,
+	mkp@kernel.org
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	Paulneja <paulnejaoff@gmail.com>
+Subject: [PATCH 0/2] vhost-scsi, target: validate T10 PI scatterlists supplied by the guest
+Date: Wed, 16 Dec 2026 03:11:01 -0300
+Message-ID: <20261216061103.2950294-1-paulnejaoff@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,82 +104,116 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-255872@kernel.org>
 
-On Tue, Dec 08, 2026 at 06:34:54AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] scsi: storvsc: missing lower bound on max_xfer_bytes in
->   storvsc_probe()
-> --
-> 
-> commit 29b26f8f0b5d8af3e913d7fe7089c6a96db973d4
-> Author: Shradha Gupta <shradhagupta@linux.microsoft.com>
-> 
-> Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
-> 
-> This commit rejects VMBus packets whose length overflows or exceeds
-> VMBUS_MAX_PACKET_LEN in vmbus_sendpacket_getid() and
-> vmbus_sendpacket_mpb_desc(), and caps max_xfer_bytes in storvsc_probe()
-> so storvsc requests fit within that limit.
-> 
-> > diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-> > index 58b6ae96d03ff..3ee526788f7a5 100644
-> > --- a/drivers/scsi/storvsc_drv.c
-> > +++ b/drivers/scsi/storvsc_drv.c
-> 
-> [ ... ]
-> 
-> > @@ -2063,6 +2075,7 @@ static int storvsc_probe(struct hv_device *device,
-> >  	 * protecting it from any weird value.
-> >  	 */
-> >  	max_xfer_bytes = round_down(stor_device->max_transfer_bytes, HV_HYP_PAGE_SIZE);
-> > +	max_xfer_bytes = min(max_xfer_bytes, STORVSC_MAX_XFER_SIZE);
-> >  	if (is_fc)
-> >  		max_xfer_bytes = min(max_xfer_bytes, STORVSC_FC_MAX_XFER_SIZE);
-> 
-> [Severity: Medium]
-> Can max_xfer_bytes still bypass the STORVSC_MAX_XFER_SIZE cap when the
-> host reports max_transfer_bytes smaller than HV_HYP_PAGE_SIZE?
-> 
-> In that case round_down() produces 0, leaving host->max_sectors set to 0
-> and host->sg_tablesize set to 1.  When scsi_add_host() runs,
-> scsi_add_host_with_dma() overwrites a zero max_sectors:
-> 
-> drivers/scsi/hosts.c:scsi_add_host_with_dma() {
->     ...
-> 	shost->max_sectors = min_not_zero(shost->max_sectors,
-> 			dma_max_mapping_size(dma_dev) >> SECTOR_SHIFT);
->     ...
-> }
-> 
-> Because vmbus_device_register() sets a 64-bit DMA mask on VMBus child
-> devices, dma_max_mapping_size() returns SIZE_MAX on non-SWIOTLB
-> direct-DMA guests, turning shost->max_sectors into UINT_MAX.
-> 
-> Since storvsc sets virt_boundary_mask, scsi_host_alloc() also sets
-> shost->max_segment_size to UINT_MAX, letting a single-segment I/O larger
-> than STORVSC_MAX_XFER_SIZE (such as a >256 MiB hugetlb slice registered
-> as an io_uring fixed buffer) reach storvsc_queuecommand().
-> 
-> vmbus_sendpacket_mpb_desc() then returns -EINVAL.  Since
-> storvsc_queuecommand() only handles -EAGAIN, it leaks the kzalloc()
-> payload buffer and returns 0 without completing the command, hanging the
-> request because storvsc_eh_timed_out() always returns SCSI_EH_RESET_TIMER.
-> 
-> Enforcing a non-zero lower bound on max_xfer_bytes (such as
-> HV_HYP_PAGE_SIZE, or failing probe) would prevent host->max_sectors from
-> being left at 0.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261208061221.755016-1-shradhagupta@linux.microsoft.com?part=2
+With VIRTIO_SCSI_F_T10_PI negotiated, a vhost-scsi guest hands over a PI
+buffer with each command, and vhost-scsi maps it into the protection
+scatterlist without looking at its layout. The DIF code in the target
+core walks that list in tuples of 8 bytes and assumes each entry holds
+whole tuples, and the block layer integrity code does not expect a PI
+payload that ends in the middle of a tuple.
+
+So a guest can send a PI segment whose size or offset is not a multiple
+of 8 and make the host kernel access memory past the end of a
+scatterlist entry. What happens depends on the LUN setup:
+
+ 1. An out-of-bounds write in sbc_dif_generate(), for a READ with
+    fabric_prot_type set or a WRITE to a LUN with PI.
+ 2. An out-of-bounds read in sbc_dif_verify().
+ 3. With an iblock LUN on a disk formatted with PI, where LIO turns PI
+    on by itself, a KASAN slab-out-of-bounds read in
+    blk_integrity_copy_to_tuple() followed by an endless loop in a
+    target_submission kworker on 7.3 and later. On 6.12 and 6.18 it is a
+    conditional write past the PI buffer from
+    t10_pi_type1_prepare()/_complete() instead.
+
+Patch 1 rejects misaligned PI segments in vhost-scsi, where the
+untrusted buffer comes in. That alone stops every malformed request in
+the tests below. Patch 2 adds a similar check in target_submit_prep()
+for any fabric that passes a protection scatterlist: every entry must
+hold whole tuples, and the list must not be shorter than
+cmd->prot_length. It is the counterpart, for the protection scatterlist,
+of Jia Jia's "scsi: target: reject undersized passthrough data
+scatterlists" and does not depend on it.
+
+Affected versions:
+
+The PI mapping goes back to v3.16 (95e7c4341b8e), the READ path to v4.1.
+Reproduced under QEMU/KVM on v6.6, v6.12, v6.18, v7.3, 6.12.122,
+6.18.68, 7.3.9, v7.4-rc7 and next-20261215.
+
+WRITE with WRPROTECT=0 to a LUN with PI only became affected with
+1f5bc40e33d ("vhost-scsi: do not count PI bytes in the data length"),
+which is in 7.4-rc2 and in the stable releases above. Before that, such
+commands failed the transfer length check, and reverting it on 7.4-rc7
+brings that failure back while READ stays affected. WRITE with WRPROTECT
+set goes through sbc_dif_verify() and is affected either way.
+
+The code is unchanged in mainline as of d74658b96e25 and in
+next-20261215, and the series applies cleanly to d74658b96e25.
+
+Exposure is limited to hosts running vhost-scsi with T10 PI offered to
+the guest. QEMU's vhost-scsi "t10_pi" property is off by default.
+
+Backporting:
+
+Patch 2 applies cleanly to 6.12.y, 6.18.y and 7.3.y. Patch 1 uses an
+error label that is called revert_iter_get_pages before 7.4. On 6.18.y
+and 7.3.y that rename is the only change needed. On 6.12.y the context
+differs too. See the note in patch 1.
+
+Testing:
+
+x86_64 under QEMU/KVM, no network, 7.4-rc7 with KASAN, lockdep and
+UBSAN. The reproducer is a small userspace vhost-scsi frontend: it opens
+/dev/vhost-scsi, negotiates T10 PI and sends READ(10)/WRITE(10) with
+malformed and valid PI. A configfs script sets up the fileio and iblock
+backends (scsi_debug dif=1 dix=1 for the latter).
+
+Without the series the out-of-bounds write hits 1000 times out of 1000,
+and the test fails 4 of 11 cases on the fabric setup, 1 of 4 on fileio
+with PI, and 1 of 5 on iblock, the last one with KASAN and an RCU stall.
+With it, all 20 cases pass, with no KASAN report and no stall. Malformed
+PI is rejected without touching memory outside the PI buffer, and valid
+PI still works: 1 and 4 blocks, a buffer crossing a page boundary at an
+aligned offset, PI split over two descriptors, WRPROTECT checks with a
+good and a bad guard tag, and reading stored PI back.
+
+I also ran it on bare metal: an x86_64 box with a distribution 7.3.8
+build whose drivers/vhost and drivers/target match v7.3.8. Only the
+cases whose out-of-bounds accesses stay inside the test's own hugepage
+ran there, so no iblock. Three module sets: stock vhost_scsi and
+target_core_mod, both rebuilt from v7.3.8 without the series, and both
+rebuilt with it (patch 1 with the label renamed). Stock and rebuilt
+unpatched behave the same, failing 4 of 11 on fabric and 1 of 4 on
+fileio with PI, so WRITE with WRPROTECT=0 is affected on that stable
+kernel as shipped. With the series everything passes and dmesg stays
+clean.
+
+With both patches, malformed requests are dropped by patch 1 like any
+other vhost-scsi mapping failure and never reach the target core. Patch
+2 alone, with vhost-scsi unpatched, also passes all 20 cases, and
+malformed requests then fail with CHECK CONDITION.
+
+Not tested: architectures other than x86_64, a real guest driver with
+QEMU t10_pi=on (the frontend stands in for it), and real PI hardware.
+
+I'm not posting the reproducer here. I'll send it to the maintainers
+privately.
+
+Tool disclosure:
+
+This work was assisted by an LLM. I reviewed the series and the test
+results, reproduced the problem under QEMU/KVM and ran the test on bare
+metal myself, and take responsibility for the changes.
+
+Paulneja (2):
+  vhost-scsi: reject misaligned T10 PI segments
+  scsi: target: reject malformed passthrough protection scatterlists
+
+ drivers/target/target_core_transport.c | 33 ++++++++++++++++++++++++++
+ drivers/vhost/scsi.c                   |  8 +++++++
+ 2 files changed, 41 insertions(+)
 
 
-This problem already exists before this patch, but I will fix it in this
-patchset after some confirmations from the StorVSP team.
-
-Regards,
-Shradha
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
