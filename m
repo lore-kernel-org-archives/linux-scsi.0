@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442319;
-	b=1Hzy3ZtkSoS882eRvf8hkepMGFDTCE3Q0hXkRE0F7UwK8VhlSA5fc1GT9DeDOawmWsnn
-	 N+Y0yAI/imik6L0EoC6jT1bSMir79/12zJ0k5WVgQY6QVwY9FLS8y9m2VZ5VpzhzL/1Gy
-	 VRz126rJslwIxZuL1bVAVp8a59c/U6/JRZ1VGYrbGyzrUcjz9Adv76smZ7w6hnzMr6Qq2
-	 GjSShtLnwsZ3CDwNu0cibSNjnBewk0syNBF4B1MxARBROkbewmJmaVRNHI95P3JbfAwYR
-	 z157i55fBpN2LxjbI+VcdD8QhnyPqJ6suZGChyuY9FAfa7DdhJvXOZXhE9c1JodBmcg==
+	t=1797443101;
+	b=MTpod7eyJfrkGMJmXuf7HoEyBviEcZ5rYJ+suLFdbqyOd1uDhMNtjcV2Lvk4SIiWFNRj
+	 ID9SqU1QyQy23ql9O5O3GxU8Vv+otraIkcZEgIP43c5HJO5vvmwYZgPQON1u9IapG+rji
+	 +4g2qY+ncpRWGRZPEKgdoJyDeDa6m+AQOtu1We2T7TmDBl1sl8nCq4x59b7L2+6i5Y1vO
+	 qtLOo8cangNGUZR68U+8kkArX0g4b1pCWyz0lQPfUSGrGg3tpvHEa/fxuE06fBJojZCao
+	 fXDKwUh72E07TbCVt49iRNFPwXkAJz1DLr6vauHSpge2etnpWrop3/vTAqfWBY5chEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443101;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=s9j3HD357FdikL0W0QNmssQWNArhigYcg7pleUzCA18=;
-	b=ls7QaEcvtG0ENAxLTpdwLP6xF/6OSUlTHsrkILDwnelVNLuLSUj9fYTyyPhAKYTibOVS
-	 nYDCsnLV6w7wWq+0LGe+767w61JHbXZX60GF/pVaJfvb3Ut87hxC5LKk98UmIsTbQayZY
-	 L4ZlluLCzY7uJQJ7utdS4OZ3rWkeC+g4zFqpbZTlBKGaoq+aQXDPx6rDBDqHwUU4qmQnB
-	 lLbWq/ldzPvRCi0ZU82MPt7jhmZVAMCOxwQ5EjBTnKkVSRIyEAGCIUfMTHxzPsnmmQbbv
-	 QH2Bm+j0tsEV1869r0fyCwAtUWEVF0WiCnKD4JQU0nDEmJUbSrb1A/oDyrFgUedkYrA==
+	bh=XT+okRJyj7vaFu3eBwxw9/iREcVGvqMZ2D90bPN4u8o=;
+	b=hlxl7/VKI7VmBXIfScUU/QCcexywuQCKXMPYHWh8gx2wkOuA3OXY0lBHYnzJn1+zl6fA
+	 nrEXkxqBDs4eXxGmwqL7cr7qzu1XoWCNc7mngQTM+NHooZmGKDe1eNgAS/cR9IYHF21dB
+	 PEcHyq+R37Vzd++9MWUKb3r6RFR0OJz1lD3URDudqxcTbZij6dYRa8BSwQA2Sy0RebqZW
+	 SrY6v/7UuXfYOYD/dj0Gsc16x54qkYxqxUfuF9DzXT+RLUWE2W8JEAycO4mSAK5g/JY3G
+	 s0s+MAIKULLzUCY1FebL39xvzy+fzAjClz5BvqjePkVlDHqLkGZkQoFknLRHhqUeXyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cl2JmMkB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeahpqiN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1027606A326;
-	Wed, 16 Dec 2026 17:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2954606A31D;
+	Wed, 16 Dec 2026 17:45:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cl2JmMkB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A89B21F01562;
-	Wed, 16 Dec 2026 17:31:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeahpqiN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F781F00936;
+	Wed, 16 Dec 2026 17:45:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797442319;
-	bh=s9j3HD357FdikL0W0QNmssQWNArhigYcg7pleUzCA18=;
+	s=k20260515; t=1797443101;
+	bh=XT+okRJyj7vaFu3eBwxw9/iREcVGvqMZ2D90bPN4u8o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cl2JmMkBT/nuTYPdsv8bMpzpMd1GyjFS3F0bxJ8Udke5r1Y/Ea3S+L01xgoEv1+/B
-	 SteHy0r9WR5v5Z8f7bmtkjQg6TrHG5XL/zZcHpUCmcM0hEpfmPdI7kyKH0irWdDb0X
-	 gdVLYcCZOQEJPO75IVXARAf6XUZ75h01r4vXpZb+DfSzKXRToRqMAwdr2lCgZoJTQo
-	 OhUqg+0Pwrr92FyyVLEt9yD6kO07lrnPfQDvWEseMCM0FUMW+dISNvENNjRgLMzY27
-	 a9Jc3/cFdHBXKx4kM1N2648ZucfhT/Os1HeuuNEN6opYW6Zm02w+jr1Aoe2PtLTFBY
-	 FmwSy8RqktGAw==
-Message-ID: <sashiko-outbox-273600@kernel.org>
+	b=CeahpqiNbBHhl+trvIgxjIVqyWP10wyDlatTx/TYE6aBy7Y1NfJelQLe8up7P4m2k
+	 JLJaQtsYdoTar6oKij7QsUQpxrgSpckI6FrORk3hwWyDCgA2TR4RWRSojvVM1yfUH/
+	 8ewqwM6HYjfrVKaCLoj205W874BZMhD9cj2fBulgw2ZL5ZrFTFAsjUyTOaXaBzNbp/
+	 Sdk4bEMSYqLqlOdC+f1m5Hy4VjTRrMX64c88mY3lEc8p+XNN7MFK/QG1ebaVQAAHzl
+	 oAVI9XCwBOeCGxrcjjz2S1rmEyIv9JuxLTpSLbBSTJZJcw5UzawHTqaj1kg9IjJq8N
+	 /pk1OFirzJ/4w==
+Message-ID: <sashiko-outbox-273608@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/7] soc: qcom: ice: Fix error path on resume
- failures
+Subject: Re: [PATCH v4 7/7] soc: qcom: ice: Add runtime PM support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Abel Vesa" <abelvesa@kernel.org>, "Bjorn
  Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Manivannan
@@ -55,9 +54,9 @@ To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Abel Vesa" <abelvesa@kern
  Hari" <anjana.hari@oss.qualcomm.com>, "Shazad Hussain" <shazad.hussain@oss.qualcomm.com>, "Ram
  Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
 Cc: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, linux-crypto@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261216-qcom_ice_pm_enable-v4-3-2c5ffbbcb1a0@oss.qualcomm.com>
+In-Reply-To: <20261216-qcom_ice_pm_enable-v4-7-2c5ffbbcb1a0@oss.qualcomm.com>
 References: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
- <20261216-qcom_ice_pm_enable-v4-3-2c5ffbbcb1a0@oss.qualcomm.com>
+ <20261216-qcom_ice_pm_enable-v4-7-2c5ffbbcb1a0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -69,95 +68,146 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:31:58 +0000
+Date: Wed, 16 Dec 2026 17:45:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] soc: qcom: ice: qcom_ice_resume() races with
-  qcom_ice_evict_key() on rollback
-- [Medium] soc: qcom: ice: unclocked MMIO in qcom_ice_enable() after
-  resume BIST failure
+- [Medium] soc: qcom: ice: BIST timeout disables standalone clocks while
+  RPM_ACTIVE
+- [Medium] soc: qcom: ice: unbind race adds DL_FLAG_AUTOREMOVE_CONSUMER
+  link and UAFs
+- [Low] soc: qcom: ice: commit message contradicts standalone
+  resume/suspend code
 --
 
-commit 02edf7b1bdfe3275f724a2bbf4b27313d75e1f45
+commit 26abf04976fb7fdacb96f88c56d6fa0a0a1449e9
 Author: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 
-soc: qcom: ice: Fix error path on resume failures
+soc: qcom: ice: Add runtime PM support
 
-This commit disables the ICE clocks and clears ice->hwkm_init_complete in
-qcom_ice_resume() when qcom_ice_wait_bist_status() returns an error.
+This commit adds runtime PM support to the Qualcomm ICE driver using a
+runtime PM device link to gate clocks for standalone ICE instances when
+their storage controller suspends, while keeping legacy ICE clock control
+storage-managed.
+
+> Use a runtime PM device link to manage the standalone ICE power state
+> along with its storage controller. This removes the need for explicit
+> ICE suspend and resume calls for standalone instances, while legacy ICE
+> continues to use storage-managed clock control.
+
+[Severity: Low]
+Does this accurately describe what runtime PM replaces for standalone
+instances?
+
+qcom_ice_runtime_resume() only enables clocks, so standalone instances
+still require explicit qcom_ice_resume() calls from storage consumers to
+run qcom_ice_hwkm_init() and qcom_ice_wait_bist_status().
+qcom_ice_suspend() also still runs for standalone instances to clear
+ice->hwkm_init_complete, skipping only clock disabling.  Only clock gating
+moved to runtime PM, not the full suspend/resume sequence.
 
 > diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-> index 50211e428a0b3..d2e1dd88219cd 100644
+> index b1c5bd4fb797e..54ee16e74190f 100644
 > --- a/drivers/soc/qcom/ice.c
 > +++ b/drivers/soc/qcom/ice.c
-> @@ -334,7 +334,15 @@ int qcom_ice_resume(struct qcom_ice *ice)
+
+[ ... ]
+
+> @@ -334,29 +340,85 @@ int qcom_ice_resume(struct qcom_ice *ice)
+>  		clk_disable_unprepare(ice->core_clk);
 >  		return err;
 >  	}
->  	qcom_ice_hwkm_init(ice);
-> -	return qcom_ice_wait_bist_status(ice);
+
+[ ... ]
+
+> +static int qcom_ice_do_resume(struct qcom_ice *ice)
+> +{
+> +	int err;
 > +
-> +	err =3D qcom_ice_wait_bist_status(ice);
-> +	if (err) {
-> +		ice->hwkm_init_complete =3D false;
-> +		clk_disable_unprepare(ice->iface_clk);
-> +		clk_disable_unprepare(ice->core_clk);
-> +	}
+> +	err =3D qcom_ice_enable_clocks(ice);
+> +	if (err)
+> +		return err;
+> +
+>  	qcom_ice_hwkm_init(ice);
+> =20
+>  	err =3D qcom_ice_wait_bist_status(ice);
+>  	if (err) {
+>  		ice->hwkm_init_complete =3D false;
+> -		clk_disable_unprepare(ice->iface_clk);
+> -		clk_disable_unprepare(ice->core_clk);
+> +		qcom_ice_disable_clocks(ice);
+>  	}
+> =20
+>  	return err;
+>  }
 
 [Severity: Medium]
-Can this error path race with a concurrent qcom_ice_evict_key() and gate
-the ICE clocks underneath an active SCM key invalidation?
+Can a BIST timeout here leave a standalone ICE instance with its clocks
+disabled while runtime PM still considers it RPM_ACTIVE?
 
-qcom_ice_hwkm_init() sets ice->hwkm_init_complete =3D true before
-qcom_ice_wait_bist_status() polls for up to 5 ms, and struct qcom_ice has
-no lock protecting hwkm_init_complete or the clock state.
+For standalone instances (!ice->legacy), runtime PM owns the clocks and
+qcom_ice_suspend() guards qcom_ice_disable_clocks() with if (ice->legacy),
+but qcom_ice_do_resume() disables clocks unconditionally on error.  In
+ufs-qcom, ufshcd_err_handling_prepare() holds pm_runtime_get_sync(hba->dev),
+ignores the return value of ufshcd_vops_resume() -> ufs_qcom_resume() ->
+qcom_ice_resume(), and proceeds to host reset and qcom_ice_enable().
 
-On ufs-qcom, ufs_qcom_ice_init() sets profile->dev to hba->dev, while
-qcom_ice_resume() runs under the child ufs_device_wlun in
-ufshcd_wl_runtime_resume().  blk_crypto_evict_key() only resumes hba->dev,
-so it does not serialize against qcom_ice_resume():
+Because qcom-ice remains RPM_ACTIVE, later pm_runtime_get_sync() calls will
+not run qcom_ice_runtime_resume(), so qcom_ice_enable() performs unclocked
+ICE MMIO register accesses, risking a bus hang or SError.  Should
+qcom_ice_disable_clocks() here be guarded with if (ice->legacy) to match
+qcom_ice_suspend()?
 
-CPU0                                CPU1
-----                                ----
-ufshcd_wl_runtime_resume()
-  ...
-  qcom_ice_resume()
-    qcom_ice_hwkm_init()
-      ice->hwkm_init_complete =3D true
-    qcom_ice_wait_bist_status()
-                                    blk_crypto_evict_key()
-                                      ...
-                                      qcom_ice_evict_key()
-                                        if (ice->hwkm_init_complete)
-                                          translate_hwkm_slot()
-                                        qcom_scm_ice_invalidate_key()
-    /* BIST timeout */
-    ice->hwkm_init_complete =3D false
-    clk_disable_unprepare(...)      <-- clocks gated during SCM call
+[ ... ]
 
-This is a data race on ice->hwkm_init_complete, and turning off iface_clk
-and core_clk during qcom_scm_ice_invalidate_key() can cause an SCM
-failure, wrong-slot eviction, or an unclocked hardware access/SError.
+> @@ -693,7 +764,9 @@ static struct qcom_ice *of_qcom_ice_get(struct device=
+ *dev)
+>  			return ice;
+>  	}
+> =20
+> -	link =3D device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER);
+> +	link =3D device_link_add(dev, &pdev->dev, DL_FLAG_PM_RUNTIME |
+> +			       DL_FLAG_RPM_ACTIVE |
+> +			       DL_FLAG_AUTOREMOVE_CONSUMER);
+>  	if (!link) {
+>  		dev_err(&pdev->dev,
+>  			"Failed to create device link to consumer %s\n",
 
 [Severity: Medium]
-Does disabling iface_clk and core_clk here leave qcom_ice_enable() doing
-unclocked MMIO during UFS error recovery?
+Can switching to DL_FLAG_AUTOREMOVE_CONSUMER trigger a WARN_ON and leave a
+stale device link if qcom-ice unbinds concurrently with a consumer probe?
 
-After a failed UFS resume, ufshcd_err_handling_prepare() calls
-ufshcd_vops_resume() -> qcom_ice_resume() and ignores its return value.
-On a BIST timeout, the clocks are now disabled before ufshcd_err_handler()
-runs ufshcd_reset_and_restore() -> ufs_qcom_hce_enable_notify().
+__device_release_driver() transitions pdev->dev.links.status to
+DL_DEV_UNBINDING in device_links_busy() before qcom_ice_remove() acquires
+ice_mutex and clears ice_handles:
 
-ufs_qcom_hce_enable_notify() then calls qcom_ice_enable(), which accesses
-QCOM_ICE_REG_ADVANCED_CONTROL and other ICE registers without re-enabling
-the clocks.  On Qualcomm SoCs this can cause an unrecoverable NOC bus hang
-or SError.
+CPU0 (qcom-ice unbind)          CPU1 (consumer probe)
+__device_release_driver()
+  device_links_busy() -> false
+  links.status =3D DL_DEV_UNBINDING
+                                of_qcom_ice_get()
+                                  xa_load(&ice_handles, ...) -> ice
+                                  device_link_add(...,
+                                    DL_FLAG_AUTOREMOVE_CONSUMER | ...)
+                                    link->status =3D DL_STATE_SUPPLIER_UNBI=
+ND
+  qcom_ice_remove()
+    xa_store(..., NULL)
+  device_unbind_cleanup()
+    devres_release_all()
+      kfree(ice)
+  device_links_driver_cleanup()
+    WARN_ON(DL_FLAG_AUTOREMOVE_CONSUMER)  <-- stale link left behind
+                                qcom_ice_enable(ice)  <-- use-after-free
 
-If host reset and restore does complete, ufshcd_recover_pm_error() marks
-the WLUN RPM_ACTIVE and a later qcom_ice_suspend() underflows the core_clk
-and iface_clk enable/prepare counts (later guarded by commit "soc: qcom:
-ice: Add runtime PM support", though qcom_ice_enable() stays unclocked).
+In this window, device_link_add() also activates runtime PM on the
+unbinding supplier via DL_FLAG_RPM_ACTIVE and succeeds with
+DL_STATE_SUPPLIER_UNBIND.  device_links_driver_cleanup() then hits
+WARN_ON(device_link_test(link, DL_FLAG_AUTOREMOVE_CONSUMER)) and skips
+dropping the link, while the consumer continues probing with a freed
+struct qcom_ice pointer and hits WARN_ON(link->status !=3D
+DL_STATE_CONSUMER_PROBE) if probe completes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-qcom_ice_p=
-m_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com?part=3D3
+m_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com?part=3D7
