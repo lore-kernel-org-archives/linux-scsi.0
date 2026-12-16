@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436221;
-	b=a6vgcLTMc1F+qPYe2Ei2rSeDHJZ0Matb9PYC7lfxLoIvFaJRq+1xRXi8xIbS0gOcsiJI
-	 oHvP8giP3+V1ZDF0UF75qazPsPcZJiKg2gw9OZ2U7XcncOyuTvWB05bcPe5ZsIx5ntITI
-	 vuastS+ktMSiPwFrtYhmw3i2LYsNrPty4qjJyXW2cYtXFZklmW+FHFueyNNUSB5drPv5b
-	 JJyevUrOJnR4Of/R2jA2NWpdPSzaYfKeSVsjG2tTUZ5VqDlVoK7HwUnuTTv6KS0UAmlO8
-	 XjpdGyAmh4KCuy0b89lHjH5TJyqtfI2dVVRkVfFuhCF+FFBVhW0UoQlD44Ps2rul6zg==
+	t=1797436225;
+	b=zbXxNkPWZm73uYFnnroS/UQ/ZQkzOJrOHIAdeNXUUGOA44aBt3CcSQFie4d48gUMueKS
+	 I3dJ97QQmEiO8tfp1c6npVBhaB0PmdkGf6byRRZCIUC9tDa+QQ32pzxp4JYfR8gKTLja7
+	 WaFSfVsTfcVDGnsFq4rspH4IkEqTJUmoRE8fuIiIIsckNRvW+W4s8aGEODtf+K+vGu6Rf
+	 S7wYOcxSpo1bijRIB/BeuMdbPAn527jec7C0BTZGF2/Pd8kTV3/+yyc23f+K+miB+6PZT
+	 EujJjlbr1rnH2wugjEF8rgqaKKcy6vNgtUPcwCcQr7SsLO11+ZXVAL3GaGwWA9Ic/zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436225;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=q5b6wJA/JbK7wSj7yE+9dy/KQ5QadjfKzBILt3FTGTo=;
-	b=wDPlLi1jC6+fPooBZBghY+AA+DuR+VjJnNofPTXOlVe+FkmByYPf1aJUIixPFicnlpvD
-	 OWgtvXbKZWeHtUELas5HoEcZvTzmG1Np6PYaEmPg7H6OgwBLOD7z60gzBDMDlpo9vRRdp
-	 G+T3Vio4Q4b0GXAEgLAvv3E443voxcRqN9avpMUT0wWWr/3aK3w0xyYGHLRQL4CMV4yJl
-	 LqZHH34O76VNTNSFdwi1PJ7GwQ9yrzCki+huBQRT1fpMHmv2UpyzxwwsIyg/KX01Sj44K
-	 SHZP6U9XQq4ZwLNIrYy3aHY6w2S/zd80vwtrZBMQGVBZoWAZbhYq+j2l2RDEoadJmTA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UXRphhRCg5+XjwxmCRtytXJ0ICL3XAAmF1f4C362+pE=;
+	b=PC3oGgHOKGlXEAm770X2HVDxlJL3ZUF3NUkXvvQjP8wl2EVGG26z3IXywGwj4oe/+1dT
+	 nwx2O8EBBs9cxZvpxN04rW06gBb6/fHbbbqJxnJSdz1RGyT3Dun6a7BbcfQvOQoV6l4D+
+	 oLKwuYm0O9kz3JQBzBClewmTymAk46kveR7ile3PLzPEOUEM8+K164GFU/BdAhArmUtcr
+	 l7aXnAX5fCwOX34SUo1X0cQXzWP0Vurmf/EstG9H4Jpl9g/bluqhT0jr57opfZ9q+sdGe
+	 MsEeCj8OjkjC/N1JfFFT+HrhMBCcm8JLV3heU8B48RpYcLhin0C4p43Um/ECqckcG7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oyptk5df;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plQhWOL3;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F721606A33E
-	for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 15:50:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F721606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251F0606A68C
+	for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 15:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 251F0606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oyptk5df
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1179831a12.2
-        for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 07:50:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plQhWOL3
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ccca948203aso1049812a12.3
+        for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 07:50:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797436221; x=1798041021; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q5b6wJA/JbK7wSj7yE+9dy/KQ5QadjfKzBILt3FTGTo=;
-        b=Oyptk5dfoIzHfdLqshFc67pdoj1HHyMEUNOotgMBTAReDXTdWTZhpVK490fQm3Bq1b
-         iauF+8bR5b+p2lM1eh5gCG6wszCkuTL3G8Hoc9DP3+6Rjb6iEXSIEbbMWY8fxLB8Ltqx
-         WFokRceuloo0HjRYiIDAaZ8RTZZx695Ra1Spjyl5GJJqL2qo+bzQTO80vhc/wG92wD4x
-         +q2PuHZV/lNNvdCv/VwzjwTOGAGN+xQMVW2sO4Sq0lwsGV6WauRgO0p4os3HwDzUX//5
-         dkej4yO6FGN0+vB2gu3MN5aPBAJ2r3z4CoYNDFJFSrsQykiykBzd/8HRY7VpR9AGppR3
-         9Awg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436221; x=1798041021;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797436224; x=1798041024; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q5b6wJA/JbK7wSj7yE+9dy/KQ5QadjfKzBILt3FTGTo=;
-        b=Uq7n1uyr+PRbLsTzAwpVWR9LWBAy+RxEdVNmDv4BAYdZ4GizNPmMU1YvOsmActBuTp
-         UZDPGls1fxEHBDGqjfpC/PzJZ/UIJCO5Z2qtsmLmpoSRBJpXpJgV+Lmepw3L38+pxIM5
-         R4qBDO9YyXmitFS/k5sp/6BfFcGEyVL/0OeYSLRt67pdJidZZu/fbEN+34f9tE60+mHq
-         1D3BTArnFGww79ZggVzcVWb6p6vqfdjM4EkZ8KWs7w/K6aRPhx6yEnDZSg30MIMHoLUq
-         JHTIZx66USTmAx2cyrfbBSgH7pG5YLZVTS1M1gWe8PQCDjkQFjTo9FO67upDhV9CWTVO
-         ehyw==
-X-Gm-Message-State: AB4q+uGHzkcCOw1F3h8uxkXf3EOvIQw8s8HtEGDMshK71flCQxK/7fcb
-	+p8/76r9h0Ic8h+IMO8cREP7OIagQpO9TMzz2vfXRthqtNAcJs9/1OUI
-X-Gm-Gg: AZFdTZfVSApDZ7BfjzHzxl83Qv6QMvahXTA0zwwNGkVTCyURdLfbh1+3CNK/molnm/3
-	EBQa1mHDxJCy/ANVeRH9sH9WeMDZjOKJu09StSmp03VmATPQMneeyvCLH+/O1Vlubg/s1DHTIke
-	fI5e4dCoQF7RdFiNLcEiuL6yAsNhDpycC9C2Y60eH9hai1iVpXLFMICjFaf11aeWBX2BRcdyOZI
-	WCev2OYgz5Js3VH2bTh96XkNlSZCQXGPf908V7EegcBhI7JgEpdJfoAL5fu4fJXFM9/PVhFc7tR
-	FumspBKf481n4vLBrmrNmqxEFHgVWQrzTZD4L9WvkcSdrx9yvAkj+J+a7TkLrW41xwhEY9lzppc
-	h34+Oth1lj0Zlhb3RobFPL3yV6z7Ju/KF/ULsVzsaBKkfVl7xtVl+8rGfMwuHj0+wOJDbd0ogKV
-	eQsq56o3ulpiGcUyoMw1bMo7/QKXC7o2mxY2LNZf/M4vcU09HKSCvl7lXu7TfoHONSbsq8XVzVu
-	P4uA5crb9rbrDbDjkqcQ9UKP5A7F/EDkNxAd+gCeQHeboDuXcz/MoXA3W8yF5gbV4UB6S6JniCu
-	e4o5IT+vJvOmNPNoZJu9qyz07Qcmr/Gu0Tb42s/7CN+z0Wevwpiyg/w47x04SrwKnkuz/z+SvKc
-	Itnlrb4BFigD5zu4aIxCc9Xs/Bg6MziSU+BuieFusR8aeYK6OxhOVI855BB+XKH3xtXarMklMaw
-	5ux+ZEI+V1Cm6ctj5u1nRoDbHc7h3+ll/za7hEHx9NIpoVn9J+LRY7ZYvHnoHn82xRfCwHx2Ouc
-	ttnRmc/DGIAQnm74LrtDkdHQmVmfge1d3GSa347X+nao/HcC0G70zq5eyUgBSnjUriHZvLsFBRw
-	7w==
-X-Received: by 2002:a05:6300:210d:b0:3e1:e757:205e with SMTP id adf61e73a8af0-42860498994mr3293969637.42.1797436220868;
-        Wed, 16 Dec 2026 07:50:20 -0800 (PST)
+        bh=UXRphhRCg5+XjwxmCRtytXJ0ICL3XAAmF1f4C362+pE=;
+        b=plQhWOL3/ehwkjHXXI1QsyNKzy3YAxvl18RauWEF6Q2k+r160cLZ7ePNSvNxW0L0jC
+         FRzxUNK0uB7+ZIEWGAd1JhyLW86AtnU9l56qrfvTtKMaf/z/p+hCla/1DdESriEwxkVo
+         8MqFjZ3qEBetHq+6RHorEMrghmYQyznPlVcc3u1Hlp9ZFpf/Lfj/pY9CfZAelxmi6P/a
+         /xaOtt16ZWjrqRiiCAYz3OmeGEAxhZS9zmK5CQCa5wZGiJ1w3T6vJ8sz60w8+MXRw62v
+         veK/tZP8Ee4YVqNIKXGrdiyt25U+uKE8aZ8iTaXyTv3a+RMlJTauPyh9mzgPq6LuZbBW
+         Y6MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797436224; x=1798041024;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UXRphhRCg5+XjwxmCRtytXJ0ICL3XAAmF1f4C362+pE=;
+        b=FoJqXvVG2ryubkmgwXHbSlSXWRwqEYAx10Be+UgQL7aUpD9C6oUItjd64dtbJm5cXP
+         EvB3swFsOkBsudTZvbgAsWDDV5Dz6A4eNoNKPbVX6JnAeuRHst59LAFtnj1IROULUfIt
+         7EGrNPtx2uM6DSMT1lqj8cvfWHmJKTcD4/KRUZzzDGq6FsSZobOc342u8ylw+9sYLKG5
+         z0uldyDJXXy/L/jbR8wyHa/Kmt8Z9OiG7P1ArT3+UmPRezfQXVYLL70I1jvWtLKJpe7U
+         4BKCabxP9Dgqw5ja/TDJvv+yWg+vgUV2rtCGSQl/YuH+dRtYZzyJzmX7/amXeBsxIHzG
+         1BOQ==
+X-Gm-Message-State: AB4q+uGvJFkmH01UO+nTcvBI6Cqxfgag1JiXVULd7zyKcL1RXabHTa9n
+	1etL6xRO2LSCi0vahsI7ikGD5Ge+5mezKQExuEFsDpFDwBctUZUtSO9i
+X-Gm-Gg: AZFdTZebL/McLzu5jD21ddFaHloHRZcwXZqSRkZvmrvo/AmQ+zRQCtY+ZSE2s76IN1i
+	ScRB6j4H1mPwO8oGh2frB4xSsJg8WtSZ3M5sZbWqi8uflf6Sp0qDPGx8CmoDcRjQrknBqOmbRzn
+	5Tc/uyEzYu6x3z1nB9xACehhaowF8LI4i9LUe2xOZhPO6er8UtXpDUvwlQorNvz06XB6X1WXffH
+	LLGCRfZaxHMezMwqgi1VvaPlcAIGa+Gs77zJIDKa7mzAHQKNTxou+AuWiAt6IKi6Ato/euLLuLz
+	01a8ErvIVRHOd4MgJNdFcxhZk+wGYM3k68DwI2aJSvCyFC0RDQrEItXiWEO3SbNG7P+NnJFZChm
+	OyMFgWxgf4fPkI4S2bhQbgJHKnGjgzeMdN95bgTsvAJUdUf5vGaP1bPEV/p6MqGwXi9+CdxQXtJ
+	WuGGNaetS3qe37HuLnoagrhy5rZABAmIO2HOMxffM1ZPWOEU39kaiVGGRHkQUfC6PVoTz+xj8gt
+	JefeHm0XzoydYJ/jSQFwkL0083BU+q2mulE+U1uA6yupT/dPX3bNQ4sM5VB6Yo3xes+MBujz6tV
+	xqAGjI6VrgNC3JFvkBinYDqYkRRE1AzY17m3S49rrJTTZ1yquyL5dupxF7JA4/zHt07mwUQwICS
+	O1Bha5HwU2D2WcJY1PyGw3Donv0rK1VerCgzffbWXtI0LarQSfCjWP7CqofKEyO4LR5qnrXRoJ3
+	KC8bDmuJusopNXOe6NuYfek9WwBYhygrP8G6O8Ok5Yfpk7Vs2y9gDuvFac8XqzLm2ln+pdcDm2d
+	A4D5dCXJV1bMtnqezhwsKJ78FwYw1bukp4cjUEq38ZxAQ3G0QKmiw8Y
+X-Received: by 2002:a05:6a20:7f9b:b0:423:8c6f:1dee with SMTP id adf61e73a8af0-428307f1c36mr3201382637.37.1797436224356;
+        Wed, 16 Dec 2026 07:50:24 -0800 (PST)
 Received: from end (ec2-13-237-147-153.ap-southeast-2.compute.amazonaws.com. [13.237.147.153])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae66ee7sm3318918a12.5.2026.12.16.07.50.17
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae66ee7sm3318918a12.5.2026.12.16.07.50.21
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:50:20 -0800 (PST)
+        Wed, 16 Dec 2026 07:50:24 -0800 (PST)
 From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
 To: "Martin K. Petersen" <mkp@kernel.org>
 Cc: linux-scsi@vger.kernel.org,
 	target-devel@vger.kernel.org
-Subject: [PATCH 1/3] scsi: target: core: Don't abort XCOPY pass-through commands on LUN reset
-Date: Thu, 17 Dec 2026 02:50:07 +1100
-Message-ID: <20261216155009.93582-1-sujaltuladhar1231@gmail.com>
+Subject: [PATCH 2/3] scsi: target: sbc: Reject WRITE SAME without a data-out buffer
+Date: Thu, 17 Dec 2026 02:50:08 +1100
+Message-ID: <20261216155009.93582-2-sujaltuladhar1231@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261216155009.93582-1-sujaltuladhar1231@gmail.com>
+References: <20261216155009.93582-1-sujaltuladhar1231@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -98,90 +101,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit b92fcfcb687d ("scsi: target: use the stack for XCOPY
-passthrough cmds") the READ(16) and WRITE(16) commands that EXTENDED
-COPY issues internally live on the stack of target_xcopy_read_source()
-and target_xcopy_write_destination(). They still go through
-transport_generic_new_cmd(), so they sit on the device state list while
-they run.
+A LUN that is mapped read-only (write_protect in the ACL, or
+demo_mode_write_protect, which is the default for demo mode) is
+protected only by the check in transport_lookup_cmd_lun(). That check
+looks at the data direction the fabric gives the command, not at the
+CDB, and only fails commands that carry a data-out buffer.
 
-A LOGICAL UNIT RESET for that device, sent by any initiator with access
-to it, finds such a command in core_tmr_drain_state_list(), marks it
-aborted and takes a reference on it. The pass-through command then
-completes with TASK ABORTED status, xcopy_pt_check_stop_free() wakes the
-XCOPY worker, and the worker drops its own reference with
-transport_generic_free_cmd(se_cmd, 0) and returns. The TMR worker still
-holds a reference. It first waits for the EXTENDED COPY command itself
-when that command is earlier on its list, and then calls list_del_init()
-and target_put_cmd_and_wait() on a stack frame that is gone and has
-often been reused by then:
+An initiator can send WRITE SAME with the iSCSI READ bit set instead of
+the WRITE bit. The command then gets a zeroed data-in buffer of one
+block, passes the check, and sbc_setup_write_same() and the backends
+write that block over the whole range. With the UNMAP bit set the
+command needs no buffer at all, so a WRITE SAME with no data transfer
+discards the range on devices with emulate_tpws enabled. In both cases
+a read-only initiator changes data on the LUN. On a fileio LUN mapped
+with write_protect=1, WRITE(16) fails with DATA PROTECT / WRITE
+PROTECTED as expected, while WRITE SAME(16) with the READ bit set
+returns GOOD and zeroes the blocks.
 
-  Unable to handle kernel paging request at virtual address 000000042543d951
-  Internal error: Oops: 0000000096000044 [#1]  SMP
-  Workqueue: events target_tmr_work
-  pc : core_tmr_lun_reset+0x7b0/0xcd0
-  Call trace:
-   core_tmr_lun_reset+0x7b0/0xcd0 (P)
-   target_tmr_work+0x260/0x37c
-   process_one_work+0x5f0/0xcb8
-
-core_tmr_lun_reset+0x7b0 is the list_del_init() in the inlined
-core_tmr_drain_state_list(). The fault is a write through a pointer
-read from the dead frame. PREEMPT AND ABORT drains the same list.
-
-Making the XCOPY worker wait for the last reference instead deadlocks:
-the TMR worker waits for the EXTENDED COPY command, which waits for the
-XCOPY worker, which would wait for the TMR worker.
-
-core_tmr_abort_task() never matches these commands, because they do not
-belong to the session of the TMR. Skip them in
-core_tmr_drain_state_list() as well. When the EXTENDED COPY command was
-received through the reset logical unit, it is still aborted and the
-reset still waits for it, and so for the copy to finish. A reset of
-the other logical unit of the copy no longer aborts the pass-through
-commands queued there, so the copy now runs to completion instead of
-hitting the crash above. The pass-through commands also no longer
-reach target_handle_abort(), which
-would call the .aborted_task() callback that xcopy_pt_tfo does not
-provide when TAS is disabled.
+WRITE SAME always transfers one logical block, since NDOB is not
+supported. Fail it unless it comes with a data-out buffer.
 
 The problem was found with Claude, an AI coding assistant, while
-testing EXTENDED COPY together with task management functions on a KASAN
-kernel. It also helped write the fix and this changelog.
+testing commands sent with an unexpected data direction. It also helped
+write the fix and this changelog.
 
-Fixes: b92fcfcb687d ("scsi: target: use the stack for XCOPY passthrough cmds")
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
 ---
-Tested on v7.4-rc7 (arm64, KASAN and DEBUG_LIST) with fileio and iblock
-backstores. Without the patch, a LOGICAL UNIT RESET racing an EXTENDED
-COPY from another session crashes within the first few dozen attempts.
-With it, 2000 rounds ran clean and normal EXTENDED COPY still works.
-I can send the reproducer off-list.
+Tested on v7.4-rc7 with fileio and iblock backstores, both for an ACL
+with write_protect=1 and for demo mode. WRITE SAME with the READ bit,
+and WRITE SAME with UNMAP and no data (emulate_tpws=1), now fail and the
+data is unchanged. WRITE SAME with a data-out buffer, with and without
+UNMAP, still works on a read-write LUN. I can send the reproducer
+off-list.
 
- drivers/target/target_core_tmr.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/target/target_core_sbc.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/target/target_core_tmr.c b/drivers/target/target_core_tmr.c
-index db7388e20..b69824231 100644
---- a/drivers/target/target_core_tmr.c
-+++ b/drivers/target/target_core_tmr.c
-@@ -321,6 +321,15 @@ static void core_tmr_drain_state_list(
- 			if (WARN_ON_ONCE(!sess))
- 				continue;
+diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
+index d50be66d3..ec7da901f 100644
+--- a/drivers/target/target_core_sbc.c
++++ b/drivers/target/target_core_sbc.c
+@@ -287,6 +287,14 @@ sbc_setup_write_same(struct se_cmd *cmd, unsigned char flags,
+ 	unsigned int sectors = sbc_get_write_same_sectors(cmd);
+ 	sense_reason_t ret;
  
-+			/*
-+			 * The READ and WRITE commands issued by EXTENDED COPY
-+			 * live on the stack of the XCOPY worker, which returns
-+			 * as soon as they complete. Do not take a reference
-+			 * on them here.
-+			 */
-+			if (sess->se_tpg == &xcopy_pt_tpg)
-+				continue;
++	/*
++	 * WRITE SAME always transfers one logical block (NDOB is not
++	 * supported). Without a data-out buffer the write protection check
++	 * in transport_lookup_cmd_lun() would not apply to it.
++	 */
++	if (cmd->data_direction != DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
 +
- 			spin_lock(&sess->sess_cmd_lock);
- 			rc = __target_check_io_state(cmd, tmr_sess, tas);
- 			spin_unlock(&sess->sess_cmd_lock);
+ 	if ((flags & 0x04) || (flags & 0x02)) {
+ 		pr_err("WRITE_SAME PBDATA and LBDATA"
+ 			" bits not supported for Block Discard"
 -- 
 2.47.3
 
