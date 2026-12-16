@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437325;
-	b=LLf2E0lwxLlMcVF6mvpz4Dmefbneys+C2Eiv0ZfGAcCQSBJHUeLQPlm12t721u4Hmlfz
-	 t7pZ410Z0vUiEVtGrj2kI9VNk3W00nJkTPylIdHuqBShWdf3gb3M9D9UE+uOl1NF0Coro
-	 VfahZukMHWzhBC9BUb4gXgkeJFB89U4KKlXoB0klnqg4gnT2I2sHx07KAbRFW6uphWR7s
-	 6R+OF4PNHgsIDpQFH7vl23XLEsV0eXOhCxwF87bbcnnj5ygdMzXlnVha+UaBbo2qrTdoF
-	 0UV2OnZiVgyGvCLBb9rC+TUglvpWd4eLk3X5oG6tpXrNa3Mh8x9PNGrjvG95shexaJw==
+	t=1797438245;
+	b=LjHQ6mH6ut5pMblX95oGSPm06t5ylpPJZFcavT1qjimePLVNa14KbxTSwBRdDAnZoiFU
+	 A+tcKXerYDd/VqjfXI/BSxAwRPUcRCD5hwUpDbogJv9gqlSGWHB88KqxiRke51m8kRgHc
+	 JHnj8hyRUfRE+W70k6tVZYxrJm3kGRTu40LBmjeso/Vvc2QHDcl47dKyBlPkvCVtQHom8
+	 HCJfHeI9SZmCIKjQm74x0ByuFIsCnQam4BG921upymtYoH412Nz4Ba6pqNH904gNt8I6Z
+	 FiqOLf3SO8xtUIicWO2L6iINhfQXaF0zZSG3TGWghwfAt9OD2XjYtLZj122zPfo7pdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437325;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=y+c5+ZWrJkqnsy/bAqNeU1x51RdA1xRDG/gbF8dXr/U=;
-	b=aeL0L7s5JUkbBTcuwg4RYq7HkgqOGONd7BaEZzcrsotUWVZ6UlmPSFNcOomUPE9fOkHF
-	 n9fYEHNONUJ4pOsWQH4kK6Yfmutvyk6Fzjfu+fXd1DnWgrDTSpEJ9uGhFceAyCY5iDbcC
-	 zU9DPPnTIPWNedfkJYa/EAlzi8MhjwI+6aZffEmhwLQpH9ADyV+hlnliCnR3N/5TgD99z
-	 COq3xj1BoytuftJ6k48hEtVaxgGKgSB4xOshu7F66xOcnOvqznt0+ZxT2twrIVqyjM49l
-	 oCKIKlQs9f3rVYvRgSkqCiEM8THIALRiIDGjofZ1eEN0eDPGLUDKJ5RIXxhZzr34XKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dPQFpUWvBj9e9asAvclramSIRQ7hJYfAaKcsA5qLqDI=;
+	b=0gcWPKwp0tH91at4OFESXWo+gSsXn3SjxX5Ea0MLGBPsDdYgt1HZnrJ+lm3fEDb2SZ+m
+	 +Dn7lMp5otlVg08cKkDFIJyLgII6vHyHhTYjAooOQi9AZybBi8H0Fk17e/KF9R0pswkwc
+	 VcnA7ae3x9b6bTH+RQyRzfnPFR7ywYcbiShGaHA5mHm0YKU2dTMPyfxjF+30ZmT92fPnJ
+	 DofdLdclKKPDtinqD2/X/BQxs2TUVUPcBLO3qS4HEL6F+cFM6ny9cg8fGuSd1sHPjJ95B
+	 uYalYCk4kZQu+rBo81OHkJHyVbzmM7iGprwTrqnFuAdJ6Tm//rUswIiNUe7kYc1y2ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="US/GdMOD";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Bk0E0OA1;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDAB606A324;
-	Wed, 16 Dec 2026 16:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9F4606A31D;
+	Wed, 16 Dec 2026 16:24:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC9F4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=US/GdMOD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D215B1F00936;
-	Wed, 16 Dec 2026 16:08:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437325;
-	bh=y+c5+ZWrJkqnsy/bAqNeU1x51RdA1xRDG/gbF8dXr/U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=US/GdMOD0rVVgDonukXSqJXaQoo1v/3K5QNrf62l4aBIjmVia9TOFgx6HppHtZoMo
-	 5gYb7rKf6ABDSID/NCvdyUo5gpZSu7to3jKLx9c6U8Gf4zfKe/AYTRp5bzkMHVLZyF
-	 tyrarLUaMeZ60AR78Nz+7Bh9cwWfSfrc6Rf/pXMHj/rVIpWRdxp7IqoFkZC7Vox+gg
-	 SHA7WWUGYCPbImDdm47OCEd3GsVJCtkESCJgbrN5aXhxJP7jINgSNn4s0/N/+dJ5fb
-	 t38l4mAA3YjraMKSxlJsQW8zU9dzhK3U4nWQxcN2VZ4OBDD9ojZda7e5jbj+bPpKVm
-	 wD2n0+01fNVnA==
-Message-ID: <sashiko-outbox-273419@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] scsi: target: xcopy: Honour write protection of the
- destination LUN
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sujal Tuladhar" <sujaltuladhar1231@gmail.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20261216155009.93582-3-sujaltuladhar1231@gmail.com>
-References: <20261216155009.93582-1-sujaltuladhar1231@gmail.com>
- <20261216155009.93582-3-sujaltuladhar1231@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Bk0E0OA1
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqK441lKLzlfcq0;
+	Wed, 16 Dec 2026 16:24:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797438242; x=1800030243; bh=dPQFpUWvBj9e9asAvclramSI
+	RQ7hJYfAaKcsA5qLqDI=; b=Bk0E0OA1fVgnWXWCAnKZO5POurSlGndFqLsBkZfu
+	alveS0Ky3xlm77rtJsn4IXslewF2oKxnc+dsIyf9hsUIqNBZMvIvfmZhM7hQbm3d
+	W/fa3PEO+9sbWftl4w4JzjnfysmN+Xx6M1gSX2Uf1NtOwYNEI8Oxc+SYidcEGvMv
+	QN12OP+NofSVs6kwwPbX6kyW3Nr8dnlA4m24g5kKSYwEl9st937kPPVNFCl2EpHx
+	3HuDtNrgr5Y6niNGAHyZ5T8ZjAjZfoT/OPEpYE4zvZxlNIYAgO+EVPVt5XhnI6N8
+	vs8e/blrvQt4LwRcEURsg92LlDZXdsI2wNWb4XadrhLlyg==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id HrxT13Asr0Xx; Wed, 16 Dec 2026 16:24:02 +0000 (UTC)
+Received: from [100.71.29.13] (unknown [104.133.198.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqK420z9Czlgy0Z;
+	Wed, 16 Dec 2026 16:24:02 +0000 (UTC)
+Message-ID: <412fd279-2618-4abe-92d4-0bcaea772d44@acm.org>
+Date: Wed, 16 Dec 2026 08:23:59 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,130 +70,25 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:08:44 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] lib: Make LIBMULTIPATH invisible
+To: Geert Uytterhoeven <geert@kernel.org>,
+ "Martin K . Petersen" <mkp@kernel.org>,
+ "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+ John Garry <john.garry@linux.dev>, Hannes Reinecke <hare@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Geert Uytterhoeven <geert+renesas@glider.be>
+References: <1e0a30d0d022221b407e7befd6b27bfdd7735ef1.1797412016.git.geert+renesas@glider.be>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <1e0a30d0d022221b407e7befd6b27bfdd7735ef1.1797412016.git.geert+renesas@glider.be>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Critical] scsi: target: xcopy check in target_do_xcopy() causes iSCSI
-  NULL deref and UAF
-- [Critical] scsi: target: direction check in target_do_xcopy() causes
-  NULL deref and UAF
-- [Medium] scsi: target: target_xcopy_locate_se_dev_e4() breaks on first
-  RO mapping
-- [Low] scsi: target: unmarked data race on deve->lun_access_ro in xcopy
---
+On 12/16/26 1:09 AM, Geert Uytterhoeven wrote:
+> The multipath block driver library is used by SCSI multipath support.
+> It is already auto-enabled when needed, so there is no need to make
+> LIBMULTIPATH visible, unless when compile-testing.
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 
-commit 875200148ae2b717c4932c6dd5d253b20efa5740
-Author: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
-
-scsi: target: xcopy: Honour write protection of the destination LUN
-
-This commit checks deve->lun_access_ro in target_xcopy_locate_se_dev_e4()
-when looking up the destination device for an EXTENDED_COPY command and
-rejects non-data-out EXTENDED_COPY commands in target_do_xcopy().
-
-> diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_c=
-ore_xcopy.c
-> index 62d42944c07b8..f248cda0c9c6b 100644
-> --- a/drivers/target/target_core_xcopy.c
-> +++ b/drivers/target/target_core_xcopy.c
-
-[ ... ]
-
-> @@ -94,12 +96,16 @@ static int target_xcopy_locate_se_dev_e4(struct se_se=
-ssion *sess,
-> =20
->  		rc =3D target_xcopy_locate_se_dev_e4_iter(this_dev, dev_wwn);
->  		if (rc) {
-> -			if (percpu_ref_tryget_live(&this_lun->lun_ref))
-> +			if (write && deve->lun_access_ro)
-> +				write_protected =3D true;
-> +			else if (percpu_ref_tryget_live(&this_lun->lun_ref))
->  				found_dev =3D this_dev;
->  			break;
->  		}
->  	}
->  	rcu_read_unlock();
-> +	if (write_protected)
-> +		return -EROFS;
->  	if (found_dev =3D=3D NULL)
->  		goto err_out;
-
-[Severity: Medium]
-Can this break early and reject a valid copy when the same se_device is
-mapped to the initiator both read-only and read-write?
-
-core_enable_device_list_for_node() keys nacl->lun_entry_hlist by
-mapped_lun and prepends entries with hlist_add_head_rcu(), so a read-only
-mapping added after a read-write mapping is visited first.  Unconditionally
-breaking on the first match then returns -EROFS without checking later
-read-write entries (or live entries if an earlier mapping is tearing down).
-
-Also, checking write_protected before found_dev would return -EROFS and
-leak lun_ref if the loop continues past a read-only entry.  Consider
-breaking only once percpu_ref_tryget_live() succeeds (recording the matched
-se_lun) and returning -EROFS only when found_dev is NULL and
-write_protected is set.
-
-[Severity: Low]
-Is there an unmarked data race on deve->lun_access_ro here?
-
-target_xcopy_locate_se_dev_e4() reads deve->lun_access_ro under
-rcu_read_lock() without nacl->lun_entry_mutex, while
-core_update_device_list_access() and core_disable_device_list_for_node()
-update it in place with plain stores.  Under CONFIG_KCSAN, a concurrent
-configfs write_protect change or LUN unmap will report a data race;
-pairing READ_ONCE() here with WRITE_ONCE() on the writers would avoid it.
-
-[ ... ]
-
-> @@ -897,6 +907,12 @@ sense_reason_t target_do_xcopy(struct se_cmd *se_cmd)
->  				se_cmd->data_length, XCOPY_HDR_LEN);
->  		return TCM_PARAMETER_LIST_LENGTH_ERROR;
->  	}
-> +	/*
-> +	 * Without a data-out buffer the write protection check in
-> +	 * transport_lookup_cmd_lun() did not apply to this command.
-> +	 */
-> +	if (se_cmd->data_direction !=3D DMA_TO_DEVICE)
-> +		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-
-[Severity: Critical]
-Can checking data_direction in target_do_xcopy() cause a NULL pointer
-dereference when an iSCSI initiator sends EXTENDED_COPY with
-ISCSI_FLAG_CMD_READ and ImmediateData?
-
-Because spc_parse_cdb() does not reject the direction, iscsit_setup_scsi_cm=
-d()
-leaves cmd->sense_reason as 0 with cmd->immediate_data set.
-iscsit_process_scsi_cmd() then calls transport_generic_new_cmd(), which sees
-cmd->data_direction !=3D DMA_TO_DEVICE, runs target_execute_cmd() synchrono=
-usly,
-and still returns 0.
-
-That first execution fails in target_do_xcopy() and runs
-transport_generic_request_failure() -> transport_lun_remove_cmd(), which
-sets cmd->se_lun to NULL.  Because transport_generic_new_cmd() returned 0,
-iscsit_handle_scsi_cmd() still receives the immediate data and calls
-iscsit_execute_cmd() -> target_execute_cmd() a second time, where
-target_alua_state_check() dereferences cmd->se_lun.
-
-Checking data_direction in spc_parse_cdb() instead sets cmd->sense_reason
-before iscsit_process_scsi_cmd(), so the immediate payload is dumped cleanly
-without calling transport_generic_new_cmd().
-
-[Severity: Critical]
-Can that same double target_execute_cmd() path cause a double
-target_put_sess_cmd() and use-after-free when ALUA checking is bypassed?
-
-On backstores with TRANSPORT_FLAG_PASSTHROUGH_ALUA or when a Unit Attention
-is pending, the second __target_execute_cmd() skips target_alua_state_check=
-()
-and runs transport_generic_request_failure() a second time.  That drops
-cmd->se_cmd.cmd_kref from 1 to 0 via target_put_sess_cmd() and frees
-t_data_sg and cmd in iscsit_release_cmd() while cmd is still linked on
-conn->conn_cmd_list and queued for a response.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216155009.9358=
-2-1-sujaltuladhar1231@gmail.com?part=3D3
