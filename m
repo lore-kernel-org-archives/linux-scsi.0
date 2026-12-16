@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797420442;
-	b=tAhjgbX5e6n2LGRVIO6CSK19gdrQhznxwdkTHQ/cAfXRiirPGprjZcO3sfjHk2KPwCJ0
-	 KHG75idD3OMi89q+PS/WkluAO0CbwLSVG2cGLL1+I/OMCQgPH4qte7RIiFpqN2jC2JiuS
-	 nuFlxsquQZ0+e+jJKbQ+fKk74d68N8C1inPsbUfEYT3Q2T00y5oKQeaWQmCmVkTcNqfSK
-	 UP9l0MYlhLq9rjtDhcoq6DAkXLW6jq9mJ1TmpFCLVtrH+eadNRiuFn10yueHXSGiXXuVN
-	 lVIrLLCFsDOAKYQvHMbcIzb0xk9osWhRJLZsgUETTTgGQI2ecllFdTeKpwL/0r6vNZg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420442;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=GTClubOwbjybyRBWWtUbzG++wJG9vV1jJL2Vd/sKnHc=;
-	b=HP/pstMP6UXPxj3N9giPSWiFX3KNoBKWs4nmM0KPYBAuaGnPlJfr5ulZ6Qx3FXMEmBLI
-	 ta71Qo8mRF/WkgyessyDAvfphB/upBzeVYGuz+N0cElu8bRfcW+G7jklX4EYQ9SEhKAul
-	 xeGji0xOuuMgwpsJ+CFtmZrb/LHNzdF/YVLwNzOlDrnnU3NI7CaNx1T9C0I6D7WThB2X4
-	 fBMk/i9yNbE8qkXzPbREGZ8Cvq5B0zxarrE+aegsEa/TemRC5gfK1muvm6VV7zhb4jszn
-	 EoooiX+dTyhIJ6TqsmRwQcLjgD799W+VTI2JcmsPWIrnDIidFsMD/QAqj5MAcyWLfwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=I9Wg+qbV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797420985;
+	b=hHQ+l4FHlY58MX2oaEbdXzJe1bO8BlPFP0yeDAwnRoNvyaRUCeMRa+ELx+LQcna0W/Ux
+	 tG5kzhy4cquBKftTZfTasntE+PLntBa/YhfX3y6+ZTvFm/HafJ+cKpA3bNk9iVKwMWT3U
+	 UxuxiDtRlZ2KnWSP/QpzcQ1wQ7CEWcYJUM8smBQWXyYQfFH47kRB/9lLVCP78JoA79VGf
+	 0BGbiOUcoCuup1fcoUG+K598TWjxHQrvH6nFdMap2VZWdNUWxwNbiFcuUG5OGk4qLb1CH
+	 Vj6JzHHbaQJYM3S9+J+DAOoS2IQQ9ykftaKETqju47T5BwNobpWp/5yctvKgvMKwcyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420985;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qdXBP2MrttPmQVncRItGGwPySaJlLTOKsPWZCJczYik=;
+	b=cWvbsmRTUONkMRKCR2JyH43K8vZCaJyovtKqd+qmDKoHiBKvt4a/kxqqD1U33EFl+IkJ
+	 thfYN0SESOT1V6SRBGU5BMyY7mgb/d+t/9faZK4CkBZM85P7in+CdH6l1wS1xwmLbCpxs
+	 VDlRWzWqCsStSbnj5BlcGVDeUXkduZuGz1CLUAMe5l0O+03MLKbTE8gub/BDA6iqLmxZu
+	 2Slqy0G8BhkBymZIK4ceMiAvLWbF7e+22RF1uY6hdFvmw4PAuGoXDQsJ69TbiiOl662Wg
+	 IswdQ3yLnml7kiYScNZiC/G2R9wNZNYUNIrl4zQY9doF3EPN2GRanLRX1lZfe372Fcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCYqH5B3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BCB606A31D;
-	Wed, 16 Dec 2026 11:27:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BCB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C8F606A320;
+	Wed, 16 Dec 2026 11:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=I9Wg+qbV
-ARC-Seal: i=1; a=rsa-sha256; t=1797420385; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=Fe0nErsfUM5bYiB2udbRuOuorYzpQy7FXlv3T4XY7pcjKmhr3pHhU50xQNUO8NIoubV6heDQsIY6LPYpZp79WDYSAQtlT7Cdx56ipj9goemLY5/8fBKSyAJCFHM3UIeqFrZzSKrE/zLXAdSMcx40VtPpbrx3HxhHd2oedM83sTk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797420385; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=GTClubOwbjybyRBWWtUbzG++wJG9vV1jJL2Vd/sKnHc=; 
-	b=IogILZGCGki52jLdhKyWPrvZc6BiKig2S9Mz6lkDA+C8O9ZM3woXGf6quJ25xZFJiHonxeaD05uBdKic4ksLBFvMCcN6zSLZtFnwwGS+kOuRuDroLuSIpLoe/b8BrXDWbx2O2aTTM40sKqOIm0G7L2XjK5N8UbyZUpCXMmnxxcQ=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=I9Wg+qbVnBptahzORRWlHpLySOwky1X3ccHBcyKS7bhY+R1yrDR5oABMmrnQxOCjcGEV7kz08nAi615/aQ/bOGq+pRPNOIwGVRumHANpwsjkh4TvWbOIfeKcros0dIA/JLrT9vQfepkmJDz8cUZ5oCNIOBq7E1xeStQCgPY5itE=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=GTClubOwbjybyRBWWtUbzG++wJG9vV1jJL2Vd/sKnHc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797420383461978.2493154374995;
-	Wed, 16 Dec 2026 16:56:23 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:26:07 +0000
-Subject: [PATCH v2] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document the
- Camano UFS Controller
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCYqH5B3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE3DA1F00936;
+	Wed, 16 Dec 2026 11:36:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797420985;
+	bh=qdXBP2MrttPmQVncRItGGwPySaJlLTOKsPWZCJczYik=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NCYqH5B3Cl3hB2y9FPQEr2UsQx2C1bTvHzKbVWwTMGaSw7Adzik1M3sr13VkBADJN
+	 AaRJQV0XXS533CIrSWwVPoF7kOwSFWtuNfEWO6Legeyo9jU2jZ1omxCHFlaMAchpzr
+	 qXIGw/pcP4Mws8yQSyB4tqOoIIX23vAq73ocFcB9edNtXipUUgN1UvY0MhEW/ntgqa
+	 +ImeVnkn/EKIaNPVFgtAMVMSAWUhen2Pmy2U+MWcrtQhWWMeUidiR2m2rozJk3cX53
+	 n2GBUqQwu78HBcHQcwy6eBInMQ7KRmr+xVt6LBIyqX24mPDXEfxYkb3rU46hyVsP2a
+	 kZh+iA16C9lIg==
+Message-ID: <sashiko-outbox-272907@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document
+ the Camano UFS Controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Choudhury" <mail@inferno0230.in>
+Cc: linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in>
+References: <20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,72 +60,48 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ7CIBBFr9LMWgxDiRpX3sN0gTDYMREMtETTc
- Hdp3bp8yfvvL5ApMWU4dwskKpw5hgZq14EdTbiTYNcYlFQHVKiFNU8Toph9FlL16JTpjZYO2uC
- VyPN7i12HH+f59iA7rYXVGDlPMX22t4Kr9zdcUEhhyCHak/ZHshcOnlKI7VHuOcBQa/0CG5RS3
- rsAAAA=
-X-Change-ID: 20261214-camano-ufs-0231d2a3a40d
-To: Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, 
- devicetree@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Date: Wed, 16 Dec 2026 11:36:24 +0000
 
-Document the UFS Controller on the Camano SoC. It is compatible with the
-one on Milos: it has the same clocks, resets and interconnects, and like
-on Milos the UFS PHY loses its state over system suspend, so the
-controller and device have to be powered down. Use the Milos compatible
-as fallback.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: ufs: qcom,camano-ufshc requires deprecated
+  jedec,ufs-2.0
+--
 
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
----
-Document the UFS controller on the Qualcomm Camano SoC (e.g. SM7550). 
-It is compatible with the one on Milos, so it uses qcom,milos-ufshc
-as fallback and needs no driver change.
+commit e30f001a730c23522b8296b6392dc8eeb1542ac2
+Author: Aditya Choudhury <mail@inferno0230.in>
 
-Tested on the OnePlus Nord CE 4.
----
-Changes in v2:
-- Use qcom,milos-ufshc as fallback and drop the driver patch, the
-  controller is compatible with Milos (Krzysztof)
-- Drop Krzysztof's Reviewed-by, the binding changed.
-- Link to v1: https://patch.msgid.link/20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in
----
- Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml | 6 ++++++
- 1 file changed, 6 insertions(+)
+scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document the Camano UFS Controll=
+er
 
-diff --git a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-index fed3e3c1a064..04e54aa57aff 100644
---- a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-+++ b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-@@ -40,6 +40,12 @@ properties:
-               - qcom,x1e80100-ufshc
-           - const: qcom,sm8550-ufshc
-           - const: qcom,ufshc
-+      - items:
-+          - enum:
-+              - qcom,camano-ufshc
-+          - const: qcom,milos-ufshc
-+          - const: qcom,ufshc
-+          - const: jedec,ufs-2.0
-       - items:
-           - enum:
-               - qcom,halliday-ufshc
+This commit adds the qcom,camano-ufshc compatible to the Qualcomm UFS
+controller binding using qcom,milos-ufshc as a fallback.
 
----
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
-change-id: 20261214-camano-ufs-0231d2a3a40d
+> diff --git a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml=
+ b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
+> index fed3e3c1a064e..04e54aa57aff8 100644
+> --- a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
+> +++ b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
+> @@ -40,6 +40,12 @@ properties:
+>                - qcom,x1e80100-ufshc
+>            - const: qcom,sm8550-ufshc
+>            - const: qcom,ufshc
+> +      - items:
+> +          - enum:
+> +              - qcom,camano-ufshc
+> +          - const: qcom,milos-ufshc
+> +          - const: qcom,ufshc
+> +          - const: jedec,ufs-2.0
 
-Best regards,
---  
-Aditya Choudhury <mail@inferno0230.in>
+[Severity: Low]
+Should jedec,ufs-2.0 be dropped from the qcom,camano-ufshc compatible list?
 
+Commit 690d41fae92f ("scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Add UFSHC
+compatible for x1e80100") noted that Qualcomm UFSHC is no longer compatible
+with the JEDEC UFS-2.0 binding and omitted jedec,ufs-2.0 from the
+qcom,x1e80100-ufshc fallback entry above.  Requiring it in a new compatible
+forces future Camano devicetrees to include a deprecated string.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-camano-ufs=
+-v2-1-f9376ff2b02e@inferno0230.in?part=3D1
