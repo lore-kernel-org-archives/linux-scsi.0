@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443101;
-	b=MTpod7eyJfrkGMJmXuf7HoEyBviEcZ5rYJ+suLFdbqyOd1uDhMNtjcV2Lvk4SIiWFNRj
-	 ID9SqU1QyQy23ql9O5O3GxU8Vv+otraIkcZEgIP43c5HJO5vvmwYZgPQON1u9IapG+rji
-	 +4g2qY+ncpRWGRZPEKgdoJyDeDa6m+AQOtu1We2T7TmDBl1sl8nCq4x59b7L2+6i5Y1vO
-	 qtLOo8cangNGUZR68U+8kkArX0g4b1pCWyz0lQPfUSGrGg3tpvHEa/fxuE06fBJojZCao
-	 fXDKwUh72E07TbCVt49iRNFPwXkAJz1DLr6vauHSpge2etnpWrop3/vTAqfWBY5chEA==
+	t=1797452572;
+	b=5nTixzalr4JCW8n12mMj4ZDv954NWyQn3doFuYBjJSDFVEisYPojLJgbZAZF5FxKk95F
+	 J9mljaezomJe2mKBzRZlLI6i1WhE7UXSJy4MXwvHnjJ4l4cuvmVNNbvATSVqlfyUi/969
+	 Q6FWG3LarV+33j96chD0VuOI/fiET5z3cpbVn4WF51+STUh8pDMNJGAbsfE0KdNOwQIXb
+	 ROpZId68s1eUhmjFYuaCxpw1NWVpn8r2gzbDNCgoBZ5+VYNO/DDm9zemlf6OwktD1Nl1f
+	 6WMAR6XH0KfO+YlCYl//rEpCuA2ie8E44QKe9y16UNboXJR0mmFsjXjNdnageMfGolg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443101;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XT+okRJyj7vaFu3eBwxw9/iREcVGvqMZ2D90bPN4u8o=;
-	b=hlxl7/VKI7VmBXIfScUU/QCcexywuQCKXMPYHWh8gx2wkOuA3OXY0lBHYnzJn1+zl6fA
-	 nrEXkxqBDs4eXxGmwqL7cr7qzu1XoWCNc7mngQTM+NHooZmGKDe1eNgAS/cR9IYHF21dB
-	 PEcHyq+R37Vzd++9MWUKb3r6RFR0OJz1lD3URDudqxcTbZij6dYRa8BSwQA2Sy0RebqZW
-	 SrY6v/7UuXfYOYD/dj0Gsc16x54qkYxqxUfuF9DzXT+RLUWE2W8JEAycO4mSAK5g/JY3G
-	 s0s+MAIKULLzUCY1FebL39xvzy+fzAjClz5BvqjePkVlDHqLkGZkQoFknLRHhqUeXyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452572;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Us4baydyF/DVadZAhchOXXpVgG+9cxeH+LBJntgvJyI=;
+	b=1DW0Ezw9xrxDBkf9lIiMtuUjOJ5Vxj0Ru6hP7sAgrVTMhe3+a3bSzLex3HaXnV8kF7vc
+	 dEm09wkct+Y1Te66xPWFx9iHs3Gyb1JsIxNqlWKlNUhGBjCZJlcgwm8afHWpZ9Me6/y14
+	 xU1bySwEdkEPhKIx5kVyQd8eIlzprzdUO1le31OZ4a0NjFZphjlnVkD7ZkOHusYPe5XcK
+	 Flg2bDKUrRXpb22uc3bA2w1mQAktbeg/TX62jurnwxyOd1Zq9RP4U1VQD4uLzeRK35l0j
+	 NZBTKvjY1uhJa2+9pjYgnEgUMwMpw0Vn3bmjjxq6OlmcqVYNp1yBOZDLCqdz6cs2CFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeahpqiN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f2nJSH/x";
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2954606A31D;
-	Wed, 16 Dec 2026 17:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 019AF606A32C
+	for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 20:22:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 019AF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeahpqiN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F781F00936;
-	Wed, 16 Dec 2026 17:45:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443101;
-	bh=XT+okRJyj7vaFu3eBwxw9/iREcVGvqMZ2D90bPN4u8o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CeahpqiNbBHhl+trvIgxjIVqyWP10wyDlatTx/TYE6aBy7Y1NfJelQLe8up7P4m2k
-	 JLJaQtsYdoTar6oKij7QsUQpxrgSpckI6FrORk3hwWyDCgA2TR4RWRSojvVM1yfUH/
-	 8ewqwM6HYjfrVKaCLoj205W874BZMhD9cj2fBulgw2ZL5ZrFTFAsjUyTOaXaBzNbp/
-	 Sdk4bEMSYqLqlOdC+f1m5Hy4VjTRrMX64c88mY3lEc8p+XNN7MFK/QG1ebaVQAAHzl
-	 oAVI9XCwBOeCGxrcjjz2S1rmEyIv9JuxLTpSLbBSTJZJcw5UzawHTqaj1kg9IjJq8N
-	 /pk1OFirzJ/4w==
-Message-ID: <sashiko-outbox-273608@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/7] soc: qcom: ice: Add runtime PM support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Abel Vesa" <abelvesa@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Harshal Dev" <harshal.dev@oss.qualcomm.com>, "Eric
- Biggers" <ebiggers@google.com>, "Martin K. Petersen" <mkp@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>, "Adrian
- Hunter" <adrian.hunter@intel.com>, "Satya Tangirala" <satyat@google.com>, "James
- E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Avri Altman" <avri.altman@sandisk.com>, "Anjana
- Hari" <anjana.hari@oss.qualcomm.com>, "Shazad Hussain" <shazad.hussain@oss.qualcomm.com>, "Ram
- Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
-Cc: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, linux-crypto@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261216-qcom_ice_pm_enable-v4-7-2c5ffbbcb1a0@oss.qualcomm.com>
-References: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
- <20261216-qcom_ice_pm_enable-v4-7-2c5ffbbcb1a0@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2nJSH/x
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04e3bf46dso2565ad.2
+        for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 12:22:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797452570; x=1798057370; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Us4baydyF/DVadZAhchOXXpVgG+9cxeH+LBJntgvJyI=;
+        b=f2nJSH/xnIakstmrHCiJuu0HD2OJTakxUEihj/3x99XMbtzGy1Jr+5t9YRXnYpDdRe
+         leuRgLC9qY3ay5ue8j7KCE2Emxproe63XcwA9eB/xnLzOEsFytlg+u1l0WKTG2maZTUw
+         AM7oHmVEm2k2Wny7JBLTYAaYOFX9nydBkaYR/gISnX6qW28w9S8t0LKnj5+JaSnQ1pHj
+         q2XmVzwfmtueZ+OcPBAL3HCVXl44+C98zlhLw4sGx9ZjtwTleRDMepCAoy/sW5BhNsiG
+         SZuCLy4wV/4RmfmCnnqJVJKwdfAz0vGZFuIIV9afzagZvJvwH5HGQotdk0lpuUxnbg6g
+         YdtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797452570; x=1798057370;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Us4baydyF/DVadZAhchOXXpVgG+9cxeH+LBJntgvJyI=;
+        b=B4CQb7dk7QXLm8A09Wxll/4K7B+kCfpeQ2Xera2mkIE2uBhxxtC/8PyN4itCT8DpFv
+         eHBKNSM5jWGOZ9CXsOQiIMiWGY/aGS7t6iKhvH4fMSYxay/CUhzUspsyQTYiBJ56iVGZ
+         YTEdf2ZEqsYYDDO1lKvWIwxSrHFNlqeuFtxWpR5v0/7MnfdOjCAcohc6335yiqM/ys3e
+         rei9vic1W4J7mXAGJvdrcwaIUdi5r6JrYWa3JRb1hXUfhsBp+e+WoMxx/n/mPioZElxq
+         uwycajRk8srmwRnoOMrAaRTfmWotNmCAUQTeyIQV3jHEze9ilaxkzMJ4TkhLlAJFByhd
+         slrA==
+X-Forwarded-Encrypted: i=1; AL+hErFG3FY49VzfQEBqirV0ObVrFkCfkf0DWPnv4LgZ4IvKWHkbtRXytDkRLmrnS4ZyOa4Yc84PfDc/Mn8a@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJ7+Ga1YtGJft300qJYDPFYqB6IoJwcJ1D71diMhhLT4V63OVi
+	nigZszdu78P1ExbwosJ3vwOOet7c9p5aMzYB6Oi/VWqBVtGuDWpSZus=
+X-Gm-Gg: AZFdTZcQ/WDF+xVCAkLzxfLljkJkh3u5on4DqdtLfCSC+H1jg4InTnTKvsMsVLEuXHZ
+	eOhVElTc5mRo1BHmqPz6DY406jrYxAH4cERsI4Z493MKPxPNFQdmPr62sIqQcCV+O7kLk24DP/D
+	FJ7+C/H2jHo5kAEUWvv5dfWA/Pqhljrv4r2KemTsG2F2oR+Sd/9Pi6arw3tgmLYujH4aQ9EGKVU
+	VWS3onDYiB79m9DsSLkhwFhKcmvcqkCxSvzoyiW/Nbq5jYcE/+a/CaE96HiS7PTAp+JK10FqbXI
+	3BBdSTl1LxNrbN+WCiNVSzUPoLQ3zpe1S31Yf6+mEBmmbzy/kt5wX0m3AznFuuF0qWD+WGTo5CE
+	mas5hNa2hBxwueNgdXXlWYgIniZnhShi6HIPasytsqshFDdj2zYLouNxin3u1KG8/VOd1UzjRLA
+	xfKxpwF284aufGh71QKc/zxKWS3Q3DmxCnHMoJ0Aqn2GhletfYEIZ3kujypEuZKY2KsEe+H+oI1
+	BvUymspH9EaQV7wMEYq8uNfDbscRTNNZ6QFuoPbnvPIOEgleQH/UAVeR/YzsVNzkvR5lL54fS4e
+	8rqCiiQTFLbiDuWgSDKiEUu5Vc7lfPv1EFmT2GQnh351QddxNs4f/+3In4U3nZptbCyQV81etfZ
+	iK29s6ALsnowXMZjRvbDoGwL5COIuNOS+SwBI
+X-Received: by 2002:a17:903:2a85:b0:2f5:3ada:3bab with SMTP id d9443c01a7336-2f53ada3bcamr12532575ad.40.1797452570000;
+        Wed, 16 Dec 2026 12:22:50 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm57391085ad.7.2026.12.16.12.22.48
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 12:22:49 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: pmcraid: Do not put the host when resume fails
+Date: Thu, 17 Dec 2026 04:22:43 +0800
+Message-ID: <rc-900-20261201-vc-423-c141c2d95bd9@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -68,146 +98,67 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:45:00 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] soc: qcom: ice: BIST timeout disables standalone clocks while
-  RPM_ACTIVE
-- [Medium] soc: qcom: ice: unbind race adds DL_FLAG_AUTOREMOVE_CONSUMER
-  link and UAFs
-- [Low] soc: qcom: ice: commit message contradicts standalone
-  resume/suspend code
---
+pmcraid_resume() takes no reference on the Scsi_Host, yet when the
+interrupt handlers cannot be registered again or the IOA does not come
+back to operational state, its error path calls scsi_host_put() on the
+host that pmcraid_probe() registered. The PM core only logs the error
+and the device stays bound, so a later pmcraid_remove() (unbind, rmmod
+or PCI hot-unplug) frees the host, together with the pmcraid_instance
+in its hostdata, while they are still in use, and puts the host once
+more. This needs an adapter that fails to come back on resume, thaw or
+restore.
 
-commit 26abf04976fb7fdacb96f88c56d6fa0a0a1449e9
-Author: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Remove the scsi_host_put() from pmcraid_resume(); the reference belongs
+to the bound device and pmcraid_remove() drops it. The interrupt
+registration failure now jumps straight to the exit, as
+pmcraid_register_interrupt_handler() already unwinds itself. That
+pmcraid_remove() then frees interrupts that are no longer requested is
+a separate, pre-existing issue.
 
-soc: qcom: ice: Add runtime PM support
+Fixes: 89a368104150 ("[SCSI] pmcraid: PMC-Sierra MaxRAID driver to support 6Gb/s SAS RAID controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_PCI=y CONFIG_SCSI=y CONFIG_NET=y CONFIG_PM_SLEEP=y CONFIG_SCSI_PMCRAID=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: the adapter does not return to operational state (or its interrupts cannot be registered again) on resume, thaw or restore after a root-initiated suspend or hibernation, which the device controls; the use-after-free then needs root (unbind, rmmod) or a PCI hot-unplug to run pmcraid_remove().
+Found by our LLM-integrated static analysis tool under development.
 
-This commit adds runtime PM support to the Qualcomm ICE driver using a
-runtime PM device link to gate clocks for standalone ICE instances when
-their storage controller suspends, while keeping legacy ICE clock control
-storage-managed.
+ drivers/scsi/pmcraid.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-> Use a runtime PM device link to manage the standalone ICE power state
-> along with its storage controller. This removes the need for explicit
-> ICE suspend and resume calls for standalone instances, while legacy ICE
-> continues to use storage-managed clock control.
+diff --git a/drivers/scsi/pmcraid.c b/drivers/scsi/pmcraid.c
+index 34f10df..9a1325d 100644
+--- a/drivers/scsi/pmcraid.c
++++ b/drivers/scsi/pmcraid.c
+@@ -4813,7 +4813,6 @@ static int __maybe_unused pmcraid_resume(struct device *dev)
+ {
+ 	struct pci_dev *pdev = to_pci_dev(dev);
+ 	struct pmcraid_instance *pinstance = pci_get_drvdata(pdev);
+-	struct Scsi_Host *host = pinstance->host;
+ 	int rc = 0;
+ 
+ 	if (sizeof(dma_addr_t) == 4 ||
+@@ -4836,7 +4835,7 @@ static int __maybe_unused pmcraid_resume(struct device *dev)
+ 		dev_err(&pdev->dev,
+ 			"resume: couldn't register interrupt handlers\n");
+ 		rc = -ENODEV;
+-		goto release_host;
++		goto disable_device;
+ 	}
+ 
+ 	pmcraid_init_tasklets(pinstance);
+@@ -4863,9 +4862,6 @@ static int __maybe_unused pmcraid_resume(struct device *dev)
+ 	pmcraid_kill_tasklets(pinstance);
+ 	pmcraid_unregister_interrupt_handler(pinstance);
+ 
+-release_host:
+-	scsi_host_put(host);
+-
+ disable_device:
+ 
+ 	return rc;
 
-[Severity: Low]
-Does this accurately describe what runtime PM replaces for standalone
-instances?
-
-qcom_ice_runtime_resume() only enables clocks, so standalone instances
-still require explicit qcom_ice_resume() calls from storage consumers to
-run qcom_ice_hwkm_init() and qcom_ice_wait_bist_status().
-qcom_ice_suspend() also still runs for standalone instances to clear
-ice->hwkm_init_complete, skipping only clock disabling.  Only clock gating
-moved to runtime PM, not the full suspend/resume sequence.
-
-> diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-> index b1c5bd4fb797e..54ee16e74190f 100644
-> --- a/drivers/soc/qcom/ice.c
-> +++ b/drivers/soc/qcom/ice.c
-
-[ ... ]
-
-> @@ -334,29 +340,85 @@ int qcom_ice_resume(struct qcom_ice *ice)
->  		clk_disable_unprepare(ice->core_clk);
->  		return err;
->  	}
-
-[ ... ]
-
-> +static int qcom_ice_do_resume(struct qcom_ice *ice)
-> +{
-> +	int err;
-> +
-> +	err =3D qcom_ice_enable_clocks(ice);
-> +	if (err)
-> +		return err;
-> +
->  	qcom_ice_hwkm_init(ice);
-> =20
->  	err =3D qcom_ice_wait_bist_status(ice);
->  	if (err) {
->  		ice->hwkm_init_complete =3D false;
-> -		clk_disable_unprepare(ice->iface_clk);
-> -		clk_disable_unprepare(ice->core_clk);
-> +		qcom_ice_disable_clocks(ice);
->  	}
-> =20
->  	return err;
->  }
-
-[Severity: Medium]
-Can a BIST timeout here leave a standalone ICE instance with its clocks
-disabled while runtime PM still considers it RPM_ACTIVE?
-
-For standalone instances (!ice->legacy), runtime PM owns the clocks and
-qcom_ice_suspend() guards qcom_ice_disable_clocks() with if (ice->legacy),
-but qcom_ice_do_resume() disables clocks unconditionally on error.  In
-ufs-qcom, ufshcd_err_handling_prepare() holds pm_runtime_get_sync(hba->dev),
-ignores the return value of ufshcd_vops_resume() -> ufs_qcom_resume() ->
-qcom_ice_resume(), and proceeds to host reset and qcom_ice_enable().
-
-Because qcom-ice remains RPM_ACTIVE, later pm_runtime_get_sync() calls will
-not run qcom_ice_runtime_resume(), so qcom_ice_enable() performs unclocked
-ICE MMIO register accesses, risking a bus hang or SError.  Should
-qcom_ice_disable_clocks() here be guarded with if (ice->legacy) to match
-qcom_ice_suspend()?
-
-[ ... ]
-
-> @@ -693,7 +764,9 @@ static struct qcom_ice *of_qcom_ice_get(struct device=
- *dev)
->  			return ice;
->  	}
-> =20
-> -	link =3D device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER);
-> +	link =3D device_link_add(dev, &pdev->dev, DL_FLAG_PM_RUNTIME |
-> +			       DL_FLAG_RPM_ACTIVE |
-> +			       DL_FLAG_AUTOREMOVE_CONSUMER);
->  	if (!link) {
->  		dev_err(&pdev->dev,
->  			"Failed to create device link to consumer %s\n",
-
-[Severity: Medium]
-Can switching to DL_FLAG_AUTOREMOVE_CONSUMER trigger a WARN_ON and leave a
-stale device link if qcom-ice unbinds concurrently with a consumer probe?
-
-__device_release_driver() transitions pdev->dev.links.status to
-DL_DEV_UNBINDING in device_links_busy() before qcom_ice_remove() acquires
-ice_mutex and clears ice_handles:
-
-CPU0 (qcom-ice unbind)          CPU1 (consumer probe)
-__device_release_driver()
-  device_links_busy() -> false
-  links.status =3D DL_DEV_UNBINDING
-                                of_qcom_ice_get()
-                                  xa_load(&ice_handles, ...) -> ice
-                                  device_link_add(...,
-                                    DL_FLAG_AUTOREMOVE_CONSUMER | ...)
-                                    link->status =3D DL_STATE_SUPPLIER_UNBI=
-ND
-  qcom_ice_remove()
-    xa_store(..., NULL)
-  device_unbind_cleanup()
-    devres_release_all()
-      kfree(ice)
-  device_links_driver_cleanup()
-    WARN_ON(DL_FLAG_AUTOREMOVE_CONSUMER)  <-- stale link left behind
-                                qcom_ice_enable(ice)  <-- use-after-free
-
-In this window, device_link_add() also activates runtime PM on the
-unbinding supplier via DL_FLAG_RPM_ACTIVE and succeeds with
-DL_STATE_SUPPLIER_UNBIND.  device_links_driver_cleanup() then hits
-WARN_ON(device_link_test(link, DL_FLAG_AUTOREMOVE_CONSUMER)) and skips
-dropping the link, while the consumer continues probing with a freed
-struct qcom_ice pointer and hits WARN_ON(link->status !=3D
-DL_STATE_CONSUMER_PROBE) if probe completes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-qcom_ice_p=
-m_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com?part=3D7
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
