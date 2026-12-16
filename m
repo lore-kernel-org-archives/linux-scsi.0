@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436956;
-	b=l7lMQ20ABPwbY35PsNO7csPRom8bobqRU/jPMSv0NtQKrUt2Unz5LoCpz01cjMuC8tb9
-	 JZ3WYwlq73S/bbOcblBJSeFEVkvXiHEk7f8G9TRqGUYs9RKljdL0ViRHjkrAyRP4WH3WH
-	 Pf8W6hZSUt3BxoJ7c5TB6OGMWqfJzyOqzvvnqvfYMuwSAS7bWqgllHm7VNqjp+E+gbsiA
-	 9NBx1dImyufoTSvR3ARYipQYdR2UH/qTl2SPNWPtpLfY+yOCINuYjcwvbuid14z7M1zZX
-	 +YzBcZ36ExXnPQRoGJpx3AhGO91dI8t2Sg51Uh3A/2pzDR4nkixa9T7+v7A8KMsYUrw==
+	t=1797437089;
+	b=DUZSY9o2/nDoPmtNm7BFY2Nv27FizP79Zt0H5jJ5Ru4p7ys3mkTR4qRt/MF92ie2En91
+	 WsiNXM4B50W1ji8uUan9e2qVptqqoj2f9xSKgPsWr0pRs+E2jV1ZlV78B8l+pKKsSptKP
+	 j/2jCg3xlw+oDACkntBq1TRgOdLRVmxdHsA3N+6IoG6dz3Uay5DyoYTuVkxagel1B4q5B
+	 fA57iFZEtnz0U0DC4KrtylT2tgf4w6lseEjmM0sn/fAbk4p/T6sBg/tzNUtg/lHetNjTg
+	 wWOvgZcQuQKkMmUAZvOQiFNKcWjGvbod+aLS37NxXc8Rd5kFC7IAZl1Io/YK62YefRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437089;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tu0FfgK1IMGsc0cIDvhHlCFsjTWadCTUFGOZVPXO4D4=;
-	b=YB1JwpxHH3wcWZIiBlnNhujG/aHlDcunFaDiEjzMYdVprsB4sqdR0GffTuhka0aMLNn2
-	 S6+zT9R3dfgEjMsNqq02JIM0HAZidECz1P9XwZWlBfFYmDE1alZGflMo8HmmdtcChMxr9
-	 6bWkvPgSl1X1PUalzCW0uJJa2/87JHK2SmWOICxU7eZA2ORCpxdjUTBPKhi3e/2+VfTTf
-	 9QEcDW2/xK4Zuqj7e7l3+9C3kBMX6/pZS1AgDrs+WpbjIT5ZECcLlaaC/nsJUWiwx9keE
-	 ibGYdo637KHsGQ2k6A8qjAJtVn9Gak3SSeDPCjHxHuA3HZ3V9ue/7/FbukIbh1muOdA==
+	bh=JgPBj+TIj8w9jZR6qixFzvSr9NW14NZOiPydtxeDvec=;
+	b=VM/e0/0lMVgYfuam9dCvFYMKVjOEoUTTrnJKLzgSXnyPzNn6YEr6IhN1SwIp5ZLteVmk
+	 hi9f0GNdXehWLDsdztgZqoBNv2B7pzAHOpVDun64xqR9OTvd01a39mjXZhuaEZzy69Xis
+	 bGobPK/aiWIRLZuqrs7HfoPPbJQJ7aSGS1BM4huPYCya5x3BZKqlCelFLerrjEHtMFAO3
+	 ZfAzrlpNGFF3vYa/kSlr0JOFjyI7+7EVK44f/S14djT3PLHY3dJqErp0w8rWlteiazhV7
+	 HsVcw2swRzG1sBn0Vxo03NClRu2VwGm44mSeEfsl2iPwzAdgJaZFe4+wECBD7c8ntnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdnnU3i8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4zQ6dhL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0791D606A320;
-	Wed, 16 Dec 2026 16:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A87E606A31D;
+	Wed, 16 Dec 2026 16:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdnnU3i8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DC4B1F01562;
-	Wed, 16 Dec 2026 16:02:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4zQ6dhL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2581F01566;
+	Wed, 16 Dec 2026 16:04:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436955;
-	bh=tu0FfgK1IMGsc0cIDvhHlCFsjTWadCTUFGOZVPXO4D4=;
+	s=k20260515; t=1797437088;
+	bh=JgPBj+TIj8w9jZR6qixFzvSr9NW14NZOiPydtxeDvec=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bdnnU3i8o4Eg9FezEEzYsjzLvzXUXb2JGWzPgNVbqluY3pLqUmBUEylyT9HkeOclI
-	 873Zm61WEGacr2zLSXHM7tyyP/AjysJvJPvDfourR0prLmKJjMK4SxIYc8EQAQu19r
-	 +Eb1p4qpySUzeiwBxud+a6aurkvWI/dRt1XE+fudsH72ptqCslFRzlX4qFMMqWtQ4G
-	 /SeYDROrUU4Dq83MM2ziv7nQSGgKH2cSjzyPMRPn74uSNT8KLwagcYvxDT5E5FDKfa
-	 UJVnJwsbYFhUI2OQiEF3Sj42mICEenFjf5Tg1NcsAm1U87COyNXuvJ96LhyDALgkQ4
-	 z4G1trs0RgfHw==
-Message-ID: <sashiko-outbox-273399@kernel.org>
+	b=C4zQ6dhLYDFwnELn7ef8lgoyeA5cFFQaS9ldszVGCbnSrWfGQpihQninGTes8G/uE
+	 KWDCA9nTUYuMAds556Kq9OClRHMUrcSAQkfQhyZiDBHVDmiCybX9Iw7v02R6tNXkG/
+	 cYpl3oRRTdUI9bc4Z5GIODqu0UO6M9ubdJuKn0sO/rWojXrVT7P3K1jU703NrOPcTl
+	 LPmcezcgkQ2rBV9UsLVSMXDv5VhqJhQ/VZc1qm9+nQTeVwBp8suprp1l+fLt6xZk4r
+	 IaG5/AFfCbwmW/wSWr3BGpy3ICs9PD/2EwWjga1WNTev1jvJaN1XfhOQOFBuXdy6/s
+	 hZ9fheFjlLh5g==
+Message-ID: <sashiko-outbox-273405@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] scsi: target: core: Don't abort XCOPY pass-through
- commands on LUN reset
+Subject: Re: [PATCH 2/3] scsi: target: sbc: Reject WRITE SAME without a
+ data-out buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sujal Tuladhar" <sujaltuladhar1231@gmail.com>
 Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20261216155009.93582-1-sujaltuladhar1231@gmail.com>
+In-Reply-To: <20261216155009.93582-2-sujaltuladhar1231@gmail.com>
 References: <20261216155009.93582-1-sujaltuladhar1231@gmail.com>
+ <20261216155009.93582-2-sujaltuladhar1231@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,87 +61,54 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:02:35 +0000
+Date: Wed, 16 Dec 2026 16:04:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] scsi: target: skipping xcopy_pt_tpg breaks remote LUN reset
-  quiescence
-- [Medium] scsi: target: omitting xcopy_pt_tpg from tmr_notify() hangs
-  LUN reset on TCMU
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: target: sbc_setup_write_same() checks data_direction
+  before NDOB flag
 --
 
-commit 34c981f0711476f2dc05fad9ea31e0666a7cf73a
+commit ea6567585cb00be72aaa456ccacfd15c8b68a33b
 Author: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
 
-scsi: target: core: Don't abort XCOPY pass-through commands on LUN reset
+scsi: target: sbc: Reject WRITE SAME without a data-out buffer
 
-This commit skips XCOPY pass-through commands in core_tmr_drain_state_list()
-so LUN reset and preempt-and-abort do not take a reference on
-stack-allocated xcopy_pt_cmd structures.
+This commit rejects WRITE SAME commands in sbc_setup_write_same() unless
+cmd->data_direction is DMA_TO_DEVICE, preventing initiators from bypassing
+the read-only LUN check in transport_lookup_cmd_lun().
 
-> diff --git a/drivers/target/target_core_tmr.c b/drivers/target/target_cor=
-e_tmr.c
-> index a23ff6f249748..374628fb9724e 100644
-> --- a/drivers/target/target_core_tmr.c
-> +++ b/drivers/target/target_core_tmr.c
-> @@ -321,6 +321,15 @@ static void core_tmr_drain_state_list(
->  			if (WARN_ON_ONCE(!sess))
->  				continue;
+> diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_cor=
+e_sbc.c
+> index d50be66d32b95..ec7da901f6422 100644
+> --- a/drivers/target/target_core_sbc.c
+> +++ b/drivers/target/target_core_sbc.c
+> @@ -287,6 +287,14 @@ sbc_setup_write_same(struct se_cmd *cmd, unsigned ch=
+ar flags,
+>  	unsigned int sectors =3D sbc_get_write_same_sectors(cmd);
+>  	sense_reason_t ret;
 > =20
-> +			/*
-> +			 * The READ and WRITE commands issued by EXTENDED COPY
-> +			 * live on the stack of the XCOPY worker, which returns
-> +			 * as soon as they complete. Do not take a reference
-> +			 * on them here.
-> +			 */
-> +			if (sess->se_tpg =3D=3D &xcopy_pt_tpg)
-> +				continue;
-> +
->  			spin_lock(&sess->sess_cmd_lock);
->  			rc =3D __target_check_io_state(cmd, tmr_sess, tas);
->  			spin_unlock(&sess->sess_cmd_lock);
-
-[Severity: High]
-Does skipping xcopy_pt_tpg here break LUN reset quiescence on the remote
-device of an XCOPY?
-
-When an XCOPY submitted to LUN A targets LUN B, ec_cmd sits only on LUN A's
-state_list while its pass-through commands sit on LUN B's.  A LUN reset on
-LUN B now skips them, clears SPC-2 reservations in core_tmr_lun_reset(), and
-reports TMR_FUNCTION_COMPLETE while XCOPY writes are still running on LUN B.
-
-Subsequent chunks in target_xcopy_do_work() also keep writing to LUN B
-because xcopy_pt_nacl has no se_dev_entry, so target_scsi3_ua_check()
-ignores the reset unit attention, risking post-fencing data corruption.
-
-Preempt-and-abort has the same gap for pass-through reads allowed under
-Write Exclusive reservations, even though target_scsi3_pr_reservation_check=
-()
-stamps the holder's reservation key onto them.
-
-Heap-allocating struct xcopy_pt_cmd (freed in xcopy_pt_release_cmd() on the
-last reference) and adding xcopy_pt_tfo.aborted_task would avoid the stack
-use-after-free and deadlock without breaking reset draining.
+> +	/*
+> +	 * WRITE SAME always transfers one logical block (NDOB is not
+> +	 * supported). Without a data-out buffer the write protection check
+> +	 * in transport_lookup_cmd_lun() would not apply to it.
+> +	 */
+> +	if (cmd->data_direction !=3D DMA_TO_DEVICE)
+> +		return TCM_INVALID_FIELD_IN_COMMAND_IU;
 
 [Severity: Medium]
-Can omitting xcopy_pt_tpg from drain_task_list hang LUN reset on TCMU
-backstores?
+Should this data_direction check come after the NDOB check in
+sbc_setup_write_same()?
 
-On a TCMU device receiving an XCOPY, ec_cmd->priv is NULL while the backend
-I/O is the pass-through xpt_cmd that target_xcopy_issue_pt_cmd() waits on.
-Because xpt_cmd is skipped, tcmu_tmr_notify() skips ec_cmd and never
-dequeues xpt_cmd from qfull_queue or notifies userspace about it.
+A compliant WRITE SAME with NDOB=3D1 carries no data-out buffer and arrives
+with DMA_NONE.  Checking data_direction first returns
+TCM_INVALID_FIELD_IN_COMMAND_IU instead of TCM_INVALID_CDB_FIELD and makes
+the existing flags & 0x01 check and warning unreachable for compliant calls.
 
-core_tmr_drain_state_list() then blocks in target_put_cmd_and_wait(ec_cmd)
-while core_tmr_lun_reset() holds dev->lun_reset_mutex.  If xpt_cmd is
-stalled with cmd_time_out set to 0, the reset hangs indefinitely and blocks
-all subsequent LUN resets and preempt-and-aborts on that device.
-
-Even when xpt_cmd does finish, target_xcopy_do_work() never checks
-CMD_T_ABORTED on ec_cmd between chunks, keeping dev->lun_reset_mutex held
-for the entire remaining copy.
+Moving this check below the flags & 0x01 check preserves
+TCM_INVALID_CDB_FIELD for NDOB=3D1 while still rejecting non-DMA_TO_DEVICE
+commands before UNMAP or execute_write_same is set up.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216155009.9358=
-2-1-sujaltuladhar1231@gmail.com?part=3D1
+2-1-sujaltuladhar1231@gmail.com?part=3D2
