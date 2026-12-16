@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386350;
-	b=TlLMY9J6jxslXZ2pU6Eol3mRL3mdRzTrNPovwLs328herhRmLsCgP8pj1Z3EF/xZAwZr
-	 +psF/nHIxaJOc7/qc8DYxlmjB4mpBhVhJ7dPAUTPlzo9h4lNP8oX+4JCvLorfFwvruMc5
-	 k1bFxqwNKF0NO5rDxHyJ05avRlAdyhYblLPCcnmWHYJpbWCkXnC5BQS5pgwZQjGQGGL/X
-	 FrNhBZhWFR8Q3EgMexiX+8JhNHtK+5MLdFNyROsZ+XESndj3bU0N2sgwJzqMY8Z9VTV3N
-	 ixRVGlSi5OIthci6JCc/et142oAAVEgeOpLKWBMEJka248lAAGakphdjZEKL1Onqcqw==
+	t=1797388634;
+	b=Q3W3VHfR7tv219OTTQayhPlj2DDtXUI6RKxDjQNS5zXs1Q82qVyDdxqiX1urJlGAgqDs
+	 3aFlUFqrkDy4AcIDuw2ci+uyroef7rdane1quhm8Fpp6QX2r11/UJzO1t8SkKYR8lpLKr
+	 uZAPOJyjx563c21BHAm1JQ0CVAdl2PxQQ0qcOMs4uYmUsYgKLK9JUbt/j4lSrioMf45gi
+	 icIYSPx8rkjJaocIccxiLaiqGHDSTJYX2JqON+6yIhaPR6Pq8kE489KsYAa544GDj66oL
+	 t4qC7Vp7K3dHh+hIlScshDmAIbxjREcbpDjfQJHC6ipxFXiwF6ObmVDdUPYQ5ueMtqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386350;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=TmbXfo2MY8NDSp0kYsOhH25/POaoPhkEMbV+AUg63oI=;
-	b=JkgVYMf1q5Y4fl6vwBwFFzYI6q73yWEcCt27JLtZASYj5moNbkEL2NQGcK/wk0ZZwZVp
-	 Seq2mz9fH1Qw5sY10ILwDBTHaGKdmkubO7Se6231V3q+Gi62QuBHa0Co6G4eKievbWVDT
-	 nQaYaqDfwu847zLSd4IEKKA8svdTrAxjTZQ1mWmnLYKkv5zFt39v3Ci0HzI15Dl7A4pb4
-	 IdpctUhfcxlJZhyqJbuDkpE+b3nX6jKjxii5YfOhgrCqNTcsdEGzPK/yQ/YghiXtQQ1Og
-	 mLcg7et1BfOnYoqwGRg3c2wz3NueX/nVMZsHAPkGMhRhKV6dzvJ3uco2PFFvx9Yr1dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388634;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=Yt+ADLTSUu0F6TYRErJ0Edrm2Rm+Lv9r3KXe2lgB+kk=;
+	b=qr5/AaxtAlycADACRBGSwPltfneu0aOK5/wo6rDoW4Sq/GX5rwDgv31FVQnovdIvg4f1
+	 gqi7QbAFwmiKYQFdK9h49rzPxzDsiGZg1rfJ1OjMptE35TeOqyPwgZXgvTAiW/PVmkoL0
+	 NMGzLIOIzDwOYl8g1YvRai34x+yKn+zKltXv0tsG0qj3kxfDx7qygkg4zFNw6hy/q6TK1
+	 ee6a5nQ9dzCV8boP5B9Pvoi88+9D28N3T3t/fZYuy2BaErE65OjCB+4B0W418axjsQOhC
+	 gCDXjKy8QFa+r4Sk9dmVuI02+FC9t/sZDPKjbBbFsIg0EvSJ/26b57vRIoRTOgn5LSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HkJQWPY9;
-	arc=none smtp.remote-ip=91.218.175.80
-Received: from mta0.migadu.com (out-80.mta0.migadu.com [91.218.175.80])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=26mjw+Kc;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82674606A31F
-	for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 01:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82674606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF83E606A68B;
+	Wed, 16 Dec 2026 02:37:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF83E606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HkJQWPY9
-X-Envelope-To: linux-scsi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=r3TYCYPPhYipDXeTe+cgHEs152PxSkxG6QWcYUeXEVI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797386347; v=1; x=1797991147;
- b=HkJQWPY9enZRx19/yJsnMnO/B5TLtwxKrj9km6n9+HND3DdHyh4/r8goUJOg1c9ty+qGwZhV
- 6XMo2ZR36CCw+dveemcslQDQ1VOmyfDRlNBKKF1c71vi+VYiaYyOAljZWW0YoGSsn0BCOBVgOxE
- QFKTdNkgeNLI+3KHZK3tQQVE=
-X-Envelope-To: linux-scsi@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0f2264cd2c8e79cc;
-	Wed, 16 Dec 2026 01:59:06 +0000
-X-Mizu-Trace-ID: 0f2264cd2c8e79cc
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 15 Dec 2026 20:58:48 -0500
-Subject: [PATCH v3 2/2] scsi: core: skip rcu_barrier() for hosts that never
- ran error handling
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=26mjw+Kc
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpyjm4Lcxz8XrrX;
+	Wed, 16 Dec 2026 10:37:00 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797388620;
+	bh=xq06v74txxQb2XkcIJNQ3JJYlFObCVV7KduLsQCsrm0=;
+	h=Date:From:To:Cc:Subject;
+	b=26mjw+KcMv9Zlc0ocFqdPGDHGqyuBeLaj+3QI/nL7LyKAIuVj4BnNsXLzaPNoz3GH
+	 7SW5xYQ4aXOekfYO8SOzVZt9f5ExstaVFGY39QqajB18aFZLkXyYxy4FG454KjEYMR
+	 /jeXufWnPtGwFBUDcVAXEJhC/W7xt9ux7PdH2+KXaqEV8CVDAZwButLOREKNtgydMf
+	 5trxAQzvgTlW3BCiAkzjVxzDjJCRCqpwuNEgnBy6WsWTnKfv/sHPnFc7N+hJznL+Wk
+	 iHrKHPKrN+gPvF6Nt7GJRDZ0TNXgo8jeuxaJ/4g+r37gqk2BYG5fajbzs9Y2uFbv0F
+	 ZzPzYVFxQcA2Q==
+Received: from xaxapp05.zte.com.cn ([10.99.98.109])
+	by mse-fl1.zte.com.cn with SMTP id 6BG2atoX018002;
+	Wed, 16 Dec 2026 10:36:55 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Wed, 16 Dec 2026 10:36:56 +0800 (CST)
+X-Zmail-TransId: 2afa6b21f94829b-8c953
+X-Mailer: Zmail v1.0
+Message-ID: <20261216103656639DbgxGoBV9aa0O5wlMQtOB@zte.com.cn>
+Date: Wed, 16 Dec 2026 10:36:56 +0800 (CST)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,90 +69,56 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat-scsi-host-release-barrier-v3-2-f25d7211b71e@linux.dev>
-References: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
-In-Reply-To: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <mkp@kernel.org>, <linux-scsi@vger.kernel.org>,
+        <target-devel@vger.kernel.org>
+Cc: <James.Bottomley@HansenPartnership.com>, <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBzY3NpOiB0YXJnZXQ6IGNvbmZpZ2ZzOiBVc2UgRVJSX0NBU1QoKSBpbiB0YXJnZXRfZmFicmljX21ha2VfbnAoKQ==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BG2atoX018002
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Wed, 16 Dec 2026 10:37:00 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B21F94C.000/4jpyjm4Lcxz8XrrX
 
-scsi_eh_scmd_add() bumps host_failed from an RCU callback, and
-scsi_host_dev_release() calls rcu_barrier() so that no such callback
-still runs when the host is freed.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-The barrier runs for every host, although only hosts that had a
-command go through error handling have queued a callback. It costs
-an RCU grace period in the context that drops the last reference,
-such as an iSCSI logout, a virtio-scsi or USB storage unplug, or
-scsi_debug add_host writes.
+target_fabric_make_np() propagates the error from the fabric callback with
+ERR_PTR(PTR_ERR(se_tpg_np)).  Use ERR_CAST() instead, as the other error
+paths in this file already do.
 
-Record in scsi_eh_scmd_add() that a callback was queued and call
-rcu_barrier() only for such hosts.
+Commit 219eb1b6e204 ("scsi: target: configfs: Preserve the error from
+fabric_make_np()") introduced the open-coded cast, which triggers this
+coccinelle warning:
 
-Removing scsi_debug hosts by writing a negative count to add_host (40
-single-host and 5 sixteen-host removals per round) on a 32 vCPU VM,
-three rounds alternating both kernels, wall time per write (median of
-the round means, min-max in parentheses):
+  drivers/target/target_core_fabric_configfs.c:483:9-16:
+  WARNING: ERR_CAST can be used with se_tpg_np
 
-  hosts per write  before (ms)          after (ms)           change
-                1   48.4 (46.6-51.7)    33.2 (33.1-33.9)      -31%
-               16  581.7 (467.8-595.1)  389.6 (386.7-423.2)   -33%
+No functional change.
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261215171353.i7gDvy4l-lkp@intel.com/
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- drivers/scsi/hosts.c      | 5 +++--
- drivers/scsi/scsi_error.c | 1 +
- include/scsi/scsi_host.h  | 3 +++
- 3 files changed, 7 insertions(+), 2 deletions(-)
+ drivers/target/target_core_fabric_configfs.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
-index e8361ba655644..04442e7bb6c27 100644
---- a/drivers/scsi/hosts.c
-+++ b/drivers/scsi/hosts.c
-@@ -355,8 +355,9 @@ static void scsi_host_dev_release(struct device *dev)
- 	enum scsi_host_state state = scsi_get_host_state(shost);
- 	struct device *parent = dev->parent;
+diff --git a/drivers/target/target_core_fabric_configfs.c b/drivers/target/target_core_fabric_configfs.c
+index 5bd2a042aac91..316e6d6a454d5 100644
+--- a/drivers/target/target_core_fabric_configfs.c
++++ b/drivers/target/target_core_fabric_configfs.c
+@@ -480,7 +480,7 @@ static struct config_group *target_fabric_make_np(
  
--	/* Wait for functions invoked through call_rcu(&scmd->rcu, ...) */
--	rcu_barrier();
-+	/* Wait for functions invoked through call_rcu_hurry(&scmd->rcu, ...) */
-+	if (context_unsafe(shost->eh_rcu_queued))
-+		rcu_barrier();
+ 	se_tpg_np = tf->tf_ops->fabric_make_np(se_tpg, group, name);
+ 	if (IS_ERR(se_tpg_np))
+-		return ERR_PTR(PTR_ERR(se_tpg_np));
++		return ERR_CAST(se_tpg_np);
+ 	if (!se_tpg_np)
+ 		return ERR_PTR(-EINVAL);
  
- 	cancel_work_sync(&shost->eh_work);
- 	if (shost->tmf_work_q)
-diff --git a/drivers/scsi/scsi_error.c b/drivers/scsi/scsi_error.c
-index 5fc78210f0fa8..02c11d4e16aaf 100644
---- a/drivers/scsi/scsi_error.c
-+++ b/drivers/scsi/scsi_error.c
-@@ -342,6 +342,7 @@ void scsi_eh_scmd_add(struct scsi_cmnd *scmd)
- 
- 	scsi_eh_reset(scmd);
- 	list_add_tail(&scmd->eh_entry, &shost->eh_cmd_q);
-+	shost->eh_rcu_queued = true;
- 	spin_unlock_irqrestore(&shost->host_lock, flags);
- 	/*
- 	 * Ensure that all tasks observe the host state change before the
-diff --git a/include/scsi/scsi_host.h b/include/scsi/scsi_host.h
-index daaf1247673ff..71056336aa5c3 100644
---- a/include/scsi/scsi_host.h
-+++ b/include/scsi/scsi_host.h
-@@ -667,6 +667,9 @@ struct Scsi_Host {
- 	/* Don't resume host in EH */
- 	bool eh_noresume;
- 
-+	/* scsi_eh_scmd_add() queued an RCU callback */
-+	bool eh_rcu_queued __guarded_by(host_lock);
-+
- 	unsigned active_mode:2;
- 
- 	/*
-
 -- 
-2.43.0
-
+2.27.0
