@@ -1,66 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388634;
-	b=Q3W3VHfR7tv219OTTQayhPlj2DDtXUI6RKxDjQNS5zXs1Q82qVyDdxqiX1urJlGAgqDs
-	 3aFlUFqrkDy4AcIDuw2ci+uyroef7rdane1quhm8Fpp6QX2r11/UJzO1t8SkKYR8lpLKr
-	 uZAPOJyjx563c21BHAm1JQ0CVAdl2PxQQ0qcOMs4uYmUsYgKLK9JUbt/j4lSrioMf45gi
-	 icIYSPx8rkjJaocIccxiLaiqGHDSTJYX2JqON+6yIhaPR6Pq8kE489KsYAa544GDj66oL
-	 t4qC7Vp7K3dHh+hIlScshDmAIbxjREcbpDjfQJHC6ipxFXiwF6ObmVDdUPYQ5ueMtqQ==
+	t=1797393528;
+	b=3X+IZrutZaTnQHqefchSjSnYGMAqcrZKPMSI1V28slC0RzVrVuWEHl6BrusBGPOa8nb2
+	 L1oEn1fw5/Kq5kyfFikFrSyL5OHlWbTMINKEtr3AC3P8DYImaFCCKN1SjXoR5SbHc/3aQ
+	 pJq+AbYsxtbZLlCwknJLTph2TSI1Z5BwoR6x8Q9EqCyOkGYlg+rCmJbJobi/Tm/z6bu9z
+	 FSOufsLvQl3+YgQTPIRZV5E1+LxNa1tDAJpWgFZZY228W9XKe5GRKEUl9zFcKBptzz0Ga
+	 kRbEBJVCOMUmmzxctwTI0klivcyoUNxFte55vX0SKZoCQzGaB64DDXmEJv2DXaks+rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388634;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=Yt+ADLTSUu0F6TYRErJ0Edrm2Rm+Lv9r3KXe2lgB+kk=;
-	b=qr5/AaxtAlycADACRBGSwPltfneu0aOK5/wo6rDoW4Sq/GX5rwDgv31FVQnovdIvg4f1
-	 gqi7QbAFwmiKYQFdK9h49rzPxzDsiGZg1rfJ1OjMptE35TeOqyPwgZXgvTAiW/PVmkoL0
-	 NMGzLIOIzDwOYl8g1YvRai34x+yKn+zKltXv0tsG0qj3kxfDx7qygkg4zFNw6hy/q6TK1
-	 ee6a5nQ9dzCV8boP5B9Pvoi88+9D28N3T3t/fZYuy2BaErE65OjCB+4B0W418axjsQOhC
-	 gCDXjKy8QFa+r4Sk9dmVuI02+FC9t/sZDPKjbBbFsIg0EvSJ/26b57vRIoRTOgn5LSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393528;
+	h=DMARC-Filter:DKIM-Signature:To:From:Mime-Version:Message-Id:
+	 X-Original-From:X-Lms-Return-Path:Cc:X-Mailer:Content-Type:Subject:
+	 Date:Content-Transfer-Encoding;
+	bh=igSXBuGHzQM3HZp0cUsDC9/YSDKgm3VR8MBs23wUJE4=;
+	b=1Ej9BZCxF+v594Ny9wKsK8uBmyZlky6NXloZB8BJ98dVo1qQ5G9f6x46WGSgtISVTkwi
+	 3Jy1m+hlmkDRhlz8b2amt99l37N9nZ/eDmhLCP+LcF5wfS06YSKOupGZY6S8l/f5C0G0F
+	 LrcL8XPG6HN1FqWzvk75GS6QaTg50qa60cH3Zdwtroha0rQzz2I4iiHfDOKmobFFvpvuD
+	 YiAwiydW61TsThGcqhPJlQ2sOSb5hW40mHkq566WIVDchhKDMI1WdfrWf4LfQqSYPaz6l
+	 DjckExqwwK7EppGuY9XvVQ3Lb3LbbnPEJ5O7s3yUksHHs0m3LK9mDcExOqsC/KhkppQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=26mjw+Kc;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="Oo/vqPeB";
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF83E606A68B;
-	Wed, 16 Dec 2026 02:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF83E606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2900D606A322
+	for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 03:58:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2900D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=26mjw+Kc
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpyjm4Lcxz8XrrX;
-	Wed, 16 Dec 2026 10:37:00 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797388620;
-	bh=xq06v74txxQb2XkcIJNQ3JJYlFObCVV7KduLsQCsrm0=;
-	h=Date:From:To:Cc:Subject;
-	b=26mjw+KcMv9Zlc0ocFqdPGDHGqyuBeLaj+3QI/nL7LyKAIuVj4BnNsXLzaPNoz3GH
-	 7SW5xYQ4aXOekfYO8SOzVZt9f5ExstaVFGY39QqajB18aFZLkXyYxy4FG454KjEYMR
-	 /jeXufWnPtGwFBUDcVAXEJhC/W7xt9ux7PdH2+KXaqEV8CVDAZwButLOREKNtgydMf
-	 5trxAQzvgTlW3BCiAkzjVxzDjJCRCqpwuNEgnBy6WsWTnKfv/sHPnFc7N+hJznL+Wk
-	 iHrKHPKrN+gPvF6Nt7GJRDZ0TNXgo8jeuxaJ/4g+r37gqk2BYG5fajbzs9Y2uFbv0F
-	 ZzPzYVFxQcA2Q==
-Received: from xaxapp05.zte.com.cn ([10.99.98.109])
-	by mse-fl1.zte.com.cn with SMTP id 6BG2atoX018002;
-	Wed, 16 Dec 2026 10:36:55 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Wed, 16 Dec 2026 10:36:56 +0800 (CST)
-X-Zmail-TransId: 2afa6b21f94829b-8c953
-X-Mailer: Zmail v1.0
-Message-ID: <20261216103656639DbgxGoBV9aa0O5wlMQtOB@zte.com.cn>
-Date: Wed, 16 Dec 2026 10:36:56 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Oo/vqPeB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797393521; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=igSXBuGHzQM3HZp0cUsDC9/YSDKgm3VR8MBs23wUJE4=;
+ b=Oo/vqPeBAqipsvgCW/S4PNqMnEOqDOcMOyZG7hFx2/F8m6L0r1JyjfIj2mG8yNrLPlgIdh
+ qXtXqCIY2Nv44+cDtwzgGPGEOnNguwQr50VGBCJx+PSEIuMj5rbpnQEoTgjIN4LVm4/7Ut
+ erTxRXmF91LFmCNIshXh3/aHc4KKIn6pwFo16O9wtfgFr33W/trDFv6bEYcwX4iOQXt0hv
+ BvyWJt+qvVXTYWPbeBgBD/wk9A7Tu/qB94Zp7xUCxzEWjMurCSMHmJQ5CwthMJuvMATPUe
+ stoIBUB4SiAyPvmVHTxJkW0luWrP7Hi7PTEOP3fhktxnzPwF2ya4eQg0odkojg==
+To: <mkp@kernel.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -70,55 +54,65 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <mkp@kernel.org>, <linux-scsi@vger.kernel.org>,
-        <target-devel@vger.kernel.org>
-Cc: <James.Bottomley@HansenPartnership.com>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIXSBzY3NpOiB0YXJnZXQ6IGNvbmZpZ2ZzOiBVc2UgRVJSX0NBU1QoKSBpbiB0YXJnZXRfZmFicmljX21ha2VfbnAoKQ==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BG2atoX018002
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Wed, 16 Dec 2026 10:37:00 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B21F94C.000/4jpyjm4Lcxz8XrrX
+Message-Id: <20261216035824.85032-1-zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b220c70+74fb6d+vger.kernel.org+zhaogongyi@bytedance.com>
+Cc: <James.Bottomley@HansenPartnership.com>, <Kai.Makisara@kolumbus.fi>, 
+	<linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>, "Zhao Gongyi" <zhaogongyi@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH v2] scsi: scsi_debug: Reject FORMAT MEDIUM on non-tape devices
+Date: Wed, 16 Dec 2026 11:58:24 +0800
+Content-Transfer-Encoding: 7bit
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+FORMAT MEDIUM is defined only for tape devices. Its opcode table entry
+has no attached definitions, so scsi_debug_queuecommand() dispatches
+it without checking the device type. On a disk, resp_format_medium()
+can then call partition_tape() with a NULL tape_blocks[0] pointer.
 
-target_fabric_make_np() propagates the error from the fabric callback with
-ERR_PTR(PTR_ERR(se_tpg_np)).  Use ERR_CAST() instead, as the other error
-paths in this file already do.
+Restore the device type check in resp_format_medium(). Use the device
+type of the command's target and return INVALID COMMAND OPERATION
+CODE for non-tape devices.
 
-Commit 219eb1b6e204 ("scsi: target: configfs: Preserve the error from
-fabric_make_np()") introduced the open-coded cast, which triggers this
-coccinelle warning:
-
-  drivers/target/target_core_fabric_configfs.c:483:9-16:
-  WARNING: ERR_CAST can be used with se_tpg_np
-
-No functional change.
-
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261215171353.i7gDvy4l-lkp@intel.com/
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Fixes: 5b0cb8c984bf ("scsi: scsi_debug: Move some tape-specific commands to separate definitions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 ---
- drivers/target/target_core_fabric_configfs.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- Limit the device type check to FORMAT MEDIUM so tape LOG SENSE
+  continues to reach its handler (Martin).
+- Point the Fixes tag to the commit that removed the FORMAT MEDIUM
+  device type check.
 
-diff --git a/drivers/target/target_core_fabric_configfs.c b/drivers/target/target_core_fabric_configfs.c
-index 5bd2a042aac91..316e6d6a454d5 100644
---- a/drivers/target/target_core_fabric_configfs.c
-+++ b/drivers/target/target_core_fabric_configfs.c
-@@ -480,7 +480,7 @@ static struct config_group *target_fabric_make_np(
+Tested in arm64 QEMU on 7.4-rc6 (07aa4b02beee) with the same config
+and QEMU command line for both builds. Disk FORMAT MEDIUM caused a
+KASAN NULL pointer dereference on the baseline. With v2 it returned
+CHECK CONDITION (sense 05/20/00), and a subsequent INQUIRY succeeded.
+On tape, FORMAT MEDIUM returned GOOD and LOG SENSE page 0 reported
+pages 00, 0d, and 2f with both builds.
+
+v1: https://lore.kernel.org/r/20261210112830.87485-1-zhaogongyi@bytedance.com
+
+ drivers/scsi/scsi_debug.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+index c5c4312e23aac..fa2dbbd48dfbe 100644
+--- a/drivers/scsi/scsi_debug.c
++++ b/drivers/scsi/scsi_debug.c
+@@ -3719,6 +3719,10 @@ static int resp_format_medium(struct scsi_cmnd *scp,
+ 	int res = 0;
+ 	unsigned char *cmd = scp->cmnd;
  
- 	se_tpg_np = tf->tf_ops->fabric_make_np(se_tpg, group, name);
- 	if (IS_ERR(se_tpg_np))
--		return ERR_PTR(PTR_ERR(se_tpg_np));
-+		return ERR_CAST(se_tpg_np);
- 	if (!se_tpg_np)
- 		return ERR_PTR(-EINVAL);
- 
++	if (scp->device->type != TYPE_TAPE) {
++		mk_sense_invalid_opcode(scp);
++		return check_condition_result;
++	}
+ 	if (cmd[2] > 2) {
+ 		mk_sense_invalid_fld(scp, SDEB_IN_DATA, 2, -1);
+ 		return check_condition_result;
+
+base-commit: aa4c3f7f1c683cbe2da332774e439376d651faa0
 -- 
-2.27.0
+2.39.5 (Apple Git-154)
