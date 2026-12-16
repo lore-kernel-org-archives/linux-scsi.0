@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442069;
-	b=GSD31fFGgKj+3Kj8TFzS3JYvYnLrIsV0FzPH1p732QCmokndgnXv7eGZzfPG2LlXqq1x
-	 /vX+9y0IN0POweD6fB85lij4vIdTM/4oujqqPN9RQtwMdDKHvwOmK8f8A8p/bhAnw82a/
-	 +5Q4G7uV5SWKYHTVIOX3ZopFfd+n+wEVQfadiDF62B2Gf6v8eHY3jqSm/l/TuaYNzhGKe
-	 g+FgLfL+Y/BrD12JJBnINkYExweMGtJkv+SMHECXs8aNvPZ/X5JgTiuZTBi8Ucky34Kb1
-	 eucBhdt/rTjiHRG4XVdETpBqfF1w6G78rpYbVdngdRhL1X/LeemxKSlHjxeVix3vZFQ==
+	t=1797442319;
+	b=1Hzy3ZtkSoS882eRvf8hkepMGFDTCE3Q0hXkRE0F7UwK8VhlSA5fc1GT9DeDOawmWsnn
+	 N+Y0yAI/imik6L0EoC6jT1bSMir79/12zJ0k5WVgQY6QVwY9FLS8y9m2VZ5VpzhzL/1Gy
+	 VRz126rJslwIxZuL1bVAVp8a59c/U6/JRZ1VGYrbGyzrUcjz9Adv76smZ7w6hnzMr6Qq2
+	 GjSShtLnwsZ3CDwNu0cibSNjnBewk0syNBF4B1MxARBROkbewmJmaVRNHI95P3JbfAwYR
+	 z157i55fBpN2LxjbI+VcdD8QhnyPqJ6suZGChyuY9FAfa7DdhJvXOZXhE9c1JodBmcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442319;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9VqsQsRSdB5qKBDK9RERBLdOr7x6l1+autVUSuYcbe8=;
-	b=S/fE3MCEhqkpat7G42haOCBP4f/RjCEHM++Vl4AOAxrtkd/NREQJw0AVS8Ort6xikJTR
-	 hfS/nZ+MGYDi7h0PAMMaydlbiX3w3D3JFsiuJX1ygucX8bEQJEituYF8VbNnrK7n0DMD8
-	 gkAEjahkF0lC7KIDj1vt3luZgWtm9qZ1cNmW9aKAWubzIUFn/hq48SERf5G0qyk3sQMsJ
-	 YoofL6rRN2Wlx0q/xeQvY/O06nuvR0z4g8WHfdL2loeNLN673UVXaJ7+jjkxU0uMkP1Kj
-	 SZ7MGLyms2XYeKYCrd7modF0W9C+Q3nzPfkPhFvgfwP2U6opBOuHCbg9T5Sl9km0CUw==
+	bh=s9j3HD357FdikL0W0QNmssQWNArhigYcg7pleUzCA18=;
+	b=ls7QaEcvtG0ENAxLTpdwLP6xF/6OSUlTHsrkILDwnelVNLuLSUj9fYTyyPhAKYTibOVS
+	 nYDCsnLV6w7wWq+0LGe+767w61JHbXZX60GF/pVaJfvb3Ut87hxC5LKk98UmIsTbQayZY
+	 L4ZlluLCzY7uJQJ7utdS4OZ3rWkeC+g4zFqpbZTlBKGaoq+aQXDPx6rDBDqHwUU4qmQnB
+	 lLbWq/ldzPvRCi0ZU82MPt7jhmZVAMCOxwQ5EjBTnKkVSRIyEAGCIUfMTHxzPsnmmQbbv
+	 QH2Bm+j0tsEV1869r0fyCwAtUWEVF0WiCnKD4JQU0nDEmJUbSrb1A/oDyrFgUedkYrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxZpy3jP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cl2JmMkB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F28A606A31D;
-	Wed, 16 Dec 2026 17:27:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1027606A326;
+	Wed, 16 Dec 2026 17:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxZpy3jP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8607F1F01562;
-	Wed, 16 Dec 2026 17:27:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cl2JmMkB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A89B21F01562;
+	Wed, 16 Dec 2026 17:31:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797442069;
-	bh=9VqsQsRSdB5qKBDK9RERBLdOr7x6l1+autVUSuYcbe8=;
+	s=k20260515; t=1797442319;
+	bh=s9j3HD357FdikL0W0QNmssQWNArhigYcg7pleUzCA18=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VxZpy3jP2cX/d4Q1l7IEd6oBX+b52bRzl9IGwuvtTv3wlZVh7Wx5KiifCVl5kARGj
-	 AkyVg3XThSj+ti//9aIH6rpfHYQ+Fx4eIVQvPW7BoKGgeyUvEKV4sAwMjdB8nZ+UXy
-	 QqTzzQ7H85gCwfm0titbkYK6FryPJqpyQicZZQ/bsOoa303VfRNcUg5a2E9svzWvwq
-	 BmX/n3sQdyDNkD3PZpH5YrXJ9r+IcjZxr7U7NOl5Nu1qnmzOQphmAEC7p9NaT0pftF
-	 /FAuKOsZtTfwnwdYn0E+GGhtXZ4AN+hCLt1TuvfaY07xmg1MDgKak8lvc8gCLDri73
-	 bs4J+itotfArA==
-Message-ID: <sashiko-outbox-273599@kernel.org>
+	b=cl2JmMkBT/nuTYPdsv8bMpzpMd1GyjFS3F0bxJ8Udke5r1Y/Ea3S+L01xgoEv1+/B
+	 SteHy0r9WR5v5Z8f7bmtkjQg6TrHG5XL/zZcHpUCmcM0hEpfmPdI7kyKH0irWdDb0X
+	 gdVLYcCZOQEJPO75IVXARAf6XUZ75h01r4vXpZb+DfSzKXRToRqMAwdr2lCgZoJTQo
+	 OhUqg+0Pwrr92FyyVLEt9yD6kO07lrnPfQDvWEseMCM0FUMW+dISNvENNjRgLMzY27
+	 a9Jc3/cFdHBXKx4kM1N2648ZucfhT/Os1HeuuNEN6opYW6Zm02w+jr1Aoe2PtLTFBY
+	 FmwSy8RqktGAw==
+Message-ID: <sashiko-outbox-273600@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/7] scsi: ufs: qcom: Unwind resources when ICE
- resume fails
+Subject: Re: [PATCH v4 3/7] soc: qcom: ice: Fix error path on resume
+ failures
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Abel Vesa" <abelvesa@kernel.org>, "Bjorn
  Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Manivannan
@@ -55,9 +55,9 @@ To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Abel Vesa" <abelvesa@kern
  Hari" <anjana.hari@oss.qualcomm.com>, "Shazad Hussain" <shazad.hussain@oss.qualcomm.com>, "Ram
  Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
 Cc: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, linux-crypto@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261216-qcom_ice_pm_enable-v4-5-2c5ffbbcb1a0@oss.qualcomm.com>
+In-Reply-To: <20261216-qcom_ice_pm_enable-v4-3-2c5ffbbcb1a0@oss.qualcomm.com>
 References: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
- <20261216-qcom_ice_pm_enable-v4-5-2c5ffbbcb1a0@oss.qualcomm.com>
+ <20261216-qcom_ice_pm_enable-v4-3-2c5ffbbcb1a0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -69,53 +69,95 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:27:48 +0000
+Date: Wed, 16 Dec 2026 17:31:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: ufs: qcom: ufs_qcom_resume() disables lane clocks on
-  active link
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] soc: qcom: ice: qcom_ice_resume() races with
+  qcom_ice_evict_key() on rollback
+- [Medium] soc: qcom: ice: unclocked MMIO in qcom_ice_enable() after
+  resume BIST failure
 --
 
-commit aae2f2a6b6fb8c75eee5ba74debe3d621f28d89e
+commit 02edf7b1bdfe3275f724a2bbf4b27313d75e1f45
 Author: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 
-scsi: ufs: qcom: Unwind resources when ICE resume fails
+soc: qcom: ice: Fix error path on resume failures
 
-This commit disables lane clocks in ufs_qcom_resume() and releases the
-runtime PM reference in ufs_qcom_fw_managed_resume() when
-ufs_qcom_ice_resume() fails.
+This commit disables the ICE clocks and clears ice->hwkm_init_complete in
+qcom_ice_resume() when qcom_ice_wait_bist_status() returns an error.
 
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 6afb8498b8c26..67de6c06f135e 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -859,7 +859,11 @@ static int ufs_qcom_resume(struct ufs_hba *hba, enum=
- ufs_pm_op pm_op)
->  		ufshcd_readl(hba, UFS_MEM_ICE_CFG);
+> diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
+> index 50211e428a0b3..d2e1dd88219cd 100644
+> --- a/drivers/soc/qcom/ice.c
+> +++ b/drivers/soc/qcom/ice.c
+> @@ -334,7 +334,15 @@ int qcom_ice_resume(struct qcom_ice *ice)
+>  		return err;
 >  	}
-> =20
-> -	return ufs_qcom_ice_resume(host);
-> +	err =3D ufs_qcom_ice_resume(host);
-> +	if (err)
-> +		ufs_qcom_disable_lane_clks(host);
+>  	qcom_ice_hwkm_init(ice);
+> -	return qcom_ice_wait_bist_status(ice);
 > +
-> +	return err;
->  }
+> +	err =3D qcom_ice_wait_bist_status(ice);
+> +	if (err) {
+> +		ice->hwkm_init_complete =3D false;
+> +		clk_disable_unprepare(ice->iface_clk);
+> +		clk_disable_unprepare(ice->core_clk);
+> +	}
 
 [Severity: Medium]
-Can this disable the lane sync clocks while the UniPro link is active?
+Can this error path race with a concurrent qcom_ice_evict_key() and gate
+the ICE clocks underneath an active SCM key invalidation?
 
-When suspending at UFS_PM_LVL_0 or UFS_PM_LVL_2, ufs_qcom_suspend() keeps
-lane clocks enabled, so ufs_qcom_enable_lane_clks() in ufs_qcom_resume()
-is a no-op.  If ufs_qcom_ice_resume() then fails, this turns off clocks
-that ufs_qcom_resume() did not acquire.
+qcom_ice_hwkm_init() sets ice->hwkm_init_complete =3D true before
+qcom_ice_wait_bist_status() polls for up to 5 ms, and struct qcom_ice has
+no lock protecting hwkm_init_complete or the clock state.
 
-Because ufs_qcom_setup_clocks() only re-enables lane clocks in Hibern8,
-those clocks are not restored for the active link, risking link loss or
-controller failure.  Only disabling them when host->is_lane_clks_enabled
-was false before ufs_qcom_enable_lane_clks() would avoid this.
+On ufs-qcom, ufs_qcom_ice_init() sets profile->dev to hba->dev, while
+qcom_ice_resume() runs under the child ufs_device_wlun in
+ufshcd_wl_runtime_resume().  blk_crypto_evict_key() only resumes hba->dev,
+so it does not serialize against qcom_ice_resume():
+
+CPU0                                CPU1
+----                                ----
+ufshcd_wl_runtime_resume()
+  ...
+  qcom_ice_resume()
+    qcom_ice_hwkm_init()
+      ice->hwkm_init_complete =3D true
+    qcom_ice_wait_bist_status()
+                                    blk_crypto_evict_key()
+                                      ...
+                                      qcom_ice_evict_key()
+                                        if (ice->hwkm_init_complete)
+                                          translate_hwkm_slot()
+                                        qcom_scm_ice_invalidate_key()
+    /* BIST timeout */
+    ice->hwkm_init_complete =3D false
+    clk_disable_unprepare(...)      <-- clocks gated during SCM call
+
+This is a data race on ice->hwkm_init_complete, and turning off iface_clk
+and core_clk during qcom_scm_ice_invalidate_key() can cause an SCM
+failure, wrong-slot eviction, or an unclocked hardware access/SError.
+
+[Severity: Medium]
+Does disabling iface_clk and core_clk here leave qcom_ice_enable() doing
+unclocked MMIO during UFS error recovery?
+
+After a failed UFS resume, ufshcd_err_handling_prepare() calls
+ufshcd_vops_resume() -> qcom_ice_resume() and ignores its return value.
+On a BIST timeout, the clocks are now disabled before ufshcd_err_handler()
+runs ufshcd_reset_and_restore() -> ufs_qcom_hce_enable_notify().
+
+ufs_qcom_hce_enable_notify() then calls qcom_ice_enable(), which accesses
+QCOM_ICE_REG_ADVANCED_CONTROL and other ICE registers without re-enabling
+the clocks.  On Qualcomm SoCs this can cause an unrecoverable NOC bus hang
+or SError.
+
+If host reset and restore does complete, ufshcd_recover_pm_error() marks
+the WLUN RPM_ACTIVE and a later qcom_ice_suspend() underflows the core_clk
+and iface_clk enable/prepare counts (later guarded by commit "soc: qcom:
+ice: Add runtime PM support", though qcom_ice_enable() stays unclocked).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-qcom_ice_p=
-m_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com?part=3D5
+m_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com?part=3D3
