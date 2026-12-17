@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485564;
-	b=GAjK0/AOHpmx923BrsaVH6qeNnqrmvVJ046/AOKuZJ5TWwwcpLsDbCdLTBdatt2hWbr/
-	 hGs3Bt3jsolubGMESx16nIxgtob+cxFz18pfQI7NUyKBBW7NP1x0r4jHoeXvF/NQG2Zio
-	 SSkwDcFRNpMuj0ymHF2/fRupghj1dcS3VtX1tY/lQYdGe5RZwFTkaKX2jd+G81CuBQ1OQ
-	 r5o9DHfHqKEHQCdTk5JYo6XHXdapQVOxafSAbvIv5tU+IXFZnxcVMue/6LCcOTRtDN6nJ
-	 NWW4z2ecrJHmcEvIwDXzMmZ0C2DP8N2HFaLW8u0HS5G5g/pk3fPs5/yzPBpK62Wel3g==
+	t=1797486786;
+	b=tvM7bwd5Jm44AT3hOhy5L/QG8z6h18ZAAbQplEekz+iMkZxS4FgDjajcd75iS2gKBKNk
+	 lfP8c+jrlZYKztQeP+aR8fisW6gX/B2DXeJ0M7l6xx+lGULvdtYu2QfKwqdZXRVHciPIv
+	 0YE+zLbBkNVHAd0aqFa2PuGmGSfXHY8PSaCT2xISOdmn4k9ur7eisRA40XpLH8YbS+6Eg
+	 unes5I/rPSD9s/SpUzWgPNJgZE1zjeoSytMEp06sDOkfbUNhJ8J6Jv6BrvrBANiD+2DkL
+	 80P8MMgfU1xCpHBSLdimH5nzDusH7lgP+xHc77Xnrg5cPs/DSkLoxcwd2DdSBHWHsIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485564;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YcDGWt5XHcMXFuIudf4OdId7npNOPuHndhQGhTiZZAk=;
-	b=b2FnsGciPkB1gqo3FomED+9iv1eDn/NOexN/rrK6dI5U8TykppUSIfIZZ2CMk1t8cVTZ
-	 SqjVzTt1qp1nIGJP3ZC4P9AaS0mXvZgfAmHDwxFBODMikhowTwCFwyXIA4Q3q8Fxrul97
-	 habuFsOJnNksZddCVSGZcVC24lBCzByfed6FT/KIFr6TUh6+gDBZfJphwgHb5pa04q6Dy
-	 5IAvjz2Bgrlc2Iu1qk7S6Pizea0zSzonPHKmJgzKhI0DHxsJ2AHxfOki+9/RdeqkdzbM7
-	 aZ56nVg+aS8eVLGZdBxjKFyPEtCPMQikUxE37aQ/P0HkZoUX1tXHPW51LIkmGcbY8oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486786;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nK9N9aaff6XA5fkdgn+OKsKh+234I0hg2939SLO7izU=;
+	b=JIeC1IhiHaTJUBKuBNlpUw0LWttNZGCsVr3iBz+SZmXIfCuiCYph2/dQS7A65N3B6Isq
+	 7b8XUkvDRr8UBAfCbJh6L34Zeko1UlFWpMYBPHPKQQy/zmZ7Z9+Y5qqAUBcT6vlk68eKF
+	 gSWBgfQjAVPczk6KFJ2jNaBOGA4077eGvqWyTBPQ5z9cEavE+rkSAKKkmr/jv0ZAl9nQg
+	 BUaJeKHrQWGBCZ0FF3VXfZSbCm1tu+hdPJOiRftl4fJ4nAkjMSztO+O9M5jom7+adCEIl
+	 QfTBudnV9AE5nK16qf9h6AHkZgFRKw0VqX+MZ1hL3+Pc2Pf4nPXwJ0ca9L00s6h5PFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2C7ISWa;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfVA2iRU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738EE606A320
-	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 05:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 738EE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E711606A326;
+	Thu, 17 Dec 2026 05:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2C7ISWa
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so388382c88.1
-        for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 21:32:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797485564; x=1798090364; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YcDGWt5XHcMXFuIudf4OdId7npNOPuHndhQGhTiZZAk=;
-        b=M2C7ISWaXsWAYOCOHpMRPlDstbbrla1YNiLmJNRJjuvXITIxWNFey9BUboPFJO3v95
-         5Bd4iG/moUZD530ZHC3G7dJJgLbdTGHkwpOKq3FOrv4vL178JehsG3yTKgqUUF9oZrhM
-         Br2TX0F1IpXFFI1ejKcj22ewM0uyR+l12ddurrCS9UG5Cx83gaJ/G1Rma8j8hnPoMUQC
-         V/1IWLwLWNt+AGokeraCpd3CaKl0xD61VGGTJU2iIhdayOdV0SGYNUZ4OKPDkYhRfUz2
-         YT3yUhFRkpfIQjBet38h9RHxUxDkYNWcRvXJsLX8MnjsWVsKYQB2shPShJJTI5lMLyoa
-         0tnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797485564; x=1798090364;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YcDGWt5XHcMXFuIudf4OdId7npNOPuHndhQGhTiZZAk=;
-        b=KjiGZuyLhvEDDhtwZ8ArQ+XEx0dmfy93s3TUHBn/TVcpopRcd41nd7vpcZp2zRSMzA
-         4cDaI471r0j5Ie/Ej7a6+UZltYY51R16LaW3p2PQ9CGOD2BcEPA0BA6y94yv4tKZfABO
-         Ex5u7nKh6UZ8oi6TFMhbAQ4/U6yqqYUgV6PvJenSPSfByJdHNxiEXVohlJZQLMlVPtYe
-         M/EeGflk1kJkOmslRhUbjYUJUUEf7nZ5NT0cObtBL1xCZQD2eeyzYrsTo5n7lcdd2jQA
-         xruAL9mnCzdKa7GGq8MdPOzjjB/PBHBqSnvaMkw5A1yHUhKexchehQSZEES7gaeifT75
-         XfCw==
-X-Forwarded-Encrypted: i=1; AL+hErHk8V0899gefwlvFT3ESBqvDQ/OtJxk97EEtHJY1mApUHnTWxR5DRjajdxvSqkGSeB6lZxFhT1oPpQ+@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj3uo+DiiUIL9pvYSuWEvx+IUqSVRFiQwKZ3DMrcFyK81M2FLU
-	Q7/ElYZXwAbKxvdSNw0koIjG92C6NNsdRc+PMXG7RO9K0T5vvEBuWqBwjOm6yQ0hdPk=
-X-Gm-Gg: AZFdTZcEgBoUPjpL9gYAuotLoGRjMxRfRAGftQCKRotOF2PB548UzrpikJcxd70665k
-	ZFoa6O4YpwPaqdednvddeRDWJ66yW5Wn0Eea2u1bySrrsRcByYqK9/M3Gs6DTdb/JRqVCMVsS8b
-	D7G7Drg8YvR0CYjtcgHgA1/vvUFZR7JpVOAEL+oFicwZ2cbgm6+36HlhMdQFaWyIPGMJw4VjmrU
-	wpVEk9VcRk+sxNYnbdsqNxp12l3Wcd84F2RyU+xMw3/TuhxHeE1Z+2gifLKubcwZ8BEgD/pUL/N
-	KzxZqxb63Uyds4MyvSRrwn36qx5Dmu9L+YTqtUhaX+sy41tEIPEFaJVUr/b0MpFUpEinB28hSLN
-	TVDda4CFQnblwC1CdvJfV+pIUJTQumxwTfHi6zLgpoKgSVuXMkfFS1QS/A+36RDZXYAd6+SWr0F
-	gFqaLAsBXn2UpgqmC6PnCRlBypH4SIdoxkBk9IIV2VSdIP40pusEfU8E6TkW3YEWo9gcyLLdLQc
-	oOnDhHum8qV37zsOFNJHz22uGFFnvhOlBAQYxjux2RMAf3QHKUpD2g1IEMAc8EWpHdmjk3Dks/Z
-	Bzl5j40CZ2pPJf3C/zUDqqt/0UnRKQQUBFXTorjA39G2SBDl/I3AS20jXjhwmZT3VuFWIUBVT7k
-	+v4wB4M4DxSDagAvKOg==
-X-Received: by 2002:a05:7300:cb85:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-38a725f1210mr911834eec.22.1797485563487;
-        Wed, 16 Dec 2026 21:32:43 -0800 (PST)
-Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5fd0a24fsm7421996eec.16.2026.12.16.21.32.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:32:43 -0800 (PST)
-Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-To: Martin K. Petersen <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v2 2/2] scsi: target: core: Remove DEF_PR_REG_ACTIVE
-Date: Thu, 17 Dec 2026 02:31:19 -0300
-Message-ID: <956a588e-2e9f-4bbc-a73e-1337590be237@gmail.com>
-In-Reply-To: <362d9b46-7a57-41e6-baf8-d281479beced@gmail.com>
-References: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com> <362d9b46-7a57-41e6-baf8-d281479beced@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfVA2iRU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC43D1F01571;
+	Thu, 17 Dec 2026 05:53:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797486786;
+	bh=nK9N9aaff6XA5fkdgn+OKsKh+234I0hg2939SLO7izU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UfVA2iRUVmRlb25HEmqWe7LxVoII8fW1dC5cjlcqxAjDg4Cw6W+5yTpjbPJ2UH/Qv
+	 /5ocggdWRLxgz4CQJcNQIk1BCmhZHVGJCg84oCihwj9nOMMJKhhV3NCN5eG6+f3DVt
+	 0RwUc0Gg5rTSPtO2UouxGvKV06++Q9K+SGEXkM8xUIz+kkzdt/lKS699iMleJaNOoU
+	 HQXchgBy+xjUxhygWw0szN/O3jVBq+qAFLdIEzGUDaf/vc8AoVgDFd60qg6tfb5HI0
+	 o2blUIAz8W1XhTiRArHbqL8nuD7tQGVn8lmnt/7SGpv0+c8TFoOGIr/sXnTUaDZmsQ
+	 EIA6VeZocSnaA==
+Message-ID: <sashiko-outbox-274565@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] scsi: target: core: Check the I_T nexus
+ registration for non-holders
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ciro Iriarte" <ciro.iriarte+software@gmail.com>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
+In-Reply-To: <f3fbb96c-199b-4a99-b57e-200455fb0078@gmail.com>
+References: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com>
+ <362d9b46-7a57-41e6-baf8-d281479beced@gmail.com>
+ <f3fbb96c-199b-4a99-b57e-200455fb0078@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -98,96 +62,114 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 05:53:05 +0000
 
-Since the previous patch core_scsi3_pr_seq_non_holder() looks up the
-registration of the I_T nexus itself, and nothing reads DEF_PR_REG_ACTIVE
-any more. It was the only bit in se_dev_entry->deve_flags.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: target: hot-path lock and O(N) scan in
+  core_scsi3_nexus_registered()
+- [Low] scsi: target: binary ISID collision in
+  core_scsi3_nexus_registered()
+--
 
-Remove the flag and the field together with the places that set and
-clear it: the two set_bit() calls in __core_scsi3_add_registration(), the
-clear_bit() in core_disable_device_list_for_node(), and the RCU lookup of
-the se_dev_entry in __core_scsi3_free_registration(), which existed only
-to clear it. The se_dev_entry reference handling around those set_bit()
-calls is unchanged.
+commit 0a20b21e7036b8fcc598792e1a9fa30525f36595
+Author: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 
-No functional change.
+scsi: target: core: Check the I_T nexus registration for non-holders
 
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
----
- drivers/target/target_core_device.c |  1 -
- drivers/target/target_core_pr.c     | 10 ----------
- include/target/target_core_base.h   |  2 --
- 3 files changed, 13 deletions(-)
+This commit replaces the per-ACL DEF_PR_REG_ACTIVE check in
+core_scsi3_pr_seq_non_holder() with core_scsi3_nexus_registered(), which
+walks the device registration list under registration_lock and matches by
+NodeACL and binary ISID.  It also defers the lookup to the CDB branches that
+depend on registration status and drops the isid_mismatch parameter.
 
-diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
-index c5d5d6a91f..069cb3d468 100644
---- a/drivers/target/target_core_device.c
-+++ b/drivers/target/target_core_device.c
-@@ -465,7 +465,6 @@ void core_disable_device_list_for_node(
- 	core_scsi3_ua_release_all(orig);
- 
- 	hlist_del_rcu(&orig->link);
--	clear_bit(DEF_PR_REG_ACTIVE, &orig->deve_flags);
- 	orig->lun_access_ro = false;
- 	orig->creation_time = 0;
- 	orig->attach_count--;
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index b8f8f41aef..d5f6fc7fdd 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -1164,7 +1164,6 @@ static void __core_scsi3_add_registration(
- 		rcu_read_lock();
- 		deve = pr_reg_tmp->pr_reg_deve;
- 		if (deve) {
--			set_bit(DEF_PR_REG_ACTIVE, &deve->deve_flags);
- 			core_scsi3_lunacl_undepend_item(deve);
- 			pr_reg_tmp->pr_reg_deve = NULL;
- 		}
-@@ -1177,7 +1176,6 @@ static void __core_scsi3_add_registration(
- 	rcu_read_lock();
- 	deve = pr_reg->pr_reg_deve;
- 	if (deve) {
--		set_bit(DEF_PR_REG_ACTIVE, &deve->deve_flags);
- 		kref_put(&deve->pr_kref, target_pr_kref_release);
- 		pr_reg->pr_reg_deve = NULL;
- 	}
-@@ -1340,8 +1338,6 @@ static void __core_scsi3_free_registration(
- 	const struct target_core_fabric_ops *tfo =
- 			pr_reg->pr_reg_nacl->se_tpg->se_tpg_tfo;
- 	struct t10_reservation *pr_tmpl = &dev->t10_pr;
--	struct se_node_acl *nacl = pr_reg->pr_reg_nacl;
--	struct se_dev_entry *deve;
- 	char i_buf[PR_REG_ISID_ID_LEN] = { };
- 
- 	lockdep_assert_held(&pr_tmpl->registration_lock);
-@@ -1370,12 +1366,6 @@ static void __core_scsi3_free_registration(
- 		cpu_relax();
- 	}
- 
--	rcu_read_lock();
--	deve = target_nacl_find_deve(nacl, pr_reg->pr_res_mapped_lun);
--	if (deve)
--		clear_bit(DEF_PR_REG_ACTIVE, &deve->deve_flags);
--	rcu_read_unlock();
--
- 	spin_lock(&pr_tmpl->registration_lock);
- 	pr_debug("SPC-3 PR [%s] Service Action: UNREGISTER Initiator"
- 		" Node: %s%s\n", tfo->fabric_name,
-diff --git a/include/target/target_core_base.h b/include/target/target_core_base.h
-index 002b0fc575..dbd6e872a7 100644
---- a/include/target/target_core_base.h
-+++ b/include/target/target_core_base.h
-@@ -700,8 +700,6 @@ struct se_dev_entry {
- 	struct se_lun_acl	*se_lun_acl;
- 	spinlock_t		ua_lock;
- 	struct se_lun		*se_lun;
--#define DEF_PR_REG_ACTIVE		1
--	unsigned long		deve_flags;
- 	struct list_head	alua_port_list;
- 	struct list_head	lun_link;
- 	struct list_head	ua_list;
--- 
-2.55.0
+> diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core=
+_pr.c
+> index 7b0a328766109..b8f8f41aefd42 100644
+> --- a/drivers/target/target_core_pr.c
+> +++ b/drivers/target/target_core_pr.c
+> @@ -330,49 +330,67 @@ target_scsi2_reservation_reserve(struct se_cmd *cmd)
 
+[ ... ]
+
+> +static bool core_scsi3_nexus_registered(struct se_cmd *cmd)
+> +{
+> +	struct t10_reservation *pr_tmpl =3D &cmd->se_dev->t10_pr;
+> +	struct se_session *sess =3D cmd->se_sess;
+> +	struct se_node_acl *nacl =3D sess->se_node_acl;
+> +	bool has_isid =3D !!nacl->se_tpg->se_tpg_tfo->sess_get_initiator_sid;
+> +	struct t10_pr_registration *pr_reg;
+> +	bool registered =3D false;
+> +
+> +	spin_lock(&pr_tmpl->registration_lock);
+> +	list_for_each_entry(pr_reg, &pr_tmpl->registration_list, pr_reg_list) {
+> +		if (pr_reg->pr_reg_nacl !=3D nacl)
+> +			continue;
+> +		if (!pr_reg->isid_present_at_reg ||
+> +		    (has_isid &&
+> +		     pr_reg->pr_reg_bin_isid =3D=3D sess->sess_bin_isid)) {
+> +			registered =3D true;
+> +			break;
+> +		}
+> +	}
+> +	spin_unlock(&pr_tmpl->registration_lock);
+> +
+> +	return registered;
+> +}
+
+[Severity: Low]
+Can comparing pr_reg_bin_isid against sess->sess_bin_isid misidentify an
+unregistered session with ISID 000000000000 as registered?
+
+target_isid_to_bin() returns 0 for both 000000000000 and an empty string.
+iscsi_parse_pr_out_transport_id() accepts a Format Code 01b TransportID with
+a leading NUL after ",i,0x" when at least 8 bytes remain, storing
+isid_present_at_reg =3D 1 and pr_reg_bin_isid =3D 0.
+
+An unregistered session with ISID 000000000000 on the same NodeACL then
+matches here and is allowed I/O under Registrants Only or All Registrants
+reservations, while __core_scsi3_locate_pr_reg() rejects it via strcmp().
+
+Uppercase 12-hex-digit initiator_sid values loaded from APTPL metadata also
+diverge, since hex2bin() in target_isid_to_bin() matches them here while
+__core_scsi3_locate_pr_reg() compares them with case-sensitive strcmp().
+
+[ ... ]
+
+> @@ -530,6 +554,8 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd=
+ *cmd, u32 pr_reg_type,
+> =20
+>  		return ret;
+>  	}
+> +	if (registered_nexus < 0)
+> +		registered_nexus =3D core_scsi3_nexus_registered(cmd);
+
+[Severity: Medium]
+Does calling core_scsi3_nexus_registered() here introduce lock contention a=
+nd
+an O(N) list scan on every non-holder I/O command?
+
+Previously, non-holder I/O from other initiators checked DEF_PR_REG_ACTIVE
+under RCU.  Now __target_execute_cmd() -> target_check_reservation() ->
+core_scsi3_pr_seq_non_holder() takes pr_tmpl->registration_lock inside
+dev->dev_reservation_lock and walks registration_list on every read or writ=
+e.
+
+Holding dev->dev_reservation_lock across the scan serializes all LUN I/O
+including the reservation holder.  Acquiring registration_lock on the data
+path can also stall LUN I/O behind configfs readers such as
+target_pr_res_pr_registered_i_pts_show() that hold it while formatting outp=
+ut.
+
+This lookup also runs for other_cdb commands under PR_TYPE_EXCLUSIVE_ACCESS
+and for reads and writes under PR_TYPE_WRITE_EXCLUSIVE, even though those
+outcomes do not depend on whether the nexus is registered.
+
+Protecting registration_list with RCU (or tracking registration state per
+session) and skipping the lookup for PR types that do not need it would avo=
+id
+the hot-path lock and scan.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/362d9b46-7a57-41e6-=
+baf8-d281479beced@gmail.com?part=3D1
