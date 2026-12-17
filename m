@@ -1,45 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490154;
-	b=GV+dmf+TLiaxQ6vldG75819nfAgAW2SVImANcIr4SYd0vUQqodxT0oN+qIGY1FlNuzH3
-	 nWrkzXC4U3Auo9ESezrkuTxlGRC9oBv3k8tmcjiQCCENj6yFLvqvC7H8GetpKdphOprxF
-	 +okHO7eEN2Nt2tOfly7EOcg4URWLSCUNgXstAiq8U00qAXdRu81zWCQig32G9RCoSiOHw
-	 5dLis8eEOpfN17ZgMHvF/obd037L2iFmXapmqVTIUUbX/xYFNlfqFuT24KERYJ7Nir300
-	 ro2yv9a2BEwarhjO6/sskX8mR24Wwz9avn+vDdqZWursy3lKb2LxYoPMPAwX1S+MSoA==
+	t=1797491279;
+	b=TLNudQZqYhEEIfi28tfBxo+9EGmvTdMiPjNTQxxKvo9amI48Tq8AKFgCJHaEx52HKgrm
+	 50lDMVP0Goenu7wrZ8FlMKnkLxmW2T31+U5DrewlVRtlpEWOSeD0xMP4yQcsIEPZhCMHV
+	 Vsc7vCM9rEH1lpHNcVh3oaou1qzZTYviRBP42gK55/0d1/YEvbGbsdmj1YfBb1DOp56HW
+	 zy88neLmwwZtNPFgaRiEO/CFYa1FnlcdnD7nmoh7TcWyHSBd/yfBBbM+2JG9vEBEdGniw
+	 5fZpE6gHnyCUuaUQQZpmGzFAPT+dmk60Y0he3nivNbxIs7F2SNPH/bUvNE84baC/BaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490154;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=puI0byP0xKNYct6z8roENtAs110pv2AkAHbehIOXB4k=;
-	b=FSHtuimOlgBY9iZgpzUeQeyenVTyFeufUE8Vv9JX+qPHUC4fak1VrDv8DJmA6m2h1N42
-	 xFagW3OSMOkXxTpCer110efFSQoawcFtSF54ZYfZO5wW1DDeLGHjxhKxsWNkxDAimGPdI
-	 M3/sGQQjh2VZryk4rNYIblFEJa6tSWhv7Fi55X/u7uxUdrnJh8f/wOj46OmbdUzzI8ftv
-	 4ezOAkk3FwUuFT3vM0uUgIguo1gf3mY+k2aFi+0IvYyZkpWoOzm2al9ynSG+2ueS2rirf
-	 /dFCrmHe3dzxgukOxG6jU8HkH3Nvop+4PS/diRbi3K8InEtqwWrfBEht/WLLBgzOM+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491279;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gYCu8/kRPk8HeDsVt9OqEZhijDqFWkwZ21f/zWU2Wcc=;
+	b=Y82ax102R1GdrRgsAZgHaC//63IizdjdWivqgUjquyvQb5DqVUIL0jsGfXqAIQ/ijhQB
+	 7eUpn7KtSKWXD4Qk+f9uQZqyou5F6N1nWxrfQNTkF3tC5B3eXbL9AFuNB3o+le/Qe5cgH
+	 KSd1Ko50tCnMlW4aEO/hqB1sXotYM/PWUZU/MgGyV6ChYErcK05BgmYXguupaBEeNwo0s
+	 4ZOpwUHqHK1NBf8dbbX5CZu7Vyp6gYllmY84Uohpod8ETvPcuwgDdmra12dfLFcMuOKUR
+	 Yuum3tL6FDG+ojgl4opgt/Ml4HjfK5VHR0CR0/qBnAks2gZ2jhRmUQX6e0mONQJNqsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm2UZ46d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RG6nSgXQ;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A7F606A31D;
-	Thu, 17 Dec 2026 06:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E75606A32D
+	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 07:07:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E75606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm2UZ46d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59FA1F00936;
-	Thu, 17 Dec 2026 06:49:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797490153;
-	bh=puI0byP0xKNYct6z8roENtAs110pv2AkAHbehIOXB4k=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Nm2UZ46d9eXMMB8lXKpc0Sxi2O6jmrlJANYxKC+sNxOtrs5nZLI6a5DEvskK9cuum
-	 BuA63YS8CpkW7+b50Nqs9I+WffuG8x3eTu+/c4+KoZpSqH/8cKy0kziqwEC2k/giLv
-	 o2/tKzb+KdZFrSV9bPMiyDvmRuaL2chVcW5uGVfcgZPiPU6amZe16AyeuTlev5TIQe
-	 l6Fni92AKOELK7YGn0FV+kC9QiwrTujiI2oo+jgcfFTQxVvBfnXLx6B2ZwojSaedia
-	 GfeKtZZdqIYN5uDDPihv3z8f7dCIjaazpV9sowLa6BWs9vOflsoMdUr6VqjC9667sW
-	 rd9HdjFFz4J+A==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RG6nSgXQ
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1b324c772so226913a12.2
+        for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 23:07:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797491278; x=1798096078; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gYCu8/kRPk8HeDsVt9OqEZhijDqFWkwZ21f/zWU2Wcc=;
+        b=RG6nSgXQW2jL7e5CQJ0fe+/l7AtF+O1ppwjdGlW4oj4y1eFFZuA0cElgZhmtXP0JpU
+         7d/F8s+Xne5rZnfzhhxl/PvLyPTsRCCUHtijhTN5V6laQ+/aBFT82TugYdOTZCZqXn6+
+         ZQmO1YiFkrsHK+AqMy6R8GnOgTsLwmeUORbt0U8UhipZSgD48R1cAdmIB3tN5AMENt6s
+         OYfph01lc3QgbkCsdZkehpiybxR+qUzAFdYzkIvd8ld721/64l/FAKPwvF3cacq1vSOh
+         cnWf8F9t42BhTC1P+lsGsWZL2t/0tbMuXNYeYFs0lIIDLkX7yO3DuJ+mlr3J8UBkA5HX
+         YI2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797491278; x=1798096078;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gYCu8/kRPk8HeDsVt9OqEZhijDqFWkwZ21f/zWU2Wcc=;
+        b=RQtWAFpg1Nax/77En3cYgew8MgSD/AsiMb99IryHi5WrphBOxP9QPjCXnqffkk+QCX
+         OiSB1drCvOhCaWlwn6j9rZm2R3Gkq3LessHHIe3UK+ozplKH8oVNpI132xrVhbZAMdef
+         MXAcRtzm1tNRciB7iTFdOCalROK1me5qqVsx2Djx3cHCaZdD1p6LfzjpnhqrBCLETdpN
+         W4Bv/a1yc4ixbooxnvluCBwu/sOiXUI7DPZVpHHc9adRizrFVEBsCZofo4cCxPZVZA2k
+         tqL4IayvG7LwAcqzecj9hwRDKTJsdfdX0Ma3pJM19mTaEp0RREbaGfAI42irtiNCYxRg
+         Uo8w==
+X-Gm-Message-State: AB4q+uHevrLKRojEZ0Y0JmNWYwJjS+gDxRkchn1hRN0TJoB95as2Iqy9
+	3YZZ/kfW2MT+VDuCaipr/vrOGl4SRGIVyuqfIbQ37dtCNHZ9VPMPN7Lh
+X-Gm-Gg: AZFdTZeqFx37JXHq0SQ/4LNvR0OpTD8Ffq5a5zT+W8uDjY/hvQRAGp4z0TW5lzMNgxZ
+	iotbUUz78LmTjN7lAIqeSNKdji1jzEIialT4mKgYFCdE/AYy7sDtBq7daxwRDIhYOpBrzVBLb1m
+	0qSOWy7OKlilVjgPQvd8sRqIIxakU338FU2OyNtyLXc+tp2L9gv/a/E+t4uWnHrNVias2zgA/KW
+	S/X3pwWMHt6Db3NwA21Eid1mmIwoRwkxxGv3yt7yzai4ACiWo/gOpGgHSjgEIJgqlcsm++FDCne
+	XgLZc1uz+UxmDuNfahGGLPuq3ZDpp+DHqr0xMYOy3xJFH4Db6PNgGpraosUbr7S1l5CJUhIKmxy
+	LEDpGsrUsR25gcG7QZfyM4IHbCcKUTlQ3STtqdvCSsLFpfKxqCMFQ+7wQS4NlDB51g1i0+vaJY+
+	6wb/cuIUivowx9Z7sKiFDZkmsFUGnalaklsRfMRoLXbFPwGzG6/RmKWX96cjGyZIXY+6nf2ZKqa
+	XH87IrTyxCz8SQiVqkZ9MR4DC/ZAbDev/vOo9Xe/+U4m2wgxH9875n0s1qGDhgs9CuMA1fF0ovR
+	blEg56lfr5+CTW9EU+va0rvtwAzg9cT9GF/HUGY01wZAmaA3Jj/fT2f+OJyE/VtYqPnfuqsGP5W
+	LbA08Dzrzd+pr6/K5getIzbhUcbm/Vow7X3EJT2cm9PGD+RvBxcqQQvqVNR5Lk3hlcO+8+9HMZD
+	Nx9uDfF56YHDctQkIyn1OwZ2bAEWIUULBvuVSWvJEPX3cJVlsU033HIzMx8aFl8LcpjaxzP3NIj
+	zgMA3RoE0TTj3OpiTuPJO0ZNTvaJQm3yVoWHYuq/9nlUX5QrPQ2Fu9Q
+X-Received: by 2002:a05:6a20:734a:b0:426:15aa:86dd with SMTP id adf61e73a8af0-429e85a85f5mr1232875637.20.1797491278339;
+        Wed, 16 Dec 2026 23:07:58 -0800 (PST)
+Received: from end (ec2-13-237-147-153.ap-southeast-2.compute.amazonaws.com. [13.237.147.153])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf6be83sm4817820a12.16.2026.12.16.23.07.55
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 23:07:57 -0800 (PST)
+From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org
+Subject: [PATCH] scsi: target: iscsi: Fix reference leak of a non-immediate TMF with an early response
+Date: Thu, 17 Dec 2026 18:07:47 +1100
+Message-ID: <20261217070747.99917-1-sujaltuladhar1231@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -49,51 +95,74 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document
- the Camano UFS Controller
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in>
-References: <20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in>
-Date: Thu, 17 Dec 2026 07:49:10 +0100
-Message-Id: <179749015012.16237.4248697090399780223.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-16 11:26 +0000, Aditya Choudhury wrote:
->  Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-> index fed3e3c1a064..04e54aa57aff 100644
-> --- a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-> +++ b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-> @@ -40,6 +40,12 @@ properties:
->                - qcom,x1e80100-ufshc
->            - const: qcom,sm8550-ufshc
->            - const: qcom,ufshc
-> +      - items:
-> +          - enum:
-> +              - qcom,camano-ufshc
-> +          - const: qcom,milos-ufshc
-> +          - const: qcom,ufshc
-> +          - const: jedec,ufs-2.0
+iscsit_handle_task_mgt_cmd() takes two references on a task management
+command: the initial one, and one that is dropped when the initiator
+acknowledges the response. If the request can be answered without the
+target core, for example a LOGICAL UNIT RESET to a LUN that does not
+exist, it sets the response itself. For an immediate request it then
+queues the response and drops the initial reference.
 
-Skip the ufs-2.0 compatible, because I think it was not right for any
-newer models.
+A non-immediate request is executed later by iscsit_execute_cmd(), also
+when it arrives out of CmdSN order. That path queues the response but
+keeps the initial reference, so after the initiator acknowledges the
+response the command is never released. When the connection goes away,
+iscsit_close_connection() waits for it in target_wait_for_cmds() and
+never returns. The session cannot be removed, and disabling the TPG
+hangs as well.
 
-Best regards,
-Krzysztof
+If the initiator then logs in again with the same name and ISID,
+session reinstatement waits for the old session while holding the
+TPG's np_login_sem, and every later login to that TPG fails, from any
+initiator, until the system is rebooted.
 
+Initiators usually send task management requests as immediate commands,
+but they do not have to, so any initiator that can log in can do this.
+
+Drop the reference after queueing the response, as the immediate path
+does. Commit 3fc9fb13a4b2 ("iscsi-target: Fix non-immediate TMR
+reference leak") fixed the same leak for a request whose CmdSN is lower
+than expected.
+
+The problem was found with Claude, an AI coding assistant, while
+reviewing the task management code. It also helped write the fix and
+this changelog.
+
+Fixes: 186a96470195 ("iscsi-target: Fix ISCSI_OP_SCSI_TMFUNC handling for iser")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+---
+Tested on v7.4-rc7 (arm64, KASAN) with a raw iSCSI initiator, on
+fileio and iblock LUNs. Without this patch, one non-immediate LOGICAL
+UNIT RESET to a LUN that does not exist, or ABORT TASK for an unknown
+task, or TARGET WARM RESET (refused by default), left the connection's
+thread blocked in target_wait_for_cmds() once the response was
+acknowledged and the connection closed. A new login with the same name
+and ISID then hung, and logins from other initiators to that TPG failed
+after that; logins to other targets kept working. With the patch none
+of this happens. Immediate requests, non-immediate requests that reach
+the target core, requests received out of CmdSN order, requests with a
+CmdSN lower than expected, and connections closed while the response
+was still queued all work, without refcount or KASAN reports. Normal
+I/O, EXTENDED COPY and LUN resets still work. I can send the
+reproducer off-list.
+
+ drivers/target/iscsi/iscsi_target_erl1.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
+index 44b851e4a602..c56054570c54 100644
+--- a/drivers/target/iscsi/iscsi_target_erl1.c
++++ b/drivers/target/iscsi/iscsi_target_erl1.c
+@@ -951,6 +951,7 @@ int iscsit_execute_cmd(struct iscsit_cmd *cmd, int ooo)
+ 			spin_unlock_bh(&cmd->istate_lock);
+ 			iscsit_add_cmd_to_response_queue(cmd, cmd->conn,
+ 					cmd->i_state);
++			target_put_sess_cmd(&cmd->se_cmd);
+ 			return 0;
+ 		}
+ 		spin_unlock_bh(&cmd->istate_lock);
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.54.0 (Apple Git-157)
+
