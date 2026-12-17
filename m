@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471565;
-	b=03PPOgUrw6wLtB+3vU+yX9zgrgIRSvwb8WICMHcTTaE9eeNwUaMwlxOhYaCp8aq9B2Qg
-	 x6H3/fV9OwAekiVR5IO3vYNoqxZiFt3pd3aFVjcITebDefuTa+IBU0sPtI5qmB3Z1xa89
-	 XyG7t/IKEYwEZlq16aTBZR0V4eL3YpEFAkeC6y+KcOAsOPjm5vIrJ6C1JrFxLS64na69G
-	 IWF45Zs843eWj8mIfqzeHGKxDlEv+NPWQVEjUAzOR7D2Gas2O7FxD0YNMvIWaRubQ1IR/
-	 zExhkRcBz3JwGo5/uaky2nQXRVo8eqlCKmjeNV2BtWK0jdDW8L0iAeP64gOM7xzEnKQ==
+	t=1797472603;
+	b=lp0RgEle2x3aV/LmgccDKY+D6KlKHXTqilF4SqwnyZ5glkmP+whmeIlEbEGaEXeK7A6V
+	 TOy8MHxYzeodxRO+D2vMIMf1lvtv37IyDJKwnOJ84au4ef5ZJ5W0T8XWs2v+l/rN73Z4H
+	 EkEPTctWUFHXz32MhOTbwtxYorVVBSyoIwDOjrTN/Rsy0S7KiZspIudug3t5xgSIh8sDF
+	 yhnbvNS66mnX9pWkNWVw6Vx+6qnlMU0ALnJgeGasUsy6s0ZS/6sRLzgA/UuEnexamnLMd
+	 Ue+IU3cnY2tssz94agFWX0DUePgvi2ss5Rd/7m62f7ZC653GEb7gKy/h+enOGoXj2HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471565;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=T2jhmm8EYW0+sGRBnv1cLyEBXLlzDddDeIe7yJl3asU=;
-	b=jsKKwGsZvsNUoLx8h3zrJmpH3P1Dd+3x639bFh5zuqlSaOuRVWlhWtLtntE9FXzaFDL2
-	 esCPkP9JNotpzP/zxylO6ewBr96kG0w1inGZhijTORWM0r0Oe0UTvtDPPZdBQy3pEr29d
-	 zAkzMEw5VNYfW989gmJoPJ8MOBw1faRNPM43tNO06J8D7xcVZRsv5Kp9Stw4f2Jk6Rzyf
-	 eQYti/WOiSk5eFCakPdFlgJjuL5AeXm3hiaVpWwsAS7N9K3w0VFCKXAdEkexWVi1BWzYp
-	 0acFpPPZZMbd2dx63C7+dDQFb7mdc+DTShIHe9zae0gyYML4MRNebGk1ygxD6oO5DHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472603;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=d9uUle/ouInAsfNW26pSKNnbL5AevOnRGL+RAgj4dbk=;
+	b=1X12t8qohJWkrW7q2ZqjUP8hFLL8eM9Hmc6CtG/DO9/GMnie+O/4VjGXRWMIOTPcAZY7
+	 pyeNSMjGWsVWXR1AX028BYA5rEQzBSPzI85Vh9PwqA6ROgipChlMcjdY9wlO1BE824B8u
+	 y66USef1CE0gX8QUFwixW/8LgqaavvIew40IL8d8F1kXG+SfFeyWzY+kHjnugw7w5FCw6
+	 OPb8LEDDcLphoIJ2ju8x2MDGXbSygy6UCB0ydGLr3A7kBhF83FTBzEZZodw9sIibvOUAA
+	 HZhDW8/3M8Md7I486/AnL0FMHYB5UgcJj8cOTMwV+wIbaudGTQUBSoMYO3r16U5HPAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ikv2HjX;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+3Xxm+A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDB1606A31D
-	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 01:39:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BDB1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784E9606A31D;
+	Thu, 17 Dec 2026 01:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ikv2HjX
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso242155c88.1
-        for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 17:39:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797471564; x=1798076364; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T2jhmm8EYW0+sGRBnv1cLyEBXLlzDddDeIe7yJl3asU=;
-        b=0ikv2HjXmDyBYfaIHBRXra32ulMGMU5Oj8g04IRjBSam++UZ088Gc34kOdom2w+1/A
-         r/X858/MgTL07qwMvw0oXNYSGORI6WiPJ35JWgKNBjfG2so8DFWpIXpmQzz+19vfn1qt
-         s+kIGDojz1t6WO5bi42nCLXewf3qH+TBWd+AS/OUftbkJgTI/75WVEjC7WtRkeoBXECj
-         YEUian+msSEU5dEw2uiMkCuUAEHtf3JIRr+g4PCYuN78O/TDBif5XfPoA7CQEOWuYyP7
-         mdI9RNTVCGFeWxfhGEGO3wlL6r8uSRVK/rlnk+AK1nHk7q4ug6p+CSUvnlAk6rLPQD83
-         RT1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797471564; x=1798076364;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T2jhmm8EYW0+sGRBnv1cLyEBXLlzDddDeIe7yJl3asU=;
-        b=BDUB788PWaYlafOCqfiSK8i8aJs3hCi1z/oGkhQ/eD8OTxAiIb7nsCojSu1TCij5yG
-         kJx2kOtZoGIkqcoghiuXiofFHtH2dV4rbzuyHZORzJZHsdkNo3TIvgpHwq1lxwADeK5j
-         cZq0aXfXC1QBDPGvCNY1CubEISq03sHQRPAJ26KLHx5ulVDwRVz3pOEgma+wvwnmuhkN
-         7nnWAB3/Gn/S60i/eobPU4d0MXoLqan3Wb7vtXu+5VafJWCLIKH3Z/460LELb/rxHMtM
-         0Y1h462lFghY+JLSe7OPES+AHFtO35j7t9yfR0kjE8Q6ZfLREgztY4wH70TNjM7051a/
-         UA9g==
-X-Gm-Message-State: AB4q+uE/6kviAMOZMIFh5t6A+ptttDJdznZyjbV4ocOBBxscEtuZXB47
-	Cs4NFG//osxG3UJoa5wHF2kfEYC0+qZNcHMZBsVBqhBZY1QRUoKpaaGDb6feyYAIT/I=
-X-Gm-Gg: AZFdTZc7djw9mDcPMOoE7s5OtFbz8rM/SMNFtQtvjvtRYON6YwetcVnOQmdq+kvyxKb
-	ybqhRc9VEHpJWCa95C1PbQwCt588uq85DBWht05th92qnAcNYJLIYz0lstPR6pAzmqL5fKaO9LY
-	QxzxGbTCijG12alQYFpRF4fmNLqqGrdPKZEUg/zK+9HkVwWC6I4aHqSkvO9lb0h7qjOFqDKtvTG
-	d7QZ6MPSSO7AM8gWCjG9BuL/zCLAJcq7Q+Oevs7non56kRrtzLF6+0Dz1D4c5/83E4kYEwfhGG0
-	vWRPsr/1Zs2wgpd+3GbM4vjcQ7EYZd1SCBJuiIZyiBDwYLJsw2fr6qn7XvITBTVckNy99Lb3VF8
-	9Q67wL6Ru3nmzUAQsNiNcumVYh4DeC9axVDC084B+BnuZ/NcmrO+hPWA8wjga8+XsVrl/gMvvE9
-	yRVaCCS095v8rJDJD+J6ymcaFcXag1QfvxeNayrccyzyRwFRD0zCq731UZqM2yyX1LkJVDTdWkZ
-	xtJzUuQnVQubyzowq+PJyx7BHVko+riOuPD1VVHAHBEu39gkpTM00zxPlEUWZe+T+ld3R9E1cEv
-	Ny2uqOU5jtmLMI3W0wOaHa2u8Lsz6txDHX4PoBs8cFADdeXJyYaffPYzlon04cOO7PYnHpAe0dA
-	1Fuz1KPU+KZsHXc8W3wxIMLGR/djgbXerDa7tqosA79zQdPf3n8SgK1/TrRknpN3O4SVHviF8fG
-	ZLGBExtz8VR3hlxwrWKTTsyfuUGihHNGsmO0cEfSiYmZ/pw1Ar7VaOGtmss03H5puQHx2Do/oG8
-	GTm6VKt1bKyToQ+f66lgMXNLI2WCBwcDwpf6T2DBh7UWCfo7FhI1coC
-X-Received: by 2002:a05:701b:54:10b0:15a:2b63:a0cb with SMTP id a92af1059eb24-1bc0acc8113mr210331c88.13.1797471563466;
-        Wed, 16 Dec 2026 17:39:23 -0800 (PST)
-Received: from end (ec2-13-237-147-153.ap-southeast-2.compute.amazonaws.com. [13.237.147.153])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm14075002c88.3.2026.12.16.17.39.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 17:39:23 -0800 (PST)
-From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org
-Subject: [PATCH v2 3/3] scsi: target: xcopy: Honour write protection of the destination LUN
-Date: Thu, 17 Dec 2026 12:39:04 +1100
-Message-ID: <20261217013904.30066-3-sujaltuladhar1231@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217013904.30066-1-sujaltuladhar1231@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+3Xxm+A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E13BF1F01564;
+	Thu, 17 Dec 2026 01:56:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797472603;
+	bh=d9uUle/ouInAsfNW26pSKNnbL5AevOnRGL+RAgj4dbk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k+3Xxm+A0Dx1agLCINms8OrAQr1OGCcI9OIcvJtRVHELuVZqhU0ggI5Sc1e6+UBCa
+	 5txBP683L51NT5Tdrg1SgEz1bBIVlYzwLJd6uWYW3DRw0l6UkS5+awBjMhYvdiZCZg
+	 vveh8Yh71udMiBvkcoZ9CVSxELWZ5MTQWAMInzuNdbG7wF8HUfQP5JMKqeZtmN0R5I
+	 z0K07qB10kwT67WDGG8QeEeshpsVDpXMr0kH/7ELEn4ez58GA3TyXt2daw07bXx5nO
+	 N9cGZlu6Gzv7FNM95wpmZEiIoEDHEmA8oOwG9zhgAyBg33PwQo4Gxbs05CysGHEGb4
+	 dNTHw70iVYPKw==
+Message-ID: <sashiko-outbox-274337@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] scsi: target: xcopy: Honour write protection of
+ the destination LUN
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sujal Tuladhar" <sujaltuladhar1231@gmail.com>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
+In-Reply-To: <20261217013904.30066-3-sujaltuladhar1231@gmail.com>
 References: <20261217013904.30066-1-sujaltuladhar1231@gmail.com>
+ <20261217013904.30066-3-sujaltuladhar1231@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -99,160 +61,144 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 01:56:42 +0000
 
-Since commit 2896c93811e3 ("scsi: target: Fix XCOPY NAA identifier
-lookup") EXTENDED COPY only looks up the second device among the LUNs
-mapped to the I_T nexus that sent the command. It does not look at
-whether that mapping is read-only.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] scsi: target: spc_parse_cdb() skips XCOPY direction check when
+  CDB size is 0
+- [Low] scsi: target: xcopy: unconditional break on dying LUN aborts
+  multi-LUN scan
+- [Low] scsi: target: unmarked data race on deve->lun_access_ro in xcopy
+--
 
-When the command is received on the source LUN, the destination is
-found by target_xcopy_locate_se_dev_e4() and written with WRITE(16)
-pass-through commands. These are issued on the internal XCOPY session,
-so transport_lookup_cmd_lun() never checks them against the
-initiator's mapping. An initiator that has one LUN mapped read-write
-and another mapped read-only (write_protect=1) can therefore copy
-blocks from the first onto the second. A plain WRITE(16) to the second
-LUN fails with DATA PROTECT / WRITE PROTECTED.
+commit f91e727f29a6229ca48dccee68af07cba8d5fc66
+Author: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
 
-When the command is received on the destination LUN, the parameter
-list is normally a data-out buffer and transport_lookup_cmd_lun()
-already fails the command for a read-only LUN. That check only looks at
-the data direction, though. Over iSCSI an initiator can send EXTENDED
-COPY with the READ bit instead of WRITE and the parameter list as
-immediate data. The command then passes the check, and the XCOPY
-worker parses the immediate data and copies onto the read-only LUN
-itself.
+scsi: target: xcopy: Honour write protection of the destination LUN
 
-Fail the command with WRITE PROTECTED when the initiator has the
-destination mapped only read-only. Keep looking after a read-only
-mapping, since the same device can also be mapped read-write through
-another LUN. Also fail EXTENDED COPY with a non-empty parameter list
-that does not come in a data-out buffer. Do that in spc_parse_cdb(), so
-the command fails before it is executed and iSCSI drops any immediate
-data that came with it.
+This commit rejects EXTENDED COPY commands when the initiator only has
+read-only mappings for the destination device, and rejects EXTENDED COPY
+commands with a non-empty parameter list that do not use a data-out buffer.
 
-The problem was found with Claude, an AI coding assistant, while
-testing EXTENDED COPY between LUNs with different access rights. It
-also helped write the fix and this changelog.
+> diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_cor=
+e_spc.c
+> index 904e9a6b0a1ee..0b91e8c44f1dc 100644
+> --- a/drivers/target/target_core_spc.c
+> +++ b/drivers/target/target_core_spc.c
+> @@ -2513,6 +2513,13 @@ spc_parse_cdb(struct se_cmd *cmd, unsigned int *si=
+ze)
+>  		break;
+>  	case EXTENDED_COPY:
+>  		*size =3D get_unaligned_be32(&cdb[10]);
+> +		/*
+> +		 * The parameter list must come in a data-out buffer, otherwise
+> +		 * the write protection check in transport_lookup_cmd_lun() did
+> +		 * not apply to the command.
+> +		 */
+> +		if (*size && cmd->data_direction !=3D DMA_TO_DEVICE)
+> +			return TCM_INVALID_FIELD_IN_COMMAND_IU;
 
-Fixes: 2896c93811e3 ("scsi: target: Fix XCOPY NAA identifier lookup")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
----
-v2: Check the data direction in spc_parse_cdb() instead of
-target_do_xcopy(). With v1 an iSCSI EXTENDED COPY with the READ bit and
-immediate data still reached target_do_xcopy() and was executed again
-once the data arrived (Sashiko review of v1). The pending "scsi: target:
-iscsi: reject ImmediateData on non-WRITE" patch deals with that second
-execution in general. Also keep looking after a read-only mapping, so
-that a device also mapped read-write through another LUN is found. The
-plain read of deve->lun_access_ro matches transport_lookup_cmd_lun().
+[Severity: High]
+Can a zero CDB parameter list length still bypass the direction check when
+cmd->data_length is non-zero?
 
-Tested on v7.4-rc7 with fileio and iblock backstores. EXTENDED COPY
-onto a device mapped only with write_protect=1 fails with WRITE
-PROTECTED and the data is unchanged. A device mapped read-only through
-one LUN and read-write through another is copied to, in either mapping
-order. EXTENDED COPY with the READ bit and immediate data fails with
-INVALID FIELD IN COMMAND IU and is not executed. Copies between
-read-write LUNs and a zero-length parameter list still work. I can send
-the reproducer off-list.
+Over xen-scsiback, a guest can send an EXTENDED_COPY CDB with cdb[10..13]
+set to zero (*size =3D=3D 0), sc_data_direction set to DMA_NONE or
+DMA_BIDIRECTIONAL, and a non-zero SGL containing a valid XCOPY parameter
+list.
 
-v1: https://lore.kernel.org/r/20261216155009.93582-3-sujaltuladhar1231@gmail.com
+transport_lookup_cmd_lun() only enforces deve->lun_access_ro for
+DMA_TO_DEVICE, spc_parse_cdb() skips the new check because *size is zero,
+and target_cmd_size_check() only truncates cmd->data_length on underflow
+for DMA_FROM_DEVICE.  transport_generic_new_cmd() then invokes
+target_do_xcopy() immediately, which checks se_cmd->data_length rather
+than *size and writes onto the read-only receiving LUN.
 
- drivers/target/target_core_spc.c   |  7 +++++++
- drivers/target/target_core_xcopy.c | 20 +++++++++++++++++---
- 2 files changed, 24 insertions(+), 3 deletions(-)
+Checking (*size || cmd->data_length) && cmd->data_direction !=3D DMA_TO_DEV=
+ICE
+would close this bypass.
 
-diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
-index 904e9a6b0a1e..0b91e8c44f1d 100644
---- a/drivers/target/target_core_spc.c
-+++ b/drivers/target/target_core_spc.c
-@@ -2513,6 +2513,13 @@ spc_parse_cdb(struct se_cmd *cmd, unsigned int *size)
- 		break;
- 	case EXTENDED_COPY:
- 		*size = get_unaligned_be32(&cdb[10]);
-+		/*
-+		 * The parameter list must come in a data-out buffer, otherwise
-+		 * the write protection check in transport_lookup_cmd_lun() did
-+		 * not apply to the command.
-+		 */
-+		if (*size && cmd->data_direction != DMA_TO_DEVICE)
-+			return TCM_INVALID_FIELD_IN_COMMAND_IU;
- 		cmd->execute_cmd = target_do_xcopy;
- 		break;
- 	case RECEIVE_COPY_RESULTS:
-diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_core_xcopy.c
-index f5024672114d..dc18d17593a5 100644
---- a/drivers/target/target_core_xcopy.c
-+++ b/drivers/target/target_core_xcopy.c
-@@ -68,6 +68,7 @@ static int target_xcopy_locate_se_dev_e4_iter(struct se_device *se_dev,
- 
- static int target_xcopy_locate_se_dev_e4(struct se_session *sess,
- 					const unsigned char *dev_wwn,
-+					bool write,
- 					struct se_device **_found_dev,
- 					struct percpu_ref **_found_lun_ref)
- {
-@@ -75,6 +76,7 @@ static int target_xcopy_locate_se_dev_e4(struct se_session *sess,
- 	struct se_node_acl *nacl;
- 	struct se_lun *this_lun = NULL;
- 	struct se_device *found_dev = NULL;
-+	bool write_protected = false;
- 
- 	/* cmd with NULL sess indicates no associated $FABRIC_MOD */
- 	if (!sess)
-@@ -94,14 +96,22 @@ static int target_xcopy_locate_se_dev_e4(struct se_session *sess,
- 
- 		rc = target_xcopy_locate_se_dev_e4_iter(this_dev, dev_wwn);
- 		if (rc) {
-+			/* It may also be mapped read-write through another LUN. */
-+			if (write && deve->lun_access_ro) {
-+				write_protected = true;
-+				continue;
-+			}
- 			if (percpu_ref_tryget_live(&this_lun->lun_ref))
- 				found_dev = this_dev;
- 			break;
- 		}
- 	}
- 	rcu_read_unlock();
--	if (found_dev == NULL)
-+	if (!found_dev) {
-+		if (write_protected)
-+			return -EROFS;
- 		goto err_out;
-+	}
- 
- 	pr_debug("lun_ref held for se_dev: %p se_dev->se_dev_group: %p\n",
- 		 found_dev, &found_dev->dev_group);
-@@ -258,13 +268,13 @@ static int target_xcopy_parse_target_descriptors(struct se_cmd *se_cmd,
- 	switch (xop->op_origin) {
- 	case XCOL_SOURCE_RECV_OP:
- 		rc = target_xcopy_locate_se_dev_e4(se_cmd->se_sess,
--						xop->dst_tid_wwn,
-+						xop->dst_tid_wwn, true,
- 						&xop->dst_dev,
- 						&xop->remote_lun_ref);
- 		break;
- 	case XCOL_DEST_RECV_OP:
- 		rc = target_xcopy_locate_se_dev_e4(se_cmd->se_sess,
--						xop->src_tid_wwn,
-+						xop->src_tid_wwn, false,
- 						&xop->src_dev,
- 						&xop->remote_lun_ref);
- 		break;
-@@ -280,6 +290,10 @@ static int target_xcopy_parse_target_descriptors(struct se_cmd *se_cmd,
- 	 * 0x0d/0x02 - COPY_TARGET_DEVICE_NOT_REACHABLE to request the
- 	 * initiator to fall back to normal copy method.
- 	 */
-+	if (rc == -EROFS) {
-+		*sense_ret = TCM_WRITE_PROTECTED;
-+		goto out;
-+	}
- 	if (rc < 0) {
- 		*sense_ret = TCM_COPY_TARGET_DEVICE_NOT_REACHABLE;
- 		goto out;
--- 
-2.54.0 (Apple Git-157)
+> diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_c=
+ore_xcopy.c
+> index f5024672114da..dc18d17593a5b 100644
+> --- a/drivers/target/target_core_xcopy.c
+> +++ b/drivers/target/target_core_xcopy.c
 
+[ ... ]
+
+> @@ -94,14 +96,22 @@ static int target_xcopy_locate_se_dev_e4(struct se_se=
+ssion *sess,
+> =20
+>  		rc =3D target_xcopy_locate_se_dev_e4_iter(this_dev, dev_wwn);
+>  		if (rc) {
+> +			/* It may also be mapped read-write through another LUN. */
+> +			if (write && deve->lun_access_ro) {
+> +				write_protected =3D true;
+> +				continue;
+> +			}
+
+[Severity: Low]
+Can this plain load of deve->lun_access_ro race with concurrent updates or
+MappedLUN teardown?
+
+target_xcopy_locate_se_dev_e4() reads deve->lun_access_ro under
+rcu_read_lock() without holding nacl->lun_entry_mutex, while
+core_update_device_list_access() updates it in place with a plain store,
+causing a KCSAN data race.
+
+In addition, core_dev_del_initiator_node_lun_acl() unmaps a MappedLUN
+without killing the underlying TPG se_lun->lun_ref, and
+core_disable_device_list_for_node() clears orig->lun_access_ro before
+calling call_rcu():
+
+CPU0                                   CPU1
+core_dev_del_initiator_node_lun_acl()
+  core_disable_device_list_for_node()
+    hlist_del_rcu(&orig->link)
+    orig->lun_access_ro =3D false
+                                       target_xcopy_locate_se_dev_e4()
+                                         rcu_read_lock()
+                                         if (write && deve->lun_access_ro)
+                                           <-- reads false, skips check
+                                         percpu_ref_tryget_live(...)
+    call_rcu(&orig->rcu_head, ...)
+
+During the RCU grace period, target_xcopy_locate_se_dev_e4() can read
+lun_access_ro as false, acquire this_lun->lun_ref, and write to the
+unmapped read-only LUN.
+
+Pairing WRITE_ONCE() and READ_ONCE() on lun_access_ro and not clearing
+orig->lun_access_ro before the RCU grace period ends would avoid both
+issues.
+
+>  			if (percpu_ref_tryget_live(&this_lun->lun_ref))
+>  				found_dev =3D this_dev;
+>  			break;
+>  		}
+>  	}
+>  	rcu_read_unlock();
+> -	if (found_dev =3D=3D NULL)
+> +	if (!found_dev) {
+> +		if (write_protected)
+> +			return -EROFS;
+>  		goto err_out;
+> +	}
+
+[Severity: Low]
+Should the break stay inside the percpu_ref_tryget_live() check so a dying
+LUN does not cut short the scan for a live read-write LUN?
+
+core_tpg_remove_lun() unlinks deve via hlist_del_rcu() and immediately
+calls transport_clear_lun_ref() -> percpu_ref_kill(&lun->lun_ref) before
+an RCU grace period elapses.  A concurrent target_xcopy_locate_se_dev_e4()
+can therefore hit a dying LUN where percpu_ref_tryget_live() returns false.
+
+Because the break is unconditional, the loop exits with found_dev NULL
+instead of checking later entries in nacl->lun_entry_hlist.  If an earlier
+read-only LUN set write_protected, this spuriously returns -EROFS
+(TCM_WRITE_PROTECTED) even when a live read-write mapping exists.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217013904.3006=
+6-1-sujaltuladhar1231@gmail.com?part=3D3
