@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512677;
-	b=RilchYbS2A4qn3ZFv7lrM9T62KzomnjzgvznvGG9GSloO7QVOoFimSn12NhHJAa5MbKg
-	 cBMza1jlEdp8HPYoYFbROjKWx/AOo9aen/JNY6kv6RyVz6ziDSEaZFxhbIdbKuUX+jSHf
-	 qms2bzSVXtg7kd9FCRw+GT9UgHuQEk4UA9i+7OwcANk9CqZJCm5ai2bE8Sw3Z/0hjvE0G
-	 28C/na8b/iHurboHE5gsAeyMGMSvi/Q9nrs6XblcBuUGL2nJEWBJUPw4QhuWFiY1p6Beb
-	 z0OLLiaP8WFMz6dTK+9fcE5YDtlaVlC+PdXe908ieZcTX8v3gMioBbYptiPktUX5Kkw==
+	t=1797512680;
+	b=sZR9YvMePIyU54ztG4tchhD4x8Iu6l0OVKUhh2GU3ClbCpf6P0t1s951ZxH8gU8xJ/SP
+	 4VggevHaRwY0vB41iD511iyp9ejcX5DqdO4JpEgBkMkR98l8+W+Ko4x57qO6xymHj6qie
+	 D0NwGRTgcaVA+bcNRXGPCSLyqX4kQjVX7gMDxNsYZK8ttLlxm2QT5uaK8caz7Jgrrhd2H
+	 rhuF2SL65I+fexbMnnurE6sjBO00Tf/vXqwslz/zveKBelA9POcO/IKNJ951Fs+6iLN4f
+	 OA1VT3Kjy6YMSPRycKEWBljH5ewCPbpFYFmrwwjaMAoqldEz0S0d0arPzP+3T/U8tNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512680;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CLUEYZjH8NPKLG45lUMwgAMNc+oclDR+F28riPgFHMU=;
-	b=sK6qUXUv5m/ywLNd9khAgLlBKPKm2vzzhSbCKlyMsUU1e56YVRFXSE2uWB0s+Itm/90Y
-	 HVrH3a3aim2A53PnzmKPKdzdtmpd7Z1Utm1kujWsAePmRIkt9GSfBKMydq/R/I7b4q7+c
-	 5TQ6auk4YFA36xwboxrhZChkGab20aJOm5eU1izDAhwcXY2V8XUjjkb4IylALymreg4NQ
-	 P2LNszcpYSrnQKMcioufRaulW7ysjopw1HwUqozTff6rahzQ5Thw0XK5MRvuXBA5Ro5R1
-	 4h9uIVyqxdL4U5RZrYUY3rQvKDIyBdsD6WgE9EXjo/vdCZvChY6Fd6xPA8AuJsfNYsQ==
+	bh=pQngs9s2FLFHnHvalmz8wyol00lpKoVqCmQZcO9YWrc=;
+	b=dKSpmTmhpvo1Ptu0qZ7O81V/iquIkrgsoEzTGsSFDn1TOTKBTg6Pd0/MOWZDPDC/oaXN
+	 S6SVSZsY5L8i5gcHEu//rYjbi2SVO5ddZmbpoqPAYwANJJMO5FeWCnbnyzk82PmX8gCgA
+	 tL/nfKDqGHS9YUT4tDQmBphrBESU9RfHs/Dwhh+BaBREzsgl0I+vxhTMhh5cf1oL/ZQkR
+	 NvVJDeonzDVEECvhrzq0J7JFKCyXVZTbi0gadEbywv8wsUS5rNLJe5lfKTsU4Ieh1z7k+
+	 bf5Lry01A09YBrwPioKpI5vrzL3cvW/xA3+y2jhtN3ntLwY4G9zuJy3nvExRpk67gPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ph/ZEU9m";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVcbBNSk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C61F4606A31D
-	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 13:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2087C606A31D
+	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 13:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ph/ZEU9m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A84B1F01565;
-	Thu, 17 Dec 2026 13:04:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVcbBNSk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1587F1F01566;
+	Thu, 17 Dec 2026 13:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512677;
-	bh=CLUEYZjH8NPKLG45lUMwgAMNc+oclDR+F28riPgFHMU=;
+	s=k20260515; t=1797512679;
+	bh=pQngs9s2FLFHnHvalmz8wyol00lpKoVqCmQZcO9YWrc=;
 	h=From:To:Cc:Subject:Date;
-	b=Ph/ZEU9mn/Afa0Pqfi2aOK+AXn9/Mc4NuY7e1Qm/i/yhtRxX8JV49zgg7/TLTEQuC
-	 /StrcTSlykc522Z0SmjJK2ny9VaaG8ziX+MxS2G0ZvWfnK1ztQWSjAv2YXNmMR5zc+
-	 OwHl0xwbUd2ru3G0o2sWmGM6UentqiOPdpgNy5OiHMWoXdLZHfPR/U/3Fqh6+U1Uw4
-	 3hM6BaATU03Tk0aFVD209q2Sk5/hsRelUhPlzPQaAFezISqDxnVdaxOAQCvhjPWIvv
-	 ZfzZVWmrmu+N6ikGDUuZaTdaYbdpt8WflWYZIyG7Udqbkk3CQsmYqbTHmFJiZgymJK
-	 UCdt9H2MJcOXA==
+	b=mVcbBNSkQfVJVtQHSNEMVIP1zxYkg1ZzCayiG7Q/y98IrlCXZK2mDGuwBmJsj8nq0
+	 YP1R+jbWc8jnWY1fhkbYbZXy9aRGZbYSCdE9tkdt2LehJaPIVeIeMMTLULfpUTOOOE
+	 SX4nN1sTocx7b6iyeItCynXX+nFvHJhAsyLlMUgc9uT19VvORxrj1WPPyAVEbZLIBP
+	 vEeh83miA7CJHl80exykvPPrtQfNkQoUew6cDAT5w6jvvkfizyQukJ3jKv1iirJvyG
+	 F/gCt2ahC3Tt8viU+EBTKSpCJXLeSBpzBXsMY4IX5GeRNlyNm+3xv0suwciWJwlj+D
+	 /J5n5rw1oNWLA==
 From: Sasha Levin <sashal@kernel.org>
-To: Brian King <brking@us.ibm.com>,
+To: Nilesh Javali <njavali@marvell.com>,
+	GR-FC-Storage-Upstream@marvell.com,
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>
 Cc: linux-scsi@vger.kernel.org
-Subject: [PATCH] scsi: ipr: Fix self-deadlock on an HRRQ lock during fast reboot
-Date: Thu, 17 Dec 2026 08:04:36 -0500
-Message-ID: <20261217130436.2742402-1-sashal@kernel.org>
+Subject: [PATCH] scsi: qla2xxx: Do not dump ISP82xx/8044 firmware under hardware_lock
+Date: Thu, 17 Dec 2026 08:04:37 -0500
+Message-ID: <20261217130438.2742471-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -59,67 +60,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With the fast_reboot module parameter set, a reboot or kexec on a sis64
-adapter quiesces the IOA instead of shutting it down. After the HCAMs
-are cancelled, ipr_reset_cancel_hcam_done() checks every HRRQ for a
-command that is still outstanding and, if it finds one, resets the IOA.
-It does that from inside the loop, with hrrq->_lock held.
-ipr_initiate_ioa_reset() then takes every hrrq[i]._lock in turn,
-including the one already held, and the CPU spins forever on its own
-lock with the host lock held and interrupts off. Any command still
-outstanding on the adapter when its shutdown method runs, such as I/O
-still in flight on a forced reboot or kexec, hangs the reboot this way.
+On ISP82xx and ISP8044 adapters with allow_cna_fw_dump set, a mailbox
+command timeout or a firmware system error sleeps with hardware_lock
+held and interrupts disabled. qla82xx_fw_dump() and qla8044_fw_dump()
+take the IDC lock, which sleeps while the hardware semaphore is busy,
+and then wait for the chip reset in a loop of msleep(1000) that can run
+for up to MAX_LOOP_TIMEOUT seconds. The reset is done by the DPC
+thread, which skips its work while the mailbox command is still marked
+busy, or which is itself the caller. Meanwhile the adapter's interrupt
+handlers spin on hardware_lock. Only root can set allow_cna_fw_dump;
+after that, a mailbox command that times out or a system error reported
+by the firmware is enough.
 
-Only look at the pending queue under the lock, and start the reset
-after dropping it. ipr_initiate_ioa_reset() is then called with only
-the host lock held, as ipr_timeout() and ipr_reset_cmd_failed() call
-it.
+The mailbox timeout reaches the dump through qla2xxx_dump_fw(), which
+takes hardware_lock around ->fw_dump(). The system error AEN reaches it
+through qla2x00_async_event(), which the 82xx and 8044 interrupt
+handlers call in hard interrupt context with hardware_lock held.
+
+The 82xx/8044 dump does not touch ha->fw_dump or the ISP registers
+that hardware_lock serializes. It blocks SCSI requests, sets
+ha->flags.isp82xx_no_md_cap, sets the reset owner in the CRB device
+state under the IDC hardware semaphore (on 82xx this also sets
+ha->flags.nic_core_reset_owner) and waits for the reset. The 82xx CRB
+accessors take ha->hw_lock themselves, and the sysfs ISP reset runs a
+similar sequence without hardware_lock. Call it without hardware_lock
+from qla2xxx_dump_fw(). In the system error handler skip it for these
+adapters: it cannot sleep there, and unless the handler marks the
+adapter offline, it already schedules an ISP abort, whose
+qla82xx_abort_isp() and qla8044_abort_isp() handle the reset as they do
+when allow_cna_fw_dump is not set.
 
 Found with slockdep.
 
-Fixes: 4fdd7c7aabbe ("ipr: Reboot speed improvements")
+Fixes: a1b23c5a1d17 ("[SCSI] qla2xxx: Read capture firmware dump on mailbox timeout for ISP8044 and ISP82XX.")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/ipr.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ drivers/scsi/qla2xxx/qla_dbg.c | 5 +++++
+ drivers/scsi/qla2xxx/qla_isr.c | 3 ++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/ipr.c b/drivers/scsi/ipr.c
-index a68ec85a77801..a021a38c9b7a9 100644
---- a/drivers/scsi/ipr.c
-+++ b/drivers/scsi/ipr.c
-@@ -8226,27 +8226,24 @@ static int ipr_reset_quiesce_done(struct ipr_cmnd *ipr_cmd)
- static int ipr_reset_cancel_hcam_done(struct ipr_cmnd *ipr_cmd)
+diff --git a/drivers/scsi/qla2xxx/qla_dbg.c b/drivers/scsi/qla2xxx/qla_dbg.c
+index cdf7940eab538..709f44d857c1a 100644
+--- a/drivers/scsi/qla2xxx/qla_dbg.c
++++ b/drivers/scsi/qla2xxx/qla_dbg.c
+@@ -731,6 +731,11 @@ void qla2xxx_dump_fw(scsi_qla_host_t *vha)
  {
- 	struct ipr_ioa_cfg *ioa_cfg = ipr_cmd->ioa_cfg;
--	struct ipr_cmnd *loop_cmd;
- 	struct ipr_hrr_queue *hrrq;
- 	int rc = IPR_RC_JOB_CONTINUE;
--	int count = 0;
-+	bool pending;
+ 	unsigned long flags;
  
- 	ENTER;
- 	ipr_cmd->job_step = ipr_reset_quiesce_done;
- 
- 	for_each_hrrq(hrrq, ioa_cfg) {
- 		spin_lock(&hrrq->_lock);
--		list_for_each_entry(loop_cmd, &hrrq->hrrq_pending_q, queue) {
--			count++;
-+		pending = !list_empty(&hrrq->hrrq_pending_q);
-+		spin_unlock(&hrrq->_lock);
++	if (IS_P3P_TYPE(vha->hw)) {
++		vha->hw->isp_ops->fw_dump(vha);
++		return;
++	}
 +
-+		if (pending) {
- 			ipr_initiate_ioa_reset(ioa_cfg, IPR_SHUTDOWN_NONE);
- 			list_add_tail(&ipr_cmd->queue, &ipr_cmd->hrrq->hrrq_free_q);
- 			rc = IPR_RC_JOB_RETURN;
- 			break;
- 		}
--		spin_unlock(&hrrq->_lock);
--
--		if (count)
--			break;
- 	}
+ 	spin_lock_irqsave(&vha->hw->hardware_lock, flags);
+ 	vha->hw->isp_ops->fw_dump(vha);
+ 	spin_unlock_irqrestore(&vha->hw->hardware_lock, flags);
+diff --git a/drivers/scsi/qla2xxx/qla_isr.c b/drivers/scsi/qla2xxx/qla_isr.c
+index 89c2af3fee4f2..efc46fa264c1a 100644
+--- a/drivers/scsi/qla2xxx/qla_isr.c
++++ b/drivers/scsi/qla2xxx/qla_isr.c
+@@ -1462,7 +1462,8 @@ qla2x00_async_event(scsi_qla_host_t *vha, struct rsp_que *rsp, uint16_t *mb)
+ 		if ((IS_QLA27XX(ha) || IS_QLA28XX(ha)) &&
+ 		    rd_reg_word(&reg24->mailbox7) & BIT_8)
+ 			ha->isp_ops->mpi_fw_dump(vha, 1);
+-		ha->isp_ops->fw_dump(vha);
++		if (!IS_P3P_TYPE(ha))
++			ha->isp_ops->fw_dump(vha);
+ 		ha->flags.fw_init_done = 0;
+ 		QLA_FW_STOPPED(ha);
  
- 	LEAVE;
 -- 
 2.53.0
 
