@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524112;
-	b=s8+t45MRtrD6tTSUfxsbhkLe7I/QFzhOchtqthhqEz5eSdASdKA/ocTQGENzMa1xaom1
-	 i1InX0APEXg3ONhZ7DkJOp/lt++0Nzd90luFH/S3osU07pd1toXdrNVnKrM8nwzLWWkcM
-	 zgyrSgIiuLJUfg+7jaTkiZcukFhr00l/tJcaBbxKST9BSHkOHO4u8n8qChfG8qNonxcw8
-	 kVS8n4Hxjdcg+AkJp8F08kIGl8DjU4eojIH9C7KCYEmuX4cTvsepUzrOhjxIzK1NIQG/n
-	 sXFvMllqGEi9xAJ3dlNe2bHloW/kxJLFUuSV1F/8aEZo/7lWEfRCr3RBnoOBdcDe11w==
+	t=1797524226;
+	b=tjr7WjcDyxf77G5M8QCCaNyYQODq1bL4Fxkoxh5/VK3n4scNGekIlHlxa134A6ImtD6G
+	 xmakpokqCs/uKHwqre/goQtYvboFy3O4/OlOZh8SBY1+iNTfbvwreciGs/Lf0vIFCnTl6
+	 OsZ17KVW8DTHIJBqk22rhEMIRh+4GR8TE8CEin5ZWxuvs7TjymlrW30kA7zopJNmZDa6x
+	 Gccc6a9JOb+LPYtzPA5Os+sIwc55cQuAYUeV60IznIVWeWcaMc7xRMlNv6xK771tcmg3+
+	 SvRG2/RiJbtypFJ1MLDbRULZwB/bkR1Iy4sd75BaudsKdpJw5Lnby4qlatZVX1Z/uBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524226;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qGlJwr5NI0eepdpB/sWCL9Bek7q/kAsrQqutGP0bOvY=;
-	b=3i92+0KTFvFOT6lLXztt9Ex/3KuWrC+qYvd8b66vUXfPxPJCYAgXcUPIh1RzXFTTfUNE
-	 /bfwhLwJmHWTUo0Z8KdsPpATUM89RY/a92hjJ0yNbnXurLRmbU4JfrfL5mLQDg5z3Ols7
-	 v9H4OM6+h6gEdJQRehU/BGFjjHdHxxWtzM4yB7JKvhTxrcyKKMwV8kHDMPYa1kkIbhJNC
-	 BzG1qjZHo0f6WYPrYAPHB7tJJI4PVSdQ4LlmY3Pnuf+e2l/GRmGL+KGdgc3SKVX3HZU0G
-	 ogbcit2Z3tjkU0v+YWX/iSRVK1FylcggJ6V36oCYeY1Tw0yDwM9eWhnUrOhHQVKGWdg==
+	bh=qkqzus3aNv6PI0J58LfsUMIWgg8CJfFF177nvaNXDms=;
+	b=P6E9I7tubFf0+jeF2fkR9jhb6U+T1VAMnCeNQx+Y8wLkDg54cBlMQwjhOad6qKHeoGly
+	 2WUzmZkuDzjRi+GWbFWUBKVxKitcff+Mr8WgN+4wQYG4cRKx5V9hcmMvwtAhdIuKHUtMH
+	 ZDDWDCgCH/QCAaBHiXaErmpgN4FDXblq+Yzea8qgFfGcpJXNFhlA1o3JVQy2xSZ3D2rL/
+	 PJWvltGJGkPGO+YBhb3VNRQqONQ9+ySRZ59Bpjj1+ejqyNtAFnfn6WMJc049y9EIubhmz
+	 JbwBEplaSbuiXXb5f23KUNj+TuZuUsFOKMOAE2jQsSTVDABsHArGb6AnGWJRF5tnCsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=3kaAJnxK;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=1AXWJ0QP;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCEC606A32D
-	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 16:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCEC606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38B8606A31D;
+	Thu, 17 Dec 2026 16:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38B8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=3kaAJnxK
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=1AXWJ0QP
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqwqM163Yzlfvq6;
-	Thu, 17 Dec 2026 16:15:11 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqwsX6P5TzlfcpF;
+	Thu, 17 Dec 2026 16:17:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:content-type:content-type:in-reply-to
 	:from:from:content-language:references:subject:subject
 	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797524109; x=1800116110; bh=qGlJwr5NI0eepdpB/sWCL9Be
-	k7q/kAsrQqutGP0bOvY=; b=3kaAJnxKric42Nu/V5Im19KcH5nD9GRwERxVpFfx
-	DB1tW0GoYUlO8ueD7va7Y0QIJWoo/mFueoSvwYCCD6LQmpVIpChbJI4Bkw9wzebb
-	iAbWjAXLFVbRIRMuQVfZLiNdb34YQfUUzdq04k4nIMy7qL3LcLHc9jaN6Q4buyw4
-	Xjm47l1mN9r0Sp+3+xu5i8Kw3Bk0RuNw6U3/dAREybBjq62rxfEtEhV9U/WxFRKM
-	l+HQO1sruV5fJGd3CCqkRcyeIbZ/DyswsQEqmZoBnzBweEECHD2NsnX6rLpjvBOB
-	nmtCXLjWHCi1Cz62ssHsEsPL3miA1w1FnlZYs/evpp+llQ==
+	 s=mr01; t=1797524221; x=1800116222; bh=qkqzus3aNv6PI0J58LfsUMIW
+	gg8CJfFF177nvaNXDms=; b=1AXWJ0QP4T+UMS5fsD7TaKgbSSAY5Y6I2wnIN89g
+	ifry0OuRKYJUPp1qkN+WKepVk0qvjAKbUR4zCNtx3UrPYIjcbSXpJkEM48GfHcVT
+	7rGF+h3BqVDKVdlArd9u5eA9/XS3LRIEpRdotDbuV3uWDzOCKbevqYUy/UBq+GBY
+	LqXpUaTyInOh0bM8csLgQJpToJ8gjtmCrKlRI5Cc6Wk/w8qzem7tQP7IRd27i7wP
+	fTimC1qODgjNvOqYtuefLYaqD5JXrQVJ6+EJSGZOr0xc8IHusTPS0q2MoEiTsoCd
+	JuWlS8yAcApcVwoU0SS/Uz8IEA6sdfpA+NA0jhF4podZwA==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id K-e1c6wthPjU; Thu, 17 Dec 2026 16:15:09 +0000 (UTC)
+ id bqUHsk6wyHaI; Thu, 17 Dec 2026 16:17:01 +0000 (UTC)
 Received: from [IPV6:2a00:79e0:2ed2:d:1926:44f4:594:6e36] (unknown [104.135.182.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqwqJ6Lrmzlfvq0;
-	Thu, 17 Dec 2026 16:15:08 +0000 (UTC)
-Message-ID: <8a103fc0-5f9b-4525-899f-1e1d888938da@acm.org>
-Date: Thu, 17 Dec 2026 08:15:08 -0800
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqwsS6603zlfhPN;
+	Thu, 17 Dec 2026 16:17:00 +0000 (UTC)
+Message-ID: <717f1d24-46d9-44de-b150-0c17999429a7@acm.org>
+Date: Thu, 17 Dec 2026 08:17:00 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -71,26 +71,47 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] scsi: ufs: core: Fix UFS PM and clock-gating recovery
+Subject: Re: [PATCH 1/5] scsi: ufs: core: Cancel flush recheck in PM error
+ recovery
 To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
 Cc: Konstantin Vyshetsky <vkon@google.com>,
  Randall Huang <huangrandall@google.com>,
  Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
  Stanley Jhu <stanleyjhu@google.com>,
  "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
+ "Martin K. Petersen" <mkp@kernel.org>, stable@vger.kernel.org,
+ Peter Wang <peter.wang@mediatek.com>, Can Guo <can.guo@oss.qualcomm.com>,
+ John Garry <john.garry@linux.dev>, Hyeoncheol Jeong
+ <hyenc.jeong@samsung.com>, Asutosh Das <quic_asutoshd@quicinc.com>,
+ open list <linux-kernel@vger.kernel.org>
 References: <cover.1797408126.git.powenkao@google.com>
+ <628677859a671cde550a479fdad27e8a99df5801.1797408126.git.powenkao@google.com>
 Content-Language: en-US
 From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <cover.1797408126.git.powenkao@google.com>
+In-Reply-To: <628677859a671cde550a479fdad27e8a99df5801.1797408126.git.powenkao@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 12:47 AM, Po-Wen Kao wrote:
-> This series contains five independent fixes,
+On 12/17/26 12:47 AM, Brian Kao wrote:
+ > +	if (!pm_runtime_status_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
+ > +		if (hba->dev_info.b_rpm_dev_flush_capable) {
+ > +			hba->dev_info.b_rpm_dev_flush_capable = false;
+ > +			cancel_delayed_work(&hba->rpm_dev_flush_recheck_work);
+ > +		}
+ > +	}
 
-Are these really independent? Doesn't patch 4 depend on patch 3, and 
-patches 4 and 5 depend on patch 1?
+Please move this cleanup into the pm_runtime_set_active() success
+path in v2 as you mentioned in your reply to sashiko-bot. Even on
+v5.10..v7.2 where a failing concurrent resume sets runtime_error on the
+W-LUN, it does so only after ufshcd_recover_pm_error() has already
+skipped the W-LUN runtime_error branch, so the lockless
+!pm_runtime_status_suspended() check still clears
+b_rpm_dev_flush_capable and cancels the recheck work while the W-LUN
+returns to RPM_SUSPENDED. Gating it on !pm_runtime_set_active() also
+avoids clearing the flag if activating the W-LUN fails.
+
+Additionally, please follow the coding style used elsewhere in the
+kernel and convert if (a) if (b) ... into if (a && b) ...
 
 Thanks,
 
