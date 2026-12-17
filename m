@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530706;
-	b=Civ4/koKdwY2DD0ON81KRtJ2hxpTCRCwENkz6vvuwz/e/M3Stmsf+hHVkngCkwlWgq9Y
-	 q+tVbo+kcqPPLZSekr3+ClNFJ5gxMYTI8hps1tB+yaw2t7Vnc+QE4lss137k3FfYotX31
-	 wfuBGlvFkxAnvYIp41xgAgM5HuPT6CKiKAgBmdHpcTWYkCrCZ+/Gh6odpCfkiMlgM0Aaz
-	 PXZPFZMusgmEmW+tqIYqwtUItl0yKsOU8aFrEQppFUABEoy3cwuAwNyzdOIPX8tHemwre
-	 HBx6ATT7uFzgB9R6cIT0a1uxkB4nvKjEZM7+UwO5n/WZtQsvkpL0kbSeku2BaxZB06w==
+	t=1797531394;
+	b=gbGbXKyVM8gCT+ST7vusP0RZ0T0GElv0rI0Dx4wWNgN6GHjzdypNruig1LcLJCcNVAhH
+	 s/uG0QqfEvlfJHv1My1DV7FKn5p+tMpzyEywqyE25YTZoP29PLbD/mvwpTVbd0aYplVyj
+	 LbcJx6LhB9xOYpl20XtcVlNwtDN5VhefJBLiN7izych4sm5bPdcRhlSNOfbtU/5xYx2T3
+	 G+PWNv4WYNnMUMEIz5ZjnE4qqMR6m66OPzIuRacS/MPWSiBN3G42ceO1r0whp0w1/WNVx
+	 HJOaFa0Acdbwydr2nfuGCK7f4XAWX/T69w+RT6O/ojDJHKrDzH57uoywwu+YbrLHt1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530706;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LrekBYBWml8WC3hDFb1zPuUipF+lsnvaTcE7PR6GttM=;
-	b=fTgSmGDfr8MPJH/UxeGeIi61kH4tPJ+2/GNZNtlofL5NZM60moC+IBbS+IJiBgV2zVYP
-	 fD+UFhNNBpmVM28UxUVW20PlQy85N2EzSSDPgbdczk8EJfJDRGV8xIBtRAEALxXcRoqoH
-	 UiTgHtS4eWvWQqoZjpYOxJLjPl0AI+wTelOHFsigr2UHwjfnBlJwTPbpWpWWQg007A6YV
-	 cyiLGDyt+Z0Mj5d4y/EcumylOdi0ImczDQayBNPjKHe2KV52juRki5zK3f0NbT2SdsVDG
-	 skVmxgNiamabPM6j9lLU8ywjL00h907jO0SrXpbKCrhSHTL/aDX5PRAMK9QEN0H07gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531394;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+1PyYRoDQZALi6NVvG8avQiiM5nxYCQrvdyiGbk5EkU=;
+	b=x7+4BVpCH9vzdNZ77qPUhY2YX1kaA8ilwSg5+aRAYFi1qhogWZYSFHs2nbLR91kkCZ8G
+	 PY/FczDCHgiQB+cngD8WygjyzIGuFhIhQfKkKrFz+gpDZs+7c7m/80DxZJtOmQTr+djyW
+	 OmAkOOO6y3REIbJqTUloNMqKXqQ+Qc0hknnhvns0rrQYO9ZD/VX+p/J4IHIgd1kE1hCjl
+	 rLAWcDBW6YZ1CkpXSIK9AFk2AF1Q2feGR/MIoPLrlc/vILN4Twq+XUUFLH0tnwQQufS8e
+	 xhtiH1AQy+s2zZtSp9ptgfu4YC57xlqeVTEgLNKSaoOhUOiugxWrhIbcj5VGcbhvLKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyoGu8AS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkNvWrCV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28737606A68A;
-	Thu, 17 Dec 2026 18:05:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35756606A31D
+	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 18:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyoGu8AS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C01F1F000DA;
-	Thu, 17 Dec 2026 18:05:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkNvWrCV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F901F000DC;
+	Thu, 17 Dec 2026 18:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530706;
-	bh=LrekBYBWml8WC3hDFb1zPuUipF+lsnvaTcE7PR6GttM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RyoGu8ASgZJykzjCYyxNMwu5W7CPNAlsfJ5hJWw1ZGFOAGUEruP73AhtYrNVJCUMQ
-	 Xf/sdokugwMmdwfRZrmi+ymDdACqbhxAG2x9L3nRvDUghflsduv/iLW1Uv/EMG1a+E
-	 gvJdAIvLUwA5qOsdZOcIvjVxbiUzAQJihDJNLh7KJtmo+ER4O5lwAjJuSkfmQhM6W9
-	 Vsn+1hSrt+r6O/EQokDVlOCERJ4KkT0UxEw23whfx+qpyXjTdNXk0e8ToCJRRthyS1
-	 IOlDzSchXBT9FZNKxw2mn8f6D3twKvQ2OKJyzlucquYXPVfWtfj8DmBw1nj/sfQW2Z
-	 llBciRfelKfGQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Hannes Reinecke <hare@kernel.org>,
-	linux-scsi@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 12/12] scsi: scsi_dh_rdac: Unlink dh_data from controller list on attach failure
-Date: Thu, 17 Dec 2026 18:01:53 +0000
-Message-ID: <20261217180314.3449707-13-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-In-Reply-To: <20261217180314.3449707-1-lee@kernel.org>
+	s=k20260515; t=1797531393;
+	bh=+1PyYRoDQZALi6NVvG8avQiiM5nxYCQrvdyiGbk5EkU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=mkNvWrCVoXGSFpVk6JrBh89bCSsH+UxUay/1y6U9ZXBiP5V1xCUA1WuyTWB2k2DRT
+	 3T8aJ39qJUEMOteShqpM71hnZzHTLxReKXnhMBby+ldEIhZJJ0px9NAaeA5Nh9COlc
+	 2zfw1nojgoDPopyKe2dFYYQG2vYkek240C5YOUp0yujFy6Kuck19crLxZKHvIoS3Ez
+	 soI8WbjXaFZyBuNrcklNuI3S7LBi1R8Cq/Mn7w4L3trUCjvaB4tTWAqZMCEh/WJ1KP
+	 +kUKFsLiojGMh8wUQFRKdZfOQT/8LfAruQUYctTkvmTY3UlcOCxzLcTLTWP3Lw1LGU
+	 V9hgtigBhCaRw==
+Message-ID: <sashiko-outbox-275888@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 04/12] scsi: scsi_debug: Bound LBA in map_state() to
+ backing store size
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>, linux-scsi@vger.kernel.org
+In-Reply-To: <20261217180314.3449707-5-lee@kernel.org>
 References: <20261217180314.3449707-1-lee@kernel.org>
+ <20261217180314.3449707-5-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -64,48 +60,72 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 18:16:33 +0000
 
-When rdac_bus_attach() fails after initialize_controller() has linked
-h->node onto h->ctlr->dh_list via list_add_rcu(), the clean_ctlr error
-path drops the controller reference and frees h without removing h->node
-or waiting for RCU readers.  If another LUN shares the controller, this
-leaves a freed entry on dh_list and causes RCU list corruption and
-use-after-free.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] scsi: scsi_debug: resp_get_lba_status() emits 0-block descriptor
+  on shrink
+- [Low] scsi: scsi_debug: READ_ONCE(sdebug_capacity) in map_state()
+  races and tears
+--
 
-Remove h->node with list_del_rcu() under list_lock and call
-synchronize_rcu() before freeing h, matching rdac_bus_detach().
+commit 665fb0be811a02724bdabf2b15fd7c68efc09d18
+Author: Lee Jones <lee@kernel.org>
 
-Fixes: 1a5dc166cd88 ("scsi_dh_rdac: update 'access_state' field")
-Closes: https://sashiko.dev/#/bug/linux-709b6172-2315-42e7-8cf9-d99637d787b8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+scsi: scsi_debug: Bound LBA in map_state() to backing store size
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+This commit adds a bounds check in map_state() for LBAs at or beyond
+sdebug_store_sectors, reporting them as unmapped and clamping the
+returned block count to the remaining virtual capacity.
 
-v1 => v2:
- - Rebase onto scsi/for-next (no functional change)
+> diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+> index 305a04bba7a47..015c236768e78 100644
+> --- a/drivers/scsi/scsi_debug.c
+> +++ b/drivers/scsi/scsi_debug.c
+> @@ -4969,6 +4969,14 @@ static unsigned int map_state(struct sdeb_store_in=
+fo *sip, sector_t lba,
+>  	unsigned long index;
+>  	unsigned long next;
+> =20
+> +	if (lba >=3D sdebug_store_sectors) {
+> +		sector_t capacity =3D READ_ONCE(sdebug_capacity);
 
- drivers/scsi/device_handler/scsi_dh_rdac.c | 2 ++
- 1 file changed, 2 insertions(+)
+[Severity: Low]
+Can this READ_ONCE(sdebug_capacity) trigger a KCSAN data race or observe
+a torn 64-bit value on 32-bit architectures?
 
-diff --git a/drivers/scsi/device_handler/scsi_dh_rdac.c b/drivers/scsi/device_handler/scsi_dh_rdac.c
-index 7537862c211b..2f9d906d8254 100644
---- a/drivers/scsi/device_handler/scsi_dh_rdac.c
-+++ b/drivers/scsi/device_handler/scsi_dh_rdac.c
-@@ -772,8 +772,10 @@ static int rdac_bus_attach(struct scsi_device *sdev)
- 
- clean_ctlr:
- 	spin_lock(&list_lock);
-+	list_del_rcu(&h->node);
- 	kref_put(&h->ctlr->kref, release_controller);
- 	spin_unlock(&list_lock);
-+	synchronize_rcu();
- 
- failed:
- 	kfree(h);
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Runtime writers such as virtual_gb_store() update sdebug_capacity with
+plain 64-bit assignments without locking or WRITE_ONCE().  Because
+sector_t is always 64-bit u64, a concurrent virtual_gb update crossing
+the 2^32-sector boundary on 32-bit architectures can tear, producing an
+erroneous block count (either 0 or an inflated value) in GET LBA STATUS.
 
+> +
+> +		*num =3D (capacity > lba) ?
+> +			min_t(sector_t, capacity - lba, U32_MAX) : 0;
+> +		return 0;
+> +	}
+
+[Severity: Low]
+Can setting *num to 0 here cause resp_get_lba_status() to return a
+0-block descriptor with good status when virtual_gb shrinks concurrently?
+
+CPU0                                CPU1
+resp_get_lba_status()
+  check_device_access_params()
+                                    virtual_gb_store()
+                                      sdebug_capacity =3D ...
+  map_state()
+    *num =3D 0;                       <-- capacity <=3D lba
+  put_unaligned_be32(num, arr + 16) <-- 0-block descriptor
+
+resp_get_lba_status() does not check for num =3D=3D 0 after map_state()
+returns, so it serializes a 0-block descriptor with good status instead
+of returning a check condition with LOGICAL_BLOCK_ADDRESS_OUT_OF_RANGE.
+That violates SBC semantics and can stall extent-walking callers that
+advance by lba +=3D num.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217180314.3449=
+707-1-lee@kernel.org?part=3D4
