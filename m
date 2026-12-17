@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497288;
-	b=eAlUtZADz29yyvWEXOMBaFhjmJ1Sd6cHtAJGea4aG1k3Q9ab3Lo/znhyCL/EHz3VCutl
-	 qa/K3K05wqH6Dh5IfIrab3As5MfWVQ5BbZOgVq+n0azQUQvAPRah6+qvay5IErWmoEjJs
-	 OPeO1QlwdpmVpBbPngAjLpPJY+RhZEVJ4tCCqOLV0OapO/zxGTZ6ER3T6z6iI9z75Ljcg
-	 pesdlYwGELKYBF4dTTfEvXBIdguKt/Hhq/JZfoxWGzc9fyO1IR6ZUcOMaIik33CSIDMZF
-	 A1BYoqbOBJZ9sm0hLL+ZSVV/HntqkOBjG/5suARXWWh76hAxu4yWA05CROkA7Cn2bHA==
+	t=1797497290;
+	b=Z3ff/Y8WMUpFOz+09B55xEEmvyAE6YnDm02+pykm0yMWvwFtSlG4OJqAgYJO2wXhjuZ3
+	 3hvYHpXmIaBhcI8Bglohrul9YYM3V54owlpB7SLWuECXTn9oQtHXTB2DInyjjYwAk7tjS
+	 UvVvZRyJVm0GttesPd1eLStmHe70cZUVNsHIt5usIs/OKhm6idL5m5dMx6hWabwppZGR+
+	 /+tqeplOvAr1rBeP6pVoSp3EZ3PnYDUnls5otaWFl5cCG9wTbMqCNhGj4IeGanqwbMCEO
+	 SGJtv5sVVKQQJpwl3yHAfg1oWK3Pzt9osJYZFClnpa0VTwLTRJ2AQO2rYipZlmgLTdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=BrpoI+WHDJr+Jx1e5AFoWYnN018tPsMczw2U7v+eoK0=;
-	b=qBgIY0TmQcA9oBIISVIy02vu6L78s8CCsdEFTuntVI2lMwn3PkiBYSQZ5Wo2K39Q9xoR
-	 ErW4fUQLFNsW2qm0sYP4Vf/Iv+9UEGwkIBtA7/DvUqtpFrakwSANB1eY1B9/9bBC78CQC
-	 YSPr+R6h+v6szAgq3JzbG1ymE063eT0hIFItcCvQJiPvZJpwHsYJfcZCjwIF4VSvJROJ0
-	 UGff419uarRcku7iuI1C0uy+hXMNWrMTmqsKvwLjcZ8arENpvOGf+HpoSJ9FE7kR2r6pX
-	 532RnX2tkicC9dj0yJYni3VxNSLOhjYwkahgUsMDNpQ632p74VeTyUKP70vblf4u4Tg==
+	bh=UwCX+RnZBXgfpkpmpJa4IMzZokfTczVdcGzOz3Ng9Mo=;
+	b=ne81fnFx2LZ4Bbdfmdkk4MfhAS4y9O5fWjukRVNy2MJQXx9bnHy7FUwqgZ/n2jjwi7kR
+	 429ybX149NIvwCfr0HnSi/Z4tbytw/bD2KB7oWQJZV7aD4o0gkwI6XfEsQSdv1VEIeczD
+	 SmX/ByfqnAhU+Jz+Ee0n5kYBvxmMcaX/JDRDJQDZOeGgy139qBRb95kCCGzBbiltx03iK
+	 DveZc+/X7JEQz3lyktGIaIiPKsTBeuiCa89I1lCnDq7WxesiSINbqoESG2bskd/iVrVy6
+	 J6HjQn9j9gPr3P0uUzAQWqWo0M6IwGPajsAvUughwmall5fS+ylqpQND0Oes0oGZs5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VtVIcNuG;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jZpWbU70;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15842606A684
-	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 08:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15842606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64762606A689
+	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 08:48:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64762606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VtVIcNuG
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cc4ac5feaa4so426243a12.1
-        for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 00:47:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jZpWbU70
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b505a2bb1cso500379a91.2
+        for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 00:48:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797497279; x=1798102079; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797497289; x=1798102089; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BrpoI+WHDJr+Jx1e5AFoWYnN018tPsMczw2U7v+eoK0=;
-        b=VtVIcNuGCoRKVYS0nAU5EJT7+0BNru1TFdrXjWpfVN/LA3mch/tLbAV3MtWmV0daPR
-         2TROfnIt+0xaRpEO4/xPlZll5TxvjXGXTvMCR5Gd/XaXDhchXVpDFkrYdsxj30JGiKI2
-         zBU4novg4YBGHG5g4mcGECHdNyDZ5TvmwhjH8350asnNPcRKHTL1oViqnfpBM+qVrrUo
-         SyHhO32zt20BotKqaduMGmpP93UsQ5k5hSZlSF7bgPbl5w7QsFjQUGFyeo5OCaEn2z38
-         oxEcizwDRhCFGryCwrA1Gctr70noGL61ckWSlrjeXIFl4fwbcR26x0kau3POXd7ILUfk
-         uEYQ==
+        bh=UwCX+RnZBXgfpkpmpJa4IMzZokfTczVdcGzOz3Ng9Mo=;
+        b=jZpWbU70yiI+1S8JBq4r31KRyPqchkeEg+g5bltOAW2XShTE7GHX7mBDHhbs4oq8K8
+         nys+ELBvq8KW4L6x9snno0s5Zl0EbOt6EkR1ATEd5NbgG27oPwftn5K+wAZWTA7qBrN9
+         7zuQa+ELfVrp5/NkQYbxk6Wr2tlAnD1MaMLVYgFTS0sJMhuuiPtS6DmT5IvANRbCQvuf
+         D8bKZJlXOgPK9xw9yxnXlfOv/Jr9HpEgpmr7jzwefF49lRi9RCGb65+Z7KpUr1zfeMfa
+         9Az8Pz39O0/PcunbQ7Bu6MK1IBc0H8fOWSuFAzY45J1ygeI+zrisrcC3ShAQGdCBOgh0
+         9Sfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497279; x=1798102079;
+        d=1e100.net; s=20260707; t=1797497289; x=1798102089;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BrpoI+WHDJr+Jx1e5AFoWYnN018tPsMczw2U7v+eoK0=;
-        b=HDhk3mfGAxFf4MOvS9VNrlW+tyu5WQiWQ881pOMSjv79sYqV72nMMNPTezEMfzUXOD
-         tV908kzTIZrmjWGHrcy5Jhk/hPINBWLgkvVM+iFVzarFas79xnbnlQX2D7Y3L3KRUqz8
-         n/t1+tjUAAAiFM+YsjTqhjE19shGf5vuCr3EYtMXz+aa9Swb+IGh2bclK7bA+ABYXhyJ
-         GxJbRWIxjSbWNaNyc+qfej9UjwznxubAT6wjT157HB3wYZxt+f8z6vtEmnlnp+6fr+iw
-         LvG8tGQLIzToVgdPFKRDmqNCH4A8Z8pRv2fs007M4MSNM8B+6Y2a4OE5ygGWCJulL2fJ
-         Hadw==
-X-Gm-Message-State: AB4q+uHWdcnOkP2nHw9E1sX2MXYp+ioM71KKqJpJJ4Ntwq0UYjL4fn6u
-	8ljieDa29VIp88pfOvyP+w5n2SgNNAuT+XsLmdNE5878TzrJq20IOCG97IszdD5dbVb6sRBfOIE
-	OUpDLZI8zYhY1M1oFB8WR4K/m8NynxpMDq6sBAmsC2xgqIPu0kJEFq9pgZsKw3cPVa+9v/bN6FX
-	j7+FBDllsBl4JVrft+zVRNSjvBT0Sg1dBQZxqTo0PSqAnsERD/4whJ
-X-Received: from pgij18.prod.google.com ([2002:a05:6a02:8412:b0:ce2:e25a:dc2c])
+        bh=UwCX+RnZBXgfpkpmpJa4IMzZokfTczVdcGzOz3Ng9Mo=;
+        b=iv+U2KitgV5pQnDO4IX4b7Ny/n46VwIHQC6O+hJ49YHcxR4AB9f/SNqTUlX/csGvEN
+         +8qHWmSAqVTusX9oSrlW/Pt/dZgt4oXidDKYFgAK54PXbgH6frcxvovvpZCTrpFhgC+h
+         YiE9QX0miXjYgWhAsWj2bITS67pyMoWSiTQrelbJPWBAY5572betNyoeulmSfnJVHc0B
+         ZdAlKDrYLjcjEhgA6cWoP3UPZt0ZDfPZZZ778mGPfppp8lsU8K4OEKWVb/IIGIuu/Xn5
+         2w65zxb5PA2rqXZN7xLhew8bPXIAG7jrR7weKry5uhSy/QORWHdAHNAL5FueZHIxPR5Z
+         2xPQ==
+X-Gm-Message-State: AB4q+uF0wRNYARhSpHmOyAQHfELo2GunL3vKMKaOZOTlg9Ya8Wce8A0m
+	XU3IFpRWEmpfCSshQFQlM5LZ1BmJ+TWaZkrOlk03p8OekRB0R77MIwUSz5naVPnR9mKxLBLpySU
+	iHVWyXkNUmOvCj/NmrhUAzOxdZtw2IyeIvLPmGcsbho2r8P5OeLuH7mf60aSo651wgOS4hLMPd3
+	UnSOIzqfcG2d/c5aiBhwUSrB+3HgTi9H4tLfhMTLt7N8mw3w09LXiP
+X-Received: from pfnc23.prod.google.com ([2002:aa7:81d7:0:b0:8e2:54c:98a8])
  (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:e081:b0:3f8:99b4:bef7 with SMTP id adf61e73a8af0-429e58fe1a3mr1409419637.7.1797497279129;
- Thu, 17 Dec 2026 00:47:59 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:47:02 +0800
+ 2002:a17:90b:3841:b0:3b9:52d6:6306 with SMTP id 98e67ed59e1d1-3b9702df42dmr660190a91.51.1797497288244;
+ Thu, 17 Dec 2026 00:48:08 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:47:03 +0800
 In-Reply-To: <cover.1797408126.git.powenkao@google.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -80,8 +80,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797408126.git.powenkao@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <1a9a5c3e1601decaab5c8d9e30fa823f98fae8ae.1797408126.git.powenkao@google.com>
-Subject: [PATCH 2/5] scsi: ufs: core: Skip MCQ CQ polling in EH when HBA is disabled
+Message-ID: <8a75fe777238c16daddd254601e35b721208f53f.1797408126.git.powenkao@google.com>
+Subject: [PATCH 3/5] scsi: ufs: core: Fix ufshcd_hold() hibern8-exit livelock
 From: Po-Wen Kao <powenkao@google.com>
 To: linux-scsi@vger.kernel.org
 Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
@@ -91,48 +91,60 @@ Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.c
 	"Martin K. Petersen" <mkp@kernel.org>, Brian Kao <powenkao@google.com>, stable@vger.kernel.org, 
 	Peter Wang <peter.wang@mediatek.com>, Can Guo <can.guo@oss.qualcomm.com>, 
 	John Garry <john.garry@linux.dev>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
-	Stanley Chu <stanley.chu@mediatek.com>, "Bao D. Nguyen" <quic_nguyenb@quicinc.com>, 
+	Venkat Gopalakrishnan <venkatg@codeaurora.org>, Subhash Jadavani <subhashj@codeaurora.org>, 
 	open list <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
 From: Brian Kao <powenkao@google.com>
 
-Before host reset, ufshcd_err_handler() and ufshcd_abort_all() call
-ufshcd_complete_requests(hba, false), which polls CQTPy in MCQ mode via
-ufshcd_mcq_compl_pending_transfer(). When HCE is already 0 (e.g., after
-a UIC_LINK_OFF_STATE suspend or failed resume), hardware resets CQTPy to
-0 while hwq->cq_head_slot stays non-zero until queues are re-enabled,
-walking empty slots and logging "Abnormal CQ entry!". SDB mode has no CQ
-ring and is unaffected.
+In ufshcd_hold() case CLKS_ON, if hibern8 exit fails in
+ufshcd_ungate_work() or a failed system resume clears is_suspended while
+the link stays in hibern8, ungate_work is no longer queued and the
+"goto start" retry spins forever.
 
-Skip MCQ polling when force_compl is false and the controller is
-disabled, respecting UFSHCI_QUIRK_BROKEN_HCE. The subsequent reset reaps
-any remaining requests via ufshcd_complete_requests(hba, true).
+Return immediately after flush_work(&hba->clk_gating.ungate_work). Since
+active_reqs is already incremented under clk_gating.lock, the state
+cannot leave CLKS_ON, and ufshcd_hold() is synchronous since commit
+078f4f4b34d6 ("scsi: ufs: Ungate the clock synchronously"). On hibern8
+exit failure, ufshcd_uic_pwr_ctrl() marks the link broken and schedules
+EH when !hba->pm_op_in_progress.
 
-Fixes: ab248643d3d6 ("scsi: ufs: core: Add error handling for MCQ mode")
-Suggested-by: Stanley Jhu <stanleyjhu@google.com>
+Fixes: f2a785ac2312 ("scsi: ufshcd: Fix race between clk scaling and ungate work")
 Cc: stable@vger.kernel.org # v6.5+
 Signed-off-by: Brian Kao <powenkao@google.com>
 ---
- drivers/ufs/core/ufshcd.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Backport note: pre-v6.14 kernels use host->host_lock instead of
+clk_gating.lock in the surrounding context line.
+
+ drivers/ufs/core/ufshcd.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index ea5454b2eaf6..f5c193292639 100644
+index f5c193292639..5b3f7004dac3 100644
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -6159,6 +6159,11 @@ static void ufshcd_mcq_compl_pending_transfer(struct ufs_hba *hba,
+@@ -1983,7 +1983,6 @@ static void ufshcd_ungate_work(struct work_struct *work)
+  */
+ void ufshcd_hold(struct ufs_hba *hba)
  {
- 	int i;
+-	bool flush_result;
+ 	unsigned long flags;
  
-+	/* Skip CQTPy polling while disabled; hardware resets CQTPy to 0. */
-+	if (!force_compl && !(hba->quirks & UFSHCI_QUIRK_BROKEN_HCE) &&
-+	    !ufshcd_is_hba_active(hba))
-+		return;
-+
- 	for (i = 0; i < hba->nr_hw_queues; i++) {
- 		if (force_compl)
- 			ufshcd_mcq_compl_all_cqes_lock(hba, &hba->uhq[i]);
+ 	if (!ufshcd_is_clkgating_allowed(hba) ||
+@@ -2006,11 +2005,8 @@ void ufshcd_hold(struct ufs_hba *hba)
+ 		if (ufshcd_can_hibern8_during_gating(hba) &&
+ 		    ufshcd_is_link_hibern8(hba)) {
+ 			spin_unlock_irqrestore(&hba->clk_gating.lock, flags);
+-			flush_result = flush_work(&hba->clk_gating.ungate_work);
+-			if (hba->clk_gating.is_suspended && !flush_result)
+-				return;
+-			spin_lock_irqsave(&hba->clk_gating.lock, flags);
+-			goto start;
++			flush_work(&hba->clk_gating.ungate_work);
++			return;
+ 		}
+ 		break;
+ 	case REQ_CLKS_OFF:
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
