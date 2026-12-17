@@ -1,56 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498669;
-	b=akapDZ4EjDTTJgrHXnhBKzQjhHMhIPeEx41wS5qHTJ9J3611MjmlgJ+m3NILsZgwtqG0
-	 J31BKYfWYrrzQzKdLEa6M5QjZNGl/nxeHJYMzZH3ABMyYGbJ7ZjvHp7ND2x68clyIOC00
-	 mFYefVrif0n34ZymoUWjx0E4zQMtkObgE64aur0ENnCE2hlcbpiSIrORZ064AAIRwBXuS
-	 d03+VAYgA5sL0x4otRPXg0gG5PCLG0DwBCGSz/Xf/uDge88ejLJNYadfeUE6v+7stBUOP
-	 6Zelxo5xSjjA3iyh2OmNpstE5j3zORHGJhdk4bS+S2+HjZPzTa6HcLPpvYYUrPdLZjw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498669;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+Eas7eZldw6Qlq8XZZPziDgdjuyleB1UtSoy8S8ls9w=;
-	b=TIDSg1lZnhJXk2ON4mgfrcu9B4VzxN7XfvCKpOIHzxJaymvE/skkxx1n+IVmRgEzo8ee
-	 tYi+SQwtHCy0Hm4dc/Gyg9KZYpZcMLMNPFki6blBPYgz1sXKQmbTwVULWLc5cTzcWQ1on
-	 5nF0b1aOSwdQsx4MrxTVQ0ISHrxYgWymR7ry6WxsSf7CuXifg0Jzocif5CFGIKoYXbviJ
-	 6w7ieNYQD2xMae7ZiC0t1lNbMhQ0a7V7VScq3zVLDxgHR3bIw5FDHzmJ0ejeKVGdG+qPw
-	 xmkOhAQKB5z5I0IfjF6hqWOhyH3Q4T8xVZ2F3ulVchAULNfqaEq9aQvJYjb/TTpaywg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBbpLzzU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797498999;
+	b=k6aeWwB6i2Wl5jFVWqS2ilsngzEquvx7EL6cDhtCaBfKO/Zit/43l3HluWhnH0n9UqG2
+	 2gFUT0ZEPTdwJh0Uw1IpOShvfmf0Rdytd8aKGbSUfGeyrX9wEoYG+FMzr1hskbSkgYaW8
+	 oCwiirZEoNcWRsd1aJUEwgsJm3QvKjpGcwL38H/WCZQ1AYOLRmnLAxb8cZsYlES8YNSPJ
+	 V/9YLvc+sBKokXH1UeBGNG30ZECCM3k+GcvHHyc90dI/06jAssd55qDvJ5gr5pFv0i+PF
+	 XEYyn6bD3gzC3DiF9ovWUPiwHuKZMUpD5V+67KyvrwFJQ8fYpnQ/bEc5jtHIr6sGkzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498999;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ouDbaRDBLD6j0CQEp89O/IW45mdDIy54XMe95x5z9EE=;
+	b=aKVn6mf6gSmqw2TRCwnav9JdNDNC6kqRDSFB/EljxqgwsNb/fhsFsKCFU/qPG9WqsBJT
+	 6I9V50fBH206aK3x2sV0iFqM0lBn4ZICvkCWThV36a3uqjruGEoFoHAKz8LIBkBy4vkwt
+	 wFDEf/HIZz42YJkeVpof2K/tIjvbuOuQUxK6cpqErP+UU+ro3w3eGOgY5i3nKhzBCo9Eu
+	 yRu8oCmII8R4hv48H8v05sYzQ7NMl8dqupJH0f5wSRaea+1R5NzkIBgl/EO3nBH5qtscg
+	 vTHpizHQcLEk/H3DI7PuT7o3SjxOwvZoIzR5/QFo0ZzfRs3yyn8Tf45FxQgxksU9b/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cciYY6zv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.4
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013004.outbound.protection.outlook.com [40.93.196.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FAE606A33E
-	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 09:11:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56233606A32C;
+	Thu, 17 Dec 2026 09:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56233606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBbpLzzU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6670D1F01564;
-	Thu, 17 Dec 2026 09:11:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797498668;
-	bh=+Eas7eZldw6Qlq8XZZPziDgdjuyleB1UtSoy8S8ls9w=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=SBbpLzzU/QsclB7EM8XTjNKpHDXntCqYq6xt8XQhwGTqaciZ6pu6SR6pncA1y/2GA
-	 Pl3ZNacNm+djzsDuAGFBIsiOBovqKY5kNPhRdCOcuoQ07L0vXB4264OQ+s7KLB1yP8
-	 UYB1Cxz0+ntYUtbu8vpJsPM8e8dKz5kMDEp4KUV0hcQbbJdziHJgHAGrq1Wi4r2/mS
-	 UBX2MZub3XRaaYLScwT18c2Mj0pBBjUKlcMKDF8ChHHUD+PMuDYZTqtyRBYyBiVtvN
-	 fxxH9stA+w+SLpOrg000FCx1bXqlCzn0OhyBrtGs8cUvcpCiu1j+/PM+suFHEtlFt0
-	 mfDlxPVa0MOhQ==
-Message-ID: <sashiko-outbox-274868@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] scsi: ufs: core: Fix PM recovery after failed
- runtime resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Po-Wen Kao" <powenkao@google.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <ab594db50c69d7c66cda68d35c026b8c289bac6a.1797408126.git.powenkao@google.com>
-References: <cover.1797408126.git.powenkao@google.com>
- <ab594db50c69d7c66cda68d35c026b8c289bac6a.1797408126.git.powenkao@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cciYY6zv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MauZSWEFUTbqG3Bto86w8Ifj0iQzQ4B/5dl4JRU+W0GtMlPZ79w2n25GqH8b098VQ53/6jziPCs8uYyWFxzp2iP8d5eEUHoNm1MM4+HYdsQrcZmt7A4lXoXIpjV9jGzpcYZ/1FD6vIRthO0Smky2SnzGTcDIDKfx5VpD0Y2ZDGpCAGCQvQvTCvhyA0hhMc4iwg1uV1RopUDUneYkEjGHHzh0L6+lrfH7JzrYWLwSpLffghGjJdkKZNMGP4ku8pzXXZKPcWly16QKs488sWXbL0nX5qr0aeIiw/Bgsjyk08/ienV1yYjZTRgpYdI0a1BKF2nopmq+uu8VZ84/Gl9hlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ouDbaRDBLD6j0CQEp89O/IW45mdDIy54XMe95x5z9EE=;
+ b=ah3cxR+m6mxJq9oxhw3M7dHh9r+y3MetvaxYEW1BRpcdzt8hyN3jX1/lpInyaknfAEqQvUzgW0f67ZqAV4pTxqJqw70OLdWjOouq7Bf7wrnh54J98z4ISVwed4LPgXO9sfZXnih+bfi1EmkY5joNyvRTZ6Rxsz60T2WYPgaNe5w0nJliLGHhHgyU8wwhz5BK8CSjzXqK2wtXHFgG88LPsYo28sLotXAzWitGC2MBhIgoXcBifuHQLcSDARkf+uMXf6CICVDzmWfYGGW3P4xooc8ncoqRnzsXvtNEF+1+uzs/+ai2aJGCttYAnE8ztRFECNDT3nbku+/wt7Mu86miKg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ouDbaRDBLD6j0CQEp89O/IW45mdDIy54XMe95x5z9EE=;
+ b=cciYY6zvfO3KALk9myzTFYQ7bdyoMqcYgwx4tfVhKYYWfqS8hRFvUHFwAcIlylj79aKbTEfT0JyYiGE7Vk89acz5Nyal0G+YX9BD1QU2SdHBb83UWYE/MYf1kxAmmbDHA4J6pdZ31aXxqqupPdhlyFe1LgeSM/VI9my7wCmgfxG8iOhW4KAG/PwONm+Dw3os8OFAXslTxzjNSB8iaeE1tJIUC4UH2BeEOU/wl/3VIh9AewdmC89udsA/qD3vettkvH1GSuqd47wFh3BWhWDrD4EUbg5+4YcU1D2QSbghErZaQ55zZ04bNtxWgS6ZqB1wndpx7f3PJwDlVJwz3jH/CA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22) by BY5PR12MB4099.namprd12.prod.outlook.com
+ (2603:10b6:a03:20f::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 09:16:32 +0000
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 09:16:32 +0000
+From: Richard Cheng <icheng@nvidia.com>
+To: bhelgaas@google.com,
+	dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com,
+	djbw@kernel.org,
+	karol.wachowski@linux.intel.com,
+	andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org,
+	yangxingui@huawei.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com
+Cc: iweiny@kernel.org,
+	ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev,
+	linux-crypto@vger.kernel.org,
+	qat-linux@intel.com,
+	dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-wireless@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	linux-scsi@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	newtonl@nvidia.com,
+	kristinc@nvidia.com,
+	kaihengf@nvidia.com,
+	kobak@nvidia.com,
+	Richard Cheng <icheng@nvidia.com>
+Subject: [PATCH v4 1/7] PCI: Report inaccessible devices during state restoration
+Date: Thu, 17 Dec 2026 17:16:11 +0800
+Message-ID: <20261217091617.24097-2-icheng@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR02CA0026.apcprd02.prod.outlook.com
+ (2603:1096:4:195::19) To LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,292 +134,140 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:11:08 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BY5PR12MB4099:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3a6c87ef-12a1-4d6f-552c-08df5c1e70d2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261022075727099003|261102130727099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|6133799003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	VQ4pe6DBxsgfRxHoR7/s+EEqZfg3UHcyxvoFzoN2pkTJ3T0kv4CGY5CX90A2Z6H7f33ATJS/oioQGg4UO2nXp2NATyxNiKGfOdSJyhBKc8tUJj4gRCYBgLewYFRRdDFlN7JqpjAJELh8qho+49QIcrRrtNuD5fWGF6WZQsCN3X43JfjbKBDJjwqzbxQpjiltG542ajgu+m2KTGMPkGRZka+XSfB6DEuck7XwPGeNI4CmoSkZt/nNOH2wbgHMaFhTMzmkHZVZBgstKtpfaqOWTLtm2n7niVSTqeHQ5Hf5NrG5E+1qUOhtT1eB2gaGJlY/92nkTCXDO/r7GoH6QxqoMyeqKgj4pPjkOl4mYmI7uYQC9rVa4j70J3MFbLtnPxbj8qn/DUZZX2++00i3pWycgZsaU0XTW9JviXJw9xJNjNixkxHcLhaSWwJCOQhQM74+h+J1q6m7qQ6hIdQVePWiG0E72rl7m39JMfN+nfPFn7dJaEK5EdzftfIcDLOW1gG7X9XGvNS1OsbZ0qeyL01K9dAG06EhX94A80ENyHE3Mzn4a6B5gVMfnTh5JNhEl9tYWA7grdAiJlHBiebTVUslYtIUPqc3VKXx78p5h4INn0idHmBsUnHETUc3OvamoMzRSWvsdU3JPOkHELt+4FpbT5oQC0iWUfZxm2VBBbOiynnGLZRlLhKqs7rtBJyJNZucFtIzuAXidUGM56HXYExaxw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261102130727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(6133799003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?JoUNGAyP3X6HowP0Wk7t0t3gsAxEXJQSUsoyEsTSVAjdb2/OUws4DhegMUyp?=
+ =?us-ascii?Q?LL2yj7oMu+963PqFI2FzWaPyJY3TEn6XFPb82t17MMu8GwLC2wWLW1Ebz/4z?=
+ =?us-ascii?Q?2dIrC+4u2dob2bKUrz0qMxky61WqSWPO+WTtnUSd7e65uQMyZI1bzSLVraJt?=
+ =?us-ascii?Q?dukLqvfTS5WqvZ3QenDL+e8ggM1TC7dsFLREHqZzfbdjVaLaTFDyiDhf+sFo?=
+ =?us-ascii?Q?TQfyjaVFdv5ubRxDu/gQax1g7g7Jld1yTHkj29zlOdi59zEOg8FgHPQy2uQP?=
+ =?us-ascii?Q?WeTAHe7ONcmVOZ50StXmWV/VZRlZdqQU1f+H4/rnE7mYdAed9C5DVIBfA5xM?=
+ =?us-ascii?Q?kDPUV322DgarUwr/jcBFwNbvk9iJbgCHLWJvGrz9DqF4MPkEeTn0pz59He/x?=
+ =?us-ascii?Q?lq4YYXIw0QVdT37PDgaPYyksfrol+B1IISN8ExMlXRTd63WEREXD7Q0vx0oo?=
+ =?us-ascii?Q?HlMCOZ3OaxmR/kqndygGzCim320k7VfeKHowtLVrsWD0Cb0J3kjVAWwxCstL?=
+ =?us-ascii?Q?nCMUfvwBp/2xlDYdUttJ/CfFS5+rrSVR5vLRPT2wpt5QZwxOGfLt+8kt9BL0?=
+ =?us-ascii?Q?F2TBvSXuhrv/ZhLzmsvxwT40cljH94LP2tcNDlXwk5NmP8zOyytZQWj0x4+u?=
+ =?us-ascii?Q?TOq9kVjadAOlXvHXRAGq+tSkB1Tkj4N4LSiGh6W5LwPStzOmhQt9Ex0C5vf0?=
+ =?us-ascii?Q?MoyXfx7VEU08fiSdwBmNz2H3U62VTOIgDwg6HC8/5MFAYZfPBMqe9CmsvNPd?=
+ =?us-ascii?Q?DRTvXN59JhYevTbWQWPVNt4S8mMGyJJpUlrxbvnOk2FTegS8JI34xch/gYMz?=
+ =?us-ascii?Q?qby1qxUA2jc4YHx2u34hii/3LQ+aQXIhtqAtRxMqxiFAmE7JmAzU8VDH4N/E?=
+ =?us-ascii?Q?sNghIiugGikNOatkFS/Bebhdu55zPEBFR4YcIg1CUdEE54V2T0bQ56QJKGub?=
+ =?us-ascii?Q?viIidNqLWav0bXEGJzlFCGbAXP3ootzIWaHObgpWLr8FUMMPML8cQJVxNtKn?=
+ =?us-ascii?Q?xYYgQHeyzllWKpLKNQxb6WJVrjIOCTgFvXLoQtj4dvkS1NeoKWaB9w+BGfcm?=
+ =?us-ascii?Q?jhgyGAzDM/P4gf2AlpQctdOeeOrtuMTtE5jCbvfxo7qNc4gAFQGegHB4SYW7?=
+ =?us-ascii?Q?mMgFi3sMt7NkBaM+jfo32Ze/Wpzy3C3I1g590lobg4WmMlEQQGYZ36Fu0RDu?=
+ =?us-ascii?Q?vgwKOtBlOS6BjXjq48durLNhaKkfN8uypm7oprPC0/oD50HHDT5wOwMJJgZr?=
+ =?us-ascii?Q?jmAmiKSHsQbnUb4LOZmfrki7TViy3SNXxIhN7qafMyBqTLG/44/IqcNdqqij?=
+ =?us-ascii?Q?NhX/gyE3NNO+SA8zU4aoFHCsgjMipBpnJpdt/aVqIB0ywtSwsWEZ3JA1uQcr?=
+ =?us-ascii?Q?u4HqemrcUN5rTb9hh0Ae9imUj9QVSn14Tf4gLxx9JwdvwNndfFBeAne0RzC4?=
+ =?us-ascii?Q?r54no0Y/RgxPf3U9v30T/V9XArULsT78mdC9iij76yNNahRlWDaZNja8Js4p?=
+ =?us-ascii?Q?nXFns5h+oDuZQbw9HF69GE7s1L/w7HkS8StZstuWCxyao8Tz3KFnLQAhhrnD?=
+ =?us-ascii?Q?V36V5m5I8aSUSPofU9PQkLZYChJyh9ZpTsLWaAGG635p9DBYFO16NEOX5RCr?=
+ =?us-ascii?Q?6v5SEL8WcglktdTDm9A7DYFdv65IlCYQuHiKv6Lm6pUL1v+i1KE3gMZKaNbV?=
+ =?us-ascii?Q?xPbiVDbJFmLPFQ8E3vaQEHcqMoxXa9KKCMVs2Iw8nwIxDZCY?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a6c87ef-12a1-4d6f-552c-08df5c1e70d2
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:16:32.4288
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xpuwkangeulRMcrtLI5eVEecSXOVzVkMsDxgJr7zc078PNYlY+VVQHbvraxYzgoY4SR/BKWuXOOoyWPX4biD+g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4099
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] scsi: ufs: __ufshcd_wl_resume() misses UFSHCD_STATE_ERROR in
-  guard and EH
-- [High] scsi: ufs: W-LUN runtime resume retry underflows request_queue
-  pm_only
-- [Medium] scsi: ufs: shutting_down race in __ufshcd_wl_resume() causes
-  W-LUN UAF
-- [Medium] scsi: ufs: ufshcd_recover_pm_error() bypasses genpd and host
-  runtime_resume
-- [Medium] scsi: ufs: shutdown and remove do not flush eh_work before
-  W-LUN resume
-- [Medium] scsi: ufs: disabling W-LUN RPM in EH breaks
-  __ufshcd_suspend_prepare()
-- [Medium] scsi: ufs: host_sem vs device_lock AB-BA deadlock in
-  ufshcd_remove()
-- [Low] scsi: ufs: unlocked plain read of ufshcd_state in
-  __ufshcd_wl_resume()
---
+In pci_restore_state(), the origin assumption is that the device is
+accessible throughout restoration process and the caller doesn't know
+whether it fails or not.
 
-commit 717fe808141ded74e49504a1d694f6367e8beb29
-Author: Brian Kao <powenkao@google.com>
+A device can become inaccessible at anytime. Continu restoration can
+trigger additional errors in such case. Plus reset and state restoration
+can fail independently, they do not guarantee the success or fail of each
+other.
 
-scsi: ufs: core: Fix PM recovery after failed runtime resume
+Check config space accessibility before and after the restoration.
+Return -EIO if the check fails so the callers can decide how to handle
+restoration failure.
 
-This commit updates UFS error handling and W-LUN runtime resume to
-schedule fatal EH on resume failures, fast-fail retried W-LUN resumes
-while fatal EH is scheduled, disable W-LUN runtime PM during EH, and
-activate suspended HBA/W-LUN devices and queues in
-ufshcd_recover_pm_error().
+Signed-off-by: Richard Cheng <icheng@nvidia.com>
+---
+ drivers/pci/pci.c   | 18 +++++++++++++++++-
+ include/linux/pci.h |  4 ++--
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-> index 5ebfb43ab4671..b4c0c1536bd05 100644
-> --- a/drivers/ufs/core/ufshcd.c
-> +++ b/drivers/ufs/core/ufshcd.c
-> @@ -6891,6 +6891,8 @@ static void ufshcd_err_handling_prepare(struct ufs_=
-hba *hba)
->  	 */
->  	pm_runtime_get_sync(hba->dev);
->  	ufshcd_rpm_get_sync(hba);
-> +	/* Skip pending resume before reset. */
-> +	__pm_runtime_disable(&hba->ufs_device_wlun->sdev_gendev, false);
->  	if (pm_runtime_status_suspended(&hba->ufs_device_wlun->sdev_gendev) ||
->  	    hba->is_sys_suspended) {
->  		enum ufs_pm_op pm_op;
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba8144..ef274cd4e48c 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -1880,9 +1880,19 @@ static void pci_restore_config_space(struct pci_dev *pdev)
+ /**
+  * pci_restore_state - Restore the saved state of a PCI device
+  * @dev: PCI device that we're dealing with
++ *
++ * Return: -EIO if config space appears inaccessible before or after
++ * restoration, or 0 otherwise.
+  */
+-void pci_restore_state(struct pci_dev *dev)
++int pci_restore_state(struct pci_dev *dev)
+ {
++	int ret = 0;
++
++	if (!pci_dev_config_accessible(dev, "restore state")) {
++		ret = -EIO;
++		goto out;
++	}
++
+ 	pci_restore_pcie_state(dev);
+ 	pci_restore_pasid_state(dev);
+ 	pci_restore_pri_state(dev);
+@@ -1905,7 +1915,13 @@ void pci_restore_state(struct pci_dev *dev)
+ 	pci_enable_acs(dev);
+ 	pci_restore_iov_state(dev);
+ 
++	/* The device may have disappeared during restoration. */
++	if (!pci_dev_config_accessible(dev, "restore state"))
++		ret = -EIO;
++
++out:
+ 	dev->state_saved = false;
++	return ret;
+ }
+ EXPORT_SYMBOL(pci_restore_state);
+ 
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557a60..f4c86ac3dcfa 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1528,7 +1528,7 @@ void pci_unmap_rom(struct pci_dev *pdev, void __iomem *rom);
+ 
+ /* Power management related routines */
+ int pci_save_state(struct pci_dev *dev);
+-void pci_restore_state(struct pci_dev *dev);
++int pci_restore_state(struct pci_dev *dev);
+ struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev);
+ int pci_load_saved_state(struct pci_dev *dev,
+ 			 struct pci_saved_state *state);
+@@ -2213,7 +2213,7 @@ static inline u64 pci_get_dsn(struct pci_dev *dev)
+ 
+ /* Power management related routines */
+ static inline int pci_save_state(struct pci_dev *dev) { return 0; }
+-static inline void pci_restore_state(struct pci_dev *dev) { }
++static inline int pci_restore_state(struct pci_dev *dev) { return 0; }
+ static inline int pci_set_power_state(struct pci_dev *dev, pci_power_t state)
+ { return 0; }
+ static inline int pci_set_power_state_locked(struct pci_dev *dev, pci_power_t state)
+-- 
+2.43.0
 
-[Severity: High]
-Does calling ufshcd_rpm_get_sync(hba) before __pm_runtime_disable()
-underflow request_queue.pm_only on every failed W-LUN runtime resume?
-
-When the initial __ufshcd_wl_resume() fails, sdev_runtime_resume() still
-calls blk_post_runtime_resume(q), which sets q->rpm_status to RPM_ACTIVE
-and decrements q->pm_only from 1 to 0 while wlun_dev stays RPM_SUSPENDED
-with runtime_error =3D=3D 0.  Calling ufshcd_rpm_get_sync(hba) here trigger=
-s a
-second sdev_runtime_resume() into the new -EIO fast-fail path.
-
-Without commit 657d7c48b84f ("block: Keep RPM_ACTIVE in
-blk_pre_runtime_resume() when already active") in this tree,
-blk_pre_runtime_resume() unconditionally resets q->rpm_status to
-RPM_RESUMING, so blk_post_runtime_resume() calls blk_clear_pm_only(q) a
-second time.  That underflows q->pm_only to -1, triggers
-WARN_ON_ONCE(pm_only < 0), and leaves non-PM requests to ufs_device_wlun
-stalled in blk_queue_enter().
-
-[Severity: Medium]
-Does disabling W-LUN runtime PM here defeat the -EIO abort in
-__ufshcd_suspend_prepare() and leave hardware active across system sleep?
-
-When runtime_error =3D=3D 0 and disable_depth > 0 on an RPM_SUSPENDED W-LUN,
-rpm_resume() returns -EACCES without calling __ufshcd_wl_resume().
-__ufshcd_suspend_prepare() explicitly ignores -EACCES and lets system
-suspend proceed:
-
-CPU0 (eh_wq)                      CPU1 (system suspend)
-ufshcd_err_handling_prepare()
-  __pm_runtime_disable(wlun, ...)
-  ufshcd_vops_resume()
-                                  __ufshcd_suspend_prepare()
-                                    ufshcd_rpm_resume() -> -EACCES
-                                  ufshcd_wl_system_suspend()
-                                    down(&hba->host_sem)  <-- blocks
-ufshcd_reset_and_restore() fails
-ufshcd_err_handling_unprepare()
-  pm_runtime_enable(wlun)
-up(&hba->host_sem)
-                                    pm_runtime_suspended(dev) =3D=3D true
-                                    goto out  <-- skips suspend
-
-If reset and restore fails (skipping ufshcd_recover_pm_error()),
-ufshcd_wl_system_suspend() sees pm_runtime_suspended(dev) as true, sets
-is_sys_suspended =3D true, and returns 0 with clock scaling and the vendor
-resources enabled by ufshcd_vops_resume() still active during system
-sleep.
-
-[ ... ]
-
-> @@ -6959,27 +6963,48 @@ static void ufshcd_recover_pm_error(struct ufs_hb=
-a *hba)
->  	hba->is_sys_suspended =3D false;
-> =20
->  	/*
-> -	 * Ensure the parent's error status is cleared before proceeding
-> -	 * to the child, as the parent must be active to activate the child.
-> +	 * Ensure the parent's error or suspended status is cleared before
-> +	 * proceeding to the child, as the parent must be active to activate
-> +	 * the child. A failed runtime resume leaves RPM_SUSPENDED with
-> +	 * runtime_error =3D=3D 0.
->  	 */
-> -	if (hba->dev->power.runtime_error) {
-> -		/* hba->dev has no functional parent thus simplily set RPM_ACTIVE */
-> -		pm_runtime_set_active(hba->dev);
-> -		resume_sdev_queues =3D true;
-> +	if (hba->dev->power.runtime_error ||
-> +	    !pm_runtime_active(hba->dev)) {
-> +		struct device *parent =3D hba->dev->parent;
-> +
-> +		if (parent)
-> +			pm_runtime_get_sync(parent);
-> +		__pm_runtime_disable(hba->dev, false);
-> +		if (!pm_runtime_set_active(hba->dev))
-> +			resume_sdev_queues =3D true;
-> +		pm_runtime_enable(hba->dev);
-> +		if (parent)
-> +			pm_runtime_put_sync(parent);
->  	}
-
-[Severity: Medium]
-Can calling pm_runtime_set_active(hba->dev) on !pm_runtime_active(hba->dev)
-desynchronize genpd and host driver PM state?
-
-!pm_runtime_active(hba->dev) is true here when pm_runtime_get_sync(hba->dev)
-in ufshcd_err_handling_prepare() failed, after genpd_runtime_resume()
-rolled back (genpd_stop_dev(), genpd_power_off(),
-genpd_drop_performance_state()) or a host runtime_resume callback failed or
-never ran.  ufshcd_err_handling_prepare() does not run genpd or the host
-dev_pm_ops.runtime_resume callback.
-
-If ufshcd_reset_and_restore() still succeeds and this block marks hba->dev
-RPM_ACTIVE, the next runtime suspend calls genpd_stop_dev() a second time,
-overwrites rpm_pstate with 0, and underflows clock or PHY runtime PM
-counts in host drivers such as ufs_rockchip_runtime_suspend()
-(host->ref_out_clk) and ufs_mtk_runtime_suspend() (host->phy_dev).
-
-[ ... ]
-
-> @@ -10607,6 +10632,10 @@ static int __ufshcd_wl_resume(struct ufs_hba *hb=
-a, enum ufs_pm_op pm_op)
->  	int ret;
->  	enum uic_link_state old_link_state =3D hba->uic_link_state;
-> =20
-> +	/* Fail retries fast while runtime_error is 0; fatal EH recovers PM. */
-> +	if (hba->ufshcd_state =3D=3D UFSHCD_STATE_EH_SCHEDULED_FATAL)
-> +		return -EIO;
-> +
->  	WRITE_ONCE(hba->pm_op_in_progress, true);
-
-[Severity: High]
-Does this fast-fail guard miss UFSHCD_STATE_ERROR?
-
-When Hibern8 exit fallback (ufshcd_link_recovery()) or link-off resume
-(ufshcd_reset_and_restore()) fails inside __ufshcd_wl_resume(), it sets
-hba->ufshcd_state =3D UFSHCD_STATE_ERROR.  ufshcd_force_error_recovery() ->
-ufshcd_schedule_eh_work() is then a no-op because it checks
-hba->ufshcd_state !=3D UFSHCD_STATE_ERROR, so eh_work is never queued and
-ufshcd_state remains UFSHCD_STATE_ERROR.
-
-Because wlun_dev stays RPM_SUSPENDED with runtime_error =3D=3D 0, later res=
-ume
-retries bypass this guard.  On a transient failure, a retry resets
-ufshcd_state to UFSHCD_STATE_RESET and activates W-LUN without
-ufshcd_recover_pm_error() running, leaving consumer LUNs stalled in
-blk_queue_enter(); on a permanently dead HBA, every retry re-runs
-ufshcd_vops_resume() and full reset loops.
-
-[Severity: Low]
-Is this unlocked plain read of hba->ufshcd_state a data race?
-
-Writers such as ufshcd_schedule_eh_work() and ufshcd_err_handler() update
-hba->ufshcd_state under hba->host->host_lock, while __ufshcd_wl_resume()
-reads it without host_lock or READ_ONCE().  Besides being a KCSAN data
-race, if ufshcd_schedule_eh_work() sets UFSHCD_STATE_EH_SCHEDULED_FATAL
-between this check and WRITE_ONCE(hba->pm_op_in_progress, true),
-__ufshcd_wl_resume() misses the fast-fail path and runs
-ufshcd_vops_resume() and Hibern8 exit unnecessarily before failing.
-
-[ ... ]
-
-> @@ -10704,6 +10731,11 @@ static int __ufshcd_wl_resume(struct ufs_hba *hb=
-a, enum ufs_pm_op pm_op)
->  	if (!ret)
->  		ufshcd_clk_gating_resume(hba);
->  	WRITE_ONCE(hba->pm_op_in_progress, false);
-> +	if (ret) {
-> +		ufshcd_update_evt_hist(hba, UFS_EVT_WL_RES_ERR, (u32)ret);
-> +		if (!hba->shutting_down)
-> +			ufshcd_force_error_recovery(hba);
-> +	}
->  	return ret;
->  }
-
-[Severity: Medium]
-Can the unlocked check of hba->shutting_down here race with ufshcd_remove()
-and cause a use-after-free of hba->ufs_device_wlun in ufshcd_err_handler()?
-
-In runtime PM context, __ufshcd_wl_resume() holds neither hba->host_sem
-nor hba->host->host_lock, while ufshcd_remove() sets hba->shutting_down
-under host_sem and later calls scsi_remove_host() without flushing
-hba->eh_work:
-
-CPU0 (runtime PM / eh_wq)         CPU1 (ufshcd_remove)
-__ufshcd_wl_resume() fails
-  !hba->shutting_down =3D=3D true
-                                  down(&hba->host_sem)
-                                  hba->shutting_down =3D true
-                                  up(&hba->host_sem)
-                                  ufshcd_rpm_get_sync()  <-- waits
-  ufshcd_force_error_recovery()
-  return -EIO
-                                  scsi_remove_host()
-                                    ufshcd_sdev_destroy()
-                                      hba->ufs_device_wlun =3D NULL
-                                      ... frees sdev
-ufshcd_err_handler()
-  ufshcd_rpm_get_noresume(hba)  <-- NULL deref / use-after-free
-
-ufshcd_err_handler() dereferences hba->ufs_device_wlun before acquiring
-host_sem or checking hba->shutting_down, and destroy_workqueue(hba->eh_wq)
-does not run until ufshcd_hba_exit().
-
-[ ... ]
-
-> @@ -11044,6 +11076,10 @@ static void ufshcd_wl_shutdown(struct scsi_devic=
-e *sdev)
->   */
->  void ufshcd_remove(struct ufs_hba *hba)
->  {
-> +	down(&hba->host_sem);
-> +	hba->shutting_down =3D true;
-> +	up(&hba->host_sem);
-> +
->  	if (hba->ufs_device_wlun)
->  		ufshcd_rpm_get_sync(hba);
->  	ufs_hwmon_remove(hba);
-
-[Severity: Medium]
-Should ufshcd_remove() and ufshcd_wl_shutdown() flush hba->eh_work after
-setting hba->shutting_down and before calling ufshcd_rpm_get_sync(hba)?
-
-If a failed W-LUN runtime resume just queued eh_work with
-UFSHCD_STATE_EH_SCHEDULED_FATAL and shutdown or removal runs before
-eh_work clears that state in ufshcd_err_handler(), ufshcd_rpm_get_sync(hba)
-hits the new -EIO fast-fail path and leaves W-LUN suspended.  In
-ufshcd_wl_shutdown(), __ufshcd_wl_suspend(hba, UFS_SHUTDOWN_PM) then fails
-with -EBUSY, skipping START_STOP(UFS_POWERDOWN_PWR_MODE) and
-ufshcd_suspend(hba); in ufshcd_remove(), sd_remove() fails to resume the
-supplier W-LUN, marking consumer disks dead and skipping cache sync.
-
-[Severity: Medium]
-Does acquiring hba->host_sem in ufshcd_remove() introduce an ABBA deadlock
-with device_lock(hba->dev) during system suspend/resume?
-
-ufshcd_wl_system_suspend() acquires hba->host_sem and holds it across
-device_suspend(hba->dev) and device_resume(hba->dev) until
-ufshcd_wl_resume() releases it, whereas ufshcd_remove() is invoked under
-device_lock(hba->dev) by device_release_driver_internal():
-
-CPU0                              CPU1
-----                              ----
-lock(&hba->host_sem)
-                                  lock(&hba->dev->mutex)
-lock(&hba->dev->mutex)
-                                  lock(&hba->host_sem)
-
- *** DEADLOCK ***
-
-CPU0: ufshcd_wl_system_suspend() ... device_resume(hba->dev)
-CPU1: pciehp_ist() -> device_release_driver_internal() -> ufshcd_remove()
-
-If a hot-pluggable PCIe UFS controller is unplugged or replaced during
-system sleep, pciehp_resume_noirq() wakes non-freezable pciehp_ist()
-before child hba->dev resumes, hanging system resume and hotplug removal
-indefinitely.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797408126.gi=
-t.powenkao@google.com?part=3D5
