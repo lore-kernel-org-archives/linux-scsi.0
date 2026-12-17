@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527642;
-	b=kiHWoAcQNTOhAknjQMrmKZLXurQQ0AEhbmaG8+EcKFwlrgUDuyAQ7MCSurbB0I02D7MX
-	 OLvEDdjTwBDzTthEJLBqoZ4Pa5e6ovTeuyoeggotQ8VXvXmhTnAjOPCRxrWETme+gruyy
-	 VebddMc/tmRVFFwkH3/PmKtlnVZECA+EgEsis9N59N+2LXzCraFkImbDMs7pvOxcr4cXx
-	 0kS1mgX187pCEk0RiGxMv9sUX9hbdKl9Gv+y+3nYxirAAzd91VWfQsqkg2Mr6Zrmgcv7y
-	 ddPObaffe/bS56vLrNWr7XprjXvqk2grA+Ibl1rDmhA3Xx++IWsCbcpzYsEGw9DpkRw==
+	t=1797530600;
+	b=bQ4CWQ8dpFy+KUjonp2hHIY+16CJrRlaTWUphNpoCSPxA4z1VPLSu15xglbt6Qvw+47a
+	 Tu7055mrZ2HUnFcxmXVtG4qup9eHCOTqNWjjjtT3p0EPXrUfGARz7/eCL1Nip8PbCkfKS
+	 k1/NnE8VAjbfOLXd0jxwPVSIcCbJrWxFuSgUUTVrzrap+74yMB/FlS3riSj8WjdliRItU
+	 8w39+xLu8My1A59V2QcNWcQdTDe0ZrO2EFoCRFNiUuaIJb6B3Bkm5yjPe4gVk6MSNGI4D
+	 AbRi7oBo4+Ijvb6fFfwIpub6Oh+TYtjI4Is0l3+5/MU0yzSUHhs6wbk49TCVWPbE04A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527642;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9s3JEW5DDrZ9D9AZ5uSVWU9At3QiNFwylXs5crOAyWo=;
-	b=IPWbl+leD/w6apqAm0wsSKOwqfRJ4V/YvahnmUCDrGI+56ci02N6zBoGvgFlFS0QFfs/
-	 YPwSaERTsjuJsoTAV8iSZ2KTBl7D1HBYz3HXlePJFt1ZDT9yljqzu90pjlzzzIJF6W9No
-	 NcBDyNy1Y3s64VukJF3wocjwYjtIhY2/EY3yAeuKzp4eIDvagv6GESA5ku00Jz15x8iFc
-	 PXiw5bvLZdSQmH1c5OE67QMtvFWJLYZZjS6Qkl6mfaAUmYINwCA121MICV0GeGm6A1Hfl
-	 VdxIY3lqCouuTePgq3xOdrBmlE9qztv6ySVlZ09O1SdGX2XLOpRRvzfCyiEAjPDRPSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530600;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=n8CutcHohbKpXeDhQNS24wIIQ0uaeuOq0Prc77CTzbA=;
+	b=E6DbwqT7+LXjLP/rhICX08y2gZgRO7ZT8LnOkRvV/rvo8LnJGS4OjC7dgbDolsAI5lCj
+	 nq2eIVveLGrHByH7Kp8DcCHGS0o9u2CZUFIlpuimI1IT2Sd8fsgozAUvmC8F7SHQkv1GY
+	 kfla2uqp5ump+vD+LF5OT8eWsAG5XDIUg7W4VUCiCtV8E7DCec3bp3qz+JeO03IEuwwea
+	 OhQ1F9t7G0Xn5GHZU5AEtpf4slJRZyt4W/wAdD2GQebxy+go9KNj+MeXfYWBVrBTc/iS7
+	 uSynoVjD5g2aGaOB2VX8h9ZOe8eDH0pJ+nPlrPYq0km9awvFvqK4FxbSBVJrKKzghig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rE7irGco;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi1C5309;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77677606A68F;
-	Thu, 17 Dec 2026 17:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77677606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D539606A33E;
+	Thu, 17 Dec 2026 18:03:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rE7irGco
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqy7F6D9dzlfvq0;
-	Thu, 17 Dec 2026 17:14:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797527640; x=1800119641; bh=9s3JEW5DDrZ9D9AZ5uSVWU9A
-	t3QiNFwylXs5crOAyWo=; b=rE7irGcoxKlQwT/95GTgvinZYAaOmVCCkz8JC+VN
-	cVBSQRdzdjjB145IinkVFjWwNCGokPqTEuRqHuPViPh/gDH0wTXenN6nGRYX0Tjd
-	UP0NQ8fRjACnbGppivFseMd78n3/JwYOgqRhbJvItEDMbZN7oA0ydRv5NVEu1F0R
-	21+ZdpFdyrW1NISNPKSn4NArpZRPYOc/3apYm65tulXlHr0dgBe2AlidWSBvv+7H
-	oZJpbG6ofEiSUYw/8LEvHQMHYhyZBV45x/Imbeo9jyFY8B3l1giJYwZ399D+3KVJ
-	xhQC1Qp593Vty4KXke8RBtYKoFgk03yxX+Cy/clG3kIkfg==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 4i9Bzcya0ahy; Thu, 17 Dec 2026 17:14:00 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:1926:44f4:594:6e36] (unknown [104.135.182.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqy7C6T9czlfvpy;
-	Thu, 17 Dec 2026 17:13:59 +0000 (UTC)
-Message-ID: <75d0061f-1d21-4c22-bd0b-941cb3219be5@acm.org>
-Date: Thu, 17 Dec 2026 09:13:59 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi1C5309
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6DF1F000DA;
+	Thu, 17 Dec 2026 18:03:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797530600;
+	bh=n8CutcHohbKpXeDhQNS24wIIQ0uaeuOq0Prc77CTzbA=;
+	h=From:To:Cc:Subject:Date;
+	b=Yi1C5309zwCTdf5rvBS4hi/9wthVxYWFtRkWuWLyJqNQKOnn7RIAQC/mjPR5jQiUp
+	 +yHXsYfKvSd1b7dsp5rs1hqcJAoKRB/Q6CxD6jMGSBUgQ+h1+eCmOw5StICQShWDbC
+	 Vn+zdWHL6rKj4RDckA7VzctfrzQ2oENRjaodfDfAUvoar8IrHH4EbGAQOSxTLpJiXv
+	 C9ht1uUuLtPPdwjR8aZVFJfDcopnTFgumzmNJgF23whbxhoZtJ/3AN4Xp1ooJRBX0L
+	 KcMVzX1oLcYVdKyrym59MbtaUKBIWqS3beLsvjrMNg1ZVUcRDV+MgnR0mQjmcEqmUK
+	 W37JlrEtds2EA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Chaitra P B <chaitra.basappa@broadcom.com>,
+	Chandra Seetharaman <sekharan@us.ibm.com>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Douglas Gilbert <dgilbert@interlog.com>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@SteelEye.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	linux-scsi@vger.kernel.org,
+	Louis Sautier <sautier.louis@gmail.com>,
+	MPT-FusionLinux.pdl@avagotech.com,
+	MPT-FusionLinux.pdl@broadcom.com,
+	Nagalakshmi Nandigama <Nagalakshmi.Nandigama@lsi.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	Sathya Prakash <sathya.prakash@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>
+Subject: [PATCH v3 00/12] scsi: Fix Critical and High issues reported by Sashiko
+Date: Thu, 17 Dec 2026 18:01:41 +0000
+Message-ID: <20261217180314.3449707-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -70,37 +75,84 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] scsi: avoid an RCU barrier on every SCSI host
- release
-To: Qiliang Yuan <qiliang.yuan@linux.dev>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 5:58 PM, Qiliang Yuan wrote:
-> Releasing a SCSI host waits for an RCU barrier, even though only hosts
-> that ran error handling have a callback to wait for. This makes every
-> host removal slower, for example an iSCSI logout or a virtio-scsi
-> unplug.
-> 
-> Patch 1 makes scsi_debug free its error injection entries with
-> kfree_rcu(), so that its module exit no longer relies on the host
-> release barrier. Patch 2 calls rcu_barrier() only for hosts that queued
-> an error handling callback.
-> 
-> Removing one scsi_debug host gets 31% faster and removing sixteen
-> hosts in one write 33% faster.
-For the series:
+These issues were reported by Sashiko.
 
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+This v3 series reworks scsi_debug COMPARE AND WRITE zone state handling
+so a miscompare leaves ZBC write pointers and zone states unchanged, and
+updates the _base_build_nvme_prp() kernel-doc return description in
+mpt3sas.
 
-Thanks!
+v2 => v3:
+ - Rebase onto latest linux-next
+ - scsi_debug (patch 1): split lockless LBA/length/write-protect checks
+   into check_device_access_bounds(), validate ZBC write constraints
+   under sdeb_meta_write_lock() without opening the zone early, and only
+   open/advance the write pointer after comp_write_worker() succeeds
+ - scsi_debug (patches 2-3): rebase onto updated patch 1
+ - mpt3sas (patch 8): update _base_build_nvme_prp() kernel-doc to
+   document the new int return value
 
-Bart.
+v1 => v2:
+ - Fix prp_entry_phys -> prp_entry_dma typo in the commit message of
+   patch 05 and collect Acked-by from Arnd Bergmann
+ - Add two mpt3sas follow-ups suggested by Bart Van Assche: only insert
+   a PRP chain entry when more data pages remain (patch 07) and bounds-
+   check NVMe encapsulated transfers against the PCIe SGL buffer size
+   with error propagation (patch 08)
+ - Rebase onto scsi/for-next (which already includes commit
+   46846939d5f3 ("scsi: scsi_dh_rdac: Move err = SCSI_DH_OK into else
+   branch"))
+
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Bart Van Assche <bvanassche@acm.org>
+Cc: Chaitra P B <chaitra.basappa@broadcom.com>
+Cc: Chandra Seetharaman <sekharan@us.ibm.com>
+Cc: Damien Le Moal <dlemoal@kernel.org>
+Cc: Douglas Gilbert <dgilbert@interlog.com>
+Cc: Hannes Reinecke <hare@kernel.org>
+Cc: James Bottomley <James.Bottomley@SteelEye.com>
+Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Cc: linux-scsi@vger.kernel.org
+Cc: Louis Sautier <sautier.louis@gmail.com>
+Cc: MPT-FusionLinux.pdl@avagotech.com
+Cc: MPT-FusionLinux.pdl@broadcom.com
+Cc: Nagalakshmi Nandigama <Nagalakshmi.Nandigama@lsi.com>
+Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>
+Cc: Sathya Prakash <sathya.prakash@broadcom.com>
+Cc: Sreekanth Reddy <sreekanth.reddy@broadcom.com>
+Cc: Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>
+
+Lee Jones (12):
+  scsi: scsi_debug: Mark COMPARE AND WRITE as a write access
+  scsi: scsi_debug: Abort COMPARE AND WRITE on short data-out fetch
+  scsi: scsi_debug: Prevent integer overflow in LBA range checks
+  scsi: scsi_debug: Bound LBA in map_state() to backing store size
+  scsi: mpt3sas: Advance prp_entry_dma by prp_size in
+    _base_build_nvme_prp()
+  scsi: mpt3sas: Do not skip second data page in _base_build_nvme_prp()
+  scsi: mpt3sas: Only insert PRP chain entry when more data pages remain
+  scsi: mpt3sas: Reject NVMe encapsulated transfers exceeding PCIe SGL
+    buffer
+  scsi: mpt3sas: Clear diag_buffer pointer after freeing on resize
+  scsi: mpt3sas: Clamp trigger entry counts before copying to stack
+    pages
+  scsi: scsi_dh_rdac: Validate array_uniq_id_len against UNIQUE_ID_LEN
+  scsi: scsi_dh_rdac: Unlink dh_data from controller list on attach
+    failure
+
+ drivers/scsi/device_handler/scsi_dh_rdac.c |  4 ++
+ drivers/scsi/mpt3sas/mpt3sas_base.c        | 22 +++++--
+ drivers/scsi/mpt3sas/mpt3sas_base.h        |  4 +-
+ drivers/scsi/mpt3sas/mpt3sas_config.c      |  6 +-
+ drivers/scsi/mpt3sas/mpt3sas_ctl.c         |  7 +-
+ drivers/scsi/scsi_debug.c                  | 75 +++++++++++++++++-----
+ 6 files changed, 92 insertions(+), 26 deletions(-)
+
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
