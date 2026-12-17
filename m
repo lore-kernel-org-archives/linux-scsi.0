@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512676;
-	b=ht7RYsQCga5jICMpUqeasT8uRQf2pL5/2Acfgcb8tx0gErZodKI+KBlfQ62+oCQ/x/p1
-	 Ft7lPoNPYyLRADj6kjUM+LbSUl9GXFwgcoY3r0XzpON4Zjsu8w61TsQFZsl+Mc7uIe8Ge
-	 XlVQ//UOFFSSwE1AbI+J5CqkgLkYFzTD/xVMd6OSnUAfOduDEmMoFfpzbpZMm4kZaT8/q
-	 WdWYZ+TwmesaAkH7g6+rKRGKrBtUYNOVyNdScSUaipHCKfMemSqe+5x05EQ9uxUMr8grQ
-	 5E2fLtzfJ7wJh3ogRDCWaHL2IX4NZ7zLTGscU0ywXY9P7qteKqCalXkXE4zu4w6YeGQ==
+	t=1797512677;
+	b=RilchYbS2A4qn3ZFv7lrM9T62KzomnjzgvznvGG9GSloO7QVOoFimSn12NhHJAa5MbKg
+	 cBMza1jlEdp8HPYoYFbROjKWx/AOo9aen/JNY6kv6RyVz6ziDSEaZFxhbIdbKuUX+jSHf
+	 qms2bzSVXtg7kd9FCRw+GT9UgHuQEk4UA9i+7OwcANk9CqZJCm5ai2bE8Sw3Z/0hjvE0G
+	 28C/na8b/iHurboHE5gsAeyMGMSvi/Q9nrs6XblcBuUGL2nJEWBJUPw4QhuWFiY1p6Beb
+	 z0OLLiaP8WFMz6dTK+9fcE5YDtlaVlC+PdXe908ieZcTX8v3gMioBbYptiPktUX5Kkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H8DBKiBhDVvdtl9duKL3Vd/XFp/1gNVrIdxiiNvYnKE=;
-	b=eB0ANeYQrUfNXkteHf+fl7ktjhQ6UT0aIHCkRXE3lSL7Pklx0YD46sxscavG2W3yj1H0
-	 2UeHm9xHh8RsJ0Oa8zd25tNhk2bbl32uvEapdwmorpEfoQ1wRvMD89bD7U2zzlK6h3K9u
-	 wmr1CQuIGSq1WRTx83MLufCMtPb4gJOlyNPeM3epZifbELOVhT6ywUXScOxW649FItefO
-	 62xdMgqdJHdZdsE1iTZhfqjgMwaRZ9acx9+TUK7A29Vu41c+qdWQaqu6i7a9wHViEoQIU
-	 l/a6dELrLeqSeUJbIHwHczVxNwraSIJFB+LHgsUCwX//qNUO9aIwzaH7maii/XExxwQ==
+	bh=CLUEYZjH8NPKLG45lUMwgAMNc+oclDR+F28riPgFHMU=;
+	b=sK6qUXUv5m/ywLNd9khAgLlBKPKm2vzzhSbCKlyMsUU1e56YVRFXSE2uWB0s+Itm/90Y
+	 HVrH3a3aim2A53PnzmKPKdzdtmpd7Z1Utm1kujWsAePmRIkt9GSfBKMydq/R/I7b4q7+c
+	 5TQ6auk4YFA36xwboxrhZChkGab20aJOm5eU1izDAhwcXY2V8XUjjkb4IylALymreg4NQ
+	 P2LNszcpYSrnQKMcioufRaulW7ysjopw1HwUqozTff6rahzQ5Thw0XK5MRvuXBA5Ro5R1
+	 4h9uIVyqxdL4U5RZrYUY3rQvKDIyBdsD6WgE9EXjo/vdCZvChY6Fd6xPA8AuJsfNYsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMHIeM4h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ph/ZEU9m";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EB1606A31D
-	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 13:04:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C61F4606A31D
+	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 13:04:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMHIeM4h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 299761F01566;
-	Thu, 17 Dec 2026 13:04:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ph/ZEU9m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A84B1F01565;
+	Thu, 17 Dec 2026 13:04:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512675;
-	bh=H8DBKiBhDVvdtl9duKL3Vd/XFp/1gNVrIdxiiNvYnKE=;
+	s=k20260515; t=1797512677;
+	bh=CLUEYZjH8NPKLG45lUMwgAMNc+oclDR+F28riPgFHMU=;
 	h=From:To:Cc:Subject:Date;
-	b=eMHIeM4hdPrRpiAY0X+pqw2YEg6lfX0bvzMKLfrjzxSs/2BK+ILxnHhbPVLtBbCyH
-	 FPFwmUw/QEBtg/O6p4X6LvbeXiMmtInzhS8azv03zcL/9Dq1yxvRXyL7Mi+Ycpjt5c
-	 SM7jwexrgaMyo/jCD7I1tlsNGSymrL4LkGk3jmIoA3F9M+a3brz4Ooh2tNqUeCfBbZ
-	 Sc3R0DWpuV4RAUmMUrXf4rxzIv+0p2axZBp0g4kDIG3IlK80WSui0m10jD/Tzg0hn0
-	 sDmg8bg8VWI0IyTL3JEeC4qk0Ekz2cMfoIutISk7Yk7DfCLJynYOE+abjubZTw+MMP
-	 E+l/8gm4TFqmg==
+	b=Ph/ZEU9mn/Afa0Pqfi2aOK+AXn9/Mc4NuY7e1Qm/i/yhtRxX8JV49zgg7/TLTEQuC
+	 /StrcTSlykc522Z0SmjJK2ny9VaaG8ziX+MxS2G0ZvWfnK1ztQWSjAv2YXNmMR5zc+
+	 OwHl0xwbUd2ru3G0o2sWmGM6UentqiOPdpgNy5OiHMWoXdLZHfPR/U/3Fqh6+U1Uw4
+	 3hM6BaATU03Tk0aFVD209q2Sk5/hsRelUhPlzPQaAFezISqDxnVdaxOAQCvhjPWIvv
+	 ZfzZVWmrmu+N6ikGDUuZaTdaYbdpt8WflWYZIyG7Udqbkk3CQsmYqbTHmFJiZgymJK
+	 UCdt9H2MJcOXA==
 From: Sasha Levin <sashal@kernel.org>
-To: Xingui Yang <yangxingui@huawei.com>,
+To: Brian King <brking@us.ibm.com>,
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	Yihang Li <liyihang9@huawei.com>
-Subject: [PATCH] scsi: hisi_sas: Do not call cond_resched() under the poll queue lock
-Date: Thu, 17 Dec 2026 08:04:34 -0500
-Message-ID: <20261217130434.2742182-1-sashal@kernel.org>
+Cc: linux-scsi@vger.kernel.org
+Subject: [PATCH] scsi: ipr: Fix self-deadlock on an HRRQ lock during fast reboot
+Date: Thu, 17 Dec 2026 08:04:36 -0500
+Message-ID: <20261217130436.2742402-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -60,56 +59,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With poll queues enabled (experimental_iopoll_q_cnt > 0), polled I/O to a
-disk behind a v3 HBA, through io_uring with IORING_SETUP_IOPOLL, reaches
-queue_complete_v3_hw(). It calls complete_v3_hw() under
-spin_lock(&cq->poll_lock), and complete_v3_hw() ends with cond_resched().
-Any user who can do polled direct I/O on a disk or file behind the HBA
-can trigger this.
+With the fast_reboot module parameter set, a reboot or kexec on a sis64
+adapter quiesces the IOA instead of shutting it down. After the HCAMs
+are cancelled, ipr_reset_cancel_hcam_done() checks every HRRQ for a
+command that is still outstanding and, if it finds one, resets the IOA.
+It does that from inside the loop, with hrrq->_lock held.
+ipr_initiate_ioa_reset() then takes every hrrq[i]._lock in turn,
+including the one already held, and the CPU spins forever on its own
+lock with the host lock held and interrupts off. Any command still
+outstanding on the adapter when its shutdown method runs, such as I/O
+still in flight on a forced reboot or kexec, hangs the reboot this way.
 
-With CONFIG_DEBUG_ATOMIC_SLEEP polled I/O prints "BUG: sleeping function
-called from invalid context". On kernels built with PREEMPT_NONE or
-PREEMPT_VOLUNTARY and without PREEMPT_COUNT, which arm64 allows up to
-v6.19 (the 6.6 to 6.19 stable trees carry this cond_resched()), it
-really schedules out with poll_lock held. Another poller of the same
-queue then spins on the lock until the holder runs again, and so does
-the abort path, which syncs the poll queue under task_state_lock with
-interrupts disabled. The caller also holds rcu_read_lock()
-(iocb_bio_iopoll()), and with non-preemptible RCU the context switch
-ends that read-side section early.
-
-The cond_resched() is there for the threaded interrupt handler, which
-can loop on completions long enough to starve the soft lockup watchdog.
-Call it from cq_thread_v3_hw() instead, so the poll path no longer does.
+Only look at the pending queue under the lock, and start the reset
+after dropping it. ipr_initiate_ioa_reset() is then called with only
+the host lock held, as ipr_timeout() and ipr_reset_cmd_failed() call
+it.
 
 Found with slockdep.
 
-Fixes: 2233c4a0b948 ("scsi: hisi_sas: Add cond_resched() for no forced preemption model")
+Fixes: 4fdd7c7aabbe ("ipr: Reboot speed improvements")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/hisi_sas/hisi_sas_v3_hw.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/scsi/ipr.c | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-index 9391d031f5df0..18a87d60fa028 100644
---- a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-+++ b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-@@ -2570,7 +2570,6 @@ static int complete_v3_hw(struct hisi_sas_cq *cq)
- 	/* update rd_point */
- 	cq->rd_point = rd_point;
- 	hisi_sas_write32(hisi_hba, COMPL_Q_0_RD_PTR + (0x14 * queue), rd_point);
--	cond_resched();
+diff --git a/drivers/scsi/ipr.c b/drivers/scsi/ipr.c
+index a68ec85a77801..a021a38c9b7a9 100644
+--- a/drivers/scsi/ipr.c
++++ b/drivers/scsi/ipr.c
+@@ -8226,27 +8226,24 @@ static int ipr_reset_quiesce_done(struct ipr_cmnd *ipr_cmd)
+ static int ipr_reset_cancel_hcam_done(struct ipr_cmnd *ipr_cmd)
+ {
+ 	struct ipr_ioa_cfg *ioa_cfg = ipr_cmd->ioa_cfg;
+-	struct ipr_cmnd *loop_cmd;
+ 	struct ipr_hrr_queue *hrrq;
+ 	int rc = IPR_RC_JOB_CONTINUE;
+-	int count = 0;
++	bool pending;
  
- 	return completed;
- }
-@@ -2593,6 +2592,7 @@ static irqreturn_t cq_thread_v3_hw(int irq_no, void *p)
- 	struct hisi_sas_cq *cq = p;
+ 	ENTER;
+ 	ipr_cmd->job_step = ipr_reset_quiesce_done;
  
- 	complete_v3_hw(cq);
-+	cond_resched();
+ 	for_each_hrrq(hrrq, ioa_cfg) {
+ 		spin_lock(&hrrq->_lock);
+-		list_for_each_entry(loop_cmd, &hrrq->hrrq_pending_q, queue) {
+-			count++;
++		pending = !list_empty(&hrrq->hrrq_pending_q);
++		spin_unlock(&hrrq->_lock);
++
++		if (pending) {
+ 			ipr_initiate_ioa_reset(ioa_cfg, IPR_SHUTDOWN_NONE);
+ 			list_add_tail(&ipr_cmd->queue, &ipr_cmd->hrrq->hrrq_free_q);
+ 			rc = IPR_RC_JOB_RETURN;
+ 			break;
+ 		}
+-		spin_unlock(&hrrq->_lock);
+-
+-		if (count)
+-			break;
+ 	}
  
- 	return IRQ_HANDLED;
- }
+ 	LEAVE;
 -- 
 2.53.0
 
