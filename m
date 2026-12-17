@@ -1,89 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797478671;
-	b=M4d5h3Do7JhQ8Cm+24harjJqaZbkKzCccirDZLbRKY6JBPJJqXPgwzryvTDk4JKK0ThO
-	 VFfxklR+5Et85GS9DLcehbV4HPU6oO44uMPJoLlJD7aQQB2EoykdIbTPb6LTyuOUNPQJe
-	 CXUQdG/el4KoWqCVXvTchRty0MnKInH50DC0qlgOy3WYweY5kDSKA1fPgeubb7tufa11x
-	 e2SJR1AWuQEX6dxUXb/KAovYDZsT3MzLV0ndhi0XmjY6fxD7iUcWh7QGnFY/XRdDrk2Nx
-	 lv45fsXlOraFAC0sVu+TvE2O2wxvPIirH4YkeaXch6owISlvADPcG3OiSxgP7BlXqhg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478671;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=juqth2gKwYachC7KqSZS1/5N7cuTRfw6ym3Pk+q2zKk=;
-	b=JknJkBPu0wKCxaPaVGwYN6+SbLU5xt5KdCb1ybWAhHZo1KYKKpI87ib68Vnb2O07c+mB
-	 RtyvkEtdY9a9uwBGb79rBJciV0O4rhYz+53IqEHVq22bJEIGFmoAXoSvtNvc2+ju09JjN
-	 bh6x6K54pqpbz3D8Lv7oFBCA7g8b4jqAbk8ZvVO3kmgi3iKIHh+lQIxq9p3X/ZovF/O+F
-	 34fotZzH+97NWt9B6iXuJSgeMhlx8BaCsyAoFQO1j3mnYk9IcOn9Pz78UCV0dz8CFxotA
-	 tYxTJ9g4PY4l1orhw8Xy3GkYACEeUvFaI7PP0F4ZUJEW+wbgpxtAi16EOjk8p4vUg9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QAvpyE/F";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82035606A332;
-	Thu, 17 Dec 2026 03:37:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAvpyE/F
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797478671;
-	b=stdXJIWCnBxz2qoUbs/vfyScfKfM5LRlrjSiIY2fm9H81zvxv9vkovk4awMfhr6Y84R5
-	 NqS28mhbfnmNdwEmDVl34jU21wzFDiMB07fnFrfr4XZOuzBXz8q1U8drYccv1hAz2i4ED
-	 D2kUB9fm782JL2Ntq5vtYaOddaHodlt2d59kdoJyjITl34+ctVH7fTxN8lV0bWLCAgj1/
-	 xFpS1IGYQ5lNGNqJxwEnG2LkJbbG12y+Y/E19dvmgM+DfjcR53aqOxOfLSSGiGamiARLP
-	 +eSoin95X3N268Ehg1oDegnPrOE86ndHxjd3llTxFG79hY21iG1tuxEDwtCVkhH6IUw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797478671;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=juqth2gKwYachC7KqSZS1/5N7cuTRfw6ym3Pk+q2zKk=;
-	b=QaPmSlzyoEj4NgNGkeGDsD2FAuAsNI4bNSC9s0A/Qd0evrJ6vZy8XtXVPblc09IabaUb
-	 eMazwHw4/83pzl9INf5w/a8HlZpBKflvwiDoQVXhW/hYqVAq9N23DmINkt4tZcnjqzuKM
-	 +ugcvK76o3fDLq351xNNvO9MnbuJIrLGqW+EfGEMF5+RuKBlodBo4qoVCDDJelmQ29dcf
-	 EvOUb52laeI0aMVXi/697JmIwBe6HuKQkoNPAal0GwxdzXxm6j7udLaKDwgP/VHY4fI6X
-	 m0jJD3260Jt6L6pyDBjs1fh0cPHp7t0xXP4mvgEUinUNpmDLwWjk1ZjRl3C3CLxaw4g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797485557;
+	b=ji1ThcOF/ZTqpMkHU6vQlChH6RvmLRdfyhsCtHF57HoEazfgp2qfrkmcJtpXwJ2kGfxN
+	 HMArkJu7ruBU/sgtfHs3LekWaigpAxVAwH4w7tCk9d3k3ooYyE2NjgfWCMa0MYcJZSQOT
+	 qiKjRPoSkBD1/FEwhLzUvWMcbTCQcdygF/uyGtovSN3WYAh2XqcfBUNCeRBNbZ+hHAxZG
+	 KWpFRpvJkQJVVAsLO95/Gjwx0vSnIznDgKcDi4vl6WHMWJ2cKY6EyeTvQZJMUxiP2sV+u
+	 aey3acPvtsF4gWhJ2LixS9fcQZFixkALIxPqCjjns/vqN05zebqmcmCiIOJ9yD9m+Jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485557;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=DWjLevA9OOn1XkanS+/q6csxP2uIO9vFbok/ZrP8aZ0=;
+	b=TStBOV7teZunUkciADk0qjsMDQkAoVej96TYpMYS+eTpOzkFvER9TDkm2Jmq8fuGVtOX
+	 UKMBH5ciyOM3PwDzp7gdhakGxSrLwV+qVeUQDoHPL2HgWvr1hd3dzdO2kNmHy4Is0S+mb
+	 /rbOjT2S4bBj/Q3l+q20fx4f78vGgV2mqEvuPfdzqL0FZ/KFubfj9jhrV7C+R9DS6eVj8
+	 e1bGo4Ac6IY2PPjk1hEshkoevHgKSVqQ1fku0Z7tdEQctclaKbFjosihBc0f7Ayfbi0BQ
+	 ZSlHNQsCuS1Ao3uHHIjDqsWS8+XHWoqDYw/sdyCb0Rbo3zBRksJy0SfyYtS67ijsokA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjqtC039;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D19B21F01564;
-	Thu, 17 Dec 2026 03:37:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797478671;
-	bh=juqth2gKwYachC7KqSZS1/5N7cuTRfw6ym3Pk+q2zKk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=QAvpyE/FZ602EKunDH72CP/xpyI6vdKPKPO06D4r9tdS+Upfs11kKiDa2LvDMMiBB
-	 sSnYo6eaIKWCdeFE7sS4+GX3u914WIzcZmrAPIFIlRRyQk/ouVsMutPE18DOLzsngw
-	 t5GSbCwCgzT4DIaUvdQupZJ5BwUksY7A2x4p77GYa/ku2i4LoOOk7WBByF/z6THP58
-	 YHIhdY9FU3fh17GgW+PZCVROl63zpR3+9S40339UjLuq5k8a6vVF5n0X+EvOhtSxAQ
-	 dqv5Gh/E1l0/DNOR8QZ3SOJnMNG5oKfL9KuBrG4H9tUAzxIbZRz0sSwaVMIPvCbYb8
-	 9UHnpPpwWuCzA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5E51F54A25;
-	Thu, 17 Dec 2026 03:37:50 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Bart Van Assche <bvanassche@acm.org>, 
- Douglas Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v2 2/2] scsi: scsi_debug: Set .owner = THIS_MODULE on
- debugfs file_operations
-Date: Thu, 17 Dec 2026 11:37:49 +0800
-Message-ID: <20261217033747.496-3-luob87709@gmail.com>
-In-Reply-To: <20261217033747.496-1-luob87709@gmail.com>
-References: <20261217033747.496-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40677606A322
+	for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 05:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40677606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjqtC039
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a2dca7d39so527901eec.0
+        for <linux-scsi@vger.kernel.org>; Wed, 16 Dec 2026 21:32:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797485555; x=1798090355; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=DWjLevA9OOn1XkanS+/q6csxP2uIO9vFbok/ZrP8aZ0=;
+        b=MjqtC039D5XaqkOAs6EmPQYRI+KrlIDLbpxi25TxPqofjb5+TQqZNHyaZDhYR5p5YE
+         Lki49hI0czbt1YJ8YENWouS99jFAy8jroQT2NlrPJPZfKZqIy+6kOI1fBUGeix/nhacw
+         iJkrAtBuDdhBTrw3bx8GUcEM5VJv9zI+cF+S6b89E4kHYawzp2tW3oZbko5HQEvGfHe3
+         8tY17iqpJMWK3NkIqhPXdgUON3wy8I94FMrnFqvi5iJarvoO591mIQlFRWX6m3zffW3E
+         F6N8LF75NeBO15A0cD256v7LGnyND66NnR4aBc/Kw7iQiRczUYYcsD0YB+ctYNPJfTiz
+         NLWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797485555; x=1798090355;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DWjLevA9OOn1XkanS+/q6csxP2uIO9vFbok/ZrP8aZ0=;
+        b=L6vwJ8Dwr2G8oCUUhaQ51PCQFvgwHFcmYkW+A/gieFhO7lhXoZOBHeIByt1KqDIg6/
+         Uf4KlpIDcDGjaGMmrDLoqjdIGX8LQ1058zbKL37XrD2MM0p0zqkTkIG00/1rKLF/8lsK
+         S9Fd+cedgHbcCLk1VOrdvFSu2vtEagSR6k2r52BTIfBm1LAMFsUCCFdwZIHMgJGPqYBr
+         IBoFN/2Ie4BsgYSaG9K/ACsckyOXuKzUEQ8WZ/ELl29c93RFTK8yOHk+jQoaW98OeE6A
+         veCSERoL2fbRtZuEnZSeDWic5qJWnJaA20YLh077dK0R0VtmNK68JFb5xpfQSGzoFrp3
+         jwTA==
+X-Forwarded-Encrypted: i=1; AL+hErEDS0ut0ORIbN3bUsiwQt3xuk3b/UT6I7Fu8w8CRpJFALJTYhwwmb3oiNUW7jDxrLnsMUSCwbAv1C+5@vger.kernel.org
+X-Gm-Message-State: AB4q+uFeStheEBSbjqTQR8lPRuY2thJ4octgOzAlVVi5pb4EofllRigo
+	eXM2o7kckjXa6ulmpjwCjU9WRo4tx2OfrhytXFpdvJRjxlgS/jxuT7Se
+X-Gm-Gg: AZFdTZeZGRCYSXP310AjvLAaDUe3VtoRdh73WWbILVQh9/efLmHYVqXqFROcFvv0Drl
+	jzbkVm4YZ3YcJf4cxQrKGIdIaBKPBffOgJ3dBW6N9Rbr3MAEMU4Uju6Y3N2BmxTu2H0fkdEUDVc
+	ktkYzmkU5fAItqsRNc1K6HJYQCMFzlJ1FQYpfflzlSfWUOrhcDBa1CjYWs/jpx/15iuFyTw4Jtl
+	SPo4S+ON/9qyFH9PlTRoduYC8ev+Ah07uovvsQK6UG4iyq3fQdcTNIcBObSNrEmg/6xvu0ztt5d
+	kqh2HA/3o0UsAG32ExYpYZFJSbs1jAagZEc5UggwHOOhH76NhaxpRsDDxhGZDkZzSqbDtyR6POh
+	eHtiEoTbXAFnVJr7Fhbg6iRkckNzNHjA8Ec1CAOBQDnRXt9rMGczQosOqJFeh7tR5sZCN+6UHep
+	NYxVeAiA7XL1ijIQirXBuna5w7x0ghGV9gDGtYa1ak7MCI978WhaRaChBFexJOg6rrNDz1eGHZO
+	nizghLO0kPMShLPVDYVEhkNKtbaQ05QEQdyi1EnPivNwX76ycgyJkTBBPTn0X69c9eMiKHl9Xaq
+	mtIT9mL1zY6I4J8yXWj6OP9dQU3zLypXcs9eDKjmb/0atczb7DkTwaiLXYHikEpkw+ojFNhAhP3
+	73HvnNkuJ0WZNEpdHWw2yYfppsIhRTHBNOUGrTHA=
+X-Received: by 2002:a05:7301:6783:b0:389:aca9:1cb8 with SMTP id 5a478bee46e88-38a7265e002mr796717eec.28.1797485554951;
+        Wed, 16 Dec 2026 21:32:34 -0800 (PST)
+Received: from nb-x1-03 ([181.120.128.18])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3cf81sm16653308eec.20.2026.12.16.21.32.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 21:32:34 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: Martin K. Petersen <mkp@kernel.org>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2 0/2] scsi: target: core: Check the I_T nexus registration for non-holders
+Date: Thu, 17 Dec 2026 02:31:17 -0300
+Message-ID: <362d9b46-7a57-41e6-baf8-d281479beced@gmail.com>
+In-Reply-To: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com>
+References: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -93,69 +98,88 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797478667; l=1747;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=iQcw8M1Yvg4oo85oy0+wWAcuMl660JPUp161rNaOY68=;
- b=zeMgjs/EUW1FoNthB63s/DoitkWLFny37jDJJiRwXbwvv2pLosdUHeufbiwevFhiBlX9sqBzB
- Uk93jxdry1OAjqk+GaULaTcJjL8LgxE7C97CeEJ7qwK6kyRXI4d2UWP
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+core_scsi3_pr_seq_non_holder() reads DEF_PR_REG_ACTIVE, a per-ACL and
+per-LUN flag, to decide whether a non-holder I_T nexus is registered.
+All sessions of one initiator share that flag, so with iSCSI an
+unregistered session of a registered initiator gets the access of a
+registrant, and a registered session loses it when another session of
+its initiator unregisters. Patch 1 looks the registration up per I_T
+nexus; patch 2 removes the flag, which nothing reads after patch 1.
 
-sdebug_error_fops, sdebug_corrupt_fops, and
-sdebug_target_reset_fail_fops do not set .owner = THIS_MODULE.  Without
-an owner, debugfs cannot pin the scsi_debug module while one of these
-debugfs files is open, allowing the module to be unloaded while a file
-operation is still in progress or still holds open file references.
+Patch 1 is for stable and depends on commit fb8fd1da808f ("scsi: target:
+core: Compare all six ISID bytes when identifying a nexus"), as noted in
+its Cc: stable tag. Patch 2 is a cleanup and not meant for stable.
 
-Set .owner = THIS_MODULE on all three debugfs file_operations structures.
+Changes in v2:
+- Patch 1: replace the core_scsi3_locate_pr_reg() call with
+  core_scsi3_nexus_registered(), which walks the registration list under
+  registration_lock and compares the binary ISID (pr_reg_bin_isid against
+  sess_bin_isid, as target_scsi3_pr_reservation_check() already does for
+  the holder). It does not build the ISID text, use strcmp() or take a
+  pr_res_holders reference.
+- Patch 1: look the registration up only in the branches of the access
+  check that read it, so INQUIRY, TEST UNIT READY, PERSISTENT RESERVE IN,
+  REGISTER and the like under a reservation no longer walk the list.
+- Patch 1: the comment no longer describes DEF_PR_REG_ACTIVE as current
+  state; the reproduction text says which READ(10) results were wrong
+  (types 6 and 8 only).
+- New patch 2: remove DEF_PR_REG_ACTIVE and se_dev_entry->deve_flags,
+  which are write-only after patch 1.
+- All of the above from the sashiko review of v1:
+  https://sashiko.dev/#/patchset/2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com
 
-Fixes: a9996d722b11 ("scsi: scsi_debug: Add interface to manage error injection for a single device")
-Fixes: f084fe52c640 ("scsi: scsi_debug: Add debugfs interface to fail target reset")
-Fixes: a09d77bcbe22 ("scsi: scsi_debug: Add support to corrupt data and/or reftag")
-Cc: stable@vger.kernel.org
-Suggested-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/scsi/scsi_debug.c | 3 +++
- 1 file changed, 3 insertions(+)
+v1: https://lore.kernel.org/all/2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com/
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index 1a65cee..a5d4e9f 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -1160,6 +1160,7 @@ out_error:
- }
- 
- static const struct file_operations sdebug_error_fops = {
-+	.owner	= THIS_MODULE,
- 	.open	= sdebug_error_open,
- 	.read	= seq_read,
- 	.write	= sdebug_error_write,
-@@ -1252,6 +1253,7 @@ out_free_buf:
- }
- 
- static const struct file_operations sdebug_corrupt_fops = {
-+	.owner		= THIS_MODULE,
- 	.write		= sdebug_corrupt_write,
- };
- 
-@@ -1285,6 +1287,7 @@ static ssize_t sdebug_target_reset_fail_write(struct file *file,
- }
- 
- static const struct file_operations sdebug_target_reset_fail_fops = {
-+	.owner	= THIS_MODULE,
- 	.open	= sdebug_target_reset_fail_open,
- 	.read	= seq_read,
- 	.write	= sdebug_target_reset_fail_write,
+The binary compare in core_scsi3_nexus_registered() gives the same
+answer as the strcmp() of the ISID text in __core_scsi3_locate_pr_reg()
+for every ISID the kernel produces: iSCSI sessions print the six ISID
+bytes as twelve lower-case hex digits, and TransportID ISIDs are folded
+to lower case. It differs only for an ISID written in upper or mixed case in
+hand-edited APTPL metadata, and for a TransportID whose ISID field is
+empty against a session whose ISID is all zeros; in both cases it agrees
+with the binary compare that already identifies the holder.
+
+Tested on v6.12.113 with fb8fd1da808f backported, open-iscsi against a
+ramdisk LUN, with the different-initiator matrix from v1 (types 1, 3 and
+5 to 8, holder A plus sessions B1 and B2 of a second initiator name) and
+the same-initiator suite: results are identical to v1, with patch 1
+alone and with both patches. drivers/target compiles with W=1 and no
+new warnings after each patch.
+
+Cost, VM over a virtual NIC to a ramdisk LUN, 4k random I/O at iodepth
+32 from a registered non-holder under a Write Exclusive, Registrants Only
+reservation, 3 runs of 30 s (IOPS mean, min-max):
+
+                       randread               randwrite
+  bit (before fix)     50441 (47991-52569)    54678 (54494-54872)
+  v1                   50363 (48953-51734)    54414 (53953-54934)
+  v2                   51193 (47651-53026)    52875 (50840-55554)
+
+These do not resolve the difference; run-to-run noise is several
+percent. Time spent in target_check_reservation() per command, measured
+with a bpftrace kprobe/kretprobe pair over about 1.9 million commands
+(the average includes the probe overhead, so only the differences
+matter), two runs each:
+
+  bit (before fix)     804 / 782 ns
+  v1                  1158 / 1211 ns
+  v2                   834 / 844 ns
+
+So v2 costs about 50 ns per command over the old flag test in this
+setup with two registrations, where v1 cost about 390 ns.
+
+Ciro Iriarte (2):
+  scsi: target: core: Check the I_T nexus registration for non-holders
+  scsi: target: core: Remove DEF_PR_REG_ACTIVE
+
+ drivers/target/target_core_device.c |  1 -
+ drivers/target/target_core_pr.c     | 99 ++++++++++++++++-------------
+ include/target/target_core_base.h   |  2 -
+ 3 files changed, 56 insertions(+), 46 deletions(-)
+
 -- 
-2.43.0
-
-
+2.55.0
 
