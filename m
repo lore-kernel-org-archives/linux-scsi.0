@@ -1,126 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626701;
-	b=08DOK227Zi2dMY+sLnnsPp5fA5KAJDiMFyOwJKCz6JEoKWsKutwPTTpAvvfulhN44ULK
-	 KXxASoM18qJdnaBAlPk0YyN0HMsgUX+WUJeAGqlXNdD9ihvnbFO5o8luRSHCgty2X+uBw
-	 B0WdXpnLbQTxEqr4XdtjsVYuM6E3PtaYGvHbPJ1nk+Cx+jfHxydOzwRRXkmfwukhhWYki
-	 PbQdgQ9ujesjqdImWeWNVuXcsWepClu82cvCxaXi2YZ37N4OBQ8XnfkbTuOBrVQbSK8x4
-	 6ZIKoqjkhXUIM9JgcRuZCEaSr5bVD/yOQT2obfPDS3KlJIHYHfHWcOQbB7gHCyvPspA==
+	t=1797638224;
+	b=WJQL13E/RV0urzImNlLzGhNPOWIOoNBvKlDuvbD+ahyY92GKZfAL+/hsLI7FNxudMtgX
+	 8Jk+oBcuSOVSkr4gwI5XUYrRInNtPPQRPA4SCLk0e+/QJnbXg38HgdtGvQueEpgIQv0ZQ
+	 gOYMhDyc79Nrkby0RKxOHE/D7WBtIlndLOX11jydo6kCqymHTUAl/Mif1sfcainfZgeBU
+	 fFRo1YOQoih0GjSGscodKkx3dqrG45CYXdQ7I8uTETVOwPla9Hb+ThoRPI2uq1RhFQ4GE
+	 3WRhD3O54R977fhVVimyHnG3sgdOIwf1nT3GEsX2a05mFHRLoMGtQZzq850uL5818mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626701;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=edLx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=;
-	b=rL99mADYKcbKqiXUoZZa7+CmgQv7K3Uz7hWr8QHkc8hu0mERPENXwQwLOgrwP7y8181S
-	 0WqgVfxmlTUnY+Ki1EvPXBJDnl+CE0tDADvQ+v2o4MoOCoVQQWZwUVT1J+tUC2Wea7rBH
-	 MGYVU1TsF8VUJgXB3t1S1JpzVrFBpmSuSSh7057Czwi1N9gC0mJfSBwL31SZFYynaUXna
-	 yljpZTrsb8OrLFXa7lDemyIMKYW+q0jORUGG5Lv+D1dwOoEcJ91crs0P/sPWwg6EeoPaY
-	 7B4ykhdMWeahK9fGQPKL+dIoJwSyKh3NcUUuh7He23JbF0+hNRy7q8aegHV6gR2OvNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638224;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
+	b=TOVx3f8GKOr9YC8ztwGL3NfD8tPj2isbDZ6y1uiuMfKl8T0AZ6y4HVr6vzdb9qrAvZ7V
+	 eniSBVsapXAI6JEfZTY+0K4st51etiRoHmyJJGmQfb0X8GB9sxibxqzpT4+EfngRQXeDT
+	 KCqhw3Zya9xv2eQx3RUtS1JBizAVR5L3Mn1znjYC1+q+wiuS+er1tHb6VxNMHMisArg7Y
+	 YQJvYudn4yrgAKRrjRhGJFjd/lSlUR33UTsp/V3Hb2z0MC6HgjmXHFSorvQjdQ7uemokg
+	 AUdiuTcysWMmRsrXsFk/CBRvyBksKJqntZZuMArNiQ5+Ds6DjgFmHQg1cO+dP5ZI2Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ILsqaTzB;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2F3606A69C
-	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 20:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2F3606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCF6606A32D
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 23:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCF6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.phl.internal (Postfix) with ESMTP id 5BE6913808B0
-	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 15:44:59 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 15:44:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797626699; x=1797630299; bh=ed
-	Lx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=; b=ARigwOsBvjtfT36RR9
-	yeSqGJAcg70tdBmLhhqepypLX3LbvdQSVUUUCJeQfDw3ailn1UGwUuyH6y9V0Kgm
-	CKpXtl97LiSblxAgf/UmKxGsg+UORTo8Kx9lrOqJDGRilyLHTaceUpmsd/5aoe6g
-	Gu6uqeFzPC4ll5WrL9LTLWgbX0VNMeU04s+t1g4YFUz9mqM/WqAhsA6DT5Dgx2pf
-	ZkWxTG+zqWzaWX6qLjUGCVgRlpWAf2yqXlaPR9T5beLK4XL41rmC07Gz/gxeIf9G
-	xfGUUPFjzbMmux9Ne1Q2/gW82TIgwsryoFKh5dSx8mADJGC7xABKu9JiYhQccSaC
-	p+kg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797626699; x=1797630299; bh=edLx7lGGe14qpXVuK5PEdCHX4uLR
-	1UMG7uiWOf/YRqc=; b=CvaXOq+rf/4yO2hmULSSH0IN7XaACE3dDrSALpAiDkwU
-	A0q1nXw+RK6fnCyoZsyZwp+Fh3VORgLzVvsQXjCmiPUB+OUK6SO1AqPxAfyJEEww
-	dajy9Xmo+U6SNGIlphi/DgzBxv/4B4fBWVggyJ4GvrZPdy+7pvKA5YBeG1bqrOPR
-	p+G55TiOnx+6G2d0/YHp9Hy71GeGXLbdte3bno4vNSHIGubRB3CcsMtRs/O3dYkz
-	XF6JUC2hNdIdETUDrs3U8VXGEHEVbjind+zn8I4yqX9HwN3kXpAowuM30hmFDMPi
-	6EImCKaKp+ZSlwy4yaV1YLlSRP4iQ0J+eYCvo7sa1A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797626699; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LXNjc2lAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Bz+TnZQ3XZ9W7NeJTJu4t65pSD226Ndtl/AR2Zgfe5LZtDG
-	i4omJ6AExwQNy26eXa+FKBfZUZ17EJy0GO1npuThwtuF+PKHtXj2xT0bsuY9IacH
-	Uqf4HfzxjHtQGBzuH14cK7E+MYhRoOIVBZjoij3qTED7rpyLL5CggC2UP1nYlLxq
-	XT3l6OYvjpvJSaO26i4T32F2pKB/RYPnm6Z8z0joRybBHWcP1xup0dS0kZLCG1y4
-	p3rmT9VO6OA+GEfOMLgUOgk0rm8S6T4KmJDYU1nVCnZgZo45dKv+5R21QYt5kPj5
-	LLO850EYyd9+BDxRreGvJ34tWB8NR15z+0emv1g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:XywpT55aVdp2rhl/CeC6+lDVkhde5RDKKwpy9KZz5sg=:T48FjPt7eq6sKQ71A9W7ssuLm4qLDDvNNnXJG5c/ZGM=;
-X-ME-Sender: <xms:Spsla6e-uAavOb7zrH02lB3Zc53BDnqN9WGXkZ--Hu3APT5_AjMnDA>
-    <xme:Spsla-4PjY71HAZ139wO0m409-P3nt8LfEKEuR8DB5Uc6dvtUdPltRlswCT1ZhXXT
-    AydeYBrgVXzdMZOleRKgk23VsoNz3oFTLxkjXfV89NKCrrVB8ajlyHO>
-X-ME-Received: <xmr:SpslayJPh467UMBtVQTo3t0KpkSw4vs32qyAtanVY9c7vl6j6qGkIL0ln2HabY_IgXy1gs2H>
-X-ME-Proxy-Cause: dmFkZTGPkjAYD8hjcO7VKh2CJnAtW2j2KTOCfmYwT0N9LCkzv+ZYwE/LY2TFsX32uZWSDh
-    OZ1tha+T6eDy1NOfHHIvVtZ49MWDd1+BWQXWhqSr2XwjzLtNxR5tM9pja2ozv7LC/p4HTe
-    rxjHJGaydGCztNlTMLH5+Qf4TiDpjJQH9fzyzzV1EJqBqBHlm4xrrGXMECf9Q8w9DSTUU2
-    6BCKXYm+Xc3/7TAXD8Vpv7jpqZy2LWlGZ6p+3JKavamr+ZX18bCahtr0jgzvIT4xf7Ta5A
-    Sb7RGinCsID7Y+fxxfhEpG8pZvUVO7L2bGUGhHYGlOMcoLXKq+ohj65KTkyCGFuHzxdflZ
-    PS8fIIYi20cKWSn4mRzHZTxJuDMiS2DdUs8WvY9IonRn0TfpxyI8e4xae4SI/jm+IcQ3LN
-    JqGrfXANYGhOyfag8qdXV++Dq88T4BF0HYJ6ijeuvPd8LeAsQAjJiDDK/2ahLTixmWxgRM
-    8uCjt8LGxyzHkRzAjri9XUzJtdmoxTCyggBsGbg8gxJhfYbLZUfxSoUoBoEHWNgdz40cxt
-    bZGclt20T9LkfPDQ6XwLY8VuYdNFVOoT7ZlpQJqJjHUMyRwP4TMxwa5VT4CsNZ9TJF/Fwg
-    vjx64XgytPsuImYsuI+tWh0RKmrTo1fxJJSGdWOO0nHac+CrUNI3WZOSNo5w
-X-ME-Proxy: <xmx:Spslay7ZNU1vDiurSuEhROq0wGPn25tYIyFv_6NfsmPF2dk6LjzOFw>
-    <xmx:SpslaxbsE6aRO63i9VIWIj7YfFjJoHEUD8wxpNfhYZ1hxFuOOrg7Yw>
-    <xmx:Spsla5zg-bY69RDDj_8wa_rSaawEIfFoVOIx_aiRpKPnrVquhOLgcQ>
-    <xmx:Spsla9OJt1vCDsbSKOX8ISrieoskIMccySIfLnRwOlpyYJGVTBx05A>
-    <xmx:S5sla30tLSu-U4QYfIBqhl0BOFPaeP7cp00xlUtziR2E2d9WfPA5L1WB>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 15:44:57 -0500 (EST)
-From: Josef Bacik <josef@bacik.io>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Christoph Hellwig <hch@lst.de>, Alasdair Kergon <agk@redhat.com>,
- Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>, linux-block@vger.kernel.org,
- dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Martin K. Petersen" <mkp@kernel.org>, target-devel@vger.kernel.org,
- linux-scsi@vger.kernel.org, Song Liu <song@kernel.org>,
- Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
- Ni Xiao <nixiao@fygo.io>, linux-raid@vger.kernel.org
-Subject: [PATCH 0/3] block: don't report FUA if a stacked disk doesn't support it
-Date: Fri, 18 Dec 2026 15:44:57 -0500
-Message-ID: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
-X-Change-ID: 20261218-b4-block-fua-3fd02455a1ec
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ILsqaTzB
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so18905ad.1
+        for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 15:57:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797638224; x=1798243024; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
+        b=ILsqaTzBgTVZxHXXI0eg5EBQH+gX22vXXyK9mYDQm8KmqSAQt//CeExGrOhuHflGdq
+         Z+DkvXZzUQgoIjUgCPUihdSDZB0e2yidfEsPQwqA3dYUfOiCboNxu7zlFiBN6wZTPr7o
+         nixNkr2t9jL+qtrVd2XUPMQxrvNwj7dTe2YH2a3H9KVfKZ+LFWzmSc7b02rhcCQTa7pE
+         9g2HRHhmPXsjB/1fy0Hqnwtrz75y94r+VKqNvOoumRegkqNGwfg3GuQQljLbFEZLghE2
+         9thjEPe6YGwIJuAM+aNC9fhIgMbwOyoNEu9M1Hb2PJhPSv/VypUdtoVU7BhuxL/163rd
+         jmow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797638224; x=1798243024;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xpu+A406ej5M6vvyjX6prlfKK5uMkHSI9q6VpRRmA18=;
+        b=HBfa+hmWqUmzPEKUQizBooo2EzoxLvYxqGYuE57It4ze6ptyqwYMViHPamiQ+Z7FU7
+         0fvYPeJ4RGxUQ+oyOVMfTeh1BDPu5bF3PtBmm/boJe+fko9NghNe3q3FsqQC4qaRuuXi
+         ZaFH+7MtJFVVLvQt5oCPWrT+SiJVH8JdfWFNsi3DMhR2Gq/uObRKUc1XvsID96tZXXiO
+         L97c9zi1DJUHbe7A8QZvGFItr/6I4wR7QAuSOhdiuZvKoMejFuXBqwbnSzh6I8Usj8jo
+         izaMMuCoW3lMOXAJ+BID0rIhk891diRb2MlNv9SD1iah0jQOoqyXH58QiVBMleVmFo+6
+         xJ9Q==
+X-Forwarded-Encrypted: i=1; AL+hErFgBetmihapZcZNy8WO3E9On5fjLZj44ScSRxYRQHRkRXwAAWaTNpne9+TqJ5Sw3ffAl4uwXGWeU7U6@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhVVjuSb5CclWZUVcuuRhSW8hAL67EZYi1WeWiBSHQOxq0itPz
+	ufC6d1Z/w9OrkwEjgcQUAtqxrzIK8td7g9BhP6MnMH0C+Y3g43L45I3CLQfPZEWolQ==
+X-Gm-Gg: AZFdTZc8KHuA6xagvUhGmFNFe/n3Q+JgpjqTbA5VgdYYfrNd/a6nL0R7Q+S7d0pmoTb
+	B5BrDTRLe0nIOdls3dJKyGRKEe2Q4o8r6oNBmiwv7kHZglrM1tmuSC1t9bgMerQSgFwzcUCHXSs
+	dbrZtwVeASU84x4DfYCplbL19T/LrZ1rtktHlKHHZveaTbsPMqTa40nP5HKPHp7M1RustTiuTVh
+	1dO45fBaTGh1nja0FprLXpd19PYU8/5yxJZyshSX2Yjlq/lRXNtZwM0ucNOGu9bRcS8mMsm5+Gr
+	1c0lz+zpaqenzGJuIJDeUjoDXh6hXJ1DgecaxVFj9k8Xx5S9OhmAzZN4V1vJ0cUjjzBdkLUjHPp
+	IS294zakr0lbmdXWf3fZcu4uD3N/CHzGj1Q81Q90SVQIPRxlusm2VhRR766gYtOVFyOPCOZEUCA
+	ZcO/psOstQHwoB+FkNhSl/a2H8wgMOFQvmGrdBsH2oI//vLU+c04o/XJJGmAMjjbrX2Ej9eV7ns
+	3kSFFjhhBqco2ATVS+Zxf0PbD88I6UbljvrOZQ0VEb2b9DY0S++dP7G9JQuIe22sSYZMER0+hS2
+	ZjVNHKuLwmG0Tx9mMVfRYl3LUGjnPgnMvFPV/Y9mb2kB/HPVpy0hZUjBHaDi5Bh79wtCJ3iqM8K
+	BX1mHGZuTD3cqujBQhCog/1/g8X+rgmgx
+X-Received: by 2002:a17:903:1a2c:b0:2dd:8958:f8d5 with SMTP id d9443c01a7336-2f581c84eadmr1105065ad.6.1797638223152;
+        Fri, 18 Dec 2026 15:57:03 -0800 (PST)
+Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm321506a91.6.2026.12.18.15.57.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 15:57:02 -0800 (PST)
+Date: Fri, 18 Dec 2026 15:56:57 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: David Matlack <dmatlack@google.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-scsi@vger.kernel.org, 
+	liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
+	Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
+Subject: Re: [PATCH v3 02/20] PCI: Add accessors for the saved configuration
+ space header
+Message-ID: <20261218235326.GA2113214.vipinsh@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+ <20261215215406.985352-3-dmatlack@google.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -130,53 +112,106 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215215406.985352-3-dmatlack@google.com>
 
-Hello,
+On Tue, Dec 15, 2026 at 09:53:48PM +0000, David Matlack wrote:
+> Add pci_saved_config_get_dword() and pci_saved_config_set_dword() to read
+> and change the configuration space header that pci_save_state() saved,
+> and use pci_saved_config_set_dword() in pci_std_update_resource() instead
+> of writing pci_dev.saved_config_space[] directly.
+> 
+> The PCI core is about to change how it stores a device's saved
+> configuration space, so code outside the PCI core must stop accessing
+> saved_config_space[] directly. Export pci_saved_config_get_dword() for
+> amdgpu, which writes the saved header back by hand after a reset.
+> pci_saved_config_set_dword() is only needed inside the PCI core.
+> 
+> For now, both accept only DWORD-aligned offsets within the header and
+> are backed by saved_config_space[].
+> 
+> No functional change intended.
+> 
+> Signed-off-by: David Matlack <dmatlack@google.com>
+> ---
+>  drivers/pci/Makefile       |  3 +-
+>  drivers/pci/pci.h          |  2 ++
+>  drivers/pci/saved-config.c | 56 ++++++++++++++++++++++++++++++++++++++
+>  drivers/pci/setup-res.c    |  4 +--
+>  include/linux/pci.h        |  1 +
+>  5 files changed, 63 insertions(+), 3 deletions(-)
+>  create mode 100644 drivers/pci/saved-config.c
+> 
+> diff --git a/drivers/pci/Makefile b/drivers/pci/Makefile
+> index e8d003cb6757..55a32db2566f 100644
+> --- a/drivers/pci/Makefile
+> +++ b/drivers/pci/Makefile
+> @@ -5,7 +5,8 @@
+>  obj-$(CONFIG_PCI)		+= access.o bus.o probe.o host-bridge.o \
+>  				   remove.o pci.o pci-driver.o search.o \
+>  				   rebar.o rom.o setup-res.o irq.o vpd.o \
+> -				   setup-bus.o vc.o mmap.o devres.o
+> +				   setup-bus.o vc.o mmap.o devres.o \
+> +				   saved-config.o
+>  
+>  obj-$(CONFIG_PCI)		+= msi/
+>  obj-$(CONFIG_PCI)		+= pcie/
+> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+> index 8fc4b18738bf..f703a00a3e41 100644
+> --- a/drivers/pci/pci.h
+> +++ b/drivers/pci/pci.h
+> @@ -267,6 +267,8 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
+>  struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
+>  						   u16 cap);
+>  
+> +void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val);
+> +
+>  #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
+>  #define PCI_PM_D3HOT_WAIT       10	/* msec */
+>  #define PCI_PM_D3COLD_WAIT      100	/* msec */
+> diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
+> new file mode 100644
+> index 000000000000..8c0addc496c4
+> --- /dev/null
+> +++ b/drivers/pci/saved-config.c
+> @@ -0,0 +1,56 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Saved configuration space.
+> + *
+> + * pci_save_state() saves a device's configuration space header, and
+> + * pci_restore_state() writes it back. Code that needs to read or change the
+> + * saved values in between uses the accessors below, so that it does not
+> + * depend on how the PCI core stores them.
+> + */
+> +
+> +#include <linux/pci.h>
+> +
+> +#include "pci.h"
+> +
+> +static bool pci_saved_config_valid_off(unsigned int off)
+> +{
+> +	return !WARN_ON_ONCE(off >= PCI_STD_HEADER_SIZEOF ||
+> +			     !IS_ALIGNED(off, sizeof(u32)));
+> +}
+> +
 
-If a dm device says that it supports FUA although one of its disks doesn't, the
-block layer flushes the cache of that disk after every FUA write.  The file
-system doesn't know about these flushes.  If one fails, the disk may have
-dropped everything in its cache, but only that one write gets the error, and the
-next flush from the file system succeeds.
+Nit: the triple negation 
 
-I'm changing XFS so that it looks at the result of every flush before it writes
-to its log [1].  That only works if it sends all of the flushes itself, so it
-goes by bdev_fua(), and that has to be right.  Patch 3 does that for dm.  The
-downside is that an O_DSYNC direct write on such a device now flushes all of its
-disks, and not only the ones that it wrote to.
+ if (!pci_saved_config_valid_off()) -> !WARN_ON_ONCE(...|| !IS_ALIGNED(...)))
 
-The other two are for places where that would make things worse.  The iblock
-target drops the FUA bit if bdev_fua() is false.  That's a bug today too, on any
-disk with a volatile cache and no FUA, so you may want to take patch 1 by
-itself.  And md doesn't return an error if a flush fails, so patch 2 leaves it
-the way it is.
+is a bit hard to read. Also, hiding WARN_ON_ONCE() inside the helper
+shares a single once-latch between get and set.
 
-bcache always says that it supports FUA as well.  It sends its own flushes with
-the journal, so I left that alone.
+Making pci_saved_config_valid_off() a positive check 
 
-I checked dm-linear, dm-striped, dm-raid and md on disks with and without a
-cache and FUA, in all combinations.
+  (off < PCI_STD_HEADER_SIZEOF && IS_ALIGNED(off, sizeof(u32)))
 
-This is against for-next.  Thanks,
+and calling WARN_ON_ONCE(!pci_saved_config_valid_off(off)) at the two
+call sites would be easier to follow.
 
-Josef
+Also +1 on Sashiko's note to include <linux/export.h> for
+EXPORT_SYMBOL_GPL().
 
-[1] https://lore.kernel.org/all/20261218-b4-xfs-flush-v1-0-3456d4e0e42e@bacik.io/
-
----
-Josef Bacik (3):
-      scsi: target: iblock: always pass on the FUA bit
-      md: keep reporting FUA if a disk doesn't support it
-      block: don't report FUA if a stacked disk doesn't support it
-
- block/blk-settings.c                | 14 ++++++++++++++
- drivers/md/dm-raid.c                |  3 +++
- drivers/md/dm-table.c               |  4 +++-
- drivers/md/md.c                     | 19 +++++++++++++++----
- drivers/md/md.h                     |  2 ++
- drivers/md/raid5.c                  |  4 ++--
- drivers/target/target_core_iblock.c | 10 ++++------
- 7 files changed, 43 insertions(+), 13 deletions(-)
----
-base-commit: c94765da19fccd60a0c823f59de15c9582b643cb
-change-id: 20261218-b4-block-fua-3fd02455a1ec
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
