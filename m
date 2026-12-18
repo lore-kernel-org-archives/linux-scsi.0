@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597826;
-	b=FHBgPhAgZBCUUvqDSTwjEJwpKRKCSyLWpqnGir8sb1VolC/7UH3TdTVRlo7GT+3/W17k
-	 pkBBf6IyZleK11oJMW/giv8FKSU9gG/As+6knSBxwTv1uvYrndfjqLj8X0unVBRiF1wpI
-	 anPgqoUdcjWwAZwBJR3LNlGJlgAcOPmTSfwI6tjwQ1wbv/az4xww1I4ueh5co43aXmzII
-	 y3UnwOheOQY2uVJv2+JGZ0jgvS2YM0Nc0an2JLXQaBbwgWRPJ9VqgZY0E95H61iAMs0RC
-	 8O8FUaDh23lDAjDFv56jeZwIGyniXshIBa73jHJXqbnXNLEhajOdCm//ip1JpPRIgng==
+	t=1797598317;
+	b=3n/vy3kvAMKkWDNnckW2v24hAg/flzDmFwN5n3HOgm1AHmFs8iy9rbTDE1qFWOKu+LBG
+	 8QC1MjKJoOkQNBLoI7EEDELbbMjj+R749OLeL9dyULi/+T4gEgQJRQGzkKtSLxhmYbYF7
+	 n2DDPYeSo/RKUY8jGXskxxSy7dNVfOlwem0D7HTRLh1b5QPHM9RLJpSzqibXFILeKMPHY
+	 0Q7JalMpgtJAIFEMzbuKOMJ6XVvd4HGH1PH5sf0j466MtTXwe76eJQxDmBwGsPpLcCwD+
+	 3apPwfOyiitCb3PpS6JeLi5RkGGdOjcCm0NhvxUMzs94gdGLSc5PHLht33JW612K+vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597826;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mfAB3hE6FWqk3uB4CRbgUbR8ZWVJ12pNX3kRYKxP+IE=;
-	b=S6KShgYKQ7HD4KeUxg7Wc3xK+3/MiZKt6uV9KOlYO7bBOGAgVQXvgpVvTM+rVlPReIpi
-	 0X3yvUkXumsrKTqustA+QE3T322lNRwJ8KyF/jH4NLj3MJa0H70oQwlDY3/xqq9eNv8Kd
-	 Tz6Ik4WAoGe8CzVxfNCqmHB/Kr8F8eGg67VmHJX8guxa8D7iWoCO8L4vt73lWaoQ4g9aZ
-	 spbUX81LdYCfOr736DcSLQarajJTjh7fH5Oy5PuAKfl5+RsbGBHoCM7UVI/QAW6t8X4on
-	 E8THJeNOh2aT752v53oC235T6Cg/9aeoVjDtqjwO9MGVqELg2lB+EEqQjH5HyUb/4Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598317;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=82/VDDS/cWPKtDO1D5QW3xYHmXG+FTXRtUfFN5pQ4sw=;
+	b=ood7pDJ5kcK3Rxcgp7fvUGztlzXpgI6KYDckaU+G6WxXiQ5T2QD3cyT/QavVxbdH/LJw
+	 kCEHmtCm0mpi3Gdp6qzJWkIL2OGhbj7rhEKsYIIJDXeKZR61joB/n/52yLi8W1dsgG3px
+	 xpdZf1/Bpyag9ha12E/MPWF1lmeD6NLwXUrADjtGHDvxDKTDLoM0ENBsKLQglAGJXX4+Z
+	 61yguhHdchikEJ/jLxSP4+mYVvJFnKO6R7UNL4uuuRgPlIaIzmGeQIvtvzBJavMlAnLNq
+	 odbC+XWMiXwDghZFlGvaBbjMQIUhLn2qpeUz3M9Hz2S9nKHUEoiJKmVJ1L5ZNTH0/TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqZ1Tkh9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pCseVHPD;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CF9606A686;
-	Fri, 18 Dec 2026 12:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB51F606A69A
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 12:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB51F606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqZ1Tkh9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07ACB1F000D9;
-	Fri, 18 Dec 2026 12:43:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797597826;
-	bh=mfAB3hE6FWqk3uB4CRbgUbR8ZWVJ12pNX3kRYKxP+IE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HqZ1Tkh9E6uDp/ZZVQEzFEPAFBo5vsKp6tG/sVoW2xfzg+t4NvZOqK0LkUrSrSP0D
-	 9Gclf7bRNisJXotF2kWwI2Y8wpPGJWY+XBCDhsEq2KKMUnCSUwRO2ysLKNzcC1qyMt
-	 3kuv+y5DUCOgvcX0FYcqr4Ja2xjFTKXSLHuBltF807Ufg3TOySUFUf9Ur1si3R7DoO
-	 /DWKVoJSWys0KWDqsc7QZl8h1Qzkv2Q46pEdY9sUbBxYNQpHfPpXEB+KOthNMxFTv5
-	 0vJ+6S6nZSPrvZHdjFwucYAUGzsWmw9eHTHkZfVBAXXa2TdkW1PqEBq0qbSmLdZg6Y
-	 fG+UxxILTBc+A==
-Message-ID: <sashiko-outbox-277650@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] scsi: target: xcopy: Honour write protection of
- the destination LUN
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sujal Tuladhar" <sujaltuladhar1231@gmail.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20261218120334.45074-3-sujaltuladhar1231@gmail.com>
-References: <20261218120334.45074-1-sujaltuladhar1231@gmail.com>
- <20261218120334.45074-3-sujaltuladhar1231@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pCseVHPD
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso1338041b3a.0
+        for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 04:51:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797598315; x=1798203115; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=82/VDDS/cWPKtDO1D5QW3xYHmXG+FTXRtUfFN5pQ4sw=;
+        b=pCseVHPDcMuZIrbysqqlZHeHacinm2XTLw99l+r1r443U8lW26TAsZu9sdE8K+6a6u
+         mwcE8O5VrgeMjr0PqM2SRp/fMQ8rTSKqDw7K0Oc4FvGOdwp5nIt4/7sr0eSV49nX2iSA
+         HxlwbAJEHzJ10p8pHvBvUOGiZNrGunts9JwhA3SGXm8mUGxMOjcxRoRmqd8l4xwLk9Ts
+         OTBX3vFADdEbix2z0lgTtCb36P0WlCUnpjZxJ/0kLyOJzjDSHVzGNBeVWowUcirroVgJ
+         kwyHLd0r7R+9rbJC5ex2GrYS4Zi/ivlp9QjekCZna3uL19Xks3AWcmMc7P9iHeqx50Bg
+         8dNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797598315; x=1798203115;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=82/VDDS/cWPKtDO1D5QW3xYHmXG+FTXRtUfFN5pQ4sw=;
+        b=zXyWFIUsIbyL/H30MA9UvsVcooTg0OLI6JJ+Ecjpbus1gDfupX/YyY0OayDUX7faaV
+         +bUJoSHUfTj1yMhkpGXemjqtA5ww8NLO99/6zbRa+lquWxPXbpngCL4QJOywZu28OcGh
+         EdOcsluOOjwvtP0c2NV4Ao14JyDprcYLOtSwELBjXFbG9Ax9IJzopHra3BWDmfwyvwJ6
+         AWgDqidOBuYa7nFQL33CaF2MTwStqCqy71iExozUY4GaDjK/cGvifc5T45mI7CXfs6qe
+         DcleI6Z1YbLlJhNDRt2eCuE8Nu3vs1Atrtw/97NoVk+Sdx16OXFGydB3HRdPMTP8CuRm
+         rUJg==
+X-Gm-Message-State: AB4q+uHi3CayzPgDa+OcvPxUFCvzOUag7xvW38JDJSCRmDaxyv9WemBD
+	784COSIg1OGi1JvHpNUPeraTmM9vjwQBnmQ02N9Q4SRd8X0qHmLYPL/y
+X-Gm-Gg: AZFdTZeYujRfAKuurm5sw5OFfBqFspqnJeIWxXXI47edEoQace6cy8E9MSb36wqEkv6
+	N7nM04Os65L4phtj4DC7vWjn93FPtuAAvsZVlA50Q2KE1ZNyDb0ksaTpHC/sRCtjVEZbg615zlj
+	zadZLtbGuH5teHcMEmpo3dExLZ0rHxAixqE/9L71yqnLKEZ75yipBiq+GPyJBJF3u8427WncHjh
+	5JSAYv7ZoSK7ribgENtYCGpgHj+kydgVIfNSItlXJ5pyey/v5zuOXZfvw+Slwhcm6Lez0orhiJx
+	LRdctqGrKby1Zf6mW0roxcRC1QGUCG88H54xX8+mNcYgpOijPVT9TqYc8XZVRIOBMquj1K9p/YA
+	QmjFsNrnV490vdVuEtwew7nN2cNtbjBIYQBIfZcExuW7G6MYgwfOfvnTARqdQfJAooYSwkzS61q
+	PL9lAzQLXIKP0T6/3zyZ4DJEkr0JFtnarPBrAstQLzQqBuw/E8cBLo0sVohsnLMGtTmljEI2S4m
+	Makrh4skK/jPNB3kh/+uOV8G3TWyHHoV+6bMa0kWs3C/1ZiApHb9nept2EiHSYdYVZeQk9XZude
+	+onzookCayxaRoVUWfK3QM/VdvKggtK4PjOgQ85jSjWCnAwglpuh33LhhM6nZaUYt2jN9U98amE
+	3Wm/0puprNhfUCkxr+v184N4K4qkphjf6j41m6cv/y6aGLeJ/N9IsCk57dINpBTV0f9ht7GhdFn
+	rZ2cULULWhajxCGGxb/WN/ERsRUK7ZjHgJMM4w2arJmgmNZwbKWUDgn0mfNgdzyBaNcY8x2iKV5
+	oz5cFup7aPdhw==
+X-Received: by 2002:a17:90a:c10e:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3b96ffee5c6mr4138719a91.49.1797598315146;
+        Fri, 18 Dec 2026 04:51:55 -0800 (PST)
+Received: from end ([113.199.229.162])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b950d5bc7csm15901279a91.10.2026.12.18.04.51.52
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 04:51:54 -0800 (PST)
+From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org
+Subject: [PATCH] scsi: target: core: Don't clear lun_access_ro before the RCU grace period
+Date: Fri, 18 Dec 2026 23:51:47 +1100
+Message-ID: <20261218125147.16848-1-sujaltuladhar1231@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,81 +95,112 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:43:45 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: target: xcopy: RCU race on deve->lun_access_ro during
-  LUN unmap
---
+core_disable_device_list_for_node() unlinks a se_dev_entry with
+hlist_del_rcu() and frees it with call_rcu(), but clears its
+lun_access_ro in between. A command that looked the entry up under
+rcu_read_lock() just before the unlink can then read lun_access_ro as
+false. The LUN's lun_ref stays live while a MappedLUN ACL is removed,
+so transport_lookup_cmd_lun() lets the command through as a write to a
+LUN the initiator was mapped read-only. Nothing reads the entry after
+the grace period, so clearing the field has no other effect.
 
-commit f7f662765e8a2b2dd12f91f27999015687f41995
-Author: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+Stop clearing it. Also mark the lun_access_ro accesses made without
+nacl->lun_entry_mutex with READ_ONCE() and WRITE_ONCE(): the RCU readers,
+and core_update_device_list_access(), which changes write_protect on a
+live entry.
 
-scsi: target: xcopy: Honour write protection of the destination LUN
+The window needs the MappedLUN to be removed while the initiator's
+write is being looked up, so it is narrow. It was pointed out by the
+Sashiko AI review of the XCOPY write protection patch, which adds
+another such reader in target_xcopy_locate_se_dev_e4(); that one should
+use READ_ONCE() as well once both are applied. Claude, an AI coding
+assistant, helped write this patch and changelog.
 
-This patch checks deve->lun_access_ro when looking up the destination
-device in target_xcopy_locate_se_dev_e4() so XCOPY fails with
-TCM_WRITE_PROTECTED on read-only mappings, and rejects XCOPY commands
-with a non-data-out buffer in spc_parse_cdb().
+Fixes: 29a05deebf6c ("target: Convert se_node_acl->device_list[] to RCU hlist")
+Signed-off-by: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+---
+Sashiko's review of the XCOPY write protection patch flagged this race for
+the reader that patch adds:
+https://sashiko.dev/#/patchset/20261218120334.45074-1-sujaltuladhar1231@gmail.com?part=3
+The same race applies to transport_lookup_cmd_lun() for every WRITE, so
+this fixes it in the core rather than in that patch. It applies on its own.
 
-> diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_c=
-ore_xcopy.c
-> index f5024672114da..e3f213b532eac 100644
-> --- a/drivers/target/target_core_xcopy.c
-> +++ b/drivers/target/target_core_xcopy.c
+Tested on 7.4-rc7 in a VM: write_protect changes through configfs on a
+logged-in session take effect at once in both directions, and a MappedLUN
+that is removed and re-added with write_protect=1 rejects writes again.
+No KASAN reports (KASAN kernel).
 
-[ ... ]
+ drivers/target/target_core_device.c          | 11 +++++++----
+ drivers/target/target_core_fabric_configfs.c |  4 ++--
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-> @@ -94,14 +96,23 @@ static int target_xcopy_locate_se_dev_e4(struct se_se=
-ssion *sess,
-> =20
->  		rc =3D target_xcopy_locate_se_dev_e4_iter(this_dev, dev_wwn);
->  		if (rc) {
-> -			if (percpu_ref_tryget_live(&this_lun->lun_ref))
-> +			/* It may also be mapped read-write through another LUN. */
-> +			if (write && deve->lun_access_ro) {
-> +				write_protected =3D true;
-> +				continue;
-> +			}
-> +			if (percpu_ref_tryget_live(&this_lun->lun_ref)) {
->  				found_dev =3D this_dev;
-> -			break;
-> +				break;
-> +			}
->  		}
->  	}
+diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
+index c5d5d6a91fee..d87e0f446127 100644
+--- a/drivers/target/target_core_device.c
++++ b/drivers/target/target_core_device.c
+@@ -65,7 +65,7 @@ transport_lookup_cmd_lun(struct se_cmd *se_cmd)
+ 				     se_cmd->data_length);
+ 
+ 		if ((se_cmd->data_direction == DMA_TO_DEVICE) &&
+-		    deve->lun_access_ro) {
++		    READ_ONCE(deve->lun_access_ro)) {
+ 			pr_err("TARGET_CORE[%s]: Detected WRITE_PROTECTED LUN"
+ 				" Access for 0x%08llx\n",
+ 				se_cmd->se_tfo->fabric_name,
+@@ -188,7 +188,7 @@ bool target_lun_is_rdonly(struct se_cmd *cmd)
+ 
+ 	rcu_read_lock();
+ 	deve = target_nacl_find_deve(se_sess->se_node_acl, cmd->orig_fe_lun);
+-	ret = deve && deve->lun_access_ro;
++	ret = deve && READ_ONCE(deve->lun_access_ro);
+ 	rcu_read_unlock();
+ 
+ 	return ret;
+@@ -252,7 +252,7 @@ void core_update_device_list_access(
+ 	mutex_lock(&nacl->lun_entry_mutex);
+ 	deve = target_nacl_find_deve(nacl, mapped_lun);
+ 	if (deve)
+-		deve->lun_access_ro = lun_access_ro;
++		WRITE_ONCE(deve->lun_access_ro, lun_access_ro);
+ 	mutex_unlock(&nacl->lun_entry_mutex);
+ }
+ 
+@@ -466,7 +466,10 @@ void core_disable_device_list_for_node(
+ 
+ 	hlist_del_rcu(&orig->link);
+ 	clear_bit(DEF_PR_REG_ACTIVE, &orig->deve_flags);
+-	orig->lun_access_ro = false;
++	/*
++	 * Leave lun_access_ro alone: RCU readers can still find orig until the
++	 * grace period ends, and must keep honouring its write protection.
++	 */
+ 	orig->creation_time = 0;
+ 	orig->attach_count--;
+ 	/*
+diff --git a/drivers/target/target_core_fabric_configfs.c b/drivers/target/target_core_fabric_configfs.c
+index ab8f81650710..3c563061b400 100644
+--- a/drivers/target/target_core_fabric_configfs.c
++++ b/drivers/target/target_core_fabric_configfs.c
+@@ -124,7 +124,7 @@ static int target_fabric_mappedlun_link(
+ 	rcu_read_lock();
+ 	deve = target_nacl_find_deve(lacl->se_lun_nacl, lacl->mapped_lun);
+ 	if (deve)
+-		lun_access_ro = deve->lun_access_ro;
++		lun_access_ro = READ_ONCE(deve->lun_access_ro);
+ 	else
+ 		lun_access_ro =
+ 			(se_tpg->se_tpg_tfo->tpg_check_prod_mode_write_protect(
+@@ -168,7 +168,7 @@ static ssize_t target_fabric_mappedlun_write_protect_show(
+ 	rcu_read_lock();
+ 	deve = target_nacl_find_deve(se_nacl, lacl->mapped_lun);
+ 	if (deve) {
+-		len = sprintf(page, "%d\n", deve->lun_access_ro);
++		len = sprintf(page, "%d\n", READ_ONCE(deve->lun_access_ro));
+ 	}
+ 	rcu_read_unlock();
+ 
+-- 
+2.54.0 (Apple Git-157)
 
-[Severity: Medium]
-Can this check on deve->lun_access_ro race with concurrent MappedLUN ACL
-removal and allow writes to a read-only destination LUN?
-
-CPU0                                CPU1
-target_xcopy_locate_se_dev_e4()
-  rcu_read_lock()
-  /* visits read-only deve */
-                                    core_dev_del_initiator_node_lun_acl()
-                                      core_disable_device_list_for_node()
-                                        hlist_del_rcu(&orig->link)
-                                        orig->lun_access_ro =3D false
-  if (write && deve->lun_access_ro)  <-- reads false
-  percpu_ref_tryget_live(&this_lun->lun_ref)
-                                        call_rcu(&orig->rcu_head, ...)
-
-core_disable_device_list_for_node() clears orig->lun_access_ro before
-call_rcu(), while this_lun->lun_ref remains live during MappedLUN ACL
-removal.  CPU0 then acquires lun_ref and proceeds to issue WRITE(16)
-commands to the read-only destination.
-
-Under CONFIG_KCSAN, this unmarked read under rcu_read_lock() also causes
-a data race with the unmarked writes to deve->lun_access_ro under
-nacl->lun_entry_mutex in core_update_device_list_access() and
-core_disable_device_list_for_node().
-
-Dropping the pre-RCU orig->lun_access_ro =3D false clear in
-core_disable_device_list_for_node() and pairing READ_ONCE()/WRITE_ONCE()
-on deve->lun_access_ro would close both races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218120334.4507=
-4-1-sujaltuladhar1231@gmail.com?part=3D3
