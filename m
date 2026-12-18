@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607875;
-	b=KJKW1GdfLLC7p3ns0rVbXi/NlC/ew52A4lf5xh7Q0VodQJULB3eoaNMoQGcU+SkYdgzx
-	 EGq8pxh9BJr1MCe+BvHc7AXdZdeYMINjhIL3HpGq992fs3SzJmhSdO+4tswHv3oUMxcV0
-	 +IpO6y8CtGhLaN7K4QDtxauU88z385MKlWYcooODHD/9pxKmU61sT2IW/PIariXFr+O+2
-	 //9I6h/OKoiwN6JC3OsATz3vKb04LnkxbS8Vc8XTCDFJS62W63wXgebiyVYOUZGO6dPK5
-	 fXNu2Erg8krrK/f0QdkjSP7Jp8wb4N85irtJ11YeqLKA1q5F/1boYojFiKt+EIi9yRw==
+	t=1797608187;
+	b=LdTOs9DFt/oVx8QCxB0DczRzquWnL55mwCKdz50XK8rEJ2g92x7v4M+nws/gmitk+6BD
+	 cfrGcHAsEFRBen3iHJ2fJ3inYSAT2aKw7W+Rfm4n1eKJbGInAUASfo6wUys/2W9aqI2yF
+	 HJEQ/ZM9MviOtV3UpPG2WSNuywrLgZrgUggx5WLi6Oz0uhC9nza1s9OAhTiPQyaEnQXxJ
+	 Fqvp9apUnNZ6McsGPyIgL0AtM6Tns5MYa5kNM7N9rMY4KCtWBS9llTMcOFdWv/cAiR6BF
+	 VlQvkvvcOhOjBjcnbl+hvtbhdlbW1gnySpNgZuy39BimMNKWZhzo4o/1mo8uPIkSJew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607875;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lxuU4anymrww/pwLic+eqCPyPbwq0oNrwi5pbCRjRwk=;
-	b=RbyqI6F7GPG8VOujThDBuLpIUpjA60ZxTmG6S1/ChSXMNmqruvT9kQe6AEq0RryFdVAx
-	 tSta7ahHzcIA6ePe776eBl3IKCavi4JEsaM8km1tLUDtUbhW2H0bnZJthf196hGdqcpX3
-	 7bbYd44+rlOD36RqNce8EcG1JHLNm7HN7MQW0sfneBoWXtG5nqcq0zcVYCKesWQd9sg9p
-	 ub5kc3d3bvf1Jk3b/6Qg2u4E9uT2um45IDH6WO+bY9J/b7VOIRl5UWdJ+jcCdf+SVzewY
-	 /6ZFE3CtisRr4VOaGHZu2k+AmxWcKFHPeBxQ4m14EmKOADKYhwP8iVk5Y+D1Zev7kzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608187;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
+	b=hFIkE6Ye+nm7IpilqOxX+H2mXDrN9Prqntq4N+tGew05bYvkaXyuhHFG4908q7eYhWml
+	 +ZUdr99bRkzjvqJWe2ScDdMbhZJkQWXrtIPjnCmvIfE7wsSPiwYENcfm9Vm6GhCnxCOjM
+	 Dv/dDH5HYm6SWpmvOlVD5UJZIx1am/IvOd2YwGpNTPf+ku88ksrhQCEg3W4ZFpSGrEBta
+	 sZVKTc9w6t+6TwUPzpscJr5Kcv4+p4K7vvnStznMgm6zNkaZZerpoLs2A6js/gVdN+URj
+	 GkQ4Wf0vA6BAjyHx5CJNj9Pprd2tEJGEEGX1OdAyc8NRp8OeVTIdiO4zQ+4LTMOe9EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdKhYF8D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Mwa/P90n";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDF9606A339
-	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 15:31:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52381606A337;
+	Fri, 18 Dec 2026 15:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52381606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdKhYF8D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08CBF1F000DE;
-	Fri, 18 Dec 2026 15:31:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607875;
-	bh=lxuU4anymrww/pwLic+eqCPyPbwq0oNrwi5pbCRjRwk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jdKhYF8DaXZc+69hNjW0jB4TbQyVvCDcdsiI2xLN3EZxoU1xEjJ9+0xyb5sA1PKkm
-	 tQPbYkTp4MorvDfLD92VrSzdXEnTeOdwUX+WlPOvXMXarpJqf6iw8IWlKjfjgaCSAq
-	 wqBx/w2wC0wR5cG5nSqvoim7rPH/kq5GcsWLkqkPPoeGMchZdRHMA++msbTc24vEn4
-	 U4GVr/VAdXkq/hKyPnNoWykJp0BM+71swRjjj7yBzP30k9a3thRNffcfDYim6psM/y
-	 EA44MwqzFDW9KXyDn+rpOX67Bcn96SLJoz4cikUPfuDJnVQiq+cIb8fx2W3avD/a3t
-	 mn6KnaRU6Zgew==
-Message-ID: <sashiko-outbox-278026@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: ufs: core: Clear clki->enabled on clock enable
- rollback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261218-ufshcd-clk-rollback-enabled-v1-1-ab2166632ab6@gmail.com>
-References: <20261218-ufshcd-clk-rollback-enabled-v1-1-ab2166632ab6@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mwa/P90n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797608186; x=1829144186;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
+  b=Mwa/P90nMuNjB2ME/m74J/fs/YAQeEDAJ56Mz/IUDLDoweF1ETJj1vp7
+   B2LN2pSBaHd2dY1fvNahJFy0iQPYp+j5EZ3RIXLb2EXYJNPw6+mny9jIN
+   E/KOKFBNUt33boJ9JutSK670ooBKJmKmauwoksgyJN9W5r6umteCzhhNp
+   S/HEu9v0ELuBxnKBUOL+KJKFNJubNyDoGtza7GokdMHZEsRxqY5KSoN83
+   fcfb0kMvttfdA1dTfDc/8dYfpsiK0n9SGBsVxfBsbsWc7+I+KGw+88JFk
+   34u81IHX/OvDXbOIX2gFcQmJJRXozFqcaOrJltVGipCneROTQQgRYL6RK
+   w==;
+X-CSE-ConnectionGUID: zwQlfICjTKuhEQj2r5+qCA==
+X-CSE-MsgGUID: 6m0N0PdyR7WxgITKD24yaA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6654807"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6654807"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 07:36:08 -0800
+X-CSE-ConnectionGUID: DF6tt19fSwKgMT41v22b1w==
+X-CSE-MsgGUID: c5DVpK+LQQ6KadPJZjOAfQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="20002046"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 07:36:03 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xea00-000000004dt-1QHO;
+	Fri, 18 Dec 2026 15:36:00 +0000
+Date: Fri, 18 Dec 2026 16:35:27 +0100
+From: kernel test robot <lkp@intel.com>
+To: David Matlack <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
+Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <helgaas@kernel.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	David Matlack <dmatlack@google.com>,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Kenneth Feng <kenneth.feng@amd.com>, Lukas Wunner <lukas@wunner.de>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: Re: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct
+ pci_saved_state
+Message-ID: <20261218163314.WGNCRBMm-lkp@intel.com>
+References: <20261215215406.985352-21-dmatlack@google.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,38 +104,44 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:31:14 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215215406.985352-21-dmatlack@google.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] scsi: ufs: missing Fixes trailer for ufshcd_setup_clocks() bug
-  fix
---
+Hi David,
 
-commit e1b9a83bd29eeb59d9dd0f7054fb03d1da02ea9e
-Author: Jiang Tianyou <jiangtianyou189@gmail.com>
+kernel test robot noticed the following build warnings:
 
-> scsi: ufs: core: Clear clki->enabled on clock enable rollback
->
-> In ufshcd_setup_clocks(), if clk_prepare_enable() fails partway through
-> the clock list, the error path disables and unprepares all previously
-> enabled clocks but leaves clki->enabled set to true.
->
-> As a result, subsequent clock disable calls will disable those clocks a
-> second time, causing clock enable count underflow warnings, while
-> subsequent enable calls will skip re-enabling them.
->
-> Clear clki->enabled after calling clk_disable_unprepare() in the rollback
-> loop.
->
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
 
-[Severity: Low]
-This looks like a bug fix for the clock enable rollback path in
-ufshcd_setup_clocks().  Should this include:
+url:    https://github.com/intel-lab-lkp/linux/commits/David-Matlack/scsi-stex-Don-t-use-pci_dev-saved_config_space-as-a-scratch-buffer/20261215-215347
+base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+patch link:    https://lore.kernel.org/r/20261215215406.985352-21-dmatlack%40google.com
+patch subject: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct pci_saved_state
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218163314.WGNCRBMm-lkp@intel.com/reproduce)
 
-  Fixes: c6e79dacd86f ("ufs: Add clock initialization support")
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218163314.WGNCRBMm-lkp@intel.com/
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-ufshcd-clk=
--rollback-enabled-v1-1-ab2166632ab6@gmail.com?part=3D1
+All warnings (new ones prefixed by >>):
+
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Using alabaster theme
+>> Documentation/PCI/liveupdate:31: ./include/linux/kho/abi/pci.h:118: WARNING: Inline strong start-string without end-string. [docutils]
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
