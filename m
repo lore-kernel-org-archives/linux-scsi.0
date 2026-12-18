@@ -1,92 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616849;
-	b=z43o4/N1gNb/FCSob8GWwVdvkkhXBVuu+TtxZM/fv7hMiE1t+Qf8iVMyKcQv1iSMQ7ME
-	 XwF8C9BQD/r1mB4jZG13eYQx24l6LChUQ/uFf+XeY3O83+UY17ObRLOtWNeedGieHW90w
-	 Li66S2CSDDjr9TIY0lE6NtAElA1BsS/kwFNbsE/+6eiI2BwFBqC0/bRbA5BTvvcCjZESh
-	 emqZZOHmpQmbPBEutJnTIb5kdJplU5tS37wZgRoHBcgY9EFc1getNGIurcL/+0KxaYrT3
-	 vNYHw33Mv8kVHvFk/66ywoMeuAhA2/QwSQm64t+1a127IJNRhjkr9VKVyJNqoTE83ww==
+	t=1797616961;
+	b=tZ1TprpaYh/VYV07SS5Zwt0afaSqWHqszV42Pu9ptG2geJ81dQvm1nJ5KWlmnaCSup9C
+	 gqOHnC6E+AGDc1WV7Z2R/btFJ4oyzjdEArFKubkDInELx+izLglh07SbwldCtNwMPtSdP
+	 JqaqfokOoDUpSVTQN64B/TumvR2ownu42Lq10ev2mGI+MCgFMdqkWmCMq6Uggf3M4E9pq
+	 mDlXNsP600CSn27QEebtoZcbt0biqH4eGQrsRSoPfTRZRzlPA6Lgx1ClfV/GhmkyC0Kp5
+	 PCSuSEIPEHVAZc6MNked575Y+73Upwh7eJ9Ke9TgylC9HFkOW7nlaP5/jxW79sxxOQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616849;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=kRr+2ujPSx6GLC9YAeG+VqdJjD3rIKy0zEDQrhyjFMU=;
-	b=12iEeSCSGanT0t6Y7/Q9qHAREzHTCKzue3kwrsPBr/MV2QeRONP/y3aAO4C9vKW0WWTI
-	 7v7i14xEXzpa2UY20hZvXK/PRbDHI7iHPiWaCCrT4cEuX0utSp4Sn8MzcufmJSTPaY4ZU
-	 jd62jndHkqM2qz0sTzaXFAKAvsN+GQX3BATPZR9I93uEMMfuHDouHYR/UH05u9k6IT26G
-	 rth2AwHP24iObJkE5AqlUmFpoX7XwecKWc46hjM2SNYvfotjXmMLKqDVZUP4u0t7HyQGZ
-	 6WAx/TcNWqFjWmjQfjzLSe2jkecV3WuK9l6Ehv6ShpGlN87BYjisp6DCUgutbgD/wag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616961;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rTT6PuW0kU/mqiAmJ1fHYCkQf72vBDXVvz1X+lWTW+A=;
+	b=qaaZvZaCUkOx+mjuBtXrH7Rjq7K4OvF6Bi3fz5slLZ3Nb8tBDi1UtAFUE3lkIjPEEpjd
+	 SmnBhGlJKEW4rObh7U7pLKMwENZD2bNeHlPS0GUdLtp8srZqAXbqXPMK58eOR1iifoyyV
+	 YIkRBMZBMINX96IN9fwgzKAfh/fGxk1TxnLjGumRMu/AtMj+i9zhJrX4rEPWM8DXXlJDx
+	 oNYG1+OzPCxdGSFsEqtUTMX33ZhUXtpkwASbg7iQf6Gpz7HSURUw8jvKDE8yFcgtY3MSz
+	 SoguBdpR5fqUBzi2/cNxi+BteDx28dAOkqvvhCuU+6oyAldxUMNeDCzFNDF8/jL+ESg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=K+gO124S;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="GDe/Gvy0";
+	arc=none smtp.remote-ip=91.218.175.106
+Received: from mta0.migadu.com (out-106.mta0.migadu.com [91.218.175.106])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BEE606A32D
-	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 18:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99BEE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A77B606A6A4
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 18:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A77B606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=K+gO124S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797616847;
-	bh=+eQvefEDub+f9ZF1WtoMLKLRmBdavsgfkggf6vI3DWg=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=K+gO124SH//6qEoJ3Dqoa6Aa3bQx4dN7CHyv9rzTQb4IGKRCK8UvspJ3k1K1GEPvA
-	 icVeb8KVualkDR0mY9PSdP1udPCObWAjd8Fh9YJ390f3jZ76ho9+K2gSGnTfWof/ZI
-	 Ssgvqczm9tuLNmFjzS+DtTpu8YNN2PdAMi+HLyD4=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 2F1D91C039B;
-	Fri, 18 Dec 2026 13:00:47 -0500 (EST)
-Message-ID: <25cf03cfcd4b89d59e301157253a95134894b318.camel@HansenPartnership.com>
-Subject: Re: [PATCH] scsi: bfa: Don't run bfad_im_queuecommand() under the
- host lock
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Sasha Levin <sashal@kernel.org>, Anil Gurumurthy	
- <anil.gurumurthy@qlogic.com>, Sudarsana Kalluru
- <sudarsana.kalluru@qlogic.com>,  "Martin K. Petersen"	 <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org
-Date: Fri, 18 Dec 2026 13:00:46 -0500
-In-Reply-To: <20261218164810.3544404-1-sashal@kernel.org>
-References: <20261218164810.3544404-1-sashal@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GDe/Gvy0
+X-Envelope-To: linux-scsi@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=p1ez+mYBZH3cnD3heTB4Trk5/OBALPMKuFMWMEFPODg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797616958; v=1; x=1798221758;
+ b=GDe/Gvy0SHscsdJcglho1Ublitdbnr+RumU13osld9qts5ZUQGfsyojHmXUElnUd/gKe/Nzv
+ 33TFzHzLUGlwabDbHzW82XDahAaGS9LL/X7/cg846ciBpyVseFzQ2Jft3Jj6DMAeHq6ZkWL3XGZ
+ SBOYhlpS29GQ8vear3fVSZSs=
+X-Envelope-To: linux-scsi@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id e38ece32bb06f2bd;
+	Fri, 18 Dec 2026 18:02:38 +0000
+X-Mizu-Trace-ID: e38ece32bb06f2bd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9488201b-d962-4acc-8302-82d250b2c27c@linux.dev>
+Date: Fri, 18 Dec 2026 18:02:34 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -96,21 +58,72 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: hisi_sas: Don't hold hisi_hba->lock in the v1 CQ
+ interrupt handler
+To: Sasha Levin <sashal@kernel.org>, Xingui Yang <yangxingui@huawei.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org
+References: <20261218164812.3544432-1-sashal@kernel.org>
+Content-Language: en-US
+From: John Garry <john.garry@linux.dev>
+In-Reply-To: <20261218164812.3544432-1-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, 2026-12-18 at 11:48 -0500, Sasha Levin wrote:
-[...]
-> The queuecommand path doesn't rely on host_lock; the adapter state it
-> changes is protected by bfad_lock. Drop DEF_SCSI_QCMD().
+On 12/18/26 16:48, Sasha Levin wrote:
+> cq_interrupt_v1_hw() holds hisi_hba->lock across its completion loop, and
+> hisi_sas_slot_index_free(), called from slot_complete_v1_hw() through
+> hisi_sas_slot_task_free(), takes it again for each reserved IPTT. v1 uses
+> those for TMFs and SMP requests, so the first such completion, such as the
+> ABORT TASK SET sent at disk probe, deadlocks in the interrupt handler.
+> 
+> The index helpers lock the IPTT bitmap themselves, the slot lists have
+> their own lock and the read pointer is per queue, so drop the lock as the
+> v2 handler does.
+> 
+> Found with slockdep.
+> 
+> Fixes: e85d93b21267 ("scsi: hisi_sas: Use device lock to protect slot alloc/free")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Are you sure about this?  DEF_SCSI_QCMD is a remnant from the old days
-when all queuecommand routines expected to be called with the host lock
-held and we used it as a conversion expedient when we changed
-queuecommand to be called unlocked.  The fact that a driver has a
-DEF_SCSI_QCMD in it means either it relies on the lock to be held and
-needed to be converted (which nobody bothered to do) or we didn't
-bother to audit it ... how carefully have you verified that it doesn't
-need the host lock?
+Note that I really feel that support can be dropped for HW like this. 
+This is now quite old and was only used for an early development 
+platform, and has since been succeeded by v2 and v3 HW.
 
-Regards,
+But the HiSilicon SoC maintainer can decide on these issues.
 
-James
+> ---
+> This leaves the hard-IRQ vs process-context use of hisi_hba->lock and
+> sas_dev->lock in hisi_sas_main.c alone. That is a separate problem and
+> needs a threaded v1 CQ handler or irqsave locking.
+> 
+> If I read the code right, no v1 controller has completed a TMF or SMP
+> request without hanging since v4.18. If nobody uses v1 any more, removing
+> the driver may be the better fix.
+> 
+>   drivers/scsi/hisi_sas/hisi_sas_v1_hw.c | 2 --
+>   1 file changed, 2 deletions(-)
+> 
+> diff --git a/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c b/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c
+> index 5fcb8d5002f52..be241e90b19b3 100644
+> --- a/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c
+> +++ b/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c
+> @@ -1491,7 +1491,6 @@ static irqreturn_t cq_interrupt_v1_hw(int irq, void *p)
+>   			hisi_hba->complete_hdr[queue];
+>   	u32 rd_point = cq->rd_point, wr_point;
+>   
+> -	spin_lock(&hisi_hba->lock);
+>   	hisi_sas_write32(hisi_hba, OQ_INT_SRC, 1 << queue);
+>   	wr_point = hisi_sas_read32(hisi_hba,
+>   			COMPL_Q_0_WR_PTR + (0x14 * queue));
+> @@ -1522,7 +1521,6 @@ static irqreturn_t cq_interrupt_v1_hw(int irq, void *p)
+>   	/* update rd_point */
+>   	cq->rd_point = rd_point;
+>   	hisi_sas_write32(hisi_hba, COMPL_Q_0_RD_PTR + (0x14 * queue), rd_point);
+> -	spin_unlock(&hisi_hba->lock);
+>   
+>   	return IRQ_HANDLED;
+>   }
+
