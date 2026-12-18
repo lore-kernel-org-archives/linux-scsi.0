@@ -1,90 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576648;
-	b=f0jMlwfZC+hH+pd47b1MWl4Z6wFUqewhmMSIvYjMz/2R6HdGtSe4kJ0bW4fFsvDZpwjB
-	 2cpZz1g1KAC+4EwJU0dGFqEBIm0othpY28UWeFUorH2fcSl1yAQqBkcUvYfWLhR4JM8N9
-	 5ZPmuUtVKvnk7q2Pb6f0AwPLHJNmdVYRUWJc1o985xJ4gc9IRl3XhOyHKYk+FKT71skN6
-	 eKvPM9Z4aAQ6u/9yySN9VCglqARj9+TchjQXPgeOBXU9U7pgZWaexAT6/G2UOAIg9eVo6
-	 hwCYfDiN470YRrBoEizIElVe7du1SAXeX2646JYc5v+l26fuVC5utOHpXwPgKKm61jQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576648;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=oyyWLtDpIv0qf1w84Ji0Dp1gJtYAQtkYJLOy+jQc3HI=;
-	b=P+GnOusLNMEyxNpbHtKd1ut3HpXRVLQCV3Cqx++Rqz99gw1KgeB+8s5QmRPGyDVqWbUu
-	 xAWJjSRxz3gTb+oe2lW1UJKLaWmL4WTBlZbJCg3Dn/7NPnoEogl8baT1uiWDlK9emLSyy
-	 HD6N8JSaXXQnavrQC75ZbIumOJMqgcEMHS6OL3spS4BlHtOKxCiqo8LTwAzXQGRf7T1QF
-	 3l6rqiy+STmatPLGVPgRR93JuIL9VVd3Vb01J00tnfMKfzY+LwCyJsNOyoMX/MnS0X1GN
-	 8ScZ/ZtZ3bBvWR4Ct0NBCkWD0fZPPEuEP0OcQuVMUqxCvoztL6wXixif5IsSNmDCYlA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GATyzkjG;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797579322;
+	b=MQRqcEFCPqf5oqXGzSw1Mnr7a6PDzBsjY5OEyhGq3quyNkixRBAJKGKPO6tKgIi8S4pg
+	 AyRwAnC9ToxoC+C2rB9r9xQz86uPzsFPxZ9Cz0veI532QOCKNRT7oGLnJb+7XjOmRhTX1
+	 6YSzOcQVZs9OopB71rUUvwZL7bsIYVnUBF0l2DFUe8qyvO4JtcRyiQUxGf7uKIYFHMSG8
+	 zk3OeS6uFgRQzkmAt4myAqqnCTHeJAMn1Fu40mC11av2fw92wJemBL6k85c4rJJVzOi+U
+	 6fUHfldQpT0jT8sUnL5kkiSNhf/cAT3dtRUP6fWRQl8QSRmVET1NTNDXUJhYsQGSmgA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579322;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=LZlW7L+38d4oYLzXZB+ea++7j16hf5MJc60PMFyS500=;
+	b=mJhOfJcNR6GSRKeJ83nakNo+5uhDgsfiHCRyD+OnTW/n9iIcExNh5NJREiDukQSsBkWF
+	 Zp7bFBLqAUyZxW71AWcRrI03Gv0wIjo2bLoBEbgnLMg+or7FmZaOabJT+ukHPl5ayOJTQ
+	 PyVpBAbhOoyyEook6kBGWz3P5Gm6DwRtccwRP7vzwhuMcefuNxusZEJ+ciD8Y4Qx1mjhU
+	 odMBkIsKGoQgzxVBMfp4qE0SIbnP8WgIeNXwPIeRtRKwQwAJwZL18HogRwFSEgnKoKQF/
+	 HPi59DnzzYoTozQHcdY+ZsBOyz57N72ju7Ir4uBx3or2stBh/VWCStqycqOpIP/dmow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=J2EQxQbY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF595606A32F
-	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 06:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF595606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61729606A32D;
+	Fri, 18 Dec 2026 07:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61729606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GATyzkjG
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b7ccbd5fb2so16576757b3.2
-        for <linux-scsi@vger.kernel.org>; Thu, 17 Dec 2026 22:50:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576647; x=1798181447; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oyyWLtDpIv0qf1w84Ji0Dp1gJtYAQtkYJLOy+jQc3HI=;
-        b=GATyzkjGihX+SLcWFR5CFAEq+kXjTbApagjoHfo0U0SrXSRpDQ4v9A8+oo57S9VrYp
-         azBPNTIg3ZIbzWFEWx1N8sH6TVBy05bV946aN43FnmAk9GAxSkR3/xcryx4FW0thYnsY
-         TMqy8etQ6o+A4hQRFnncCL6PNR+prl57AcjFsn3tWpYB/ibsflIEOaZJpOgg4Uemc7I9
-         2WNBPq62Ncb81WMzPJ0sxzQINAXjmb1BZJMKsfdo+h8KcI2aobTw3RwGUXeQDBr+sZje
-         n8l72Z99cVXp3Hejx719RFhcMLjmvYllLjYhB2rsepZWEmRYQ6WWNflJ+q9VGq87wfhF
-         KUNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576647; x=1798181447;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oyyWLtDpIv0qf1w84Ji0Dp1gJtYAQtkYJLOy+jQc3HI=;
-        b=x4IzVw03aCBNTLLgbRwx2LCPOXzU4ogIthEpP5Li6H//JvTzy/XJSqezT/onCG0qL7
-         8qrroe8cjuvsEf7K2RR/Rjnx6CHlDHf11YLg1IQNdGdNq0odjd32/WSrJ1rR+f2KhDYH
-         fIL1bGMBUfTMF3rs27sAh87zLA/yxdu88p4ZkwkSPmfHc85gugSlEssWO0bdwUha3i6c
-         373r+RHk99bOsFzAa0MS59sYcsthYPA2Tjnr2l8xj6FfC0qDhGCnav92oqjhn31JsCUL
-         Cti2UMQ3OHD4kHoSKqXGXKluPfZi1QIps+DZJysRhwK069tzgezM+jXHshguTymz8Kij
-         UJqg==
-X-Gm-Message-State: AB4q+uGJgg+zxOLLlNHX6KGZYaylRjwbM3ZQyxNEJ2MstFOCRUfW1N1w
-	71s3Hd8vsM2R9IbxR+XF2bGoQF+NbPPYCPHqHrz9I0Y07SlMjtBwpSZ+
-X-Gm-Gg: AZFdTZd/R54AY/1deHygwWyDhcgwpoAWPQ37SkTL4OtUo5232P335LnBZwzpErrHjOc
-	KZtrdvHyQF/kgV9RB1lX4qVJbQZMdryrKIzReubwbrgF4tqQFMCFvmw3aFSosylLXAbyjX9WpRu
-	JH6OB/jALGwGyCGpBnrZoYBP9P5ygol6glqTMkYA0sgHq7te8yMVS+I6SwvmWIiIsavkmkWvsjM
-	Kb7zwGtv/mwjAWzMi1VQikhbCjNOBFOj/64x0mwENn+0SVyY397DY5mEtCUUq6hzT2cJhzJu+V6
-	dEh4vuLkDPx+MbiS2NVSfyn9S3JTABHtZiH1JUF8ndskjXaFuC/NuGacl4CS6Yy2eqC0ZVk5s23
-	ascz+jwLc9dZ4eGNCg2p7jqeILIRUDcswf2ZM8rsnyL59HZHrNyzIu0dBmu2Xoz3d4oOod66i1l
-	1vaM0kPFK+Iu2wHBZJrCIbLhXFPpkCj5KgcGl33WFohGdKqHPqgollp3jOmM8POiYp+BbWW3JZs
-	vK54MXELQAZuL177E+gduHOGlmSjC+lLQF2qRx71Lg/Ax9ONWEmCCaIw/B2vmCw9x6JT2/+poTt
-	n/ZGBmSjYA+uSRSlkIBBe/tXCVRFo9hCNjAv0RyK8iOapD5TFSsHx6tgxByU4Vs=
-X-Received: by 2002:a05:690c:388:b0:8b7:ca68:899b with SMTP id 00721157ae682-8b7d8a0c6afmr20728567b3.56.1797576646680;
-        Thu, 17 Dec 2026 22:50:46 -0800 (PST)
-Received: from tux ([2601:7c0:c37c:5b10::b82a])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8482551sm50264807b3.38.2026.12.17.22.50.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:50:46 -0800 (PST)
-From: Ethan Tidmore <ethantidmore06@gmail.com>
-To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>,
-	John Garry <john.garry@linux.dev>
-Cc: linux-scsi@vger.kernel.org,
-	Ethan Tidmore <ethantidmore06@gmail.com>
-Subject: [PATCH] scsi: sd: Remove always true condition
-Date: Fri, 18 Dec 2026 00:50:14 -0600
-Message-ID: <20261218065014.60944-1-ethantidmore06@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=J2EQxQbY
+ARC-Seal: i=1; a=rsa-sha256; t=1797579274; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=IlVLzuR4yD/IMiJmOzgllNr7gdTTB70w5mmizi15UNiz/Gv0PJChr2YiYC7oNYtTtBeonL0mUZRC1OD7fhcSF7NL9VCyCkRiWLMc9UkfnGXaJuhrpMdw92i5m9I2h3HhoaLG/OD9EJ9UoFzFlrML5Vp+bFz7IBblbLnkfDApEt8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797579274; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=LZlW7L+38d4oYLzXZB+ea++7j16hf5MJc60PMFyS500=; 
+	b=Xw36nvLV5fz1m0rZiI5zlDomIvYS/9vqDlsZ4azRaBPZqxgmldqwmlote3bW+BFCigyJ7rCz92R9S1J6Ps/jdQ0fkq3nOEau3SrDmiULCOyewDF6STEoOzVJocDzCcBhWm1cjWi6So5UBJe/xqCpZD1aUCSP30kgej+XKxniGpU=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=J2EQxQbYazXFv+QF7Ujm6h7zK+ZqtPz2k+36rdcSwvD6N+rmDwiK4qY3ZJZ6XYemQsnAdejVnrRgSpbG+fRB5bvH6z7bP68AFHGfCH9ipoZTz3V+gyP1b44JB/oGKMqJLMwdpEKus6+T+9bKplG7bROlStgnazC3gHFHg0GZXvM=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=LZlW7L+38d4oYLzXZB+ea++7j16hf5MJc60PMFyS500=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 17975792714096.634547563363299;
+	Fri, 18 Dec 2026 13:04:31 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Fri, 18 Dec 2026 07:34:21 +0000
+Subject: [PATCH v3] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document the
+ Camano UFS Controller
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -94,37 +60,75 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ7CIBAFf6Xh7BpYmlY9+R/GA4XFYiI10BJN0
+ 38X6kWjx0nezJtZpOAoskM1s0DJRTf4DHJTMd0rfyFwJjNDjo1AUYNWN+UHmGwEjlIYVFLV3LA
+ s3ANZ91hjp/Ob49RdSY+lUBa9i+MQnutbEmX3N5wEcFBkhNC72rakj85bCn7Ij3zrPCv1hJ9+8
+ +UjCLB72TbWYseRfvxlWV6iCA5B+wAAAA==
+X-Change-ID: 20261214-camano-ufs-0231d2a3a40d
+To: Manivannan Sadhasivam <mani@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, 
+ devicetree@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-The condition (sdkp->index >= 0) is always going to be true because
-sdkp->index is an unsigned integer.
+Document the UFS Controller on the Camano SoC. It is compatible with the
+one on Milos: it has the same clocks, resets and interconnects, and like
+on Milos the UFS PHY loses its state over system suspend, so the
+controller and device have to be powered down. Use the Milos compatible
+as fallback.
 
-Smatch warning:
-drivers/scsi/sd.c:838 scsi_disk_release() warn:
-always true condition '(sdkp->index >= 0) => (0-u32max >= 0)'
-
-Fixes: 61c0f60eeec85 ("scsi: sd: support multipath disk")
-Signed-off-by: Ethan Tidmore <ethantidmore06@gmail.com>
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- drivers/scsi/sd.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Document the UFS controller on the Qualcomm Camano SoC (e.g. SM7550).
+It is compatible with the one on Milos, so it uses qcom,milos-ufshc
+as fallback and needs no driver change.
 
-diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index 92e20b2d72c1..b8b80e49f243 100644
---- a/drivers/scsi/sd.c
-+++ b/drivers/scsi/sd.c
-@@ -835,8 +835,7 @@ static void scsi_disk_release(struct device *dev)
- {
- 	struct scsi_disk *sdkp = to_scsi_disk(dev);
- 
--	if (sdkp->index >= 0)
--		ida_free(&sd_index_ida, sdkp->index);
-+	ida_free(&sd_index_ida, sdkp->index);
- 	put_device(&sdkp->device->sdev_gendev);
- 	free_opal_dev(sdkp->opal_dev);
- 
--- 
-Thanks,
-ET
-https://github.com/sponsors/ethantidmore
+Tested on the OnePlus Nord CE 4.
+---
+Changes in v3:
+- Drop "jedec,ufs-2.0" from the compatible list (Krzysztof)
+- Link to v2: https://patch.msgid.link/20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in
+
+Changes in v2:
+- Use qcom,milos-ufshc as fallback and drop the driver patch, the
+  controller is compatible with Milos (Krzysztof)
+- Drop Krzysztof's Reviewed-by, the binding changed.
+- Link to v1: https://patch.msgid.link/20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in
+---
+ Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
+index fed3e3c1a064..665bffad7240 100644
+--- a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
++++ b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
+@@ -35,6 +35,11 @@ select:
+ properties:
+   compatible:
+     oneOf:
++      - items:
++          - enum:
++              - qcom,camano-ufshc
++          - const: qcom,milos-ufshc
++          - const: qcom,ufshc
+       - items:
+           - enum:
+               - qcom,x1e80100-ufshc
+
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261214-camano-ufs-0231d2a3a40d
+
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
 
