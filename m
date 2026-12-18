@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586064;
-	b=rsrgNLRyYbZJ5ZvSZQKNtW64/ivQaG/GFLyi6efAx+PT7dyxQN1SiyAiGlJAsM49AmqB
-	 VqOQQjEWFPGaftBGi/Fo2ghv7rnwtqCx8/E2ktIGlAerKf1yEagak7UP5pmjrQQs4x56y
-	 xJACUjphHxBatMb14dHgCExEZj3g/GWItC4vAPu2Cz6nXTUtXx6qcXpOsds2h7djfCuwS
-	 cOmNFgNk11YfOqpAPo6t3PTP5HWcM2Q+F8XNiactcSA0l8RI8YWq1AVwet9NUDRUlEpnU
-	 km+SLT/wV5cHJFj9Lp1YD7bl1I6Rbi8hlIq2F7YzW51qvvLnW+haph9xr+Rdh4Jv1jQ==
+	t=1797587810;
+	b=e811HSsoBREKRNI9yIQTtuE4Ek33szrYL9brx46Bnxx5LlaJw1/0cC74GR6AU5q2dyg/
+	 jotj5vyuKTxUl1n8uo76fw7BbugwxqRy8y42pSpeLsMWGEnt+AaDEOH3jpOZ6tadaanIe
+	 JyRUok69QeiRsblAwBqZr8LRy0yJQWjhg0/oJtG4stXC0A2GVhVd35m9NaOwYML8Zv7j7
+	 IrQPsNkfrf32903FcLkklARoAM3pItJ5CI8Xla0LM4EA+4LYUJnB1NnAHnyW0FSZd7dwf
+	 GSUaecQYC0tZh/Eak15+asre2QHyQiHdsC1I0/79hg7ZytJpOZapPzeLo3LyIUhmHXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586064;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4AdODIvjPrQzlSLZIkbA6c/nWTSjDbclt1dNPmS5IbY=;
-	b=nEYTUpfwEK1tLLKI/W0rDpeNVdTgm2KTKcbsVL8kHB9nTrIajwghOHiWgVy0dtw45JPS
-	 j8aDnHMZd2EeaPWh4M8WKl+yuWtk/hoLHBYitNOMjvQWTZ0Jqw2SC+rw45qRNsmM6UYsd
-	 FS0MhJtQloftKrKMds21OUqGnN2FwNYlHf93YGuZwlbKB0rAX/EhxYwg2cL+tWON/H7ff
-	 QTn3G0SeqRLGvCpGePPhm58o+yLNhZHWQ4N+yYYHMRWjbRFjSg2zoRc43d+rvpGKYiqGR
-	 d8dH8IbnuG8k707N68f8ciCJY2Tx6oEQPYFZc2cLcF30iBfjFnGTC5ud6aNF1h9zbkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587810;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:Cc:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
+	 X-Spam-Level;
+	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
+	b=SR+Yl8n85ysszRSwl+jBKEM5apKzbvwR7ey5dIUCr42bt5i1PsN7MVX6qSWvYQkDJgY2
+	 hP5vrsF2jtQcMgYiIu6hoPhN2oCTUnbJgIZZkhtLfsQ9Tga17t9nifpLYPoYWZY0v/52y
+	 bTHFxnYcytb5Vhe3aOMhfANbZSi2dkmdZyY45aKAG8Txb+h09sTUJ1otJR4rFS/RRMZob
+	 /VfDkvVj5FP7quEPS4iRkxM4Z5cnnWed8hxNjymo904qQDcPB++GJOSApKTVrmQ9JYrvJ
+	 lQkNeiY42nhMhl2JkMuCDDtQci0o0ChNJFX2Z3qioI6H4R2vtjKyf6j2deq7XFFwoeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGfkDgLc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TlLMwlBN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XndAHJT0;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TlLMwlBN;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XndAHJT0;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0928E606A32D;
-	Fri, 18 Dec 2026 09:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C40606A32E
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 09:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C40606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGfkDgLc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7251F000D9;
-	Fri, 18 Dec 2026 09:27:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797586063;
-	bh=4AdODIvjPrQzlSLZIkbA6c/nWTSjDbclt1dNPmS5IbY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QGfkDgLcxGgGQ0xcl4gI5yNA6Y5xtDLJ8BD/ZcoGfiqa1jLEtpxQDvmh2b7u8oAzp
-	 N3Zs3EE+3+pDxQz/EF3DJjB1dJS2hxd+roHUf0Px/JFLFQIk8bjV0wFmWG9SluNHxN
-	 IdQYqtdCoc5RKcS/LIVDae3lgRu0ERqwcL2H6Y/aQgmmTgZLSWZBay1DAJyFO+AYd1
-	 Mrh37ELmlXo5PD8iZpJ+n200YIk8JzLsAtFbroiW3t/AABbon8DUr17O5ULEY9JmCG
-	 z5FOWj/coaDGmidneF1/lKepHh1TubgJBztcnvD/z5lRgc4k9PA22nxPH+EoyVvwDj
-	 ZwLJLLqQZ/7Cg==
-Message-ID: <sashiko-outbox-277174@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/7] accel/qaic: Skip MHI restart on PCI state
- restoration failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Richard Cheng" <icheng@nvidia.com>, bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com, alison.schofield@intel.com, vishal.l.verma@intel.com, djbw@kernel.org, karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org, yangxingui@huawei.com, James.Bottomley@HansenPartnership.com, mkp@kernel.org, jeff.hugo@oss.qualcomm.com
-Cc: iweiny@kernel.org, ming.li@zohomail.com, carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org, linux-cxl@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-crypto@vger.kernel.org, qat-linux@intel.com, dmaengine@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org, kvm@vger.kernel.org, virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org, newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com, kobak@nvidia.com, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261217091617.24097-8-icheng@nvidia.com>
-References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-8-icheng@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TlLMwlBN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XndAHJT0;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TlLMwlBN;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XndAHJT0
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 11C4222379;
+	Fri, 18 Dec 2026 09:56:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797587802; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
+	b=TlLMwlBNr5qx5TxhOZBirSKj1R73gKdouPx+QQO6NiDs3CA7gr8ohRAPZAbtY9VEUa4g6z
+	jd6mZmNc2w2ApSvaxxWT5aO9FyJ7prkZmexOoAswdOylvNA5dKvGNCRXwv4qb+vMhLV1Ir
+	scxyZaMagcQesK7V9rbZiwi4FsGU//A=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797587802;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
+	b=XndAHJT0/q0Be7tJNKB/c+my/nBsadIIDVvZbA+tSECKPiEiKir88ESe0TKxs68HpfMI8x
+	BO4wvQbcyKvnMQAw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797587802; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
+	b=TlLMwlBNr5qx5TxhOZBirSKj1R73gKdouPx+QQO6NiDs3CA7gr8ohRAPZAbtY9VEUa4g6z
+	jd6mZmNc2w2ApSvaxxWT5aO9FyJ7prkZmexOoAswdOylvNA5dKvGNCRXwv4qb+vMhLV1Ir
+	scxyZaMagcQesK7V9rbZiwi4FsGU//A=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797587802;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
+	b=XndAHJT0/q0Be7tJNKB/c+my/nBsadIIDVvZbA+tSECKPiEiKir88ESe0TKxs68HpfMI8x
+	BO4wvQbcyKvnMQAw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C6E041348F;
+	Fri, 18 Dec 2026 09:56:41 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id xiXrLlkDJWsQbAAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 09:56:41 +0000
+Message-ID: <cfebe59c-0dee-4af0-8970-3f66e43ff135@suse.de>
+Date: Fri, 18 Dec 2026 10:56:41 +0100
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -62,58 +102,62 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:27:41 +0000
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: "lsf-pc@lists.linux-foundation.org" <lsf-pc@lists.linux-foundation.org>,
+ John Garry <john.g.garry@oracle.com>
+Cc: "linux-nvme@lists.infradead.org" <linux-nvme@lists.infradead.org>,
+ "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>
+From: Hannes Reinecke <hare@suse.de>
+Subject: [LSF/MM/BPF TOPIC] How to move forward with the NVMe/SCSI
+ multipathing integration
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -13.29
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.997];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	ARC_NA(0.00)[];
+	TO_DN_EQ_ADDR_SOME(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_ALL(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] accel/qaic: early return in qaic_pm_resume() unbalances
-  pcim_enable_device()
---
+Hi all,
 
-commit a91b31748a238c50b63a8b76b0701c6c8ba9693d
-Author: Richard Cheng <icheng@nvidia.com>
+John Garry has put a lot of effort in implementing native SCSI multipathing:
+https://lore.kernel.org/linux-nvme/20261108204733.557995-1-john.garry@linux.dev/
 
-accel/qaic: Skip MHI restart on PCI state restoration failure
+The overall idea was to implement native SCSI multipathing such
+that eventually SCSI and NVMe multipathing could be merged.
 
-This commit skips restarting MHI in qaic_pci_reset_done() when PCI state
-restoration fails, and returns early from qaic_pm_resume() if
-pci_restore_state() fails.
+But response to that patchset has been ... muted.
 
-> diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
-> index 52ac1b906171c..383f2b1d2eb31 100644
-> --- a/drivers/accel/qaic/qaic_drv.c
-> +++ b/drivers/accel/qaic/qaic_drv.c
+I would like to discuss if SCSI native multipathing is something
+we as a community would want to do, or whether the current dm-based
+approach is 'good enough'.
 
-[ ... ]
+Cheers,
 
-> @@ -754,18 +755,20 @@ static int qaic_pm_suspend(struct device *dev)
->  static int qaic_pm_resume(struct device *dev)
->  {
->  	struct qaic_device *qdev =3D pci_get_drvdata(to_pci_dev(dev));
-> -	int ret, restore_status;
-> +	int ret;
-> =20
->  	dev_dbg(dev, "Resuming..\n");
->  	pci_set_power_state(qdev->pdev, PCI_D0);
-> -	restore_status =3D pci_restore_state(qdev->pdev);
-> +	ret =3D pci_restore_state(qdev->pdev);
-> +	if (ret)
-> +		return ret;
->  	ret =3D pci_enable_device(qdev->pdev);
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
-[Severity: Medium]
-Does this early return leave pdev->enable_cnt unbalanced?
-
-init_pci() enables the device with pcim_enable_device() without pinning it,
-and qaic_pm_suspend() calls pci_disable_device(), dropping pdev->enable_cnt
-to 0.  Returning early here skips pci_enable_device() while the driver stays
-bound.
-
-When the device is later unbound or removed, devres runs
-pcim_disable_device(), which calls pci_disable_device() unconditionally,
-triggering the "disabling already-disabled device" warning and underflowing
-enable_cnt to -1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217091617.2409=
-7-1-icheng@nvidia.com?part=3D7
