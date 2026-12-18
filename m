@@ -1,139 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620278;
-	b=2wciOI8s9Hg9+ZH+5laRQkXBq+7PZau2ynBMp0F56Dwj9b4V0efoOCjLBoBRL8XY6Ipu
-	 7wlHzf3/vByHL7KuWgJNfJ3X8c5ZDe0TirNz5HvL4l9nUc6/12gaGo2KBm3Vgak+7wN80
-	 jV09hsE4kfQLjJO3bj6wCbYNd5FhUsVXZxXlgSGNEOmny7LwfPfCDDVpyiVTCiEnJFvwD
-	 nuBlJZLPjYo5kTRq2r9vVes9EDdXZ7zkcj41Zx5qYHXFLehIaH2KiVKmCJDi/b517RP3c
-	 Y+fPJSytG91F1o0+8vej2GTCNHIa54IVZjSzkC5VBxw0Ik00IPn/WYvtlxGYv04Y6DA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620278;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
-	b=eqeUo4rpEOeH+9Tw65uj23x9tQ6cuZfDVyocXrF3a+c4wSClnHnymVpgcLDDnjMWAFio
-	 PtOvT7y6GsQHtWWnQPFEcQuR2SmBxMshNA++jN/0TPWq3fBONy9dubKpPiWpcnPH9YVrm
-	 ZqpFlBqz3AtWEiv5xIrDuMT7BVyYKF2D5/SEB8o9w891vhUuwcYFzqtsOh8eGLt3EiJjz
-	 C+lzJwUxZrUqbmmMIDXsjMzqiSXMhyyfTF043npt5PQT2o3txB+d35I3Rvsz6opqqNQDY
-	 r+qXJZBSCBvk2ikX0ClWx/DFgO4Zg0SQKN3ANghge5y7uGKAfYXZKf5H2s8Juh60Dow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=narfation.org;
-	spf=pass smtp.mailfrom=narfation.org;
-	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7;
-	arc=none smtp.remote-ip=213.160.73.56
-Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797623984;
+	b=oi+UNC6JFShNGZtAHlzwMvHJ6ZCxYhGooYRcqFpMQew52FAKlJXWT7sPnGCp6bqzNmWT
+	 BOfEVc3CGjDx3uAs+HHzMincdcHnwGrwtAowmFLSevpYdNIFlst7T+OeBUH2v4Qb1X1Ra
+	 qKj3mf6XRXPsEBGCUxUhzVyijVmKB/8I1Gm7x7D+Xeu11At0DwAzWhHj8i3O/A3wmB+3R
+	 FjE4SH1yu3VMV/wbzct7Cb8Gn3nLC8bS7Obf9AxConJXa/UPc6rlloBmOilcP6J5qRwWt
+	 Q59uRdjdY9NO7AXV1/WVoGkQm189aPE4svKb4ySzVEqIKalXAa9Qo/jQqHlMTqUgung==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623984;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dFcKJnI589DM++xxJg1OV2myfag6+jKx6Hq8uYHX5Gw=;
+	b=OW+YiVd3KBqJnkYWEH/ZHnLzc2KCZIjRPXRXvov9o/DPJeJn5XvMWcpeQBB41dMVqhSb
+	 BcqDvex8AkYHGXlMCOZGHaal3RZ0tI4mzuE0UtILFQckxDmKNbrG1ot53DxXmOdL6QN30
+	 gF6KT5rdeK1JzeJdsSA2TziJuCrmZ3zsZIzh6m4JvG9qocozzogfk+M7+Yw3BPtPfskK9
+	 3vAqz95VeaRQFBk85hjFlt77ZPdo9oPozGwpJkIJTL2RURfJKTwhOJ6/dUVs3wCVZNOei
+	 g2y3iJ+BYFNg37fTtkCu+Fjzo1IkRK1qBCTJ7tQ0g2mhxdzvgNmw4vK1gwrNaWQicDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=Y1E0Lk2S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.65
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012065.outbound.protection.outlook.com [40.107.209.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC266606A32E;
-	Fri, 18 Dec 2026 18:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC266606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE182606A32D;
+	Fri, 18 Dec 2026 19:59:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE182606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7
-Received: by dvalin.narfation.org (Postfix) id 234AB200C5;
-	Fri, 18 Dec 2026 18:57:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1797620268;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
-	b=RXHRquV7bhR+GQ7GUao4UdXSvapJsKDvBQwy56oGnB/lA5Sg9eRITSDucGNWXyuW5bunMm
-	sE5IzGSFSa8BQuk4ZZjcj3TsD5hZVvbFQYZh10JCmA+fuzV0z0K6/+XeD2MAKoQ1HyfubA
-	YnI6vaJqcG+3kkyQMbxe6OOh2nXuJeM=
-From: Sven Eckelmann <sven@narfation.org>
-To: netdev@vger.kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org,
- Fernando Fernandez Mancera <fmancera@suse.de>, Chuck Lever <cel@kernel.org>,
- Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>,
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
- Steen Hegelund <Steen.Hegelund@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>,
- Alexandra Winter <wintera@linux.ibm.com>,
- Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
- Jamal Hadi Salim <jhs@mojatatu.com>,
- Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
- Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
- Dust Li <dust.li@linux.alibaba.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>,
- Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
- Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>,
- Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- Julian Braha <julianbraha@gmail.com>,
- Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
- Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
- Martin KaFai Lau <martin.lau@kernel.org>,
- Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>,
- Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org,
- linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com,
- linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
- linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
- target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
- b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com,
- linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
- ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
-Subject:
- Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple the
- IPv4 stack
-Date: Fri, 18 Dec 2026 19:57:34 +0100
-Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-References:
- <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=Y1E0Lk2S
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WKuUFWAc/uSEOjc+V9MNQWYlPYiUuUg1d16Ii5cJHffyQElHE7ylBnj05yt3aMDwoPW6sOpub7jfCUrcbWu9jRrN79Ij1Frsc1VHGSjvGELu+DmLClco4aU7Fr7NuEkK/ieO2Q1dvk618ci0KLjo4FTe+op9PbtnSBUsGfZjCdU0k1+U+OlMboQLEuZLPzje4YDA5dYxFxIR1uwvXPOycROB2/hrA2wUg+KYh3JwqvC9/4Qe2AwP71Z7OOOSvOcbh1dFQpovK2xRY4q4qbLxAYgnjDkvn2U3I7sfs6wfQoqGrx0FaF2lSKDYifPYs2/WJF+jFwua6DJSNqS4JeQznw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dFcKJnI589DM++xxJg1OV2myfag6+jKx6Hq8uYHX5Gw=;
+ b=KIZ+jpfkzlJO0PsdTWReHdBK4W5wjU5HPau1pX4QF6TFp0v832yAdenvuy10D55al3p+yr+DWZrXOsXVhmGKVxt5oLDKYJ2q29ewzt9pYrXZltKNeLRZd8te94eJ4Gohpb7kLl02FBDCMQ73tnFTIS9xu7gzj+fbz/iCSbP/zNKhWP3sNbJnCnOAlik73jNRGfYu+NZA8Ig8KRDWMWe94gWDGXFuqvzSAhpELXu3jhlpZw6H/Un7qjsCBaydi6dCho/cTtFYsgV4nmRN5V1YzqrPIC75EBONy+6yGuhKf0ovePr5uFPXpbfdeksO0W8FrswPk17ExuCxT7t712OccA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=microchip.com; dmarc=pass action=none
+ header.from=microchip.com; dkim=pass header.d=microchip.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microchip.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dFcKJnI589DM++xxJg1OV2myfag6+jKx6Hq8uYHX5Gw=;
+ b=Y1E0Lk2SQm4eOmkgIfGwVntKksbyx9mTWLo7rAZhg1me571AwXAtxpi1qRpVDVVk1p+gaaPDWBUUuH7fR3vEef5jxhEdTWFbcXBaM90N5LpqAMyL2NIZurbzrtlLoTrfk7o2n05c7Wpr4aHic8BYj7vfA5KheECVz/95cDa8IIREgA9lGuFC+amtRFxIgnGqimU6KKVk/zXHmmxx8kbxAWGW8fUVD/TUSJk16iIhuItRYbV03g2JjqWhWb1SLVmFYOUqzlnvCrtQCmJdS7/s8pBkqec8IDB5FK8BE0oCT91h/uP25+R/Sl3U1STdxSEVUKA3B7et1fQiUzJFG1NrZQ==
+Received: from SJ2PR11MB8369.namprd11.prod.outlook.com (2603:10b6:a03:53d::16)
+ by SJ0PR11MB5182.namprd11.prod.outlook.com (2603:10b6:a03:2ae::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 19:59:40 +0000
+Received: from SJ2PR11MB8369.namprd11.prod.outlook.com
+ ([fe80::6777:e753:dd60:983b]) by SJ2PR11MB8369.namprd11.prod.outlook.com
+ ([fe80::6777:e753:dd60:983b%4]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 19:59:40 +0000
+From: <Don.Brace@microchip.com>
+To: <l1za0.sec@gmail.com>, <James.Bottomley@HansenPartnership.com>,
+	<mkp@kernel.org>
+CC: <Scott.Benesh@microchip.com>, <Kumar.Meiyappan@microchip.com>,
+	<storagedev@microchip.com>, <linux-scsi@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <l1zao@zju.edu.cn>, <stable@vger.kernel.org>,
+	<Mike.McGowen@microchip.com>
+Subject: Re: [PATCH] scsi: smartpqi: preserve LUN count across rescans
+Thread-Topic: [PATCH] scsi: smartpqi: preserve LUN count across rescans
+Thread-Index: AQHdjv7zyOjTmgjG9UC9yfg/KGmNPrdjM9HX
+Date: Fri, 18 Dec 2026 19:59:40 +0000
+Message-ID:
+ <SJ2PR11MB8369A9A98FF6C9748EDDFA94E15C2@SJ2PR11MB8369.namprd11.prod.outlook.com>
+References: <20261218144754.3482528-1-l1za0.sec@gmail.com>
+In-Reply-To: <20261218144754.3482528-1-l1za0.sec@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microchip.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ2PR11MB8369:EE_|SJ0PR11MB5182:EE_
+x-ms-office365-filtering-correlation-id: 895318e9-404a-4f2e-8f65-08df5d4173c2
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|11063799006|56012099006;
+x-microsoft-antispam-message-info:
+ OLif1hb7kcglBL/9O9hOr2ujraUH1cuXFEYhjFGrKcpsFv9LBbZ0h1RIpcETduBJSVeGQJnQHyuiSqbst5ffwbBjVF52EG2nas5fn/H1iQdcLvGNUJGrH0d4nQq/1SmVIgvlhR5IssBlNAUjlINeP54IXaZzcufSt1NJ5v+MNtEdbbdyszS9S/2T2HOAmPQkUTaabTtS/PP7S5h0fePMhYRH/xiRxCKrTq4u8/kH2PD3gO3iRasEj1vRp7fx2N0cCvCo5AvDsXx1dZ+cynZmh12e2r3oXVqZ6JmQ7YNrYVT4HmaRpxLzMbr+3bCOfutDVy88R4TJgPO/AtG8/SOlsldm4AUeRJnWTb6a5nrlbKYFMpuqxdVTT+MOBgOxbUGLAdjnI7cfwbsMc9OgrJtka/IdYh4cMOhx0FNbWVKF6naQ5iH//gCDlKsVerHhPFkRD+L3coma8NlMpMkUUz1FY6J2CcohJs9GwoVuZoZGpNdCv1dBXBSYgws4V6v+a+6rJaIm/QmmxrfuXWAaOW2tDMGKkrQg+qMqsU4Eqezrl42Ws60WL4lyIOxrfU6r+Rxkc/zi1LG7SEbnhTX/RFxEqrlj7evf0VgD85FhZA2tNnRRjAEJ3pjQulyOddI4SOHY5tBTarM7Emv30LXw9/DAhSEwBotmx7nr9rcZExuMjsGu3qcvve1iYREuy+xU1zcyTLF+kv17CcB7yrIwQrQp+hdSRTfdzHor5rVjQByqutY=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8369.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?9PBsHVR4JUXhd336PzetkzQz838/qXfDTiDlQj/6tUyM6V6VVehFrzRRwx?=
+ =?iso-8859-1?Q?tYCGGiKjpbpwUjhHe1f/YGEE0rTtSx2eBctyr4WYKeDWZmYNnqFSW5ho7S?=
+ =?iso-8859-1?Q?iEqLoJe72a9LHYEug8RVQ8q8pNhzVVTqAALb4E+iZgd+aO7FA6i3Zr2k4x?=
+ =?iso-8859-1?Q?jFJKxpmC47l1ECOazGmzVuKXlXGBGQtXeieNsZey5c5rkD7iXMCEtOCBTt?=
+ =?iso-8859-1?Q?UApIqZ7DUKg4wD9tbGKSDzwqejDpzfkt/wB/0cnITOuudr1eogHnEmCbr+?=
+ =?iso-8859-1?Q?pgw9lKjGirbSirCqNR6J8UeEPwGpJW54BY0p2rrCVpNo00jOPni7kXFZN/?=
+ =?iso-8859-1?Q?tf7jR9TRWapgoLc2SysrW6tn05KAMHO8opDsTgM0zHG7tCnYvdvXO01lXS?=
+ =?iso-8859-1?Q?WYNKi2xnTjujWWRGZZVbmeikuvKFM8Yx93KUV7XHEcsYE+kwc/UdHGYH0z?=
+ =?iso-8859-1?Q?zB1XV+TkTbaN4yys5M8PK//a91MqGh3l5/OYnwbo8MJsb13c5CO3asdxc2?=
+ =?iso-8859-1?Q?DwcJXWWwiToufrBcav+KrSYlBLu42wp/b9XjN3P0E6fe/b9FX7THpsfUvn?=
+ =?iso-8859-1?Q?f8y28dLLpY+U9OlZEYXfRxbuDqDAHBrHxSuMMvhYIa8ukymtFv78C7+Svz?=
+ =?iso-8859-1?Q?tOabkHS6+KK21SQjc/gqVwhihqbVL/u/NcpnUcUaa2NSQ2B85kxB5P8Jfu?=
+ =?iso-8859-1?Q?dyv41//f9kIG90REES60eozBvJcwrYCIRyHYNaOBFcnExHn/rJrm6kg94v?=
+ =?iso-8859-1?Q?KeyZ5gNai8XNtO6qR+vmj8bjFWSijx8D9WAFNLq+3kWJanZFsP5cF4Q6Wr?=
+ =?iso-8859-1?Q?ep0/Grjf3qSg1da4V8W/WdzyeeLpHfHDpPE/0LNjByDgwhQMFNYXD8SKbR?=
+ =?iso-8859-1?Q?lXh3A09N14VECcZGEVvJ1WApj5gOhhA+RdUfTuHiUbmTwvOkUfrB3qhN2Y?=
+ =?iso-8859-1?Q?v80nzyEVHURpiBbsVV37M/YU+YX3SUNDON07PS/jDVWMK0eTVKUfY653Ua?=
+ =?iso-8859-1?Q?JFx/4+b+3sgGf/GEQ4Dfvrp0wyy5rpF1WxoR1ZjnqqEgD/tsnpoxnB/TqU?=
+ =?iso-8859-1?Q?ixwi2usuV28QqKpQDoU0d4J9/ZlENoOy9QC7dFZ4fO2RaPSs7QMCcaWxWO?=
+ =?iso-8859-1?Q?zkBz79Trmq4BK0GH/pSYh7nwCwZ7VLOhFMS9YelEgS7LO+UhlxrSvXqO70?=
+ =?iso-8859-1?Q?s86tU37oObKKWUKFLMt5U1Dt+qHJfidd0Af+kHg4EJN3CechgHAkvJsA1r?=
+ =?iso-8859-1?Q?N/EiLex4iDuWq0SXFcXfS7vfKGW6WqhxWPsc88qA8xnz1rarADBBXHef7P?=
+ =?iso-8859-1?Q?oSrHApgpeVl46gB9WIQMdwUn8bwjfcubdku+QUkNKfzaMHMSAyZFOQzTqx?=
+ =?iso-8859-1?Q?5vb+qJFy7UfQvoLa6bUIhPzAu6SCfzlj1fWgNr3q2oLyu+yvKaUlEmgWAz?=
+ =?iso-8859-1?Q?a7kUH/BlnRO6qsqJsp72KchUHZllfPRaSUbYd4DCsOnm/zbJ1lAm65fC/A?=
+ =?iso-8859-1?Q?GboDULcGA9mSCGY9Z9/ynmVhF1jF4onDMZD3cnN2BkqXb0tvNZnNZ0Wv+x?=
+ =?iso-8859-1?Q?Atd4NYtWM2PwvjOxTVTqjfBBztHisZSXTF6yVlJ5kE6eKKHL4egAcIsnX2?=
+ =?iso-8859-1?Q?Ih3m8f9B5NBO5QOwoqL4G9KvbnPY/6lMOHa1zkqy0FJ0k9ABnUk8xzxQK6?=
+ =?iso-8859-1?Q?wjHAbBFksGStLnXhtE5v53FYs+6aXatnICJFfazcoMAkNY9/FnxincTGTs?=
+ =?iso-8859-1?Q?Cyou5SFUZeWsT1yfudGXo2KSHHMCWzWKDKa5z6UNuR+6npZbDkZjvKc7Ib?=
+ =?iso-8859-1?Q?JJA9RoJDWA=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -143,89 +148,55 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart13802127.O9o76ZdvQC";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
+X-OriginatorOrg: microchip.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8369.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 895318e9-404a-4f2e-8f65-08df5d4173c2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 19:59:40.6198
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3f4057f3-b418-4d4e-ba84-d55b4e897d88
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: /bDXniCCvWoWWNPgx+Uu9v4qC6qUGaIDzo82k6dW4Ulxgkej5mdQ9irpjRgFdG2LRlYhIWUX0JCUFYv/v6wjgQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB5182
 
---nextPart13802127.O9o76ZdvQC
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <sven@narfation.org>
-Date: Fri, 18 Dec 2026 19:57:34 +0100
-Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-MIME-Version: 1.0
-
-On Sunday, 13 December 2026 15:24:06 CET Fernando Fernandez Mancera wrote:
-> Historically the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-[...]
-> diff --git a/net/batman-adv/Kconfig b/net/batman-adv/Kconfig
-> index 58c408b7a7d9..5c66122c137c 100644
-> --- a/net/batman-adv/Kconfig
-> +++ b/net/batman-adv/Kconfig
-> @@ -33,7 +33,7 @@ config BATMAN_ADV_BATMAN_V
->  
->  config BATMAN_ADV_BLA
->         bool "Bridge Loop Avoidance"
-> -       depends on BATMAN_ADV && INET
-> +       depends on BATMAN_ADV && INET && IPV4
->         select CRC16
->         select NET_CRC32C
->         default y
-> @@ -46,7 +46,7 @@ config BATMAN_ADV_BLA
->  
->  config BATMAN_ADV_DAT
->         bool "Distributed ARP Table"
-> -       depends on BATMAN_ADV && INET
-> +       depends on BATMAN_ADV && INET && IPV4
->         default y
->         help
->           This option enables DAT (Distributed ARP Table), a DHT based
-> @@ -56,7 +56,7 @@ config BATMAN_ADV_DAT
->  
->  config BATMAN_ADV_MCAST
->         bool "Multicast optimisation"
-> -       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y)
-> +       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y) && IPV4
->         default y
->         help
->           This option enables the multicast optimisation which aims to
-
-
-For the batman-adv part:
-
-Acked-by: Sven Eckelmann <sven@narfation.org>
-
----
-Regards,
-	Sven
---nextPart13802127.O9o76ZdvQC
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCayWCHgAKCRBND3cr0xT1
-y0bZAQDwNmZzQ0qYDyqd+BnfX4S2BopY2ueX81qkQ78+6PiCRAEAkyw3deU2nIeR
-EgnXtpflhFaps1ck+zvx+PxaBeIiBwI=
-=vfnj
------END PGP SIGNATURE-----
-
---nextPart13802127.O9o76ZdvQC--
-
-
-
+On Fri, Dec 18, 2026 at 08:47 AM, Haocheng Yu wrote:=0A=
+> Keep the existing countdown when updating an already known device. The=0A=
+> count is initialized from the controller when a new device is discovered.=
+=0A=
+>=0A=
+[ ... ]=0A=
+> @@ -2128,7 +2128,6 @@ static void pqi_scsi_update_device(struct pqi_ctrl_=
+info *ctrl_info,=0A=
+>         existing_device->sas_address =3D new_device->sas_address;=0A=
+>         existing_device->queue_depth =3D new_device->queue_depth;=0A=
+>         existing_device->device_offline =3D false;=0A=
+> -       existing_device->lun_count =3D new_device->lun_count;=0A=
+=0A=
+NAK.=0A=
+=0A=
+Thanks for the report, the leak is real. But lun_count is the firmware's=0A=
+LUN count, not a count of bound sdevs: pqi_sdev_init() never increments=0A=
+it. With the refresh removed, deleting LUN 1 of a dual-actuator disk,=0A=
+scanning it back in with "echo '0 <target> 1' > .../scan" and then=0A=
+deleting LUN 0 takes the count to 0 and frees the device while LUN 1's=0A=
+sdev->hostdata still points at it. Before this patch a controller rescan=0A=
+would at least reset the count; after it, the count can never recover.=0A=
+=0A=
+We already have fixes for this in our out-of-box (OOB) driver. They=0A=
+count the sdevs actually bound, separately from lun_count, and replace=0A=
+the single device->sdev pointer with one per LUN. They will go through=0A=
+our internal testing first, and I'll then post them as a two-patch=0A=
+series with a later driver update next year, with Reported-by for you=0A=
+and Yihe, so there's no need for a v2.=0A=
+=0A=
+How was this found? Was it Yihe, or a tool your group runs (fuzzer,=0A=
+static analysis)? Did you hit it on hardware with a multi-actuator=0A=
+disk, or by reading the code?=0A=
+=0A=
+BTW: four smartpqi commits from 2022 misspell Mike McGowen's address=0A=
+in their Reviewed-by tags, which is how this went to mike.mcgowan@.=0A=
+I've fixed the Cc here and will send a .mailmap patch to correct it.=0A=
+=0A=
+Thanks,=0A=
+Don=0A=
