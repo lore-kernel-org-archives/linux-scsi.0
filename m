@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797607317;
-	b=vTtbzpSLEO3jRcSG9ZUcs8YuwneIWtvGzjeEJwuyVGSWrMzMNdTwYQ0EHtVNwKyYtEZ7
-	 AcRIWapke5MLaq1AdcXquzAGC4ajVoMMlCp31sL4MRQkbB7exYfRiEwXeaau++TAAivVz
-	 wVlOt9Xj6YaoyCmXTwgWg6W/h2ANUVVQt9ynHAH/k5oHYKQu13NRlJ59pp4XkAVgjgwOF
-	 K/6HknXoMtAYiGqqLIgISDJgyJJG/dKAWVztPU+uJArPJ/d67N758V0JbO5UJZjkhIgd1
-	 s/MVgCgaALbQ+lDOp+h+Y5dfDxUxH1ZqUjJLTAPUC+ugtTaBHZvq6vZaMaQtk6ECdiA==
+	t=1797607325;
+	b=tEZ48fNNEA1Yie63iq+qTJvmI+p1sry7Df1mif2IlmoyE8/5jwSTfRJIHsx7By3kiQjf
+	 yC+wP+4+/MY1wD7enlTOMUxeSf1NAwBV9Wwi++mbFMFQQx1VFp52VrBKm9zXGrt4vIERg
+	 ES7O89VxkZNqfgE+wTJEYuQopxZSKlXNYRgplz47Q+zLnLztF5PnofAgQwxAR463Dm0Q8
+	 lwVdWszo4kF3EfUEvMtboOWbrc2IQmsOC5JUZvcSDEwCTL9kk8Y+brfPlEoRSveBzocCr
+	 KRl8q9U5+amqZBNPWVwZhIz8710H+M4OOeHptFqYyQz9wasmPd+XKECaPAAsAjbzGiw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607325;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fkTEj4yQojZFI3CFthhyqIHlqNmxZ8FvwHa+4t+Wvjw=;
-	b=0neQvCNjGqYaGOKfM7bv2vPBd1gFbM2yaPaFU8ENToRCT0fb8fVrxRakn2zx8T97lYxr
-	 jT67KxyOChiHNhEdRoRRRmBbXcBJo3mnxt74y0F4BUV31oNI3Bmti9XpdyMOw2XbuS7N7
-	 A/f3JjIj0I1MijHl4a9eJk2Cd2gdc9Kf+gOIoZS4r4VWVJveELS0/+8VjR3xp7NzcegWK
-	 K1yo2kGeQ/Rt6a5xfwmT+4eqHPSHnysTscI/BF2W+zeU2FrdX4rE4tLV7n5q2883bWeHM
-	 MxnY/QPNrtkIj+DlpvEkIkDYRonm0sS3pVsLkat2HOsRgWeyFKvYzJ2Id0nR54T4Jfw==
+	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
+	b=RERdNicHUEESmSlW3nUhMSvxQq8tMe4zofejqe+MeKwlBQV3jpUneJGWZC4m2w7K70SC
+	 +NiwVpG5wrmiu+q1CSyeMoZ4W4X2cobxqjM443o6s/8kRcquhXUqI1ieze0u1FrnhmByg
+	 aRQkIK09WxDx70gpgGJRMw/Ok23cjjyk5gukqUxQWZLJaOLSLhEVd1T0ByYkqT6KtM+H/
+	 fk8qD7Gele9ZlUeVrLwJENpyVwkRPQT1vATSTlXfreRVQBe6Q3C3ZQC9lvupmFNaqwJxp
+	 +2+6Untb8jKzkZuyWsj/SP9D3psUl/q3IKpoSGI6Ox/T+pmDGt5+7iudtSneWObMYrA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lojQoXWd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dj0DakaU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D533606A698;
-	Fri, 18 Dec 2026 15:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF33606A332;
+	Fri, 18 Dec 2026 15:22:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lojQoXWd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dj0DakaU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797607317;
-	b=fcO5oOuTS1rPtl2UW+NLPNzQkGhSs2Dg9thGiYFoIH7jOxPzMru4s7BxlnJGh4PVklf1
-	 gCBiAeE8oez3UwO5up4kQJUqPY2IMRBJL8vsvE21rKkmWUSNd+FFMwciOpw0yNyMiuNgz
-	 00mWByVPH3iBXE57ol2DFAVP0jta6ozII3K/ZCnuqlLen+dsnDvjhK7fSN71cysSxILG0
-	 7EjYPs+zm4nVDaxkxX3/e1c2jpGTYGGpYXzXXfH6bIlG/U7nG2mTh0QE3s+fp5lUCsO7I
-	 u1uKvyI72agk8axi1P2kyB47DgfSroVVfmw+wLDTWE9B77hkKAxPIi3YPA9CKoPWHeQ==
+	t=1797607325;
+	b=Y57Gi0Y04sbzBa9bw+iOHZdRKw4tkiE8TpL8ejdgDg/T2mCJDr/uDkSdFfbUvrTHYKb2
+	 Lc42hzvgrTf7bYvktKGG2k/F2HWLOwXiT0tcCwK75J/uKDr8VhrmHdyZqDX04Dy/zkYWr
+	 4bQy/6/SXTaEsjLidu9Qsjo1OkrH7Dfwhzg0+d0uK1ds9xOCva0pqPoAbTx1Yav2zDkPV
+	 jFSe8gIL5zygcO+zI8+Bedr9CQSIx08uH6Vf++cVVQlhOtFgz7k9X8WSvaseB3/OfelOt
+	 3ECKCX1zr5vv9qFZhhV9hQziIcScE/pdrJEs+LBwvOaQ/jnG68cLzsV19Ew+d10LEuA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797607317;
+	c=relaxed/relaxed; t=1797607325;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fkTEj4yQojZFI3CFthhyqIHlqNmxZ8FvwHa+4t+Wvjw=;
-	b=z+qJ5OwC2P8FmLI9Gt+0nVa/3oA98xu3AYw9EYqrWtTQUsowi0U4sKu0Vs29xMunHIpw
-	 LrHbxlBeH4haNwxmRjCCzsye6q4AjZU1FgjAR9HhrW1YNJnIwMFRV/hENqbCJnteQw95+
-	 g0V+RYtNlfaxDRHLGApIIj93oK5UnB0byDPmdBjn0MN6fOS2RDVnMdAzwD9D49HfDqhbK
-	 iho48evPLevyKNpTbWvswXXteX2rF+anE+S5vr0hk5jsnJjaXPzOYYkdUM8cdbHtVfAEH
-	 1YraqE8bCoM4rOLtteC5pfGRUPbZUZpWsV6D3ZaOqtkI1Z4iTR2fnsQvpzmc9slsOeA==
+	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
+	b=I5zhr50xn6OmT9ZhH827Fnod58/hfNoKtx/6thJjg74mHlst6fwvS/X5IMmCEvp7+5LI
+	 i0OMKhbTT3QGHhCMZdZ/GYbP0a35syYWm2eKv7nGYQCWNZJ90XLo2jdV/8aDdO6NH5JC8
+	 vfIePQysYTSq802+y7b+Hs5mKcvQuKibnVOAg7MNN5z/n4FQ9pEAhiRPT7F+9euekhvN2
+	 VWlA7LsoVHf+iAfJeEiAJQFhSUwxwTf4NCe0o6nIniBVL4RQuO1I08gZYMn6eGEBi/6cg
+	 U7hGZW6Wp7nJp2bGh4fqcGEiKJSJf6CvChxlQGsyEGOmIwxZXrFsjooVDhexzR5FOMw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B5D611F000DE;
-	Fri, 18 Dec 2026 15:21:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9F2041F000E4;
+	Fri, 18 Dec 2026 15:22:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607317;
-	bh=fkTEj4yQojZFI3CFthhyqIHlqNmxZ8FvwHa+4t+Wvjw=;
+	s=k20260515; t=1797607325;
+	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lojQoXWdiU3sz80hLYdvcesYFy+zKHT4ftv+NFx82ZlG3FFAsF9fYw/m8jcpXj2rq
-	 lB0vyR5xb8uMNNmSWaOZElxmEvAB9etlzM/sALGmLjS3TXg2JOZDoNyP1fUAiw5gTi
-	 TJyvvsjr8NC8IbYrIXCOA3sfspN6j1AACrJMSDRi9Tp4Hm6YYtautEITDpzG14apg7
-	 MlDQVc3e1n43ixPU40YLRsfFAlazd8prQbrzlutKvJRThd893fSmL3j4VkUYxMS59V
-	 FViQoE5PH19pQtATurp7tu18J0iLx6TzYvInRtgKg0+l5l5/+pqYAsdhjd1g9m0why
-	 NWsMndWJMA9zQ==
+	b=dj0DakaUiyCqLOQ7UoFlJ1RAwCZhvGEks0m+x5eCbz1a35cb4DZmkYJsXuRX3vDgw
+	 cQYaCgrjeujbyjCLYDyd5siIVjSIorIqqGOX6mpbEYITxAqIWXfMRYy7+Y6Kjw252W
+	 MWTT8FdnzykW/9J8ycbJh4ZDLcGlOvkb4tKvG09YHYK1dCcIl0o8fGd3I8xvlWlGsp
+	 5YPKook9H0kN3X5bFpK1vichtQuDvs3oVb0vchnFyHlJxSwriVQ4cuEG470bbRRM4S
+	 1e7mKJUIFYUBwND3lTAV0z2sQvlkem+OPXXQm5Ws28s8l++MHZpJLeI3ZZ4i1zbkbw
+	 9dDchS8xnjDxQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1210555373;
-	Fri, 18 Dec 2026 15:21:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2C18955373;
+	Fri, 18 Dec 2026 15:22:04 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 15:21:55 +0000
-Subject: [PATCH] scsi: ufs: exynos: Fix APB clock divider calculation in
- exynos_ufs_get_clk_info()
+Date: Fri, 18 Dec 2026 15:22:03 +0000
+Subject: [PATCH] scsi: ufs: core: Clear clki->enabled on clock enable
+ rollback
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -84,21 +84,21 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-ufs-exynos-apb-div-v1-1-830247870683@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxA0asgz7WUBIJQr1J1SMCAGQKKCwJF3
- J0Uxjf8n0AoMgm8iwSRNhaeQ4Z+FdCOLgyE3GWDUabWRje49oK0H2EWdIvHjjdsnDJU1aW3ykI
- Ol0g97/f0830sq5+o/f1PcJ4XXbJVVXYAAAA=
-X-Change-ID: 20261218-ufs-exynos-apb-div-8a02e463b505
-To: krzk@kernel.org, James.Bottomley@HansenPartnership.com, mkp@kernel.org, 
+Message-Id: <20261218-ufshcd-clk-rollback-enabled-v1-1-ab2166632ab6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtYy3Dir4iHJs1cXOmk2UQY+
+ /dVPb7L28CkqBhcmw2KvNV0zhXu1ACPIT8ENVaDb/3ZeXfBdbCRI3KasMwpUeAJJQdKEjF2nrh
+ n6VuKUIdXkUE/v/12/9tWegov3xL2/QBnkjzpfwAAAA==
+X-Change-ID: 20261218-ufshcd-clk-rollback-enabled-d42bc7ce70bd
+To: mkp@kernel.org, James.Bottomley@HansenPartnership.com
+Cc: stanleyjhu@google.com, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, beanhuo@micron.com, bvanassche@acm.org, 
  alim.akhtar@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-scsi@vger.kernel.org, 
- peter.griffin@linaro.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797607314; l=3467;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797607322; l=1515;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=JXtxwJeUY+5I5Mr7nHg2k+YEig9IZ77XtUwR+HD2DsY=;
- b=NE+7P7wDHuCXsUsNOcv4Us9FOYCyyrDyqgv//WS1OPrBZ9UT8FdE9HcVcsgjzxAxQZ7E5iDod
- Pva4STZtFonBiNJmYuAoMsu+bdaidHx4W/6NJ5mzbwvypPRSIp/iU87
+ bh=msUsRRBOFjNZq1FuPaRJwuHgjLByUtIPKXhyPL8CFWw=;
+ b=GbycPu+HaDYhO2iXReaFhhl1AShncWPdurXI8KH51802lrRLbZwimTdxbMaXp35mvFyV3cuuC
+ ZfuV96Wtd5IA6OJ8/eNFDZgfnj330MfusozAjbad4csmfKQZPmHZ540
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -109,96 +109,44 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-In exynos_ufs_get_clk_info(), the EXYNOS_UFS_OPT_HAS_APB_CLK_CTRL loop
-repeatedly divides pclk_rate in place by (div + 1), computing
-core_clk / (div + 1)! instead of core_clk / (div + 1). Whenever a divider
-of 3 or greater (div >= 2) is needed, ufs->pclk_rate is underestimated
-relative to the hardware divider programmed into HCI_UNIPRO_APB_CLK_CTRL,
-skewing downstream PHY timing calculations or rejecting valid clock rates.
+In ufshcd_setup_clocks(), if clk_prepare_enable() fails partway through
+the clock list, the error path disables and unprepares all previously
+enabled clocks but leaves clki->enabled set to true.
 
-In addition, the loop does not clamp div to the 4-bit UNIPRO_APB_CLK_MASK
-field, and returning 0 early when clk_list_head is empty (or allowing a
-zero clock rate) leaves ufs->pclk_rate as 0 and leads to a division by
-zero in exynos_ufs_calc_time_cntr().
+As a result, subsequent clock disable calls will disable those clocks a
+second time, causing clock enable count underflow warnings, while
+subsequent enable calls will skip re-enabling them.
 
-Divide from the original core_clk_rate on each step, cap div at
-UNIPRO_APB_CLK_MASK, drop the silent success on an empty clock list so
-the existing missing-clock error path runs, and reject zero clock rates.
+Clear clki->enabled after calling clk_disable_unprepare() in the rollback
+loop.
 
-Fixes: 55f4b1f73631 ("scsi: ufs: ufs-exynos: Add UFS host support for Exynos SoCs")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-scsi: ufs: exynos: Fix APB clock divider calculation in exynos_ufs_get_clk_info()
+scsi: ufs: core: Clear clki->enabled on clock enable rollback
 ---
- drivers/ufs/host/ufs-exynos.c | 28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ drivers/ufs/core/ufshcd.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-index 265e014..9173ff0 100644
---- a/drivers/ufs/host/ufs-exynos.c
-+++ b/drivers/ufs/host/ufs-exynos.c
-@@ -46,7 +46,9 @@
- #define UFS_SW_RST_MASK		(UFS_UNIPRO_SW_RST | UFS_LINK_SW_RST)
- #define HCI_DATA_REORDER	0x60
- #define HCI_UNIPRO_APB_CLK_CTRL	0x68
--#define UNIPRO_APB_CLK(v, x)	(((v) & ~0xF) | ((x) & 0xF))
-+#define UNIPRO_APB_CLK_MASK	0xF
-+#define UNIPRO_APB_CLK(v, x)	\
-+	(((v) & ~UNIPRO_APB_CLK_MASK) | ((x) & UNIPRO_APB_CLK_MASK))
- #define HCI_AXIDMA_RWDATA_BURST_LEN	0x6C
- #define WLU_EN			BIT(31)
- #define WLU_BURST_LEN(x)	((x) << 27 | ((x) & 0xF))
-@@ -545,14 +547,11 @@ static int exynos_ufs_get_clk_info(struct exynos_ufs *ufs)
- 	struct ufs_hba *hba = ufs->hba;
- 	struct list_head *head = &hba->clk_list_head;
- 	struct ufs_clk_info *clki;
--	unsigned long pclk_rate;
-+	unsigned long pclk_rate, core_clk_rate;
- 	u32 f_min, f_max;
- 	u8 div = 0;
- 	int ret = 0;
- 
--	if (list_empty(head))
--		goto out;
--
- 	list_for_each_entry(clki, head, list) {
- 		if (!IS_ERR(clki->clk)) {
- 			if (!strcmp(clki->name, "core_clk"))
-@@ -569,18 +568,23 @@ static int exynos_ufs_get_clk_info(struct exynos_ufs *ufs)
- 	}
- 
- 	ufs->mclk_rate = clk_get_rate(ufs->clk_unipro_main);
--	pclk_rate = clk_get_rate(ufs->clk_hci_core);
-+	core_clk_rate = clk_get_rate(ufs->clk_hci_core);
-+	if (!ufs->mclk_rate || !core_clk_rate) {
-+		dev_err(hba->dev, "invalid clock rates: mclk %lu, core %lu\n",
-+			ufs->mclk_rate, core_clk_rate);
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	pclk_rate = core_clk_rate;
- 	f_min = ufs->pclk_avail_min;
- 	f_max = ufs->pclk_avail_max;
- 
- 	if (ufs->opts & EXYNOS_UFS_OPT_HAS_APB_CLK_CTRL) {
--		do {
--			pclk_rate /= (div + 1);
--
--			if (pclk_rate <= f_max)
--				break;
-+		while (pclk_rate > f_max && div < UNIPRO_APB_CLK_MASK) {
- 			div++;
--		} while (pclk_rate >= f_min);
-+			pclk_rate = core_clk_rate / (div + 1);
-+		}
- 	}
- 
- 	if (unlikely(pclk_rate < f_min || pclk_rate > f_max)) {
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index c9b2eef..bc24451 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -9955,8 +9955,10 @@ static int ufshcd_setup_clocks(struct ufs_hba *hba, bool on)
+ out:
+ 	if (ret) {
+ 		list_for_each_entry(clki, head, list) {
+-			if (!IS_ERR_OR_NULL(clki->clk) && clki->enabled)
++			if (!IS_ERR_OR_NULL(clki->clk) && clki->enabled) {
+ 				clk_disable_unprepare(clki->clk);
++				clki->enabled = false;
++			}
+ 		}
+ 	} else if (!ret && on && hba->clk_gating.is_initialized) {
+ 		scoped_guard(spinlock_irqsave, &hba->clk_gating.lock)
 
 ---
-base-commit: 00edba4a8aa4fc8723df0e41f9217b2e99e95c2e
-change-id: 20261218-ufs-exynos-apb-div-8a02e463b505
+base-commit: e6507b9e08e144a447e505d68e65688e62ea1595
+change-id: 20261218-ufshcd-clk-rollback-enabled-d42bc7ce70bd
 
 Best regards,
 --  
