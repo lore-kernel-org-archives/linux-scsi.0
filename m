@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797607325;
-	b=tEZ48fNNEA1Yie63iq+qTJvmI+p1sry7Df1mif2IlmoyE8/5jwSTfRJIHsx7By3kiQjf
-	 yC+wP+4+/MY1wD7enlTOMUxeSf1NAwBV9Wwi++mbFMFQQx1VFp52VrBKm9zXGrt4vIERg
-	 ES7O89VxkZNqfgE+wTJEYuQopxZSKlXNYRgplz47Q+zLnLztF5PnofAgQwxAR463Dm0Q8
-	 lwVdWszo4kF3EfUEvMtboOWbrc2IQmsOC5JUZvcSDEwCTL9kk8Y+brfPlEoRSveBzocCr
-	 KRl8q9U5+amqZBNPWVwZhIz8710H+M4OOeHptFqYyQz9wasmPd+XKECaPAAsAjbzGiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607325;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
-	b=RERdNicHUEESmSlW3nUhMSvxQq8tMe4zofejqe+MeKwlBQV3jpUneJGWZC4m2w7K70SC
-	 +NiwVpG5wrmiu+q1CSyeMoZ4W4X2cobxqjM443o6s/8kRcquhXUqI1ieze0u1FrnhmByg
-	 aRQkIK09WxDx70gpgGJRMw/Ok23cjjyk5gukqUxQWZLJaOLSLhEVd1T0ByYkqT6KtM+H/
-	 fk8qD7Gele9ZlUeVrLwJENpyVwkRPQT1vATSTlXfreRVQBe6Q3C3ZQC9lvupmFNaqwJxp
-	 +2+6Untb8jKzkZuyWsj/SP9D3psUl/q3IKpoSGI6Ox/T+pmDGt5+7iudtSneWObMYrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dj0DakaU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797607875;
+	b=KJKW1GdfLLC7p3ns0rVbXi/NlC/ew52A4lf5xh7Q0VodQJULB3eoaNMoQGcU+SkYdgzx
+	 EGq8pxh9BJr1MCe+BvHc7AXdZdeYMINjhIL3HpGq992fs3SzJmhSdO+4tswHv3oUMxcV0
+	 +IpO6y8CtGhLaN7K4QDtxauU88z385MKlWYcooODHD/9pxKmU61sT2IW/PIariXFr+O+2
+	 //9I6h/OKoiwN6JC3OsATz3vKb04LnkxbS8Vc8XTCDFJS62W63wXgebiyVYOUZGO6dPK5
+	 fXNu2Erg8krrK/f0QdkjSP7Jp8wb4N85irtJ11YeqLKA1q5F/1boYojFiKt+EIi9yRw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607875;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lxuU4anymrww/pwLic+eqCPyPbwq0oNrwi5pbCRjRwk=;
+	b=RbyqI6F7GPG8VOujThDBuLpIUpjA60ZxTmG6S1/ChSXMNmqruvT9kQe6AEq0RryFdVAx
+	 tSta7ahHzcIA6ePe776eBl3IKCavi4JEsaM8km1tLUDtUbhW2H0bnZJthf196hGdqcpX3
+	 7bbYd44+rlOD36RqNce8EcG1JHLNm7HN7MQW0sfneBoWXtG5nqcq0zcVYCKesWQd9sg9p
+	 ub5kc3d3bvf1Jk3b/6Qg2u4E9uT2um45IDH6WO+bY9J/b7VOIRl5UWdJ+jcCdf+SVzewY
+	 /6ZFE3CtisRr4VOaGHZu2k+AmxWcKFHPeBxQ4m14EmKOADKYhwP8iVk5Y+D1Zev7kzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdKhYF8D;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF33606A332;
-	Fri, 18 Dec 2026 15:22:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDF9606A339
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 15:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dj0DakaU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797607325;
-	b=Y57Gi0Y04sbzBa9bw+iOHZdRKw4tkiE8TpL8ejdgDg/T2mCJDr/uDkSdFfbUvrTHYKb2
-	 Lc42hzvgrTf7bYvktKGG2k/F2HWLOwXiT0tcCwK75J/uKDr8VhrmHdyZqDX04Dy/zkYWr
-	 4bQy/6/SXTaEsjLidu9Qsjo1OkrH7Dfwhzg0+d0uK1ds9xOCva0pqPoAbTx1Yav2zDkPV
-	 jFSe8gIL5zygcO+zI8+Bedr9CQSIx08uH6Vf++cVVQlhOtFgz7k9X8WSvaseB3/OfelOt
-	 3ECKCX1zr5vv9qFZhhV9hQziIcScE/pdrJEs+LBwvOaQ/jnG68cLzsV19Ew+d10LEuA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797607325;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
-	b=I5zhr50xn6OmT9ZhH827Fnod58/hfNoKtx/6thJjg74mHlst6fwvS/X5IMmCEvp7+5LI
-	 i0OMKhbTT3QGHhCMZdZ/GYbP0a35syYWm2eKv7nGYQCWNZJ90XLo2jdV/8aDdO6NH5JC8
-	 vfIePQysYTSq802+y7b+Hs5mKcvQuKibnVOAg7MNN5z/n4FQ9pEAhiRPT7F+9euekhvN2
-	 VWlA7LsoVHf+iAfJeEiAJQFhSUwxwTf4NCe0o6nIniBVL4RQuO1I08gZYMn6eGEBi/6cg
-	 U7hGZW6Wp7nJp2bGh4fqcGEiKJSJf6CvChxlQGsyEGOmIwxZXrFsjooVDhexzR5FOMw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F2041F000E4;
-	Fri, 18 Dec 2026 15:22:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdKhYF8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08CBF1F000DE;
+	Fri, 18 Dec 2026 15:31:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607325;
-	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dj0DakaUiyCqLOQ7UoFlJ1RAwCZhvGEks0m+x5eCbz1a35cb4DZmkYJsXuRX3vDgw
-	 cQYaCgrjeujbyjCLYDyd5siIVjSIorIqqGOX6mpbEYITxAqIWXfMRYy7+Y6Kjw252W
-	 MWTT8FdnzykW/9J8ycbJh4ZDLcGlOvkb4tKvG09YHYK1dCcIl0o8fGd3I8xvlWlGsp
-	 5YPKook9H0kN3X5bFpK1vichtQuDvs3oVb0vchnFyHlJxSwriVQ4cuEG470bbRRM4S
-	 1e7mKJUIFYUBwND3lTAV0z2sQvlkem+OPXXQm5Ws28s8l++MHZpJLeI3ZZ4i1zbkbw
-	 9dDchS8xnjDxQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C18955373;
-	Fri, 18 Dec 2026 15:22:04 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 15:22:03 +0000
-Subject: [PATCH] scsi: ufs: core: Clear clki->enabled on clock enable
+	s=k20260515; t=1797607875;
+	bh=lxuU4anymrww/pwLic+eqCPyPbwq0oNrwi5pbCRjRwk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jdKhYF8DaXZc+69hNjW0jB4TbQyVvCDcdsiI2xLN3EZxoU1xEjJ9+0xyb5sA1PKkm
+	 tQPbYkTp4MorvDfLD92VrSzdXEnTeOdwUX+WlPOvXMXarpJqf6iw8IWlKjfjgaCSAq
+	 wqBx/w2wC0wR5cG5nSqvoim7rPH/kq5GcsWLkqkPPoeGMchZdRHMA++msbTc24vEn4
+	 U4GVr/VAdXkq/hKyPnNoWykJp0BM+71swRjjj7yBzP30k9a3thRNffcfDYim6psM/y
+	 EA44MwqzFDW9KXyDn+rpOX67Bcn96SLJoz4cikUPfuDJnVQiq+cIb8fx2W3avD/a3t
+	 mn6KnaRU6Zgew==
+Message-ID: <sashiko-outbox-278026@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: ufs: core: Clear clki->enabled on clock enable
  rollback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <20261218-ufshcd-clk-rollback-enabled-v1-1-ab2166632ab6@gmail.com>
+References: <20261218-ufshcd-clk-rollback-enabled-v1-1-ab2166632ab6@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -83,73 +60,38 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-ufshcd-clk-rollback-enabled-v1-1-ab2166632ab6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtYy3Dir4iHJs1cXOmk2UQY+
- /dVPb7L28CkqBhcmw2KvNV0zhXu1ACPIT8ENVaDb/3ZeXfBdbCRI3KasMwpUeAJJQdKEjF2nrh
- n6VuKUIdXkUE/v/12/9tWegov3xL2/QBnkjzpfwAAAA==
-X-Change-ID: 20261218-ufshcd-clk-rollback-enabled-d42bc7ce70bd
-To: mkp@kernel.org, James.Bottomley@HansenPartnership.com
-Cc: stanleyjhu@google.com, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, beanhuo@micron.com, bvanassche@acm.org, 
- alim.akhtar@samsung.com
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797607322; l=1515;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=msUsRRBOFjNZq1FuPaRJwuHgjLByUtIPKXhyPL8CFWw=;
- b=GbycPu+HaDYhO2iXReaFhhl1AShncWPdurXI8KH51802lrRLbZwimTdxbMaXp35mvFyV3cuuC
- ZfuV96Wtd5IA6OJ8/eNFDZgfnj330MfusozAjbad4csmfKQZPmHZ540
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 15:31:14 +0000
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] scsi: ufs: missing Fixes trailer for ufshcd_setup_clocks() bug
+  fix
+--
 
-In ufshcd_setup_clocks(), if clk_prepare_enable() fails partway through
-the clock list, the error path disables and unprepares all previously
-enabled clocks but leaves clki->enabled set to true.
+commit e1b9a83bd29eeb59d9dd0f7054fb03d1da02ea9e
+Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-As a result, subsequent clock disable calls will disable those clocks a
-second time, causing clock enable count underflow warnings, while
-subsequent enable calls will skip re-enabling them.
+> scsi: ufs: core: Clear clki->enabled on clock enable rollback
+>
+> In ufshcd_setup_clocks(), if clk_prepare_enable() fails partway through
+> the clock list, the error path disables and unprepares all previously
+> enabled clocks but leaves clki->enabled set to true.
+>
+> As a result, subsequent clock disable calls will disable those clocks a
+> second time, causing clock enable count underflow warnings, while
+> subsequent enable calls will skip re-enabling them.
+>
+> Clear clki->enabled after calling clk_disable_unprepare() in the rollback
+> loop.
+>
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Clear clki->enabled after calling clk_disable_unprepare() in the rollback
-loop.
+[Severity: Low]
+This looks like a bug fix for the clock enable rollback path in
+ufshcd_setup_clocks().  Should this include:
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
-scsi: ufs: core: Clear clki->enabled on clock enable rollback
----
- drivers/ufs/core/ufshcd.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+  Fixes: c6e79dacd86f ("ufs: Add clock initialization support")
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index c9b2eef..bc24451 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -9955,8 +9955,10 @@ static int ufshcd_setup_clocks(struct ufs_hba *hba, bool on)
- out:
- 	if (ret) {
- 		list_for_each_entry(clki, head, list) {
--			if (!IS_ERR_OR_NULL(clki->clk) && clki->enabled)
-+			if (!IS_ERR_OR_NULL(clki->clk) && clki->enabled) {
- 				clk_disable_unprepare(clki->clk);
-+				clki->enabled = false;
-+			}
- 		}
- 	} else if (!ret && on && hba->clk_gating.is_initialized) {
- 		scoped_guard(spinlock_irqsave, &hba->clk_gating.lock)
-
----
-base-commit: e6507b9e08e144a447e505d68e65688e62ea1595
-change-id: 20261218-ufshcd-clk-rollback-enabled-d42bc7ce70bd
-
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-ufshcd-clk=
+-rollback-enabled-v1-1-ab2166632ab6@gmail.com?part=3D1
