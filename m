@@ -1,90 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597035;
-	b=WRT8zEU9hOMpqM/tCF3D9OgO4MXaJCiOQMgMrgxjMLsr89dX34dLgwtmWG+6x01B96wR
-	 cO82BC5dXfmjufRn4oFni8CWrFJW3GmanrtmJZ/urchGHstd9ZcDNlwd+pwRhhevttdVk
-	 RAdFIfT7xKWQEnnSeUU49XX7FkA8RkUvq1rG4laW/1C/hiBrQHszbEC2dxfwSZXUzlfCs
-	 VE+Rbxtd32q6+w0nXq9r6PLd8HE86WS74/rUj6BJPiWKYotc2dI8wrxzi57a4/ujjlhAg
-	 Pex80Y7Bh1p1vVUkrBFmY/zCg4RyRmeCrhHJ0+gnmYsOwaaSCs6Q7OW/gX2M4w1VX1Q==
+	t=1797597644;
+	b=RTTUvtZVyqKngYWzBXx5+O8wuJC8vtzVpClyjPS3zF//1TIGJSvJO8DfKJ89FFX3jeew
+	 p8opI4YoW7qdFO9ru1eJZYdbLhTTN9uI4h01eLGRDBvzzBLlSrO++akIa7tk0LHYZqT14
+	 IWaHNCTlpQlbBY3ppPCtyuNAOo/Q0sZd7us7zECLDEQxMiP8ocs1gZ+vgJOuYkI8vWO+l
+	 fzHupY6X04qxKicc4TOBF2pOP9hp3z6RGisxxIcGz0HwH8AGECdhwQ44HkylKWtnumsAs
+	 vqQzCtqNH4OOzsjnGEu6icwBLEEsIzJ/3P29Bnj8IZthqQFLRmGD+5hTci/i7tCectQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597035;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1MZ1CXaRpl+De4J8Opnx9OQEnz8UeGC78OSUslZ2Zmg=;
-	b=pXmKpazDA0uoaQmxoTgh8jwxMZ3YTVdkOe4K6gSLqAMQl3aX219nZXkPM0421ySSToZ5
-	 77M2B2uiGRHCc+zs5ah4W7EJ4W9UiB1rUrlFXopYj9YUHSVMsvwbPzsisxLiOo/8ZI3VB
-	 v9XN2DJC2xUFjA+s0a+LGe0i0qgUQ9KQiNzXLtLV9pV5qs2YgAQ68vJLNH0RPHbEbuI9J
-	 GEpbUSotQYbvILevS4G+dkHVeoXKaCqLKnegeqC86Ylj7Mf3jMDabkS8pZTEbzyC3jBBB
-	 m5kefg5kUe70vjJScVyaBWvZ6ESqFywxtw8LZuIz9Zq5mnZq4b/Ggj4JNB39YZ0RNsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597644;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=P9WOJYTQU5aslpLmAlgEufItfhniSIFis38rW3DHju0=;
+	b=kA3vgLI7e6gQgXxt+xeTI9nUVVabHTvV2D9WiSkrYZ4AA9dMw2a44XkWkm/WkCJT5uTC
+	 w+1bDXMAcm3A8taStFwIWsuUGyGVfx63OHTfNsqLSyijq7u0GmtqZ6SaKRdRw1oO4m1tP
+	 bGCxBZh3xqnMjFIttFJkjcNtV/CrEwnVXXno31dcMDaeu0lF2Jo1tkRg845HX9ingp8AR
+	 Gjg5+lx6lYlvONkzFKbELptjgIDD4r6I0B40B5TUW44i8YnnHD3GCVnK8TdpUF52YLYKv
+	 5RttGdWXwataa396gJVwwilABK3DaC/I+R4MAhs0XPtR9egC+kPjdqCKJHaAtCLHxKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cb1jZFTZ;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P0seG2WG;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jo36h6+7;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796FB606A336
-	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 12:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 796FB606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFF5606A6AE
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 12:40:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFF5606A6AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cb1jZFTZ
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso1036650a91.3
-        for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 04:30:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P0seG2WG;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jo36h6+7
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfnvx3235499
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 12:40:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	P9WOJYTQU5aslpLmAlgEufItfhniSIFis38rW3DHju0=; b=P0seG2WGcCicZHU3
+	vmDly1H+f5cOPGfO2UYiRGhSiLtcTS3CqprywxBeEmhje2iuOKF/ZCbQeXbBn2nP
+	bkG4oYyDu44aJJwl0mtZvflWVTU4ZUReGecY53sgPNJdJbFRJO+mjPU1Kvprqs6x
+	Vc/6jg5+Lvs97+pON5Sm5rPqkB2V8TvPjDip9C/8Ek47Ih8SiwExqrHRbp04Wrko
+	qqg7Mvl3aZR+noxNdSH0zI2U3KSYgj3BAaq6BwanMzde+CvbcYQKh8jUe1Aw1L7q
+	ncVeMlAabsGdeko0DTnKY+z+EYfnkDJYxy0chg7X5l4btdO3+/IOJv7joC2DMheU
+	EV1Qag==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2rygk3a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 12:40:41 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b3ed724ecso56694585a.1
+        for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 04:40:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797597035; x=1798201835; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1MZ1CXaRpl+De4J8Opnx9OQEnz8UeGC78OSUslZ2Zmg=;
-        b=Cb1jZFTZfD4wIqumj5o9rX1xeJ99F72HZDmNA6Lw7oJSjymU5FA82RmFX3KMwi2X/b
-         sRqERO6rgyCm0/8di/ycBi2lMtUVY02QKuY2B4WQRhslXVvi5jBs93J3hizndAUPwgIu
-         rL9lI1MjsksZzEoQ/VYLE8TmWEGFdYEs1ihl0zD5yms0qkmdv+BR5gIp3JB6kt0gqDpC
-         jlhsxev7mwwF3iZZoEF42NUpXWJJ9PgQ4cI5Bl3NC51yJMuwuGXpB6jY4NwS4gfe2jRl
-         /wvpLlxnVY/0Y7ngUjzP4ufcNAlE9zXncbIYsNGQs0CQdKyWQpYu9kSfVRLxJe6rOmGi
-         vQug==
+        d=oss.qualcomm.com; s=google; t=1797597640; x=1798202440; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P9WOJYTQU5aslpLmAlgEufItfhniSIFis38rW3DHju0=;
+        b=jo36h6+7/KmAnCsy26Aj8whJ718osQXV2F+Tirzd1TzHYkbIkcWP6HLs9bLtFQZp6J
+         /XvLMjHhuQHsAaoyzbQhmggX7NH6lnvvByizN020LQd4k87jR0RrH0BC5cTzeEZzmoQG
+         TANACSV37u80NAILMINa5sHvmLH4HM6YkM4E+yFoswX+O+vefspdE9ePUzAdt/+se1nP
+         10hQz3xFfbLcVwu/Ttgb8nP/G0euZEOVqG0ICtQZoDnaHjxihZJn20FPNL5X8/06yCRw
+         1f2g8EOJqie+/nVbC2SAkyXL0iAW+UH2vcA0otqYh4W83FA9sj4xozorj9vMMoeS6on8
+         aB5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597035; x=1798201835;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797597640; x=1798202440;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1MZ1CXaRpl+De4J8Opnx9OQEnz8UeGC78OSUslZ2Zmg=;
-        b=nMhzHhy9ZNWWbv4IVqi6qlf1g7COQbmzqO1NDpNxhva6GZZdYYNpK/vfr5QHkOx48E
-         xjn0O7cJvQcU5YmUulqEZ07aaXHpj7aZn/AMmL26DUw5Xxmyu+8YhQRLr38lpquWPNHg
-         +/Xy7PRUPq8/COWW6NNU6uUDxmtdxG0/xNA0zIE6wEfOeiANXzG0XZZwmkhkoFtAhGdZ
-         g9l3C35tctrdf080Vmx+wkbndNcuymZiZywvWL8Os3I7Uv8UL1hzYZBKPZp0p99GLTUP
-         Hcz/njw7VFQbM+3FloyYW/7BmvDHuO503bbUI23XqxE1l8btVMhuXq6FwWc3m390U73F
-         40Kg==
-X-Gm-Message-State: AB4q+uHPPxfW8zQbkvj9Rkc7ov5s1YabGQQrPz+2ih+fi9Hfeu+MByPX
-	qpjPOiSBd1lYI1BaCRXv9CIqg2yF1JWh/9Myfoj9whZwmpsmQV34/Tg2
-X-Gm-Gg: AZFdTZcBoHEP++vX8fU/GdwqqtPSzVlFGSp81ND/YYFuWguiAXuCbwB/PB8HzexnLuo
-	u/OBNHdXxfB0RzYKdFtYJ2Q7gk/y+g3tusJYXuTPaZ6eEJaExQCQoac0fIvg56fpZj3ZFivphoI
-	g232AsZs3YxvNLRAXzLwxnWo5NBdcDbZPmN57GFVBCvhCKkDmAQK8/eT+auUHaM30LSx7swG+J+
-	jN9Pw+z3kf3ndc/GmsMY7i8oZwb6hBDRdU49iphESdGqHG/xRvnpjrGPj45bwm6ROdwQxS2IvVu
-	PbssQB5qXll2gBZg8lFt0h8VOQaxSNMOfIjJpS6eV3kdCP7gGW031EiPfub1OP+57nveM93Xtid
-	mSAJn4Nnf1wTplSxyS0d31h3/qKHfCowf367wjmoS86Nha9NMu4CYfOqoLBYS3fHZeNxw1Or1Ap
-	gJHgJdjWlZ9pzMeCo0Kzo+kN9cJd7zB6VaL3R43sicxC5pDeWKmTj9o1UtKN6Lya/WZ+yxMWzUx
-	KBG9iRT8T1E28mdA9vs1cpvwnvBh6E8DwKQAwDnKsjm6jg+nc/aj7rpnJ69S2UIPP/ERozq+JSk
-	5WAE4FPvm2yH8xvCYT0H1KFD6NLxLJ68rzHI2gY1i3szBDb/HAbKK2x49h/wcWm5VolZaiVtxqE
-	SPtHpAxWyf7E//fU1oW66SYGODRU5cdwNqAkMfGKLMmLNEs+2tUtS34arADs/s4IqtF0RclLsBS
-	a/2AwLqrcuE/IVISpy3cz34eHVgl4kjNKOklNr9GbQ0NyNQHUwYHETcwHZNVoESpXq
-X-Received: by 2002:a17:90b:264e:b0:3b3:cae0:2b68 with SMTP id 98e67ed59e1d1-3b9702a2162mr4193117a91.48.1797597034658;
-        Fri, 18 Dec 2026 04:30:34 -0800 (PST)
-Received: from end ([113.199.229.162])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc2f8sm22182358a91.11.2026.12.18.04.30.32
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 04:30:34 -0800 (PST)
-From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org
-Subject: [PATCH v2] scsi: target: core: Reject a data buffer with no data direction
-Date: Fri, 18 Dec 2026 23:30:26 +1100
-Message-ID: <20261218123026.88326-1-sujaltuladhar1231@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        bh=P9WOJYTQU5aslpLmAlgEufItfhniSIFis38rW3DHju0=;
+        b=tHe3GaXeGdONZ8sl1ytncCDixhUmwEOEccXPje2Fwso0+JSIQ6He+bv/U6ywp9UiOu
+         XJtBKXP2M5dgqiPsQwEgAHAhC0sivOCpY18MGTYH0iGT/hYtjwmkrp8J47wjOEtKfJlr
+         Tj1lv71Ce5zDTd+WWanHvHYZEHglBc6IDERLlHKqkqptdmW5pHBozB3ZZR7J6gcy9Yhm
+         MfXm13TScqd+iJ//7pcD0IvNs1meTam4WBhWmyAoNOmZbcUR+Ngol9hrdMGhzhzowjzK
+         8hNWCovuFDMM8aRiZFzOiseFVb6mBIXfESmeUwHDfFDr1aszG8+9ohMTd08aTj0+IGGB
+         5a/A==
+X-Forwarded-Encrypted: i=1; AL+hErEHNmn5IEwxDQvwrjJGI982Ij9fI6rbEZNwhVzkiolhl19hv7mxBYjw1Kf30KXjcpvUuCg+4q5HV5CW@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkesXkOf+5xA2fWZp4oeC7j+BFpk9C1SwaJL9bx6+NB9S3MNBe
+	UjSIt91BInZC6RrV4+mHWkSnuz07D+EN0beps0TAo99AKCYssPBZN9mfF2a/rUfTPMhw2NIIiXC
+	Vy9KRwmT10I/vVxuRBDb8Idbf+aSRed6luYfs9q452y/VQJS5rOTqepzK7WeqWywk
+X-Gm-Gg: AZFdTZfuEU/egqQIwknd/XnJZm6U+LEGAxk08ds/nk8MlzBxC79DHU99jqgby++PMAB
+	/RqVI3e3nwqOBO2ZHvB7vun82y7NrE2JJbiKZMf/Wrnie5N+CqzGCmsrKjdiJG895BW/96LIfaA
+	2gebnc9EENCiERW41Rn4Rxff4Hkxe7456BRbSJg2Nog0xQ6Cy7e+qoeqLSwaKL9k95EOG9Y6pob
+	azAEpPLcJq/qUR0rIYgVNtBPkbeqC7lBe/n0cL2fyqobO8iwGeA8qzfYiZqqoFMKvv6Q5Ycqv+m
+	5664J7rXOKZ/FjWQczGE4TnHaG8GK/agQ3CNvbbYmkeLEtxoRFLRXHjVSetwtnKIpsi/J8buFKX
+	hNSQ9sgKKfXgJ7tGPCqkqYAWzJUSdFXlM6Z12oRyd24vAcERMptRsmfyQJniy8zAUoVVBF5f8q1
+	Paaxce9Q==
+X-Received: by 2002:a05:620a:a705:b0:94a:fdd6:11c0 with SMTP id af79cd13be357-94f139420b8mr862400285a.6.1797597640610;
+        Fri, 18 Dec 2026 04:40:40 -0800 (PST)
+X-Received: by 2002:a05:620a:a705:b0:94a:fdd6:11c0 with SMTP id af79cd13be357-94f139420b8mr862396885a.6.1797597640210;
+        Fri, 18 Dec 2026 04:40:40 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d8d15sm3944740a12.34.2026.12.18.04.40.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 04:40:38 -0800 (PST)
+Message-ID: <6f4ca9a0-28d2-480d-bfd7-715db553496c@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 13:40:36 +0100
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -94,91 +116,85 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] mmc: sdhci-msm: Enable ICE before enabling crypto
+ support
+To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+        Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Eric Biggers <ebiggers@google.com>
+Cc: linux-mmc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-scsi@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261112-qcom_ice_pm_enable-v2-0-177e454d6f22@oss.qualcomm.com>
+ <20261112-qcom_ice_pm_enable-v2-1-177e454d6f22@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112-qcom_ice_pm_enable-v2-1-177e454d6f22@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: UVZ-HHFYBp0J7IGhVlgZp1LnpFeifT_m
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX9GVtOVOEZFys
+ H4e3jQPF5lwpFzBfnY2DZjOM1HN5SOJrzRjJFw+wITm1/z/zngQO2YDEatrd9hHZ7LTf9ntsg2r
+ HD4uPBjhjWMewf6cHRHga7WRLnvZwKw0yyB9jst3KKYWMOliOB0F7yYqplsxu69b1pVD5x/YT6n
+ 6+njw+J8VzTflDBpltWlgaU55x3u2lsdBfcaVQh2NuJcOj2bwB71DgTwF5V2l7+vbidvcrDKS+G
+ kwjsSK2nIlt3QNhbLSBXDgIsOWF3Bs5c9UcK6BegNujfeI1GaW/R/W/pWvIsRbq/UiskTW/JHGu
+ 7rs6xNyu+Hoe0gC4RdnK4Ufjml0MbvpAg8M7PZSv9ZpG/1KvrK3jVoXQbWrkJZdw54FxQmFeVgC
+ 6hAifLAC86GHGbz52AJ69hiC2YbdIUD42QWHQE0Tv+Yli19YtM6biGRQwsG1onyZoAX/aTYnofI
+ +hRRfKQGcs2E3Olj4Ow==
+X-Proofpoint-ORIG-GUID: UVZ-HHFYBp0J7IGhVlgZp1LnpFeifT_m
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX9VUTE4h4Gzt0
+ O6Ebw74nKegtMZ8Cc8lLoyHhBI+ZB9HnQjc7ZWJ60M0QRPCPl53rYj6L1DKOcBkt3SejuV5MphW
+ PLfdpJkh+iqdBVp4LGcNjBWzmhh0xiU=
+X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b2529c9 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=1FDPRvMq4MgV5h9ZZ7oA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
+ spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180050
 
-tcm_qla2xxx, tcm_fc and efct pass a command whose FCP_CMND has neither
-RDDATA nor WRDATA set on as DMA_NONE, with FCP_DL as its data length.
-efct also passes DMA_BIDIRECTIONAL when both are set. xen-scsiback takes
-the direction from the guest, which can be either of these as well, and
-uses the guest's pages as the buffer. The target core then allocates a
-buffer for the command, or uses the one it was given, and executes it.
+On 11/12/26 2:18 PM, Kuldeep Singh wrote:
+> sdhci-msm currently exposes MMC crypto profile and sets MMC_CAP2_CRYPTO
+> before enabling ICE. This leaves a window where blk-crypto can issue
+> keyslot programming calls before sdhci-msm has explicitly enabled ICE.
+> 
+> Enable ICE during the sdhci-msm crypto early init path which ensures ICE
+> is ready before blk-crypto can issue key programming calls.
+> 
+> Remove ICE enable call from CQE path, since ICE is now enabled
+> during SDHCI crypto initialization only.
+> 
+> Fixes: c7eed31e235c ("mmc: sdhci-msm: Switch to the new ICE API")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+> ---
 
-The fileio and ramdisk backends write the buffer for every direction
-other than DMA_FROM_DEVICE. A READ(16) with no direction therefore
-writes to the LUN instead of reading from it. transport_lookup_cmd_lun()
-applies write protection only to DMA_TO_DEVICE, and so does the WRITE
-EXCLUSIVE check in core_scsi3_pr_seq_non_holder(). Such a command can
-therefore write to a LUN mapped with write_protect=1, and an
-unregistered initiator can write to a LUN that another initiator holds
-a WRITE EXCLUSIVE reservation on.
+[...]
 
-On FC no data is transferred, so what gets written is whatever was left
-in the pages target_alloc_sgl() allocated. Unless init_on_alloc is set,
-these are not zeroed for a data CDB, and the initiator can read them
-back with a normal READ. With xen-scsiback the guest chooses the data
-that is written.
 
-iscsi-target already refuses a command that has a length but neither
-the read nor the write bit set. Fail such commands for all fabrics in
-target_cmd_parse_cdb(), after the CDB has been parsed and data_length
-is final.
 
-Leave out commands the core sized from the CDB (TARGET_SCF_UNKNOWN_SIZE).
-Their length does not come from the fabric, and the USB gadget UASP
-function submits SYNCHRONIZE CACHE and VERIFY that way with DMA_NONE:
-sbc_parse_cdb() gives them a size from the number of blocks, which
-fd_execute_sync_cache() uses as the range to flush.
 
-The problem was found with Claude, an AI coding assistant, while
-looking into a review comment on an EXTENDED COPY patch. It also helped
-write the fix and this changelog.
+>  static void sdhci_msm_cqe_enable(struct mmc_host *mmc)
+>  {
+> -	struct sdhci_host *host = mmc_priv(mmc);
+> -	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+> -	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
+> -
+>  	sdhci_cqe_enable(mmc);
+> -	sdhci_msm_ice_enable(msm_host);
+>  }
 
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
----
-v2:
-- Leave out commands the core sized from the CDB (TARGET_SCF_UNKNOWN_SIZE).
-  The USB gadget UASP function sends SYNCHRONIZE CACHE and VERIFY that way
-  with DMA_NONE, and v1 failed them (Sashiko review). I did not take the
-  suggested sbc_parse_cdb() change: fd_execute_sync_cache() uses that
-  data_length as the range to flush.
-- Tested with iscsi-target changed, for the test only, to size SYNCHRONIZE
-  CACHE and VERIFY the way f_tcm does: v1 fails them with INVALID FIELD IN
-  COMMAND INFORMATION UNIT, v2 completes them. READ, WRITE and EXTENDED
-  COPY with no data direction are still rejected on fileio, iblock and
-  ramdisk, and the LUN data is unchanged.
+We can now just set .enable = sdhci_cqe_enable
 
-v1: https://lore.kernel.org/r/20261218120354.45167-1-sujaltuladhar1231@gmail.com
-
- drivers/target/target_core_transport.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index 4629c9343bb6..9894b2a38cd7 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -1605,6 +1605,20 @@ target_cmd_parse_cdb(struct se_cmd *cmd)
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * A buffer passed in by the fabric must be data-in or data-out. The
-+	 * fileio and ramdisk backends write it for any other direction, and
-+	 * the write protection check in transport_lookup_cmd_lun() only looks
-+	 * at DMA_TO_DEVICE. A command the core sized from the CDB
-+	 * (TARGET_SCF_UNKNOWN_SIZE) is exempt: UASP submits SYNCHRONIZE CACHE
-+	 * and VERIFY that way with DMA_NONE, and fileio uses that length as
-+	 * the range to flush.
-+	 */
-+	if (cmd->data_length && !cmd->unknown_data_length &&
-+	    cmd->data_direction != DMA_TO_DEVICE &&
-+	    cmd->data_direction != DMA_FROM_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	ret = transport_check_alloc_task_attr(cmd);
- 	if (ret)
- 		return ret;
--- 
-2.54.0 (Apple Git-157)
-
+Konrad
