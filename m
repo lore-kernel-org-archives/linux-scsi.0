@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612488;
-	b=s4qAMMH0E/e3IttEy4qA5wXZC8zvxDbo+vPJ0zxcwaEqiVFXe5Wc0TLYZteNTjXzJax2
-	 p9kPIkGkcw/iYXaOAucgbofvKwkv9XP4KLXPUf0orXz8y7zaW4Cgxwe6tvMrLmPWoNM9t
-	 IcQDTrUED+pPgH848iCKgo+PFQhaftOairt0+F4rvsUv9YqHsSOnW9KPdijYgHsvcqL1G
-	 kT39JAXqSPcSxPug7blr5hnxDCooKF6ttBcpTy7optR96TakHF0HNLUYI+MKO6s7HwQz+
-	 bRcnMYQ0nDNgXUfTE4EZ8Ogm9q/umTXeBX3sYhTYPI/4HwUUm4ocbYquEyspWL0EDCA==
+	t=1797612490;
+	b=GyG5lNDWTxVpWqbRb+xV/tPFuYJ6KtPhZFb54Q5gIiAMC5MLQTyL1PGKYFCLc/Nj34Ya
+	 ljQEUot73nQwsFJCaUq/+q61xTojtuOpMgjyVzKcy3emsNjegmzvHe3kptOkLC/WMPngA
+	 n8oP+PUiwo/CYZDZqZA5vv1kbjcTJ0WJp1/QRNKkGZkVeK9saPi3ZePPCM0bufnQOmMBI
+	 NL6M8unWPDcwdaW1uB3K0FncOzDwBPy7u2H+U2MUrxymkp5AOx7sH9ELh1mlyNkKcXXYE
+	 YJ6NcgIdGcBFS/xOJgsIggJe6iA06QBZzwSi+gh89xYd11sz+C+xlFePHC71s4lchUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612490;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5K3/csFvBSZsUft72yBwtPMMaDRmcbJ4xgGxR9WQ0Ek=;
-	b=5RFOPNQ386Asfsdz0++7sDuq2ZgJe66CDk4BJX7T0E4W6dMflhQ+h6S5msY/2dj7i9Y4
-	 zRl3EzeXeaP4EcjJ7B8xuFqfu+ynaCHaQAfU/T1j7Ir4RImyQZ9K+JWslaCPhZXYOwkUh
-	 0Jjzj6D87YyaFZ3ToEBG4ljaj/hXWi64JuUhDe6wBBwVjynCWKMl4dkJsP/4MPbP3FKOx
-	 a5sl8OEtmwigyW1Z5ZL+C9S1FoVe5NM8YyCAKIoHsvVz0jZPt771hqQtPoD49/sogmZUH
-	 k02urNBu+gJMZM/LVq8y8GD+d3hKyBKdNKwzHFd7yJKpXzxhiIxFoAzRubTmM0Cn+1g==
+	bh=O0+psFtRW/YiqmHhM7GojcXrcw0lecxQocAf6Znbnvc=;
+	b=jDoc5nxIZ5HggFMJBXF+RSsVyZ3vE6iMxlFiSlbLkzjbXiPk4eZcEhO5t+7OcmieAzHn
+	 MJ3bPkPggr/CKiz9lPBuniWBq5/FiPEriS4tJ5coedJOK5u2P7KiblFM37l2SNBM1Ukal
+	 lwzzq+YPOVOzarjQvQSuNx/jKpJkpLVBwd9cDg96a8uMJV0EDHGrflsdmz0UK5VnVlZEF
+	 dgutqPFqe9Ath2mI0yy29GPQqUvM3+H+KxFIsF0PC5kFwvrbSCUbzcSNqA7re1Z59nd3Z
+	 sHzJeN1YvsrC9qyjujuhPuVDCi9ZW4oYHmLLcxUIsuA+wed/al05zgFFM3KbPUCN9vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSK7smfs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSkaAkdL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686C1606A6BB
-	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 16:48:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D50606A682
+	for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 16:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSK7smfs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808A21F000DB;
-	Fri, 18 Dec 2026 16:48:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSkaAkdL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D53E1F000DB;
+	Fri, 18 Dec 2026 16:48:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612488;
-	bh=5K3/csFvBSZsUft72yBwtPMMaDRmcbJ4xgGxR9WQ0Ek=;
+	s=k20260515; t=1797612490;
+	bh=O0+psFtRW/YiqmHhM7GojcXrcw0lecxQocAf6Znbnvc=;
 	h=From:To:Cc:Subject:Date;
-	b=VSK7smfsn2fmWDj4zl97HTFe78uvllSC/OeDANKPgRTpSsk4w7I5ajbTCOV7zab6w
-	 tZIJfxalx0E6xHKFU6qaJtkk1lopXsub8Z5sQ0mTMZpjchlcFrnWmdVxkaMRaXNo+c
-	 xzJ3TM2rL4DLISny/0Z0XTqjj0aYINDso4sSB4+3tc+EbzJrR53ACeXHCVxF8HLHyS
-	 IyDW4dr59elFr1vRDP9L3XC0pyiYs8Wabtr8Fr4S0DHb3L38Cyl03Vo46UcO/t3wnl
-	 Y7xc8tAITG9tERsxoi1SSsB2xskaO/h9Pw2mejXdN1TTF/UN/F+S7AWj76tIRS6PfI
-	 Iv9TeODXyd1rg==
+	b=kSkaAkdLNhPonR47YGOcvdso0pJAsij5NH5nz6ZDdc8AnS6Wni8riXyGjuOh5O3HC
+	 MG9j0J91Vj3j51C6xub5/sphw3zwtbcXaZ3Oo2gLzpF1lEqMMG6xbVMu3oSsgoXqih
+	 MfU7u+Hv4MnqDlHrCkIlhEczse937of8fxiiEEAyZVk8lXfPIb7dTLbYlHNkzgxden
+	 B6VRKLXALGeVfg9+LZWWaGr3fVr5mHO+kWTPgkG+TveKnERLPdIHBZw9dpUiigyCHM
+	 q0DqHlqWxhi9Hmh0HUEODnzQjvlC9+CtY02hfg5ojV/hpogZ1hr6PsUQIrX3PazGf6
+	 jnHHvcJ45igMA==
 From: Sasha Levin <sashal@kernel.org>
-To: Brian King <brking@us.ibm.com>,
+To: Justin Tee <justin.tee@broadcom.com>,
+	Paul Ely <paul.ely@broadcom.com>,
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org
-Subject: [PATCH] scsi: ipr: Don't take ipr_driver_lock under the host lock in __ipr_remove()
-Date: Fri, 18 Dec 2026 11:48:06 -0500
-Message-ID: <20261218164806.3544346-1-sashal@kernel.org>
+Cc: James Smart <jsmart2021@gmail.com>,
+	Hannes Reinecke <hare@suse.com>,
+	linux-scsi@vger.kernel.org
+Subject: [PATCH] scsi: lpfc: Fix hbalock and buf_lock order in lpfc_sli_abort_taskmgmt()
+Date: Fri, 18 Dec 2026 11:48:08 -0500
+Message-ID: <20261218164808.3544376-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -59,40 +62,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__ipr_remove() takes ipr_driver_lock with the host lock held to unlink
-the adapter, while the ipr_halt() reboot notifier takes ipr_driver_lock
-and then each listed adapter's host lock. Lockdep reports the inversion,
-and a removal racing a reboot can deadlock.
+lpfc_sli_abort_taskmgmt() takes lpfc_cmd->buf_lock while it holds
+phba->hbalock, but lpfc_abort_handler() and the I/O completion path
+take hbalock while they hold buf_lock. A LUN or target reset that races
+an abort or an error completion of one of its I/Os can deadlock, with
+hbalock held and IRQs off on the resetting CPU.
 
-Unlink the adapter before retaking the host lock. Only ipr_halt() walks
-ipr_ioa_head, and it does so under ipr_driver_lock.
+Only trylock buf_lock in the scan. If it's busy, drop hbalock and sleep
+briefly so the holder can finish, then retry the same iotag.
 
 Found with slockdep.
 
-Fixes: f72919ec2bbb ("[SCSI] ipr: implement shutdown changes and remove obsolete write cache parameter")
+Fixes: c2017260eea2 ("scsi: lpfc: Rework locking on SCSI io completion")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/ipr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/scsi/lpfc/lpfc_sli.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/ipr.c b/drivers/scsi/ipr.c
-index a68ec85a77801..e6fa104cf3c18 100644
---- a/drivers/scsi/ipr.c
-+++ b/drivers/scsi/ipr.c
-@@ -9711,12 +9711,12 @@ static void __ipr_remove(struct pci_dev *pdev)
- 	if (ioa_cfg->reset_work_q)
- 		flush_workqueue(ioa_cfg->reset_work_q);
- 	INIT_LIST_HEAD(&ioa_cfg->used_res_q);
--	spin_lock_irqsave(&ioa_cfg->host->host_lock, host_lock_flags);
+diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
+index 9173263c87f93..a379c02cec6c6 100644
+--- a/drivers/scsi/lpfc/lpfc_sli.c
++++ b/drivers/scsi/lpfc/lpfc_sli.c
+@@ -12894,7 +12894,14 @@ lpfc_sli_abort_taskmgmt(struct lpfc_vport *vport, struct lpfc_sli_ring *pring,
  
- 	spin_lock_irqsave(&ipr_driver_lock, driver_lock_flags);
- 	list_del(&ioa_cfg->queue);
- 	spin_unlock_irqrestore(&ipr_driver_lock, driver_lock_flags);
+ 		/* Guard against IO completion being called at same time */
+ 		lpfc_cmd = container_of(iocbq, struct lpfc_io_buf, cur_iocbq);
+-		spin_lock(&lpfc_cmd->buf_lock);
++		if (!spin_trylock(&lpfc_cmd->buf_lock)) {
++			/* buf_lock nests outside hbalock, let its holder go */
++			spin_unlock_irqrestore(&phba->hbalock, iflags);
++			usleep_range(10, 20);
++			spin_lock_irqsave(&phba->hbalock, iflags);
++			i--;
++			continue;
++		}
  
-+	spin_lock_irqsave(&ioa_cfg->host->host_lock, host_lock_flags);
- 	if (ioa_cfg->sdt_state == ABORT_DUMP)
- 		ioa_cfg->sdt_state = WAIT_FOR_DUMP;
- 	spin_unlock_irqrestore(&ioa_cfg->host->host_lock, host_lock_flags);
+ 		if (!lpfc_cmd->pCmd) {
+ 			spin_unlock(&lpfc_cmd->buf_lock);
 -- 
 2.53.0
 
