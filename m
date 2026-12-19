@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721503;
-	b=KUwjksqKbTXQMzA2aAcTAkCLmaLEu2KKXSzNBHHg1JgnNJjvCAmo4zPjY5VKzVhZsMHg
-	 h71a+tb9+0780hlEGOsDBrGU+Kmyy8T1WG1zE3rsDRKDCguR3RqBBoC3TcicTDmMBgvJt
-	 QaehOSnJTvO/KpvwictevcE9TlJHZF9OqPHt5hf0M428+wdLBlBjQ2caYzwODNpzCqze+
-	 Lm78zmEkwizTPYhB2HPX60Fpbmwt0ScUG8M0cJJgbk0EfMINjSJHlQ9owTb/QQTjRaWet
-	 r5zdBB7e6/E7ZLR27ybfuNMCEPXxLaur9Jr1jRobRS6EqE/VRBPIRsdjHaEFow6d3hQ==
+	t=1797721624;
+	b=jamhyA/zc/PC3RaYLng9uJ+StDL1GJnF9Yvpe+R5+sTQNP5CBQE04kDhpaZUaG0gl98J
+	 HvYf3IVWXbQTNSBi5+JfEourHcSNiRg7jCUaXt3sihLxPmE+Yr8XVCUALowHv0WVpVflv
+	 a9BPzG1m81+/HHQtPNMKBPnH/cm0R/fctRH4OlXraQb8n8mFhsL7GCUt97Ic0whZnHLUB
+	 yIGYthdhDKUO6c7CdQIV3Z9U4wpn7BzeOMbqtbNNTRpbC7qNnLukPiGpaAFcq1V5XGiLS
+	 1uZ2PJjymPc7pIpmdRGjxKUfisUk0VhoxVsSP4a7Sog4Jlv94lgBNF9wLTcprgoca3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721624;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jv+0B0U5HmbIKFHbHzpv1dorSjwasYcADcmmQo/x26s=;
-	b=LAymIfAE53IqTH+UqMfN1diZ6wbYRnAijyX3CCpH2h/saPsjKf8XTpjK8zItLOTVg9i0
-	 tSgJ1wPBPcmawcIPlvWCPH/br1hT5z1VOBGuq41Qmgyj6P1Xt28jX9t3Kul9oqJcuDuyk
-	 5xiaBnEKFvFrBn3y1QwU71ze5ao2s3jEqKH8Ij2NQuIIOAtsIiBOXcwii4dT5vRvsvgJ8
-	 CrfJQLNNhJw52j7YKYjZGgydXJcjbf10BRJ/QrH6PLP2f7Tk4nVt6U53wTNxMssNjaWFe
-	 ikWyzWQBX9OjzAUpHzorWiMelNKiymHBBjNCd40SbFI9b95rpey2YfDaIuj7rfd0r4g==
+	bh=P7riX5g/+46ra/oEO0JRAHGlJ5eHEOv1/IwbhKpUGgo=;
+	b=4VULH/PKQiglTc+l1v91nc1sZLuQfrl3IKaA0Hzlx/8w6kbVZdqUjPIxuTQ5Q7CuDxAc
+	 e13Si9TiE0UTdkOqoilh+4EXVsqkLQZtCkt1aFc1b5NPCVri2YZexKWzTQ95O/20lvXl2
+	 5H/SxNII+Hcn/2QJXctgNGk56T7dWvss3L4zJ4xyv9zSoEt2eKARhPb1sY1yX/iO4UFs4
+	 z8lo4hS4miAHjkrT943fD9jD5X9K46x1qRh0GSNDZlcf+3x4qqRucZak2cOahvv7qbcZN
+	 lem8tnxiVHkRvGw/GXRYeSDx0Cs75064/YRrj9d7XnCTfLpEZ6EcsGgdC0Jqf0lVOXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1eUMtsI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsVqaXVE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625B4606A32F
-	for <linux-scsi@vger.kernel.org>; Sat, 19 Dec 2026 23:05:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D77F606A32F
+	for <linux-scsi@vger.kernel.org>; Sat, 19 Dec 2026 23:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1eUMtsI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E21F1F000D9;
-	Sat, 19 Dec 2026 23:05:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsVqaXVE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 327891F000D9;
+	Sat, 19 Dec 2026 23:07:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721503;
-	bh=jv+0B0U5HmbIKFHbHzpv1dorSjwasYcADcmmQo/x26s=;
+	s=k20260515; t=1797721624;
+	bh=P7riX5g/+46ra/oEO0JRAHGlJ5eHEOv1/IwbhKpUGgo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U1eUMtsIWXSSNMRV4M8gMVa3KwS4gXzEZDPsRfYk1XLL+D5KHlb/A9GBWX7vo/INr
-	 0IKNM3pGN2ZRgYCnw53QwGvBBcj1M7FtijgLgCA9friCGeoEiwJdIlnEdFQCYCFK1Q
-	 BPOu0sHTD4TVMuLVV1wY9S5PJge9Vd9TSYhr+rwFVRfBHPQE0lvU1T1EWm7fE4l5pi
-	 +5S2wIZetXP7Mzf6ZsJta5xFIqGRsXiZ3UK5sdK6LGuO8EpMNd1lkig9RvEBG995NT
-	 126qeAE333q6eVHH1Pn6VulWeViAdiZS1yF73POHAefmvba1mdEG8OtRiofTm9up3e
-	 UalcU8OZKkJiQ==
-Message-ID: <sashiko-outbox-279918@kernel.org>
+	b=bsVqaXVE5yW65N3kRthlpUKFG5U21Tq0eQluqbzIlzFiCseXocxzQNQ3QgevWH1Pi
+	 OGIdhfT5TFgn6JE6/TOzbe6PbLI3qCr6A5JV2cTmtLgFwUfSpCygM/+HnID7TgGO8u
+	 V4kW7HSVk8rMeMhRZ5Jvas/GZvL6Yeui8CtMzyczH3am5MxKM6/n4XEB2WH9jeOgiI
+	 R1PRPmGGe+Wnq3L/ENVwnUi0bzW6lgKvzH5F9Qu6SU+iY6Q7VYU76FAoj7Wbcj2imd
+	 X09vMQFUlx4QUewIIU6pNvnB1tn/AcLIrL2cNhbtNY/UZN1Q0UKP7rKkk/Gn9H5klW
+	 p1NMpwO6/bLYw==
+Message-ID: <sashiko-outbox-279925@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: be2iscsi: fix NULL dereference and DMA leak in
- beiscsi_alloc_mem()
+Subject: Re: [PATCH] scsi: mpt3sas: handle non-EAGAIN errors in
+ mpt3sas_base_attach()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Maximiliano Hermitte" <davemadmaxxx@gmail.com>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261219225647.31479-1-davemadmaxxx@gmail.com>
-References: <20261219225647.31479-1-davemadmaxxx@gmail.com>
+In-Reply-To: <20261219225711.31509-1-davemadmaxxx@gmail.com>
+References: <20261219225711.31509-1-davemadmaxxx@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,45 +60,39 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 23:05:02 +0000
+Date: Sat, 19 Dec 2026 23:07:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] scsi: be2iscsi: missing Fixes trailer for beiscsi_alloc_mem()
+- [Low] scsi: mpt3sas: missing Fixes trailer for mpt3sas_base_attach()
   bug fix
 --
 
-commit de3664aaeec674f391249bd4445e378611001233
+commit 74ed7047ad519d333161aa8dff4f968b85265119
 Author: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 
-> scsi: be2iscsi: fix NULL dereference and DMA leak in beiscsi_alloc_mem()
+> scsi: mpt3sas: handle non-EAGAIN errors in mpt3sas_base_attach()
 >
-> In beiscsi_alloc_mem(), if dma_alloc_coherent() fails after at least one
-> chunk has been allocated (j >=3D 1) or if kmalloc_objs() for
-> mem_descr->mem_array fails, execution jumps to free_mem while
-> mem_descr->mem_array is still NULL (the newly allocated chunks are only
-> recorded in mem_arr_orig). The error handler then dereferences
-> mem_descr->mem_array[j - 1], causing a NULL pointer dereference.
+> In mpt3sas_base_attach(), the error check 'if (r) goto out_free_resources=
+;'
+> is nested inside 'if (r =3D=3D -EAGAIN)'. If the first call to
+> _base_make_ioc_operational() fails with any error other than -EAGAIN
+> (such as -EIO from _base_send_ioc_init() or -EFAULT from
+> _base_event_notification()), the error is silently ignored and
+> mpt3sas_base_attach() returns 0 with a non-operational controller.
 >
-> In addition, the unwind loop 'while ((i) || (j))' exits once i is
-> decremented from 1 to 0 with j =3D=3D 0, leaking the DMA buffers and
-> mem_array of phba->init_mem[0].
->
-> Fix the error path by first freeing any chunks recorded in mem_arr_orig
-> for the current entry, and then walking backwards through phba->init_mem
-> from i - 1 down to 0 to free all previously allocated DMA buffers and
-> mem_array allocations (skipping entries whose mem_array is NULL). Also
-> cast the stored bus address to dma_addr_t rather than unsigned long.
+> Move 'if (r) goto out_free_resources;' outside the -EAGAIN retry block so
+> all failure return codes from _base_make_ioc_operational() are handled.
 >
 > Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 
 [Severity: Low]
-This fixes a NULL pointer dereference and DMA leak in beiscsi_alloc_mem()
-that have been present since the driver was added.  Should this include:
+This looks like a bug fix for the nested error check introduced in
+mpt3sas_base_attach().  Should this include:
 
-  Fixes: 6733b39a1301 ("[SCSI] be2iscsi: add 10Gbps iSCSI - BladeEngine 2 d=
-river")
+  Fixes: 19a622c39a9d ("scsi: mpt3sas: Handle firmware faults during first =
+half of IOC init")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219225647.3147=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219225711.3150=
 9-1-davemadmaxxx@gmail.com?part=3D1
