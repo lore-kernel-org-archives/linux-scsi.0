@@ -1,108 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.138.187.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638807;
-	b=bykFvNDcR09nrzLcoJaXC4IINlVYY7alzcPimVonhgTX5k7PoHPau/sC5FSbooz3fqIe
-	 hOrhe51ZeMZO2/F6BLixwtJxaGo/GkBlq4JCNk1M/4cwWCSEDlqPDv9JGsHXy0cLsh7I5
-	 W+L4Ah6NQqfmnr3kf+CkTKDach1eY5h+8Fwv5PALnC6Y+Kq8rVDp09lYeP0WKgRaNDaQn
-	 hOgokrc56FMu76Tyq8OiGbOGJLWnu6IRr5of+KVhbPpVBUKA3wz1jzO7DsoH+y6JIMXW4
-	 g4xk4Up+y9VzRNf/unfQRnOyy6wI7cvqyCvJ06NU4cCqak/uer7SjU+zP/aKKYXk02g==
+	t=1797646798;
+	b=r8k3OjId2MrHwFKWq4+Le81abCFzgk7Mrb9kc/g75azi+ZtbMVzD30sXDnw1o8pHIUCw
+	 05uWru6aloTmHcucTClW1L2LFYG2jn265BJ5n6B02YfG7qss3AH/mTF6NvyJbO0X9NTQe
+	 HevkTPA/ZsBG5hB4YYkiBVTid3V8/nysI47fEdoUNs83euNpHxruGlojL23uT+l1fTKdw
+	 5QK89yKukda10OXxmbUmHSLYbKVh4xiMFCzyKX6PmRLoVpSttIoX07uENfQi0ftliK0J4
+	 Y2W/tYjLFymrWLDQK0ay1r1D+yFODygMdpXAwTF+JbgT/dosMh+xzRvjkjGTdorrJ2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638807;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-	b=PIW3jdz5pMZdfJ+WpDnxAbhYgFusAWNu+tLdJrnWiJLvvww6atMYBkQlSI5AH9mO90eX
-	 RXkH6KxkCXmJ5E8sy/IM8sNKbTCYIZdPm+npx4HUy1LxtBrLekWplrTv8bp8hecXoVaq+
-	 t3clJjEYsuFBM+t/EBM/lkCopSYCDKi6d5aLi+LuvTWlZxIuYTvTDdTLK0Z0qEZwV1GkN
-	 DgOohuz7vczoIlL/98PKzDTiCqjRC7Uq98bzH15BTu1xkppoczgiBzso/wQu8TZZY9b5s
-	 nS5s06oPkcTH1N2ZgYZkmwM7/Tk+v+6I61BJYup0+5wBZaoDE6/p6s8JbfC5Vsoz1Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646798;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/98gbYf0xgWhGljhG1OzC1ObZGfMefDocOv3LwGOIsM=;
+	b=X6kqAtHerKIzv2KSWUVeCUshIqve2u+Vj6HyGjeQlR6MTSKOvENvXekZux0lq9hGdYiX
+	 MCZm6x5lnIb9CQ3/AjN8b5rh4kVLjnAiKK0YtUt4vfU1D6GhO1pXk+BfPMzoh4mx5gtXQ
+	 rdyojQAU1m7jQVZRD0GfXstdr8wr8XCQ1NoPZ2pDvy0finOyDsOI/U5QvhQ1zQMu3Ttyv
+	 xGGoze1vQjqdrJew5dVb4Pl5+oTKk5d47jUeHZcTOOXv+Zb9Xhz0pnUVGIolDQkGrw/BF
+	 R280iBo4wyqF0cRGw1ws9jAYO9mbipI7R3DI/U5eyW+e/Lwk7PhU2PWQTOhMB/4ipBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPPa4J1I;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28C02606A332
-	for <linux-scsi@vger.kernel.org>; Sat, 19 Dec 2026 00:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28C02606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPPa4J1I
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f429e7f22eso21075ad.1
-        for <linux-scsi@vger.kernel.org>; Fri, 18 Dec 2026 16:06:46 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=168.138.187.110
+Received: from sgoci-sdnproxy-2.icoremail.net (sgoci-sdnproxy-2.icoremail.net [168.138.187.110])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBF8D606A338;
+	Sat, 19 Dec 2026 02:19:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBF8D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797638806; x=1798243606; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-        b=FPPa4J1I7WRAZZgy9liHYLr4Z5VG1Kcl30cmzQXdwrxIcV27eFpZLE7Vn0HSyjDo5f
-         /ZkSSeIoH2wtVgW7U9yMVVoZpwnVhIVqpXBCVZPBPoogGkn7Wo4oooxspzVxNY7UVQjE
-         JXRlgifvnOQAWlvW80fN9iWkb4yvWTEMiPewaQ+L3tmUSa3I+vP0Ou86AJ5JHB1FPcQT
-         hGu+40+RNXVMngRy8aVFe4ptwSA8pKPPoJ18LTrUG95VOILbJEVRRhvkZpWpOpGnBFWs
-         KrEAIKKo2ap+Tq8ILdaFQcAtFwGsN2USev8bJN9DcoAYUVA7x5iei/coQsBM6kX+hBND
-         MIJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797638806; x=1798243606;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-        b=tUtYbueS2srEauw/5DfHZMsB7K4FtqSM2rsFaNI/yRDK7gQ9WRCf0v6nOMx7GAgVql
-         R0B8eYfrF9v0Thlj9ZZ7u05LTpB57aHa/+mYaeNI2d1gGyxVwkANxnDTxHmqihpst/M0
-         RB/abA23YK5lSiPVJ73yAuAzdJkZNzke/ZXhk2LhQ4t1JEK4ZSHldQyheJRYoXUTczPs
-         1BBTPvf1PVvpi+1YYtaB0t+XHYn4VMFnmFSLHYhh5yRXRMGiwbMxLjM3oHO6hznKBfQj
-         rkwF94UiFzCdLPar2Sqr/nAxSQw9KXC3BPZviulPgakNl9AHcmgiu6XPHb0dSJXS5MPE
-         TESA==
-X-Forwarded-Encrypted: i=1; AL+hErH70jVQvBS8u+olxty3SYSpaFOlTTDeD+JWzqMyR0dm0ARBIgt1nPF5mtFAZjyZv7FKQ9ViSWeUG93E@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtrP9ZpSKcOJhhdcl4x1okC3KrCUGeweUMmxlHpYD/pS52gNpA
-	e8N7aIIJ1J6PB5dhAkOSRKn+X7KaFEO7rPz9ul+9pUEqkFr1p6Kid74UEkpa2+9sGw==
-X-Gm-Gg: AZFdTZcOykivivol2sOVJXnN/gaJE7fJh/C1QuctK4HPLwfPCC2kGtIhrSjafaZaPC5
-	0AI8idregGbStlUz4D1TiFtsKpNAtZ6OBkLLqVaA4s5a1QcAdoWNkTpR0OLA6F7N+nsSAGQPU20
-	3C3o+vAayCgKIvk2PIXskmJZnwCLytfEqQwesJrxh7oRtf8WvmBuhP7PYduaNCwf/fuVwi5GpAr
-	t+onCpx0Qhx5kOU5s7sQmQv4AOPx9Y/dVLQFkiF576yrvDhF2Cv0SdBKtw3oUfxNAMiMhkEWbOp
-	i0HQjUH0u/rsDhWL+z2Kps0LEMnwXkOnHV8byld3SSVmMUfCCVgB8W+d9CyJ+qxMc/it582H/ia
-	5aWvFKtgxLybAiJivlSiT9IFp2iOIa0OFmWEQSOtPL++L0dQj5UMZFMrpMj/rrbxEGiJRHXqG0Q
-	9pPVaCSTQhjTpnBQkFrAoQlUeYQT9a2sYXbM3rF0Ont84SFA62M79993lufel3nX7BFVzEsMFIs
-	LddHeA5o+ZyBHknYi6fp9APZXPH3PvqvsdLqJCV+Fy48ErCYIgdNuya86B6/46/dFQjOTldCqs1
-	0LDYn3eyWsfTEiOsLMTyBU4KqtdU3SA0rTKVKAxVzBok6LUdUspw0nsF/IUrdQKmckarZ2LDtwP
-	0nrpmsU7hCoyx
-X-Received: by 2002:a17:902:ef09:b0:2f1:b88d:c4a7 with SMTP id d9443c01a7336-2f5858606a3mr943815ad.33.1797638805966;
-        Fri, 18 Dec 2026 16:06:45 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm337062a91.7.2026.12.18.16.06.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:06:45 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:06:42 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-scsi@vger.kernel.org, 
-	liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
-	Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	David Airlie <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
-	Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: Re: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
- restore config space
-Message-ID: <20261219000622.GA2160699.vipinsh@google.com>
-References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-4-dmatlack@google.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=/98gbYf0xgWhGljhG1OzC1ObZGfMefDocOv3LwGOIsM=;
+	b=Oz/ZVbSVoEEEgFfuQgaBIIHY+EN6FligpVgHlDUePYNyXokuGywO89FRHDTwQ0
+	XFVlAnSiDMkvRFBrU8H1jQL26Hbn2Slgq3J+1zU5cMkHFmSC9Sn8o/hNiUw9q4qk
+	z65141xGJtChMIkrCwmtOYzZywhprKpmdxG1KfCRSOaAo=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkB2_wGv6SVriKkCAA--.11183S2;
+	Sat, 19 Dec 2026 10:19:28 +0800 (CST)
+From: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+    "Martin K. Petersen" <mkp@kernel.org>
+Cc: John Garry <john.garry@linux.dev>,
+    Jason Yan <yanaijie@huawei.com>,
+    linux-scsi@vger.kernel.org,
+    stable@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: [PATCH v2] scsi: libsas: Bound the host name copy in manufacturer
+ information
+Message-ID: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
+Date: Sat, 19 Dec 2026 10:19:08 +0800
+X-CM-TRANSID:BrQMCkB2_wGv6SVriKkCAA--.11183S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ar4rJF4rJrWrtr1ruFyDWrg_yoW8AF13pF
+	Z3G3429a4UtrykCwsruw1xua45A3W8JFyjkayUCw1FvrWxXryqvryqkF40qF1Dta109Fyj
+	yF4ktryDu3W5A37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9q14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
+	xwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjfUOTmhUUUUU
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUMBWslSWE3uwAAsk
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -111,21 +75,45 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-4-dmatlack@google.com>
 
-On Tue, 15 Dec 2026 21:53:49 +0000, David Matlack wrote:
-> Read the configuration space header saved by the PCI core with
-> pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
-> instead of reading pci_dev.saved_config_space[] directly.
->
-> The PCI core is changing how it stores a device's saved configuration
-> space, and saved_config_space[] is going away.
->
-> No functional change intended.
->
-> Signed-off-by: David Matlack <dmatlack@google.com>
+The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
+from the SCSI host template name. If the name is shorter than the
+vendor ID field, memcpy() can read past the end of the string, as
+reported by KASAN.
 
-Reviewed-by: Vipin Sharma <vipinsh@google.com>
+Limit the copy to the smaller of the name length and the field width.
+The response buffer is allocated with kzalloc(), so any unused bytes
+remain zero.
+
+Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+---
+Changes in v2:
+- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
+  instead of memcpy_and_pad() since resp_data is already zeroed,
+  as suggested by John Garry.
+
+v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
+
+ drivers/scsi/libsas/sas_host_smp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
+index 2ecb8535634c1558b53772423daaec75fe6ee247..a7c3f17980e0bed546a040ecba97cf5236ef4ed9 100644
+--- a/drivers/scsi/libsas/sas_host_smp.c
++++ b/drivers/scsi/libsas/sas_host_smp.c
+@@ -268,7 +268,7 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
+ 	case SMP_REPORT_MANUF_INFO:
+ 		resp_data[2] = SMP_RESP_FUNC_ACC;
+ 		memcpy(resp_data + 12, shost->hostt->name,
+-		       SAS_EXPANDER_VENDOR_ID_LEN);
++		       min(strlen(shost->hostt->name), SAS_EXPANDER_VENDOR_ID_LEN));
+ 		memcpy(resp_data + 20, "libsas virt phy",
+ 		       SAS_EXPANDER_PRODUCT_ID_LEN);
+ 		reslen = 64;
+-- 
+2.34.1
+
