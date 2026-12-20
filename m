@@ -1,103 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797783962;
-	b=mAcK8rL/4x+v4aq5PnO0F7d1fkkAniNeYb7ACiaHOlVIKvZlGgWPTm55+a+3R1sUIsib
-	 jJT5n6ntMhBjRCsdJWQPxAiT0FUL1nr6mjCmm78xxqi+G5Aw3mB6EEYXLjLwrDYtT3tO/
-	 jYEcyRNUKZ+skTauIhtgdExW8Ae7NQgZZpyF2UbrzhVOxPPZwf9gBv6muiix5Zmnxn94X
-	 VChTKZmIWD3U/rhRZR3X08ZXYiXMWC75oFF4bmn4GTSW3sQ0YEeQv+4hJnDmkFvmRhouv
-	 2Yc5QK9RMcfk4I0vIzViDTBsV2avQhaR5PjLqjjgwNxnJHoV7jqZbWER4FQKszetUEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783962;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
-	b=1vibhSlJLCc3CyR/jyC7EoSqIR2B7E3Xb7edQ+GJ6/rBrPo/dj3vvMRfAgmhLqh5mVxP
-	 hV+gimW2NteJ66ZOgGj62rRyhaaNbR+C3U4nG80GSGx/pTdoDLf6daXZj+INnR5aaV1jf
-	 XSLeEJSE6GThPX44H+wR33Zm6f151BHvs+NNxZZ7RceWb84JfbRt3MWQSl1lKx8ckPyb5
-	 g1ap2hOWEhzW2JFxR8swFvOKGs1UEtfHowXR/x/eWu6wnBes3v1TNxlEXQK1u0caZqEyD
-	 iwmAh+XoXAkKHMdEnGt2bquLlS7XaM1Uc58Rf/hlCKzqR+YcMAcQC9naFWujmrK3jHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iokpp.de;
-	spf=none smtp.mailfrom=iokpp.de;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=mSLnc5HL;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="I/QAeJxo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797786021;
+	b=T8GgCvPgzRpaDNg7m+F1BcE/1Ct1dTtklHeeNhBbx0pYMAJKRvySFWsZjSL4tTpo1yLs
+	 WX5BFIVpyWJ9hYgIqLw6E+BP4N73H7Vh/5IPo9hNZP0lMkltddoqExmFis7FE5iZ42xGl
+	 0c17QCFqZOY0SIXS9IQRXQRRce3WUdSgU8xa8i3Lr6dCT7NJGbsqbtKRonM+3gB/alHcI
+	 F/1sfFRPVkrY+9Rg+xKEru7u6ohRxfJpNvejP9keOWzqVMiKDU2AWQ9ncQPQym+H9xzgk
+	 32z1l484+cH9W3TcyvVeAVjSJ3JCCchMBu++7ME+O7hjRWCiOI3ArWQVwOrzOqpbxRw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ELFdIb0MU5jnuhxZwvIv21oE6UmKfa30xHrDOSFYQmk=;
+	b=hcQgbHTAhwmTxm48f5aSyi2a/HhhrhzAZDtghliJ00fOsWbRvx7OkWR7tbqEru6bOy6s
+	 m6eX680st6QqrpHOkH7pMZMd5SxB3sOONyziiXu73kRrQAyCBdTboP8lZl+fzGyiszV0w
+	 MXp7WAdRGFVBuZgrK4K2yJk2ebxaIfKwpRumw63/qAQNl1+XY0+H1Yl/bmiu3rYP384Kp
+	 KHFpKp7Of1zTndkzqx2nh69wyCe4iuWDaBHlGcrSX+wyWtX0ZoM+xNu2F0mm9u23L2VET
+	 7VOh9sUJUKZpiQ1TDcTGjIBACouLvwFBfV/WIOCn5EszxFBptfPrOQkrKxaYru6S+zA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GFH+zf/R";
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5F1606A31A;
-	Sun, 20 Dec 2026 16:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F5F1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=iokpp.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=iokpp.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CA3606A333
+	for <linux-scsi@vger.kernel.org>; Sun, 20 Dec 2026 17:00:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5CA3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=mSLnc5HL;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=I/QAeJxo
-ARC-Seal: i=1; a=rsa-sha256; t=1797783941; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=NwTWBsoJrFo0epMGref8+cTHSomLLQH56eADT1uv7oqg4slOedpc+D04mZAOxf+7VG
-    p9CpACb84G1xug2M4CwifotN3HHU3DPlRbyP1tz+aU9zBJDHJmCTgbq8v09mi2Oq4tfZ
-    4r8tTc7oiJZ3pvtpb67Kb/ccB5gwtSSWrIIKM6TihNdUIYUN2Mv16uJoj9NH5DUMhNRa
-    k73e7UxQVYIw1IFz6xeCpYYRHEKYIFoGAgxtdZZ+9EWUlRMP7WMefYCUfWjT0PEsGm77
-    9gzjOyhb08UbD9HWbtotxmFqhj0Fo8SHqu2fl/wejZXCZ60x2mAQXhkmRbIei+5agpM1
-    k2mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797783941;
-    s=strato-dkim-0002; d=strato.com;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
-    b=Ulm8McPMh+dK55BnhBLaAI8yVpKk98nRwez0ijIpjj55dD55IzBgoU3fhFu/0BsTKT
-    rBEP6J0vH8D2IbVVgTxo1EIQjThzibQdSjgkp+hEPYPw4Amjpx714ehnFy504oaWJX9r
-    fcBXgF/eMvhPFMxHlWC1thynid83AaIaiA31EE1fQpXkfmh1fVrLfiG7Ab9uIG2bQ6ku
-    M8htc6lXQN8A3JHqwOCBrQtNFyCzU5r6g3c20jshnG9Du/G54nYIFro4jxtY9R83i40B
-    721FkesOn+hLs3F6g7mJ8+Y51C2swt6Y6Ri+3jUDhUabU2ruWjcI1FWOeKB7iYM6vi3z
-    6uFg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797783941;
-    s=strato-dkim-0002; d=iokpp.de;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
-    b=mSLnc5HL+LA31qQHrrDnR7UnyxpOY0bQr0sNLRb+IYMUL6rn7zlhdv3Q/Nyob+39x+
-    KOyGs+hjnpxEjXy7EmHH7iKJSgx0vaxdbPzATEKCrGwy8N7maWm5Uyy4keE4bRndsoah
-    n6f2RCprKWVUWooqREjlixdJH/cmlQGToftjOtd82q9NkAwf3RCEQQAECArSNvxuLUWn
-    BlU1wAXr6qL5c0wvCevRKeD42Rq9JyWzTRM2JEkCuUteQSbrHwW9qP0BzTauBCusONA0
-    s0bd024g27/D3XibIHqwdQAn6MnlNp8pvt53KDc5vHBV48Vcmia1+IivYfoZ9kr42uJP
-    thWw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797783941;
-    s=strato-dkim-0003; d=iokpp.de;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
-    b=I/QAeJxosTbayZr9O0jEoDZcXCdRkk+HxdcQkvEw255/G3XvWdfM6qO5AxN9ZglBJE
-    QBOwLK6kNtJgIUt4yrDw==
-X-RZG-AUTH: ":LmkFe0i9dN8c2t4QQyGBB/NDXvjDB6pBSe9tgBDSDt0V0zNriHg+YfT0rGaWpI7m/dq8dRj1+IzZw0hPnsFuaHyDvw2xcw=="
-Received: from p200300c5872607a09f98aef769425499.dip0.t-ipconnect.de
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id z831ad2BKGPenQ6
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Sun, 20 Dec 2026 17:25:40 +0100 (CET)
-Message-ID: <cc8e417fcc301c9c7d8fd507ca3c06ada35dab81.camel@iokpp.de>
-Subject: Re: [PATCH v2] scsi: ufs: core: Clear clki->enabled on clock enable
- rollback
-From: Bean Huo <beanhuo@iokpp.de>
-To: jiangtianyou189@gmail.com, James.Bottomley@HansenPartnership.com, 
-	mkp@kernel.org
-Cc: beanhuo@micron.com, linux-kernel@vger.kernel.org, stanleyjhu@google.com,
-  linux-scsi@vger.kernel.org, alim.akhtar@samsung.com, bvanassche@acm.org
-Date: Sun, 20 Dec 2026 17:25:39 +0100
-In-Reply-To: <20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
-References: 
-	<20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-User-Agent: Evolution 3.44.4-0ubuntu2.1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GFH+zf/R
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-866668b9765so97548a34.3
+        for <linux-scsi@vger.kernel.org>; Sun, 20 Dec 2026 09:00:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797786020; x=1798390820; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ELFdIb0MU5jnuhxZwvIv21oE6UmKfa30xHrDOSFYQmk=;
+        b=GFH+zf/Rp9ISQUp6R7Qq7uOHkfT8W1VaTPUO7/f/trTzCHeJZxk9yIQem9fBkCFeTq
+         qO92A+YKcImm7BI8vK67v1xU8qZJoCnalr7KCMSwKWNlqy8zQBqQAbrB9B+aSSxl64XD
+         THsLyGtLesw6vL4YJaZ4JWS/TJz+zGZYJwQu28zzTXVPmVYRG25YUrDs9O2POO6DB3yX
+         rkbRBugch7og1l7G0E1iJB3WTSzviVwltNz+ZMefnUaExOYuSYTY/XOl7a/It75IzFjl
+         kZO8FicI9Foua5r+VDjHL6+IApKi0LgARABDmNOZyhX6lBiGhxFPuXDo04Z92eX+DiIh
+         va1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797786020; x=1798390820;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ELFdIb0MU5jnuhxZwvIv21oE6UmKfa30xHrDOSFYQmk=;
+        b=ZNE90T6DFN4Nwisp0N1BKEFneMrmmIe6gP1GaV6hQuTQOHEc+Q2MYWIhwNFUVvK+1+
+         bRKWejSS9ozC4d9UWLmQobgf0V4IHMOWnTLVyEcVKY+bOJYbsjwY5lpUgtvGudX3Ihji
+         evUMtjASCuueS0OQdClDkwmjaj/GQ5tBGsvjMWPiKDRLlQiRU+BOt0ynE0FVp83j7cit
+         HEuKqCJ8zJy2mSEVIWO1p0hc8iel/KtQNsLsuqk79Dfc4cH+D9U15tf7OXErLxScOcwU
+         JrioXcUEqi1TQNyAQytTcejGUxt4rEySvPCYQvk+1yKtgZqiutYSEfow+9ks8i6ayeQ+
+         SAIw==
+X-Gm-Message-State: AB4q+uGfpe/i5mjcAIa33/U5c4Iv2ILM9n3mRx0Av9Dq62ylPXd2Iwuv
+	kbeY3nYWS3rphoIA54Kk22sf0I9f0cdyISTFxM1WlAfv0kL8uxBaSidm
+X-Gm-Gg: AZFdTZc1uyystcoecyWo00ht64ddp4bzycCffmZNFkPhblAt9/ER1MF6PzTPtUbVksk
+	X5S+nNabOhojIbNEph0mnOrSgb6bVe3NkywWAOeYs2mM2qz4hlbOrWfmDTIEtrB7PBLJ8k4IjeP
+	PlbwXuQoL0Q0LLJj4GLPU8C4IbWpnhsnUqi6mC+oo6iItU64eTGijkC9ggFa8a/l1BVs1kA9h6Z
+	Te34u2hUPRXsUHgqzfGJTgHGHrXAlHh8oDOyoT6hePhN2o1lxfo/SU1+4DZo1wTpCNtbwPsRq7m
+	HdxTZ2dH0VUOua1Xbvgiqr1/uG3TLsUZEHjMolvguOktFaI3qXT+qDBei+J+vYlskL4ant7vZDI
+	5ZUHsh6EWqNQpy8T0SKkTHY+4DoIcECgjeyJwRk+yVFnqVsgXGtAMMOGSmk3TGG+ic7wXLoYuUL
+	Dkgm7IWJinNglZV+IK7oJzfYl55eT19HteQwYNh4cC25/ICXj8RTjtCE7s1mCxYo6Tt+cZ7OmWb
+	cpXrNqG7rywXsnh3ZEMZWJCRwQUVrvI8za/IgH2hQr+i1PTH1Dbp0s6iGXyy0ejyrBUT3v1AH0k
+	lGmjnLuLWalLK1ozro7p6IxF0OnlJQapDzWRQ0SJffSgJbSQ1AGG3luYFgQDinkOSpQU9+r6xWF
+	+gv4Tu7E9HmcK9ZjdEXGNyluV
+X-Received: by 2002:a05:6830:230f:b0:862:c6cb:2e09 with SMTP id 46e09a7af769-8664e8c5286mr3300336a34.13.1797786019771;
+        Sun, 20 Dec 2026 09:00:19 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665512736dsm3662751a34.22.2026.12.20.09.00.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 09:00:19 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Ketan Mukadam <ketan.mukadam@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Lee Duncan <lduncan@suse.com>,
+	Mike Christie <michael.christie@oracle.com>
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: be2iscsi: Fix unbalanced BH disable in beiscsi_eh_abort()
+Date: Sun, 20 Dec 2026 17:00:13 +0000
+Message-ID: <20261220170013.3834399-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -107,7 +97,72 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The fix looks good to me.
+beiscsi_eh_abort() takes session->back_lock with spin_lock_bh(). When
+iscsi_get_task() fails because the task is about to be freed, the retry
+branch drops the lock with spin_unlock() instead of spin_unlock_bh()
+and loops back to take it again.
 
-Reviewed-by: Bean Huo <beanhuo@micron.com>
+Each pass through this branch leaves bottom halves disabled one more
+time, so the SCSI error handler thread returns from the abort handler
+with softirqs disabled and goes on to code that sleeps, such as
+beiscsi_mgmt_invalidate_icds() or the next error handler step.
+
+Use spin_unlock_bh() on the retry branch to match the spin_lock_bh().
+
+This was found with an experimental script that looks for a lock
+released with a call that does not match the one that took it. We wrote
+it for a research project that turns review feedback on earlier kernel
+patches into search rules. The hit was then checked by an AI code review
+agent, and I confirmed it by reading the code.
+
+I have no be2iscsi (Emulex OneConnect) hardware, so the path was
+exercised in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c, by a test module
+that calls beiscsi_eh_abort() for a command whose task has dropped its
+last reference, and clears task->sc from a timer 100 us later, as the
+freeing of the task would. The handler returns SUCCESS with bottom
+halves disabled once per retry (17 times in this run), and a
+might_sleep() right after it reports:
+
+  BUG: sleeping function called from invalid context
+  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 77, name: insmod
+  preempt_count: 2200, expected: 0
+
+With this patch the softirq count is the same before and after the
+call. Not tested on real hardware.
+
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Fixes: e1c6a7ec1429 ("scsi: iscsi: Remove iscsi_get_task back_lock requirement")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ drivers/scsi/be2iscsi/be_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/drivers/scsi/be2iscsi/be_main.c b/drivers/scsi/be2iscsi/be_main.c
+index cadcaefaa8a5..fcc38d47b497 100644
+--- a/drivers/scsi/be2iscsi/be_main.c
++++ b/drivers/scsi/be2iscsi/be_main.c
+@@ -240,7 +240,7 @@ static int beiscsi_eh_abort(struct scsi_cmnd *sc)
+ 	}
+ 	/* get a task ref till FW processes the req for the ICD used */
+ 	if (!iscsi_get_task(abrt_task)) {
+-		spin_unlock(&session->back_lock);
++		spin_unlock_bh(&session->back_lock);
+ 		/* We are just about to call iscsi_free_task so wait for it. */
+ 		udelay(5);
+ 		goto completion_check;
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
+
