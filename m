@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721753;
-	b=xHF5J0d5sPRgdft9+hcafQjaMjHvQ2KQFiiPRG3tzweFtYEAjmWmgFEDAOboP6rf5RE3
-	 0fDjpdI1ektoJAUKXX/v98oxy+RNGv00poouNg12ZX4aj9iuD6on8jgjdfYGVnOl/aCsv
-	 BYHLmiLAKD+ZUnCZkjDIkYGOjrhCRew4LAQNxIqj+QsY9jFWBwz1ImqEj39rKntbcuG5r
-	 dL5MXkO9GGNL/1Ngo7zXLSmItWidsYt6GQrkjGcDZpF/5J8KphmokoFaZe4gQZg70escB
-	 v5Hr6PL0AheGryiAKhx4KvE5IOLal0wFGyO11+SIkaFX3MxFb0YAP++g3fKGpviYqqA==
+	t=1797769230;
+	b=Rggf1Hev1rsWlxxET1WeOHOkutpwBjmEyX4cDzOE58xWyYGnCPasSvLEx68u13IiHbMI
+	 amQDzxWnuFEY69+q8szoHtrqjBlCTeOJexzPG5cYGq28gjhUXB/n/uMxWr9F1PEj1Sj31
+	 aH3WRHhQ2FsQHD5CZK0xDW+ike26RzQJOAHEtSOU0U45KkwCtUdZM1ctNmfsmboAwbly9
+	 U3LkWb784OAJjhSsIG4ksdX/owWsOIQPb5oPi4oksjO0b/OfZbE72e5iLxL9b0NabCzp9
+	 dK8rbUHBQtOk5DJemCSFINUtB06Jhss27XvQ07CS2YywchYS7OFJ0vbGFbS+RtnEO/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797769230;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-	b=RJEkiFptLcE6stENXqU8+HtyiMx3DJqLiVkcZXQZL5n5ANewo1YsZ8npjV4lYu0Ky9W5
-	 DZ79HJlLRiW+ftbxIb0lS/F13u4LTo8awbg6btv1DPCCvhDXlu4/LTAi+1634sa54Y81p
-	 QhEELt2VIHp2803ORLidWzxDXdpklwOH0IwyozeSy13yhzPXyC2Bxgar6kKLxU+I9cFL+
-	 iT2g5a5gDmthfOEn5i2pbJaGKKEGzskewyZ04gEjyBew024Eq7nV0wbd/HQ3m3c8Xht1T
-	 +XzbfRbVPc7s9xZSOumxQ4BO1jXzPYM6suMoKoKHedBQTl/3Uq4kGYFucv783l3ED4Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kk1Kt150dj2rGhPV5sqd2NeVxsfy3bR7x7vgQyGmOAQ=;
+	b=PQ3oBIDAEyjPl30YPLPdrknkdVqu2sxnRl+Tj3Em+z3OQzw1WnS3gesD/7mbXzUgcJ+l
+	 f+7cBLlNCTB0HfBASOnmpo+p5uvi4Cf8kbmakfY2f6GuUscBZRstcJLqTyJhTNqgofIg1
+	 PktXX7rsS8V6GP1u1IkXmnhNxTy67up0hqYuuyBeQvClmifBZNqSpu6cHatiJDoG6WjKO
+	 tsypeFE8MnxKWOc6Tr1swMvmI0itlqbVif/YjYONS0DBEwOCrPj9Y3Omdq7ZanyTuu7tQ
+	 7T980YY1H5MAvf5aeyPigQQsIjnAtSuIja3Vum+vI7n8w60cp08wGtTjsR6+oJdKL4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs;
-	arc=none smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKxkCH8U;
+	arc=none smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC3E606A334
-	for <linux-scsi@vger.kernel.org>; Sat, 19 Dec 2026 23:09:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC3E606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDCB606A325
+	for <linux-scsi@vger.kernel.org>; Sun, 20 Dec 2026 12:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DDCB606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67da564d9f2so2701985d50.1
-        for <linux-scsi@vger.kernel.org>; Sat, 19 Dec 2026 15:09:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKxkCH8U
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-992f6d8cb51so608348241.3
+        for <linux-scsi@vger.kernel.org>; Sun, 20 Dec 2026 04:20:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797721752; x=1798326552; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797769229; x=1798374029; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-        b=WkydVtrskULoRKlE4iZHjBxilxfWlqISY8njVhOyuB72wpZycO+GWSScFxzJSEu76k
-         8fp7P2x6J47pAx6muA/ZYto7Q08U3U2Q+78nPjvv2pzVi176FWQ33hZ46akMLL5zCByu
-         TKGMz4WlkbPRGKlF4gOo3BDNeGR4fTl15oX+I7/eyTbNJ/IMQDpXCNo5b3etFzD2RbkR
-         EHRG8Aex+iFmHbDptde9wAtXMxpPTY4P1uIEqMczM0pFm0ytn9WIJEfNRNxhtVNEiXBW
-         j90UutjPVDrXRm9qHuInC8gtAOTtMZrG4IBlzSoP+RLv7V2rmAXYPQ2/Sv/WTONz6uwR
-         Al/A==
+        bh=kk1Kt150dj2rGhPV5sqd2NeVxsfy3bR7x7vgQyGmOAQ=;
+        b=mKxkCH8UYknQEM5xbWi9mPWB/IoIjvkiFL3GJ4T2haPS8E4WSC+c30bzhY5zk3T2t+
+         ri2IqFS+PTjJabKDWHqKxXP8A+KG4uMNx4vTCxnQJduoljr4Bck/GCKcdVI6jxYaam+y
+         TCdQqdtU2mKLMVuVDdk6wfijohzrG+S3mFfkrl4s4gW3ejyK2oWaPCMmpnOIvzwppmcM
+         0Az8t4FWW8cURmoE+OCcxEIlQkPk+MYu4iN+eIhqpDwz3RooECG3qPE4mjWtZdbkxh0Z
+         0BobYS7MQ5m1J+24DFScQ2YIkP6u0VUGXcmwoypYfW9zSbywY2mwjGl7o39ydC3FjeNU
+         jmkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797721752; x=1798326552;
+        d=1e100.net; s=20260707; t=1797769229; x=1798374029;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-        b=e9+gz3BnxTt2mN7EAeKk6QnFy972VQBSUpFwxgdJt8yzwjvDBVSMp7gapYdQm6/WQI
-         cYuHud2MPlR3H7MIXb7BTtFxca+b/f3xcZBOFvq+P+cU00VZYLXcYDyuONtqwBb1vWPX
-         pUJ6F54LBPSoOuNSYnOyybAj/KOFkJAcpVdfrv+XznYjBFBTcM8faKTDLtadbbnW8Ged
-         wPF0IpayJvLgdq57U4/HP/zGtOGiRD+uDJklkVseBmI/FA4Se6DzLnxewtZr2XRj+eGq
-         huFMagHLpo9WBxjGzI9E+lb37KtR4TSIqazm7RYxoBLnA3u3cWyM20sTrPErmhsvZdpT
-         nZbg==
-X-Forwarded-Encrypted: i=1; AL+hErFlcYf0JKZ+FhdizMZWSKS71ocGm7px51L2C/VINLnZQqmW55rzJwOtbGKGKWgobUxyfab/MzZtwf/m@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7Tn5jZrmwl5iCKp68+IzeemdrUCjhkSLt8QIRYwiaG/IRoBXf
-	vP1NJqTsyWXQhalAeHTyE1lHbbqi35/D9IZ2Gj18MPwF6v6cI83e56n2
-X-Gm-Gg: AZFdTZdPx4cnM/dBCKfDga4iBjHD2YJpvTUT3B8ArBgjSLwTNSb/LFETblA+JaYdRcU
-	n/jmK7P2B7FE8NlzCAyOL5w0BoyeGohXMEE0o8LLDtULafOHZtlzWeJ1T9JsFgnBYvrt4WfHm8Q
-	qfrbgFaYO6vWIkle8rPB+iUP/398auiZuWVItDwg/JJvoePbeqwXigFG0NKyluBQdwfbSEmbWQu
-	pEwTnNvti15PXaA1lA41e+5hqBCerPSdr7f8LJ+rV/uFev3t5RGi7jjJhVcBN9rUMn6WJH1QQOQ
-	DdOe8ZgwvDJdif+OjTPtWAvxYHdK6gYQp6wHo8eLLjSIXG6GPmCXIxxoKSpGvAUrSqlgOl5NBcR
-	OfHi3URKMJOkJrkuc835cbv6oTVkQaZ1Biwz7NJTkgha7yNJ95uwWhDjzfxRASpdu/gF0skRjgw
-	QP27SN563bNJLud9z5qhsOF1cKllhe6H1bZw6+OwaGRMDyhNMdGZV5QJHjFnSBpFJZfxuxJoYWr
-	rkb3LdvmhCKOhytYZWEK2wWS8B+6LejgYLqdFbAq7W2HpJ3P+vWKKYF9wewXBfXwW3bcD2cKdiB
-	1e9qJnZ2Ai+2nZxp7Xt9dNk1rjXfSR1Ei3rq9pLII9LxjLJ+ZwvgeOR+ylp64ZT+G6Rl
-X-Received: by 2002:a05:690e:1202:b0:67c:11c9:2d10 with SMTP id 956f58d0204a3-681d9e7003emr1117755d50.89.1797721752071;
-        Sat, 19 Dec 2026 15:09:12 -0800 (PST)
-Received: from LinuxMachine.tail28ac97.ts.net ([2600:1700:42df:781f::1005])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1069388d50.13.2026.12.19.15.09.11
+        bh=kk1Kt150dj2rGhPV5sqd2NeVxsfy3bR7x7vgQyGmOAQ=;
+        b=GIYLnyzunUZWeenpeGxTZ4D8zRMC6m/PbemjU3oYJnNBh2kMb7o/dMbPqcdAbmuljG
+         DM1eNnFuplf2Bb/U4InPoFelVcczhjU1ZBsdgLcsl33/w7FE/NpYn40XGYI4kqgtXliH
+         6Mb75PKtOaz10Qt/AGudOVBH+NPwUUWY0eB2YIG4YtfkizxA4Ln0JZUvwEhRbMpxxc0D
+         54qSMu6XJvyMo+PFqDu4HBhKMVc1iYAhk+RdunWYbC3ECk1nkUlR3dTmHSIR/H6DcOg1
+         Sh5EF8JBRf2JN7uruaIR7Fxy13tSJrSTuGYy05lCVIUf5moHQkRWx/JgVYsiX3tKs707
+         yvKQ==
+X-Gm-Message-State: AB4q+uGfuKFrL31d9SpY+l+jweLDDNrCDJDpbqqvXhaesW3asKEi3Veh
+	dJy+s2kuywPRqzr7L7d2A4zTB/Y0Ll9xZY4LDlpW9kYO8f7x9ob4TIUl
+X-Gm-Gg: AZFdTZeO3O+CnKYk9UPLitsB9QW18lhYKCl+j3HRigDtxPhx2BsjcteFMIPAWrdwKvX
+	OnD99IOETYhm5JQhHEjZWZfWGoKYwtH7GXCtaM1Kxz0HJw4T6xl91tQ9FOB57so14mn9RwUFgEq
+	StQPoGjbyu+iCiwIfVZxlhy0RkHUr+w1wEtzy05UXYaschKmx5RyOEwTd5Ta3UFBVhI0CikUaw2
+	l+tGlSK/9ViM/xXLK3q6L4g71x0NbLOHrgvdpSQVstOwi3I9B2VKFqBMEpyVb5jo43U87cYSvvo
+	dbm34zZ6cxrKlmH9MikvrUk0fzqui61YJhjht54+YgO5HeeSNgVdENS6L/SmQEy6gigbyA7BurJ
+	0hg/TZPi9VJGAEey2/s5i62YkRRJC/DHAO3em+xJi3gXNyF7UZ/PdEdndpTeaOQ5niKKPJUYDM9
+	9CxFyV0W62bUUBjwX1bJkDOMKL+u8TAnHxZ8U7XyUhkv0gTbmeK8n0ZBCTKNyo5Mzq7lrJqTGum
+	nLtKfBy21vjYXoWV0xRr/CI7mc5koTIhLVKe36BtWnS1O3amdpbwoqeJoHG+529ZXKPIVoNBose
+	aDHI4ibKPnpN/z80vltlrWIPBBynrsFQQr/6Gs2AzfrCLdaR73VB2VLp5L7p4Ykgj6mez8ta/+c
+	eA9csJdlFcSEKc+Avw5IwCKpcCv92I/3YLV+M9CNl9HaVJ4zW/GVOlfeoMn1LNmc9VHLNLRf640
+	8AhjGtuz3iTBQEkBKJArfgVw==
+X-Received: by 2002:a05:6102:3f56:b0:7a7:198a:c2c6 with SMTP id ada2fe7eead31-7dd930cd427mr722754137.36.1797769229025;
+        Sun, 20 Dec 2026 04:20:29 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35924796csm1044460241.7.2026.12.20.04.20.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 15:09:11 -0800 (PST)
-From: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
-To: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>
-Cc: linux-ide@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
+        Sun, 20 Dec 2026 04:20:28 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: ketan.mukadam@broadcom.com,
+	James.Bottomley@hansenpartnership.com,
+	mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	John Garry <john.garry@linux.dev>,
-	Jason Yan <yanaijie@huawei.com>,
-	Mikael Pettersson <mikpelinux@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
-	Frank Vladmir MacBride III <frankvmacbride@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ata: libata: move ATA_FLAG_SAS_HOST out of driver-reserved bits
-Date: Sat, 19 Dec 2026 18:08:45 -0500
-Message-ID: <20261219230845.568664-1-frankvmacbride@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v2] scsi: be2iscsi: fix NULL dereference and DMA leak in beiscsi_alloc_mem()
+Date: Sun, 20 Dec 2026 12:20:14 +0000
+Message-ID: <20261220122014.3971-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -104,74 +99,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Bits 24 to 31 of ap->flags are reserved for flags that are private to
-the low-level drivers, but ATA_FLAG_SAS_HOST, which marks the ports
-that libsas creates, is defined as bit 24. Three drivers use that bit
-for a flag of their own:
+In beiscsi_alloc_mem(), if dma_alloc_coherent() fails after at least one
+chunk has been allocated (j >= 1) or if kmalloc_objs() for
+mem_descr->mem_array fails, execution jumps to free_mem while
+mem_descr->mem_array is still NULL (the newly allocated chunks are only
+recorded in mem_arr_orig). The error handler then dereferences
+mem_descr->mem_array[j - 1], causing a NULL pointer dereference.
 
-  sata_sil24    SIL24_FLAG_PCIX_IRQ_WOC  SiI3124 in PCI-X mode
-  sata_promise  PDC_FLAG_GEN_II          second generation controllers
-  sata_svw      K2_FLAG_SATA_8_PORTS     8-port controllers
+In addition, the unwind loop 'while ((i) || (j))' exits once i is
+decremented from 1 to 0 with j == 0, leaking the DMA buffers and
+mem_array of phba->init_mem[0].
 
-libata therefore treats the ports of these controllers as SAS ports
-instead of regular ATA ports.
+Fix the error path by first freeing any chunks recorded in mem_arr_orig
+for the current entry, and then walking backwards through phba->init_mem
+from i - 1 down to 0 to free all previously allocated DMA buffers and
+mem_array allocations (skipping entries whose mem_array is NULL). Also
+cast the stored bus address to dma_addr_t rather than unsigned long.
 
-Move ATA_FLAG_SAS_HOST to bit 3, which has been unused since commit
-3696df309971 ("libata: remove ATA_FLAG_MMIO"), and leave the driver
-flags where they are. libsas sets the flag and libata tests it by name
-only, so nothing changes for SAS ports.
-
-The collision was found with an LLM-based coding assistant (Claude
-Code).
-
-Fixes: 5067c0469c64 ("ata: Add a new flag to destinguish sas controller")
-Fixes: 4f1a22ee7b57 ("libata: Improve ATA queued command allocation")
-Cc: stable@vger.kernel.org
-Reviewed-by: John Garry <john.garry@linux.dev>
-Signed-off-by: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
+Fixes: 6733b39a1301 ("[SCSI] be2iscsi: add 10Gbps iSCSI - BladeEngine 2 driver")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
+Changes in v2:
+- Add Fixes tag (suggested by Sashiko AI review).
 
-Notes:
-    Changes in v2:
-    - Shortened the commit message as Damien asked. No change to the code.
-    - Added John's Reviewed-by.
-    
-    Thank you both for the quick review.
-    
-    Understood. I erred on the side of detail because it is a one-line
-    change to a shared header; the full description stays in v1 for anyone
-    who wants it.
-    
-    v1, which has the description of the failure (NCQ tag collisions and no
-    hotplug on sata_sil24 with SiI3726 port multipliers), the test results
-    and how the coding assistant was used:
-    https://lore.kernel.org/linux-ide/20261219034111.2047470-1-frankvmacbride@gmail.com/
+Found by static analysis; compile-tested only.
 
- include/linux/libata.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/scsi/be2iscsi/be_main.c | 32 ++++++++++++++++++--------------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-diff --git a/include/linux/libata.h b/include/linux/libata.h
-index f2fd0899c195..14ded0369f12 100644
---- a/include/linux/libata.h
-+++ b/include/linux/libata.h
-@@ -229,6 +229,7 @@ enum {
- 					    /* (doesn't imply presence) */
- 	ATA_FLAG_SATA		= (1 << 1),
- 	ATA_FLAG_NO_LPM		= (1 << 2), /* host not happy with LPM */
-+	ATA_FLAG_SAS_HOST	= (1 << 3), /* SAS host */
- 	ATA_FLAG_NO_LOG_PAGE	= (1 << 5), /* do not issue log page read */
- 	ATA_FLAG_NO_ATAPI	= (1 << 6), /* No ATAPI support */
- 	ATA_FLAG_PIO_DMA	= (1 << 7), /* PIO cmds via DMA */
-@@ -251,7 +252,6 @@ enum {
- 	ATA_FLAG_SW_ACTIVITY	= (1 << 22), /* driver supports sw activity
- 					      * led */
- 	ATA_FLAG_NO_DIPM	= (1 << 23), /* host not happy with DIPM */
--	ATA_FLAG_SAS_HOST	= (1 << 24), /* SAS host */
- 
- 	/* bits 24:31 of ap->flags are reserved for LLD specific flags */
- 
-
-base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
+diff --git a/drivers/scsi/be2iscsi/be_main.c b/drivers/scsi/be2iscsi/be_main.c
+--- a/drivers/scsi/be2iscsi/be_main.c
++++ b/drivers/scsi/be2iscsi/be_main.c
+@@ -2555,22 +2555,26 @@
+ 	kfree(mem_arr_orig);
+ 	return 0;
+ free_mem:
+-	mem_descr->num_elements = j;
+-	while ((i) || (j)) {
++	while (j > 0) {
++		j--;
++		dma_free_coherent(&phba->pcidev->dev,
++				 mem_arr_orig[j].size,
++				 mem_arr_orig[j].virtual_address,
++				 (dma_addr_t)mem_arr_orig[j].bus_address.u.a64.address);
++	}
++	while (i > 0) {
++		i--;
++		mem_descr = &phba->init_mem[i];
++		mem_arr = mem_descr->mem_array;
++		if (!mem_arr)
++			continue;
+ 		for (j = mem_descr->num_elements; j > 0; j--) {
+ 			dma_free_coherent(&phba->pcidev->dev,
+-					 mem_descr->mem_array[j - 1].size,
+-					 mem_descr->mem_array[j - 1].
+-					 virtual_address,
+-					 (unsigned long)mem_descr->
+-					 mem_array[j - 1].
+-					 bus_address.u.a64.address);
+-		}
+-		if (i) {
+-			i--;
+-			kfree(mem_descr->mem_array);
+-			mem_descr--;
+-		}
++					 mem_arr[j - 1].size,
++					 mem_arr[j - 1].virtual_address,
++					 (dma_addr_t)mem_arr[j - 1].bus_address.u.a64.address);
++		}
++		kfree(mem_descr->mem_array);
+ 	}
+ 	kfree(mem_arr_orig);
+ 	kfree(phba->init_mem);
 -- 
-2.53.0
-
+2.43.0
