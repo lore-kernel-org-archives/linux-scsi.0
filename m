@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881875;
-	b=XOqLzNNmU4bVOBNlzCu4VvQfBJloMQDXHlj5p7a2jlX4xvPB99RuFm59YTZjz6+b2VMT
-	 it/RGCLAF4YK5VRBX4o3Cj4qZIp05y7z3oOgKCU4HughzFOtffvRw+hYrjFtz0xYUkYBN
-	 QI6t8hpxAGlea3ADLPFuq5zO++JJdyjB2eHsPMatCqgfUoAg4Epa835AS1jkp5hz2JHUv
-	 9vAREVAdA6uxjdz4iE5/28b1PU1+QVPvjV7gynjmB6ugeNgCMtA3VT0TygCIZ5Qxj3jHQ
-	 4DoN9/Jw9x8Gn1gX+mJ3rmpKKlEtKlwtXrcK/85gKrwm+md6cN4roQ/wpBhc18OsWfw==
+	t=1797882472;
+	b=ug273NvQmYPbVZNdmvTC1Tk+jApKyfiDR13iA7+NrGCMykFGTQFteOM2t3UxLC+kZ7JU
+	 vjOtS7L4brusKZ/9HSFOrQohdYwPUffsXopDvThUc9Krb9eSY/B6b4w/aNU+82CXFMD6s
+	 aL6nqyfe0l/YS3fdfER94/IM83saX7BiPyg7/rRtoe2wXA/F8Il/2vAgOpYjU6v8byFkY
+	 QUHZn3Bcmk/iEvEs+qj1Bf40qLBCvYV7lB1KvAt/ehb7VkkPrTQoasCodAuIdLTcTzYJu
+	 SxsFMmZCW2/GJ1hMWXe0aKqE64iPizpWh66NOCsmL7+7scRtzsPK/lXTGuRyhqrldTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882472;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yrOT2o9V16nw7MLpVLkoM3RbgP/y9dG0qpHv0hCuVfc=;
-	b=S5sQMzF0cZxp1JeqR1vfTECgYACMnEAkYj4RL04tQ/0OJNjSdm0PNP8XGdegKkDPzICn
-	 juatrBKeieX9EqQZhovmyRmbNKRPQQu71ynoTb4i3+TXab28G4yHNNR+qWkY3S2f89Mnz
-	 /unvbHshZuCkxrb/+SOH8PQzKwbsKu3CNEvl67WXh42X8NdqONKbe/OvRQ01m5sYxOlqA
-	 r0OFCcUjJgmMcoOpQA/OUNvQy7G37PVjvORselvkK2/36KSW181A6pSPxI3liPVcc/7rp
-	 Dy0iGJr3SFyD4syPy6wObqQSCKQ6ZuoWRZhcc4I7JDEMIx2RKK3yzKkj9FI3vEo8kgg==
+	bh=gwLWPR0eAjm9P8L8o+ZbSX72BtMgbgVk3ds+0XA/v7s=;
+	b=W3we8dltQdmfdER34m6AA6KAHSjvzgn0PDek32ZC9nkJwDfIE5tJri6PemEc3hKxLcx5
+	 6kp2kB3mE4YuNtaU9Tz/+P3XRGklzv2/b07531GjaLEyhhRUtcTl7vbPwfYW1geyfeREp
+	 i3LJ58eVMTpHa9/uAt9t/QaStS4O72vpH6/hzh/iScJyRsdo5pAs8D+I7dgSfu/Jhtjb8
+	 x30hf24qoCI/UqjJwDKoWsBRfGGOmTaFIfihp0VN5GY7DTrm9UbV9y+wI53nwhyZCLeqk
+	 Ej1N+qO3Jz3zKxN/jNXIF1Y0NyR5l9LJfM4ZI5Jtn9gBEOfbCqAsGO6IjZwTKA1UnFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0TzhUUG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAlmWg5j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC46606A31A
-	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 19:37:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E56A606A330
+	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 19:47:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0TzhUUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1281F000D9;
-	Mon, 21 Dec 2026 19:37:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAlmWg5j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 847FC1F000D9;
+	Mon, 21 Dec 2026 19:47:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797881875;
-	bh=yrOT2o9V16nw7MLpVLkoM3RbgP/y9dG0qpHv0hCuVfc=;
+	s=k20260515; t=1797882471;
+	bh=gwLWPR0eAjm9P8L8o+ZbSX72BtMgbgVk3ds+0XA/v7s=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=I0TzhUUGqjHNxgdQCMc55ltumq4KHl0fPPesx68GEiHjzgIDW6cV3wULhhhBRwPwn
-	 NJH4CqAh6vBiHtDCCKt8cFspeiRMzG7ARfgPqIYukModRSsmEgf+XBlV0sOea7LJ3a
-	 FJ6buDNetbMyWBKVpMDZ6jrk8OJnKViaGq3Anv5tUxIiliOicBaEs+xjlRDEr+bJCz
-	 /We+nj563bSE8oHZYBPNgvMMGvqPL2yRxfkmGTQuazmeh/SkwTq0U0Ipr9kqEx8G1H
-	 BJiDfqjbYje1Dij6r9KLJ6Zoguj4Pg43lz5nSSM7HpLKE0u4bnevHGLNM39HPVIc4k
-	 wc+q2l1DUsitA==
-Message-ID: <sashiko-outbox-282946@kernel.org>
+	b=FAlmWg5j8sxYQjmo1hOCC1z4gW8KW0ApzSOw3wHmyiORxAISW8wzyMPjXEuzRJJF0
+	 U000O6Tb7JXA+dc/y04Bd4lLjE7TVxJt0XbcCw7orMsGdxIn3TOjMezoemzqfpYVIG
+	 GICZhGzDCexTGbiOWl8gh2nCcYXQ56/5BwHi/pK6a9vvuNkqlCVHCgQAeYNxFxhK6x
+	 c8bKrhhmV4HfUQom+NLNIFX5v9+e5CXfCFTvUt3P72yO1L8BVhAmY+JDaRbXo4pdxC
+	 Qif/nkinpa4GS/zph/EWbJybxKVdUgzY7DO70YjUQ9kRNscHpVyuIBKGTYurX5McZE
+	 azHfVffeOUSkw==
+Message-ID: <sashiko-outbox-283016@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/12] scsi: megaraid_sas: avoid can_queue underflow
- when firmware reports zero commands
+Subject: Re: [PATCH 10/12] scsi: megaraid_sas: fix DMA/memory resource leak
+ on probe failure path
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sweeti Vandure" <sweeti.vandure@broadcom.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261222013500.1464892-10-sweeti.vandure@broadcom.com>
+In-Reply-To: <20261222013500.1464892-11-sweeti.vandure@broadcom.com>
 References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
- <20261222013500.1464892-10-sweeti.vandure@broadcom.com>
+ <20261222013500.1464892-11-sweeti.vandure@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,73 +60,67 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 19:37:55 +0000
+Date: Mon, 21 Dec 2026 19:47:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] scsi: megaraid_sas: zero fallback breaks OCR queue depth and
-  probe init
+- [High] scsi: megaraid_sas: DMA UAF freeing buffers on
+  megasas_probe_one() failure
 --
 
-commit 2b445b9e85325146767d89b6941d2074b2383fa9
+commit 9153ddfdc3848f063f008ee105b215a47c8ecac5
 Author: Sweeti Vandure <sweeti.vandure@broadcom.com>
 
-scsi: megaraid_sas: avoid can_queue underflow when firmware reports zero co=
-mmands
+scsi: megaraid_sas: fix DMA/memory resource leak on probe failure path
 
-This commit falls back to MEGASAS_KDUMP_QUEUE_DEPTH in
-megasas_fusion_update_can_queue() when firmware reports zero commands,
-preventing cur_max_fw_cmds from underflowing when decremented.
+This commit moves the adapter DMA and driver memory cleanup from
+megasas_detach_one() into a shared megasas_free_adapter_dma_resources()
+helper, calls it on the megasas_probe_one() failure path, and clears PCI
+driver data on probe failure.
 
-> diff --git a/drivers/scsi/megaraid/megaraid_sas_fusion.c b/drivers/scsi/m=
-egaraid/megaraid_sas_fusion.c
-> index 056cbe50e19ed..d22ee2efb2931 100644
-> --- a/drivers/scsi/megaraid/megaraid_sas_fusion.c
-> +++ b/drivers/scsi/megaraid/megaraid_sas_fusion.c
-> @@ -356,6 +356,22 @@ megasas_fusion_update_can_queue(struct megasas_insta=
-nce *instance, int fw_boot_c
->  		ldio_threshold =3D
->  			(instance->instancet->read_fw_status_reg(instance) & 0x00FFFF) - MEGA=
-SAS_FUSION_IOCTL_CMDS;
+> diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/meg=
+araid/megaraid_sas_base.c
+> index f604a1cface7b..86402296ec400 100644
+> --- a/drivers/scsi/megaraid/megaraid_sas_base.c
+> +++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+
+[ ... ]
+
+> @@ -7665,7 +7744,11 @@ static int megasas_probe_one(struct pci_dev *pdev,
 > =20
-> +	/*
-> +	 * cur_max_fw_cmds is derived from firmware-writable MMIO registers
-> +	 * (outbound_scratch_pad_2 / the FW status register). If firmware
-> +	 * reports 0 in both, the unguarded "cur_max_fw_cmds - 1" below
-> +	 * underflows this u16 to 0xFFFF, which then sizes cmd_list and
-> +	 * host->can_queue. Fall back to the same conservative depth already
-> +	 * used for kdump kernels rather than propagating an underflowed
-> +	 * value.
-> +	 */
-> +	if (!cur_max_fw_cmds) {
-> +		dev_err(&instance->pdev->dev,
-> +			"Firmware reports zero max commands; falling back to %u\n",
-> +			MEGASAS_KDUMP_QUEUE_DEPTH);
-> +		cur_max_fw_cmds =3D MEGASAS_KDUMP_QUEUE_DEPTH;
-> +	}
+>  	if (instance->adapter_type !=3D MFI_SERIES)
+>  		megasas_fusion_stop_watchdog(instance);
+> +
+> +	megasas_free_adapter_dma_resources(instance, pdev, false);
+> +
+>  fail_init_mfi:
+> +	pci_set_drvdata(pdev, NULL);
+>  	scsi_host_put(host);
+>  fail_alloc_instance:
+>  	pci_disable_device(pdev);
 
-[Severity: Medium]
-Can substituting MEGASAS_KDUMP_QUEUE_DEPTH permanently clamp
-instance->host->can_queue and zero instance->ldio_threshold during OCR?
+[Severity: High]
+Can this cause a DMA use-after-free on the coherent buffers handed to
+firmware during megasas_init_fw()?
 
-In the OCR_CONTEXT branch, cur_max_fw_cmds becomes 99, which is less than
-instance->max_fw_cmds on normal controllers and overwrites cur_can_queue
-and host->can_queue to 88 and ldio_threshold to 0.  Previously, a zero
-read wrapped to 0xFFFF and left those fields untouched.
+If megasas_io_attach() or megasas_start_aen() fails, firmware still
+holds active DMA addresses for pended DCMDs and shared buffers such as
+fusion->ld_map[], fusion->pd_seq_sync[], and instance->hb_host_mem.
 
-Because megasas_reset_fusion() calls megasas_fusion_update_can_queue()
-inside its retry loop before megasas_ioc_init_fusion(), a transient zero
-read on a failed attempt leaves the controller throttled to 88 commands
-on later retries, driving SCSI_MLQUEUE_HOST_BUSY requeues.
+Unlike megasas_detach_one(), this error path never calls
+megasas_shutdown_controller() to abort pended commands and quiesce the
+firmware, and pci_disable_device() does not clear bus mastering until
+after scsi_host_put().
 
-In PROBE_CONTEXT, substituting 100 also fabricates a queue depth and
-programs ReplyDescriptorPostQueueDepth in megasas_ioc_init_fusion()
-instead of failing probe when firmware reports zero commands.
+Disabling host interrupts does not stop firmware DMA writes, so freeing
+these buffers here risks IOMMU faults or silent corruption of pages
+returned to the allocator.
 
-Would returning an error from megasas_fusion_update_can_queue() on a zero
-count be safer so probe fails cleanly and OCR retries without mutating
-queue depth?
+Aligning the megasas_probe_one() unwind with megasas_detach_one()
+(stopping the watchdog, shutting down the controller, freeing IRQs, and
+then releasing BAR/command and DMA resources) would close this window
+and remove the need for the release_bar_cmds parameter.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222013500.1464=
-892-1-sweeti.vandure@broadcom.com?part=3D9
+892-1-sweeti.vandure@broadcom.com?part=3D10
