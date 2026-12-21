@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879147;
-	b=KduIwHp8xBBpY7/oSCutmdoDZa9bp5NI3ujAyMIGAIQGDYB0vRlWPFDQyz2XR4adJUqk
-	 qKtOr+1ZJNpwIJO0L4Z6AF9uxA0J2pcnPCPvRL+g2djCCwXod16zLmyQIf8Ql7EoGUgil
-	 57bnMTQmH98+01Rbpzqppky5nFb/RHdoGDjNXVqRc1ClyFvRFm8/7Oh9BfGygKW+9b5K3
-	 cillREEL97hFNd64C8tBzxJ5vkYLyAQt032X6xIkpMM9iSPo4kqaQva6N8vwRaiWBsfW6
-	 88aoMMG6Bj9pMEU1RUxNyCmD0CJlhH9Bf9e8SA90qkwuqAXri4XA3Oz2utszsErzMCQ==
+	t=1797879490;
+	b=m0bjqwiMA8i91DsG5KTHPRf5BlotnRW1fXXudyOYD2wlhsKMji0jD2bFa7wpXqzpsmyA
+	 05GqYaqyllmHvOVuFqPWsKJigL+f1sfZZSDC0i2kXWWt8NRPscVJXbrWcqxL0e3ZF1ZrJ
+	 curX9e0WpJ8CL9/OsPxF8lP2l3D454+lrusgmSQkKEU0TbXcDerO+wWPbx2XSsol3dfh4
+	 ubrWZJ7F3JCWaBmXzP9eIcLIafFLmGkzyvLs6GUgmzeKXsmC6LeNrAvOY41c8KFFetaau
+	 lsBIH64yFiEa43kVLyG5YD9Bxtkw4Pcd5GTfAJ97wprtdGdkSKMD7L3KX1bXFMTeT3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879147;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879490;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CLmEOkeQIPL67ySyIH7KI+2yNldl9cPKAYhobmPjZWw=;
-	b=x93HhPtV2LLSkcsBTY1toYEq12zlarSnJfhqsa+5gxxoJjK86AqfyYF50tVoNuRyD3TG
-	 2WXc95jwAhparxCExvl6zkRuEPkAGVAcBbscS0nWetFVzuNvyfgiXJcX4A6FIZyw2Pm9U
-	 fL5+claNTS4DWPpH4V+CBJugFNo+kQ0AYKxVyBLRvONIf4btdTDPn/V6oShXWN+GbHS6N
-	 tJVh7nGIhcAD0BF0qAkETjobRRYOcZGDWCvhv1YVLKipRGqDkp4B5A156ejPNa29ryRcq
-	 EGBnLeKNgKQUkPc+sQQvj1mgZqf2A5+JfbI9ef0FC3nb4xILjPWYc4ERA/ZgYj32vZA==
+	bh=N/JeSiyAbv2D80uSJ4/xi9LsVXbR4+Sm48FbTfFRCwg=;
+	b=kyDbuZK7HypoaDRuf1vKM0sTxOt++kJz93s111FX+yBPxkentlsjl+bOYDRSosQl/XmU
+	 DCOvVzdRPkHTCHlV8ZbY211wVWS+iN8VPoWxnhIh81el/q3tpQxNgsZxgLcjoBhAVApUD
+	 /Lv4NWkp+41MrobBTNg1DRZnFR02iAnnQTBXFOtqfWsa6BAtFH//SabwTpjhpt6z0S40g
+	 6OwmaWBGUoZaZsJRlc9UnyX+S655Z9/EkZWOd6dvwyXx6d3pPEBQAeVpBbgdFIiOcAqrq
+	 3PLEEa5D2T3leiWmiI6dFEiduQAeEbrfWm1+NcALZLM9JkC5HniyGaiLaPOPwDYv81Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eanBeUm2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R9enOAM/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45258606A690
-	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 18:52:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC23606AF0B
+	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 18:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eanBeUm2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10DD11F000DC;
-	Mon, 21 Dec 2026 18:52:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9enOAM/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78E511F000D9;
+	Mon, 21 Dec 2026 18:58:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879147;
-	bh=CLmEOkeQIPL67ySyIH7KI+2yNldl9cPKAYhobmPjZWw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eanBeUm2+ess/8j+s8cNfwQtZeQjVgD6tmFRFhmA+JC5C/ql6fhUjGh1kxHTs1gmO
-	 LV3F0b8AMpdzq3YBCx3JP5nxzQ9+08grxnc1K70/yhcmoRyFZYwTlyGpknRvhlxtmr
-	 SvuK1SvVbOgEuuWNRla2jXkoPpZYijNdVVgrg/0zj8tWLhKOqEwYqzZ3qDbUCzwIkA
-	 ZpkJ/34duP18CJwXWMnz39R+dsl1xD6O3OR/N9ZQ5unHh3NPNr0yGUOShmffddZyPS
-	 8w9cc2wnk/eJ+LNyMd8OpB1pv061rVWsvSNRayAxNdYnIKjzzYerAAQGOUajcvirwK
-	 Sw8R4j4zyOTqw==
-Message-ID: <sashiko-outbox-282595@kernel.org>
+	s=k20260515; t=1797879489;
+	bh=N/JeSiyAbv2D80uSJ4/xi9LsVXbR4+Sm48FbTfFRCwg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=R9enOAM/EGzLK/qKevyKXhoPHkdwlOfQSZt3llCZu1saRD60bLDv1HvxPFsdsq5j8
+	 0L6cBiXI7tH01jC6eQkgjdL4xoB0P9eTZLxzaUPRb+aHPKO/3tS0duTVDpAlIjiPdJ
+	 XtwgioYremLN4uL2RLr1z0qM7l456kI5E6d1ncROSM9Rm48u/6QHGDPWXxWcVoGh5g
+	 /JxHTqsT3JRXBJYwkqBaOOG1mYufB6mLs+uTWN+qfVe6vQFFiWToCDDHOWnDpReIY7
+	 D4SsQORVaDWkhu1l5HlQEdFrW0k7EIq5exlNSawTJRwJp0TYiifti0AX7pGqvZo4y3
+	 M6cdIup7kEMaw==
+Message-ID: <sashiko-outbox-282633@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.12] scsi: lpfc: Rework I/O flush ordering
- when unloading driver
+Subject: Re: [PATCH 04/12] scsi: megaraid_sas: clamp SR-IOV VF affiliation
+ memcpy to buffer size
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-546-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-546-sashal@kernel.org>
+To: "Sweeti Vandure" <sweeti.vandure@broadcom.com>, linux-scsi@vger.kernel.org
+In-Reply-To: <20261222013500.1464892-5-sweeti.vandure@broadcom.com>
+References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
+ <20261222013500.1464892-5-sweeti.vandure@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -61,93 +60,58 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:52:26 +0000
+Date: Mon, 21 Dec 2026 18:58:09 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] scsi: lpfc: ring_lock self-deadlock and missing hbalock on SLI4
-  unload abort
+- [Medium] scsi: megaraid_sas: clamped memcpy persists truncated VF
+  affiliation
 --
 
-commit 46a4b6e6f7aed1fded3e0ab565a76327df2df533
-Author: Nigel Kirkland <nkirkland2304@gmail.com>
+commit a77b38adb68a8efca77fb6a3f5fd79f488252b5d
+Author: Sweeti Vandure <sweeti.vandure@broadcom.com>
 
-scsi: lpfc: Rework I/O flush ordering when unloading driver
+scsi: megaraid_sas: clamp SR-IOV VF affiliation memcpy to buffer size
 
-This commit avoids cancelling ELS IOCBs that return IOCB_ABORTING during
-unload, flushes phba->wq in lpfc_pci_remove_one_s4(), and moves
-lpfc_free_iocb_list() to the end of lpfc_sli4_hba_unset().
+This commit clamps the memcpy() length in megasas_get_ld_vf_affiliation_12()
+to the allocated size of instance->vf_affiliation.
 
-Link: https://patch.msgid.link/20261013001648.62289-6-nkirkland2304@gmail.c=
-om
-
-> diff --git a/drivers/scsi/lpfc/lpfc_init.c b/drivers/scsi/lpfc/lpfc_init.c
-> index 23355f12fbffa..8682f5a445d29 100644
-> --- a/drivers/scsi/lpfc/lpfc_init.c
-> +++ b/drivers/scsi/lpfc/lpfc_init.c
-> @@ -13514,6 +13514,9 @@ lpfc_sli4_hba_unset(struct lpfc_hba *phba)
->  	/* Stop the SLI4 device port */
->  	if (phba->pport)
->  		phba->pport->work_port_events =3D 0;
+> diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/meg=
+araid/megaraid_sas_base.c
+> index 9f5ec9bf08a2a..f69cd3da84382 100644
+> --- a/drivers/scsi/megaraid/megaraid_sas_base.c
+> +++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+> @@ -2627,10 +2627,13 @@ static int megasas_get_ld_vf_affiliation_12(struc=
+t megasas_instance *instance,
+>  	}
+>  out:
+>  	if (doscan) {
+> +		u32 copy_sz =3D min_t(u32, new_affiliation->size,
+> +				(MAX_LOGICAL_DRIVES + 1) *
+> +				sizeof(struct MR_LD_VF_AFFILIATION));
 > +
-> +	/* All IO completed and queues released. Free the IOCBs. */
-> +	lpfc_free_iocb_list(phba);
->  }
-> =20
->  /*
-> @@ -14948,11 +14951,20 @@ lpfc_pci_remove_one_s4(struct pci_dev *pdev)
-> =20
->  	/* Perform scsi free before driver resource_unset since scsi
->  	 * buffers are released to their corresponding pools here.
-> +	 * lpfc_sli4_hba_unset() issues aborts via lpfc_sli_hba_iocb_abort(),
-> +	 * which allocates abort IOCBs from phba->lpfc_iocb_list; the pool
-> +	 * must still exist, so lpfc_free_iocb_list() runs only after unset.
->  	 */
->  	lpfc_io_free(phba);
-> -	lpfc_free_iocb_list(phba);
-> -	lpfc_sli4_hba_unset(phba);
-> =20
-> +	/* Flush the PHBA WQ - there could be a race with ELS IOs while lpfc
-> +	 * is unloading.  This stops a race between completions, aborts and
-> +	 * resource recovery.
-> +	 */
-> +	if (phba->wq)
-> +		flush_workqueue(phba->wq);
-> +
-> +	lpfc_sli4_hba_unset(phba);
+>  		dev_warn(&instance->pdev->dev, "SR-IOV: Got new LD/VF "
+>  		       "affiliation for scsi%d\n", instance->host->host_no);
+> -		memcpy(instance->vf_affiliation, new_affiliation,
+> -		       new_affiliation->size);
+> +		memcpy(instance->vf_affiliation, new_affiliation, copy_sz);
+>  		retval =3D 1;
+>  	}
 
-[Severity: High]
-Can deferring lpfc_free_iocb_list() until after lpfc_sli_hba_iocb_abort()
-trigger a self-deadlock on pring->ring_lock during SLI4 unload?
+[Severity: Medium]
+Can clamping copy_sz persist a truncated MR_LD_VF_AFFILIATION in
+instance->vf_affiliation?
 
-Previously, lpfc_free_iocb_list() emptied phba->lpfc_iocb_list before
-lpfc_sli4_hba_unset(), so __lpfc_sli_get_iocbq() returned NULL and
-lpfc_sli_issue_abort_iotag() exited early with IOCB_NORESOURCE.  With the
-pool still populated, any non-aborting IOCB left on pring->txcmplq while
-the PCI channel is online reaches the recursive lock:
+When new_affiliation->size exceeds the buffer, memcpy() preserves the
+unclamped size and ldCount fields while dropping trailing map entries.
+The next megasas_get_ld_vf_affiliation_12() call walks savedmap for
+ldCount entries without bounds checks, reading past the buffer.
 
-lpfc_sli4_hba_unset()
-  lpfc_sli_hba_iocb_abort()
-    lpfc_sli_abort_iocb_ring()
-      spin_lock_irq(&pring->ring_lock)
-      lpfc_sli_issue_abort_iotag()
-        __lpfc_sli_get_iocbq()             <-- hbalock not held
-        spin_lock_irqsave(&pring->ring_lock, ...)  <-- self-deadlock
-
-On SLI4, lpfc_sli_abort_iocb_ring() holds pring->ring_lock instead of
-phba->hbalock, and lpfc_sli_issue_abort_iotag() resolves the same ring via
-lpfc_sli4_calc_ring() and re-acquires pring->ring_lock, locking up the CPU
-with interrupts disabled.
-
-In addition, __lpfc_sli_get_iocbq() (and __lpfc_sli_release_iocbq() on
-error) hits lockdep_assert_held(&phba->hbalock) and mutates
-phba->lpfc_iocb_list without hbalock while interrupts and worker_thread
-are still active.
-
-On SLI4, lpfc_sli_abort_iocb_ring() needs to collect the IOCBs under
-pring->ring_lock, drop it, and hold phba->hbalock across
-lpfc_sli_issue_abort_iotag(), matching lpfc_els_abort().
+If new_affiliation->size is smaller than the prior affiliation, memcpy()
+also leaves stale trailing bytes behind.  Validating new_affiliation->size
+before parsing, rejecting oversized or malformed responses, and zeroing
+trailing bytes on update would avoid corrupting instance->vf_affiliation.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-546-sashal@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222013500.1464=
+892-1-sweeti.vandure@broadcom.com?part=3D4
