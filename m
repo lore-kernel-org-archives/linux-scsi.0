@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880966;
-	b=dqIjbHgHVuYh5GPJk/7296TwUsW6X5mhRm861keKJSUCfleJMJDCxldf3Phu2rXxYdUB
-	 lOMoelnrb/3NiguD9t9rjb4k+fSkb2l1owdbDd5EQYeWga9mz6rpoNB186VK0SPmBAnkT
-	 CQ2h6NniNqjG9utYAtjjzWWg7dHp1WY//jArnrMRw3W/ppKriQ7F7lJRERuuYXPhYV60t
-	 u27Wn8oJFcnsp7YuAELPJrk/7QYEWHjbi9Lo0ZqqBJjT9ulico/gOf//WqRghIKTCtD0M
-	 Hhox8u+Bpu0no7pc/NLhivRXXgGXIsswZDv/hnJkbmKbhDvD2adqFUwjqvhLGTrJFIw==
+	t=1797881875;
+	b=XOqLzNNmU4bVOBNlzCu4VvQfBJloMQDXHlj5p7a2jlX4xvPB99RuFm59YTZjz6+b2VMT
+	 it/RGCLAF4YK5VRBX4o3Cj4qZIp05y7z3oOgKCU4HughzFOtffvRw+hYrjFtz0xYUkYBN
+	 QI6t8hpxAGlea3ADLPFuq5zO++JJdyjB2eHsPMatCqgfUoAg4Epa835AS1jkp5hz2JHUv
+	 9vAREVAdA6uxjdz4iE5/28b1PU1+QVPvjV7gynjmB6ugeNgCMtA3VT0TygCIZ5Qxj3jHQ
+	 4DoN9/Jw9x8Gn1gX+mJ3rmpKKlEtKlwtXrcK/85gKrwm+md6cN4roQ/wpBhc18OsWfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881875;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pNdhgNW9yjkjf98vVNLDAVx7qw3H5Kf65L/y3t4QaMA=;
-	b=5ZspBnIisRyvjva9p19n4L9vyHb0eB8SFcSX4IX4YjD1/Yn7MRwdmWrRjQhJuCHmuiGv
-	 ZMedNsyZbwbIfUBzmgYdRnrPMMQxlQtum0UlvFsj4eruh3M5w53KXGejoIqwXNDvqo25v
-	 T4GLxfg1dEgOIy2sKSpsL19DOyJyyTNgT2RAIUjdAaSuD4VNTMgsCJPjE7otrGDhpBt68
-	 f+cic+il+WSRXYOSDuvqvF+HWXehtzLN/lUaOxJeNKbgh5n+EoGcwqsz49L7M33CYXeCT
-	 CvIy+bvtRBBe9nCPHKaqx42BO07yowY6ftPk7dbqwnaQz4bpec+LO5PAgR+KvXaw+aw==
+	bh=yrOT2o9V16nw7MLpVLkoM3RbgP/y9dG0qpHv0hCuVfc=;
+	b=S5sQMzF0cZxp1JeqR1vfTECgYACMnEAkYj4RL04tQ/0OJNjSdm0PNP8XGdegKkDPzICn
+	 juatrBKeieX9EqQZhovmyRmbNKRPQQu71ynoTb4i3+TXab28G4yHNNR+qWkY3S2f89Mnz
+	 /unvbHshZuCkxrb/+SOH8PQzKwbsKu3CNEvl67WXh42X8NdqONKbe/OvRQ01m5sYxOlqA
+	 r0OFCcUjJgmMcoOpQA/OUNvQy7G37PVjvORselvkK2/36KSW181A6pSPxI3liPVcc/7rp
+	 Dy0iGJr3SFyD4syPy6wObqQSCKQ6ZuoWRZhcc4I7JDEMIx2RKK3yzKkj9FI3vEo8kgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEO0ApsF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0TzhUUG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDE1606A31A
-	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 19:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC46606A31A
+	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 19:37:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEO0ApsF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7031F000D9;
-	Mon, 21 Dec 2026 19:22:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0TzhUUG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1281F000D9;
+	Mon, 21 Dec 2026 19:37:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880965;
-	bh=pNdhgNW9yjkjf98vVNLDAVx7qw3H5Kf65L/y3t4QaMA=;
+	s=k20260515; t=1797881875;
+	bh=yrOT2o9V16nw7MLpVLkoM3RbgP/y9dG0qpHv0hCuVfc=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=aEO0ApsF8BUII4fjwPc+rqkOB6BxbvW0eXngTuTdeNjQtQbqomW7PopJyyTjLpdvR
-	 ppnZtxKK7GKTJgaRbx3t6MH4tNckOjjKCn/GCgIadSKKEY4gEQ1tckqtw8Y9M8Cm4k
-	 hVe0dFvolZGr5kXOgfWDYG+eACj86jfGNZBESMI/mlfAEE41uGjTeLZ3cvbs4apiWX
-	 HdgXa4Mc+pBQrX1iSjNBz+lCVdMw/NuGk9iwQKYp6iifHACw6qyV6U0o6bbF3Njs2e
-	 H5otLHxGNex6YYCGRMkStINpaS5HA/k0hWKXjR2XzAhxYIywSEIz9ZssM2BIkYwdTJ
-	 7yua6/SjyqmMg==
-Message-ID: <sashiko-outbox-282828@kernel.org>
+	b=I0TzhUUGqjHNxgdQCMc55ltumq4KHl0fPPesx68GEiHjzgIDW6cV3wULhhhBRwPwn
+	 NJH4CqAh6vBiHtDCCKt8cFspeiRMzG7ARfgPqIYukModRSsmEgf+XBlV0sOea7LJ3a
+	 FJ6buDNetbMyWBKVpMDZ6jrk8OJnKViaGq3Anv5tUxIiliOicBaEs+xjlRDEr+bJCz
+	 /We+nj563bSE8oHZYBPNgvMMGvqPL2yRxfkmGTQuazmeh/SkwTq0U0Ipr9kqEx8G1H
+	 BJiDfqjbYje1Dij6r9KLJ6Zoguj4Pg43lz5nSSM7HpLKE0u4bnevHGLNM39HPVIc4k
+	 wc+q2l1DUsitA==
+Message-ID: <sashiko-outbox-282946@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/12] scsi: megaraid_sas: fix memory leak of aen_event
- on cancelled hotplug work
+Subject: Re: [PATCH 09/12] scsi: megaraid_sas: avoid can_queue underflow
+ when firmware reports zero commands
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sweeti Vandure" <sweeti.vandure@broadcom.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261222013500.1464892-8-sweeti.vandure@broadcom.com>
+In-Reply-To: <20261222013500.1464892-10-sweeti.vandure@broadcom.com>
 References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
- <20261222013500.1464892-8-sweeti.vandure@broadcom.com>
+ <20261222013500.1464892-10-sweeti.vandure@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,77 +60,73 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 19:22:45 +0000
+Date: Mon, 21 Dec 2026 19:37:55 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] scsi: megaraid_sas: UAF/double-free cancelling self-freeing
-  instance->ev
+- [Medium] scsi: megaraid_sas: zero fallback breaks OCR queue depth and
+  probe init
 --
 
-commit 7d7e72cd49aa3ebb0f529bee5c11db2fda2c47f7
+commit 2b445b9e85325146767d89b6941d2074b2383fa9
 Author: Sweeti Vandure <sweeti.vandure@broadcom.com>
 
-scsi: megaraid_sas: fix memory leak of aen_event on cancelled hotplug work
+scsi: megaraid_sas: avoid can_queue underflow when firmware reports zero co=
+mmands
 
-This commit clears instance->ev before calling cancel_delayed_work_sync()
-and frees ev when cancellation stops a pending hotplug_work in
-megasas_suspend() and megasas_detach_one().
+This commit falls back to MEGASAS_KDUMP_QUEUE_DEPTH in
+megasas_fusion_update_can_queue() when firmware reports zero commands,
+preventing cur_max_fw_cmds from underflowing when decremented.
 
-> diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/meg=
-araid/megaraid_sas_base.c
-> index 96b5329d55db2..f7e3ac69f9881 100644
-> --- a/drivers/scsi/megaraid/megaraid_sas_base.c
-> +++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-> @@ -7798,8 +7798,10 @@ megasas_suspend(struct device *dev)
->  	/* cancel the delayed work if this work still in queue */
->  	if (instance->ev !=3D NULL) {
->  		struct megasas_aen_event *ev =3D instance->ev;
-> -		cancel_delayed_work_sync(&ev->hotplug_work);
-> +
->  		instance->ev =3D NULL;
-> +		if (cancel_delayed_work_sync(&ev->hotplug_work))
-> +			kfree(ev);
->  	}
+> diff --git a/drivers/scsi/megaraid/megaraid_sas_fusion.c b/drivers/scsi/m=
+egaraid/megaraid_sas_fusion.c
+> index 056cbe50e19ed..d22ee2efb2931 100644
+> --- a/drivers/scsi/megaraid/megaraid_sas_fusion.c
+> +++ b/drivers/scsi/megaraid/megaraid_sas_fusion.c
+> @@ -356,6 +356,22 @@ megasas_fusion_update_can_queue(struct megasas_insta=
+nce *instance, int fw_boot_c
+>  		ldio_threshold =3D
+>  			(instance->instancet->read_fw_status_reg(instance) & 0x00FFFF) - MEGA=
+SAS_FUSION_IOCTL_CMDS;
 > =20
->  	tasklet_kill(&instance->isr_tasklet);
+> +	/*
+> +	 * cur_max_fw_cmds is derived from firmware-writable MMIO registers
+> +	 * (outbound_scratch_pad_2 / the FW status register). If firmware
+> +	 * reports 0 in both, the unguarded "cur_max_fw_cmds - 1" below
+> +	 * underflows this u16 to 0xFFFF, which then sizes cmd_list and
+> +	 * host->can_queue. Fall back to the same conservative depth already
+> +	 * used for kdump kernels rather than propagating an underflowed
+> +	 * value.
+> +	 */
+> +	if (!cur_max_fw_cmds) {
+> +		dev_err(&instance->pdev->dev,
+> +			"Firmware reports zero max commands; falling back to %u\n",
+> +			MEGASAS_KDUMP_QUEUE_DEPTH);
+> +		cur_max_fw_cmds =3D MEGASAS_KDUMP_QUEUE_DEPTH;
+> +	}
 
-[Severity: High]
-Can cancelling ev->hotplug_work here (and in megasas_detach_one()) still
-cause a use-after-free, double free, or leak of ev?
+[Severity: Medium]
+Can substituting MEGASAS_KDUMP_QUEUE_DEPTH permanently clamp
+instance->host->can_queue and zero instance->ldio_threshold during OCR?
 
-megasas_aen_polling() frees ev on every exit path and only clears
-instance->ev after acquiring instance->reset_mutex.  If suspend or detach
-cancels a running work item, __cancel_work_sync() runs enable_work() after
-__flush_work() returns, writing into freed slab memory:
+In the OCR_CONTEXT branch, cur_max_fw_cmds becomes 99, which is less than
+instance->max_fw_cmds on normal controllers and overwrites cur_can_queue
+and host->can_queue to 88 and ldio_threshold to 0.  Previously, a zero
+read wrapped to 0xFFFF and left those fields untouched.
 
-CPU0                                    kworker
-                                        megasas_aen_polling()
-                                          mutex_lock(&instance->reset_mutex)
-megasas_suspend()
-  ev =3D instance->ev
-  cancel_delayed_work_sync(&ev->...)
-    __cancel_work() -> false
-    __flush_work()
-                                          instance->ev =3D NULL
-                                          ...
-                                          kfree(ev)
-    enable_work()  <-- use-after-free
+Because megasas_reset_fusion() calls megasas_fusion_update_can_queue()
+inside its retry loop before megasas_ioc_init_fusion(), a transient zero
+read on a failed attempt leaves the controller throttled to 88 commands
+on later retries, driving SCSI_MLQUEUE_HOST_BUSY requeues.
 
-Because instance->ev is accessed without locking, the double read can also
-reload NULL, or pass a freed ev to cancel_delayed_work_sync() where the new
-kfree(ev) can double free it or free a reallocated slab object.
+In PROBE_CONTEXT, substituting 100 also fabricates a queue depth and
+programs ReplyDescriptorPostQueueDepth in megasas_ioc_init_fusion()
+instead of failing probe when firmware reports zero commands.
 
-megasas_service_aen() also publishes instance->ev before INIT_DELAYED_WORK()
-and schedule_delayed_work().  If cancellation runs in that window,
-__cancel_work() disables the work and returns false, so
-schedule_delayed_work() drops the enqueue and ev is still leaked.
-
-Since struct megasas_aen_event only holds hotplug_work and instance,
-embedding the delayed_work in struct megasas_instance and cancelling it
-after stopping interrupts and isr_tasklet would avoid the allocation, leak,
-and use-after-free races altogether.
+Would returning an error from megasas_fusion_update_can_queue() on a zero
+count be safer so probe fails cleanly and OCR retries without mutating
+queue depth?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222013500.1464=
-892-1-sweeti.vandure@broadcom.com?part=3D7
+892-1-sweeti.vandure@broadcom.com?part=3D9
