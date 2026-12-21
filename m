@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839712;
-	b=cYNy2ps/g/3j4Q6HRxwgPjtr6mop+2RCL9vJdq0PUyRsSpSw7d0PFwAKlYTFqFkGGd5j
-	 SVbHo8poOeE6fbUqZlhXgxPrqjhfSYlqqn0a5KdMuwCkMu3tHRly/jjXCs+Xih7OUjYJm
-	 VZP1wUpjV/RGPQEgX6bdZWnRqTyq/xWHqWbfvQ0U3MZKggzxocQ9LHdM2aFoealsfDtDA
-	 ioiwcxUXnNyl7qheUx5ajUfqPXfZzKGXWLDy7Mg4ed9H81Dq2kOO9knmTyAELIPFjw17s
-	 YWyc6773OWV00CrO1BprTFNTYkn/ArZPSjS5HoPf90IS2UMD89LRYWKOm3JierdS/kg==
+	t=1797857795;
+	b=pEPKnODcDA5ZqScIb4Eyg9R/CsEWZajwtcJ9vGCorKwxXIDZk1cFZ04VGUwrinzQMXP/
+	 e2iDvBhaTis1YZACrUuYByH1GvqNrlXHIm8Nz+ddaQRAEsrad1mOHytnpGozHV81ulQYh
+	 pYWpK75iOhKRBJlrAoLdsi+JwDa87hUAkqPYJupmCaZfFQon42GdYIf4FuJhBCWO0Jf0H
+	 LeP+5v+p5+qxWUZGM1X/NT+e9AWk1e06xkPaqLR8hw4AlaU3M23paPbEyT5JI8ajGhSwR
+	 kBMrla8dw0rIxbXsAiPPUnXivJUcShme/keastm4eHtNvGevN2thTxwTyE8Hq5ShyMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839712;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=U20tYvYCMYhbAwXa7z5z4rkh6m46XHhoY5fGkzXJPa8=;
-	b=rsomYPL1agWv1I2/A6jUQXVLFT/6fcF5nfR1jfvf5jKe+UFKf2inEt1bwz8FYzU6cxW5
-	 y0R3uuOArncTAaAqdSqA57flBASydr0djqkZdRUf6rJvqLPlGR4fQdGSOi6doVZbssiUw
-	 r9CkDZJ50X8YfqfmUrjJckHP5DQqIYHfJNmmuMsTZXrXyOd8zaWbNEMfi6Cn4OxBubRbq
-	 OE6cGpS3c8c7FhXW63QV0c8/MWsQ9E8wM3DAy533pyTnkezWhdJTFkSn9Koe0/NEcz7Mh
-	 IpzyvyGCi9RBMkcq8GNz6e8akxFCl1ierQeDG09Dk2606h2XDZO6xPFnmXfQYTpo+7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857795;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=UmmGkZUG++NBZivam+4F8cDyoR2WBnpSXmNAPnGuRzc=;
+	b=lqmTvTsIWcPGpSFywCaq5q3qjtQaw1nBiK0WFnM9caNX5FyXR8j4Hp/5cjiAdm+QNWHS
+	 VQtkt5aQ7heHLM20fYXbStZfkJM3sePqIy4IrSsm+RPd8/XqQ60uOt2EP41zsAcpGbULB
+	 0t3FOKNx72g3c9Loc1JWPE2/iRN/o0VvGwMg80nZ4eFfX8+C/mWqdxJAEImmGwA24GS6X
+	 xeHFOcbSdRZBeW/6Z0+8y1MXzsP4EwJuCzkvkAbj7peA73S5n5ZJUh1EWUdw6WvRp+ca0
+	 y+FzEYgfPFlTKRexrNeCBuH7wClPjTT95iIGsu1j492rSTdoPZnQOEO8TF72r5lOP5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOJ86zH9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FC2606EB15
-	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 07:55:11 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EuOuwXIe;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D08A1606A33E;
+	Mon, 21 Dec 2026 12:56:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08A1606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOJ86zH9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ECB41F000D9;
-	Mon, 21 Dec 2026 07:55:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839711;
-	bh=U20tYvYCMYhbAwXa7z5z4rkh6m46XHhoY5fGkzXJPa8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VOJ86zH9bhpUZyHDdpxKgMOYuABWLHs+GI5FdmFB13Hx5Z5+9vTZoapHFobRqPX+D
-	 cLaC3vtTZTCwzqbAJpjiImtJiuGJ8sIpPfuWKPSb2WlEMyqqU/KdgtlH0lKHLsXOf3
-	 u3tjnM61mviYJxaCSkUIFZPUCVqZ3vlUdmMHaQJyfrYS7jURRh+CHMmdZMX2I7UspD
-	 1GDoaU/BYjUvyNXzIrBWPW6+zeRdO5S7HkobcEp1iSNRSsxy+qeoa5kYSopc2yf2bM
-	 f4loObCWnzTxY4ttXOe17vd3/lCd0cpCtWfrj9XPkcrj4t45N4lCi78oRaz2VgTBrQ
-	 ++rjyiEAhM+0Q==
-Message-ID: <sashiko-outbox-281147@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: ufs: core: Stop reading
- dCurrentWriteBoosterBufferSize once it is unsupported
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Erik Peterson" <emcp@enser.io>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261221-b4-ufs-wb-v1-1-b1067b70486f@enser.io>
-References: <20261221-b4-ufs-wb-v1-1-b1067b70486f@enser.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EuOuwXIe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=UmmGkZUG++NBZivam+4F8
+	cDyoR2WBnpSXmNAPnGuRzc=; b=EuOuwXIe24tWbko4yWhHLKhlDYx3dECyG901i
+	dw/XHJrlcmHOGe4FHMhSOmRHC/pKeI2NtHi3Rj4tdkjEHM/EPQSq8xllii6DhIIV
+	2oMk97mTv4ScSG0ogToz5aTNySFU/YioLVJsQz2GP9Q/T+7KqsYysmKFUxaMSFq+
+	CZQsl8=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgCHfRj_ISlrSzyLAA--.36142S2;
+	Mon, 21 Dec 2026 20:56:31 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wAHtFnxISlrhXMxAQ--.46896S5;
+	Mon, 21 Dec 2026 20:56:30 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [BUG] scsi: target: PREEMPT AND ABORT sq->work/lun_reset_mutex
+ deadlock in target_scsi3_emulate_pr_out() (withdrawing v1 patch)
+Date: Mon, 21 Dec 2026 20:56:11 +0800
+Message-ID: <179785777146.243232.14622618372571116181@whu.edu.cn>
+In-Reply-To: <179782980660.186134.8180756421319047578@whu.edu.cn>
+References: <179782980660.186134.8180756421319047578@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,51 +66,131 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 07:55:11 +0000
+X-CM-TRANSID:Bw4BCgCHfRj_ISlrSzyLAA--.36142S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW3GF1xCw1xWF4rtw1UZr17GFg_yoW7KFyfp3
+	43GrnxJrWDJFWktwn7Jr47ZrW8Ww1UKFW7ZFyxJFZ7Aws0yFyUJr18tF4FvFWDJa95CrWj
+	9ayDAw4v9rWjvFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkFb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
+	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
+	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
+	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2
+	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGsn9OU24wAAsM
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] scsi: ufs: redundant avail WB buffer query when
-  wb_cur_buf_unsupported
---
+Hi,
 
-commit 127e312e7f68d27b79fd8b6614edaffa02e3429b
-Author: Erik Peterson <emcp@enser.io>
+I would like to withdraw my earlier patch:
+  [PATCH] scsi: target: defer PERSISTENT_RESERVE_OUT execution off submission workqueue
+  Message-ID: <179782980660.186134.8180756421319047578@whu.edu.cn>
 
-scsi: ufs: core: Stop reading dCurrentWriteBoosterBufferSize once it is uns=
-upported
+Review and further auditing against Linux v7.4-rc4 (7cd8495c0f16)
+identified four synchronization and lifecycle flaws in the v1 deferral
+approach (notably an AB-BA deadlock on dev->lun_reset_mutex via
+dev->queues[i].state_list, abort/stop/completion state races, unbalanced
+task-attribute accounting, and undrained system_percpu_wq work on
+rmmod target_core_mod). Because a sound fix requires coordinating
+target_core_pr, target_core_tmr, and target_core_transport workqueue and
+state_list draining, I am withdrawing the v1 patch and filing this report
+for maintainer guidance.
 
-This commit adds a wb_cur_buf_unsupported flag to struct ufs_dev_info so
-ufshcd_wb_curr_buff_threshold_check() logs once and returns false without
-re-querying dCurrentWriteBoosterBufferSize after receiving -EOPNOTSUPP.
+1. Confirmed deadlock in mainline v7.4-rc4
+------------------------------------------
+When a device uses TARGET_QUEUE_SUBMIT (for example tcm_loop with
+submit_type=2), target_submit() -> target_queue_submission()
+(drivers/target/target_core_transport.c:1960-1997) queues commands onto
+target_submission_wq via &se_dev->queues[cpu].sq.work.
 
-> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-> index ff3a2bc49d86b..07c200fa69fe3 100644
-> --- a/drivers/ufs/core/ufshcd.c
-> +++ b/drivers/ufs/core/ufshcd.c
-> @@ -6567,10 +6567,18 @@ static bool ufshcd_wb_curr_buff_threshold_check(s=
-truct ufs_hba *hba,
->  	int ret;
->  	u8 index;
-> =20
-> +	if (hba->dev_info.wb_cur_buf_unsupported)
-> +		return false;
+When target_queued_submit_work() (target_core_transport.c:1929-1954)
+executes a PERSISTENT RESERVE OUT command with service action
+PRO_PREEMPT_AND_ABORT:
 
-[Severity: Low]
-Does keeping the wb_cur_buf_unsupported check inside
-ufshcd_wb_curr_buff_threshold_check() leave a redundant
-QUERY_ATTR_IDN_AVAIL_WB_BUFF_SIZE query on every runtime suspend?
+  target_queued_submit_work()           [running &dev->queues[cpu].sq.work]
+  -> __target_submit()
+  -> transport_generic_new_cmd()        (target_core_transport.c:2903)
+  -> target_execute_cmd()               (target_core_transport.c:2349)
+  -> __target_execute_cmd()             (target_core_transport.c:2219)
+  -> target_scsi3_emulate_pr_out()      (drivers/target/target_core_pr.c:3590)
+    -> core_scsi3_emulate_pro_preempt() (target_core_pr.c:3136)
+      -> core_tmr_lun_reset(dev, NULL, &preempt_and_abort_list, cmd)
+                                        (drivers/target/target_core_tmr.c:354)
+        -> mutex_lock(&dev->lun_reset_mutex)      (target_core_tmr.c:399)
+        -> core_tmr_drain_state_list(...)         (target_core_tmr.c:405)
+          -> flush_work(&dev->queues[i].sq.work)  (target_core_tmr.c:301)
 
-ufshcd_wb_need_flush() is the sole caller and queries
-dAvailableWriteBoosterBufferSize before calling this helper.  When
-b_presrv_uspc_en and wb_cur_buf_unsupported are set, that synchronous UPIU
-query runs on every runtime suspend only for avail_buf to be discarded.
+Because core_tmr_drain_state_list() iterates over all queues
+0..dev->queue_cnt-1 and calls flush_work(&dev->queues[i].sq.work),
+this immediately self-deadlocks on the currently running sq->work.
+In addition, a concurrent TMR_LUN_RESET running from target_tmr_work()
+(target_core_transport.c:3649) acquires dev->lun_reset_mutex before
+calling flush_work(&dev->queues[i].sq.work), inverting
+dev->lun_reset_mutex -> sq->work against sq->work ->
+dev->lun_reset_mutex.
 
-Checking b_presrv_uspc_en && wb_cur_buf_unsupported in ufshcd_wb_need_flush=
-()
-right after ufshcd_is_wb_buf_lifetime_available() would avoid the dead query
-while still checking buffer lifetime.
+2. Why simply deferring target_scsi3_emulate_pr_out() in v1 is unsafe
+---------------------------------------------------------------------
+1) dev->lun_reset_mutex AB-BA via dev->queues[i].state_list:
+   transport_generic_new_cmd() adds cmd to dev->queues[cmd->cpuid].state_list
+   (target_core_transport.c:2901) before target_execute_cmd(). If
+   target_scsi3_emulate_pr_out() queues cmd->work and returns 0, cmd
+   remains on state_list with CMD_T_ACTIVE | CMD_T_SENT. A concurrent
+   TMR_LUN_RESET (target_tmr_work() -> core_tmr_lun_reset(dev, tmr, NULL,
+   NULL)) holds dev->lun_reset_mutex (target_core_tmr.c:399) and walks
+   state_list in core_tmr_drain_state_list(). Since prout_cmd is NULL
+   (or different from a second PREEMPT AND ABORT command),
+   core_tmr_drain_state_list() skips only prout_cmd == cmd
+   (target_core_tmr.c:317), sets CMD_T_ABORTED, and blocks in
+   target_put_cmd_and_wait(cmd) (target_core_tmr.c:350) while holding
+   dev->lun_reset_mutex. Meanwhile, the deferred PREEMPT AND ABORT worker
+   that has already passed any initial CMD_T_ABORTED check blocks on
+   mutex_lock(&dev->lun_reset_mutex) at target_core_tmr.c:399, creating
+   an AB-BA deadlock.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ufs-wb-=
-v1-1-b1067b70486f@enser.io?part=3D1
+2) Error-path completion race with CMD_T_ABORTED / CMD_T_STOP /
+   CMD_T_COMPLETE:
+   Calling transport_generic_request_failure() directly from an async
+   worker races with concurrent CMD_T_ABORTED or CMD_T_STOP transitions
+   and never sets CMD_T_COMPLETE under cmd->t_state_lock, whereas normal
+   async backend completion uses target_complete_cmd_with_sense()
+   (target_core_transport.c:953-983).
+
+3) Missing abort/stop guard and task-attribute reference balance:
+   An async PR-OUT worker must synchronize with CMD_T_ABORTED and
+   CMD_T_STOP before executing __target_scsi3_emulate_pr_out(), and an
+   aborted/stopped command exiting before completion must still release
+   the dev->non_ordered percpu_ref / ordered sync acquired in
+   target_handle_task_attr() via transport_complete_task_attr(cmd)
+   (target_core_transport.c:2416-2442).
+
+4) Undrained workqueue on module unload:
+   Using schedule_work(&cmd->work) puts work onto system_percpu_wq, which
+   is not drained on rmmod target_core_mod
+   (target_core_configfs.c:3872 -> release_se_kmem_caches() in
+   target_core_transport.c:162-174). Using a dedicated module workqueue
+   still hits issue (1) if flushed while holding dev->lun_reset_mutex.
+
+3. Possible fix directions
+--------------------------
+1) Avoid holding dev->lun_reset_mutex across flush_work(&sq->work) /
+   deferred PR work draining, or execute PREEMPT AND ABORT /
+   target_scsi3_emulate_pr_out() on a dedicated target_core_mod workqueue
+   whose lifetime and draining are coordinated with core_tmr_lun_reset()
+   and state_list handling without holding dev->lun_reset_mutex across
+   target_put_cmd_and_wait() or workqueue flushes.
+2) Route async PR-OUT failures through target_complete_cmd_with_sense()
+   (or handle CMD_T_ABORTED / CMD_T_STOP and transport_complete_task_attr()
+   uniformly with target_tmr_work() and target_complete_ok_work()).
+
+Any guidance from the target maintainers on the preferred locking and
+workqueue model would be greatly appreciated.
+
+Thanks.
+
