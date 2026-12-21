@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890292;
-	b=zQHgeKKlnK5dwtqOWGzKWRHjJKJPTxb3dFVTmlIqWxAj5XC9MLHhV7f77DTYktwzalfX
-	 qkCHfsI8jM+6gg+9WO1/Bti8AHyYqEf33N7vKRdLE4bGdFev6FwUPCTJulR0g9+KFlmPF
-	 xioB0LmzMqlpYOntJVX30R4cZp/rWsRDUJsRciXVaMzZvl1dNsNAmgnppAYsNrd6OIGbx
-	 +3xq1roAJXX9A2rsW4Vu2juX7h3kuzKDU/IJJVijZS0K+HcHt4K9TPVMbY3XtrB98nlSL
-	 Vb57Z1ey2bVTqIsUvZEXcNISOTP6G9e3p0MD8MHdsyHTK81jX+qcv6MQC0cJtRiDeaQ==
+	t=1797890621;
+	b=kB9kooHDs6eiB9zxmcFkgntOnHnTwu6eBqcSfYcOn2uwK4Rs+qfLImua6sh8g7z3Umje
+	 5MPigIEImsvawhJ73TwdS9h2d7UKzXEGUPgOe9IMXslnfaA8+S6x9HNngsdoLPMah5rLa
+	 LwBOcdVTBk8R5NWck3kbscn6rDBALoP9U3mk/+0DX8SsZkaqQpgSdkbhjcnDw69oXhNOd
+	 SPIvVSJkbVK3fBwO7Pw/3VGniZWhSrW97wf3ATLDyHWgfbtBmIneLXhtAsaqG+Q0OjSPU
+	 XK0VXipnuMbJGZVY25h+NX5YVzYDnbdIDEKboKxG73rKD0XP/Y5zmXFGQFrk2lQpGSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890621;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=qweSInLRL68TASi76PyFupmDzbyX5WAkr9O5Wm7IWxM=;
-	b=B/V31KZSb+FYXm5jcd+y3fckxMO15SKp14LM5Yu2aRfUCK9kAFciHxc0igu4I4gBZ3LW
-	 P6SUkoaa+4+p5/GO+iGsFeery/hY56XSpzksUnudwLQ2Vat3ph9sEE3L6CiykSGKh1rhY
-	 IAnpHL3sETgKqs9Dnn3Yh2uQZgnyRP0wYkuRWJzHcy1jAq7hZM0cUhL/p/02KzFfb7ozo
-	 cOX4VxnwIa53jtFFMtSoOK/147HbvURSgeaWw3GAiezJY8QxG36fSpnroT0UwJnAyOmIs
-	 krPMLgG3fJafewhquRyh38PuwH8ys6iprCw6gCzzRJksf/bZJO53TvfXupz68SjxBSA==
+	bh=a4iotBoPVozbS6ZZdU9xK0jME4E5+ypjZUBSlXc1Z+I=;
+	b=YOHlDQHSLQn/NZ55IraiTH7Xunq9JslGZmVEDljE3FNwW+q9vV6x3V2SsmBfTCChd7NQ
+	 RnSgCU3zm7/FrVlVj3tsv79TKy57SzLDui/fKKOx6jJI51THCq2wW3Cvu3La1rShC9hbQ
+	 uXI4ofvv4Dhbi9GdaRQHAH8X9N4M/zRyRFfkpcPWiLKczLGdi4XFW6njtE8jYf4Rz+Vdx
+	 WwwEmjM6PAOaInTXcNriFMy0aM1PIDgKK/0LPvFSBDxWKWeVR4YpIEkGGnDs4ScQjDErr
+	 /+819lZt17Rw7QHg0l8MyGJgp9RQp/iF3n+AhqHxPLftcHNt+XzC48MjmMq24MgwdUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7whEYJp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyAdO8Vb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B742E606A31A
-	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 21:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB19C606A31A;
+	Mon, 21 Dec 2026 22:03:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7whEYJp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F25481F000D9;
-	Mon, 21 Dec 2026 21:58:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyAdO8Vb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5EB1F000D9;
+	Mon, 21 Dec 2026 22:03:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797890292;
-	bh=qweSInLRL68TASi76PyFupmDzbyX5WAkr9O5Wm7IWxM=;
+	s=k20260515; t=1797890621;
+	bh=a4iotBoPVozbS6ZZdU9xK0jME4E5+ypjZUBSlXc1Z+I=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=R7whEYJpJbbbImNrs866WbE0dYF78njaqnollUX2p4Oe5PH6LIVH6yu2XJ9+4FCni
-	 LxEbyQPr/OrXbr41wgjGYO6IBZuYefbQA6mb19uTncuk+bDdPEMx9y5BCaZNvVdimq
-	 dSTt/x5IOATu4Drh7fmIIzCqz0i447x8o+JexlBBCFxEQKMP8fMBnABKUamWewin9i
-	 Aad76Yt9CQHePy8tAHAaY2igHwp0d59Wpt31qEckxdZW5PgJeJ23FIUoOjCgNAplLG
-	 /HXaE4UPvZTOc7tYUbzHhvIVV+MAjSMOCxtePoAz2VstvsjbJXG+MoKpvts5pbWDgD
-	 mVYZNxS1USUgQ==
-To: John Garry <john.garry@linux.dev>
-Cc: James.Bottomley@HansenPartnership.com,  mkp@kernel.org,
-  linux-scsi@vger.kernel.org
-Subject: Re: [PATCH v2] scsi: sd: Drop signedness checks on freeing disk index
+	b=gyAdO8VbNJb2mu2OLrDvR6/2UeIE8aFQLFFzU/bFdIoph5BlmS++/MxxKCFqwB9Qp
+	 stwD4VpWOmbWnkKqbRRcbTY4dHsdCvpYckw68yDl0BOht3RslOEyEISXkeEytoxNWo
+	 UItaFO5xtVhiKLMKQo76LlyDB+nTxBGXmSrZ0+82O0+/64Wi10aK1WnuiBOrEJUo6m
+	 RsrXnw4H6mOIQY/iIa/gasbnoFHiJe0MPpAFhC2kv7IhHM1C47Aq4O7I9LSbKvoBUO
+	 npfdWw7YYi9dsr5HmwPbjkOGqxtT6ADj+4dNQlyyIt4t05JZxNELyScEVixmxv5GAb
+	 Yh6ZtyTdjy6bA==
+To: luob87709@gmail.com
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin
+ K. Petersen" <mkp@kernel.org>,  Bart Van Assche <bvanassche@acm.org>,
+  Douglas Gilbert <dgilbert@interlog.com>,  linux-scsi@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] scsi: scsi_debug: Fix debugfs fail_reset UAF and
+ missing .owner
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261215092601.13997-1-john.garry@linux.dev>
-Message-ID: <yq1qzfaxpn9.fsf@mail.kernel.org>
-References: <20261215092601.13997-1-john.garry@linux.dev>
-Date: Mon, 21 Dec 2026 16:58:11 -0500
+In-Reply-To: <20261217033747.496-1-luob87709@gmail.com>
+Message-ID: <yq1ld5ixpe3.fsf@mail.kernel.org>
+References: <20261217033747.496-1-luob87709@gmail.com>
+Date: Mon, 21 Dec 2026 17:03:40 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,13 +63,9 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-John,
+Bin Luo,
 
-> Normally the SCSI disk index is held in scsi_disk.index. However for
-> native multipath support, the SCSI disk index is held in
-> sd_mpath_disk.disk_index. In addition, there the scsi_disk.index is
-> assigned to -1 to indicate that no index has been assigned per
-> scsi_disk.
+> This two-patch series fixes debugfs lifetime issues in scsi_debug:
 
 Applied to 7.5/scsi-staging, thanks!
 
