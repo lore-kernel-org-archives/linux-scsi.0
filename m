@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857795;
-	b=pEPKnODcDA5ZqScIb4Eyg9R/CsEWZajwtcJ9vGCorKwxXIDZk1cFZ04VGUwrinzQMXP/
-	 e2iDvBhaTis1YZACrUuYByH1GvqNrlXHIm8Nz+ddaQRAEsrad1mOHytnpGozHV81ulQYh
-	 pYWpK75iOhKRBJlrAoLdsi+JwDa87hUAkqPYJupmCaZfFQon42GdYIf4FuJhBCWO0Jf0H
-	 LeP+5v+p5+qxWUZGM1X/NT+e9AWk1e06xkPaqLR8hw4AlaU3M23paPbEyT5JI8ajGhSwR
-	 kBMrla8dw0rIxbXsAiPPUnXivJUcShme/keastm4eHtNvGevN2thTxwTyE8Hq5ShyMw==
+	t=1797857794;
+	b=QjBTr+A1VlpARNX301T0neqxJ5W1xxym/CjfaIMRnBcds3r3TcW45L2Ts16t+c/J3SOe
+	 LfFJqyveVQXpsnMsrF+lGoaSAxEYijx/bkZqoQzAPl8pBwbZ3JSofVFwTK1eyattnOm0F
+	 ZhYrt6rNWCM6A/J4IaEDWzn+XdAHkUnWVqrHpFrPn9HRU284TuvrIeygtFKJLrzfr92AH
+	 sYOz10WomL/e8UqfSzIOuD8rF7Q/+OLSMmhlLKMQKVREEjS0BYIKckWu4ahSJSnjbznoJ
+	 H8OKg3lT5bHeP1Qy4TgNVtJzbK63Txxwg1/CF4R6+hxKDOc76GviJl7hsHYO45lOlSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857794;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=UmmGkZUG++NBZivam+4F8cDyoR2WBnpSXmNAPnGuRzc=;
-	b=lqmTvTsIWcPGpSFywCaq5q3qjtQaw1nBiK0WFnM9caNX5FyXR8j4Hp/5cjiAdm+QNWHS
-	 VQtkt5aQ7heHLM20fYXbStZfkJM3sePqIy4IrSsm+RPd8/XqQ60uOt2EP41zsAcpGbULB
-	 0t3FOKNx72g3c9Loc1JWPE2/iRN/o0VvGwMg80nZ4eFfX8+C/mWqdxJAEImmGwA24GS6X
-	 xeHFOcbSdRZBeW/6Z0+8y1MXzsP4EwJuCzkvkAbj7peA73S5n5ZJUh1EWUdw6WvRp+ca0
-	 y+FzEYgfPFlTKRexrNeCBuH7wClPjTT95iIGsu1j492rSTdoPZnQOEO8TF72r5lOP5w==
+	bh=NIAGN9tBOlc58b7Oe6MMCVqLgLMUZEQLzi9zDiUekow=;
+	b=LQwkHVEE6QU3PDEyQBEFGNAap+kC5UQafsJyzs0HNjGK41yHXLwrG9qpwEld8iJK014q
+	 VZUYqsBWgYfK3kbQThGnGyL2LMi0j4d0zaaHsG9q8uMlzw6XUx3lCcSRJ1DmSIZpFMQvq
+	 BGGnaNyWhwNDORtQ7bHek/WT7TavRRWefiZiCvyWunzwfY4HmgjG3Wj+aq4iDNCOeRwBp
+	 9cZ1Hgupij/mjxAze6YzkkHeJHe0H6RWFm4+I0h25Fa+/jPZeaBs7oDn6/zjoEXkyGcFC
+	 NCZtwvD0qP4f7rOh1KiGjOlSCCsFAovJ8r1G3+/dqa0kTuX0uy+ECHIJol5T7OPaKFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=whu.edu.cn;
 	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EuOuwXIe;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D08A1606A33E;
-	Mon, 21 Dec 2026 12:56:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08A1606A33E
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=D8zSvPBQ;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBDD3606A680;
+	Mon, 21 Dec 2026 12:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBDD3606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EuOuwXIe
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=D8zSvPBQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=UmmGkZUG++NBZivam+4F8
-	cDyoR2WBnpSXmNAPnGuRzc=; b=EuOuwXIe24tWbko4yWhHLKhlDYx3dECyG901i
-	dw/XHJrlcmHOGe4FHMhSOmRHC/pKeI2NtHi3Rj4tdkjEHM/EPQSq8xllii6DhIIV
-	2oMk97mTv4ScSG0ogToz5aTNySFU/YioLVJsQz2GP9Q/T+7KqsYysmKFUxaMSFq+
-	CZQsl8=
+	Content-Transfer-Encoding:MIME-Version; bh=NIAGN9tBOlc58b7Oe6MMC
+	VqLgLMUZEQLzi9zDiUekow=; b=D8zSvPBQ+r340YVEknk5E+5UxoWTriObV1BAR
+	iWS4Nm4sHOxOw0LAd9qLFxlfVmohxkPjqFFZnOYzsMGa7MW4c4xP2oYDB49XxpLH
+	aAX3v2+ofZTxdd8QMQYIWD3Prwu9FVwKKNfqxyIE5TK+V9EB1eq/iOPMcln9EQ23
+	GJK/0Q=
 Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCHfRj_ISlrSzyLAA--.36142S2;
-	Mon, 21 Dec 2026 20:56:31 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgA35h35ISlrJpu+AA--.35328S2;
+	Mon, 21 Dec 2026 20:56:25 +0800 (CST)
 Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAHtFnxISlrhXMxAQ--.46896S5;
-	Mon, 21 Dec 2026 20:56:30 +0800 (CST)
+	by mtasvr (Coremail) with SMTP id _____wAHtFnxISlrhXMxAQ--.46896S3;
+	Mon, 21 Dec 2026 20:56:24 +0800 (CST)
 From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [BUG] scsi: target: PREEMPT AND ABORT sq->work/lun_reset_mutex
- deadlock in target_scsi3_emulate_pr_out() (withdrawing v1 patch)
+To: Hannes Reinecke <hare@suse.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] scsi: fcoe: rtnl_mutex/fcoe_config_mutex AB-BA lock inversion
+ and fcoe_exit() deadlock (withdrawing v1 patch)
 Date: Mon, 21 Dec 2026 20:56:11 +0800
-Message-ID: <179785777146.243232.14622618372571116181@whu.edu.cn>
-In-Reply-To: <179782980660.186134.8180756421319047578@whu.edu.cn>
-References: <179782980660.186134.8180756421319047578@whu.edu.cn>
+Message-ID: <179785777145.243232.8004225812935341885@whu.edu.cn>
+In-Reply-To: <179782980660.186134.3606305206271049265@whu.edu.cn>
+References: <179782980660.186134.3606305206271049265@whu.edu.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -66,131 +67,121 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCHfRj_ISlrSzyLAA--.36142S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+X-CM-TRANSID:Bg4BCgA35h35ISlrJpu+AA--.35328S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
 	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3GF1xCw1xWF4rtw1UZr17GFg_yoW7KFyfp3
-	43GrnxJrWDJFWktwn7Jr47ZrW8Ww1UKFW7ZFyxJFZ7Aws0yFyUJr18tF4FvFWDJa95CrWj
-	9ayDAw4v9rWjvFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkFb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+X-Coremail-Antispam: 1UD129KBjvJXoWxJw45GF4DAryxAr15ur48JFb_yoW7Gr45pr
+	13Ga17KF4UXw18JF4jgw48Wry8ur1kGFWxJryfCw1rGFZ5Ar1Yqr97Ga4rCFyxGrykJryU
+	t3WrXr1Ig34UJr7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
-	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
-	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
-	IxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
-	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2
-	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGsn9OU24wAAsM
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUICGsn9bQ3WQAAsk
 
 Hi,
 
 I would like to withdraw my earlier patch:
-  [PATCH] scsi: target: defer PERSISTENT_RESERVE_OUT execution off submission workqueue
-  Message-ID: <179782980660.186134.8180756421319047578@whu.edu.cn>
+  [PATCH] scsi: fcoe: call fcoe_dev_cleanup() outside fcoe_config_mutex in fcoe_exit()
+  Message-ID: <179782980660.186134.3606305206271049265@whu.edu.cn>
 
-Review and further auditing against Linux v7.4-rc4 (7cd8495c0f16)
-identified four synchronization and lifecycle flaws in the v1 deferral
-approach (notably an AB-BA deadlock on dev->lun_reset_mutex via
-dev->queues[i].state_list, abort/stop/completion state races, unbalanced
-task-attribute accounting, and undrained system_percpu_wq work on
-rmmod target_core_mod). Because a sound fix requires coordinating
-target_core_pr, target_core_tmr, and target_core_transport workqueue and
-state_list draining, I am withdrawing the v1 patch and filing this report
-for maintainer guidance.
+While moving fcoe_dev_cleanup() before mutex_lock(&fcoe_config_mutex) in
+fcoe_exit() avoids the immediate self-deadlock on replayed
+NETDEV_UNREGISTER events during module unload, further auditing against
+Linux v7.4-rc4 (7cd8495c0f16) shows that it leaves the underlying
+AB-BA lock-order inversion between rtnl_mutex and fcoe_config_mutex
+intact across the rest of drivers/scsi/fcoe/fcoe.c.
 
-1. Confirmed deadlock in mainline v7.4-rc4
-------------------------------------------
-When a device uses TARGET_QUEUE_SUBMIT (for example tcm_loop with
-submit_type=2), target_submit() -> target_queue_submission()
-(drivers/target/target_core_transport.c:1960-1997) queues commands onto
-target_submission_wq via &se_dev->queues[cpu].sq.work.
+Because resolving this lock inversion safely interacts with sysfs
+teardown (fcoe_ctlr_device_delete()), netdev unregistration, and
+fcoe_wq lifetime, I am withdrawing the v1 patch and keeping this as a
+bug report for maintainer guidance.
 
-When target_queued_submit_work() (target_core_transport.c:1929-1954)
-executes a PERSISTENT RESERVE OUT command with service action
-PRO_PREEMPT_AND_ABORT:
+1. Immediate self-deadlock in fcoe_exit()
+-----------------------------------------
+In drivers/scsi/fcoe/fcoe.c:2488-2529, fcoe_exit() acquires
+fcoe_config_mutex and then calls fcoe_dev_cleanup() (fcoe.c:1741-1745),
+which calls unregister_netdevice_notifier(&fcoe_notifier):
 
-  target_queued_submit_work()           [running &dev->queues[cpu].sq.work]
-  -> __target_submit()
-  -> transport_generic_new_cmd()        (target_core_transport.c:2903)
-  -> target_execute_cmd()               (target_core_transport.c:2349)
-  -> __target_execute_cmd()             (target_core_transport.c:2219)
-  -> target_scsi3_emulate_pr_out()      (drivers/target/target_core_pr.c:3590)
-    -> core_scsi3_emulate_pro_preempt() (target_core_pr.c:3136)
-      -> core_tmr_lun_reset(dev, NULL, &preempt_and_abort_list, cmd)
-                                        (drivers/target/target_core_tmr.c:354)
-        -> mutex_lock(&dev->lun_reset_mutex)      (target_core_tmr.c:399)
-        -> core_tmr_drain_state_list(...)         (target_core_tmr.c:405)
-          -> flush_work(&dev->queues[i].sq.work)  (target_core_tmr.c:301)
+  fcoe_exit() (drivers/scsi/fcoe/fcoe.c:2495)
+  -> mutex_lock(&fcoe_config_mutex)
+  -> fcoe_dev_cleanup() (fcoe.c:2497 -> :1744)
+    -> unregister_netdevice_notifier(&fcoe_notifier)
+      -> rtnl_lock()
+      -> [replays NETDEV_UNREGISTER for active netdevs on fcoe_hostlist]
+      -> fcoe_device_notification() (fcoe.c:1816)
+        -> mutex_lock(&fcoe_config_mutex) (fcoe.c:1862)  <-- self-deadlock
 
-Because core_tmr_drain_state_list() iterates over all queues
-0..dev->queue_cnt-1 and calls flush_work(&dev->queues[i].sq.work),
-this immediately self-deadlocks on the currently running sq->work.
-In addition, a concurrent TMR_LUN_RESET running from target_tmr_work()
-(target_core_transport.c:3649) acquires dev->lun_reset_mutex before
-calling flush_work(&dev->queues[i].sq.work), inverting
-dev->lun_reset_mutex -> sq->work against sq->work ->
-dev->lun_reset_mutex.
+2. Subsystem-wide rtnl_mutex <-> fcoe_config_mutex AB-BA inversion
+------------------------------------------------------------------
+Commit 7eccdf005b2f ("scsi: fcoe: open-code fcoe_destroy_work() for
+NETDEV_UNREGISTER") moved teardown into fcoe_device_notification(),
+which runs under rtnl_mutex and acquires fcoe_config_mutex:
 
-2. Why simply deferring target_scsi3_emulate_pr_out() in v1 is unsafe
----------------------------------------------------------------------
-1) dev->lun_reset_mutex AB-BA via dev->queues[i].state_list:
-   transport_generic_new_cmd() adds cmd to dev->queues[cmd->cpuid].state_list
-   (target_core_transport.c:2901) before target_execute_cmd(). If
-   target_scsi3_emulate_pr_out() queues cmd->work and returns 0, cmd
-   remains on state_list with CMD_T_ACTIVE | CMD_T_SENT. A concurrent
-   TMR_LUN_RESET (target_tmr_work() -> core_tmr_lun_reset(dev, tmr, NULL,
-   NULL)) holds dev->lun_reset_mutex (target_core_tmr.c:399) and walks
-   state_list in core_tmr_drain_state_list(). Since prout_cmd is NULL
-   (or different from a second PREEMPT AND ABORT command),
-   core_tmr_drain_state_list() skips only prout_cmd == cmd
-   (target_core_tmr.c:317), sets CMD_T_ABORTED, and blocks in
-   target_put_cmd_and_wait(cmd) (target_core_tmr.c:350) while holding
-   dev->lun_reset_mutex. Meanwhile, the deferred PREEMPT AND ABORT worker
-   that has already passed any initial CMD_T_ABORTED check blocks on
-   mutex_lock(&dev->lun_reset_mutex) at target_core_tmr.c:399, creating
-   an AB-BA deadlock.
+  Path A (rtnl_mutex -> fcoe_config_mutex):
+    fcoe_device_notification(..., NETDEV_UNREGISTER, ...)
+      [called with rtnl_mutex held]
+      -> mutex_lock(&fcoe_config_mutex) (fcoe.c:1862)
 
-2) Error-path completion race with CMD_T_ABORTED / CMD_T_STOP /
-   CMD_T_COMPLETE:
-   Calling transport_generic_request_failure() directly from an async
-   worker races with concurrent CMD_T_ABORTED or CMD_T_STOP transitions
-   and never sets CMD_T_COMPLETE under cmd->t_state_lock, whereas normal
-   async backend completion uses target_complete_cmd_with_sense()
-   (target_core_transport.c:953-983).
+  Path B (fcoe_config_mutex -> rtnl_mutex):
+    - fcoe_disable()      (fcoe.c:1920 -> :1922)
+    - fcoe_enable()       (fcoe.c:1951 -> :1952)
+    - fcoe_destroy()      (fcoe.c:2040 -> :2041)
+    - fcoe_destroy_work() (fcoe.c:2073 -> :2079)
+    - _fcoe_create()      (fcoe.c:2174 -> :2175)
+    - fcoe_init()         (fcoe.c:2455 -> :2465 -> fcoe_dev_setup() ->
+                           register_netdevice_notifier() -> rtnl_lock())
+    - fcoe_exit()         (fcoe.c:2495 -> :2500)
+    - fcoe_vport_create() (fcoe.c:2645 -> :2646)
+    - fcoe_vport_destroy()(fcoe.c:2683 -> :2684)
 
-3) Missing abort/stop guard and task-attribute reference balance:
-   An async PR-OUT worker must synchronize with CMD_T_ABORTED and
-   CMD_T_STOP before executing __target_scsi3_emulate_pr_out(), and an
-   aborted/stopped command exiting before completion must still release
-   the dev->non_ordered percpu_ref / ordered sync acquired in
-   target_handle_task_attr() via transport_complete_task_attr(cmd)
-   (target_core_transport.c:2416-2442).
+Even with fcoe_dev_cleanup() moved above mutex_lock(&fcoe_config_mutex)
+in fcoe_exit(), any concurrent netdev unregistration racing with
+fcoe_create(), fcoe_destroy(), fcoe_destroy_work(), fcoe_enable(),
+fcoe_disable(), fcoe_vport_create(), or fcoe_vport_destroy() still hits
+the rtnl_mutex <-> fcoe_config_mutex AB-BA deadlock.
 
-4) Undrained workqueue on module unload:
-   Using schedule_work(&cmd->work) puts work onto system_percpu_wq, which
-   is not drained on rmmod target_core_mod
-   (target_core_configfs.c:3872 -> release_se_kmem_caches() in
-   target_core_transport.c:162-174). Using a dedicated module workqueue
-   still hits issue (1) if flushed while holding dev->lun_reset_mutex.
+3. Constraints preventing a trivial lock-order flip
+---------------------------------------------------
+1) Deferring NETDEV_UNREGISTER back onto fcoe_wq was previously reverted
+   in commit 7eccdf005b2f because netdev deletion proceeded before
+   fc_host/sysfs teardown finished.
+2) Simply flipping every fcoe_config_mutex -> rtnl_mutex caller to
+   rtnl_mutex -> fcoe_config_mutex introduces other hazards:
+   - fcoe_device_notification() calls fcoe_ctlr_device_delete()
+     (fcoe.c:1868, implemented in drivers/scsi/fcoe/fcoe_sysfs.c:848)
+     while rtnl_mutex is held, waiting on active sysfs attribute
+     callbacks such as store_ctlr_enabled() (fcoe_sysfs.c:301) ->
+     fcoe_ctlr_enabled() (fcoe.c:1981) -> fcoe_enable()/fcoe_disable().
+     Holding rtnl_lock() around fcoe_enable()/fcoe_disable() or across
+     fcoe_ctlr_link_up()/_down() risks kernfs vs rtnl_mutex inversion.
+   - fcoe_destroy_work() and _fcoe_create() call fcoe_ctlr_destroy(),
+     fcoe_ctlr_link_up(), and fcoe_if_destroy() / scsi_remove_host(),
+     whose lock assumptions around rtnl_lock() would need full review.
 
-3. Possible fix directions
+4. Possible fix directions
 --------------------------
-1) Avoid holding dev->lun_reset_mutex across flush_work(&sq->work) /
-   deferred PR work draining, or execute PREEMPT AND ABORT /
-   target_scsi3_emulate_pr_out() on a dedicated target_core_mod workqueue
-   whose lifetime and draining are coordinated with core_tmr_lun_reset()
-   and state_list handling without holding dev->lun_reset_mutex across
-   target_put_cmd_and_wait() or workqueue flushes.
-2) Route async PR-OUT failures through target_complete_cmd_with_sense()
-   (or handle CMD_T_ABORTED / CMD_T_STOP and transport_complete_task_attr()
-   uniformly with target_tmr_work() and target_complete_ok_work()).
+1) Clarify whether fcoe_config_mutex is still needed inside
+   fcoe_device_notification(NETDEV_UNREGISTER) (since rtnl_lock()
+   already serializes fcoe_hostlist and fcoe_if_destroy()), or move
+   fcoe_ctlr_device_delete() / exchange-manager synchronization so
+   rtnl_mutex -> fcoe_config_mutex or single-lock serialization holds
+   uniformly without holding rtnl_lock() across sysfs deletion.
+2) In fcoe_exit(), unregister fcoe_notifier before taking
+   fcoe_config_mutex (or avoid holding fcoe_config_mutex across
+   fcoe_dev_cleanup() and destroy_workqueue(fcoe_wq)).
 
-Any guidance from the target maintainers on the preferred locking and
-workqueue model would be greatly appreciated.
+Any guidance on the intended lock hierarchy between fcoe_config_mutex,
+rtnl_mutex, and fcoe_sysfs teardown would be appreciated.
 
 Thanks.
 
