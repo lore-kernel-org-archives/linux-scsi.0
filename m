@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873693;
-	b=aV09X69yRm7CBEYsBDVTYsEf4BSo0ixNAiJ0bNfMOYeoboVIx1N5TrFOgC9xIP65jzJg
-	 tz7wIMI/45I1DVY37yNQHd5s20pbQ04nQpsRLDmoEV1lnqxYYm2wzwrJXK1GDnc2EUxYf
-	 WHyAp6KgAS/Zkl1RqLoSU52Bd1FI4TTDcUYqyzyIXdVAs5MrUp+QKAkfxS9bgf7/ZNfiP
-	 OGW8pUpqxUQhf3rzPBYtMkiaauzLO49yizv6JN1C51SYoGww27nRrOCFi1jOIKW/V19wv
-	 EUhuZay52WEcWoxh0ATrVGFvFj3fyP/RugUh/CtiMdI32VsPDV5Y3OjwvJiQsOPFp6A==
+	t=1797873699;
+	b=aTG3ytB46epLwbEFxPqxLJHazSSasjtWmlJhU0mu05XPSxcT3sFYT29+He5XlBbfYEZx
+	 oHkmLy1POyMYpT6RK9r+3NHQ9utBPHnd+CtdZf32QsHG+oJsHZ5wSlvcwujqyoEYjmGn/
+	 lExnp0aJUZh2ViPali6RnUmhSkSClXvZI05+x/5bPdf5e834vjxej6QjGGz/ZjIC5GbD3
+	 hvbR3Rya2R1O9p+fhl8AEgfTJ/GEG/ui9Ux9wVPwZvQR2tfYjwFBlH+QkZUPlGv+zw8c1
+	 WfVxDHebK0lKUSUkQfzs/aSx9stMzUzTq51tasyJs4DnboL+adHQMDGXkcYE5O7BS7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873699;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
-	b=zdB24LGF8qO8Ph7Ub4uHCsoWEzivoeYG0KvXW+vtnv03m/9rfLr+xoYA8oeC/xtCptdP
-	 syB+MV3+FupDEodeW6YFiHFwdO+iMwnD2ZfTjopQm6mNydwDSGE34f0nKNDWycgv/midY
-	 czymeLbLag7kXd2JxL2cZTFC5EUY263RaW6VTswRCh7ZyZoWxpKo1OOZlnqgUcxq3QS/L
-	 sSTbqKm0i56KATD+uStFG1WGXzhvMwcwrYFxgs1zFFH72+QWJGe6RnHmTxvbZarHfRt1n
-	 S5LgM+BXn9PGe+Uos0gj4uwyURX9QA51HFEhntKSwKVAK+/vIObOjAgYbKuVEcIhViA==
+	bh=PlsYN+rkpTbzrIFVqZ0He1w/AjmWyvfBr6n/kin7yVM=;
+	b=Gtv1pyau8EkH7QWgnM1g+KeH8Vy8MjuMPZnjYEhtRrY3zNpP8auVK+tAVbhCX2PkTw/N
+	 T3+sAC0OUGNO0/GZA6EGkVmcMHvuqCRqQRc2LII7Vbf/fBAlt9njH91NDAhK9AdE3lahI
+	 bItjCna6Vs6EgRpT16Lxv+52LNjM/axKPQCtvPQFhZxhmh2T7WdTkUF71qxBRejLJtevv
+	 ggKYvS9ep7KKHsqcfXK65jDpBFy22MfjvbIZYgjAiEhnMDbuzTXFdANJIGvjRK3q+u4kQ
+	 DAgBCndiF1ZYl+H40YCS1jZ74IMLHZoxzG4xPbRqAwvbHIdUYwrSXGP/OE+moGMvY6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ViM6/vp/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915CF60A6F6A;
-	Mon, 21 Dec 2026 17:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8C1606F3AE;
+	Mon, 21 Dec 2026 17:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B701F008B4;
-	Mon, 21 Dec 2026 17:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViM6/vp/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2121F000D9;
+	Mon, 21 Dec 2026 17:21:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873693;
-	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
+	s=k20260515; t=1797873699;
+	bh=PlsYN+rkpTbzrIFVqZ0He1w/AjmWyvfBr6n/kin7yVM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hZX9UPSMnBN/ucpaVyJBDoNzPYrqdWGGQ0Xua3WdFMBUg7G/2uo8Ml925fWIQUh+N
-	 jIZ4CeFE7GdaeSRKRQNu4MLYr7g1O47ocbhYXQvn5FU1tQ6FD3jFSoTHpKXZxQqF/3
-	 zzkPGJ27ocH4uI/tzrt7SY02wQjkky1REJWUBRUTml1WgmqNX9s7LlJCz17sVbyTEI
-	 9HOxVoZhTzJoT2+A/9lvPnhvYpWkGH4SCEQXpzC8Q4KhPPHFqZajL93ROfLdn2aBKo
-	 /Gt5JghRwE9MaTLJV0jhQjbs7Nhxsh79aE6Ua0ZD6Sbeak5KQH70tSzc0KLr2q5PoJ
-	 7/f6L/SVkVprw==
+	b=ViM6/vp/wL4lD0CRzonX2Dj9d74rx6+U6Prgf7PfE1lZtXDQwp0Of503Nl0tjh+aF
+	 AyLBBvPiUEUoMtWg7zGNqWVUDDhnC1lP+lur/fG2Kq5R1DgdQ7MsMXwoftfdwLph/L
+	 o9jF85rAglZBTI3akVBhWzPLUZ3Rquck0FflKJ8+7aRPgh2vtE9qi5O/rx5V22OJWH
+	 wcPnqhzMa66oBEvFvuu6ME2zWotGM2/MZQOFQ0eMdUhidGZhRwk/j0lHBl0WRTnPpb
+	 6Rd0i5aMRCIG4IBd9w+rCe2It+EvmQundnt6+BYPY1iGW8idMV5PZFWaSahI26/JJh
+	 T2S7ljXeFeF1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stanley Jhu <stanleyjhu@google.com>,
-	Xilin Wu <sophon@radxa.com>,
+Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	sathya.prakash@broadcom.com,
+	kashyap.desai@broadcom.com,
+	sumit.saxena@broadcom.com,
+	sreekanth.reddy@broadcom.com,
 	jejb@linux.ibm.com,
 	martin.petersen@oracle.com,
+	mpi3mr-linuxdrv.pdl@broadcom.com,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: core: Fast-abort unsupported Query IDNs
-Date: Mon, 21 Dec 2026 11:53:04 -0500
-Message-ID: <20261221171316.1184659-269-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: mpi3mr: Fix performance regression caused by extended IRQ poll sleep
+Date: Mon, 21 Dec 2026 11:53:07 -0500
+Message-ID: <20261221171316.1184659-272-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,472 +78,632 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Ranjan Kumar <ranjan.kumar@broadcom.com>
 
-[ Upstream commit d1fa5cea5dcd72a9ec21b835c572a28c0c3f4fbf ]
+[ Upstream commit 7342b9f0e3065c086605f075a204972d270b267b ]
 
-JEDEC JESD220F specifies that devices not supporting an optional Query IDN
-return QUERY_RESULT_INVALID_IDN (0xFD) in the Query Response UPIU.
+Commit 24d7071d9645 ("scsi: mpi3mr: A performance fix") increased the
+threaded IRQ poll sleep range from 2-20 us to 20-21 us to work around a
+timer slack issue.
 
-ufshcd_dev_cmd_completion() maps all non-zero Query responses to -EINVAL
-and logs dev_err(). A device declining an optional IDN is spec-compliant,
-so this reports an error that did not occur and leaves the retry loops
-resending a request the device will never accept.
+On kernels unaffected by the timer slack issue, the longer sleep interval
+reduces reply queue processing efficiency and causes an approximately 7%
+throughput regression on NVMe direct-attached RAID10 configurations.
 
-Decode 0xFD as -EOPNOTSUPP, terminate the query retry loops on it, and drop
-the dev_err() in the query wrappers and descriptor readers for that
-case. Other errors are logged and retried as before.
+Restore the IRQ poll sleep base to 2 us (widening the usleep_range() upper
+bound to 10x the base instead of a fixed +1 us) to recover the lost
+throughput, and skip the sleep entirely once pend_ios reaches 0 so the poll
+loop exits immediately at the tail of a completion burst.
 
-The suppressed dev_err() calls carried the opcode and IDN; log them with
-dev_dbg() where the response is decoded.
+Additionally, resolve the following issues in the reply queue processing
+and polling logic:
 
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Tested-by: Xilin Wu <sophon@radxa.com>
-Link: https://patch.msgid.link/20260911024319.1346706-2-stanleyjhu@google.com
+ 1. Add missing dma_rmb() memory barriers in the admin and operational
+    reply queue processing loops. This ensures that the descriptor payload
+    is only read after the phase bit check is complete, preventing weakly
+    ordered architectures from speculatively processing stale data.
+
+ 2. Add bounds checking for `request_queue_id` in
+    mpi3mr_process_op_reply_q(). An out-of-range id is now logged and the
+    descriptor is retired (consumer index advanced, phase toggled on
+    wraparound) rather than aborting the loop in place, which previously
+    left the same corrupted descriptor at the head of the ring forever and
+    stalled polling indefinitely. It is not counted toward pend_ios, since
+    no real completion was processed for it.
+
+ 3. Recheck for a late-arriving descriptor via dma_rmb() while still
+    holding op_reply_q->in_use, instead of releasing it and reclaiming it
+    afterward, which could race and reprocess a descriptor with stale
+    indices or double-decrement in_use.
+
+ 4. Replace a direct panic() call with a safe ioc_err() log and abort in
+    mpi3mr_process_op_reply_desc() when mpi3mr_get_reply_virt_addr()
+    returns NULL. This prevents a single malformed DMA reply address from
+    crashing the entire host OS. The reply_dma output parameter is also
+    cleared before returning, since it was already populated with the
+    unvalidated address before the NULL check. Leaving it set would make
+    the caller repost that unvalidated address back to the hardware.
+
+Note: The unbounded busy-wait loop (usleep_range) in mpi3mr_isr_poll()
+flagged by automated review is intentionally retained. This short sleep
+polling mechanism is critical for batching completions and achieving the
+target throughput on high-performance NVMe configurations.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260708183305.244485-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260805110634.346670-1-ranjan.kumar@broadcom.com?part=5
+Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
+Link: https://patch.msgid.link/20260916082705.44712-6-ranjan.kumar@broadcom.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d1fa5cea5dcd` to the checked-out `v7.3.6` tree.** This
-kernel treats a device’s definitive “unsupported Query IDN” response as
-`-EINVAL`. For flag and ordinary attribute requests, that can turn one
-rejection into three identical commands and repeated error logs. The
-patch fixes that behavior independently, applies cleanly, and compiled
-against this tree.
+I recommend backporting `7342b9f0e306` to the checked-out **v7.3.6**
+tree. Its `mpi3mr` driver uses a firmware-supplied queue ID for an
+unchecked array write and explicitly panics when an operational reply-
+frame address fails validation. The candidate fixes both paths. The
+timing change also fits this tree: its timer implementation honors the
+requested sleep range, so the original reason for enforcing a 20 µs
+minimum no longer applies. The patch applies without edits, builds, and
+passes a focused polling test. The reported 7% throughput loss was not
+independently measured in this review. [Local queue
+processing](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:591) ·
+[Local panic path](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3510) · [Local timer
+implementation](/home/sasha/linux-cve/kernel/time/sleep_timeout.c:189)
 
-The hardware report establishes a narrower benefit for timestamps. On
-the reported Kioxia device, this patch removes two of the three error
-messages. The timestamp caller still logs once and tries again on a
-later resume. Companion commit `00eec343c730` addresses that remaining
-behavior. [Hardware report](https://lists.openwall.net/linux-
-kernel/2026/09/10/207) · [Series cover
-letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `scsi: ufs: core`. Action `Fast-abort`. Stop
-  retrying a Query once the UFS device says it does not support the
-  identifier.
-- **1.2 Record:** The four trailers are `Signed-off-by: Stanley Jhu
-  <stanleyjhu@google.com>`, `Tested-by: Xilin Wu <sophon@radxa.com>`,
-  the `Link:` to the original submission, and `Signed-off-by: Martin K.
-  Petersen (Oracle) <mkp@kernel.org>`. There are no `Fixes:`, `Reported-
-  by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailers. [Original
-  submission](https://patch.msgid.link/20260911024319.1346706-2-
-  stanleyjhu@google.com)
-- **1.3 Record:** The author identifies `0xFD` as the JESD220F response
-  for an unsupported optional IDN. The host loses that distinction, logs
-  an error, and can retry a request that the device has definitively
-  declined. The message names no affected kernel release and reports no
-  crash. The local UFS header independently identifies `0xFD` as
-  `QUERY_RESULT_INVALID_IDN`. [Local response
-  definitions](/home/sasha/linux-cve/include/ufs/ufs.h:534)
-- **1.4 Record:** This is an explicit protocol-handling fix. Its
-  functional effect is visible in the number of commands sent as well as
-  in the logs.
+**1.1 Record:** `git describe HEAD` returned `v7.3.6`, HEAD was
+`1a0388846138`, and the Makefile reported 7.3.6. A path-limited subject
+search identified the candidate as `7342b9f0e306`. Its subsystem is
+`scsi: mpi3mr`, its action is **Fix**, and its stated purpose is to
+recover throughput lost to extended threaded-IRQ sleeps.
 
-### Phase 2 — Diff analysis
+**1.2 Record:** `git show` gave the following complete trailer
+inventory. The four `Closes` entries refer to successive reviews by the
+same automated reviewer. The final commit has no `Fixes`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailer.
 
-- **2.1 Record:** One file, `drivers/ufs/core/ufshcd.c`, with 23
-  insertions and six deletions across ten functions. All ten hunks
-  concern the same Query result. [Submitted
-  diff](https://lkml.iu.edu/2609.1/09328.html)
-- **2.2 Record:** The before-and-after behavior of each hunk is below.
-  Function names use their common `ufshcd_` prefix except where shown.
-
-| Function | Behavior on an unsupported IDN |
+| Trailer | Value |
 |---|---|
-| `dev_cmd_completion` | Changes `-EINVAL` plus `dev_err()` to
-`-EOPNOTSUPP` plus `dev_dbg()` with the request opcode and IDN. |
-| `query_flag_retry` | Returns after the first rejection. Previously it
-exhausted three attempts and logged a final failure. |
-| `query_flag` | Takes the existing unlock path before logging or
-writing the output flag. |
-| `query_attr` | Takes the existing unlock path before logging or
-writing the output value. |
-| `query_attr_retry` | Returns after the first rejection, avoiding two
-further commands and the final error log. |
-| `query_attr_qword` | Skips its error log and returns through the
-existing unlock path. This helper already issues one command per call. |
-| `__ufshcd_query_descriptor` | Skips its error log and reaches the
-cleanup that clears the descriptor pointer and unlocks. |
-| `query_descriptor_retry` | Adds `-EOPNOTSUPP` to its stop conditions.
-The old `-EINVAL` mapping already stopped this loop on `0xFD`, so
-descriptor requests still take one attempt. |
-| `read_desc_param` | Skips its error log and reaches the existing
-temporary-buffer cleanup. |
-| `read_string_desc` | Skips its error log while preserving the negative
-return, null output pointer, and buffer cleanup. |
+| Reported-by | Sashiko `<sashiko-bot@kernel.org>` |
+| Closes | [June 26 review](https://sashiko.dev/#/patchset/2026062611410
+9.43685-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [July 8 review](https://sashiko.dev/#/patchset/20260708183305
+.244485-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [July 24 review](https://sashiko.dev/#/patchset/2026072410250
+5.115136-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [August 5 review](https://sashiko.dev/#/patchset/202608051106
+34.346670-1-ranjan.kumar@broadcom.com?part=5) |
+| Co-developed-by | Chandrakanth Patil
+`<chandrakanth.patil@broadcom.com>` |
+| Signed-off-by | Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`
+|
+| Signed-off-by | Ranjan Kumar `<ranjan.kumar@broadcom.com>` |
+| Link | [September 16 submission](https://patch.msgid.link/202609160827
+05.44712-6-ranjan.kumar@broadcom.com) |
+| Signed-off-by | Martin K. Petersen (Oracle) `<mkp@kernel.org>` |
 
-- **2.3 Record:** The bug is loss of a protocol distinction. The retry
-  policy needs to distinguish a permanent device rejection from a
-  failure worth retrying. The success path still copies the Query
-  response, and other nonzero Query response bytes retain their existing
-  decoding. [Local decoder](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:3282)
-- **2.4 Record:** The fix is narrow and preserves resource cleanup. The
-  main compatibility consideration is the more specific errno. For
-  example, `device_lvl_exception_id_show()` passes the errno to
-  userspace. Also, if a device rejects a unit-descriptor query with
-  `0xFD`, `ufshcd_lu_init()` will take its existing queue-depth-one
-  fallback. That consequence follows from the code. The hardware report
-  concerns timestamps. [Sysfs caller](/home/sasha/linux-
-  cve/drivers/ufs/core/ufs-sysfs.c:590) · [Queue-depth
-  fallback](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:5525)
+**1.3 Record:** The author reports approximately 7% lower throughput on
+direct-attached NVMe RAID10 with the 20–21 µs sleep. The message gives
+the configuration and the earlier driver commit, but no benchmark
+output, exact tested kernel release, crash trace, or count of affected
+users. It separately describes DMA ordering, queue-ID validation, an
+ownership recheck, and invalid-address handling. [Original performance r
+eport](https://lore.kernel.org/r/20260626114109.43685-6-
+ranjan.kumar@broadcom.com)
 
-### Phase 3 — Git history
+**1.4 Record:** The subject understates the correctness fixes. Two
+statements in the body need qualification for this checkout. The local
+invalid-ID path indexes the array and writes through it. The local
+empty-ring path drops `in_use` and returns. The stalled-index and
+release/reclaim defects described in the message were findings against
+**v3** of the patch. I excluded both from the evidence of existing local
+failures. [Local operational loop](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:574) · [v3 review](https://lore.kern
+el.org/r/20260724105000.F135F1F000E9@smtp.kernel.org)
 
-- **3.1 Record:** Blame identifies `1a78a56ea652` as the change that
-  assigned `-EINVAL` and logged every nonzero Query response. It first
-  appears in `v6.14-rc2` and is an ancestor of this checkout. The flag
-  and attribute retry policies are older, dating to `dc3c8d3a7d45` and
-  `5e86ae441c73` in 2016. The descriptor early exit on `-EINVAL` dates
-  to `a70e91b8bbaa`.
-- **3.2 Record:** There is no `Fixes:` target. I inspected the blame-
-  identified commit instead. It corrected an earlier path that could
-  return success for a nonzero Query response. The candidate preserves
-  that correction and gives `0xFD` a specific failure result.
-- **3.3 Record:** Recent local UFS core history includes clock-scaling,
-  command-completion, and auto-hibernation fixes. The relevant series
-  relationship is explicit: this candidate is patch 1/2, followed by
-  `00eec343c730`, which consumes `-EOPNOTSUPP` in the timestamp caller.
-  [Series cover
-  letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
-- **3.4 Record:** Stanley Jhu is a recurring UFS contributor. Local
-  author history includes device-command abort and completion fixes such
-  as `53d975c6dc84` and `d57db743a4a5`. `MAINTAINERS` lists Martin K.
-  Petersen as a SCSI maintainer and Alim Akhtar, Avri Altman, and Bart
-  Van Assche as UFS reviewers. [SCSI entry](/home/sasha/linux-
-  cve/MAINTAINERS:24586) · [UFS entry](/home/sasha/linux-
-  cve/MAINTAINERS:28065)
-- **3.5 Record:** No missing prerequisite surfaced. The local tree
-  supplies the response constant, request fields, qword helper, and
-  cleanup paths. The dependency points from the timestamp companion to
-  this candidate. The candidate applies and builds independently.
+### Phase 2 — Diff and fix quality
 
-### Phase 4 — Mailing lists and hardware evidence
+**2.1 Record:** `git show --numstat` reported **56 insertions and 8
+deletions** across three files. The change stays inside one driver.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
-  -a` found v1, dated September 11, 2026. The six-message submission
-  thread includes the hardware-test follow-up and Petersen’s acceptance.
-  It contains no NAK or explicit stable nomination. A separate reply
-  mentions a possible v2, but the revision search found no later
-  submission. [Original patch](https://patch.msgid.link/20260911024319.1
-  346706-2-stanleyjhu@google.com) · [Maintainer
-  reply](https://lkml.iu.edu/2610.0/09672.html)
-- **4.2 Record:** `b4 dig -w` lists Petersen, James Bottomley, Akhtar,
-  Altman, Van Assche, `linux-scsi`, and `linux-kernel` among the
-  recipients. The testing credit belongs to Wu. The recipient list alone
-  does not establish individual review endorsements.
-- **4.3 Record:** Wu reported three error messages during initialization
-  and runtime resume on a Kioxia `THGJFJT2T85BAT0A`, firmware `0002`. Wu
-  confirmed that the **two-patch series**, tested without the model
-  quirk, made the error disappear. This establishes one identifiable
-  hardware report. The author also reported an arm64 compile test of the
-  series. [Device and firmware report](https://lists.openwall.net/linux-
-  kernel/2026/09/10/207) · [Hardware-test
-  reply](https://lists.openwall.net/linux-kernel/2026/09/15/2193) ·
-  [Compile-test
-  report](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
-- **4.4 Record:** Patch 2 records whether timestamps are supported and
-  stops future writes after the first rejection. Patch 1 alone fixes
-  shared response decoding, flag and attribute retries, and lower-level
-  logging. [Series description](https://lkml.iu.edu/hypermail/linux/kern
-  el/2609.1/09327.html)
-- **4.5 Record:** Jhu explicitly raised a per-model quirk as an
-  alternative for stable in the hardware-report thread. I found no
-  maintainer objection to the generic fix and no explicit request for
-  this candidate in the retrieved discussion. Stable-archive searches
-  returned no match for the subjects or device model. [Stable-specific
-  discussion](https://lists.openwall.net/linux-kernel/2026/09/17/1277)
+| File | Added/deleted | Modified code |
+|---|---:|---|
+| `mpi3mr.h` | +1/−1 | `MPI3MR_IRQ_POLL_SLEEP` |
+| `mpi3mr_fw.c` | +49/−5 | `mpi3mr_process_admin_reply_q()`,
+`mpi3mr_process_op_reply_q()`, `mpi3mr_isr_poll()` |
+| `mpi3mr_os.c` | +6/−2 | `mpi3mr_process_op_reply_desc()` |
+
+**2.2 Record:** I compared every hunk with the local function and
+checked the surrounding accounting and return paths.
+
+| Path | Before | After |
+|---|---|---|
+| Admin ring, first and subsequent descriptors | A matching phase bit
+leads directly to payload reads. | Both successful phase checks order
+payload reads with `dma_rmb()`. |
+| Operational ring, first and subsequent descriptors | A phase mismatch
+returns or ends the drain. A match leads directly to payload access. | A
+mismatch gets one recheck while `in_use` is held. A successful check is
+followed by `dma_rmb()` before consuming the payload. |
+| Operational request-queue lookup | `request_queue_id - 1` indexes
+`req_qinfo`, then the driver writes the request consumer index. | An
+out-of-range index logs an error and skips that write. The driver
+advances the reply ring and toggles phase on wrap. |
+| Operational accounting | Each processed entry increments both the
+returned descriptor count and the count subtracted from `pend_ios`. | An
+invalid queue ID increments only the returned descriptor count. It
+contributes nothing to the `pend_ios` subtraction. |
+| Threaded IRQ polling | The thread requests 20–21 µs of sleep before
+checking whether the queue drained. | The thread checks `pend_ios`
+first. If work remains, it requests 2–20 µs. |
+| Operational address reply | A failed address lookup calls `panic()`. |
+The driver logs the error, clears `*reply_dma`, and exits the handler.
+The caller’s existing nonzero check suppresses reposting. |
+
+**2.3 Record:** The verified bug classes are an unchecked firmware-
+derived array index, missing DMA read ordering, a host panic on a
+rejected reply address, and a polling delay after the last completion.
+The local request-queue allocation and `num_op_req_q` assignment support
+the new bound. The kernel’s DMA documentation describes this ownership-
+check-then-barrier pattern for coherent descriptors. [Queue
+allocation](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:2500)
+· [DMA ordering documentation](/home/sasha/linux-
+cve/Documentation/memory-barriers.txt:1927)
+
+**2.4 Record:** The bounds check precedes the first indexed write. The
+ring still advances on the error path, and the output address is cleared
+before control returns to the reposting caller. Two limits remain. A
+malformed operational address exits before `scsi_done()`, and the
+polling loop still has no elapsed-time limit if pending work makes no
+progress. The patch improves host survivability without establishing
+recovery of the affected command. [Completion and exit
+paths](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3727) ·
+[Submitted polling change](https://lore.kernel.org/r/20260916082705.4471
+2-6-ranjan.kumar@broadcom.com)
+
+### Phase 3 — Git history and prerequisites
+
+**3.1 Record:** Range-limited `git blame`, commit inspection, and
+release-tag ancestry checks traced the admin phase checks to
+`824a156633df`, the operational index and panic to `023ab2a9b4ed`, and
+the threaded poller to `463429f8dd5c`. All three first appear in the
+v5.14 mainline release. The 20 µs minimum traces to `24d7071d9645`,
+first in v6.12. These are introduction points for the code present in
+this checkout.
+
+**3.2 Record:** The final candidate has no `Fixes` trailer. I followed
+`24d7071d9645` from the body and confirmed that v1 explicitly named it
+in `Fixes`. `git merge-base --is-ancestor` confirmed it is in HEAD. Its
+author reported about a 30% loss in certain tests when RT timer handling
+reduced the sleep to 2 µs. That earlier result makes the local timer
+check important. [Original workaround discussion](https://lore.kernel.or
+g/r/20240903144729.37218-1-thenzl@redhat.com) · [Candidate v1](https://l
+ore.kernel.org/r/20260626114109.43685-6-ranjan.kumar@broadcom.com)
+
+**3.3 Record:** Path-limited file history identified two relevant
+intervening fixes. `d5a68ed207f5` strengthened reply-frame bounds and
+alignment validation. `31693fbbfa21` initiates recovery when a
+completion cannot be associated with a SCSI command. The invalid-address
+panic occurs before that command lookup. Neither intervening change
+fixes the candidate’s queue-ID or panic path. [Local address
+validator](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:124) ·
+[Local command lookup](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3548)
+
+**3.4 Record:** The author-filtered driver log shows Ranjan Kumar also
+implemented queue-full tracking, invalid-completion recovery, and
+shutdown handling. He is a regular driver contributor. Local
+`MAINTAINERS` lists Sathya Prakash Veerichetty among the driver
+maintainers and Martin K. Petersen as a SCSI subsystem maintainer.
+[Driver maintainers](/home/sasha/linux-cve/MAINTAINERS:5514) · [SCSI
+maintainers](/home/sasha/linux-cve/MAINTAINERS:24586)
+
+**3.5 Record:** I checked both timer commits and the live call path.
+`0c52310f2600` introduced the RT override that motivated the workaround.
+`ed4fb6d7ef68`, also an ancestor of HEAD, removed that override. Here
+`usleep_range_state()` computes `max - min`, and
+`schedule_hrtimeout_range_clock()` passes it to the hrtimer. The local
+source already supplies the queue fields, helpers, and accounting used
+by the patch. No sibling series patch was needed to apply or compile it.
+[Sleep-range calculation](/home/sasha/linux-
+cve/kernel/time/sleep_timeout.c:362) · [Timer setup](/home/sasha/linux-
+cve/kernel/time/sleep_timeout.c:210)
+
+### Phase 4 — Mailing-list and report investigation
+
+**4.1 Record:** `b4 dig -c 7342b9f0e306` found an exact patch-ID match
+for **v5 05/10**. `b4 dig -a` conflated unrelated, similarly titled
+older series. I resolved the revision history using the v5 cover letter,
+the message IDs in the four `Closes` links, and the archived review
+replies. They establish v1 through v5. The v5 thread retrieved by `b4
+dig -m` contained the cover letter and ten patches. I found no later
+revision, v5 NAK, or patch-specific stable nomination in the retrieved
+material. [v5 patch](https://lore.kernel.org/r/20260916082705.44712-6-
+ranjan.kumar@broadcom.com) · [v5 cover letter and revision history](http
+s://lore.kernel.org/r/20260916082705.44712-1-ranjan.kumar@broadcom.com)
+
+**4.2 Record:** `b4 dig -w` listed `linux-scsi`, Martin Petersen, Sathya
+Prakash, Chandrakanth Patil, Ranjan Kumar, `vishakhavc@google.com`,
+`ipylypiv@google.com`, and Sashiko. The appropriate subsystem and driver
+maintainers received the submission. Petersen signed the commit. I found
+no independent hardware-test endorsement in the retrieved thread.
+[Original submission](https://lore.kernel.org/r/20260916082705.44712-6-
+ranjan.kumar@broadcom.com)
+
+**4.3 Record:** I checked the four Sashiko records and read their
+archived review emails. The v1 review identified DMA ordering. The v2
+review flagged queue-ID validation, invalid-address panic, and polling
+concerns. The v3 review identified errors in the proposed retry and
+invalid-descriptor handling. The v4 review flagged incorrect pending-I/O
+accounting and raised separate concerns about the admin reply address
+and queue unlock ordering. These are automated code-review findings. The
+throughput figure comes from the author. I found no sanitizer trace,
+field crash count, or independent RAID10 benchmark. [v1 review](https://
+lore.kernel.org/r/20260626120254.B17191F000E9@smtp.kernel.org) · [v2 rev
+iew](https://lore.kernel.org/r/20260708193030.5E7511F000E9@smtp.kernel.o
+rg) · [v3 review](https://lore.kernel.org/r/20260724105000.F135F1F000E9@
+smtp.kernel.org) · [v4 review](https://lore.kernel.org/r/20260805113238.
+427781F00A3E@smtp.kernel.org)
+
+**4.4 Record:** The cover letter identifies the neighboring patches as
+shutdown policy, MPI headers, timestamp synchronization, NVMe page-size
+handling, resource cleanup, and a driver-version update. It specifically
+identifies excluding corrupt queue IDs from `pend_ios` accounting as the
+v5 change to patch 5. The isolated apply and compile checks confirmed
+patch 5 can stand alone here. [Series cover letter](https://lore.kernel.
+org/r/20260916082705.44712-1-ranjan.kumar@broadcom.com)
+
+**4.5 Record:** Direct lore web requests returned HTTP 403, and the
+stable-list query through `b4` returned an error. I repeated the exact-
+subject and `mpi3mr`/`timer slack` searches against a public-inbox
+mirror. Both returned “No results found.” I found no stable-specific
+technical objection or nomination in those searches. [Stable archive
+search](https://lore-
+kernel.gnuweeb.org/stable/?q=%22extended+IRQ+poll+sleep%22)
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The ten modified functions are listed in Phase 2. No
-  function is added. Semcode was unavailable, so I used `git grep -p`,
-  the diff, and direct source inspection.
-- **5.2 Record:** The decoder is called by `ufshcd_exec_dev_cmd()` and
-  the advanced RPMB handler. The changed branch handles Query responses.
-  Flag helpers serve device initialization, background operations,
-  WriteBooster, and sysfs. Ordinary attribute helpers serve clock
-  configuration, exception handling, WriteBooster, sysfs, hwmon, and TX
-  equalization. Qword callers include timestamp setup, TX equalization,
-  and sysfs. The descriptor retry wrapper calls
-  `__ufshcd_query_descriptor()` and is used by descriptor and sysfs
-  string readers. `ufshcd_read_desc_param()` serves unit, device,
-  geometry, power, string, and sysfs reads. `ufshcd_read_string_desc()`
-  serves device identification and sysfs. [Core management
-  path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383) · [Sysfs
-  queries](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:1486)
-- **5.3 Record:** The single-query helpers call `ufshcd_exec_dev_cmd()`,
-  which issues the command, decodes its completion, and releases the
-  management command. Query construction copies the outgoing opcode and
-  IDN into the fields used by the new debug message. The wrappers retain
-  their unlock and free paths. [Request construction](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:2862) · [Command
-  execution](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383)
-- **5.4 Record:** The reported path is `ufshcd_post_device_init()` or
-  `__ufshcd_wl_resume()` → `ufshcd_set_timestamp_attr()` →
-  `ufshcd_query_attr_qword()` → `ufshcd_exec_dev_cmd()` →
-  `ufshcd_dev_cmd_completion()`. Userspace can also reach Query handling
-  through readable sysfs attributes. [Initialization](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:9436) · [Resume](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:10570) · [Sysfs qword
-  read](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:590)
-- **5.5 Record:** Nearby code already uses `-EOPNOTSUPP` when a logical
-  unit has no unit descriptor. The descriptor retry loop also already
-  distinguishes terminal errors. Both patterns support the candidate’s
-  interpretation. [Unit descriptor helper](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:3996) · [Descriptor retry
-  loop](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3782)
+**5.1 Record:** Semcode was unavailable. I used the diff hunk headers,
+`git grep`, and local function bodies to identify the four modified
+functions listed in Phase 2.
 
-### Phase 6 — Applicability to the local tree
+**5.2 Record:** The direct callers establish the execution contexts.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The generic `-EINVAL` decoder and
-  three-attempt retry limit are both present. [Kernel
-  version](/home/sasha/linux-cve/Makefile:2) · [Retry
-  limit](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:62) ·
-  [Decoder](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3282)
-- **6.2 Record:** `git apply --check --verbose` accepted all ten hunks,
-  each with a 24-line offset. I applied the exact patch to a temporary
-  copy of the local source and successfully built
-  `drivers/ufs/core/ufshcd.o` for x86-64 with `CONFIG_SCSI_UFSHCD=y`. No
-  backport edits were needed.
-- **6.3 Record:** The local quirk table suppresses timestamp writes for
-  two other Kioxia models. It contains neither Wu’s reported model nor a
-  generic response-code fix. The current timestamp caller still logs
-  every nonzero result. [Quirk table](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:318) · [Timestamp
-  caller](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9263)
+| Modified function | Verified callers or registration |
+|---|---|
+| `mpi3mr_process_admin_reply_q()` | Primary ISR, threaded poller,
+watchdog work, and task-management completion handling |
+| `mpi3mr_process_op_reply_q()` | Primary ISR, threaded poller, block
+multiqueue poll callback, request submission when the queue is full, and
+the pending-I/O drain helper |
+| `mpi3mr_isr_poll()` | Registered as the secondary IRQ handler on
+non-`PREEMPT_RT` builds |
+| `mpi3mr_process_op_reply_desc()` | Called by
+`mpi3mr_process_op_reply_q()` |
+
+**5.3 Record:** The queue drain reads descriptors, invokes the
+descriptor handler, conditionally reposts a reply buffer, writes the
+hardware consumer index, and accounts for pending I/O. The normal
+operational descriptor path resolves a SCSI command and calls
+`scsi_done()`. The poller drains queues, conditionally sleeps, and re-
+enables the IRQ. These uses explain why ring progress, command
+completion, and pending-I/O accounting must be examined separately.
+[Operational drain](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:561) · [IRQ
+registration](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:798)
+· [SCSI completion](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3734)
+
+**5.4 Record:** I traced normal I/O from `scsi_queue_rq()` through
+`scsi_dispatch_cmd()`, the host template’s `mpi3mr_qcmd()`, and
+`mpi3mr_op_request_post()`. Completion returns through the IRQ handlers
+or the SCSI multiqueue poll callback. Ordinary I/O on a device using
+this driver therefore exercises the affected code. I found no evidence
+that an unprivileged process controls the firmware reply fields. [SCSI
+dispatch](/home/sasha/linux-cve/drivers/scsi/scsi_lib.c:1929) · [Driver
+host template](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5410) · [Block poll
+callback](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:653)
+
+**5.5 Record:** The NVMe PCI completion loop uses `dma_rmb()` between
+its phase test and completion processing, providing a local comparison
+for the ordering fix. I also checked the sibling `mpi3mr` admin
+descriptor handler. On a failed lookup it can return with a nonzero
+`reply_dma` still set. The candidate’s address-clearing fix covers
+operational replies only. [NVMe completion ordering](/home/sasha/linux-
+cve/drivers/nvme/host/pci.c:1628) · [Admin address
+handling](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:402)
+
+### Phase 6 — Applicability to v7.3.6
+
+**6.1 Record:** All three files exist and matched HEAD before the check.
+Direct inspection found the 20 µs constant, the sleep before the
+pending-count check, the unchecked queue lookup, phase checks without
+DMA barriers, and the explicit panic. [Sleep
+constant](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr.h:180) ·
+[Local poll loop](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:751)
+
+**6.2 Record:** `git apply --check --verbose` passed. The header hunk
+moved by −2 lines and the OS hunk by +17 lines. I applied the patch with
+zero fuzz to a temporary driver copy and compiled it against this
+checkout’s prepared 7.3.6 headers, enabling the driver for that build.
+Both changed translation units compiled, and Kbuild linked `mpi3mr.o`.
+
+I also exercised the patched `mpi3mr_isr_poll()` body with simulated
+normal completions. One completion produced zero sleeps. Two successive
+completions produced one sleep request with arguments `(2, 20)`. Both
+cases drained the queue and re-enabled the IRQ exactly once. This
+verifies the polling control flow. Hardware timing, DMA behavior, and
+RAID throughput were not exercised. The initial sandbox and patch-tool
+attempts failed because `/tmp` had exhausted its inodes. The retries
+completed using temporary workspace storage. The tracked driver sources
+were unchanged.
+
+**6.3 Record:** Path-limited history searches and direct code comparison
+found no equivalent local fix. The reply-frame validator already rejects
+malformed addresses, which makes the still-present operational `panic()`
+particularly relevant to this tree. [Validator](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:124) · [Caller](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3510)
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** This is shared UFS host-controller code
-  under SCSI. Its scope is systems using UFS storage with
-  `CONFIG_SCSI_UFSHCD` enabled. [UFS Kconfig](/home/sasha/linux-
-  cve/drivers/ufs/Kconfig:6)
-- **7.2 Record:** The subsystem is active. The latest 20 local UFS core
-  commits include November changes to auto-hibernation, abort handling,
-  command completion, and clock scaling. Blame establishes the age of
-  this particular bug independently of that activity.
+**7.1 Record:** **IMPORTANT, driver-specific.** Kconfig identifies
+`CONFIG_SCSI_MPI3MR` as the Broadcom MPI3 storage and RAID controller
+driver and requires PCI and SCSI. The sampled local build configuration
+had the driver disabled, so I enabled it for the isolated compile check.
+The verdict concerns the checked-out kernel source available to users
+who enable that driver. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/Kconfig:3)
+
+**7.2 Record:** The latest 20 path-limited driver and SCSI history
+entries show active maintenance, including fixes to reply-frame access,
+sense-buffer access, PCI error recovery, and firmware-event lifetime.
+Blame establishes that the specific unchecked write and panic predate
+this recent work.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users have UFS hardware that returns `0xFD`
-  for a requested IDN. The verified field example is the Kioxia model
-  above. The fix also covers flag and ordinary attribute requests
-  through the same decoder. [Hardware
-  report](https://lists.openwall.net/linux-kernel/2026/09/10/207)
-- **8.2 Record:** The reported trigger is device initialization or a
-  runtime resume that restores the device to active power mode. It
-  requires no race. An unprivileged reader can also initiate relevant
-  queries through mode-`0444` sysfs attributes when exposed. The device
-  determines the response. [Resume condition](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:10565) · [Sysfs
-  attribute](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:657) ·
-  [Attribute permissions](/home/sasha/linux-
-  cve/include/linux/device.h:201)
-- **8.3 Record:** **MEDIUM** for recurring false storage errors and
-  unnecessary device commands. The timestamp helper returns `void`, and
-  its caller continues after a rejected write. The report establishes
-  misleading diagnostics during normal operation. It supplies no
-  evidence of failed resume, lost I/O, corruption, or a security impact.
-  [Timestamp implementation](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:9263) · [Reported
-  symptoms](https://lists.openwall.net/linux-kernel/2026/09/10/207)
-- **8.4 Record:** **Moderate benefit, low regression risk.** A flag or
-  ordinary attribute rejection saves two commands per retry-wrapper
-  invocation. The reported timestamp case loses two lower-level error
-  messages immediately. The identifiable risks are the observable errno
-  change, the unit-descriptor fallback, and reduced error-level
-  visibility for any `0xFD` response. The opcode and IDN remain
-  available through `dev_dbg()`.
+**8.1 Record:** The completion fixes affect systems using an MPI3
+controller with `CONFIG_SCSI_MPI3MR` enabled. The sleep change has
+narrower scope: the dedicated poll handler is registered on
+non-`PREEMPT_RT` builds, and the ISR checks `threaded_isr_poll`, which
+defaults to true. The reported throughput impact is specific to the
+author’s direct-attached NVMe RAID10 configuration. [Polling
+switch](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:25) · [IRQ
+selection](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:798)
+
+**8.2 Record:** Normal I/O can activate threaded polling when the driver
+requests it and work is pending. The unchecked write and panic
+additionally require an invalid firmware reply field. Their production
+frequency and unprivileged triggerability are unverified. [Poll
+activation](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:716) ·
+[Submission-side pending count](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:2649)
+
+**8.3 Record:** **CRITICAL conditional failure severity.** A rejected
+operational address reaches an explicit host panic. An invalid queue ID
+can direct a write outside the request-queue array. Those consequences
+follow from the local code. The approximately 7% throughput regression
+is a separate, author-reported performance impact. [Unchecked
+write](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:591) ·
+[Panic](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3512)
+
+**8.4 Record:** **High benefit, moderate regression risk.** The patch
+removes two severe failure paths and restores a sleep range compatible
+with this tree’s timers. Risk comes from changing a storage completion
+hot path, adding DMA barriers, and altering poll timing. The clean build
+and normal-path test reduce implementation uncertainty. CPU cost, real-
+device throughput, and recovery of the individual malformed completion
+remain unmeasured.
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes a field report, a
-  hardware-tested series, a permanent protocol rejection that the local
-  kernel retries, a clean apply, and a successful local object build.
-  The limitations are the remaining timestamp-caller message, the errno
-  change visible to some callers, and the absence of a standalone
-  hardware run or measured latency improvement.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
+**9.1 Record:** The strongest evidence for backporting is the locally
+verified unchecked write and panic, supported by the DMA ordering check,
+timer history, clean application, and successful build. The evidence
+against is the breadth of behavior changed in one hot path, the retained
+unbounded polling condition, and the lack of independent hardware
+testing. I did not give decision weight to a claimed local double-
+decrement, a claimed existing stuck-descriptor loop, a specific field
+failure rate, or an unverified 7% improvement on v7.3.6.
+
+**9.2 Record:** I checked the six requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Explicit device result,
-preserved cleanup, successful local build, and hardware testing of the
-series. |
-| Fixes a real user bug | PASS | Wu documented the device, firmware,
-trigger, and three diagnostics. |
-| Important enough for stable | PASS | A compliant storage device
-produces recurring errors during normal operation, and the shared retry
-policy can reissue definitively rejected commands. |
-| Small and contained | PASS | One driver file, 23 insertions and six
-deletions, all handling the same response. |
-| No new feature or API | PASS | Existing requests and interfaces are
-used throughout. Some callers observe a more specific errno. |
-| Applies to this tree | PASS | All ten hunks apply directly and the
-patched object builds. |
+| Obviously correct and tested | PASS, with limited test coverage |
+Verified the bounds, ordering, counter split, and error exit by
+inspection. The patched driver built and the normal poll-exit test
+passed. Hardware behavior remains unverified. |
+| Fixes a real user-affecting bug | PASS | A rejected operational reply
+address currently panics the host. The author also identifies a concrete
+storage configuration with a throughput loss. |
+| Important issue | PASS | Host panic and potential out-of-bounds kernel
+write. |
+| Small and contained | PASS on functional scope | +56/−8 in one driver.
+The local document’s 100-line size guideline is a caveat: the default
+diff has 125 hunk lines including context, or 88 with one context line.
+|
+| No new features or APIs | PASS | The changes are internal to existing
+queue processing and IRQ polling. |
+| Applies to this checkout | PASS | Clean `git apply --check`, zero-fuzz
+application, successful compilation and object link. |
 
-- **9.3 Record:** This qualifies as a hardware interoperability bug fix
-  under the ordinary stable rules. It adds no model quirk, device ID, DT
-  entry, build fix, or documentation exception.
-- **9.4 Record:** The candidate has standalone value on `v7.3.6`. The
-  companion is needed for suppressing subsequent timestamp writes, while
-  the shared decoder and retry fixes are worth taking on their own.
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build-fix, or
+documentation exception is needed. This qualifies on storage-driver
+correctness.
 
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a path-limited subject search and read its
-complete message, four trailers, and local `0xFD` definition. |
-| 2 | Used `git show --numstat`, inspected all ten hunks and their
-cleanup labels, and ran `git diff --check`. Confirmed `+23/−6` with no
-whitespace errors. |
-| 3 | Ran line-limited `git blame`, inspected the originating diff and
-companion commit, and checked ancestry against `HEAD` and release tags.
-Path-limited file and author histories established the retry origins and
-contributor context. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the six-message
-submission and four-message hardware thread. Direct Lore web requests
-failed, so I cross-checked the mailboxes against public archive copies.
-Stable-specific mailbox queries returned no matches. |
-| 5 | Traced callers with `git grep -p` and read request construction,
-completion, wrapper cleanup, sysfs, initialization, and resume paths.
-Checked the existing `-EOPNOTSUPP` consumer in logical-unit
-initialization. |
-| 6 | Checked `git describe HEAD`, Makefile version, quirk entries,
-local file history, and exact patch application. Built the patched
-object in `/tmp` and verified it was an x86-64 relocatable object. The
-reviewed source file still matches `HEAD`. |
-| 7 | Checked UFS Kconfig, Kbuild, `MAINTAINERS`, and the latest 20
-local UFS core commits. |
-| 8 | Cross-checked the three reported timestamp messages against their
-call sites. Counted flag and attribute attempts from the loop bound.
-Checked the timestamp return type, resume condition, sysfs errno
-propagation, and read permissions. |
-| 9 | Read the local stable rules and assessed the candidate
-independently of its companion. **Unverified:** standalone hardware
-behavior on this checkout, prevalence beyond the reported device, and
-elapsed-time savings. The full JEDEC text was unavailable for
-independent inspection. Its interpretation is attributed to the patch
-author and corroborated by the kernel constant and device report. |
+**9.4 Record:** Backport the commit to **v7.3.6**. The locally verified
+prevention of a host panic and an unchecked kernel write justifies the
+change even without relying on the reported throughput percentage.
 
 **YES**
 
- drivers/ufs/core/ufshcd.c | 29 +++++++++++++++++++++++------
- 1 file changed, 23 insertions(+), 6 deletions(-)
+ drivers/scsi/mpi3mr/mpi3mr.h    |  2 +-
+ drivers/scsi/mpi3mr/mpi3mr_fw.c | 54 ++++++++++++++++++++++++++++++---
+ drivers/scsi/mpi3mr/mpi3mr_os.c |  8 +++--
+ 3 files changed, 56 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 2c1a14e25099a..07e4adc497ce7 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -3286,6 +3286,11 @@ ufshcd_dev_cmd_completion(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+diff --git a/drivers/scsi/mpi3mr/mpi3mr.h b/drivers/scsi/mpi3mr/mpi3mr.h
+index 29c1f137e2fe6..f4d604c36ebc6 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr.h
++++ b/drivers/scsi/mpi3mr/mpi3mr.h
+@@ -179,7 +179,7 @@ extern atomic64_t event_counter;
+ #define MPI3MR_DEFAULT_SDEV_QD	32
  
- 		if (response == 0) {
- 			err = ufshcd_copy_query_response(hba, lrbp);
-+		} else if (response == QUERY_RESULT_INVALID_IDN) {
-+			err = -EOPNOTSUPP;
-+			dev_dbg(hba->dev, "%s: unsupported opcode 0x%x idn 0x%x\n",
-+				__func__, lrbp->ucd_req_ptr->qr.opcode,
-+				lrbp->ucd_req_ptr->qr.idn);
- 		} else {
- 			err = -EINVAL;
- 			dev_err(hba->dev, "%s: unexpected response in Query RSP: %x\n",
-@@ -3448,6 +3453,8 @@ static int ufshcd_query_flag_retry(struct ufs_hba *hba,
+ /* Definitions for Threaded IRQ poll*/
+-#define MPI3MR_IRQ_POLL_SLEEP			20
++#define MPI3MR_IRQ_POLL_SLEEP			2
+ #define MPI3MR_IRQ_POLL_TRIGGER_IOCOUNT		8
  
- 	for (retries = 0; retries < QUERY_REQ_RETRIES; retries++) {
- 		ret = ufshcd_query_flag(hba, opcode, idn, index, flag_res);
-+		if (ret == -EOPNOTSUPP)
-+			return ret;
- 		if (ret)
- 			dev_dbg(hba->dev,
- 				"%s: failed with error %d, retries %d\n",
-@@ -3514,7 +3521,8 @@ int ufshcd_query_flag(struct ufs_hba *hba, enum query_opcode opcode,
+ /* Definitions for the controller security status*/
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_fw.c b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+index 3fb2a797ed766..80603d84a8f47 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_fw.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+@@ -489,6 +489,12 @@ int mpi3mr_process_admin_reply_q(struct mpi3mr_ioc *mrioc)
+ 		return 0;
  	}
  
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev,
- 			"%s: Sending flag query for idn %d failed, err = %d\n",
-@@ -3579,7 +3587,8 @@ int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
- 	}
- 
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
- 				__func__, opcode, idn, index, err);
-@@ -3617,6 +3626,8 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba,
- 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
- 		ret = ufshcd_query_attr(hba, opcode, idn, index,
- 						selector, attr_val);
-+		if (ret == -EOPNOTSUPP)
-+			return ret;
- 		if (ret)
- 			dev_dbg(hba->dev, "%s: failed with error %d, retries %d\n",
- 				__func__, ret, retries);
-@@ -3678,6 +3689,8 @@ int ufshcd_query_attr_qword(struct ufs_hba *hba, enum query_opcode opcode,
- 	}
- 
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, selector %d, err = %d\n",
- 			__func__, opcode, idn, index, sel, err);
-@@ -3741,7 +3754,8 @@ static int __ufshcd_query_descriptor(struct ufs_hba *hba,
- 	}
- 
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
- 				__func__, opcode, idn, index, err);
-@@ -3784,7 +3798,7 @@ int ufshcd_query_descriptor_retry(struct ufs_hba *hba,
- 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
- 		err = __ufshcd_query_descriptor(hba, opcode, idn, index,
- 						selector, desc_buf, buf_len);
--		if (!err || err == -EINVAL)
-+		if (!err || err == -EINVAL || err == -EOPNOTSUPP)
++	/*
++	 * Ensure that the descriptor payload is read only after
++	 * the phase bit check is complete.
++	 */
++	dma_rmb();
++
+ 	do {
+ 		if (mrioc->unrecoverable || mrioc->io_admin_reset_sync)
  			break;
+@@ -509,6 +515,13 @@ int mpi3mr_process_admin_reply_q(struct mpi3mr_ioc *mrioc)
+ 		if ((le16_to_cpu(reply_desc->reply_flags) &
+ 		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase)
+ 			break;
++
++		/*
++		 * Ensure that the descriptor payload is read only after
++		 * the phase bit check is complete.
++		 */
++		dma_rmb();
++
+ 		if (threshold_comps == MPI3MR_THRESHOLD_REPLY_COUNT) {
+ 			writel(admin_reply_ci,
+ 			    &mrioc->sysif_regs->admin_reply_queue_ci);
+@@ -580,15 +593,33 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
+ 	reply_desc = mpi3mr_get_reply_desc(op_reply_q, reply_ci);
+ 	if ((le16_to_cpu(reply_desc->reply_flags) &
+ 	    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase) {
++		/* Recheck under in_use before releasing, to avoid a reclaim race */
++		dma_rmb();
++		if ((le16_to_cpu(reply_desc->reply_flags) &
++		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) == exp_phase)
++			goto process_desc;
+ 		atomic_dec(&op_reply_q->in_use);
+ 		return 0;
  	}
++process_desc:
++	/*
++	 * Ensure that the descriptor payload is read only after
++	 * the phase bit check is complete.
++	 */
++	dma_rmb();
  
-@@ -3833,6 +3847,8 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
- 	ret = ufshcd_query_descriptor_retry(hba, UPIU_QUERY_OPCODE_READ_DESC,
- 					    desc_id, desc_index, 0,
- 					    desc_buf, &buff_len);
-+	if (ret == -EOPNOTSUPP)
-+		goto out;
- 	if (ret) {
- 		dev_err(hba->dev, "%s: Failed reading descriptor. desc_id %d, desc_index %d, param_offset %d, ret %d\n",
- 			__func__, desc_id, desc_index, param_offset, ret);
-@@ -3919,8 +3935,9 @@ int ufshcd_read_string_desc(struct ufs_hba *hba, u8 desc_index, u8 **buf, enum u
- 	ret = ufshcd_read_desc_param(hba, QUERY_DESC_IDN_STRING, desc_index, 0,
- 				     (u8 *)uc_str, QUERY_DESC_MAX_SIZE);
- 	if (ret < 0) {
--		dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
--			QUERY_REQ_RETRIES, ret);
-+		if (ret != -EOPNOTSUPP)
-+			dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
-+				QUERY_REQ_RETRIES, ret);
- 		str = NULL;
- 		goto out;
- 	}
+ 	do {
+ 		if (mrioc->unrecoverable || mrioc->io_admin_reset_sync)
+ 			break;
+ 
+ 		req_q_idx = le16_to_cpu(reply_desc->request_queue_id) - 1;
++
++		if (unlikely(req_q_idx >= mrioc->num_op_req_q)) {
++			ioc_err(mrioc, "Invalid request queue id %d, skipping reply\n",
++			    req_q_idx + 1);
++			goto next_reply;
++		}
++
+ 		op_req_q = &mrioc->req_qinfo[req_q_idx];
+ 
+ 		WRITE_ONCE(op_req_q->ci, le16_to_cpu(reply_desc->request_queue_ci));
+@@ -597,8 +628,9 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
+ 
+ 		if (reply_dma)
+ 			mpi3mr_repost_reply_buf(mrioc, reply_dma);
+-		num_op_reply++;
+ 		threshold_comps++;
++next_reply:
++		num_op_reply++;
+ 
+ 		if (++reply_ci == op_reply_q->num_replies) {
+ 			reply_ci = 0;
+@@ -608,8 +640,19 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
+ 		reply_desc = mpi3mr_get_reply_desc(op_reply_q, reply_ci);
+ 
+ 		if ((le16_to_cpu(reply_desc->reply_flags) &
+-		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase)
++		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase) {
++			dma_rmb();
++			if ((le16_to_cpu(reply_desc->reply_flags) &
++			    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) == exp_phase)
++				goto reply_ready;
+ 			break;
++		}
++reply_ready:
++		/*
++		 * Ensure that the descriptor payload is read only after
++		 * the phase bit check is complete.
++		 */
++		dma_rmb();
+ #ifndef CONFIG_PREEMPT_RT
+ 		/*
+ 		 * Exit completion loop to avoid CPU lockup
+@@ -759,11 +802,12 @@ static irqreturn_t mpi3mr_isr_poll(int irq, void *privdata)
+ 			num_op_reply +=
+ 			    mpi3mr_process_op_reply_q(mrioc,
+ 				intr_info->op_reply_q);
++		if (!atomic_read(&intr_info->op_reply_q->pend_ios))
++			break;
+ 
+-		usleep_range(MPI3MR_IRQ_POLL_SLEEP, MPI3MR_IRQ_POLL_SLEEP + 1);
++		usleep_range(MPI3MR_IRQ_POLL_SLEEP, 10 * MPI3MR_IRQ_POLL_SLEEP);
+ 
+-	} while (atomic_read(&intr_info->op_reply_q->pend_ios) &&
+-	    (num_op_reply < mrioc->max_host_ios));
++	} while (num_op_reply < mrioc->max_host_ios);
+ 
+ 	intr_info->op_reply_q->enable_irq_poll = false;
+ 	enable_irq(intr_info->os_irq);
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_os.c b/drivers/scsi/mpi3mr/mpi3mr_os.c
+index 36102e12489ac..eefd7cf48dcc6 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_os.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_os.c
+@@ -3562,8 +3562,12 @@ void mpi3mr_process_op_reply_desc(struct mpi3mr_ioc *mrioc,
+ 		scsi_reply = mpi3mr_get_reply_virt_addr(mrioc,
+ 		    *reply_dma);
+ 		if (!scsi_reply) {
+-			panic("%s: scsi_reply is NULL, this shouldn't happen\n",
+-			    mrioc->name);
++			ioc_err(mrioc, "scsi_reply is NULL, invalid reply_frame_address\n");
++			/*
++			 * Do not let the caller repost an address that
++			 * failed virt-addr lookup back to the hardware.
++			 */
++			*reply_dma = 0;
+ 			goto out;
+ 		}
+ 		host_tag = le16_to_cpu(scsi_reply->host_tag);
 -- 
 2.53.0
 
