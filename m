@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874743;
-	b=czN4HdOYueqlFNs80dtDXPSHQrRN1NwGvXiW0MPX65qC0yIpvonOtfvk5GWa3knNoEFJ
-	 y+U3XvsK6bMXNmnHQV3a/6QO/66fY8G94wiy0IaRms5mxbOUDKMfXkzuXrPWrEJlZ6zfi
-	 J7PlEnXdOIzN2/2XdYJYxJ85gfSuAwwt6uzenbtoYDjFjsESDx7VhHUf9WyqZzPA02zME
-	 22RrWdPGSXbs49jaxXwgWKSFOhC09qqvkIgCvaaewRznNcxPjPk191S1YG/+J5/p5Lmo2
-	 0ax3PxF/sGDcqBls+sKTUmwBNtNNOzjTex97yN82UC5+yiWD2E1+X1woZRqSHuiZu5A==
+	t=1797874841;
+	b=nzA+LILb+Vs7AmUBTqheVx/I07ycug+7Og//4UG32cTSAAyl7hdMrve1P7+HUBTAgPzV
+	 VJC53ZUnsBvXN6o2BUrch1ODRv+z+rQ2WS13vtpvhBehKmGLePpao6cdK+BAZd5ShfB8F
+	 dYDnJ73tC1sDK6OMqnpNrT72YwAWy+Fh2RoE1jcodoBoC4HFzV9TZDj0bDqhaXqA2TdqC
+	 dJ4GF85ZnkYH3XgbaO3f7Xr7jxp+hSvk4OuQS8Zjb8+DBX037bQuKM1I578fGP8STE6hr
+	 sr/HiIOX3mdmPFjDtwx/z0apTWqE3dNZpgPonWmpo+xT2Jz7vMR66h8JR5hfxHaZW3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874841;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=;
-	b=cjIvQ6OILZKG9P/14KJXf6U42oAdPq0OFXc5fjoTwAV+YKA9K5xuYzjsAk3sXZ7Q+K11
-	 IbYvHTreEpe8L8nCPlyPG1rSLyrZGZRinCMjiJYfmhzcjQttmROEsEkpIgZQvUCHnAicD
-	 ZpvaC605+NOYFRbEJvr6A+w5qtx9fjz3n3Ia4QbkJHVwG+EZStC5Ka9Cq7ip1xVjzY8Dw
-	 f8TdwtYRlFHV4be6UAfIngB72KsNfDjdirPzQ+AFSgXwOypUGx5Zs4YnxEYpdIq0Nb8Eh
-	 yBXgDZA2w+GK65RRgEvpiH+2kwPE/32+IgkarEr9ygZVssdESFGTX+31pU3XLhYPOrw==
+	bh=DZENVvLkyxlBYk8axRL06wKmdaEDTZKN+Iawg6mUD+8=;
+	b=uixYiLWgCdnpEj0XLGqATD+js5Equ3AJxNTm4qiHehLv24Yg6W7vg2hNDdP6Vlit58ST
+	 sRmKD4A9/FoKPs+LQ5qQBN5/QY/phOvG8ILxwI7xelqJFcO7OkTrCMurFpP24eXekGq6j
+	 orXujsH7cRlsh6E6Yx1E0Mo7jlP+8VPOz3mn6DRTvLxWHfxGjj6UGvv1tn7X7y8N0hxrB
+	 /kK5jXohw/HJCLE0mTbAFPTYeueI7NbUPCdMlNcuxN0w+urYBgcPXSXtEAmfWlkrQyrXP
+	 DvcdhlBPECuCjzPUBc3rbAW1JNU0SeXiy/w7TNNmA/lmafjeKFb+bNIgIRv23t22XHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqNUiM8a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbPmR5Z9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E38760B83FA;
-	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C1A615311D;
+	Mon, 21 Dec 2026 17:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqNUiM8a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD24C1F000DA;
-	Mon, 21 Dec 2026 17:39:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbPmR5Z9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B89E1F000E7;
+	Mon, 21 Dec 2026 17:40:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874743;
-	bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=;
+	s=k20260515; t=1797874841;
+	bh=DZENVvLkyxlBYk8axRL06wKmdaEDTZKN+Iawg6mUD+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JqNUiM8aaLpXnl1cgIXBEBLkOaQKuPzNh4wGKpsusKP/nXiz9wbKLBftwdJGWIh2p
-	 BCrZnPtcftUpGjMJ0xKJl9TuN9YOopszYWXOnYdA7mxmhGTO1Aank7xCfy9mMI2p01
-	 hAUCkxAdWX03X12mpLvynaypclx98zSPSPUXYabMDilBZmEK1mRoRHfIOlpCz8CHqt
-	 3X7d+PHG0q7aZtwmcV58KbPcfAiKArq5bhwOBbFtmeQ9DZ5mNKnENrhara7ZW5QmrX
-	 sM78mlqJpgjetCddqnirenQYuB0uFZjeoDOVm3VxpM077KpGEhalHs0maFte0s53oO
-	 P9nYf+08RqRgA==
+	b=kbPmR5Z913AykbUQGPGxcT2Sz9FGwWfZ+rkiFI2IeSTTsuq/4Af1UB1eSlBeaR0Jd
+	 pPtH6UqEziow9+dxaLePlTNFFrfZgl6c9OqqBZOmRVRXgWN/mo7wPeyFRHHL9GCFAE
+	 auW09jr7WWFsclh8/QHiKNqRpPR1+H8vUCiYVIchNGMPmfRFejyQF7PhTz3E7jSH90
+	 JHGhfhgZ6m0gPkpkGrvjsAYPcXvNuTPIVnfdSvzuDUUmtSdODT2vO5I6tT5W+1OJDE
+	 P5I8ToaLkDlA8gJHUg5R78yZwqjih+pj/00m58IoFWiQulegjzi0vf9Atyr/2N701d
+	 gimydN6OG2UqQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shawn Lin <shawn.lin@rock-chips.com>,
+Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	agross@kernel.org,
+	andersson@kernel.org,
 	jejb@linux.ibm.com,
 	martin.petersen@oracle.com,
-	heiko@sntech.de,
+	linux-arm-msm@vger.kernel.org,
 	linux-scsi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: rockchip: Improve RX noise immunity
-Date: Mon, 21 Dec 2026 12:02:31 -0500
-Message-ID: <20261221171316.1184659-836-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: ufs: ufs-qcom: Enable only lane clocks in lane clock APIs
+Date: Mon, 21 Dec 2026 12:03:26 -0500
+Message-ID: <20261221171316.1184659-891-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,303 +75,411 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shawn Lin <shawn.lin@rock-chips.com>
+From: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
 
-[ Upstream commit c84374cf4d2cb0c6efff91f7a37e85656cbbd593 ]
+[ Upstream commit f07317a8d57f382ec505597816271dd72ffa20c7 ]
 
-Program VND_RX_SAVE_DET_CTRL for each RX lane to raise the receiver's
-tolerance against short transients on the incoming signal, as recommended
-by the Rockchip PHY team.
+ufs_qcom_enable_lane_clks() and ufs_qcom_disable_lane_clks() currently
+use clk_bulk_prepare_enable()/clk_bulk_disable_unprepare() on the entire
+host->clks array obtained from devm_clk_bulk_get_all(). This array
+contains all device clocks, not just lane symbol clocks.
 
-Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-Link: https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid
+Since the UFS core framework already manages the non-lane clocks via the
+setup_clocks callback, the bulk enable/disable in the lane clock APIs
+resulted in duplicate reference count increments on those shared
+clocks. The extra enable counts were never balanced by a corresponding
+disable from the framework's clock gating path, preventing the clock
+reference counts from reaching zero and ultimately blocking CXO shutdown
+during low-power states.
+
+Fix this by restricting the lane clock APIs to only prepare/enable and
+disable/unprepare the three lane symbol clocks (tx_lane0_sync_clk,
+rx_lane0_sync_clk, rx_lane1_sync_clk), leaving the handling of all other
+clocks to the UFS core framework. The lane clocks are now acquired
+individually via devm_clk_get() instead of being looked up in the bulk
+clock array.
+
+Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c84374cf4d2c` to the checked-out Linux v7.3.6 tree.** Its
-RK3576 UFS driver omits a per-lane receiver setting recommended by
-Rockchip’s PHY team. The exact register, lane selectors, and value also
-appear in the RK3576 U-Boot driver. The Linux patch applies unchanged,
-and I cross-compiled the patched driver for arm64. The evidence supports
-a hardware reliability workaround. Its effect on field failure rates
-remains unmeasured. [Original submission](https://patch.msgid.link/20261
-029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid) ·
-[U-Boot driver](https://raw.githubusercontent.com/u-boot/u-
-boot/v2026.01/drivers/ufs/ufs-rockchip.c)
+**Backport `f07317a8d57f` to the checked-out v7.3.6 tree.** On this
+tree, resuming from an off link can enable the same clocks twice through
+the Qualcomm driver. Its Boolean flag records only one enable, so a
+later disable can leave a reference outstanding even after the UFS core
+releases its own. The author reports that this prevents CXO shutdown.
+The patch applies cleanly, the patched driver builds for ARM64, and a
+focused test reproduced the reference imbalance before the fix and
+verified the corrected behavior. [Qualcomm clock
+helpers](/home/sasha/linux-cve/drivers/ufs/host/ufs-qcom.c:345) · [UFS
+resume path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:10514) ·
+[Original submission](https://lore.kernel.org/linux-
+scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `scsi: ufs: rockchip`. Action `Improve`. The
-  stated intent is to increase the receiver’s tolerance to short
-  transients on the incoming UFS signal.
-- **1.2 Record:** All three trailers are `Signed-off-by: Shawn Lin
-  <shawn.lin@rock-chips.com>`, the `Link:` to the original submission,
-  and `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`.
-  There are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or
-  stable trailers.
-  [Commit](https://git.kernel.org/mkp/scsi/c/c84374cf4d2c) · [Link trail
-  er](https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a
-  754e936270e5fb6a1@changeid)
-- **1.3 Record:** Lin identifies the electrical condition and attributes
-  the remedy to the Rockchip PHY team. The message gives no affected
-  kernel version, error log, reproduction procedure, or observed I/O
-  failure.
-- **1.4 Record:** “Improve” describes a hardware workaround here. The
-  patch programs a specific receiver attribute that the existing PHY
-  initialization omits. It makes no throughput claim.
+- **1.1 Record:** Subsystem `scsi: ufs: ufs-qcom`. Action verb `Enable`.
+  The stated intent is to restrict the Qualcomm lane-clock helpers to
+  lane symbol clocks.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Nitin Rawat
+  <nitin.rawat@oss.qualcomm.com>`, `Reviewed-by: Manivannan Sadhasivam
+  <manivannan.sadhasivam@oss.qualcomm.com>`, `Link: https://patch.msgid.
+  link/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com`, and
+  `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. There
+  is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. [Upstream
+  commit](https://git.kernel.org/mkp/scsi/c/f07317a8d57f)
+- **1.3 Record:** The author reports that extra enable references on
+  shared clocks block CXO shutdown during low-power states. The message
+  gives the mechanism and symptom, with no affected release, board,
+  power measurement, crash trace, or reproduction procedure.
+  [Submission](https://lore.kernel.org/linux-
+  scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
+- **1.4 Record:** Despite the subject’s use of “Enable,” this is a clock
+  reference-counting fix. The diff also restores the missing guard
+  against repeated enables.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `drivers/ufs/host/ufs-rockchip.c`, one
-  insertion, zero deletions. The sole hunk changes
-  `ufs_rockchip_rk3576_phy_init()`. [Local initialization
-  code](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:60)
-- **2.2 Record:** Previously, each lane’s RX setup ended after
-  programming `VND_RX_POWER_SAVING_CTRL`. The patch then writes `0x18`
-  to `VND_RX_SAVE_DET_CTRL`, while vendor PHY configuration is enabled.
-  The existing two-iteration loop selects RX lanes `0x4` and `0x5`.
-  [Lane and register definitions](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-rockchip.h:15)
-- **2.3 Record:** The mechanism is RK3576 receiver configuration. The
-  driver leaves vendor attribute `0x1e` unprogrammed in this sequence.
-  The added local DME command supplies the vendor-recommended value on
-  both lanes.
-- **2.4 Record:** The placement, lane addressing, and value agree with
-  the existing loop and the U-Boot implementation. The added call
-  follows its neighbors in ignoring the return value. A failed write is
-  logged by the DME helper, and this initializer continues. That limits
-  assurance that the setting took effect on a particular device. [DME
-  error handling](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
-  · [U-Boot implementation](https://www.mail-
-  archive.com/u-boot@lists.denx.de/msg556758.html)
+- **2.1 Record:** `drivers/ufs/host/ufs-qcom.c` changes by **+39/−8**
+  and `drivers/ufs/host/ufs-qcom.h` by **+3/−2**. The scope is three
+  static functions and one private host structure.
+- **2.2 Record:** `ufs_qcom_init_lane_clks()` switches from bulk
+  acquisition to named lookups for TX0 and RX0, plus RX1 when
+  `lanes_per_direction > 1`. Lookup errors propagate through
+  `dev_err_probe()`. `ufs_qcom_enable_lane_clks()` now returns
+  immediately when already enabled, enables those clocks in order, and
+  unwinds earlier successes on failure. `ufs_qcom_disable_lane_clks()`
+  releases them in reverse order. The header replaces the bulk array and
+  count with three clock pointers. [Candidate
+  diff](https://git.kernel.org/mkp/scsi/c/f07317a8d57f)
+- **2.3 Record:** The local UFS core tracks its own enable for each
+  clock in `clk_list_head`. The Qualcomm bulk helper independently
+  increments those same clocks, including non-lane clocks. Two
+  successful Qualcomm enables followed by one Qualcomm disable leave an
+  extra reference. The common clock framework skips hardware disable
+  while the count remains positive. [Core clock
+  management](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9853) ·
+  [Clock reference counting](/home/sasha/linux-
+  cve/drivers/clk/clk.c:1251)
+- **2.4 Record:** The unwind matches each successful enable. Single-lane
+  and ACPI paths can leave clock pointers `NULL`, which the clock APIs
+  accept. The main compatibility risk is stricter lookup during probe.
+  All 25 Qualcomm ARM64 UFS controller nodes examined in this checkout
+  had the names required for their lane count. [Clock
+  API](/home/sasha/linux-cve/include/linux/clk.h:1188) · [Single-lane
+  example](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/sm6115.dtsi:1206)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the loop and adjacent RX writes to
-  `d3cbe455d6eb`, Shawn Lin’s initial Rockchip UFS driver. Ancestry
-  checks place its first mainline release at **v6.15** and confirm it is
-  an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. The original driver and
-  its omission are independently identifiable from blame and file
-  history.
-- **3.3 Record:** Local file history includes controller-reset
-  sequencing (`b0ee72db9132`), a GPIOLIB build fix (`cda5f23eed84`), and
-  an include cleanup (`8ad1ddc50d15`). The RX loop still blames to the
-  initial driver. The candidate is standalone.
-- **3.4 Record:** Lin authored the initial driver and subsequent reset,
-  clock-return-value, and GPIOLIB fixes. That establishes direct
-  experience with this driver. Petersen is listed as a SCSI maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24586)
-- **3.5 Record:** The register definition, lane selectors, DME helper,
-  and configuration sequence are all present. The local driver source
-  and header match the candidate’s parent byte-for-byte. No prerequisite
-  backport is needed.
+- **3.1 Record:** Blame attributes bulk acquisition, both bulk
+  operations, and the private bulk fields to `9caef8568831`, “Use
+  clk_bulk APIs for managing lane clocks.” Its diff also removed the
+  already-enabled guard. It first appeared in the v6.8 development cycle
+  and is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. I inspected
+  `9caef8568831` directly. Its stated purpose was to simplify handling
+  and rely on firmware to describe the clocks.
+- **3.3 Record:** `c1553fc105df` subsequently added lane-clock handling
+  during Hibern8 gating. The more recent local `7e7bd62d6dc7` changes
+  the Milos suspend policy. Both leave the bulk operations in place.
+- **3.4 Record:** Nitin Rawat is a recurring Qualcomm UFS contributor.
+  His related changes include `5127be409c6c` on UFS power-down and
+  `720fa0cb59e4` on `ufs_qcom_setup_clocks()`. Reviewer Manivannan
+  Sadhasivam is the listed Qualcomm UFS maintainer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:28105)
+- **3.5 Record:** The patch uses existing clock APIs, the existing lane
+  count, and the existing enable flag. I found no prerequisite commit.
+  The clean application and ARM64 object build independently confirm
+  source compatibility.
 
-### Phase 4 — Mailing lists and hardware evidence
+### Phase 4 — Mailing-list review
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, submitted October 29, 2026. The three-message thread
-  contains Lin’s patch and two replies from Petersen confirming
-  application to the SCSI fixes tree. It contains no requested change,
-  objection, stable nomination, or hardware test result. [Original
-  thread](https://lore.kernel.org/linux-scsi/20261029151030.1.I61cd43e66
-  0b146e49d4380a754e936270e5fb6a1@changeid/T/)
-- **4.2 Record:** The submission went to SCSI maintainers James
-  Bottomley and Martin Petersen. Rockchip maintainer Heiko Stuebner,
-  `linux-rockchip`, and `linux-scsi` were copied. Petersen replied. The
-  other recipients supplied no review in the retrieved thread. [Archived
-  correspondence](/tmp/rockchip-ufs-review-Tw9w84LJ/thread.mbox)
-- **4.3 Record:** The `Link:` leads to the patch. Searches found no
-  separate incident report establishing an affected-user count or a
-  particular failure. There is hardware precedent: the published base of
-  a U-Boot series contains the exact write, and Alexey Charkov reported
-  testing UFS boot on a NanoPi M5 with a Biwin UFS module. That
-  establishes compatibility evidence for this setting on RK3576. The
-  report gives no before-and-after noise measurement. [U-Boot test-base
-  source](https://raw.githubusercontent.com/u-boot/u-
-  boot/6cdd7597a2fbfc1572c1b0af23d3daf1cefa2de7/drivers/ufs/ufs-
-  rockchip.c) · [Board test report](https://lists.denx.de/pipermail/u-
-  boot/2026-January/607134.html)
-- **4.4 Record:** `b4 dig -a` found a single v1 patch. The maintainer’s
-  final reply identifies it as `[1/1]`. No companion Linux patch is
-  required.
-- **4.5 Record:** Stable-archive queries for the exact subject and
-  register returned no matches. Broader Rockchip/UFS/noise terms
-  returned release and review traffic. I found no stable-specific
-  technical objection or nomination.
+- **4.1 Record:** `b4 dig` found V1 dated July 13, 2026 and V2 dated
+  September 9, 2026. Konrad Dybcio asked for direct clock acquisition
+  and raised the downstream disable order. Rawat responded that the
+  controller was suspended and adopted direct lookup in V2. V2 was the
+  latest revision found, and its normalized patch ID matches the commit.
+  [V1 discussion](https://lore.kernel.org/linux-
+  scsi/20260713173434.883386-1-nitin.rawat@oss.qualcomm.com/) · [V2
+  discussion](https://lore.kernel.org/linux-
+  scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
+- **4.2 Record:** Original recipients included Sadhasivam, Dybcio, James
+  Bottomley, Martin Petersen, `linux-scsi`, `linux-arm-msm`, and LKML.
+  Sadhasivam gave `Reviewed-by` and suggested a future cleanup to
+  balance the callers directly. He accepted the guard in this fix.
+  [Maintainer review](https://lore.kernel.org/linux-
+  scsi/ogl5cq5updw4u3iy4tpnijozpengmkvskfuozxvfamgehtoobi@yb4a65wbuvbw/)
+- **4.3 Record:** The `Link:` leads to the patch and review. The author
+  describes the CXO symptom there. I found no independent hardware
+  report, measurement, or affected-user count in either thread.
+- **4.4 Record:** The maintainer’s application notice identifies V2 as
+  **1/1**. The two submissions were revisions of one standalone patch.
+  [Application notice](https://lore.kernel.org/linux-
+  scsi/178952247944.2757716.10567000988538089004.b4-ty@b4/)
+- **4.5 Record:** Neither recovered thread contains a stable nomination
+  or NAK. Separate stable-archive searches returned HTTP 403, so
+  discussion elsewhere on that list remains unverified.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `ufs_rockchip_rk3576_phy_init()` is the only modified
-  function.
-- **5.2 Record:** The RK3576 variant registers it as
-  `.phy_initialization`. `ufs_rockchip_hce_enable_notify()` invokes that
-  callback on `POST_CHANGE` after DME reset and enable succeed.
-  [Callback invocation](/home/sasha/linux-cve/drivers/ufs/host/ufs-
-  rockchip.c:36) · [Variant registration](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-rockchip.c:232)
-- **5.3 Record:** `ufshcd_dme_set()` selects a normal, local attribute
-  write. `ufshcd_dme_set_attr()` constructs `UIC_CMD_DME_SET` and sends
-  it through `ufshcd_send_uic_cmd()`. The initializer subsequently
-  performs its existing PHY MMIO writes, delays, and link setup. [DME
-  wrapper](/home/sasha/linux-cve/include/ufs/ufshcd.h:1584) · [Command
-  implementation](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
-- **5.4 Record:** The verified path runs from Rockchip platform probe
-  through `ufshcd_pltfrm_init()`, `ufshcd_init()`, host-controller
-  enable, and the `POST_CHANGE` callback. Host reset-and-restore also
-  re-enables the controller. The write therefore runs during bring-up
-  and reinitialization. I found no direct unprivileged entry point to
-  this initializer. [Platform initialization](/home/sasha/linux-
-  cve/drivers/ufs/host/ufshcd-pltfrm.c:695) · [Controller enable during
-  probe](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:11350) · [Reset
-  and restore](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8262)
-- **5.5 Record:** Neighboring RX attributes use the same per-lane
-  pattern. Searching the local UFS code found `VND_RX_SAVE_DET_CTRL`
-  only in the Rockchip header. The exact programming precedent is in
-  U-Boot.
+- **5.1 Record:** The modified functions are
+  `ufs_qcom_init_lane_clks()`, `ufs_qcom_enable_lane_clks()`, and
+  `ufs_qcom_disable_lane_clks()`.
+- **5.2 Record:** `ufs_qcom_init()` calls the lookup helper. HCE enable
+  notification, resume, and clock setup call the enable helper. Suspend,
+  clock setup, and driver exit call the disable helper. These are the
+  normal Qualcomm variant’s registered callbacks. [Variant
+  operations](/home/sasha/linux-cve/drivers/ufs/host/ufs-qcom.c:2919)
+- **5.3 Record:** The relevant callees change from bulk
+  get/enable/disable to `devm_clk_get()`, `clk_prepare_enable()`, and
+  `clk_disable_unprepare()`. The core still manages its own clock list.
+  The SM8150 device tree gives a concrete example where `ref_clk` maps
+  to `RPMH_CXO_CLK` alongside the lane clocks. [SM8150
+  controller](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/sm8150.dtsi:2072)
+- **5.4 Record:** On link-off resume, `__ufshcd_wl_resume()` first
+  invokes the Qualcomm resume callback, which enables lane clocks. It
+  then calls `ufshcd_reset_and_restore()`. Host restoration reaches
+  `ufshcd_hba_enable()`, whose pre-change notification enables lane
+  clocks again. Separately, ordinary SCSI I/O completion can release the
+  last request and queue the idle-gating worker. These are reachable PM
+  and storage paths. [Resume](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:10514) · [Host
+  restoration](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8245) ·
+  [Idle gating](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:2107)
+- **5.5 Record:** The nearby Rockchip UFS driver also acquires clocks in
+  bulk, using `devm_clk_bulk_get_all_enabled()`. The search found no
+  second Qualcomm-style lane helper in the host drivers examined.
+  [Rockchip usage](/home/sasha/linux-cve/drivers/ufs/host/ufs-
+  rockchip.c:182)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  commit `1a0388846138`. The local initializer has the original two-lane
-  configuration and omits the candidate write. [Local RX
-  loop](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:77)
-- **6.2 Record:** `git apply --check --verbose` passed unchanged. I
-  applied the patch to a temporary copy of this revision and cross-
-  compiled `drivers/ufs/host/ufs-rockchip.o` with arm64 defconfig and
-  `CONFIG_SCSI_UFS_ROCKCHIP=y`. The patched source hash matches the
-  upstream postimage. [Compiled arm64 object](/tmp/rockchip-ufs-review-
-  Tw9w84LJ/build/drivers/ufs/host/ufs-rockchip.o)
-- **6.3 Record:** The register-name history contains only its original
-  definition on this tree. The local source, file history, and parent-
-  blob comparison show no equivalent fix in the driver.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The local file contains all three bulk operations and
+  lacks the enable guard. [Local driver](/home/sasha/linux-
+  cve/drivers/ufs/host/ufs-qcom.c:345)
+- **6.2 Record:** The upstream diff passed `git apply --check --index`
+  against both files. I applied it to an isolated copy of the local
+  source and cross-compiled `ufs-qcom.o` with ARM64 defconfig and
+  `CONFIG_SCSI_UFS_QCOM=m`. No backport edits were needed.
+- **6.3 Record:** Path-limited history and direct source inspection
+  found no equivalent fix in this checkout. The Hibern8 change adds
+  another caller while retaining the faulty helper.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by platform reach. The change is
-  confined to the host driver matched by `rockchip,rk3576-ufshc`. It
-  configures the storage link on that hardware. [Device
-  match](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:240)
-- **7.2 Record:** UFS is actively maintained. The last 20 local UFS
-  changes include November 2026 core and host fixes. The Rockchip source
-  has seven commits in local history, and its RX loop still dates to the
-  initial driver.
+- **7.1 Record:** **IMPORTANT** — Qualcomm UFS host-controller power
+  management. The affected code is hardware-specific and participates in
+  storage-controller initialization, suspend, resume, and idle gating.
+  [Driver configuration](/home/sasha/linux-
+  cve/drivers/ufs/host/Kconfig:57)
+- **7.2 Record:** The local UFS subsystem is active. Its latest 20 path-
+  limited commits include clock-scaling, Hibern8, error-handling, and
+  Qualcomm suspend fixes. Blame dates this particular defect to the
+  earlier bulk-clock conversion.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users are those running the Rockchip UFS
-  driver on a matching RK3576 controller. The local ROCK 4D and NanoPi
-  M5 device trees both enable that controller. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/ufs/host/Kconfig:147) · [ROCK
-  4D](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts:840) · [NanoPi
-  M5](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts:946)
-- **8.2 Record:** The setting is programmed on successful PHY
-  initialization. Its intended benefit arises when the incoming signal
-  has a short transient. The frequency of those transients and any
-  ability of unprivileged software to induce them are unverified.
-- **8.3 Record:** **MEDIUM** as a maintenance assessment for reduced
-  noise tolerance on a storage receiver. Field severity is unknown. The
-  sources establish no attributable I/O error, outage, crash, or data
-  corruption.
-- **8.4 Record:** **Moderate, platform-specific benefit; low regression
-  risk.** The PHY team identifies the condition and remedy, the matching
-  hardware has prior use of the value, and the backport adds two local
-  commands during initialization. The principal uncertainty is the size
-  of the improvement in service.
+- **8.1 Record:** The affected population is Qualcomm UFS systems using
+  the driver-managed clock path. ACPI skips lane lookup. The firmware-
+  managed SA8255P variant has separate init, HCE, and PM callbacks.
+  [Firmware-managed operations](/home/sasha/linux-
+  cve/drivers/ufs/host/ufs-qcom.c:2948)
+- **8.2 Record:** A link-off resume provides a concrete repeated-enable
+  sequence. Normal I/O and platform PM reach clock gating without a
+  special userspace interface. An unprivileged process’s ability to
+  force a particular platform power state, and the frequency of the
+  failure in deployments, remain unverified.
+- **8.3 Record:** **MEDIUM** — a retained clock reference can defeat
+  low-power operation. The reference imbalance is verified in code and
+  in the focused test. CXO shutdown failure is author-reported. The
+  available evidence gives no measured power delta.
+- **8.4 Record:** **Meaningful benefit, low regression risk.** The fix
+  removes a reproducible accounting error in a normal PM path. The
+  principal risk is probe failure with firmware missing a newly
+  mandatory clock name. The in-tree device descriptions, maintainer
+  review, successful build, and error-path tests support backporting.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** In favor are the vendor’s specific recommendation,
-  prior RK3576 use of the exact setting, correct placement in the local
-  driver, clean application, and a successful arm64 build. The
-  limitations are the unchecked DME return and the absence of Linux
-  hardware measurements quantifying the benefit.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+- **9.1 Record:** Evidence for backporting includes the locally
+  reachable imbalance, successful before/after test, matching device-
+  tree names, maintainer review, clean application, and ARM64 build. The
+  remaining uncertainties are hardware power measurements, deployed
+  firmware outside the checkout, and separate stable-list discussion.
+- **9.2 Record:** The six requested checks give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Register, selectors,
-  placement, and value agree with RK3576 precedent. The patched Linux
-  object builds. Hardware compatibility evidence comes from U-Boot. |
-  | Fixes a real hardware issue | PASS | Rockchip identifies short-
-  transient susceptibility and specifies the receiver setting for it. |
-  | Important enough for stable | PASS | The local rules explicitly
-  include hardware quirks. This one addresses storage-link reliability
-  on supported boards. |
-  | Small and contained | PASS | One inserted statement in one SoC-
-  specific initializer. |
-  | No new feature or API | PASS | Uses the existing driver, attribute
-  definition, and command interface. |
-  | Applies to this checkout | PASS | Identical preimage, clean apply,
-  matching postimage, and successful target-object build. |
+  | Obviously correct and tested | PASS | Reference accounting and
+  unwind verified with the actual helper bodies and mocked clocks. ARM64
+  object built. |
+  | Fixes a real user-affecting bug | PASS | Reachable duplicate enable,
+  retained reference, and author-reported CXO shutdown failure. |
+  | Important issue | PASS | A normal PM transition can leave hardware
+  clocked during low-power operation. |
+  | Small and contained | PASS | +42/−10 across one driver and its
+  private header. |
+  | No new features or APIs | PASS | Existing clock APIs and existing
+  driver entry points. |
+  | Applies to this tree | PASS | Exact patch applied and compiled on
+  v7.3.6. |
 
-- **9.3 Record:** The applicable exception is a **hardware-specific PHY
-  workaround** for an existing controller.
-- **9.4 Record:** The technical case supports applying the patch
-  unchanged to v7.3.6. The vendor recommendation and prior use of the
-  exact setting justify the narrow change without relying on an
-  unverified claim of data loss.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver bug fix.
+- **9.4 Record:** Backport the upstream commit as written to this
+  checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact non-merge commit with a path-limited subject
-search. `git show` verified the author, body, and three trailers. |
-| 2 | `git show --numstat --patch`, parent-source inspection, and header
-lookup verified the single insertion, configuration window, two
-selectors, and register address. |
-| 3 | `git blame -L 58,89`, path-limited file and author logs,
-`MAINTAINERS`, and `git merge-base --is-ancestor` established authorship
-and history. The introducing commit is absent from v6.14 and present in
-v6.15-rc1, v6.15, and local `HEAD`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
-messages. This b4 version rejected combining `-w` and `-m`, so I reran
-them separately. Direct archive-page fetches failed, but b4 retrieved
-the thread and the lore mailbox searches succeeded. Checked the U-Boot
-release source, the board test’s stated base, and the test report. |
-| 5 | Semcode was unavailable. `git grep` and source inspection traced
-the variant callback, probe and reset callers, DME command, error
-handling, and neighboring writes. |
-| 6 | Checked the release tag, Makefile, source blobs, register history,
-and clean application. The first isolated build lacked an x86 syscall
-table used by kernel build preparation. After restoring that file from
-the same `HEAD`, the arm64 object built. `file`, `objdump`, and the
-source hash verified the architecture, compiled attribute/value, and
-upstream postimage. |
-| 7 | Read the device match, Kconfig, and the last 20 path-limited UFS
-commits to establish scope and activity. |
-| 8 | Checked board DT enablement and the initialization path against
-the vendor explanation and U-Boot evidence. **Unverified:** transient
-frequency, before-and-after Linux error rates, and field failure
-severity. |
-| 9 | Read the checked-out stable rules and checked mainline ancestry,
-scope, applicability, and test evidence against all six criteria. |
+| 1 | Read the commit object and trailers. Confirmed the subject,
+author, reviewer, sign-offs, link, and reported symptom. |
+| 2 | Inspected every diff hunk and `git show --numstat`. Checked NULL-
+clock behavior, reference counting, rollback order, lane-count parsing,
+bindings, and 25 local DT controller definitions. All five single-lane
+and 20 dual-lane definitions examined contained the required names. |
+| 3 | Ran line-limited blame on both files, inspected the introducing
+commit, and used ancestry checks against `HEAD` and release tags. It is
+absent from v6.7 and present in v6.8-rc1. Path-limited file, author, and
+function history identified the related changes above. |
+| 4 | Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes. Its
+remote patch-ID search errored, but author/subject lookup recovered the
+thread. Read both revision mboxes and independently matched V2’s
+normalized patch ID, `3a560368f8dc`. Direct web viewing failed. Separate
+stable-list queries returned 403. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace the variant callbacks, link-off resume, HCE re-enable,
+I/O completion, idle worker, core clock loop, and sibling bulk-clock
+usage. |
+| 6 | Verified the tag, Makefile version, local source, ancestry, clean
+patch application, and successful AArch64 object build. The two reviewed
+files in the working tree remained unchanged. |
+| 7 | Read Kconfig, `MAINTAINERS`, and the latest 20 local UFS commits.
+Confirmed driver scope, reviewer role, and subsystem activity. |
+| 8 | Ran the original and patched helper bodies against counted mock
+clocks. The original retained one non-lane reference after two enables
+and the corresponding lane and core releases. The patch passed single-
+lane, dual-lane, ACPI, repeated-call, lookup-error, enable-error,
+unwind, and retry cases. Physical CXO behavior was not independently
+measured. |
+| 9 | Compared the verified results with the checkout’s stable rules.
+The decision rests on the local defect, reachable call sequence, and
+tested correction. |
 
 **YES**
 
- drivers/ufs/host/ufs-rockchip.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/ufs/host/ufs-qcom.c | 47 ++++++++++++++++++++++++++++++-------
+ drivers/ufs/host/ufs-qcom.h |  5 ++--
+ 2 files changed, 42 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
-index bac68f238e1c4..87308c9b1070c 100644
---- a/drivers/ufs/host/ufs-rockchip.c
-+++ b/drivers/ufs/host/ufs-rockchip.c
-@@ -82,6 +82,7 @@ static int ufs_rockchip_rk3576_phy_init(struct ufs_hba *hba)
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_PVALUE2, SEL_RX_LANE0 + i), 0x02);
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_OPTION, SEL_RX_LANE0 + i), 0xf6);
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_POWER_SAVING_CTRL, SEL_RX_LANE0 + i), 0x69);
-+		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_SAVE_DET_CTRL, SEL_RX_LANE0 + i), 0x18);
- 	}
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index e013d96213c49..4d7e651bc749e 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -347,7 +347,9 @@ static void ufs_qcom_disable_lane_clks(struct ufs_qcom_host *host)
+ 	if (!host->is_lane_clks_enabled)
+ 		return;
  
- 	/* disable the mphy DME_SET cfg */
+-	clk_bulk_disable_unprepare(host->num_clks, host->clks);
++	clk_disable_unprepare(host->rx_lane1_sync_clk);
++	clk_disable_unprepare(host->rx_lane0_sync_clk);
++	clk_disable_unprepare(host->tx_lane0_sync_clk);
+ 
+ 	host->is_lane_clks_enabled = false;
+ }
+@@ -356,28 +358,57 @@ static int ufs_qcom_enable_lane_clks(struct ufs_qcom_host *host)
+ {
+ 	int err;
+ 
+-	err = clk_bulk_prepare_enable(host->num_clks, host->clks);
++	if (host->is_lane_clks_enabled)
++		return 0;
++
++	err = clk_prepare_enable(host->tx_lane0_sync_clk);
+ 	if (err)
+-		return err;
++		goto out;
++
++	err = clk_prepare_enable(host->rx_lane0_sync_clk);
++	if (err)
++		goto out_disable_tx_lane0;
++
++	err = clk_prepare_enable(host->rx_lane1_sync_clk);
++	if (err)
++		goto out_disable_rx_lane0;
+ 
+ 	host->is_lane_clks_enabled = true;
+ 
+ 	return 0;
++
++out_disable_rx_lane0:
++	clk_disable_unprepare(host->rx_lane0_sync_clk);
++out_disable_tx_lane0:
++	clk_disable_unprepare(host->tx_lane0_sync_clk);
++out:
++	return err;
+ }
+ 
+ static int ufs_qcom_init_lane_clks(struct ufs_qcom_host *host)
+ {
+-	int err;
+ 	struct device *dev = host->hba->dev;
+ 
+ 	if (has_acpi_companion(dev))
+ 		return 0;
+ 
+-	err = devm_clk_bulk_get_all(dev, &host->clks);
+-	if (err <= 0)
+-		return err;
++	host->tx_lane0_sync_clk = devm_clk_get(dev, "tx_lane0_sync_clk");
++	if (IS_ERR(host->tx_lane0_sync_clk))
++		return dev_err_probe(dev, PTR_ERR(host->tx_lane0_sync_clk),
++				     "failed to get tx_lane0_sync_clk\n");
++
++	host->rx_lane0_sync_clk = devm_clk_get(dev, "rx_lane0_sync_clk");
++	if (IS_ERR(host->rx_lane0_sync_clk))
++		return dev_err_probe(dev, PTR_ERR(host->rx_lane0_sync_clk),
++				     "failed to get rx_lane0_sync_clk\n");
+ 
+-	host->num_clks = err;
++	/* In case of single lane per direction, don't read lane1 clocks */
++	if (host->hba->lanes_per_direction > 1) {
++		host->rx_lane1_sync_clk = devm_clk_get(dev, "rx_lane1_sync_clk");
++		if (IS_ERR(host->rx_lane1_sync_clk))
++			return dev_err_probe(dev, PTR_ERR(host->rx_lane1_sync_clk),
++					     "failed to get rx_lane1_sync_clk\n");
++	}
+ 
+ 	return 0;
+ }
+diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
+index 1a20e007a546e..d2647695abe3a 100644
+--- a/drivers/ufs/host/ufs-qcom.h
++++ b/drivers/ufs/host/ufs-qcom.h
+@@ -331,8 +331,9 @@ struct ufs_qcom_host {
+ 	struct phy *generic_phy;
+ 	struct ufs_hba *hba;
+ 	struct ufs_pa_layer_attr dev_req_params;
+-	struct clk_bulk_data *clks;
+-	u32 num_clks;
++	struct clk *tx_lane0_sync_clk;
++	struct clk *rx_lane0_sync_clk;
++	struct clk *rx_lane1_sync_clk;
+ 	bool is_lane_clks_enabled;
+ 
+ 	struct icc_path *icc_ddr;
 -- 
 2.53.0
 
