@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829831;
-	b=k0bPDWuEWYUCAUFccqRcBOn1Ga4sl+MlWCukF3M0V5f5X1EDcs8PTwEvSuLg4A4Sfu7P
-	 Nvn95tb/VeNb8ynLGtAKDwfMWcs6iBXWSqHb7J7GTgV0T+7ASVB1ubUpVCUWV3NfQ8i0S
-	 tENzHdc8v4ADWzlJtmp1gNbUzq8MLv/qCexJ+Dvu9JVfLUU0Rm8o15pFbO8inmH62KOrb
-	 ARhfPiNDAOVWhfoQh0jCFxRD2sd8e5aVjO0d7a/JRZq5RYbHlHM87mMCo7VMi9lomuMv4
-	 ZUzKuVhShf+cbk+BIz/vp6gDkHORyD59/vKxZSzKVJwToaDMLt8e25E7HLGQa9zB46g==
+	t=1797831344;
+	b=AqTtdiY+bd9ndP+MLD53JHWATJjVEcFZdR2EGzYqvfqgIgKaPFUbYKN3bYcIhzg8Gq9s
+	 qBIlNzDZ0aEjbQ4VHlo5/614YcYKptrgqYzFSYjJFHurtUJqXlIdq0GQOwZ7h7MP53qms
+	 x0UWUWesw6FcpBgk10MLswLkxCMIVqUud23dZ2NHD6ZwQYV/4EP+6WP8AqQfXAYKQiG1N
+	 QMIj9m5wqEhccxzfvakLi5nOCcR744Ip9KGjs6JqQnfVoTtEm7QOiEBM7VxGTd7KOHVGI
+	 yDHHjAgKmEVQwKEKpIvOFfTkgWrmFDX87CT9SHj3bvXyQ4cAsef2KoXeciGx2//y8eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829831;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=tdLuk5ItupK26PTDxhRY0bHxPxOOZw9dUlyyFAoa0yg=;
-	b=3oAjgxdZamIezBoZnCdNjprSoOEDsVIHzxnInAhnOrjxJrRpJuiJIXHLPI94z2hh/SHn
-	 VWXqiLR30eoBGarj80mq1CQ2OkvQVjrPtPsYd2eDOj2MxCqb7/jSDxdC7yhRqxQvbg3Xb
-	 6nlDcl1/gH3QK1Pk+zSHYgbEwwobvGP42KQoGg2ijXmvqZ4zxJOHhJzF1OXfdO1i+cv06
-	 WlrL7YmdRpS1Nm8cE6zFMo912dFNneMKcIqluEBndnPP9ikQx7QOsIqWQPgdwRvyMif6b
-	 Fq5d2BgRuOJBkosE95zVJisctUJLIuITQxMH8u8KmPCqOOZV28dDdIsnT0uYXtjt1/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831344;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pWYByaYWUZSeZWHVpL9Q8YBuWyQISNsXtnZaBMsGnBU=;
+	b=V5UYwrpvCEeGc0rZG+C4ulIiUYjCraiDgCc4R65gMT40FjGcUNC6w+5tQVkOqpcs7zCB
+	 SA2QqXqZuXtrNliP2apYrRSuHV70d9YEQF3FfKtaLjrPV+/yLGRpbo8m4B5xaqYDfYqre
+	 3oqiaQoLKrn8rA2w/Y9sitaw8VeXwk74Cpi16O5hUvU5VJw9Wa3m1rCI89xSjEg/yKB3g
+	 qHrQVkK+TiGtClgsjqNEQ9OKYIqWjxPGiFmkxXqS8M2rmce0tOMuiXR6DXFBpUVi6MjXK
+	 MG30+cAdpq/pFyS5q9bjgoPJpZIZLFBToiWx0+IT55l/lbWTi+l0NlzB3Ue+CFWzbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VclhaTv+;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A1818606A697;
-	Mon, 21 Dec 2026 05:10:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1818606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8+qlyVV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916E0606A31A
+	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 05:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VclhaTv+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=tdLuk5ItupK26PTDxhRY0bHxPxOOZw9dUlyyFAoa0yg=;
-	b=VclhaTv+fNoul1QUmEoSEZuO5jdfLR4w9hdRxB5zPST5velhbJqWI5xjIqrMNM
-	6KXs32nGBSipshMd1vsvEhJkY2MN4lvjvIWagEhh6ZUYXnTTBfF/7sVfPlrIweQl
-	Yl7ix6BWv7E+vJtJR7h8kpvAyPTC9lGhYKhyQYnG/Utt4=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgA3LBe_tChrALeKAA--.53569S2;
-	Mon, 21 Dec 2026 13:10:23 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wC3ct25tChrL9MaAQ--.51439S4;
-	Mon, 21 Dec 2026 13:10:22 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Hannes Reinecke <hare@suse.de>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: fcoe: call fcoe_dev_cleanup() outside fcoe_config_mutex
- in fcoe_exit()
-Date: Mon, 21 Dec 2026 13:10:06 +0800
-Message-ID: <179782980660.186134.3606305206271049265@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8+qlyVV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5395C1F000D9;
+	Mon, 21 Dec 2026 05:35:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797831344;
+	bh=pWYByaYWUZSeZWHVpL9Q8YBuWyQISNsXtnZaBMsGnBU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=N8+qlyVVv42HpBQbQDGs8GLG6P8072/f/3sN5FZgMuxRpT6lyckKj3idnW2kttE6S
+	 RgYhICTKu6SCRuuBgxgL2kjgIil2nAQFwPcyTqPYQUldDHwQzICsC7S4Jpbh2AU8lq
+	 2vGXhkSemsxs1P+atidJHu/aFhlXcP9fgq35TWS60NOASltuy6qJTekeI0RbOX8i07
+	 okyq+ZPgSV+CbwMQAIeJq1NJyCuKXwrulldIQU+uCPmgJk0pNzLjLB/xnSWzNkEyBK
+	 0QDHY7mxb+nGvWX5IKzJnVcpEhBCT0aQWfVx+2rqy6q4yXJCkzaByNYTce5pWPxHFb
+	 DOdS9Lt9xXjMg==
+Message-ID: <sashiko-outbox-280973@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: fcoe: call fcoe_dev_cleanup() outside
+ fcoe_config_mutex in fcoe_exit()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Keqin Zhang" <2024302183046@whu.edu.cn>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <179782980660.186134.3606305206271049265@whu.edu.cn>
+References: <179782980660.186134.3606305206271049265@whu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -63,79 +60,78 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgA3LBe_tChrALeKAA--.53569S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7AF1xXr4rGr13AryDCF43trb_yoW8ZFWUpw
-	4UG3WYkFW0q3W8CayUWw1Uury8Was7GayUJryxXa45uF4kAFyYvrZ7KFyavF48Grn5JryU
-	tF1vq34S9F18Ar7anT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUbR6wDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGsn9OUblgAAsX
+Date: Mon, 21 Dec 2026 05:35:42 +0000
 
-fcoe_exit() acquires fcoe_config_mutex and then calls fcoe_dev_cleanup(),
-which calls unregister_netdevice_notifier(&fcoe_notifier).
-unregister_netdevice_notifier() takes rtnl_lock() and synchronously
-replays NETDEV_UNREGISTER notifications into fcoe_device_notification()
-for any active net_device still present in fcoe_hostlist.  On
-NETDEV_UNREGISTER, fcoe_device_notification() calls
-mutex_lock(&fcoe_config_mutex), resulting in an immediate self-deadlock
-during module unload.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] scsi: fcoe: unresolved rtnl_mutex vs fcoe_config_mutex AB-BA
+  lock inversion
+--
 
-Move fcoe_dev_cleanup() before mutex_lock(&fcoe_config_mutex) in
-fcoe_exit() so replayed NETDEV_UNREGISTER events can acquire
-fcoe_config_mutex and tear down active FCoE interfaces cleanly, while
-any remaining entries in fcoe_hostlist are still drained afterwards.
+commit 19eb5e737986710243ec01215cd20d59cb211b70
+Author: Keqin Zhang <2024302183046@whu.edu.cn>
 
-Fixes: 7eccdf005b2f ("scsi: fcoe: open-code fcoe_destroy_work() for NETDEV_UNREGISTER")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+scsi: fcoe: call fcoe_dev_cleanup() outside fcoe_config_mutex in fcoe_exit()
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+This commit moves fcoe_dev_cleanup() before mutex_lock(&fcoe_config_mutex)
+in fcoe_exit() to avoid a self-deadlock when unregister_netdevice_notifier()
+replays NETDEV_UNREGISTER into fcoe_device_notification().
 
-Thank you very much for your time and review.
+> diff --git a/drivers/scsi/fcoe/fcoe.c b/drivers/scsi/fcoe/fcoe.c
+> index a2cf65fac2970..f7cf5546a3aa6 100644
+> --- a/drivers/scsi/fcoe/fcoe.c
+> +++ b/drivers/scsi/fcoe/fcoe.c
+> @@ -2492,10 +2492,10 @@ static void __exit fcoe_exit(void)
+>  	struct fcoe_port *port;
+>  	unsigned int cpu;
+> =20
+> -	mutex_lock(&fcoe_config_mutex);
+> -
+>  	fcoe_dev_cleanup();
+> =20
+> +	mutex_lock(&fcoe_config_mutex);
+> +
+>  	/* releases the associated fcoe hosts */
+>  	rtnl_lock();
+>  	list_for_each_entry_safe(fcoe, tmp, &fcoe_hostlist, list) {
 
-Best regards,
-Keqin Zhang
+[Severity: High]
+Does moving fcoe_dev_cleanup() here leave an ABBA deadlock between
+rtnl_mutex and fcoe_config_mutex, and open a new concurrent deadlock window
+during fcoe_exit()?
 
- drivers/scsi/fcoe/fcoe.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fcoe_dev_cleanup() calls unregister_netdevice_notifier(), which holds
+pernet_ops_rwsem and rtnl_mutex while replaying NETDEV_UNREGISTER into
+fcoe_device_notification(), taking fcoe_config_mutex.  Since fcoe_wq stays
+active until destroy_workqueue() later in fcoe_exit(), this can race:
 
-diff --git a/drivers/scsi/fcoe/fcoe.c b/drivers/scsi/fcoe/fcoe.c
-index a2cf65fac2970..f7cf5546a3aa6 100644
---- a/drivers/scsi/fcoe/fcoe.c
-+++ b/drivers/scsi/fcoe/fcoe.c
-@@ -2492,10 +2492,10 @@ static void __exit fcoe_exit(void)
- 	struct fcoe_port *port;
- 	unsigned int cpu;
- 
--	mutex_lock(&fcoe_config_mutex);
--
- 	fcoe_dev_cleanup();
- 
-+	mutex_lock(&fcoe_config_mutex);
-+
- 	/* releases the associated fcoe hosts */
- 	rtnl_lock();
- 	list_for_each_entry_safe(fcoe, tmp, &fcoe_hostlist, list) {
+CPU0                              CPU1
+----                              ----
+lock(&rtnl_mutex)
+                                  lock(&fcoe_config_mutex)
+lock(&fcoe_config_mutex)
+                                  lock(&rtnl_mutex)
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+ *** DEADLOCK ***
 
+CPU0: fcoe_exit() -> fcoe_dev_cleanup() -> unregister_netdevice_notifier()
+      -> fcoe_device_notification()
+CPU1: fcoe_destroy_work()
+
+When this hits, rtnl_mutex is held indefinitely and wedges system-wide
+network configuration.  The opposite fcoe_config_mutex -> rtnl_mutex order
+also remains right below in fcoe_exit(), in fcoe_init() across
+fcoe_dev_setup(), and in the other configuration/vport paths.
+
+As a result, lockdep still reports a circular dependency, and the runtime
+NETDEV_UNREGISTER deadlock from 7eccdf005b2f ("scsi: fcoe: open-code
+fcoe_destroy_work() for NETDEV_UNREGISTER") stays unfixed.
+
+Resolving this requires enforcing a consistent rtnl_mutex ->
+fcoe_config_mutex ordering across fcoe_init(), fcoe_exit(), and all
+configuration/destroy/vport paths, or avoiding fcoe_config_mutex in
+fcoe_device_notification().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782980660.186134=
+.3606305206271049265@whu.edu.cn?part=3D1
