@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862956;
-	b=w8dJz1sevgT4ZD2g2j2i08Y/xxepODu9FWWX68nRPXHAHuUGK/o05X6xoqHTpdX4ab3Z
-	 1sSqrbp0Zhu056vFSVXNbw5JQONNVv0DKv4BOsGv9u2BOjX+rjkxrX1eomVYnaieiLcdp
-	 OyJYTk81mRO/pTEWO1wslNK6hroV5c+i5ecQcj1CjcmYs5o+pKXVgXXjJdt3TCwuoZP0S
-	 c9wW0QiaLn1L6fJknx2GexVsF40or4lJCghcXb0l0adc/L9CmTkqtoeKntw3jV4FNRSlL
-	 dgWP4sGvVMOjHEfnODwXLwie9U+JDmskG0cCZ6P3y5FyUNtGxoLs8ahsH/WMcnl3jSA==
+	t=1797864487;
+	b=QubeYUK3Dt53J2OUvLDNWNR9wL0BqK8/F/UX8DyflRrpMOya/kiUb6VDhbIev7/AklU/
+	 Yn4ThmR08Oo+vDhmEjpPB0P5jXqhgIv8ZpGk5EvsveI7j+ljWlwRsX9CSfcNlgEwtcOcj
+	 Q0ImoZq47x7/PKQx7RHKhsm01a5fG44RsYlpJ7XSe01bNOr5mkggYbtSuJM95IXNnJzTZ
+	 A7faZLGhV1uLwqQIcmBNhtoNXOSH7Or2loMZEuJ+i+Wc+93TNmvXh1XePd+ILt1tBx54O
+	 v9iJQsMzT/Fm3eq07zqL1+BFHSOcwbbyYD0WVRQUNy1xCb9p+VVaazYef7anNciATkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862956;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nqZryXvbdIElbGXt0M0q6vFm9F2gxlkq+Yglule3Svc=;
-	b=PHITVyhKKf34XGSmGFN22ePtTcdAp6/Sse14f7k7ufAnnA3rcK8ptoMnO8qfNrNwQ0hr
-	 ys0OeWmoRQ3uiT7UQTmFi3pQd6r712f5hO/CpXJ6wZZs2Er+blu/GFY/YwYgJ2KC4gGjS
-	 0UKeDVz6EcOoFg7U4k7nwJIdVphmEihtPOKSoVFx62XMfOsxnt5/6Y1Drvfo4x0OiMs70
-	 SD61UcgzmJtPzZqvmOQd79Vx8Wwt0qJzvb7DTFmVktGQ2JIunT5KFinG5Rcfb6onklk4N
-	 9tOOwY7yr3DEDnscSfhKC4+d1ptLUMp+HbI2cdykco8bUt+850AbG7Kad6kHKt7cQbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864487;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qnTdZTt/li7J4s5ENuggiaUEL/JF+SziBPPPeqhm3b0=;
+	b=DYdsfmca4mDeeIpQ7XoxJ3yomuoXoRGPbhBnKDHwNGe09yIUYHS6QwE1inRsu9IYY71V
+	 V9xrEaN5DUoFhisg1MVqMLz6vgy05M34vmvijXznEFqGSKdxtyZhc1NqnwwrFI+ofPXA/
+	 9aAQ/lEcw3T0B6LIad3Gz1GGvPBlBNNKv1LftYXlFMh8VqlGxBqbcavXhVblzGR4wCxnZ
+	 vCEJ7uY9T4Qj/1fZyZRn5K2kMk3ZRs3a5MCbc17O7XSM/kDXhT3laTi/d/vks6u0I4A02
+	 9z8vzCFuJ8DhE6x76KAXOk9se0Jon/iZOf0d1nIa0UbGM98+Uo5iL+okGnqK56BfuRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQOwO5DN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESAACFX9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B21606A31A
-	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 14:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284CB606A31A;
+	Mon, 21 Dec 2026 14:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQOwO5DN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DEA21F000D9;
-	Mon, 21 Dec 2026 14:22:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESAACFX9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D916E1F000D9;
+	Mon, 21 Dec 2026 14:48:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797862956;
-	bh=nqZryXvbdIElbGXt0M0q6vFm9F2gxlkq+Yglule3Svc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RQOwO5DNL4CXiGdj4hxNWUO4BuPnU/zpBf0gSqoydGmVuWHxfmnt7S5GbBjy7wpCo
-	 /udMhiIyWqlfVzmpjyuGNwgQVmkh504a4PJcyt1qGqTEEdbEEAsibcM2Tpcpsc1qbE
-	 vk7Bt98uSZ7KST7bHWTbOkh1bIRxAF/p3vdHvoa4rJlMA62Xdo+6o8buT89uqEOW0C
-	 5yWEJeEAVt0OyATsrWuZ5TndtU/1uN1mVU9mpoEurr2sGVYeAFBvWyR6DI02GnvTzu
-	 zJKNhP+OaAEehvtcAjvh/Gk+iuRc+Pkfr5TsdVTmJk50NBmdObLttRRDaL4iSNNqCu
-	 89S81+RyOBZ9g==
-Message-ID: <sashiko-outbox-281797@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: mpt3sas: Fix use-after-free when dead IOC removal
- races with hotplug
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia Zhu" <zhujia.zj@bytedance.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261221140344.4310-1-zhujia.zj@bytedance.com>
-References: <20261221140344.4310-1-zhujia.zj@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797864487;
+	bh=qnTdZTt/li7J4s5ENuggiaUEL/JF+SziBPPPeqhm3b0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ESAACFX96bvPzLYB/PGiqsdAdW/72hDXuTmcca9x3jJklc67JCOOh66CyMqi1SZD5
+	 Q6zaJEBZjxqkfhfUi/5TbfQnJ1WcLrK/nLy2ysUml53EpyhxKGd0tjklQOpLJBe3mI
+	 DExJ1/ryTXYj1gKopnX7gMmG8kLjC44gJo+2nBMr0DUGuLjMhU2keKsadypFkyBOkW
+	 14c7PvSiDOMkjGCIvBnrFWecsrT6T+S7riA8EwZoq/aZct8z4nkXrjtsQ5YOPUHCj4
+	 nJTD3io0inp+msdp4tv4wrr6LJQCSi0jD3aap59lvb2DWBqbgghwxfQGAEBKT4qfek
+	 /Q2/FT0fw1H9A==
+Date: Mon, 21 Dec 2026 20:17:59 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Bart Van Assche <bvanassche@acm.org>, 
+	Nitin Rawat <quic_nitirawa@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Vinod Koul <vkoul@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org
+Subject: Re: [PATCH] scsi: ufs: qcom: Keep the PHY powered while the link is
+ active
+Message-ID: <ayk7-wCQI-G0PhvF@debian>
+References: <20261203104315.1658784-1-vladimir.zapolskiy@linaro.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,216 +60,33 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:22:35 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261203104315.1658784-1-vladimir.zapolskiy@linaro.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] scsi: mpt3sas: stopping watchdog early orphans shost_recovery
-  during coredump
-- [Medium] scsi: mpt3sas: unlocked remove_host access and TOCTOU
-  dead-IOC kthread spawn
-- [Medium] scsi: mpt3sas: mpt3sas_base_stop_watchdog() races with
-  _mpt3sas_fw_work()
---
+On Thu, Dec 03, 2026 at 12:43:15PM +0200, Vladimir Zapolskiy wrote:
+> Since commit 77d2fa54a945 ("scsi: ufs: qcom : Refactor phy_power_on/off
+> calls"), ufs_qcom_setup_clocks() powers the PHY off whenever the host
+> clocks are turned off. With the PM levels that keep the link active
+> (rpm_lvl and spm_lvl 0 and 2), ufshcd_suspend() turns the clocks off
+> after the W-LUN suspended with the link still active, so the link is
+> lost. On SM8650 no request completes after the next resume until the
+> host is reset, and every access after a runtime suspend stalls for
+> 8 to 11 seconds.
+> 
+> Power the PHY off and on only when the link is not active, as it is
+> already done for the device reference clock.
+> 
+> Fixes: 77d2fa54a945 ("scsi: ufs: qcom : Refactor phy_power_on/off calls")
 
-commit 1be0501eb9807288fd29fa0725e851d26315ea84
-Author: Jia Zhu <zhujia.zj@bytedance.com>
+Cc: stable@vger.kernel.org
 
-scsi: mpt3sas: Fix use-after-free when dead IOC removal races with hotplug
+> Signed-off-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 
-This commit pins pci_dev and THIS_MODULE before spawning the dead-IOC
-removal kthread, passes pdev instead of ioc, and checks
-device_is_registered() under pci_rescan_remove_lock before removing the
-device. It also stops the fault watchdog at the start of scsih_remove()
-and scsih_shutdown().
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-> diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/m=
-pt3sas_base.c
-> index b33a3e49608dd..ee4716bd2fa90 100644
-> --- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-> +++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+- Mani
 
-[ ... ]
-
-> @@ -703,6 +700,10 @@ _base_fault_reset_work(struct work_struct *work)
-> =20
-> =20
->  	spin_lock_irqsave(&ioc->ioc_reset_in_progress_lock, flags);
-> +	if (ioc->remove_host) {
-> +		spin_unlock_irqrestore(&ioc->ioc_reset_in_progress_lock, flags);
-> +		return;
-> +	}
->  	if ((ioc->shost_recovery && (ioc->ioc_coredump_loop =3D=3D 0)) ||
->  			ioc->pci_error_recovery)
->  		goto rearm_timer;
-
-[ ... ]
-
-> @@ -740,15 +743,25 @@ _base_fault_reset_work(struct work_struct *work)
->  		 * take some time to execute.
->  		 */
->  		ioc->remove_host =3D 1;
-> -		/*Remove the Dead Host */
-> -		p =3D kthread_run(mpt3sas_remove_dead_ioc_func, ioc,
-> -		    "%s_dead_ioc_%d", ioc->driver_name, ioc->id);
-> -		if (IS_ERR(p))
-> +		/* Remove the Dead Host */
-> +		pdev =3D pci_dev_get(ioc->pdev);
-> +		if (!pdev)
-> +			return;
-> +		if (!try_module_get(THIS_MODULE)) {
-> +			pci_dev_put(pdev);
-> +			return;
-> +		}
-> +		p =3D kthread_run(mpt3sas_remove_dead_ioc_func, pdev,
-> +				"%s_dead_ioc_%d", ioc->driver_name, ioc->id);
-> +		if (IS_ERR(p)) {
-> +			module_put(THIS_MODULE);
-> +			pci_dev_put(pdev);
->  			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc thread failed !!!!\n",
->  				__func__);
-> -		else
-> +		} else {
->  			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc thread success !!!!\n",
->  				__func__);
-> +		}
->  		return; /* don't rearm timer */
->  	}
-
-[Severity: Medium]
-Can _base_fault_reset_work() still race with scsih_shutdown() on
-ioc->remove_host and spawn mpt3sas_remove_dead_ioc_func() after shutdown
-begins?
-
-_base_fault_reset_work() reads ioc->remove_host under
-ioc_reset_in_progress_lock, whereas scsih_remove(), scsih_shutdown(), and
-_base_fault_reset_work() itself write ioc->remove_host =3D 1 without holding
-that lock (a data race).  In addition, _base_fault_reset_work() drops the
-lock before reading the doorbell and never rechecks ioc->remove_host before
-calling kthread_run():
-
-CPU0 (scsih_shutdown)             CPU1 (_base_fault_reset_work)
-                                  spin_lock(&ioc->ioc_reset_in_progress_loc=
-k)
-                                  if (ioc->remove_host) // false
-                                  spin_unlock(...)
-ioc->remove_host =3D 1;
-mpt3sas_base_stop_watchdog()
-  cancel_delayed_work_sync() ...
-                                  doorbell =3D=3D 0xffffffff
-                                  ioc->remove_host =3D 1;
-                                  kthread_run(mpt3sas_remove_dead_ioc_func)
-                                  return
-mpt3sas_base_free_irq()
-mpt3sas_base_disable_msix()
-  kfree(ioc->io_uring_poll_queues)
-                                  mpt3sas_remove_dead_ioc_func()
-                                    pci_stop_and_remove_bus_device(pdev)
-                                      scsih_remove()
-                                        mpt3sas_base_pause_mq_polling()
-                                          <-- use-after-free
-
-Because device_shutdown() does not unregister pdev,
-device_is_registered(&pdev->dev) remains true and the kthread runs
-scsih_remove() on the already-shut-down ioc, accessing freed
-ioc->io_uring_poll_queues in mpt3sas_base_pause_mq_polling() and tearing
-down with interrupts already freed.
-
-Setting ioc->remove_host under ioc_reset_in_progress_lock and rechecking it
-under the lock before calling kthread_run() would close both the data race
-and this window.
-
-> diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/=
-mpt3sas_scsih.c
-> index 04255286a2a69..43d0183abe68c 100644
-> --- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-> +++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-> @@ -12559,6 +12559,7 @@ static void scsih_remove(struct pci_dev *pdev)
->  		return;
-> =20
->  	ioc->remove_host =3D 1;
-> +	mpt3sas_base_stop_watchdog(ioc);
-> =20
->  	if (!pci_device_is_present(pdev)) {
->  		mpt3sas_base_pause_mq_polling(ioc);
-
-[Severity: High]
-Can stopping the watchdog here leave ioc->shost_recovery permanently set to
-1 if removal runs during a firmware coredump?
-
-When _base_fault_reset_work() first sees MPI2_IOC_STATE_COREDUMP, it sets
-ioc->shost_recovery =3D 1, masks interrupts, and rearms the watchdog until
-the coredump finishes or times out and mpt3sas_base_hard_reset_handler()
-clears ioc->shost_recovery.  With this patch, scsih_remove() sets
-ioc->remove_host =3D 1 and destroys the watchdog immediately, while
-_base_fault_reset_work() exits early on ioc->remove_host, leaving
-ioc->shost_recovery stuck at 1.
-
-scsih_remove() then calls sas_remove_host() -> scsi_remove_host() ->
-sd_shutdown(), which submits SYNCHRONIZE_CACHE or START_STOP.  On
-MPI2.5/MPI2.6 controllers, _scsih_allow_scmd_to_device() still allows those
-commands when ioc->remove_host is set, and scsih_qcmd() returns
-SCSI_MLQUEUE_HOST_BUSY indefinitely because ioc->shost_recovery is 1,
-deadlocking scsih_remove().
-
-Even when sd_shutdown() does not block,
-mpt3sas_device_remove_by_sas_address() and mpt3sas_expander_remove() return
-early when ioc->shost_recovery is set, leaking all attached SAS device,
-expander, and port allocations when scsi_host_put() frees ioc.
-
-> @@ -12659,6 +12660,7 @@ scsih_shutdown(struct pci_dev *pdev)
->  		return;
-> =20
->  	ioc->remove_host =3D 1;
-> +	mpt3sas_base_stop_watchdog(ioc);
-> =20
->  	if (!pci_device_is_present(pdev)) {
->  		mpt3sas_base_pause_mq_polling(ioc);
-> @@ -12684,7 +12686,6 @@ scsih_shutdown(struct pci_dev *pdev)
->  	_scsih_ir_shutdown(ioc);
->  	_scsih_nvme_shutdown(ioc);
->  	mpt3sas_base_mask_interrupts(ioc);
-> -	mpt3sas_base_stop_watchdog(ioc);
->  	ioc->shost_recovery =3D 1;
->  	mpt3sas_base_make_ioc_ready(ioc, SOFT_RESET);
->  	ioc->shost_recovery =3D 0;
-
-[Severity: Medium]
-Can moving mpt3sas_base_stop_watchdog() ahead of firmware_event_thread
-teardown allow _mpt3sas_fw_work() to restart fault_reset_work_q?
-
-If a reset during initial driver load queues
-MPT3SAS_REMOVE_UNRESPONDING_DEVICES while ioc->is_driver_loading is still
-1, _mpt3sas_fw_work() can pass its ioc->remove_host checks before
-scsih_shutdown() runs:
-
-CPU0 (scsih_shutdown)             CPU1 (_mpt3sas_fw_work)
-                                  if (ioc->remove_host) // false
-ioc->remove_host =3D 1;
-mpt3sas_base_stop_watchdog()
-  // fault_reset_work_q is NULL
-_scsih_fw_event_cleanup_queue()
-  cancel_work_sync() ...
-                                  _scsih_complete_devices_scanning()
-                                    mpt3sas_base_start_watchdog()
-                                      <-- watchdog restarted and leaked
-                                    ioc->is_driver_loading =3D 0;
-mpt3sas_base_make_ioc_ready()
-
-Neither _scsih_complete_devices_scanning() nor
-mpt3sas_base_start_watchdog() checks ioc->remove_host.  With the later
-mpt3sas_base_stop_watchdog() call removed from scsih_shutdown(), the
-restarted fault_reset_work_q workqueue is leaked with an armed timer, and
-_base_send_ioc_reset() sees is_driver_loading =3D=3D 0 and
-fault_reset_work_q !=3D NULL so it skips waiting for coredump completion
-during shutdown reset.
-
-In both scsih_remove() and scsih_shutdown(), if the watchdog is already
-running, mpt3sas_base_stop_watchdog() clears fault_reset_work_q =3D NULL and
-drops ioc_reset_in_progress_lock before cancel_delayed_work_sync(), so a
-concurrent mpt3sas_base_start_watchdog() can call INIT_DELAYED_WORK() on
-the live delayed_work.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221140344.4310=
--1-zhujia.zj@bytedance.com?part=3D1
+-- 
+மணிவண்ணன் சதாசிவம்
