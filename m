@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873476;
-	b=2SZskkj8CRjCqIYlrzX5hMGXcn7ceBYg1Kyh9e8myOX8nHeTlzt9Kij52qK1zbE5YyqT
-	 C6x72CZjL9UqInOR0rPiWN9uRaPYwG3KBubrGyRj8rnXHqAYCsJaio/BukEomRSuo3jGk
-	 lkepVULUK7ktHBtVzGLaOXK6JkYITXDu1831SEWMI7X2sg5UOVE0ek1FPGzL4wWhn3DG2
-	 aMRHJ3F+skuMnyH06iGdur1smhRSkkqtkAPekvEZwvByVMW/HHY7EE5P53xwOhQ15HLKm
-	 g9G8XPTYE+atSbekWw8+VQrL3Co+KQy1rgEeVpRNPQ6s/oWwOPDWq1qt38lSWF0+2yg==
+	t=1797873693;
+	b=aV09X69yRm7CBEYsBDVTYsEf4BSo0ixNAiJ0bNfMOYeoboVIx1N5TrFOgC9xIP65jzJg
+	 tz7wIMI/45I1DVY37yNQHd5s20pbQ04nQpsRLDmoEV1lnqxYYm2wzwrJXK1GDnc2EUxYf
+	 WHyAp6KgAS/Zkl1RqLoSU52Bd1FI4TTDcUYqyzyIXdVAs5MrUp+QKAkfxS9bgf7/ZNfiP
+	 OGW8pUpqxUQhf3rzPBYtMkiaauzLO49yizv6JN1C51SYoGww27nRrOCFi1jOIKW/V19wv
+	 EUhuZay52WEcWoxh0ATrVGFvFj3fyP/RugUh/CtiMdI32VsPDV5Y3OjwvJiQsOPFp6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873693;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9zKLZbrS0HT51QHed1EeYvIkyGdhRMdo/XqZH/O+bEk=;
-	b=CVFa/h2RkygObccRbhE2s46TxzYs+WszbNSGIDbtxGecHu+MR1yTo5pWTDB6uxKHigSP
-	 gnlsiSHfyzJSifZTk1ARdpzDkQKvKVQ/V8n2BZisOgpEVY4fBANGd+AkYA3gyDL0m5LIk
-	 qIUzl/MDJhEKW+J6OMmamvAL4iencaeM+/mDbjHjMmkLuU7d9cYDR3USX08HpGfbyHlpd
-	 rwrfWa2TaBXzoR/5u9PywRF+rNoTGPLJwn4EHVpInl6qgGZbQV5u/wivYhAbQgLfzbEXu
-	 5n42pk09KXzn1JHcApji1RoLrjOBbR10Gdsm8z8T2eQ3c+Z6lxrMwivO+lqd/qKp+Hw==
+	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
+	b=zdB24LGF8qO8Ph7Ub4uHCsoWEzivoeYG0KvXW+vtnv03m/9rfLr+xoYA8oeC/xtCptdP
+	 syB+MV3+FupDEodeW6YFiHFwdO+iMwnD2ZfTjopQm6mNydwDSGE34f0nKNDWycgv/midY
+	 czymeLbLag7kXd2JxL2cZTFC5EUY263RaW6VTswRCh7ZyZoWxpKo1OOZlnqgUcxq3QS/L
+	 sSTbqKm0i56KATD+uStFG1WGXzhvMwcwrYFxgs1zFFH72+QWJGe6RnHmTxvbZarHfRt1n
+	 S5LgM+BXn9PGe+Uos0gj4uwyURX9QA51HFEhntKSwKVAK+/vIObOjAgYbKuVEcIhViA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaM+4tS6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6720260839F8;
-	Mon, 21 Dec 2026 17:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915CF60A6F6A;
+	Mon, 21 Dec 2026 17:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaM+4tS6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CC1A1F008B5;
-	Mon, 21 Dec 2026 17:17:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B701F008B4;
+	Mon, 21 Dec 2026 17:21:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873476;
-	bh=9zKLZbrS0HT51QHed1EeYvIkyGdhRMdo/XqZH/O+bEk=;
+	s=k20260515; t=1797873693;
+	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aaM+4tS61hxNxMc5PCJOnmEtWfOkap6MEhanCdoVvVVpOJ7oI2d/iROuzXntL78b3
-	 Baf6T8LuTxxLAO4M5phiySUEGERfKOMcv28KPQPmKZTn3K8f8GqBKCcgGostIOHSl3
-	 E1QjEbo3tFj05p9aSDn3Q5WGtEG/tSEMBfDm9zdH7/cIfX1+RM9RIGIK/LsTHQE18J
-	 vmN6oQnqfKyH24SsvCJiJxQ00JbbxKoJoDvrNZ/C5t6oJcM9KqFlEoWQGXx3zgzyKr
-	 huSOAOdbFPF1VIDda8QUhxr4bkvjCGOxeogI2levuDzZJgLWDPgi+lkr0hw1qihOjk
-	 nP8WDKLk0/sSw==
+	b=hZX9UPSMnBN/ucpaVyJBDoNzPYrqdWGGQ0Xua3WdFMBUg7G/2uo8Ml925fWIQUh+N
+	 jIZ4CeFE7GdaeSRKRQNu4MLYr7g1O47ocbhYXQvn5FU1tQ6FD3jFSoTHpKXZxQqF/3
+	 zzkPGJ27ocH4uI/tzrt7SY02wQjkky1REJWUBRUTml1WgmqNX9s7LlJCz17sVbyTEI
+	 9HOxVoZhTzJoT2+A/9lvPnhvYpWkGH4SCEQXpzC8Q4KhPPHFqZajL93ROfLdn2aBKo
+	 /Gt5JghRwE9MaTLJV0jhQjbs7Nhxsh79aE6Ua0ZD6Sbeak5KQH70tSzc0KLr2q5PoJ
+	 7/f6L/SVkVprw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
+Cc: Stanley Jhu <stanleyjhu@google.com>,
+	Xilin Wu <sophon@radxa.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sathya.prakash@broadcom.com,
-	kashyap.desai@broadcom.com,
-	sumit.saxena@broadcom.com,
-	sreekanth.reddy@broadcom.com,
 	jejb@linux.ibm.com,
 	martin.petersen@oracle.com,
-	mpi3mr-linuxdrv.pdl@broadcom.com,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] scsi: mpi3mr: Fix NVMe page size caching for non-operational devices
-Date: Mon, 21 Dec 2026 11:51:04 -0500
-Message-ID: <20261221171316.1184659-149-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: core: Fast-abort unsupported Query IDNs
+Date: Mon, 21 Dec 2026 11:53:04 -0500
+Message-ID: <20261221171316.1184659-269-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,421 +72,472 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ranjan Kumar <ranjan.kumar@broadcom.com>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-[ Upstream commit fb8b6139770a5dee8ace9e605b5c3d11861506c8 ]
+[ Upstream commit d1fa5cea5dcd72a9ec21b835c572a28c0c3f4fbf ]
 
-For NVMe devices in an error state, the cached PCIe page size remains
-unset. This causes management IOCTL validation to fail, preventing requests
-from reaching firmware and returning incorrect errors to
-userspace. Populate the page size attribute irrespective of device access
-status so firmware can process IOCTLs and report appropriate errors.
+JEDEC JESD220F specifies that devices not supporting an optional Query IDN
+return QUERY_RESULT_INVALID_IDN (0xFD) in the Query Response UPIU.
 
-Additionally, harden the device initialization path against invalid
-firmware data for non-operational devices:
+ufshcd_dev_cmd_completion() maps all non-zero Query responses to -EINVAL
+and logs dev_err(). A device declining an optional IDN is spec-compliant,
+so this reports an error that did not occur and leaves the retry loops
+resending a request the device will never accept.
 
- 1. Add bounds checking for page_size, falling back to 4096 bytes (shift
-    exponent 12) to prevent undefined shift behavior and kernel panics.
-    The minimum valid NVMe page size shift is 12 and maximum is 27.
+Decode 0xFD as -EOPNOTSUPP, terminate the query retry loops on it, and drop
+the dev_err() in the query wrappers and descriptor readers for that
+case. Other errors are logged and retried as before.
 
- 2. Initialize reset_to and abort_to timeouts with default values to
-    prevent IOCTLs from failing instantly. To avoid race conditions where
-    concurrent readers might observe these default timeouts before they are
-    updated with firmware values, use local variables to compute the final
-    values before writing them to the device structure.
+The suppressed dev_err() calls carried the opcode and IDN; log them with
+dev_dbg() where the response is decoded.
 
- 3. Read the firmware-provided page size once into a local variable before
-    validating and using it, since it lives in memory the device can also
-    write to. Using it directly in both the check and the assignment
-    allowed the two to observe different values.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=4
-Closes: https://sashiko.dev/#/patchset/20260708183305.244485-1-ranjan.kumar@broadcom.com?part=4
-Closes: https://sashiko.dev/#/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=4
-Closes: https://sashiko.dev/#/patchset/20260805110634.346670-1-ranjan.kumar@broadcom.com?part=4
-Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
-Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
-Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
-Link: https://patch.msgid.link/20260916082705.44712-5-ranjan.kumar@broadcom.com
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Tested-by: Xilin Wu <sophon@radxa.com>
+Link: https://patch.msgid.link/20260911024319.1346706-2-stanleyjhu@google.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `fb8b6139770a` to the checked-out **Linux
-v7.3.6** tree (`1a0388846138`). The strongest reason is error recovery.
-A newly discovered PCIe target in an error state can retain a zero task-
-management timeout. The driver uses that value for its completion wait
-and can reset the controller before the target has had time to respond.
-The patch also bounds a firmware value used in two kernel shifts. It
-applies cleanly, the patched driver compiles, and an isolated test
-passed all 16,777,216 cache-value cases exercised.
+**Backport `d1fa5cea5dcd` to the checked-out `v7.3.6` tree.** This
+kernel treats a device’s definitive “unsupported Query IDN” response as
+`-EINVAL`. For flag and ordinary attribute requests, that can turn one
+rejection into three identical commands and repeated error logs. The
+patch fixes that behavior independently, applies cleanly, and compiled
+against this tree.
+
+The hardware report establishes a narrower benefit for timestamps. On
+the reported Kioxia device, this patch removes two of the three error
+messages. The timestamp caller still logs once and tries again on a
+later resume. Companion commit `00eec343c730` addresses that remaining
+behavior. [Hardware report](https://lists.openwall.net/linux-
+kernel/2026/09/10/207) · [Series cover
+letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `scsi: mpi3mr:` · `Fix` · Cache the NVMe page size
-  correctly for non-operational devices.
-- **1.2 Record:** `Reported-by: Sashiko <sashiko-bot@kernel.org>`. Four
-  `Closes:` trailers identify automated reviews of successive revisions.
-  [June 26 report](https://sashiko.dev/#/patchset/20260626114109.43685-
-  1-ranjan.kumar@broadcom.com?part=4) · [July 8 report](https://sashiko.
-  dev/#/patchset/20260708183305.244485-1-
-  ranjan.kumar@broadcom.com?part=4) · [July 24 report](https://sashiko.d
-  ev/#/patchset/20260724102505.115136-1-
-  ranjan.kumar@broadcom.com?part=4) · [August 5 report](https://sashiko.
-  dev/#/patchset/20260805110634.346670-1-
-  ranjan.kumar@broadcom.com?part=4)
-- **1.2 Record, remaining trailers:** `Co-developed-by:` and `Signed-
-  off-by:` Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`.
-  Additional `Signed-off-by:` trailers name Ranjan Kumar
-  `<ranjan.kumar@broadcom.com>` and Martin K. Petersen (Oracle)
-  `<mkp@kernel.org>`. The sole `Link:` identifies the submission. No
-  `Fixes:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
-  appears. [Original submission](https://patch.msgid.link/20260916082705
-  .44712-5-ranjan.kumar@broadcom.com)
-- **1.3 Record:** The author reports premature management IOCTL failure,
-  invalid shifts, and immediate timeouts. One detail matters for this
-  tree. The error-state branch **writes exponent 12**, so it can cache
-  the wrong page size, but that assignment cannot itself trigger the PRP
-  builder’s zero-size check. The operational branch accepts the firmware
-  byte unchecked. The message gives no affected release, crash trace, or
-  hardware reproduction. [Local cache assignments](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1373) · [PRP
-  validation](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_app.c:2079)
-- **1.4 Record:** This is an explicit bug fix. The timeout correction
-  has independent stable value even with the discrepancy in the page-
-  size description.
+- **1.1 Record:** Subsystem `scsi: ufs: core`. Action `Fast-abort`. Stop
+  retrying a Query once the UFS device says it does not support the
+  identifier.
+- **1.2 Record:** The four trailers are `Signed-off-by: Stanley Jhu
+  <stanleyjhu@google.com>`, `Tested-by: Xilin Wu <sophon@radxa.com>`,
+  the `Link:` to the original submission, and `Signed-off-by: Martin K.
+  Petersen (Oracle) <mkp@kernel.org>`. There are no `Fixes:`, `Reported-
+  by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailers. [Original
+  submission](https://patch.msgid.link/20260911024319.1346706-2-
+  stanleyjhu@google.com)
+- **1.3 Record:** The author identifies `0xFD` as the JESD220F response
+  for an unsupported optional IDN. The host loses that distinction, logs
+  an error, and can retry a request that the device has definitively
+  declined. The message names no affected kernel release and reports no
+  crash. The local UFS header independently identifies `0xFD` as
+  `QUERY_RESULT_INVALID_IDN`. [Local response
+  definitions](/home/sasha/linux-cve/include/ufs/ufs.h:534)
+- **1.4 Record:** This is an explicit protocol-handling fix. Its
+  functional effect is visible in the number of commands sent as well as
+  in the logs.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** `mpi3mr.h` adds one line. `mpi3mr_os.c` adds 16 and
-  removes eight. Total **+17/−8**, confined to one driver and one
-  function, `mpi3mr_update_tgtdev()`.
-- **2.2 Record:** The header adds the maximum exponent, 27. The PCIe
-  branch takes one `READ_ONCE()` sample for validation and assignment,
-  accepts 12–27 for either access status, and otherwise uses 12. Both
-  timeouts start at 60 seconds. For an operational target, each becomes
-  the greater of 60 and its firmware value. The function then writes
-  each final value once. The existing maximum-transfer-size policy is
-  preserved.
-- **2.3 Record:** Three defects are visible in the old code. An error-
-  state target loses a valid non-default page size. An operational
-  target can supply an out-of-range shift count. A newly allocated
-  error-state target can retain zero reset and abort timeouts because
-  allocation zeroes the structure and that branch skips both
-  assignments. [Target allocation](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:676) · [PCIe
-  initialization](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1363)
-- **2.4 Record:** The bounds agree with the kernel’s four-bit NVMe page-
-  size encoding and base exponent of 12. The change adds no lock,
-  allocation, or ABI. One behavior change merits attention: when a
-  previously operational target enters an error state, a cached timeout
-  above 60 seconds becomes 60 seconds. [NVMe capability
-  fields](/home/sasha/linux-cve/include/linux/nvme.h:170) · [NVMe
-  exponent calculation](/home/sasha/linux-
-  cve/drivers/nvme/host/core.c:2792)
+- **2.1 Record:** One file, `drivers/ufs/core/ufshcd.c`, with 23
+  insertions and six deletions across ten functions. All ten hunks
+  concern the same Query result. [Submitted
+  diff](https://lkml.iu.edu/2609.1/09328.html)
+- **2.2 Record:** The before-and-after behavior of each hunk is below.
+  Function names use their common `ufshcd_` prefix except where shown.
+
+| Function | Behavior on an unsupported IDN |
+|---|---|
+| `dev_cmd_completion` | Changes `-EINVAL` plus `dev_err()` to
+`-EOPNOTSUPP` plus `dev_dbg()` with the request opcode and IDN. |
+| `query_flag_retry` | Returns after the first rejection. Previously it
+exhausted three attempts and logged a final failure. |
+| `query_flag` | Takes the existing unlock path before logging or
+writing the output flag. |
+| `query_attr` | Takes the existing unlock path before logging or
+writing the output value. |
+| `query_attr_retry` | Returns after the first rejection, avoiding two
+further commands and the final error log. |
+| `query_attr_qword` | Skips its error log and returns through the
+existing unlock path. This helper already issues one command per call. |
+| `__ufshcd_query_descriptor` | Skips its error log and reaches the
+cleanup that clears the descriptor pointer and unlocks. |
+| `query_descriptor_retry` | Adds `-EOPNOTSUPP` to its stop conditions.
+The old `-EINVAL` mapping already stopped this loop on `0xFD`, so
+descriptor requests still take one attempt. |
+| `read_desc_param` | Skips its error log and reaches the existing
+temporary-buffer cleanup. |
+| `read_string_desc` | Skips its error log while preserving the negative
+return, null output pointer, and buffer cleanup. |
+
+- **2.3 Record:** The bug is loss of a protocol distinction. The retry
+  policy needs to distinguish a permanent device rejection from a
+  failure worth retrying. The success path still copies the Query
+  response, and other nonzero Query response bytes retain their existing
+  decoding. [Local decoder](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:3282)
+- **2.4 Record:** The fix is narrow and preserves resource cleanup. The
+  main compatibility consideration is the more specific errno. For
+  example, `device_lvl_exception_id_show()` passes the errno to
+  userspace. Also, if a device rejects a unit-descriptor query with
+  `0xFD`, `ufshcd_lu_init()` will take its existing queue-depth-one
+  fallback. That consequence follows from the code. The hardware report
+  concerns timestamps. [Sysfs caller](/home/sasha/linux-
+  cve/drivers/ufs/core/ufs-sysfs.c:590) · [Queue-depth
+  fallback](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:5525)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the fixed exponent, unchecked
-  firmware assignment, and status-gated timeout writes to
-  `8e653455547a`, “Add support for PCIe device event handling.” It first
-  appeared in **v5.14**. `4f08b9637f63` subsequently introduced the
-  60-second minimum inside the successful-status branch. The PRP
-  consumer dates to `7dbd0dd8cde3`, first present in **v5.19**. All
-  three are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. The introducing commits
-  above were identified from the affected lines and checked by ancestry.
-- **3.3 Record:** Recent local history includes target-refresh lifetime
-  fix `139f57343b3d` and event-data bounds fix `08224d19be87`. The
-  candidate was patch 4 of 10. The preceding patches concern shutdown,
-  MPI header updates, and timestamp synchronization.
-- **3.4 Record:** Ranjan Kumar is a regular contributor to this driver.
-  The local author history includes controller reset handling, queue-
-  full tracking, and firmware fault reporting. The driver’s maintainer
-  entry lists Sathya Prakash Veerichetty, Kashyap Desai, Sumit Saxena,
-  and Sreekanth Reddy. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:5514)
-- **3.5 Record:** No companion patch is required. The fields, timeout
-  constant, and read primitive are available locally. Applying and
-  compiling patch 4 alone verified that conclusion. A function-name
-  history search also found `62e528b80d6b`, which changes a SCSI-host
-  guard elsewhere in the function.
+- **3.1 Record:** Blame identifies `1a78a56ea652` as the change that
+  assigned `-EINVAL` and logged every nonzero Query response. It first
+  appears in `v6.14-rc2` and is an ancestor of this checkout. The flag
+  and attribute retry policies are older, dating to `dc3c8d3a7d45` and
+  `5e86ae441c73` in 2016. The descriptor early exit on `-EINVAL` dates
+  to `a70e91b8bbaa`.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the blame-
+  identified commit instead. It corrected an earlier path that could
+  return success for a nonzero Query response. The candidate preserves
+  that correction and gives `0xFD` a specific failure result.
+- **3.3 Record:** Recent local UFS core history includes clock-scaling,
+  command-completion, and auto-hibernation fixes. The relevant series
+  relationship is explicit: this candidate is patch 1/2, followed by
+  `00eec343c730`, which consumes `-EOPNOTSUPP` in the timestamp caller.
+  [Series cover
+  letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
+- **3.4 Record:** Stanley Jhu is a recurring UFS contributor. Local
+  author history includes device-command abort and completion fixes such
+  as `53d975c6dc84` and `d57db743a4a5`. `MAINTAINERS` lists Martin K.
+  Petersen as a SCSI maintainer and Alim Akhtar, Avri Altman, and Bart
+  Van Assche as UFS reviewers. [SCSI entry](/home/sasha/linux-
+  cve/MAINTAINERS:24586) · [UFS entry](/home/sasha/linux-
+  cve/MAINTAINERS:28065)
+- **3.5 Record:** No missing prerequisite surfaced. The local tree
+  supplies the response constant, request fields, qword helper, and
+  cleanup paths. The dependency points from the timestamp companion to
+  this candidate. The candidate applies and builds independently.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and hardware evidence
 
-- **4.1 Record:** `b4 dig -c fb8b6139770a` matched **v5 04/10** by exact
-  patch ID. Its `-a` search mixed in unrelated older series with similar
-  subjects, so I verified v1 through v5 against the dated thread mboxes.
-  The patch-specific feedback progressed from unchecked shifts in v1, to
-  zero timeouts in v2, to intermediate timeout writes and an
-  insufficient lower bound in v3, to a double fetch in v4. The committed
-  v5 addresses all four reviews. It was the latest revision found. The
-  retrieved v5 thread contained no NAK or stable nomination. [v5
-  patch](https://lore.kernel.org/linux-
-  scsi/20260916082705.44712-5-ranjan.kumar@broadcom.com/) · [Series
-  revision history](https://lore.kernel.org/linux-
-  scsi/20260916082705.44712-1-ranjan.kumar@broadcom.com/)
-- **4.2 Record:** `b4 dig -w` identified `linux-scsi`, SCSI maintainer
-  Martin Petersen, MPI3 maintainer Sathya Prakash, Chandrakanth Patil,
-  Ranjan Kumar, `vishakhavc@google.com`, `ipylypiv@google.com`, and
-  Sashiko. Petersen signed off the commit. The recipient list
-  establishes who received it, while the four Sashiko replies document
-  the substantive review.
-- **4.3 Record:** Sashiko reported a possible divide-by-zero panic and
-  unnecessary controller reset during code review. The four links
-  concern revisions of the same patch. They establish neither four
-  affected users nor a hardware incident. I found no field-failure
-  count. [Page-size review](https://lore.kernel.org/linux-
-  scsi/20260626120727.3CD5B1F000E9@smtp.kernel.org/) · [Timeout
-  review](https://lore.kernel.org/linux-
-  scsi/20260708191824.5C5AC1F00A3A@smtp.kernel.org/)
-- **4.4 Record:** The cover letter identifies the other nine patches and
-  records patch 4’s revisions separately. Its position in the series
-  introduces no build or application dependency. [Cover
-  letter](https://lore.kernel.org/linux-
-  scsi/20260916082705.44712-1-ranjan.kumar@broadcom.com/)
-- **4.5 Record:** No stable-specific discussion was found. Direct lore
-  stable searches returned HTTP 403, and a secondary stable-list archive
-  returned no title match. Stable-list history therefore remains
-  incomplete and carries no weight in the verdict.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
+  -a` found v1, dated September 11, 2026. The six-message submission
+  thread includes the hardware-test follow-up and Petersen’s acceptance.
+  It contains no NAK or explicit stable nomination. A separate reply
+  mentions a possible v2, but the revision search found no later
+  submission. [Original patch](https://patch.msgid.link/20260911024319.1
+  346706-2-stanleyjhu@google.com) · [Maintainer
+  reply](https://lkml.iu.edu/2610.0/09672.html)
+- **4.2 Record:** `b4 dig -w` lists Petersen, James Bottomley, Akhtar,
+  Altman, Van Assche, `linux-scsi`, and `linux-kernel` among the
+  recipients. The testing credit belongs to Wu. The recipient list alone
+  does not establish individual review endorsements.
+- **4.3 Record:** Wu reported three error messages during initialization
+  and runtime resume on a Kioxia `THGJFJT2T85BAT0A`, firmware `0002`. Wu
+  confirmed that the **two-patch series**, tested without the model
+  quirk, made the error disappear. This establishes one identifiable
+  hardware report. The author also reported an arm64 compile test of the
+  series. [Device and firmware report](https://lists.openwall.net/linux-
+  kernel/2026/09/10/207) · [Hardware-test
+  reply](https://lists.openwall.net/linux-kernel/2026/09/15/2193) ·
+  [Compile-test
+  report](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
+- **4.4 Record:** Patch 2 records whether timestamps are supported and
+  stops future writes after the first rejection. Patch 1 alone fixes
+  shared response decoding, flag and attribute retries, and lower-level
+  logging. [Series description](https://lkml.iu.edu/hypermail/linux/kern
+  el/2609.1/09327.html)
+- **4.5 Record:** Jhu explicitly raised a per-model quirk as an
+  alternative for stable in the hardware-report thread. I found no
+  maintainer objection to the generic fix and no explicit request for
+  this candidate in the retrieved discussion. Stable-archive searches
+  returned no match for the subjects or device model. [Stable-specific
+  discussion](https://lists.openwall.net/linux-kernel/2026/09/17/1277)
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `mpi3mr_update_tgtdev()` is the only modified
-  function. Only its PCIe device-form branch changes.
-- **5.2 Record:** There are three local call sites in two functions.
-  `mpi3mr_create_tgtdev()` updates either an existing target or a new
-  target during the device-added event top half.
-  `mpi3mr_devinfochg_evt_bh()` updates an existing target from the
-  firmware-event worker. The add path reads the firmware reply directly.
-  The information-change worker reads copied event data. [Creation
-  paths](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:2346) ·
-  [Change-event path](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1550) · [Event-data
-  copy](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3279)
-- **5.3 Record:** The changed block computes and stores target
-  attributes. Downstream, `mpi3mr_configure_nvme_dev()` shifts by `pgsz`
-  for the queue boundary mask. `mpi3mr_build_nvme_prp()` shifts by it
-  for page sizing, checks the result against the driver’s 8 KiB IOCTL
-  segment size, and uses it for alignment and PRP entries. A PRP
-  construction failure becomes `-ENOMEM` before firmware submission.
-  **Even after the fix, a page larger than 8 KiB fails that existing PRP
-  limit.** [Queue limits](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1037) · [PRP size
-  checks](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_app.c:2087) ·
-  [BSG error mapping](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_app.c:2705)
-- **5.4 Record:** A management `SG_IO` request reaches
-  `mpi3mr_bsg_request()` → `mpi3mr_bsg_process_mpt_cmds()` → the PRP
-  builder for PRP-formatted NVMe requests. Transport BSG requires
-  `CAP_SYS_RAWIO`. Separately, SCSI error handlers and BSG timeout
-  recovery call `mpi3mr_issue_tm()`. That function posts the task-
-  management request, waits `timeout * HZ`, and can call
-  `mpi3mr_soft_reset_handler()` if completion is still pending. This
-  verifies the consequence of a zero cached timeout. The original BSG
-  command has its own timeout. [BSG permission check](/home/sasha/linux-
-  cve/block/bsg-lib.c:43) · [BSG recovery](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_app.c:2822) · [Task-management wait and
-  reset](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:4115)
-- **5.5 Record:** The sibling virtual-disk branch already floors both
-  timeouts at the internal command timeout. The NVMe queue-limit
-  consumer substitutes exponent 12 for zero, but has no upper-bound
-  check. Validating the cached value protects both shift consumers.
-  [Virtual-disk initialization](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1420)
+- **5.1 Record:** The ten modified functions are listed in Phase 2. No
+  function is added. Semcode was unavailable, so I used `git grep -p`,
+  the diff, and direct source inspection.
+- **5.2 Record:** The decoder is called by `ufshcd_exec_dev_cmd()` and
+  the advanced RPMB handler. The changed branch handles Query responses.
+  Flag helpers serve device initialization, background operations,
+  WriteBooster, and sysfs. Ordinary attribute helpers serve clock
+  configuration, exception handling, WriteBooster, sysfs, hwmon, and TX
+  equalization. Qword callers include timestamp setup, TX equalization,
+  and sysfs. The descriptor retry wrapper calls
+  `__ufshcd_query_descriptor()` and is used by descriptor and sysfs
+  string readers. `ufshcd_read_desc_param()` serves unit, device,
+  geometry, power, string, and sysfs reads. `ufshcd_read_string_desc()`
+  serves device identification and sysfs. [Core management
+  path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383) · [Sysfs
+  queries](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:1486)
+- **5.3 Record:** The single-query helpers call `ufshcd_exec_dev_cmd()`,
+  which issues the command, decodes its completion, and releases the
+  management command. Query construction copies the outgoing opcode and
+  IDN into the fields used by the new debug message. The wrappers retain
+  their unlock and free paths. [Request construction](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:2862) · [Command
+  execution](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383)
+- **5.4 Record:** The reported path is `ufshcd_post_device_init()` or
+  `__ufshcd_wl_resume()` → `ufshcd_set_timestamp_attr()` →
+  `ufshcd_query_attr_qword()` → `ufshcd_exec_dev_cmd()` →
+  `ufshcd_dev_cmd_completion()`. Userspace can also reach Query handling
+  through readable sysfs attributes. [Initialization](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:9436) · [Resume](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:10570) · [Sysfs qword
+  read](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:590)
+- **5.5 Record:** Nearby code already uses `-EOPNOTSUPP` when a logical
+  unit has no unit descriptor. The descriptor retry loop also already
+  distinguishes terminal errors. Both patterns support the candidate’s
+  interpretation. [Unit descriptor helper](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:3996) · [Descriptor retry
+  loop](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3782)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; the Makefile
-  independently reports 7.3.6. Both original defects are present in the
-  checked-out source. [Local Makefile](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks, at
-  offsets −1 and +14. No edit was needed. A temporary patched copy built
-  successfully as the combined `mpi3mr.o` against the checkout’s
-  prepared kernel headers.
-- **6.3 Record:** The local source still has the original assignments.
-  Path-limited history searches found no equivalent page-size or timeout
-  fix. The driver files matched `HEAD` before and after verification.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The generic `-EINVAL` decoder and
+  three-attempt retry limit are both present. [Kernel
+  version](/home/sasha/linux-cve/Makefile:2) · [Retry
+  limit](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:62) ·
+  [Decoder](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3282)
+- **6.2 Record:** `git apply --check --verbose` accepted all ten hunks,
+  each with a 24-line offset. I applied the exact patch to a temporary
+  copy of the local source and successfully built
+  `drivers/ufs/core/ufshcd.o` for x86-64 with `CONFIG_SCSI_UFSHCD=y`. No
+  backport edits were needed.
+- **6.3 Record:** The local quirk table suppresses timestamp writes for
+  two other Kioxia models. It contains neither Wu’s reported model nor a
+  generic response-code fix. The current timestamp caller still logs
+  every nonzero result. [Quirk table](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:318) · [Timestamp
+  caller](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9263)
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, driver-specific.** `CONFIG_SCSI_MPI3MR`
-  selects the Broadcom MPI3 storage/RAID controller driver and depends
-  on PCI and SCSI. The checkout’s saved `.config` disables it. The
-  compile check explicitly enabled it as a module for the temporary
-  build. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/scsi/mpi3mr/Kconfig:3)
-- **7.2 Record:** The last 20 driver commits show active maintenance
-  across PCI recovery, firmware events, BSG, and target-device lifetime.
-  Blame establishes that the assignments at issue predate that recent
-  activity.
+- **7.1 Record:** **IMPORTANT.** This is shared UFS host-controller code
+  under SCSI. Its scope is systems using UFS storage with
+  `CONFIG_SCSI_UFSHCD` enabled. [UFS Kconfig](/home/sasha/linux-
+  cve/drivers/ufs/Kconfig:6)
+- **7.2 Record:** The subsystem is active. The latest 20 local UFS core
+  commits include November changes to auto-hibernation, abort handling,
+  command completion, and clock scaling. Blame establishes the age of
+  this particular bug independently of that activity.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected systems use the MPI3 driver with PCIe
-  targets. The page-size impact concerns NVMe queue configuration and
-  PRP passthrough. The timeout correction applies to PCIe task
-  management.
-- **8.2 Record:** A new target discovered with non-success access status
-  can start with zero timeouts. An error-state target reporting a valid
-  non-default page size gets the wrong cached geometry. An operational
-  target supplying a malformed exponent reaches unchecked shift
-  consumers. Discovery and recovery are kernel-driven. Direct BSG access
-  requires `CAP_SYS_RAWIO`. Trigger frequency in deployed systems is
-  unverified.
-- **8.3 Record:** **HIGH** for a premature controller reset during
-  recovery. The local code also establishes undefined shift behavior for
-  an oversized exponent. A kernel panic was raised in review but was not
-  observed in this investigation. The recommendation does not depend on
-  a panic.
-- **8.4 Record:** **High benefit for affected systems, low regression
-  risk.** Valid operational values retain their existing behavior. The
-  principal trade-offs are the 60-second fallback on an error-state
-  refresh and enforcement of the existing PRP limit using the actual
-  reported geometry.
+- **8.1 Record:** Affected users have UFS hardware that returns `0xFD`
+  for a requested IDN. The verified field example is the Kioxia model
+  above. The fix also covers flag and ordinary attribute requests
+  through the same decoder. [Hardware
+  report](https://lists.openwall.net/linux-kernel/2026/09/10/207)
+- **8.2 Record:** The reported trigger is device initialization or a
+  runtime resume that restores the device to active power mode. It
+  requires no race. An unprivileged reader can also initiate relevant
+  queries through mode-`0444` sysfs attributes when exposed. The device
+  determines the response. [Resume condition](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:10565) · [Sysfs
+  attribute](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:657) ·
+  [Attribute permissions](/home/sasha/linux-
+  cve/include/linux/device.h:201)
+- **8.3 Record:** **MEDIUM** for recurring false storage errors and
+  unnecessary device commands. The timestamp helper returns `void`, and
+  its caller continues after a rejected write. The report establishes
+  misleading diagnostics during normal operation. It supplies no
+  evidence of failed resume, lost I/O, corruption, or a security impact.
+  [Timestamp implementation](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:9263) · [Reported
+  symptoms](https://lists.openwall.net/linux-kernel/2026/09/10/207)
+- **8.4 Record:** **Moderate benefit, low regression risk.** A flag or
+  ordinary attribute rejection saves two commands per retry-wrapper
+  invocation. The reported timestamp case loses two lower-level error
+  messages immediately. The identifiable risks are the observable errno
+  change, the unit-descriptor fallback, and reduced error-level
+  visibility for any `0xFD` response. The opcode and IDN remain
+  available through `dev_dbg()`.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The case for backporting rests on the reachable zero-
-  timeout reset path, two consumers of an unchecked shift count, clean
-  application, and successful focused testing. The caveats are the
-  inaccurate “unset” description, the 8 KiB PRP limit, and the lack of
-  hardware testing or field-incidence data.
-- **9.2 Record:** The six requested criteria are assessed below.
+- **9.1 Record:** Evidence for backporting includes a field report, a
+  hardware-tested series, a permanent protocol rejection that the local
+  kernel retries, a clean apply, and a successful local object build.
+  The limitations are the remaining timestamp-caller message, the errno
+  change visible to some callers, and the absence of a standalone
+  hardware run or measured latency improvement.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
 
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Patched driver compiled. An
-isolated test of the extracted assignment block passed 16,777,216 cases
-covering every byte value for page size and access status, with paired
-timeout inputs spanning 0–255. |
-| Fixes a real user-affecting bug | **PASS** | The driver can use a
-zero-second completion wait and can construct PRPs with incorrect page
-geometry. |
-| Important issue | **PASS** | A still-pending task-management request
-can escalate to a controller reset. |
-| Small and contained | **PASS** | +17/−8 in one driver, one function,
-and one private constant. |
-| No new feature or API | **PASS** | The change corrects cached
-attributes used by existing interfaces. |
-| Applies to the local tree | **PASS** | Both hunks applied without
-edits, and the patched driver object linked. |
+| Obviously correct and tested | PASS | Explicit device result,
+preserved cleanup, successful local build, and hardware testing of the
+series. |
+| Fixes a real user bug | PASS | Wu documented the device, firmware,
+trigger, and three diagnostics. |
+| Important enough for stable | PASS | A compliant storage device
+produces recurring errors during normal operation, and the shared retry
+policy can reissue definitively rejected commands. |
+| Small and contained | PASS | One driver file, 23 insertions and six
+deletions, all handling the same response. |
+| No new feature or API | PASS | Existing requests and interfaces are
+used throughout. Some callers observe a more specific errno. |
+| Applies to this tree | PASS | All ten hunks apply directly and the
+patched object builds. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness and recovery fix.
-- **9.4 Record:** Backport the candidate as written to the checked-out
-  tree.
+- **9.3 Record:** This qualifies as a hardware interoperability bug fix
+  under the ordinary stable rules. It adds no model quirk, device ID, DT
+  entry, build fix, or documentation exception.
+- **9.4 Record:** The candidate has standalone value on `v7.3.6`. The
+  companion is needed for suppressing subsequent timestamp writes, while
+  the shared decoder and retry fixes are worth taking on their own.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the checkout and candidate using `git rev-parse`, `git
-describe`, the Makefile, and a path-limited subject search. Read the
-complete commit with `git show`. The matching project directory had no
-memory subdirectory. Initial sandbox launches exhausted `/tmp` inodes,
-so the checks were rerun successfully outside that launcher. |
-| 2 | Read both hunks and `git show --numstat`. Checked the driver’s
-constants, field types, timeout policy, and the NVMe capability encoding
-against local headers. |
-| 3 | Ran range-limited blame on the header, writer, and PRP reader.
-Checked release boundaries and local ancestry with `git merge-base --is-
-ancestor`. Inspected the recent file, subsystem, author, and function
-histories and the maintainer entries. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Cross-checked the noisy revision
-search against five thread mboxes, the v5 cover letter, four patch-
-specific review replies, and the four linked Sashiko records. Direct web
-and initial thread requests failed for some URLs; list-specific mboxes
-supplied the discussions. A later Sashiko lookup was rate-limited.
-Stable archive results are qualified in 4.5. |
-| 5 | Semcode was unavailable. Searched local symbols and read the event
-dispatch, allocation, handle lookup, queue configuration, PRP builder,
-BSG registration and permission gate, SCSI error handlers, completion
-wait, and controller-reset branch. |
-| 6 | Compared the working driver against `HEAD`, checked both hunks,
-searched for equivalent fixes, and built `mpi3mr.o` from a temporary
-patched copy. The first temporary patch attempt hit `/tmp` inode
-exhaustion. The retry used a workspace temporary directory and
-succeeded. |
-| 7 | Read driver Kconfig, Makefile, saved configuration, `MAINTAINERS`,
-and the last 20 driver commits. |
-| 8 | Checked severity and privilege against the local call paths. Ran
-the isolated cache-value test successfully. **Unverified:** physical-
-controller behavior, an observed panic, field frequency, and the number
-of affected users. |
-| 9 | Compared the findings with the checkout’s stable rules and the six
-requested criteria. Confirmed the tracked driver files still matched
-`HEAD` after testing. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6) |
+| 1 | Located the commit with a path-limited subject search and read its
+complete message, four trailers, and local `0xFD` definition. |
+| 2 | Used `git show --numstat`, inspected all ten hunks and their
+cleanup labels, and ran `git diff --check`. Confirmed `+23/−6` with no
+whitespace errors. |
+| 3 | Ran line-limited `git blame`, inspected the originating diff and
+companion commit, and checked ancestry against `HEAD` and release tags.
+Path-limited file and author histories established the retry origins and
+contributor context. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the six-message
+submission and four-message hardware thread. Direct Lore web requests
+failed, so I cross-checked the mailboxes against public archive copies.
+Stable-specific mailbox queries returned no matches. |
+| 5 | Traced callers with `git grep -p` and read request construction,
+completion, wrapper cleanup, sysfs, initialization, and resume paths.
+Checked the existing `-EOPNOTSUPP` consumer in logical-unit
+initialization. |
+| 6 | Checked `git describe HEAD`, Makefile version, quirk entries,
+local file history, and exact patch application. Built the patched
+object in `/tmp` and verified it was an x86-64 relocatable object. The
+reviewed source file still matches `HEAD`. |
+| 7 | Checked UFS Kconfig, Kbuild, `MAINTAINERS`, and the latest 20
+local UFS core commits. |
+| 8 | Cross-checked the three reported timestamp messages against their
+call sites. Counted flag and attribute attempts from the loop bound.
+Checked the timestamp return type, resume condition, sysfs errno
+propagation, and read permissions. |
+| 9 | Read the local stable rules and assessed the candidate
+independently of its companion. **Unverified:** standalone hardware
+behavior on this checkout, prevalence beyond the reported device, and
+elapsed-time savings. The full JEDEC text was unavailable for
+independent inspection. Its interpretation is attributed to the patch
+author and corroborated by the kernel constant and device report. |
 
 **YES**
 
- drivers/scsi/mpi3mr/mpi3mr.h    |  1 +
- drivers/scsi/mpi3mr/mpi3mr_os.c | 24 ++++++++++++++++--------
- 2 files changed, 17 insertions(+), 8 deletions(-)
+ drivers/ufs/core/ufshcd.c | 29 +++++++++++++++++++++++------
+ 1 file changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/scsi/mpi3mr/mpi3mr.h b/drivers/scsi/mpi3mr/mpi3mr.h
-index eb8ec5fa1a41a..5207378ef0d56 100644
---- a/drivers/scsi/mpi3mr/mpi3mr.h
-+++ b/drivers/scsi/mpi3mr/mpi3mr.h
-@@ -169,6 +169,7 @@ extern atomic64_t event_counter;
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index 2c1a14e25099a..07e4adc497ce7 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -3286,6 +3286,11 @@ ufshcd_dev_cmd_completion(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
  
- #define MPI3MR_DEFAULT_MDTS	(128 * 1024)
- #define MPI3MR_DEFAULT_PGSZEXP         (12)
-+#define MPI3MR_MAX_PGSZEXP             (27)
+ 		if (response == 0) {
+ 			err = ufshcd_copy_query_response(hba, lrbp);
++		} else if (response == QUERY_RESULT_INVALID_IDN) {
++			err = -EOPNOTSUPP;
++			dev_dbg(hba->dev, "%s: unsupported opcode 0x%x idn 0x%x\n",
++				__func__, lrbp->ucd_req_ptr->qr.opcode,
++				lrbp->ucd_req_ptr->qr.idn);
+ 		} else {
+ 			err = -EINVAL;
+ 			dev_err(hba->dev, "%s: unexpected response in Query RSP: %x\n",
+@@ -3448,6 +3453,8 @@ static int ufshcd_query_flag_retry(struct ufs_hba *hba,
  
- /* Command retry count definitions */
- #define MPI3MR_DEV_RMHS_RETRY_COUNT 3
-diff --git a/drivers/scsi/mpi3mr/mpi3mr_os.c b/drivers/scsi/mpi3mr/mpi3mr_os.c
-index 991e29a8d382f..b2bcf27b83cb7 100644
---- a/drivers/scsi/mpi3mr/mpi3mr_os.c
-+++ b/drivers/scsi/mpi3mr/mpi3mr_os.c
-@@ -1364,24 +1364,32 @@ static void mpi3mr_update_tgtdev(struct mpi3mr_ioc *mrioc,
- 		struct mpi3_device0_pcie_format *pcieinf =
- 		    &dev_pg0->device_specific.pcie_format;
- 		u16 dev_info = le16_to_cpu(pcieinf->device_info);
-+		u8 pgsz = MPI3MR_DEFAULT_PGSZEXP;
-+		u8 reset_to = MPI3MR_INTADMCMD_TIMEOUT;
-+		u8 abort_to = MPI3MR_INTADMCMD_TIMEOUT;
-+		u8 fw_pgsz = READ_ONCE(pcieinf->page_size);
+ 	for (retries = 0; retries < QUERY_REQ_RETRIES; retries++) {
+ 		ret = ufshcd_query_flag(hba, opcode, idn, index, flag_res);
++		if (ret == -EOPNOTSUPP)
++			return ret;
+ 		if (ret)
+ 			dev_dbg(hba->dev,
+ 				"%s: failed with error %d, retries %d\n",
+@@ -3514,7 +3521,8 @@ int ufshcd_query_flag(struct ufs_hba *hba, enum query_opcode opcode,
+ 	}
  
- 		tgtdev->dev_spec.pcie_inf.dev_info = dev_info;
- 		tgtdev->dev_spec.pcie_inf.capb =
- 		    le32_to_cpu(pcieinf->capabilities);
- 		tgtdev->dev_spec.pcie_inf.mdts = MPI3MR_DEFAULT_MDTS;
--		/* 2^12 = 4096 */
--		tgtdev->dev_spec.pcie_inf.pgsz = 12;
-+		/* Validate firmware page size to prevent undefined shift behavior */
-+		if (fw_pgsz >= MPI3MR_DEFAULT_PGSZEXP && fw_pgsz <= MPI3MR_MAX_PGSZEXP)
-+			pgsz = fw_pgsz;
-+
- 		if (dev_pg0->access_status == MPI3_DEVICE0_ASTATUS_NO_ERRORS) {
- 			tgtdev->dev_spec.pcie_inf.mdts =
- 			    le32_to_cpu(pcieinf->maximum_data_transfer_size);
--			tgtdev->dev_spec.pcie_inf.pgsz = pcieinf->page_size;
--			tgtdev->dev_spec.pcie_inf.reset_to =
--			    max_t(u8, pcieinf->controller_reset_to,
--			     MPI3MR_INTADMCMD_TIMEOUT);
--			tgtdev->dev_spec.pcie_inf.abort_to =
--			    max_t(u8, pcieinf->nvme_abort_to,
-+			reset_to = max_t(u8, pcieinf->controller_reset_to,
-+			    MPI3MR_INTADMCMD_TIMEOUT);
-+			abort_to = max_t(u8, pcieinf->nvme_abort_to,
- 			    MPI3MR_INTADMCMD_TIMEOUT);
- 		}
-+
-+		tgtdev->dev_spec.pcie_inf.pgsz = pgsz;
-+		tgtdev->dev_spec.pcie_inf.reset_to = reset_to;
-+		tgtdev->dev_spec.pcie_inf.abort_to = abort_to;
-+
- 		if (tgtdev->dev_spec.pcie_inf.mdts > (1024 * 1024))
- 			tgtdev->dev_spec.pcie_inf.mdts = (1024 * 1024);
- 		if (((dev_info & MPI3_DEVICE0_PCIE_DEVICE_INFO_TYPE_MASK) !=
+ 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, timeout);
+-
++	if (err == -EOPNOTSUPP)
++		goto out_unlock;
+ 	if (err) {
+ 		dev_err(hba->dev,
+ 			"%s: Sending flag query for idn %d failed, err = %d\n",
+@@ -3579,7 +3587,8 @@ int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
+ 	}
+ 
+ 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
+-
++	if (err == -EOPNOTSUPP)
++		goto out_unlock;
+ 	if (err) {
+ 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
+ 				__func__, opcode, idn, index, err);
+@@ -3617,6 +3626,8 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba,
+ 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
+ 		ret = ufshcd_query_attr(hba, opcode, idn, index,
+ 						selector, attr_val);
++		if (ret == -EOPNOTSUPP)
++			return ret;
+ 		if (ret)
+ 			dev_dbg(hba->dev, "%s: failed with error %d, retries %d\n",
+ 				__func__, ret, retries);
+@@ -3678,6 +3689,8 @@ int ufshcd_query_attr_qword(struct ufs_hba *hba, enum query_opcode opcode,
+ 	}
+ 
+ 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
++	if (err == -EOPNOTSUPP)
++		goto out_unlock;
+ 	if (err) {
+ 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, selector %d, err = %d\n",
+ 			__func__, opcode, idn, index, sel, err);
+@@ -3741,7 +3754,8 @@ static int __ufshcd_query_descriptor(struct ufs_hba *hba,
+ 	}
+ 
+ 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
+-
++	if (err == -EOPNOTSUPP)
++		goto out_unlock;
+ 	if (err) {
+ 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
+ 				__func__, opcode, idn, index, err);
+@@ -3784,7 +3798,7 @@ int ufshcd_query_descriptor_retry(struct ufs_hba *hba,
+ 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
+ 		err = __ufshcd_query_descriptor(hba, opcode, idn, index,
+ 						selector, desc_buf, buf_len);
+-		if (!err || err == -EINVAL)
++		if (!err || err == -EINVAL || err == -EOPNOTSUPP)
+ 			break;
+ 	}
+ 
+@@ -3833,6 +3847,8 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
+ 	ret = ufshcd_query_descriptor_retry(hba, UPIU_QUERY_OPCODE_READ_DESC,
+ 					    desc_id, desc_index, 0,
+ 					    desc_buf, &buff_len);
++	if (ret == -EOPNOTSUPP)
++		goto out;
+ 	if (ret) {
+ 		dev_err(hba->dev, "%s: Failed reading descriptor. desc_id %d, desc_index %d, param_offset %d, ret %d\n",
+ 			__func__, desc_id, desc_index, param_offset, ret);
+@@ -3919,8 +3935,9 @@ int ufshcd_read_string_desc(struct ufs_hba *hba, u8 desc_index, u8 **buf, enum u
+ 	ret = ufshcd_read_desc_param(hba, QUERY_DESC_IDN_STRING, desc_index, 0,
+ 				     (u8 *)uc_str, QUERY_DESC_MAX_SIZE);
+ 	if (ret < 0) {
+-		dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
+-			QUERY_REQ_RETRIES, ret);
++		if (ret != -EOPNOTSUPP)
++			dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
++				QUERY_REQ_RETRIES, ret);
+ 		str = NULL;
+ 		goto out;
+ 	}
 -- 
 2.53.0
 
