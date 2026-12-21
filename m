@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797889526;
-	b=rookle/psn7pojqj26NzbLL9LoxepjsVQLTdQsb5LUk7Hjmk2aWpaUSDa9rUVTuOynHP
-	 98ZN5nZmggyKhLCIPOK/vZOPqMclfCKfG0VdP4l2s0S1bNCOBQkEvKoAaGB/AadVIgezI
-	 vh77mTVI8JAlEMG3QvUDcEGwCPft/ucEPUts6AkLIsKS0/hb3nCW/7h/BpSudJOEknd1p
-	 wgh+vjQ8g1zM3o6Mfy4gtQHi5cUgDke2sKYshAcyaC57JZUs38uBEni5w7KOGCq44NFs5
-	 dR0LLw+4iE8QaxqAdJ5AyXDeEGvUtxWrpmkDanmrXHgmd486xY34lwoFTCgr6L1aVlg==
+	t=1797890045;
+	b=SNSuk2M1qWc9YLUOMraDXo3Qgcldo5nt8bqOfH+JejSD9aCjlos3v3PKD0xpCIXqNSn0
+	 Ybj2d36l/L/nJ1+3LAt1fP0cne3q6Llhk/BWe+TZyQbBOGUPWb47kpQE1DWGunFrylChx
+	 aqdgkn6CrFKGuC1ClDMSRu9FUCqDgq1o/X3DNrCLQjylW4qQrIP0b4k1FG61mQr4OFVAh
+	 6gBtiilh9XStV8v8VJs6x2VAigKXJ/BjtVfCDi6pRKDO21HmkNLicJgOBCR+uxnBzlrUT
+	 BSalIMuvZd4hMKsNQCjlNGBhaUQCUOCQ+sDPXK50T1ridHwUIlvVemVUM7Ojs1y+qYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797889526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890045;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=oszUgUDca+C8XidQbmG6ncXtFfxYrjWSvBKqinadb6w=;
-	b=xohTZ8h5Czvmy1KRNiyWoeEq/lCr9cmBKz085n/ck1v5SCSzBXEdwgf6xyPL2EQcDRMH
-	 DRNSpbtrLUfvObJ0TeHUAJZa80522ivt/6MFf2DLcPg5sHm3wahjhfQTz6NnUYvLJwr5H
-	 VTtQsv4jrvIC3kwfIq82iBDPdsPgRH+yG1/c+miRXApGIeDVMym3dFPgsdqw3+bSbSz2i
-	 GMNHN4Mve71xnstLI9lc5Yhqhfg+8Mu15s6gipiZhxyfSEgigle5Uy4UFrFIs2uvw0+5x
-	 eVL8DeTBoXhTf1PRUeQq6NZgUZOz1vMd6T1l8hQ+GIArFdwgc1sI3rL0zikunxKWdVQ==
+	bh=cCuYsBjFBISVjb1yAMNIN/1VZmkJUhxptyd6JCMRSjo=;
+	b=CP8wV9vWr4a0tZ2uCRbdj9Yxb4qlLUb/k/zm3AWaOo6d8TWoDSZtC+TafR56G/ZQOl+W
+	 QkZdS+8vdy87wRe+KnPuBgbl4Gx5O+z0cCCIG2qEj2jgPpG13cat+N6+Cmbmuws9CY5qA
+	 bZUL32MIeX5N/cuuXr+1rOnvNGBEQOiDMYm9DXpQ2OPDS2Pf0ZjiSJ7//H2mttph1LU+/
+	 cLDaDbAfMcdVSjEIMMIOYc7PjUEE65rISbsBWkBqGtOLk+Uo3eZtFNYoi7QdeWoOpXFmm
+	 mQOnw41UAl8mxUXb86mO/53sy+/Diwkglod8Mk8ZGmTffiSMiBfUz8g+pf3F6co7lPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYc6lzd3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdB41MuL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8A6606A31A;
-	Mon, 21 Dec 2026 21:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B06606A31A;
+	Mon, 21 Dec 2026 21:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYc6lzd3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DCF1F000D9;
-	Mon, 21 Dec 2026 21:45:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdB41MuL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C0A51F000D9;
+	Mon, 21 Dec 2026 21:54:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797889526;
-	bh=oszUgUDca+C8XidQbmG6ncXtFfxYrjWSvBKqinadb6w=;
+	s=k20260515; t=1797890044;
+	bh=cCuYsBjFBISVjb1yAMNIN/1VZmkJUhxptyd6JCMRSjo=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=QYc6lzd3kM6QUkqc3hjVCQ2AQUx2+Dq3ZdaX4I4veebgla1Tq0qMJ+fHMuqPgEGJf
-	 1ujMcUMYhLsfw6DgXEmkJHIc43uXAueiQrgC1W88wGKSiaCOL5I2NCPYWsavBHUFql
-	 8nFmGU6xJT9kOcGKK0P8PRRsK8/uTmXKyjGPIAyOnVKfhWVJ0Yyduz0Km8tonM3y3E
-	 +uII1JveP9oucKLn8Y1iDS3ESImke5DxFBvR5OC6s/sKNzQiWwwUqo6jz/J1lu8SC/
-	 w7C8gQ61Oc2wS3FaISnwhDcQXxZjupNM8NAJ0Ihn6dtRulUbBmq40H/oJkA1ryJiLM
-	 dyIl2S2gdgLPA==
-To: jiangtianyou189@gmail.com
-Cc: James.Bottomley@HansenPartnership.com,  mkp@kernel.org,
-  beanhuo@micron.com,  linux-kernel@vger.kernel.org,
-  stanleyjhu@google.com,  linux-scsi@vger.kernel.org,
-  alim.akhtar@samsung.com,  bvanassche@acm.org
-Subject: Re: [PATCH v2] scsi: ufs: core: Clear clki->enabled on clock enable
- rollback
+	b=AdB41MuLXEWUGudXcpfd0GWdPec6Q1hA7jWuoz3wnb2HyTBK9X9QtSThLPZsBvLNS
+	 +hz8IGswIaD46YalJKRu65gBAGAja1mUS2mWIpHRL1n7wAf8H7BLrG4Mb3oIDemjOs
+	 6aGsB/HXyqap/j+bIN1RVjqwrF1p0x9yGtgGff3cm4kN2SfyNa/vyfEZzIlG1llQl0
+	 rSjDSeW+IGJ3CZongWVv0fHiUzrKpP67tu2iNP5Z1Wi+1Zp8LckXdNDgVkMhdHnCAj
+	 J1OYeRBcuGC6ZLWXyNS56UGlIYpGeq3rkZ8DDFS7FkzqjDKd5GiBAaKTEQnc2Z4kYM
+	 rw6arW6rKw+FA==
+To: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin
+ K. Petersen" <mkp@kernel.org>,  John Garry <john.garry@linux.dev>,  Jason
+ Yan <yanaijie@huawei.com>,  linux-scsi@vger.kernel.org,
+  stable@vger.kernel.org,  linux-kernel@vger.kernel.org,  Bin Yu
+ <byu@xidian.edu.cn>,  Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: Re: [PATCH v2] scsi: libsas: Bound the host name copy in
+ manufacturer information
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
-Message-ID: <yq133rqz4yv.fsf@mail.kernel.org>
-References: <20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
-Date: Mon, 21 Dec 2026 16:45:25 -0500
+In-Reply-To: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
+Message-ID: <yq1wlp2xpxy.fsf@mail.kernel.org>
+References: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
+Date: Mon, 21 Dec 2026 16:54:03 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -63,17 +64,18 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-Jiang,
+XinCheng,
 
-> In ufshcd_setup_clocks(), if clk_prepare_enable() fails partway
-> through the clock list, the error path disables and unprepares all
-> previously enabled clocks but leaves clki->enabled set to true.
+> The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
+> from the SCSI host template name. If the name is shorter than the
+> vendor ID field, memcpy() can read past the end of the string, as
+> reported by KASAN.
 >
-> As a result, subsequent clock disable calls will disable those clocks
-> a second time, causing clock enable count underflow warnings, while
-> subsequent enable calls will skip re-enabling them.
+> Limit the copy to the smaller of the name length and the field width.
+> The response buffer is allocated with kzalloc(), so any unused bytes
+> remain zero.
 
-Applied to 7.5/scsi-staging, thanks!
+Shouldn't an SMP response be space padded?
 
 -- 
 Martin K. Petersen
