@@ -1,103 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873966;
-	b=hagXrnOog8SB6cBnGH/B2G5yRdZYrVqsDc26bjSx+UrlWarWpswCHVJWzai4trsPYTbq
-	 jgLrcZnfG6cFp0CTXtX31ZQJXGI4SR6PZY4pjGb7duaQvtvBQJ56N3fxudai0UgSJbERk
-	 TGSFDBsC9wrl3yZYJDi2QZmkkUyEmZmFzGZ/bq/RRClJB26fnYT3glCY2HHfS7usikEIZ
-	 UBRAAmY7b2cXWiYFspiRGou7Urvy4Omlabxtfec8gWC3YglSoQYiqCToNbiqddvbx3tuJ
-	 xZ28f00zF+BdxX7QF2znOTvgmK2al+gAPncoe74CtOJIYHrzi0PTs3bn99prnCFe35Q==
+	t=1797873973;
+	b=Nlalki1HbGCTLEzzlC6v127DXcXX5QiwTUuaoPCmIrAeS4Imn2Ggh9ink2bHiQxroN2c
+	 Myro6iVQ83J4Hb58jZUgu4gr4PFLCKunzah+Ga9jkkNmfo9FELw5ZCuX0XJPzOTiJkQFa
+	 MqeWL1zhq3eOzCGnpkq4wGO8Wx7v2Ffsqk9VXK/Ul2m8Q1r7TYO0dmOsA0yQxByT+iE59
+	 sEVOMx/fAzqNZN99q4FCi3EvVLRrzz9hdpB5IgWDbg773AdP/GxWnacRS9GgvFB0Jar58
+	 5zn/2WzVSEx7W0eDD/J2pCQLeMHjIKZS8UMpHi8paouJG9Hnkj47/y7lt6U8777g13w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873966;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=bfP8gS2+JPQhXNRfS9jvsmY+LtK4yBnONrfxmfhjOdM=;
-	b=GAn3Ou6m76wQQ406MUxETZEiTnyqn2ry0Z9qdgbgvLvYk1dTCB+RGl1/ZR0Qcu56qPrL
-	 L8yQLFy8Pa2z5fA7nPhXbdfKr8jBqbkbKI/9unR03RN2uyoAruJVRCSQFVBHWWaDdQLXA
-	 tv/PNdy+qVXERF3SMCB+R5S3h6tfbTZfHGcaaRPufo1zYYyjFDQ5YdJr5LtQ+NflAu3QF
-	 SeCAk6dEGVuNC82b5zVA2DxALq3c+UJcjeHXm2oJovniZpTO/26RCUd7cAgTQJxJN1sQV
-	 qWshpwgyt8XQXUwSxbTzOY5IGi13/R1dDFZOcaddhy3UR6sbLf7bwozVbVtAF21/JmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873973;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=uhNtiuD/SFGeZcr6Mhln1msISzbBMZBpdiCyKClNrP8=;
+	b=npdEiBx+TTKWJdCgDVK/hqW4eCYs+I48dkN7RuGqM4ny5VJjBerGtWrhPMilTBsxmzmk
+	 v1HJaaCbvtGzTyBPngaalksfLNqgQsaWo6wMWYr++6ujzDWqi0UXZA2wjGnOz9T8qVr2u
+	 dbZkdtH4kkwd4fYDUzXEnjxC2Cfw2i17xurrFKBQycs2cpIus/ft8gfxLvSMo/QK2jIFA
+	 iBd7m40mxpMHyPs1UzM3gfAYc8h/p0Z5kq9HdQ7scLXvH+bZPbT0Dod7xnYrqwCzrG2HR
+	 HaTZbTNP8fD4kDJicBJZUlWqLnXPGlMRqiclz4NTcwdjXEcvFS0Zqkucnn47m/Npreg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EAP4KLRS;
-	arc=none smtp.remote-ip=209.85.214.226
-Received: from mail-pl1-f226.google.com (mail-pl1-f226.google.com [209.85.214.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnSB3Kp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C7C608BA48
-	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 17:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05C7C608BA48
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7D06074DB2;
+	Mon, 21 Dec 2026 17:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EAP4KLRS
-Received: by mail-pl1-f226.google.com with SMTP id d9443c01a7336-2f59c999af7so28565ad.2
-        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 09:26:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873965; x=1798478765;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bfP8gS2+JPQhXNRfS9jvsmY+LtK4yBnONrfxmfhjOdM=;
-        b=Ui9djs2CL8n8lVb5ExBVvifoC/jPI59eiDXc67vO/wpzXoV8UNdTYfaWk0wyNwg80C
-         ePS6WAYWMqNTlGlSZZSslS9zB3opQCmJujEV9dSUKXG1Ws2ovMs0fPgsinU0kkUGySsl
-         xHoyxEY2Djyo28MhT5QpGu5q6LHbGaT/0uC6pGuSt4YSfgvYVid5alxY6VE/CVFx/Sph
-         yf0tWqxW/GgQZSipRaFUycZB2ta3oTDo3ftIfCuMQAaLV0BX38VgGrHu4M6YfthFp+u9
-         jFXOghUgECESkHEVxCe1s+n64WPx5jPgNEdjIfBmOHNIZ1draCVfkOvgSyub5HPnWjoL
-         re3Q==
-X-Gm-Message-State: AB4q+uFUpmDP03+aJ/OL+llEbImLxwrT6ImbRqgu2AgD9KXYt3HeS4q1
-	H3WvV1Nw6QVfhmDRIWcWW6U+hLqksx/HRp7PcJI9Nv3Rr4w6nFA/+v+WpjXD4RbpGwLId25WKl0
-	XoAHiSmTlmChHNVWmqZiKej84xD5f/obAnPVYl7ZGWuFhWyRQ2kq/XQjpGb9zKJwF3HBl0JpkFE
-	uyePSEcVIwlmr1FR4p8uh3/X+2JSr6HRgGeofhFSUeBhtEl951sW8g/B+VYzVdqFKES0orvUXdM
-	5jlt2YghNMKtwOXSLo=
-X-Gm-Gg: AZFdTZcSYrpx+X6w0YRZ8gZMS6OWHubvBDHwPKexJaX2hnOCV21luGt0IexosypfMyO
-	awv4CRVajVJijB36BPakw+Rmixv+HhKgcJu8wSs+1dulK+sv733O0LjtP1pK56Yrd1P+++yIeJg
-	ifEw4nqUFfLGZHaj3VDIqK1zKSAf+sb2iR06Q19q65mItIYuQTVqBNiZrDg/mtm30E6ZhBXRHjx
-	KEPciaHB+2Mx8ox3fMwSj6WehkN1XbUzv3rpQfyKJNoI5OxWWTWjj+HAy+wIClT6V+aX5ekGtaX
-	NdhRgEFkrvFjWXNyY47v7zTYkzTJYXe6TVrL66z6Rbf1J+8YWxR/8Jt8s+iTxWjKrlsI0+L7uc7
-	HLrEanmb/7mSl/rypZNQh2AaOKa8naTnCKbed9BbHrt3hoW3cxUu2iiR69znrmGUXo90zUoGe+A
-	9HZjzjXvN4vVwYPZ6LrH7ElMj+AXdWKcvdz2kj/ygUSDhQSbw5kNg=
-X-Received: by 2002:a17:90b:4ad0:b0:3bb:a714:b459 with SMTP id 98e67ed59e1d1-3bba714d49fmr1307952a91.33.1797873965233;
-        Mon, 21 Dec 2026 09:26:05 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b98c52cc9bsm3072550a91.2.2026.12.21.09.26.04
-        for <linux-scsi@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 09:26:05 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b608b74904so4366256c88.0
-        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 09:26:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797873963; x=1798478763; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bfP8gS2+JPQhXNRfS9jvsmY+LtK4yBnONrfxmfhjOdM=;
-        b=EAP4KLRSqIbfRiR2Fy0yqd6jhtxvQA9l6uN/cwa9JdL6c77rQ8Dw+uDpl459VrRIVS
-         Dd8lu0brw95GqLHzib106SnL/YXRg9iqQlzUqFyhPa2Tu0wN7ZdSJNkLTasCPcojz6jb
-         Dn/V1swnfGjsN+g6PnkXWtdYuLY6Oii/y0B2Q=
-X-Received: by 2002:a05:7023:e4e:20b0:1b6:2426:d846 with SMTP id a92af1059eb24-1c14fa2945cmr8185946c88.17.1797873963389;
-        Mon, 21 Dec 2026 09:26:03 -0800 (PST)
-X-Received: by 2002:a05:7023:e4e:20b0:1b6:2426:d846 with SMTP id a92af1059eb24-1c14fa2945cmr8185917c88.17.1797873962653;
-        Mon, 21 Dec 2026 09:26:02 -0800 (PST)
-Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:26:02 -0800 (PST)
-From: Sweeti Vandure <sweeti.vandure@broadcom.com>
-To: linux-scsi@vger.kernel.org,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
-	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
-	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>
-Subject: [PATCH 00/12] scsi: megaraid_sas: fix out-of-bounds accesses, leaks and teardown races
-Date: Tue, 22 Dec 2026 07:04:48 +0530
-Message-ID: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
-X-Mailer: git-send-email 2.52.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnSB3Kp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6502C1F000DC;
+	Mon, 21 Dec 2026 17:26:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873973;
+	bh=uhNtiuD/SFGeZcr6Mhln1msISzbBMZBpdiCyKClNrP8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FGnSB3KpCtMiBSev8/Ihxqk5IS+UV9CRJ5NWoeNYQ2dBe0wnKDWlPeaz4XfCM6JtA
+	 nVdiwxoSJnkb74+qie6xNOHItGdDFF0ElC9QsbiXb/UZxOWNjFaSP6I9LNUfFopxmS
+	 pGFVhFV+tOxwu9dnUnHWe1o1AyR2B91EYmO3J30z6I7uBCRDA8TNOlKOoYvPlFqsHR
+	 QETUVANA3H1SYhmtpub+e6/oe8ABfPKzRw8G3AEBM0KrznlH1y/oT8OgpJGWou4kCB
+	 ovgclj9s1C5uVOgHD98n9bL16PQj+cl7MPRaPusayQXUEtCE13kGHoqz7sr4Lvukyl
+	 9CxH4UjjVgp6g==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Nigel Kirkland <nkirkland2304@gmail.com>,
+	"Ewan D. Milne" <emilne@redhat.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	james.smart@broadcom.com,
+	dick.kennedy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] scsi: lpfc: Fix kernel oops when unmapping SCSI DMA buffers for an aborted cmd
+Date: Mon, 21 Dec 2026 11:55:29 -0500
+Message-ID: <20261221171316.1184659-414-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -107,49 +68,225 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-This series fixes a set of problems in the megaraid_sas driver:
+From: Nigel Kirkland <nkirkland2304@gmail.com>
 
- - out-of-bounds accesses driven by user-supplied (MEGASAS_IOC_FIRMWARE:
-   patches 2, 3) or firmware-supplied values (patches 1, 4, 5, 6, 9, 12);
- - resource leaks on the probe failure path and on cancelled hotplug
-   work (patches 7, 10);
- - a use-after-free on adapter detach caused by tearing down debugfs
-   after the memory it exposes was freed (patch 8);
- - an incorrect struct type in the debugfs release handler (patch 11).
+[ Upstream commit e7e065ec672af054c50eb270b5a6b178fd46b291 ]
 
+A kernel oops at dma_unmap_sg_attrs() may occur due to a race between an
+aborted SCSI I/O completion and a SCSI error handler issued TUR using
+the same repurposed scsi_cmnd structure.
 
-The series applies cleanly to both Linus' tree and mkp/scsi
-7.5/scsi-queue (60a37fefc2cf).
+The LPFC_DRIVER_ABORTED cmd_flag is set when inflight I/Os are aborted
+via lpfc_sli_abort_taskmgmt(), and this flag is not cleared until after
+scsi_done() is called.  The inflight I/O test is changed to check SCSI
+I/O for either LFPC_IO_ON_TXCMPLQ or LPFC_DRIVER_ABORTED.  If either
+cmd_flag is set, then the I/O should still be counted.
 
-Sweeti Vandure (12):
-  scsi: megaraid_sas: validate firmware device/target IDs before array
-    indexing
-  scsi: megaraid_sas: validate sgl_off against frame size in
-    megasas_mgmt_fw_ioctl
-  scsi: megaraid_sas: free IOCTL SGE buffers using the saved DMA handle
-  scsi: megaraid_sas: clamp SR-IOV VF affiliation memcpy to buffer size
-  scsi: megaraid_sas: clamp firmware sense length before copying to
-    sense_buffer
-  scsi: megaraid_sas: bound RAID map descriptor element counts in
-    MR_PopulateDrvRaidMap
-  scsi: megaraid_sas: fix memory leak of aen_event on cancelled hotplug
-    work
-  scsi: megaraid_sas: fix debugfs/DMA-teardown ordering use-after-free
-    in detach
-  scsi: megaraid_sas: avoid can_queue underflow when firmware reports
-    zero commands
-  scsi: megaraid_sas: fix DMA/memory resource leak on probe failure path
-  scsi: megaraid_sas: fix incorrect struct type in
-    megasas_debugfs_release()
-  scsi: megaraid_sas: validate host_device_list count before use as loop
-    bound
+Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+Tested-by: Ewan D. Milne <emilne@redhat.com>
+Link: https://patch.msgid.link/20261013001648.62289-4-nkirkland2304@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
- drivers/scsi/megaraid/megaraid_sas_base.c    | 272 +++++++++++++------
- drivers/scsi/megaraid/megaraid_sas_debugfs.c |   2 +-
- drivers/scsi/megaraid/megaraid_sas_fp.c      |  18 +-
- drivers/scsi/megaraid/megaraid_sas_fusion.c  |  16 ++
- 4 files changed, 221 insertions(+), 87 deletions(-)
+LLM Generated explanations, may be completely bogus:
+
+The fix should go to 7.3.6. It's a small, one-function change that
+applies cleanly and closes a race that causes a kernel oops during SCSI
+error recovery on Emulex lpfc Fibre Channel adapters.
+
+## Phase 1: Commit message forensics
+- **1.1** Subsystem `scsi: lpfc`; the verb is "Fix"; the stated intent
+  is to prevent an oops in `dma_unmap_sg_attrs()` when an aborted
+  command completes while the error handler is reusing its `scsi_cmnd`.
+- **1.2 Tags:**
+  - Signed-off-by: Nigel Kirkland (Broadcom lpfc team).
+  - Tested-by: Ewan D. Milne (Red Hat).
+  - Link: patch.msgid.link/20261013001648.62289-4-…
+  - Signed-off-by: Martin K. Petersen (SCSI maintainer).
+  - There is no Fixes:, Reported-by: or Cc: stable.
+- **1.3** The bug is a race between an aborted I/O's completion and the
+  error handler's TUR, which reuses the same `scsi_cmnd`.
+  - The I/O flush check only counted I/Os that still had
+    `LPFC_IO_ON_TXCMPLQ` set.
+  - That flag is cleared before the completion handler unmaps DMA and
+    calls `scsi_done()`.
+  - The fix also counts I/Os that have `LPFC_DRIVER_ABORTED` set, a flag
+    that stays set until after `scsi_done()`.
+  - The symptom is a kernel oops.
+- **1.4** This is an explicit bug fix, not a hidden one.
+
+## Phase 2: Diff analysis
+- **2.1** One file, `drivers/scsi/lpfc/lpfc_sli.c`, +6/-2 lines, in a
+  single function, `lpfc_sli_sum_iocb()`. It's a surgical change.
+- **2.2** Before, an iocb was skipped unless it had both `LPFC_IO_FCP`
+  and `LPFC_IO_ON_TXCMPLQ`. After, it still needs `LPFC_IO_FCP` and must
+  have either `LPFC_IO_ON_TXCMPLQ` or `LPFC_DRIVER_ABORTED`.
+- **2.3** This is a race / use-after-repurpose fix. Here is the window
+  in the 7.3.6 code:
+  - `lpfc_sli_iocbq_lookup_by_tag()` (lpfc_sli.c:3652) clears
+    `ON_TXCMPLQ`.
+  - Then `lpfc_fcp_io_cmd_wqe_cmpl()` calls `lpfc_scsi_unprep_dma_buf()`
+    (lpfc_scsi.c:4290).
+  - Next it sets `pCmd = NULL` and calls `scsi_done()`.
+  - Only after that does it clear `LPFC_DRIVER_ABORTED`
+    (lpfc_scsi.c:4324). The SLI3 path at lines 4570-4592 has the same
+    order.
+
+  Meanwhile `lpfc_reset_flush_io_context()` polls `lpfc_sli_sum_iocb()`,
+sees 0 and returns SUCCESS. The SCSI error handler then reuses the
+`scsi_cmnd` for the TUR while the unmap is still running against it.
+- **2.4** The fix is obviously correct.
+  - `lpfc_sli_validate_fcp_iocb()` already skips buffers where `pCmd ==
+    NULL`, so idle or released buffers are not counted.
+  - `cmd_flag` is reset to `LPFC_IO_FCP` when a buffer is allocated
+    (lpfc_scsi.c:635/723), so a stale flag can't carry over to a reused
+    buffer.
+  - The only new waiting happens in the `wait_xb_clr` path, where the
+    driver really does still hold the command.
+  - The fix takes no new locks.
+
+## Phase 3: Git history
+- **3.1** `git blame`: the TXCMPLQ-only test came from cd8a36a90babf
+  ("Fix FCP I/O flush functionality for TMF routines", v5.16). The flag
+  was later renamed by a680a9298e7b4 (2022). The bug has been in this
+  tree since v5.16.
+- **3.2** There is no Fixes: tag. The logical origin is cd8a36a90babf,
+  which is in this tree.
+- **3.3** Upstream this is e7e065ec672af, patch 3/8 of "Update lpfc to
+  revision 15.0.0.1". The other patches touch different code (ELS,
+  FDISC, unload ordering, RSCN). This one is self-contained and has no
+  prerequisite.
+- **3.4** The author is on the lpfc team and wrote the whole series.
+- **3.5** It needs no dependencies; `git apply --check` succeeds on
+  v7.3.6.
+
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a`: the series went through six revisions (v1 2026-06
+  to v6 2026-10-12), and the applied version is v6.
+  - In the v6 thread, sashiko-bot raised two issues: a remaining window
+    when a completion arrives before `lpfc_abort_handler()` runs, and a
+    possible non-atomic `cmd_flag` race.
+  - The author replied that both are pre-existing flaws to be fixed in a
+    later series. They said the series "address[es] real world crashes…
+    window is significantly narrowed" and has had "many months of
+    extensive testing".
+  - Nobody objected or NAKed. Martin K. Petersen applied it to 7.4/scsi-
+    queue.
+- **4.2** The SCSI maintainer applied it, and Red Hat (Ewan Milne)
+  tested it.
+- **4.3** There is no public bug report. The author describes the
+  crashes as real-world.
+- **4.4** The other patches in the series are independent of this one.
+- **4.5** I found no discussion on the stable list.
+
+## Phase 5: Semantic analysis
+- `lpfc_sli_sum_iocb()` has one caller, `lpfc_reset_flush_io_context()`.
+  That is called three times (lpfc_scsi.c:6033/6092/6161), from the
+  `eh_device_reset_handler` and `eh_target_reset_handler` paths.
+- The path is reached through SCSI error handling after command
+  timeouts: abort, then LUN or target reset, then the TUR.
+- Sibling filter: `lpfc_sli_abort_taskmgmt()` already treats an iocb
+  with `DRIVER_ABORTED` set as "being aborted" (lpfc_sli.c:12932), so
+  the new counting matches it.
+
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6, and the code is identical to what the
+  patch expects.
+- **6.2** The patch applies cleanly.
+- **6.3** No related fix is already in the tree. `origin/master` and
+  `linux-next` have no follow-up that references e7e065ec672a.
+
+## Phase 7: Subsystem
+- lpfc is a widely deployed enterprise FC HBA driver (IMPORTANT tier)
+  and is actively maintained.
+
+## Phase 8: Impact and risk
+- **8.1** It affects lpfc users, mainly enterprise SAN deployments.
+- **8.2** It triggers when I/O times out and error handling escalates to
+  a LUN or target reset, for example on a flaky fabric or a stuck
+  target. That happens in real production setups.
+- **8.3** When it triggers, the kernel oopses in `dma_unmap_sg_attrs()`.
+  Severity is CRITICAL.
+- **8.4** Benefit is high and risk is very low (8 lines, filter logic
+  only). The worst plausible side effect is that the error handler waits
+  longer for a command the driver genuinely still holds.
+
+## Phase 9: Synthesis
+- **9.1**
+  - **For:** it fixes a real crash; it's tested by Red Hat and applied
+    by the maintainer; the bug has existed since v5.16; it's tiny and
+    applies cleanly.
+  - **Against:** it narrows the race rather than closing every window
+    (per the sashiko review). The remaining windows are pre-existing,
+    not new regressions.
+  - **Unresolved:** I couldn't check the production crash reports
+    independently.
+- **9.2** Stable rules:
+  - 1 Obviously correct and tested: PASS (Tested-by: Ewan Milne).
+  - 2 Real bug: PASS.
+  - 3 Important (kernel oops): PASS.
+  - 4 Small (8 lines): PASS.
+  - 5 No new features: PASS.
+  - 6 Applies to this tree: PASS.
+- **9.3** It isn't in an exception category, and doesn't need one.
+- **9.4** Backport it.
+
+## Verification
+- [Phase 1] Read the commit e7e065ec672af with `git show`: tags as
+  listed above.
+- [Phase 2] Read `lpfc_sli_sum_iocb`, `lpfc_sli_validate_fcp_iocb`,
+  `lpfc_fcp_io_cmd_wqe_cmpl` and `lpfc_scsi_cmd_iocb_cmpl` in 7.3.6. The
+  flag ordering in the completion handlers is as described above.
+- [Phase 2] Buffer reuse resets `cmd_flag` (lpfc_scsi.c:635/723); `pCmd
+  == NULL` filtering is in `lpfc_sli_validate_fcp_iocb`.
+- [Phase 3] `git blame`: the TXCMPLQ test comes from cd8a36a90babf
+  (v5.16 cycle).
+- [Phase 3] The series range 9621cbd332862^..^2 is 8 commits, and this
+  patch is independent of the others.
+- [Phase 4] `b4 dig -a`: six revisions, v6 applied. `b4 mbox`: read the
+  sashiko review, the author's reply and Martin Petersen's "Applied"
+  mail.
+- [Phase 5] Callers checked with grep: only
+  `lpfc_reset_flush_io_context`, used by the device and target reset
+  handlers.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: APPLIES.
+- [Phase 6] `git log --grep` on `origin/master` and `linux-next/master`:
+  no follow-up fix. `git merge-base --is-ancestor`: the commit is in
+  mainline.
+- UNVERIFIED: how often the crash occurs in the field (the author says
+  real-world crashes; there's no public report).
+
+**YES**
+
+ drivers/scsi/lpfc/lpfc_sli.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
+index cfa4371169f13..27836a8dc279a 100644
+--- a/drivers/scsi/lpfc/lpfc_sli.c
++++ b/drivers/scsi/lpfc/lpfc_sli.c
+@@ -12730,8 +12730,12 @@ lpfc_sli_sum_iocb(struct lpfc_vport *vport, uint16_t tgt_id, uint64_t lun_id,
+ 
+ 		if (!iocbq || iocbq->vport != vport)
+ 			continue;
+-		if (!(iocbq->cmd_flag & LPFC_IO_FCP) ||
+-		    !(iocbq->cmd_flag & LPFC_IO_ON_TXCMPLQ))
++		/* Only count FCP i/o */
++		if (!(iocbq->cmd_flag & LPFC_IO_FCP))
++			continue;
++		/* Count i/o whilst LLDD retains an interest in the scsi_cmnd */
++		if (!(iocbq->cmd_flag &
++				(LPFC_IO_ON_TXCMPLQ | LPFC_DRIVER_ABORTED)))
+ 			continue;
+ 
+ 		/* Include counting outstanding aborts */
+-- 
+2.53.0
 
