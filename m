@@ -1,94 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972381;
-	b=Q+5m6bsTifp5ouDVKnaWa6h1C5RsqTRQXIbNRAxErmNLB8V5Mwyu9gz7pCVv3IYPOhpL
-	 krL7mMH9Iy06DIY4wdhCgqlIHY8Rua11Bd9ftc2ObN3OrD2fbNPTv+M/WwVwlPhzIuNGA
-	 GI/gfNWxNW1IfXUzZR5NRoA+wxewOpnhuT6vFvPzD2BG6IFblUD4ns6KBL3P9CzCogfo5
-	 0TzNnkslrksw2Q3BC3zjexfSvs/28cgEIsxXcYeMLT/6V1DC/fPnwVSJIVQKXK3NAOEiU
-	 J8krPjOIEEIJjaMK8CHEiLzc26Z53neBUHYwmAs39gKeSwSW0YpT4nqPiyKUXVJoYxg==
+	t=1797972638;
+	b=Eo14Bbp5zkKuPLYccUnosulRi9oPrPZ0clTSjpUEzXlofJlH6u6nTzbps7GDHPxVNWOW
+	 WOr0u2O22GXffk0C92YBDsa9Mc2iwBQNG9QTZAp1uTlV4UyNRviKjYsarUqVLvFR4pUwQ
+	 E8IjhGijzZoGdZsXvEz8cuv1k/0+kw6NSP9Lzcipsew9+kILaMPmki/uhz5grOlU/a6tn
+	 16IYDlfDgFPuds1VB0v0UL60qsc1Rok0SC3+5vtRjRq7zcAtVB5qyLZlnrkgy5pyzshND
+	 I3iSoUkUg0aYV8yczlZpOFjmZ/+nbeBT6breBWpLCZuG8sXHfq6BFsWZq9Opai3j2EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
-	b=H8e/1RVkZQg4ebTHosW5I8haQ17SpFzsmqyx132FNOIv2tEKtrGCMbjaKZ0NwSnRYy1D
-	 4JZ7KxWnl/d/11xsyGUcjTsLfqjmc08KQP24qOM96fXgiPSVYm3nYU0qzZmvmm9CqZr8g
-	 BNnQc00leDC7mzj3yL0cKplOCx/CoK04MvvmI8dqEZZE3Me1DXxFhbpX+FkPo4MEUaInW
-	 o5ySxk/kSwie0hah5VsvVbgdxtlnBnL5g5ofdAJjnJcrEv83uFE27kAeXRDN7O/awUSuB
-	 PfYVKv3jax3iemJsEJl+7X3rGYM0Js9uz2w0kL/0wS15GQUwPkJwcPmFGOgvsdqHyjw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
+	b=CVJKgJ5wqD8Y1S5or2b1l0dKvkVkbXb2oa6exUM7DfOgC2N+gmI5qOb6poVLlrVcGtTf
+	 KVYVQyi8bhTCR+jGHkFnCBcNkTzSXrTAAVmwEzcfNSx5a/8WiE2eiAe0SOQM8FkMnToWt
+	 CVAw8XuhxUFRt/P0YQKyvoVH9F8aG93n6XLLFJMFhk6x7XEhOGdaaqGvhxUoNjQDIuiAI
+	 s2C3BDdwkZ3c9P0tFmsPQ0gne/BB7iEGR7r6CC08Dn+N28CJLV+2oZRY3veuVLHffQ8qG
+	 Xs1BFGOURhA3lZfLCxtFIYeGSpZULVPz+gCTkUEpb2mKGf8jezToo7VsCG4kPjQnhhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CS+Pro9L;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npyWqR67;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CA2606A338
-	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 20:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0CA2606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB35606A339
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 20:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB35606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CS+Pro9L
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b546061d58so2565067c88.1
-        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:46:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npyWqR67
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso833923f8f.1
+        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:50:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797972380; x=1798577180; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
-        b=CS+Pro9L4dGX5zAz98g9K4Tq8IBhogs/qdQJW98U5VB7cXEiKy2v9JzAKdWZowXA/A
-         eXvTBgzYPE90D06xEjXTlXmrdozplMlWUFD+vm9Led2m1x/+zUho+Oe+e1c4oRnNjgDF
-         NtDlg452aHW8xcn2oP5/PNSL4zx36PDksg8uvs6EuTOMQzDcwliajLDpuRsj1dvAqLrM
-         jt/G6JDnNj3a526GjDqoij/94twui8FNDQloFYKG0QN7jnJLTMOIvQk8pI8h5geZbilw
-         bmyHY2lzXkruM/4AxXpr0CrZyy91GgWvXK1udfliuAcXhY1GDNrEFw1GI1habuHGbO3v
-         y9jw==
+        d=baylibre.com; s=google; t=1797972636; x=1798577436; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
+        b=npyWqR67qv3vF0i7djuurDb6QcSbyDrIfHMM8MqyMXGPgG3Ns9hBp76rjnY/xoNrxO
+         XkRaULsNAZf8IRtD5JozGi1q1ZYgTteWKW2JRYaASIXc2NnI5liu9axZwUr5gyL+Z6qO
+         DMDHenG30EKdXTjwEZukErmTNUB0oW2hUp07Hpo0TH6y1f3oF7t47e+fFjfWQ3IT2HKs
+         Wyjl/z5B2gJV7Ox3aFI+ZO9Q6LHaWIjgN4s7e5uIHgnvRj9pwzjY4pXL8NPaNc/ydn8h
+         wnqwiDA5I0SSmO/XTpsyRGFJZcA5fqtQuBVcwak9x5AQ7sfvhecbMlWAeHZghheVPnL2
+         atRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972380; x=1798577180;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
+        d=1e100.net; s=20260707; t=1797972636; x=1798577436;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
-        b=pbfgpKjTBGEN7tWfUrwOYtFbp8Yk7DsLx0b6YmhKvqe8xiKlI9kIGGa8Hv1Jem/aA5
-         i0piEFwXT6Quu7TMAhZpu8OggCf3jgx58ORpZ0U9f1UOqg6w4YrWs9Gnq40fyPVjx99I
-         bg94iSTg5/UO5oCEb6cHyIfGF+/ube2VN5zB9q51VQCZ/oSLjaTeRbqhdtZBTUcCp36w
-         7l8OB9KXscEqe5hzZ1+HMOs8JJdS12HtSdfLh+gQGlFmiFAu0PBQe16w9x1EZneRNfNO
-         HZAjatNau7p0ul+qsaZXobWVvHOGBfkJc3g+yCplDRe3bO7fobCnUHWfeCkmVPHt9PH7
-         lWvA==
-X-Forwarded-Encrypted: i=1; AL+hErEzPMzOeyXZDKEEHgFwnEU8rQ4eDHlyrUsa3PLf1AWy9m0zI3zmcEBA941n7BrvsuZfxhwM6jcgiNAq@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1pD9Icpe07lKf2eEXWi/i+5p6mghP9bZ33C5vrBAd/TBP23Is
-	dRJBN50y9sAcrbXn6X+oUt7dDZUjK4GB32i9qDMWUg9UAff7PzekA6ww
-X-Gm-Gg: AZFdTZf6S91lyxpBfxoACBpRGGEcbfxnB6E0ZekvGelaWqU4e11XgirpFBDjkdsNQsD
-	FJbVCRVtbtSDgu67Ej6JSLWl80OkcM/J6wepNNmQvJTdX0/uGhKwSaWVa6ynnx+o74KWBPwU7NT
-	2Vf9c7mdMMstDIgtWPA6yPEzU+H0XoLTd6E+KX+tOZ5rA27MxPqL4m8JfMFGs3cIeeVhUUrh+T/
-	7Oce4iepYA0uplmsxon9EGGeWs2bd17o91KUPmlmgkenX6LL51qclXKT2OwxJtCGYY+pIxIhr6L
-	CQeEZtrjm+4ZuyxIXhR+H5iFpubM9PsWtosmkVl2V2c6cLW3vI+qAK1x2inhGCijEn5E6J+aYAQ
-	MT0oNDX/pAEpIuTVeznk+n/QvH3vgqu3A9/7YmsAdASeOBuLX93YeRcBXgfoz/RFaYix913LXJW
-	798Y19Y3HUFs4xbPMphGEKcs/8nwFz42foviD7cFTjujIf2H9dW5w1nsgsrBIRwv+x9MHkRHJI3
-	ZJXwj1h5SfRkQQpBJkD8bQSFdWPx3JB1DYRNCNWCCs2+gpZLMpvzmWcRe6vhf9ncJK7TWo7RHdF
-	IozkrTbl0A7J9vlQ5Hud50uveO5Clcthe86QPn08EnJjT7VDiQgwUbyicargwaPRPeJ/dFjvuyD
-	uaodAx1CPqgian6EplA==
-X-Received: by 2002:a05:701a:cc8b:20b0:1b6:2db5:7882 with SMTP id a92af1059eb24-1c9b74152abmr2993358c88.9.1797972379886;
-        Tue, 22 Dec 2026 12:46:19 -0800 (PST)
-Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm34481490c88.15.2026.12.22.12.46.18
+        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
+        b=BS4QbqBq2X1rWKqKMN/8l3oLf13IrqN7Qn7MdRtSMOGbzN0TOMSp4HPWsmXsn/JFbG
+         RpiGGoFt6XjDVWczB6LHUXVwM7d/oPLE1K5NqTkRQex6r9XGbeB8rlpX+1o9jrIOKOrH
+         W/S9+h314HLRvTAZV6IceFCxVyBdpeFO0RuvQNvdEg9W1j8NBImzUfeu/C8ll8SunRWh
+         fvET4N2SQYsOTGfgC2s0B9xlFgZBA8RDZgF/y8he1nLQnaRlsPZjtqKgJpbupN3SeUs1
+         xIxWvFisLFLjS3MPfIDnhfgLFeAT2TxE0wBq7SyXe9QuTAMQDseCAwTUIzyjUTEJkmox
+         /+gw==
+X-Forwarded-Encrypted: i=1; AL+hErHJ04bi76RIxqCflBvYpB2MgPjwpDaSHp8OAZihyZW5yYP72cnf4AR/4qcr1b3oA2Ans9wIKNvr9Yxe@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvUgJNvCikNB5XJ2RHizT0/zB57T7K+VqmAavLz5YkhcRXO1tu
+	raZrv9+LTAJbT59n5Mm9rnsV87SW0C8xAUR4hUC4RTX0LSHdPRA2Shh4JyrWoM2kmf0=
+X-Gm-Gg: AZFdTZcwpR3A+BejMB3o+0U598BN+XRS2G6GmnSDVLUxOrA33mAOiqDequlvRoUQOcZ
+	CbEiTphMkC1/D/GvGI8JyzTKDt09SmpByZiB3LGKOPAiCT2+5S3bq0mBdG+hI1mOLdpiWuiuXef
+	yePFuJlgMhdogKV/hfmo0MQbuOxtvALugcrPGuMyuQzdbrJcRy7Q0mE/QBS2clfMLXsraqjs1Vp
+	eEMTjaDBmwd9jU4+rgpXNLsbG6+TVwEVepHBbLOEkGQttm/Sj26Fnm3+BFMFCoNJWx+v53i9eoY
+	xEj/efJshBnRxJL/vlns3L6Wep5OcITcHHrjw0BWgWZYtOosl2tid645XwjO2oaqnkCXvP3f1pE
+	Rb6cpVi+PEiAPYLqwLT/bQmvL1ZQYF7Op3Z/BjCZF22pFZBK0CZNJW+fISz53LJjSlDUT0kfTHV
+	+MGr4xO90E1xgDJr/9cZDGv36SpP9GA0BlUJLNTahSZMLgxqrsO21+KtRHMQIue3MwJ9U5id2IT
+	6vCvbhepUDuIEe0Z2dZagEtiRrkg7+QUCDgTwt2lDH9Q1zyzG4dBr6KQInk8D8Qu3OzAkOBvehx
+	SxkukOFPtH6wkX6V5m1wHAosXtDmc0ulIxgpSVjrS+5whhSWhpIyAvg=
+X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr61525965e9.12.1797972636152;
+        Tue, 22 Dec 2026 12:50:36 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm26651213f8f.59.2026.12.22.12.50.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:46:19 -0800 (PST)
-Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-To: Martin K. Petersen <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 3/3] scsi: target: core: Do not take a pr_kref on a dying se_dev_entry
-Date: Tue, 22 Dec 2026 17:45:08 -0300
-Message-ID: <3a1da98d-cdc2-42c0-a5b5-e687f28a0a06@gmail.com>
-In-Reply-To: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
-References: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
+        Tue, 22 Dec 2026 12:50:35 -0800 (PST)
+Date: Tue, 22 Dec 2026 21:50:33 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+	Stanley Jhu <stanleyjhu@google.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
+	Pedro Sousa <pedrom.sousa@synopsys.com>, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
+	Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Peter Wang <peter.wang@mediatek.com>, Chaotian Jing <chaotian.jing@mediatek.com>, 
+	Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, imx@lists.linux.dev, 
+	devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com, eballetb@redhat.com, 
+	echanude@redhat.com
+Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
+ driver
+Message-ID: <ayrhfWe9YcS5ggNy@monoceros>
+References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
+ <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -98,105 +116,68 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="26wtxk5j2ktwlu6c"
+Content-Disposition: inline
+In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
 
-core_get_se_deve_from_rtpi() walks nacl->lun_entry_hlist under RCU and
-takes a reference with kref_get(&deve->pr_kref) on the matching entry.
-core_disable_device_list_for_node() unlinks an entry with
-hlist_del_rcu(), drops the initial pr_kref, waits for pr_comp and frees
-the entry with call_rcu(). A reader that found the entry before it was
-unlinked can therefore call kref_get() after the count has reached zero
-and pr_comp has completed. The removal then does not wait for the
-reader, and the entry is freed after the RCU grace period while the
-REGISTER AND MOVE or SPEC_I_PT command that looked it up still uses it.
-The dynamic to explicit mapped LUN conversion in
-core_enable_device_list_for_node() retires the old entry the same way.
 
-__core_scsi3_do_alloc_registration() and
-__core_scsi3_check_aptpl_registration() take the reference on an entry
-returned by target_nacl_find_deve() under RCU in the same way.
+--26wtxk5j2ktwlu6c
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
+ driver
+MIME-Version: 1.0
 
-Use kref_get_unless_zero() in all three places and treat an entry whose
-pr_kref is already zero as not found. The ALL_TG_PT lookup in
-__core_scsi3_alloc_registration() is not affected: it takes the
-reference under lun_deve_lock while the entry is still on
-lun->lun_deve_list, and the removal paths take it off that list before
-dropping the initial reference.
+Hello,
 
-Found by code inspection. With an mdelay() added between the lookup and
-the reference and the mapped LUN removed during the delay, a SPEC_I_PT
-REGISTER naming that initiator triggers "refcount_t: addition on 0;
-use-after-free." in core_get_se_deve_from_rtpi(), followed by an
-underflow when the command drops the reference. A stress loop without
-the delay did not hit the window.
+On Tue, Dec 22, 2026 at 12:34:04PM +0100, Larisa Grigore wrote:
+> +#include <linux/mod_devicetable.h>
+> +[...]
+> +#include <linux/platform_device.h>
 
-Fixes: 29a05deebf6c ("target: Convert se_node_acl->device_list[] to RCU hlist")
-Fixes: 3ccd6e83df8a ("target: Fix PR registration + APTPL RCU conversion regression")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
----
- drivers/target/target_core_device.c | 8 ++++++--
- drivers/target/target_core_pr.c     | 9 +++++----
- 2 files changed, 11 insertions(+), 6 deletions(-)
+Please don't include <linux/mod_devicetable.h>. You can just drop it as
+<linux/platform_device.h> already gives you of_device_id. That way your
+driver gets less unneeded dependencies and working on removing
+<linux/mod_devicetable.h> I have to handle one driver less.
 
-diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
-index c5d5d6a91f..97e6084bc1 100644
---- a/drivers/target/target_core_device.c
-+++ b/drivers/target/target_core_device.c
-@@ -219,8 +219,12 @@ struct se_dev_entry *core_get_se_deve_from_rtpi(
- 		}
- 		if (lun->lun_tpg->tpg_rtpi != rtpi)
- 			continue;
--
--		kref_get(&deve->pr_kref);
-+		/*
-+		 * A zero pr_kref means core_disable_device_list_for_node()
-+		 * has already unlinked the entry and is about to free it.
-+		 */
-+		if (!kref_get_unless_zero(&deve->pr_kref))
-+			continue;
- 		rcu_read_unlock();
- 
- 		return deve;
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 74b201511c..059ba8a452 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -691,14 +691,14 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
- 	} else {
- 		rcu_read_lock();
- 		pr_reg->pr_reg_deve = target_nacl_find_deve(nacl, mapped_lun);
--		if (!pr_reg->pr_reg_deve) {
-+		if (!pr_reg->pr_reg_deve ||
-+		    !kref_get_unless_zero(&pr_reg->pr_reg_deve->pr_kref)) {
- 			rcu_read_unlock();
- 			pr_err("Unable to locate PR deve %s mapped_lun: %llu\n",
- 				nacl->initiatorname, mapped_lun);
- 			kmem_cache_free(t10_pr_reg_cache, pr_reg);
- 			return NULL;
- 		}
--		kref_get(&pr_reg->pr_reg_deve->pr_kref);
- 		rcu_read_unlock();
- 	}
- 	pr_reg->pr_res_mapped_lun = mapped_lun;
-@@ -997,13 +997,14 @@ static int __core_scsi3_check_aptpl_registration(
- 			 */
- 			rcu_read_lock();
- 			pr_reg->pr_reg_deve = target_nacl_find_deve(nacl, mapped_lun);
--			if (!pr_reg->pr_reg_deve) {
-+			if (!pr_reg->pr_reg_deve ||
-+			    !kref_get_unless_zero(&pr_reg->pr_reg_deve->pr_kref)) {
- 				pr_err("Unable to locate PR APTPL %s mapped_lun:"
- 					" %llu\n", nacl->initiatorname, mapped_lun);
-+				pr_reg->pr_reg_deve = NULL;
- 				rcu_read_unlock();
- 				continue;
- 			}
--			kref_get(&pr_reg->pr_reg_deve->pr_kref);
- 			rcu_read_unlock();
- 
- 			pr_reg->pr_reg_nacl = nacl;
--- 
-2.55.0
+> [...]
+> +static struct platform_driver ufs_s32n7_driver = {
+> +	.probe = ufs_s32n7_probe,
+> +	.remove = ufshcd_pltfrm_remove,
+> +	.driver	= {
+> +		.name	= "ufs-s32n7",
+> +		.pm	= pm_ptr(&ufs_s32n7_pm_ops),
+> +		.of_match_table	= ufs_s32n7_match,
 
+Don't bother trying to align the = if you don't do it consistently. Just
+use a single space before a = and not the tab and space mix you chose
+here.
+
+> +	},
+> +};
+> +
+> +module_platform_driver(ufs_s32n7_driver);
+
+Typically no empty line between the driver struct and the module_driver
+macro.
+
+Best regards
+Uwe
+
+--26wtxk5j2ktwlu6c
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsq4pYACgkQj4D7WH0S
+/k7PYAgAqLTNAG2frv8awollAms3Ll4ImdsdUrT43OpSCcn2zpDumSuiWQG1SJLO
+aUKtsojU48bELaIz8NTiLr/TNN6g/SarzwEOG66eOtqwFA3tj7eCPrisXucMcILC
+jVlJxGedzpGrBMxKQok/IHtacpr0735TyUC8iFsaqtZafCE+wJEoyCtNuuepRBFG
+og3UTpVFZTAfth2TT/EzHwVpwUq/M+lDLZgJnsVV7XTf0kxWhlaQmpqFM8ONsTBo
+lU4f1gkktu3+Q55suJwbTdQIc0xcfSpNnIuB5242peYO2SC0M4fcHlr5LbXxDxXv
+JUgcN8efHATco0BAflaH83kGBABl4g==
+=L+bF
+-----END PGP SIGNATURE-----
+
+--26wtxk5j2ktwlu6c--
