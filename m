@@ -1,62 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874014;
-	b=Kfw57dak79LkMyymXMa2epp4uer3tFenKjyrUXfUKHwCeQk+vbvzSlHpDkYHKDqgBHg4
-	 /kriKXWxCdQPdq1FaNOaQEDMB3x5tijJnGNzLT4pDhWW+sxzL7ywrfpPZSWHnBxcb5ktO
-	 OUFcdUKmuq4AagvcoOlezoEAb6wiHxZR4WXcD8vItkEmJ0MN1O4MROX3G2M8fGx28Awj0
-	 rDnD7PECBIuwxicMCUf7p4Dj1cPCHEdr3Y5bCImuRQJuU89B3D09pKCBW8OdRNehjLrZC
-	 smzVkeJ7zYOQIOzC9LaqFmzk8rFOMHe9WI7GvmNQ53+1dXln4PRu5gWC1kZf0phWvgQ==
+	t=1797874019;
+	b=Op30RKX376ZY3h5q01OvRo/U8lmtEaACcjgIolTgu0sY9CBwPZJ9qmp5FWXd2Pm+hLI/
+	 LsvEQYFK/HPoTw3tnIA5HPkCh4QrjgxSejr2fbyXQ+Lxq/d/+IiiR8WcezAxaarP29cze
+	 KdJcFFmHgZsv6omtzg85WyD2KVVNfrOBIuZPWz6qhHEGOYJTsK3Pmh/ARaDnFazUpedpb
+	 CbrrEUNfM/HjagjcG9mbVk384CZVaAa8QveqkdWlmr3xLKjGgo+xD6oB2L68EwYTWKi03
+	 nlUMI2N0LQQNMZYK5UEjNf8ABY0zVADa6U3reDfjW6bO5g8Ita3pd0Wp8DvveMsK2Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874014;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Oh82og+gnQAWOeyNHuSaeF/khW2aViEMlkPXHpvc5Cg=;
-	b=VbotRowwaSqTtckprX6zJSc1UEa2x7wYd/6lL5JOqFDaXwEog3b/6R8XRHzC7falZM3X
-	 +4EYk9j7V2vBVcUT7GhXTR7VRr6AZRQOicRIbHBLeWNRbN/kQ0N1qjdg8wakZMWqC3SHN
-	 NJ4Ai3faFnWtpvpR/TJUZoc2DpEQ5nQzW48YI54hwzXrgiEeRZfFu9tDimo1H0FwqVYnB
-	 EEqAItAFyEcN7R/QTBj+3GV+j1oCqRBXbM5LLIBlmrZ73zR/KJ3iuajBBFu23i52FjvVr
-	 p91oI/XXEUmBCwmgQlwizJsTPo+MOMZSMjE5IrZZszzqaYXuvRkVEhLxSAHIa/P8j/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874019;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=kdSYKb89Yrkql562Dgm9JHFr05qoOrPfiQiEcIFHhOo=;
+	b=xVkWuQqSrjPBH7F4WsS2789jK+g++ftaSAEi9klM8qw+qyNKHXUcB4dT2sOg2HOZIWSQ
+	 a1IXreUZbZnKP+/z8Kp33o9645gvaHn+wC0UAI/Kk98km4QZui2LK+xwpjiLXbVwnZqGJ
+	 /KWJZCshIew1oGO/oEELh9GDosBv2207WkvlJpmiKMYyjEMKOKUz8oNtvguS5hOzXxptY
+	 T3HySfK1XDm4dxWHuBrGaDJtDRMNyJ+6ZnXadrEnLOfbBmnRr765Dyfik7n+oCfNxpdcp
+	 nlGwkYFhiuPgm31w6RIGh0NSUtDedZjYY0jc21naCC7/1ssc5/FXPWMbFRLAJVLkhxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl91nT3e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=P+C61Inl;
+	arc=none smtp.remote-ip=209.85.215.228
+Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E706075AC5;
-	Mon, 21 Dec 2026 17:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C6BC6075AED
+	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 17:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C6BC6075AED
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl91nT3e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037EA1F000E7;
-	Mon, 21 Dec 2026 17:26:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874014;
-	bh=Oh82og+gnQAWOeyNHuSaeF/khW2aViEMlkPXHpvc5Cg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kl91nT3ePkr5gmX8oCzPOjIVzL7vor6NDUZVQtx0tGvFgmrFrp37BPpxyzrcfZZ5n
-	 gdefchVSrycaPoKJmAdFW7/f3bXkecMYkrRtqNzgpMX+0evjo7XFDrStBn51AsnCVC
-	 2/nntAofwJkg7n9HenECgvHvFvFCcElddXue5+eFktUFzCX3WNaKGmFdoBK6xCfBI2
-	 a7nEhqzbDUx1uX2QpqAJf4FyIZJBvebot/4lv5EbQsIU4M9iEJzvmKT8iHsLrBLKMy
-	 p1uewhD704bkzqfEc7IBLQz9ui+K67Cv3/EeDwPsqYfBpGhczdJKQa0wStW9bkV8gP
-	 g++hQ7lZEZ8wQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=P+C61Inl
+Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso3275859a12.2
+        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 09:26:59 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797874019; x=1798478819;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kdSYKb89Yrkql562Dgm9JHFr05qoOrPfiQiEcIFHhOo=;
+        b=W62tcWeUnaprWnKiyqGdSbmusdBtAktE7T5kacxL0aUvbOJklWrzKHu0B7Igxbn80Z
+         aTzCvnqCnlifaKMsJ0+kxbfFNRr9BsBnlNuS/6VQbj+8ri8r7YZ04HLy896Tx/tA5CrG
+         Qe+SywQoRbpNJZRiA4gkgR5R8qicLQtjd3k+5e2+wtB5v6P5MRs6DMaPwNUqYT6vY4oY
+         mrETtySAc3anNCt8anph7E0J6mKncHbCJeyR6O0X6+3HoC9DSyFSVYYpeQDHX/GhF9gU
+         dd0wuKHQkQpgDzvzuG+Y1f+tMz3fG5IQ8uPt1pnb0mVZpv6UJwig9E2ZsxnEfBQFuUzp
+         nACQ==
+X-Gm-Message-State: AB4q+uGOihkX1pwLdruJQa3JhFMBkUk5bIqzCnZ1o4p4ke1n5YryO9rH
+	k80DG5DFiA3h7jRjSTt9A/3rcw2zyM11/KMGrHdj84vgUmCUTKPJ/U1yvMbMn1Zxk5Cg5ePprZn
+	jzedAB3fS3Y6jap1tRL5mBvI83cYZa9DzPmHjMokW2TGgzUMtZGld6i3T/WIZ3eLuvkS6Pwl4bK
+	g3ENG6lgM/AYotd9e+gNpT0N0XeFdlBVXO1bvXimhDGptfm9/5tmWn3b5rD/sH2HXVG+vGN7aKe
+	5j+SEENv9/5BZa/T84=
+X-Gm-Gg: AZFdTZdgdkxepgY8q4v+7aC7xMv72ZdEkszi3+5Xapy6XTx2lq8vEV+VId3KX2E72HS
+	bVKJzGKu2cv8t7l1hnH6dh9jLSHXjtNTxOOKApPt86zyYFLjDeQ4iy8Nn6x8EfDqL4nT4HdX0jq
+	21AoTif79Qz2Q6MudWcDdD+Z6h0pkKHDiOkTfMq4d++TcjkwXaO/uI+DRy0zkcPYYsiURESpbK2
+	15BWuvBRAbFF9EfNaUnhPI7vNydB00JhAoOuldDdpSHonOK6csRgmU47Gi3oOXLDA7cQlOsy57r
+	ZBtUTpEfdlInqy1zX+iE6k/l+6xH+mmmLkBUn8X+rwQGynukT5NQHIyDRmNuihRC0ygLuezJnIi
+	xuiqA8FeZwpEvOWSrQYazZwQ0g0dk73+Pz1DvS70Tbe5AQRvizz0zZJ868GA7nj2/59pVbJGdfS
+	dkEdZtcqjUZM8D8MIMm4vTgOs4P5REGnUrHCya5qft8cDzq17Yf8U=
+X-Received: by 2002:a17:90b:2704:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3b9b6925baamr6169288a91.49.1797874018776;
+        Mon, 21 Dec 2026 09:26:58 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c9340f6bsm4205651a91.3.2026.12.21.09.26.58
+        for <linux-scsi@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 21 Dec 2026 09:26:58 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-341eff9e381so9147630eec.1
+        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 09:26:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797874017; x=1798478817; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kdSYKb89Yrkql562Dgm9JHFr05qoOrPfiQiEcIFHhOo=;
+        b=P+C61InlGrJk/gY2zSbrdnpCjcnfz28uOw0vS1e9MHmY9N+CYF6YiF11K2K7ADIslw
+         ABOuF7a7W2nSqfiY6xG1I3TbqjB7Mv3/gHrNLthhp/FKAAiFBoRgykMYsrMDY0dByUFr
+         ca9ojJ1siPwDtnGrk/kKmWxLr8XDwhGuA+P1Q=
+X-Received: by 2002:a05:7022:b04b:20b0:1b7:89dd:56da with SMTP id a92af1059eb24-1c1c351a988mr7127521c88.24.1797874017077;
+        Mon, 21 Dec 2026 09:26:57 -0800 (PST)
+X-Received: by 2002:a05:7022:b04b:20b0:1b7:89dd:56da with SMTP id a92af1059eb24-1c1c351a988mr7127473c88.24.1797874016159;
+        Mon, 21 Dec 2026 09:26:56 -0800 (PST)
+Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:26:55 -0800 (PST)
+From: Sweeti Vandure <sweeti.vandure@broadcom.com>
+To: linux-scsi@vger.kernel.org,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
+	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
+	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
 	stable@vger.kernel.org
-Cc: Niklas Cassel <cassel@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] scsi: scsi_debug: Refuse a zoned device with a non-zero lowest aligned LBA
-Date: Mon, 21 Dec 2026 11:55:47 -0500
-Message-ID: <20261221171316.1184659-432-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: [PATCH 09/12] scsi: megaraid_sas: avoid can_queue underflow when firmware reports zero commands
+Date: Tue, 22 Dec 2026 07:04:57 +0530
+Message-ID: <20261222013500.1464892-10-sweeti.vandure@broadcom.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
+References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -66,317 +112,46 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Niklas Cassel <cassel@kernel.org>
+A firmware-reported command count is decremented without checking for
+zero first, so a zero report underflows the count and drives an
+oversized allocation.
 
-[ Upstream commit 45ce384be0cd83116f8440378beef138b9e92a2b ]
+Fall back to a safe default when firmware reports zero.
 
-scsi_debug reports the lowest_aligned module parameter in the LOWEST
-ALIGNED LOGICAL BLOCK ADDRESS field, see SBC-6 r02 (T10/BSR INCITS 587),
-5.20.2, but nothing else in the driver acts on it.
-
-On a zoned device a non-zero value puts the start of every zone in the
-middle of a physical block. ZBC requires a write to a sequential write
-required zone to end on a physical block boundary, so a host writing in
-units of the reported zone write granularity could never write such a zone
-at all.
-
-Refuse the combination rather than emulate a device that cannot be used.
-
-Assisted-by: LLM
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Link: https://patch.msgid.link/20260929082456.857423-16-cassel@kernel.org
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 308ec459bc19 ("megaraid_sas: Dual queue depth support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
 ---
+ drivers/scsi/megaraid/megaraid_sas_fusion.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-LLM Generated explanations, may be completely bogus:
-
-**Backport `45ce384be0cd` to the checked-out v7.3.6 tree.** Its
-`scsi_debug` driver already enforces physical-block boundaries on
-sequential writes, but it measures those boundaries from LBA zero even
-when READ CAPACITY(16) advertises a different alignment. That can make
-the emulator accept a write that violates its reported geometry or
-reject one that satisfies it. The five-line guard closes that gap,
-applies unchanged, and passed a local object build. [Local write
-check](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:3898) · [Capacity
-response](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:2318)
-
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `scsi: scsi_debug`. Action `Refuse`. Reject
-zoned emulation when `lowest_aligned` is nonzero. |
-| 1.2 Tags | `Assisted-by: LLM` · `Reviewed-by: Damien Le Moal
-<dlemoal@kernel.org>` · `Signed-off-by: Niklas Cassel
-<cassel@kernel.org>` · `Link:
-https://patch.msgid.link/20260929082456.857423-16-cassel@kernel.org` ·
-`Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. No
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailer. |
-| 1.3 Body | The author explains that the driver advertises the offset
-but ignores it when laying out zones. A host writing whole physical
-blocks from an empty sequential-write-required zone cannot satisfy the
-advertised end alignment when the zone starts partway through a physical
-block. The message names no affected kernel release and reports no
-crash. |
-| 1.4 Hidden fix | This is an explicit configuration correctness fix.
-The error is observable in the geometry returned to an initiator and in
-the driver's write-validation result. |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/scsi/scsi_debug.c`, **+5/−0**, one hunk in
-`scsi_debug_init()`. |
-| 2.2 Before and after | Previously, initialization continued after
-selecting a zoned model. The new branch checks `sdeb_zbc_in_use &&
-sdebug_lowest_aligned`, logs the unsupported combination, and returns
-`-EINVAL` before allocating the store or registering the device. |
-| 2.3 Mechanism | Missing validation between two existing parameters.
-For example, with eight logical blocks per physical block and
-`lowest_aligned=1`, advertised boundaries are at LBAs 1, 9, 17, and so
-on. An eight-LBA write starting at LBA 16384 ends immediately before
-16392. The local check accepts that end, although 16392 is off the
-advertised boundary. |
-| 2.4 Quality and risk | The guard uses the resolved zoned model, so it
-covers both `zbc=` and the host-managed `ptype=0x14` route. Its
-compatibility cost is specific: host-aware configurations with a nonzero
-offset also stop loading, although their sequential-write-*preferred*
-zones do not use the strict write-end check. [Model
-selection](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8584) · [Zone
-type selection](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:6520) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `ea61fca58c13` introduced alignment reporting
-in v2.6.31. `f0d1cf9378bd` introduced host-managed zone emulation in
-v5.8, making the inconsistent combination possible. `7da15a0a9d92`
-introduced the zero-origin write-end check present in this checkout. |
-| 3.2 `Fixes` target | No target appears in the candidate. Blame, commit
-contents, and ancestry establish the relevant history independently. |
-| 3.3 Related changes | Recent local history includes physical-block
-enforcement (`7da15a0a9d92`), write-pointer advancement
-(`dd6324c275d9`), and `physblk_exp` validation (`23b4d2211d2c`). The
-first is the direct companion to this guard. |
-| 3.4 Author | Niklas Cassel authored those three local changes and
-other SCSI fixes. `MAINTAINERS` lists him as a libata co-maintainer.
-Damien Le Moal, who reviewed this candidate, maintains the zoned block
-layer. |
-| 3.5 Prerequisites | Both variables and the necessary initialization
-ordering exist locally. The guard is the first patch in its submitted
-series and can be applied independently. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` identified a series spanning
-v1–v11. During v3 review, Sashiko identified the missing offset in the
-proposed write-end calculation. Cassel added this guard in v4, and Le
-Moal reviewed it directly. The guard's patch ID stayed identical from v4
-through the committed v11. I found no objection to the guard or newer
-revision in the exact-subject search. [v3 finding](https://lore.kernel.o
-rg/r/20260917130949.1136F1F000FF@smtp.kernel.org) · [v4
-review](https://lore.kernel.org/r/1071f4a1-eb73-45cc-
-ac71-e1f195432b63@kernel.org) |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify SCSI
-maintainers James Bottomley and Martin K. Petersen, `linux-scsi`, Damien
-Le Moal, John Garry, and the author. Le Moal supplied the patch-specific
-review. |
-| 4.3 Report and testing | The v11 submission records four module-load
-tests. Managed and aware devices with `lowest_aligned=8` returned
-`-EINVAL`. Managed with zero and non-zoned with eight loaded
-successfully. The issue search found the review finding but no
-independent end-user incident or affected-user count. [Original
-submission and test notes](https://lore.kernel.org/r/20260929082456.8574
-23-16-cassel@kernel.org) |
-| 4.4 Series | The candidate was **v11 01/13**. The cover letter
-explains that later write-validation patches rely on excluding
-unsupported configurations. Patch 08/13 is the physical-block check
-already in the local code. The choice of upstream integration branch
-addressed a `mk_sense_buffer()` conflict elsewhere in the series.
-[Series cover and discussion](https://kernelthread.org/t/20260929082456.
-857423-15-cassel%40kernel.org) |
-| 4.5 Stable discussion | The exact-subject stable archive query
-returned no results. A broader `scsi_debug lowest_aligned` query
-returned five unrelated messages. I found no stable-specific nomination
-or objection in those results. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `scsi_debug_init()` is the only modified
-function. |
-| 5.2 Callers | `device_initcall(scsi_debug_init)` registers it for
-built-in initialization and maps to `module_init` for a module build.
-The new guard runs at initialization, outside the I/O path.
-[Registration](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8729) |
-| 5.3 Callees | Initialization parses `zbc=` with
-`sdeb_zbc_model_str()`. The new branch only logs and returns. Store
-allocation, bus registration, and host creation occur later. |
-| 5.4 Reachability | The SCSI command table dispatches disk writes to
-`resp_write_dt0()`, which calls `check_device_access_params()` and then
-`check_zbc_access_params()` for a zoned device. On the host side,
-`read_capacity_16()` decodes the offset, while `sd_zbc_read_zones()`
-sets host-managed zone write granularity to the physical block size.
-[Write dispatch](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:4959) ·
-[Offset decoding](/home/sasha/linux-cve/drivers/scsi/sd.c:2795) · [Zone
-granularity](/home/sasha/linux-cve/drivers/scsi/sd_zbc.c:606) |
-| 5.5 Similar checks | Initialization already rejects an out-of-range
-physical-block exponent and a `lowest_aligned` value above `0x3fff`.
-Neither check catches an in-range offset of one on a zoned device.
-[Existing checks](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8532)
-|
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The relevant reporting, zone layout, and write check are
-present. Initialization accepts the conflicting settings. |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a line offset of −127 and no edit to the patch. I applied it to a
-temporary copy and built `scsi_debug.o` against this checkout. |
-| 6.3 Equivalent fix | Inspection of every local `sdebug_lowest_aligned`
-reference and a path-limited history search found no equivalent guard.
-The existing end-alignment check still ignores the offset. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral.** `CONFIG_SCSI_DEBUG` enables a SCSI
-host and device simulator primarily used for testing. The change is
-confined to that driver. [Kconfig](/home/sasha/linux-
-cve/drivers/scsi/Kconfig:1228) |
-| 7.2 Activity | The last 20 local SCSI changes include several
-`scsi_debug` write-validation, write-pointer, and locking fixes. The
-offset mismatch is directly relevant to that recent work. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users testing zoned storage with `scsi_debug` and an
-explicitly configured nonzero `lowest_aligned`. The parameter defaults
-to zero. |
-| 8.2 Trigger | The configuration is selected at boot or module load.
-The module parameters are read-only after loading, and loading a module
-requires `CAP_SYS_MODULE`. Ordinary I/O can encounter the resulting
-geometry once the simulator exists. [Module
-parameters](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:7363) ·
-[Module-load permission](/home/sasha/linux-
-cve/kernel/module/main.c:3223) |
-| 8.3 Severity | **Medium.** The emulator can give the wrong pass/fail
-result for a sequential write, undermining tests of host behavior. A
-crash, security impact, or physical-media data loss was not established.
-|
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The
-backport makes the local alignment enforcement consistent with what the
-driver advertises. The cost is loss of an explicitly requested
-simulation configuration, including the host-aware case. The default
-configuration and ordinary non-zoned alignment testing remain available.
-|
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified local mismatch, directly related
-enforcement already present, published load tests, zoned-maintainer
-review, clean application, and successful object build. **Against:**
-limited test-driver audience and a guard broader than the host-managed
-write rule. **Unresolved:** actual usage frequency and independent end-
-user impact. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** · four published
-load cases and a local build. **2. Real bug — PASS** · advertised and
-enforced boundaries disagree. **3. Important issue — PASS** · incorrect
-I/O validation defeats the purpose of this test configuration and fits
-the local rules’ functional-correctness criterion. **4. Small and
-contained — PASS** · five lines, one initializer. **5. No new feature or
-API — PASS. 6. Applies locally — PASS** · exact upstream diff. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | None needed. This is a functional fix to an existing
-driver. |
-| 9.4 Decision basis | The decisive evidence is `7da15a0a9d92` and the
-code it added to this tree. Rejecting the unsupported geometry restores
-an assumption that v7.3.6 already uses to decide whether a write is
-valid. |
-
-### Verification
-
-- **Phase 1.** Located the commit by a path-limited subject search and
-  read its full message with `git show`. The subject, body, and trailers
-  match the supplied candidate.
-- **Phase 2.** Compared the supplied before/after blobs and the commit
-  diff. Both show one five-line insertion. Read the surrounding
-  initialization and evaluated the eight-LBA example against both
-  alignment origins.
-- **Phase 3.** Ran targeted `git blame`, `git show`, file and author
-  history searches, and `git merge-base --is-ancestor` checks against
-  `HEAD` and historical release tags. These distinguish the original
-  alignment field, the introduction of zoning, and the newer local write
-  check.
-- **Phase 4.** Ran `b4 dig`, `-a`, and `-w`. Initial time-limited
-  lookups and some direct archive requests timed out or returned HTTP
-  403/503. The completed revision and recipient lookups, downloaded lore
-  mboxes, and exact patch-ID comparisons verified the review history.
-  Read the author's test notes and searched both the general and stable
-  archives.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, opcode tables,
-  function bodies, initcall definitions, and the SCSI disk-driver
-  sources to verify initialization, write dispatch, and host
-  interpretation of the geometry.
-- **Phase 6.** Checked `HEAD` and the Makefile version, confirmed the
-  target source matched `HEAD`, dry-ran the patch, and compiled the
-  patched temporary copy. The working-tree driver file remained clean.
-- **Phase 7.** Read `Kconfig`, `MAINTAINERS`, and the last 20 path-
-  limited SCSI commits to verify driver purpose, maintainer roles, and
-  subsystem activity.
-- **Phase 8.** Checked parameter defaults and permissions, zone-type
-  selection, write-end arithmetic, and the module-load capability check.
-  The local `.config` disables `SCSI_DEBUG` and `BLK_DEV_ZONED`. The
-  four runtime results are the author's tests; I did not load a patched
-  v7.3.6 kernel. The T10 download endpoints returned access forms, so
-  the standards wording was not independently verified.
-- **Phase 9.** Compared the verified behavior, patch size, tests, and
-  compatibility cost against the checked-out stable rules. The decision
-  rests on the demonstrated local geometry mismatch.
-
-**YES**
-
- drivers/scsi/scsi_debug.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index 2b8d83e598cc8..9ddc194660b9b 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -8645,6 +8645,11 @@ static int __init scsi_debug_init(void)
- 			sdebug_dev_size_mb = DEF_ZBC_DEV_SIZE_MB;
- 	}
+diff --git a/drivers/scsi/megaraid/megaraid_sas_fusion.c b/drivers/scsi/megaraid/megaraid_sas_fusion.c
+index 056cbe50e19e..d22ee2efb293 100644
+--- a/drivers/scsi/megaraid/megaraid_sas_fusion.c
++++ b/drivers/scsi/megaraid/megaraid_sas_fusion.c
+@@ -356,6 +356,22 @@ megasas_fusion_update_can_queue(struct megasas_instance *instance, int fw_boot_c
+ 		ldio_threshold =
+ 			(instance->instancet->read_fw_status_reg(instance) & 0x00FFFF) - MEGASAS_FUSION_IOCTL_CMDS;
  
-+	if (sdeb_zbc_in_use && sdebug_lowest_aligned) {
-+		pr_err("lowest_aligned is not supported by a zoned device\n");
-+		return -EINVAL;
++	/*
++	 * cur_max_fw_cmds is derived from firmware-writable MMIO registers
++	 * (outbound_scratch_pad_2 / the FW status register). If firmware
++	 * reports 0 in both, the unguarded "cur_max_fw_cmds - 1" below
++	 * underflows this u16 to 0xFFFF, which then sizes cmd_list and
++	 * host->can_queue. Fall back to the same conservative depth already
++	 * used for kdump kernels rather than propagating an underflowed
++	 * value.
++	 */
++	if (!cur_max_fw_cmds) {
++		dev_err(&instance->pdev->dev,
++			"Firmware reports zero max commands; falling back to %u\n",
++			MEGASAS_KDUMP_QUEUE_DEPTH);
++		cur_max_fw_cmds = MEGASAS_KDUMP_QUEUE_DEPTH;
 +	}
 +
- 	if (sdebug_dev_size_mb == DEF_DEV_SIZE_PRE_INIT)
- 		sdebug_dev_size_mb = DEF_DEV_SIZE_MB;
- 	if (sdebug_dev_size_mb < 1)
--- 
-2.53.0
-
+ 	dev_info(&instance->pdev->dev,
+ 		 "Current firmware supports maximum commands: %d\t LDIO threshold: %d\n",
+ 		 cur_max_fw_cmds, ldio_threshold);
