@@ -1,56 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.229.205.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906719;
-	b=h/GjglnG2xOC8nrYPeKCfLeoAykjUy7hjX0zJZDLOl1k9h47Ud5wdUfUh+xkzVJcGO+r
-	 0Dx2dsWekaBPTnoqwa5QnOKFqdm6JyZOtmD+KsUfQEEgYLBbSEjsMX5dnG6OUj6Hja/fK
-	 2ACSj9kCLFrUZz73mrx5Fj7Cg+yOTCYeH8cVwCzmCPPY39idBr3vB0QNDIkrTD0Nmbzj+
-	 boClgKd21btmQQAaJCgDxyRkbNnWClOaiPyJzGI0FeLLhLwxyOzdb16FQMkmBMWkSUktg
-	 LKegtnJE1n8xp01PPa01VA9VXCrFmePEUztPhOPX2D6DReeIBhgikCys8lNSDKEglGQ==
+	t=1797911343;
+	b=ATbr3dUj256zTRAZKNfQrEEyHu1Wm0XLcIOHZETsVWJR6GfgEottwR/udkMNu2Egslkv
+	 Nr6O2xSpxM3qR0yU9zNU0bZ5sp7Yam4QN9qjr8RqU2i9zqUnjdji+bXCAXTmo1pcTIkrS
+	 3cBAwdOHLQYcmf/69mYwrCSpA/qDBTlrbT/4vhRk1lU0DzYEg4RKbCBeHy5Ydo8k59mPt
+	 wKQ3t/b6SlfVjz3pc5YU9tkSoLiFRkIR2cfxcWuy5EcQ3sQyy4zt7vsxpA8p51fm03nUJ
+	 lXicmBlki0ALIU2gAQBhXTBX6H8ENN4l32GuGUUnMDi6qSejdh8my9AhqCSNyqvHCEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906719;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=U+9q8UefgU0vXve50GQefOmjgPeC7o1CUQNKwuovBMA=;
-	b=LbviAKNvX6RrE4OSkMcgD7zFnW0xGTu/oQPHAZnvxspZgakLmI48JGqF0Le4ASune9To
-	 sq7EqCHLZF7b1+kXR4iBUZUg5dVTQnY0V3S6ReA1nkceBsBT/gKu3wrdpRzMk00Ju4WEG
-	 Ktb3C+RAmM6sj/RLRYpzeOL2eUWsiweGYnwEvLY92D8zjE0SmhDsvsiNIhxM95IRN1Eye
-	 YXP3kbntsDrdOmsosfLGM+v7SN3QijXCMW5mC0KzX6JYptvs7fOYb0Qkzqxagp6To5+4j
-	 5e7xNX0TNsjUVe3y+nV7HgFfcVnAM0rCJbD6DTXqXvvtXR8UHTuAO1PkvqNAzYRq4+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911343;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yM7OJ92yJQQeeS4ptQ2J5xSM4aFth45hf/M3g7yn0fU=;
+	b=uGOqIHpCSjKWC/Ep79+jVFCwFK60MhT6Fnt3CxMDQ1uSpH//Rby249u0rYuo8TwC9j9a
+	 nHV/5GVei5t301sZOwmp4jKvCSZivCoIQhenrpfuNRNWmdFy+dsb65Oi1llMiGjU71wPR
+	 1j9xdy3Mv4tdi5PTI3YSvRSOfrTIXWMtACgLpSWsJnaeBKioJ9jePlCraq94XagszPdao
+	 3tc8BUsdGY5KDke3IEHhbEpW5LGMIKxoK+MHpH/PpaJP/I74ECDn+kfu8fqnjNaoWZMgK
+	 pVum2PZjsYXP3WB0AhmkB3urHFyNolyfqhPIDIzUbBZEiArFNX5/6Y6buPEdc/9/ncg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=52.229.205.26
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.229.205.26])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94166606A333;
-	Tue, 22 Dec 2026 02:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94166606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=U+9q8UefgU
-	0vXve50GQefOmjgPeC7o1CUQNKwuovBMA=; b=pQFjPOSxMTA3WbpMAghwzMz+5x
-	3oPA9qN57rjeaiiusAxNCuKA3zBXpofrM2DSdtIKCBTjDQilRDTefgsrhldPx7IX
-	6NHuxuB/ok8UcWKxAh2Lwx9uP3FtRESlWC3WIpYI7E+sIKsSxbMQyCO7KFiNo/UG
-	IFHRVz/EnQDxWMw2I=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzSAI4SlrwxMYAA--.10847S2;
-	Tue, 22 Dec 2026 10:31:37 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: John Garry <john.garry@linux.dev>,
-	Jason Yan <yanaijie@huawei.com>,
-	linux-scsi@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH v3] scsi: libsas: Bound the host name copy in manufacturer information
-Date: Tue, 22 Dec 2026 10:31:36 +0800
-Message-Id: <20261222023136.22692-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoNo0z5C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2579606A31A;
+	Tue, 22 Dec 2026 03:49:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoNo0z5C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824981F000DA;
+	Tue, 22 Dec 2026 03:49:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797911342;
+	bh=yM7OJ92yJQQeeS4ptQ2J5xSM4aFth45hf/M3g7yn0fU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=HoNo0z5C3SciIOtFl/GHotFBTxDI5oa/4evt4p8OCgHkd7EQJKE2kXl15vLxUYGTV
+	 NOXr/62qW0Foe1ZrobcohK1WtivKCpSxiymYucagdyxSJ1hZiTwvYTK+XHckuuTBqa
+	 8RL4aNfkEXd7gYDjtfnQWxQO7emkSRXcyZGeWu4t9wKTfU8k/i2YHW6MlCnFw33VUT
+	 NVyydY4C3XqqPoD5LmtRcGLJFws5Pue6PRDepMNBesV+rluSbNJUfkGkfz8CMtG3Kt
+	 h8juVzrL1epmDN1gxCTzWPUkF/PAgKksuLJ7O19Rg2LhXu9HKlgaT/wiFW9Bl4Gwc8
+	 bDo9RLgAyq3rQ==
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,77 +49,104 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGzSAI4SlrwxMYAA--.10847S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cry5Cw4UWw1rZr4DKr1UAwb_yoW8tFyDpF
-	Z5CF42gayUtF4xGanrWw17Cas8Z3W8JFyUKayUCwnY9ryxJryqy3yvkF45AFn8t3Wxuryj
-	yF4ktF1Yk3WrZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUo5l1DUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUPBWspPAJGNgACsA
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 00/20] PCI: Index saved configuration space by
+ offset
+From: Pasha Tatashin <tatashin@kernel.org>
+To: David Matlack <dmatlack@google.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev, 
+ Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>, 
+ Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
+ Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Samiullah Khawaja <skhawaja@google.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
+ Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
+In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+Date: Mon, 21 Dec 2026 22:48:44 -0500
+Message-Id: <179791132439.2593083.15168874456076528964.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2669; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=y/hA7OUTKIoU5b+ffaPImibTLFgMWytyzxSsAyBGgaI=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfMrPjyOm/L1DjmVQNNRqICayez4miF5Fcp0z
+ wQ4DOzxGc6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynzKwAKCRC7dyhM23N6
+ 3g43EAC/XB1big7cmzLG3TJl9NZiQtVDeK+xjAJjWflyOao1XGgcv+xEY6EMAZ0M2oP/RbDrPNP
+ dG4hIAEt+qgXWslj3Jjo3iQD81hhdjCxpxgkqIYmQmiveUHh89U6tUnSOvArLj9OanSgl0z4xV+
+ cx/+WRk+tPvSsVNAEo3y5tJman4WrKZrTRR4IvH9DlrcnLYXLjQTJ9O5PGnA/3SJ9tLQsLAPH/G
+ mjJyKM+3NpMN1UflMCyuTdIByE9y3qoFf0H3zhV9nhbpgwBlg+sb2d5OSLISbcbpDHs3TaBV+aI
+ sUTirsyGwjDV75/yw0YQEAUXW9eH73rtK+cv61zEEeBNcLJIpFbOYTuhL/MCXS4bzR6gFRvPLl+
+ SPIiqYVfg5ZGQDwU55GR/bEQLbQLGRc1yS7nBa+un2l4hSU00d/p/napqnxbmSkw0Wrmi98ohHO
+ 1XWZfyig67OvcGQOmvfrlQIn8ZRXUvxYyRs0M7sPya57a2ve4es821yrE9ANIZw5WueAhyY6h4I
+ p/EMpVHBuZGJR9zA1RYfc8bSBdxtONZovpq8F39q/KKYZRGQBre6t0Fmu0TZA36GhESBq5A9z9M
+ n6vHV7dijvWX3hv8/ZSgE5gMsMqRKILDqaZdSZiCKT1ERp58Md6VbzhCbqHkO1EO0xLzmpm44q9
+ 4EvTNgbfUZrhC6Q==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-from the SCSI host template name. If the name is shorter than the
-vendor ID field, memcpy() can read past the end of the string, as
-reported by KASAN.
+> This series can be found on GitHub:
+> 
+>   https://github.com/dmatlack/linux/tree/liveupdate/pci/savedstate/v3
+> 
+> This series replaces the per-capability save buffers and
+> pci_dev.saved_config_space with a single per-device store of saved
+> configuration space indexed by offset, lays out struct pci_saved_state
+> the same way, and adds helpers for drivers to preserve struct
+> pci_saved_state across a Live Update.
+> 
+> The main motivation here is Live Update. VFIO snapshots a device's state
+> with pci_store_saved_state() when the device is first opened and
+> restores it with pci_load_and_free_saved_state() when it is last closed.
+> A Live Update can happen in between, so VFIO needs to pass this state to
+> the next kernel.
+> 
+> This is not safe today because the layout of struct pci_saved_state is
+> defined by the kernel that produced it: which capabilities get a record,
+> how large each record is, and what each word in it means.  Nothing ties
+> a saved value back to the register it came from, so preserving it as is
+> would turn the private layout of every capability save buffer into Live
+> Update ABI [1]. Indexing saved values by configuration space offset
+> makes the layout a property of the hardware rather than of the kernel
+> version, so it can be preserved as a bitmap of saved DWORDs plus their
+> values, and the next kernel can decide per register what to restore.
+> 
+> [1] https://lore.kernel.org/linux-pci/aukvTvnfyAvahb51@google.com/
+> 
+> The same change also makes saving and restoring capabilities simpler
+> and more robust:
+> 
+>   - Capability save buffers were allocated at ten sites (plus one
+>     hand-built by a quirk) across three phases of a device's life, and
+>     four of them (AER, DPC, PTM, TPH) ignored allocation failure, so
+>     nothing in the PCI core reported which capability went unsaved. Now
+>     a device's saved state is allocated at one point during device
+>     setup, and a failure is reported.
+> 
+>   - Each capability's save and restore routines had to walk the same
+>     registers in the same order through a buffer cursor, and code
+>     elsewhere had to know which entry held which register. Now saving
+>     is a single pass over a bitmap of reserved registers, each restore
+>     routine names its registers by offset, and the common logic lives
+>     in one small helper library (drivers/pci/saved-config.c).
+> 
+> Outside of the new helper library (about half of which is comments),
+> patches 1-19 remove about 180 lines.
 
-Use memcpy_and_pad() with ASCII space (' ') padding so only the
-available bytes of shost->hostt->name are read and any remaining bytes
-in the left-aligned ASCII VENDOR IDENTIFICATION field are space-padded
-per the SAS/SPL specification.
+The series looks fine, as agreed it earlier, it should go through PCI 
+tree, but the live update aspect is OK.
 
-Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-with W=1 (no physical hardware).
-
-Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
-Changes in v3:
-- Space-pad unused bytes in the VENDOR IDENTIFICATION field with ' '
-  using memcpy_and_pad() per the SAS/SPL specification, as pointed out
-  by Martin K. Petersen. Dropped John Garry's Reviewed-by tag due to
-  the change.
-
-Changes in v2:
-- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
-  instead of memcpy_and_pad(..., 0), as suggested by John Garry.
-
-v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
-v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-
- drivers/scsi/libsas/sas_host_smp.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-index 2ecb85356..e71c5b633 100644
---- a/drivers/scsi/libsas/sas_host_smp.c
-+++ b/drivers/scsi/libsas/sas_host_smp.c
-@@ -267,8 +267,9 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
- 
- 	case SMP_REPORT_MANUF_INFO:
- 		resp_data[2] = SMP_RESP_FUNC_ACC;
--		memcpy(resp_data + 12, shost->hostt->name,
--		       SAS_EXPANDER_VENDOR_ID_LEN);
-+		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
-+			       shost->hostt->name, strlen(shost->hostt->name),
-+			       ' ');
- 		memcpy(resp_data + 20, "libsas virt phy",
- 		       SAS_EXPANDER_PRODUCT_ID_LEN);
- 		reslen = 64;
 -- 
-2.34.1
+Pasha
 
