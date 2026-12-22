@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873974;
-	b=wi6ZUkgDzxVRzGXHHU4BRKkW8oULwiXVrQaOTFfYIy1Hu8ROTfMQwqCccuMqP/9sXPKJ
-	 V9YtmzWN/mP+Chy5bc/A/VTMlxw8KnN/9jQxBK28u+7Z2e7B8uL7hJfNtiAa2HF2O8ONS
-	 Lv9cgIGZwH1aKdeIhOME0gCJmz1UG1K2UVuDpFIaJ/4w75uJe6r03uQ9i9OFJmIgHYCBo
-	 r5HpJIuxs/MnD9TaWHnCJfkR/rFj6oQb3RYbbFyjFxX0KdYV7wtlf7VMnbjNvBSSMrA5a
-	 xbBKe/iJfvU6QN9PIboo36oE3MdZVRy15/+An4sg6DM6XPdSAwmp0ZXhrvBFfK2v5tg==
+	t=1797873981;
+	b=BgS4cOK6KEGFz2uo8hfgmk+X0v81SE6u9ZivGShug66qd7tjRDVHuITPr/em7hEu1+Z9
+	 x6N2Nirx9IzqflrhL3p4GGYQGGHwbSFWpZifO0o8coOg+6zdu0UxVEbETMN4Mszx6nHxP
+	 hSoGweToq99lZPce20o+udFTsr7n3+sHx/7ZSpApNVlRpZDJYXq4vToKm9nZQULC0NMPs
+	 9IkHoWgRb+k5jBtSj1A4Mnfdlxo1INyN3g8qF9WjO1v384X8DSSmA3galq3TVX+0K9yar
+	 Ek0FefxelYhf4WQx+O7ZfhZMD//t5ZFw3k8jAmWu6WKgkIQjnKqRoWdqXP3X3X/ling==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873981;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=z/2nY5bsG1/aI7obyrwZv0IK1wLfZIv+Pd8C9iQFd4Y=;
-	b=IfD5MVj3Ah2dpJloGQxSzea9PVzobdheB4gaIIcG+8u6MRtVu7+F+ZiiREI91U5ZPCVL
-	 QnPeZFId4bqPzBhP0mm4EDIOGiVVD8pR5qyWfYN+HP0/wJ+mVodD+9qM076iMUHwXd1Xe
-	 PMH9dWMjuYQl/qtkZc/9LlYsZVQs/ed36CIAsIcnOMV0N3LsL9+xOVT2VZg1eDXj8ceWv
-	 MbTGlrY8RWNHJSHvIFVGP/lG4AQFC4dZ7LOmceyyTP4vfDxllXBg8mglzBAzfWsNboTWL
-	 XOw6aDNWn8a2Fk/8/dm8cvWPjNPYUQ50U93+cc0q4r8qv8NtKyonTFtTAzCHgDlwU3Q==
+	bh=jyr+0JTljx6LUYnHAtIx5hN/exce7gMjo5bprX6IDT0=;
+	b=U8sygppnBwnC+ZEM728Glr+9udRhaN0rQ+rV8crA9ivG8ERpctRmdpdRyU/oJWBHmQ3X
+	 bANbb8hZpljlf0rmEO3U4FZElUY0FKtoZ9TOXaBhkK4m30p72v/hNhkdnCJDDPVK//8Px
+	 eoh1vD4W+UdshIQaBPyqmYWhhjhCX0MWXPVjtMDaMoxm4gF1jmr1jwc798Q8f8KDShaIS
+	 W5ynR7SSnN1mK7Mkz84TD/ji6OlNoJQX3HufjYyxk5B86UdkQz1PbhZeT1gZbSsSdSLp3
+	 Q4FHkvKseGUVZGgbEOIxr8YDIPde96WJGPnlb5jiYRtl+QkQ/2bpAuGnE/BoCT1htXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=It6F14qB;
-	arc=none smtp.remote-ip=209.85.128.228
-Received: from mail-yw1-f228.google.com (mail-yw1-f228.google.com [209.85.128.228])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=I8ICdsuP;
+	arc=none smtp.remote-ip=209.85.160.227
+Received: from mail-qt1-f227.google.com (mail-qt1-f227.google.com [209.85.160.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62486074DBA
-	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 17:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62486074DBA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77104606BA4C
+	for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 17:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77104606BA4C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=It6F14qB
-Received: by mail-yw1-f228.google.com with SMTP id 00721157ae682-8b8fb9dcb2fso14371007b3.3
-        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 09:26:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=I8ICdsuP
+Received: by mail-qt1-f227.google.com with SMTP id d75a77b69052e-56076c6532dso18297021cf.0
+        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 09:26:20 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873973; x=1798478773;
+        d=1e100.net; s=20260707; t=1797873979; x=1798478779;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=z/2nY5bsG1/aI7obyrwZv0IK1wLfZIv+Pd8C9iQFd4Y=;
-        b=NGFKQWIkxUCJ8TWropL4n1FZ04wZjH712pfiQBZixFyBvkL7wtCsND2rQh5TJLtZnf
-         5/XQ0ZphoytyMVZCHDPUIpw4rR2TjW41+GMun4f5RuMcveElaxTHWF/Pcj4ri3l0+eIE
-         OeGbQIrwHFLhP6zY9BMlX0RfwDL0D0YFR12R4Pv5NfSbSILo+IRwV5dVWJAKZWFAFDnN
-         m4WKYQz23RbZS6z+Jfix/yLBFVCqXiGg0fnEWiXF40147n7vcUScd4ugPznpeoJKJEzC
-         Pj1Y7ju3oB0cBmucAFSJeIV5RcQ9PPwnp5Y4h8SvP0loukL/u8l2x2Ls2RmUMgmzLPPV
-         FpUg==
-X-Gm-Message-State: AB4q+uEJZlb2D4aArs3gMJtQB86NpYh5Pwem++O1NRnQXyKuMmLKloEc
-	jgZuZ5CD4X0bDOi/OUbT1TYQbp/Vw3FLYiqdO64jq+ErO3AcOTlE9S00g2UpUgv5FX9DeGDcDJz
-	J4JVjm1yj2PolxxM6q7uq/6CdG/Zk7NpXKUpo3FpiVMgdi2GL/5DpW5tUJddAKfpEvAo9dAh3qr
-	DASQiRC9M+NXyblEl+Lne6w8BHmiuOnyK3xuKTwFFijRb7Osloix/jlyprxcnM1+v0JAtaQvUXg
-	z/7F2GmlOh5wO5vPPg=
-X-Gm-Gg: AZFdTZcy/C2flzbc4ugSMtfyKOyphlViw1NO1+euRD5R+uhSIEVCnT/SFo9EcOmrB50
-	z1Wrj8fDhHdFDr8axV08+J2Dqiu5+wnPYhTnSiZRDRyIU8DgNrwN6Anf6VIn/hUafvAEaFh67i7
-	oNgyUjE62JZeOTTqQxp/Si28vngYrkpOnzzcGHNfGosOMXUYjoR05xaynRJudunqI6PkzjWdjiN
-	UF2g+C72EPhrN72N2eBiI+M2LwLUgADzve3n4ns+28rdaEOgtK8z5TZQnGKAIfeTcEu1gtdBQ7K
-	F0B5X2gQs+JIpQ/h1SynHqPkZIbPjFdgTh8O7JsxOXPV1s537vLyBjzEcCw44DyWCQypNga30AY
-	U7pxOXz8qleYPchC5Tq7Gz5VsiwPwZkrl2zwB34PhV0mArO6bdzf3xzuqllSv0KUbuL2Hyr882V
-	TblLTO/FKnEAY2ZbA+3VxJ+R9X4HXZdL19B4qzYTnl6QTjMGZg6hE=
-X-Received: by 2002:a05:690c:7107:b0:8b9:894:d913 with SMTP id 00721157ae682-8b90894dac1mr9347907b3.38.1797873972754;
-        Mon, 21 Dec 2026 09:26:12 -0800 (PST)
+        bh=jyr+0JTljx6LUYnHAtIx5hN/exce7gMjo5bprX6IDT0=;
+        b=LlJnjHwgjb+ag152PmTzG5DCDiB5RYPWglzJN0pZCd+Xom+yJXiKIZtp8dbyFlcku2
+         ogyT3zJXnavg4lgfLnaV/yFow+d27J6fcidf2d7eRwNrHpwTOEL5yPHHKoCaTHmTmDrU
+         Iz45kooIRBeVneiIhy+biiMZw4QarKzXN+MZVi03vBfDbgSg0L1gDjP8aOWkDT2lY7IO
+         atq+hMnxARa89rQknYCLxJMzbLG9M7gtes0lDxM0llR4L6jmbBYMGlMFTMAA8mWRWCnJ
+         iRvCYUaLR98E9/c4ktyZ5mqbpJrC/QPe7Is1Dic6kTK4AF2jyRLR3+cVLdSB6LDx+6A2
+         NQvA==
+X-Gm-Message-State: AB4q+uHHAEPHxwoblBrWUoebwQqS9+10p84ux+Eltw/O4KD50/s7kP0Y
+	7Onw4xCFh2aw3RNLmQNix8RDPOmYkn0o39yNP2qQ1mXTvSDlqbzVUtlVXP4FH4L3wGc4uPHMlvN
+	Aq+tz0CuvfEGtOq7nE+hf5dtW7kJb9zMlWdu1jmySLv6QLyKufB8yDqn6enNrAUo73e1svKTTyD
+	4BQNnZqTDz22AlUQw9kX1DFiRJuaozLZdEUPcy0zgqmWxL+MzqngktMWw/NFbgkTzrsJStutKwo
+	UfEJbcyOrJsKVZa+hg=
+X-Gm-Gg: AZFdTZeAZNXlr1I6KjjmIYiFsA4ixCbMQNwVA3IPEf5zhfLgMl8iO1Vl7aW0vnkCUgZ
+	9lISD0f6LyMDXsxnrrsF2dFWvE686KIcjIgS7f2gEG7iRQSJhbfAQ3qHZQgMJ899tCBRXlV+oQV
+	V9LgzKF40VLCZNz344SpyX3JVAEOUroVvqZBP0NARGRGQnaV9weEZiQscT0tog6yjF9+qyJV7Jd
+	4nXoTCebLFId7PELqwqe3JCJaMGebgZYkYBdiihCdP/UOXc+X3qeXaUpG+TsoEZOyjzVCMGcGvI
+	cvSywKw2ghqjF2oL5e8v9lsVpgMw29t7jDepYoRPIrkmGEg/HUgOn7OpxguEKvenCyfJhchwbg1
+	M8ImLhMJnJnsUaD+HHzYIyIULDJKJyGf05L/vn+Zg+9MlxbO+E+vJVIgwvuBcNxDNZsxA7Dsghi
+	FhoNGsrZj3VvGIrQwOIGGAM3zVteUTN7qMTTQ3KDjp+QGq5bJBbX4=
+X-Received: by 2002:ac8:5f95:0:b0:55e:c53e:6b62 with SMTP id d75a77b69052e-5606a4841e6mr138334601cf.10.1797873979254;
+        Mon, 21 Dec 2026 09:26:19 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b8e33ab425sm708077b3.48.2026.12.21.09.26.12
+        by smtp-relay.gmail.com with ESMTPS id d75a77b69052e-5606a6595b1sm1331731cf.11.2026.12.21.09.26.19
         for <linux-scsi@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 09:26:12 -0800 (PST)
+        Mon, 21 Dec 2026 09:26:19 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5fdc87860so5599190c88.0
-        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 09:26:12 -0800 (PST)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1c04a487203so8456605c88.1
+        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 09:26:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797873971; x=1798478771; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797873978; x=1798478778; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=z/2nY5bsG1/aI7obyrwZv0IK1wLfZIv+Pd8C9iQFd4Y=;
-        b=It6F14qByL2mpzercwbkqJvmehvc8+0bfeaxIGmyPWY3a0Yr7+9bjF9o0MP6QkxRnd
-         20ZEurfcrMRGQUVVf8hvxIyeFsWNZ1P654HkpQ6SJDKYRgM0262fd/xf0Mk+qc1PBEtR
-         wrlO7zRgeRVYAws6FfV/8tJvVAUHV5agFiF+M=
-X-Received: by 2002:a05:7023:88e:b0:1bc:64fe:a247 with SMTP id a92af1059eb24-1c150a8f171mr7325522c88.25.1797873971501;
-        Mon, 21 Dec 2026 09:26:11 -0800 (PST)
-X-Received: by 2002:a05:7023:88e:b0:1bc:64fe:a247 with SMTP id a92af1059eb24-1c150a8f171mr7325488c88.25.1797873970662;
-        Mon, 21 Dec 2026 09:26:10 -0800 (PST)
+        bh=jyr+0JTljx6LUYnHAtIx5hN/exce7gMjo5bprX6IDT0=;
+        b=I8ICdsuPLcBzvu26O4zxSdURdSGGsROngffRVm/gAG6xejA+HPap3Yn97P1QdlbYP8
+         iEEcZR9UkG/iKLGNMc0tkok2jMo2PvLYszstUVB9Yo6VaW65GLu2ob6gexlFxS13lBXx
+         qC0ipKcI1c+SXSEV43ERc+TqjH5iHeoLRdI9c=
+X-Received: by 2002:a05:701a:814d:10b0:1bb:388e:31be with SMTP id a92af1059eb24-1c14e5f568bmr7569227c88.7.1797873978078;
+        Mon, 21 Dec 2026 09:26:18 -0800 (PST)
+X-Received: by 2002:a05:701a:814d:10b0:1bb:388e:31be with SMTP id a92af1059eb24-1c14e5f568bmr7569170c88.7.1797873977263;
+        Mon, 21 Dec 2026 09:26:17 -0800 (PST)
 Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.08
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:26:10 -0800 (PST)
+        Mon, 21 Dec 2026 09:26:16 -0800 (PST)
 From: Sweeti Vandure <sweeti.vandure@broadcom.com>
 To: linux-scsi@vger.kernel.org,
 	"Martin K . Petersen" <mkp@kernel.org>
@@ -97,9 +97,9 @@ Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
 	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
 	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 01/12] scsi: megaraid_sas: validate firmware device/target IDs before array indexing
-Date: Tue, 22 Dec 2026 07:04:49 +0530
-Message-ID: <20261222013500.1464892-2-sweeti.vandure@broadcom.com>
+Subject: [PATCH 02/12] scsi: megaraid_sas: validate sgl_off against frame size in megasas_mgmt_fw_ioctl
+Date: Tue, 22 Dec 2026 07:04:50 +0530
+Message-ID: <20261222013500.1464892-3-sweeti.vandure@broadcom.com>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
 References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
@@ -115,77 +115,55 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-A firmware-supplied device/target ID is used directly as an array
-index without checking it against the array bounds, so a misbehaving
-controller can drive an out-of-bounds write.
+The user-supplied SGL offset is used to locate the SGE array inside a
+fixed-size command frame without checking it against the frame size,
+so a crafted offset can write past the end of the frame.
 
-Validate the ID before using it as an index.
+Validate the offset and SGE count against the frame size before use.
 
-Fixes: 81e403ce3c6a ("[SCSI] megaraid_sas: infrastructure to get PDs from FW")
-Fixes: f6fe57310811 ("scsi: megaraid_sas: Add support for DEVICE_LIST DCMD in driver")
+Fixes: c4a3e0a529ab ("[SCSI] MegaRAID SAS RAID: new driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
 ---
- drivers/scsi/megaraid/megaraid_sas_base.c | 30 +++++++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ drivers/scsi/megaraid/megaraid_sas_base.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
-index 8ffcc9a25fb0..75972a16097c 100644
+index 75972a16097c..ed5c58d33e05 100644
 --- a/drivers/scsi/megaraid/megaraid_sas_base.c
 +++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-@@ -4726,16 +4726,24 @@ megasas_get_pd_list(struct megasas_instance *instance)
- 				MEGASAS_MAX_PD * sizeof(struct megasas_pd_list));
+@@ -8282,6 +8282,7 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
+ 	void *sense_ptr;
+ 	u32 opcode = 0;
+ 	int ret = DCMD_SUCCESS;
++	u32 sge_sz, sge_bytes;
  
- 		for (pd_index = 0; pd_index < le32_to_cpu(ci->count); pd_index++) {
--			instance->local_pd_list[le16_to_cpu(pd_addr->deviceId)].tid	=
--					le16_to_cpu(pd_addr->deviceId);
--			instance->local_pd_list[le16_to_cpu(pd_addr->deviceId)].driveType	=
-+			u16 dev_id = le16_to_cpu(pd_addr->deviceId);
+ 	memset(kbuff_arr, 0, sizeof(kbuff_arr));
+ 
+@@ -8302,6 +8303,26 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
+ 		return -ENOTSUPP;
+ 	}
+ 
++	/*
++	 * ioc->sgl_off is user controlled and is added to cmd->frame (a
++	 * fixed instance->mfi_frame_size byte DMA pool object) to compute
++	 * kern_sge{32,64}[]. Without validating it against the frame size
++	 * and the number of SGEs that will be written, a malicious offset
++	 * lets the SGE population loop below write past cmd->frame into
++	 * an adjacent DMA pool allocation.
++	 */
++	sge_sz = instance->consistent_mask_64bit ?
++		 sizeof(struct megasas_sge64) : sizeof(struct megasas_sge32);
++	sge_bytes = ioc->sge_count * sge_sz;
++	if (ioc->sgl_off > instance->mfi_frame_size ||
++	    sge_bytes > instance->mfi_frame_size - ioc->sgl_off) {
++		dev_err(&instance->pdev->dev,
++			"Invalid sgl_off %u (sge_count %u, sge_sz %u) for frame size %u\n",
++			ioc->sgl_off, ioc->sge_count, sge_sz,
++			instance->mfi_frame_size);
++		return -EINVAL;
++	}
 +
-+			if (dev_id >= MEGASAS_MAX_PD) {
-+				dev_warn(&instance->pdev->dev,
-+					 "Skipping PD entry %d with out of range deviceId 0x%x\n",
-+					 pd_index, dev_id);
-+				pd_addr++;
-+				continue;
-+			}
-+			instance->local_pd_list[dev_id].tid	= dev_id;
-+			instance->local_pd_list[dev_id].driveType	=
- 					pd_addr->scsiDevType;
--			instance->local_pd_list[le16_to_cpu(pd_addr->deviceId)].driveState	=
-+			instance->local_pd_list[dev_id].driveState	=
- 					MR_PD_STATE_SYSTEM;
- 			if (megasas_dbg_lvl & LD_PD_DEBUG)
- 				dev_info(&instance->pdev->dev,
- 					 "PD%d: targetID: 0x%03x deviceType:0x%x\n",
--					 pd_index, le16_to_cpu(pd_addr->deviceId),
-+					 pd_index, dev_id,
- 					 pd_addr->scsiDevType);
- 			pd_addr++;
- 		}
-@@ -5067,6 +5075,12 @@ megasas_host_device_list_query(struct megasas_instance *instance,
- 		for (i = 0; i < count; i++) {
- 			target_id = le16_to_cpu(ci->host_device_list[i].target_id);
- 			if (ci->host_device_list[i].flags.u.bits.is_sys_pd) {
-+				if (target_id >= MEGASAS_MAX_PD) {
-+					dev_warn(&instance->pdev->dev,
-+						 "Skipping PD entry %d with out of range targetID 0x%x\n",
-+						 i, target_id);
-+					continue;
-+				}
- 				instance->local_pd_list[target_id].tid = target_id;
- 				instance->local_pd_list[target_id].driveType =
- 						ci->host_device_list[i].scsi_type;
-@@ -5077,6 +5091,12 @@ megasas_host_device_list_query(struct megasas_instance *instance,
- 						 "Device %d: PD targetID: 0x%03x deviceType:0x%x\n",
- 						 i, target_id, ci->host_device_list[i].scsi_type);
- 			} else {
-+				if (target_id >= MEGASAS_MAX_LD_IDS) {
-+					dev_warn(&instance->pdev->dev,
-+						 "Skipping LD entry %d with out of range targetID 0x%x\n",
-+						 i, target_id);
-+					continue;
-+				}
- 				instance->ld_ids[target_id] = target_id;
- 				if (megasas_dbg_lvl & LD_PD_DEBUG)
- 					dev_info(&instance->pdev->dev,
+ 	cmd = megasas_get_cmd(instance);
+ 	if (!cmd) {
+ 		dev_printk(KERN_DEBUG, &instance->pdev->dev, "Failed to get a cmd packet\n");
