@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922054;
-	b=FTAREEweDH8tZ6n5A5Sskj/d9KKfwf+EeSJZwxzQvEjHXpbGTvhZ3oxYEZ1xBRQMqrSs
-	 aIJTazwoZjZLN1f6wzMkr2EQe+qalUlWZJS8PBOn0SLSq+AAxw+hOVAMPotnPyDqLccX6
-	 Y14ACiQX+NthPOFVsXPfr1qx8oWgJqb764kk/GpQ7YxZ6HzkjsvmcPS8J2mHxAN71UBam
-	 DoeXsYjI1ubyYpKPkUTroJh05bLJkuj6QSgVH2CGRd/NKzxOuCXgyFpusUdonnMpBjSHJ
-	 i9MdgGHv4CHXKovQaulYUpWu7+NbrkiLdqUJFeBoUl42Rffw7XUdVHEHS3RgJKjs+0Q==
+	t=1797923247;
+	b=iopEj0Gi0sGrbiGFQUCAt3eXWSpO47uL97bzMnXIFJhBxk+gytJ6jGAZF8m6Z407VG1S
+	 pF1/H2IzFa9sDam52Vq0xDAx6vXahRACaTCmNHaQoF5n4UvXIt/virmXKFa1pIaMgQv2C
+	 WF9yTHwrQ6C5+wFbbIDNzY8qOMLUI74HhUR8xAPxnH3tn83M2J3OfUZURSLR1pPA14nMl
+	 AiUCxu0Rri49bq6/s+liMzA0mJC8X03BfEFDayS/tZ40fvlqTxpGGcSL7ng6WwoYK6Cxs
+	 OCl8ITFwhB6octS4z1hwTrFsNFbagTeE6gD7FUsMMWNz6K870yqawl/ocO7D2M4kXNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922054;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bg5LLfcHpu5oMVkRt2tDrwsYIU3tOLeW9fhz6/TiAkc=;
-	b=cix0SdI9mhQgDRgakIjbjPXwxGFxH3daFisNDmHUXoZ8yyL9s9ybsD3v7OfZUUrLfOBZ
-	 VEdmiKQ8HaKMLAtpGsNVVt2vjLtthKo8rGQPehxt7zpLHpMw44SjBRVr65Jra9yLG6c3N
-	 +MOQK65CFDNwXG9GnpJOItBje7+8KdcHBfHXpPVy8EM6lT3LlkMyja2oeRBE+kq6PXp3a
-	 CF+MJgxJnscYg7L2dGrj30F3MP4hrAxthb96HTiCLJpHVoA082SidPXBCqmAJ4YtiKDMY
-	 L/D5tvCS0LW221zMTc9fP7UbaW9M13r+Fyyl28VhVdWxATteTpzF3vV41vjC5FD8WEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923247;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PrpJ0gH3K2ffGCTwv73z6P3DzXoqyCKILcof0/RBAUY=;
+	b=L7RPJXLBldMBopK74+ns0u82vAxmLfeKIzxnVJ1pwUGgnhSvnmCvNbvLq0daxuu7QPeD
+	 qyJpjpA/Jc5QoipvX/kqJ/b1upbQ67AVSaAsk3aJpU5i3EP/Kg752qOGCrY+71RI7XEY2
+	 JebdibfNgfc4QcsVVvVwUydhHd+zOdGofiECoXR8nKXLiQwR3wTYuLwnashg1JFLzr51H
+	 LwLaYxUYPZMHRBcxQ3K+WBdR6kl51c59lcjL/yx1+FJi0wL9ZQ9PE20qj14t6KEIKVXd1
+	 PFAV3+xYu1/ev9L0vnEXsb+SYxdnajh6Xd5aXFscDieyS0hqG21xh+nPSMlm3BXpgLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqX44vyI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJRc4XZ5;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3329606A31A
-	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 06:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D530606A334
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 07:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D530606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqX44vyI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A8E01F000D9;
-	Tue, 22 Dec 2026 06:47:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797922053;
-	bh=bg5LLfcHpu5oMVkRt2tDrwsYIU3tOLeW9fhz6/TiAkc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YqX44vyIE+hurglW91FBMGGm+jzlLkayf/aobDhm1akU3pD/dwgUdacPVBqm17Dr+
-	 OJyk2Am2q7ZrAgWs+r2/tINb5QysWld+u7lt1f2mBFu9wEXG4xy26l1hOHwlynzxtc
-	 DZiTX6Hcmxxjj67NhLBPVsKXutjpAi/igqUjYj/T4vGuL39glpZ2clTcJTLNkeZ6tn
-	 hZKS5ugUpf4dysFUQDKgyt8Lt9zf/P72M03003yXRS3zr6ubc1ZDHFBOUIVQHJbPfx
-	 pbQHIX8q7yggCdkrLZOqeHlq7vSbzahB25iS7wo9Q+s4jqwg8qwD/7CQMGg5CGuXy7
-	 IFYdIEvyjnfYQ==
-Message-ID: <sashiko-outbox-283888@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: vmw_pvscsi: add validation on ring entry mask
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Matt Wang" <matt.wang@broadcom.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261222063325.273707-1-matt.wang@broadcom.com>
-References: <20261222063325.273707-1-matt.wang@broadcom.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJRc4XZ5
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so198648a91.1
+        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 23:07:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797923246; x=1798528046; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PrpJ0gH3K2ffGCTwv73z6P3DzXoqyCKILcof0/RBAUY=;
+        b=TJRc4XZ5VT+6l5E09JCYlaLv2gJGZrTdujE39G16qjFBt4PO1ePxgJsLmvXr2d1kk0
+         zlhtqOOgxA9FAzfpPxYhozlqbLtBtDjKiKbtVOiKQZXvxN2VTy5ZX43YqpcrgH46AfrR
+         MkQdHoeztrMjsw20N4Zk9NbBWx6hSyPH+vSfL9/jyIfRp7Zhm++GVeGZKs0OTAO2zCnY
+         iY28DDA3Bqfr1tN9K9VBTgFzcXQLTKchYejp89QmsPW7f1y8TrU3OHfGmKrfrtk0ArPK
+         9wIVYOsLNRB4wqhN3tY6cDaS3sa3z8LuUp+9qEWgtcBbFzsFTJK8kz1nykOxqX/Ax+Wj
+         k9Fg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797923246; x=1798528046;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PrpJ0gH3K2ffGCTwv73z6P3DzXoqyCKILcof0/RBAUY=;
+        b=J9j7wAetDmeAUBWQJzeC/Bgd23zrnb7a4J3+fyU4L1Fhl0pS0xfOkcdX+FkvWfip93
+         A88ldRqvooJUP2kku3hK+oYsNREixTOGqNs8Bbu4pK4yyz6VWsXVOUcOzAElee77xGbD
+         0vfflVGa4AQiIn4Fb5NrXnlwQu/yOscXTD+cc8ooC33I0NadNegSW9IYKjZuEmnacGLl
+         UAm8KeDf/IwN5QE8Xdrbcaz0/nL9MI501V0sndPRS9kBzdL8cdCksrV9pmATRfMnNNJM
+         47AqoeQ1IHR4pK/FZV6fftcfDsVNlzuoy2WTKD3X10y984MfQy2sDxmRbTJ0fIYbukOM
+         iSdw==
+X-Forwarded-Encrypted: i=1; AL+hErEKzdZGPSQhf7lhOSn85bOj6KRZyCnnIfITw44KT6BHJs6fg5/TvkGBF4AYtUbDd9dLIt2JR7QKI7cJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/r6qSgR/iSix3+AzZCwFV59FOm0TNCws08kEV2K35a3CpmHaE
+	fROlnMbSmSUgGgpfCOV4r2kJV+OdExZRN3S6ndXNfFTFl/h8SBP37zTO
+X-Gm-Gg: AZFdTZeMPRnkcruD5pBCBVToZVACkEY4X4sGAMS7/a4Njp5GW5KJd5lgxWN/mSNrBTr
+	hEF2EPaOXcRgkkEgGpNbNKbopOwGU0ebw0xgbtgh4YAfcjTrfGyC2HwBPD/NnriuvbwV6iKZHCd
+	ArS5AYgrSzB/+BY98gdiRmXcI2w0UU1EvpXR4H7P5tbQiBZVlwF+IIYnpSHIdino8grIosiCiUh
+	A8n0MdjaKyrgP3vTTMqmJnSjT/C97TvgfgGawpQjI4XLAZ+P3lpIrun7ZDLS+kenvrJsKmz/btH
+	m25bx3UaVRh7cQZI1yhuA/SxGnhGzVllBv3Delsz24lBDDYh3V/DUuJPp4UO5AZOx9kmgkq6wty
+	QIPF7ByHEcushqKcPvdq6xwphk0dAZp2JYed/bqYBVUVUp7UNHH6RamNYDQrypI93/SLdV0DAqq
+	0cXgfxjXSWh+FwcNEv8bnk+LFUzeDWVydhOJikyZ+DvNPs74GPxpwSRuAwqDkWEk4Bl5Er0qfyh
+	sDZV3WaRZnha4gEqSOTEoXJa+sCLjYbaIvWDLniEfLL5snEeGjb7QxpDWrFEqY+w/HXzMAoMvzX
+	KcafKzzni77CBov9Hp9KrfN+pVWaMPuGD2Dtok4RtoGiPhO5jW+/Zaeoclz/2VQhZwYAq8bmAga
+	THaJlYQ5LwZDIMhTjGw==
+X-Received: by 2002:a17:90b:4b89:b0:3bb:aac9:f8ad with SMTP id 98e67ed59e1d1-3bbbaf8e6admr1038046a91.7.1797923245571;
+        Mon, 21 Dec 2026 23:07:25 -0800 (PST)
+Received: from nb-x1-03 ([181.120.128.18])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm15569305a91.0.2026.12.21.23.07.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 23:07:25 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: Martin K. Petersen <mkp@kernel.org>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] scsi: target: core: Two persistent reservation fixes
+Date: Tue, 22 Dec 2026 04:06:40 -0300
+Message-ID: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -58,154 +95,41 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:47:33 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] scsi: vmw_pvscsi: incomplete failure cleanup in
-  pvscsi_host_reset()
-- [Medium] scsi: vmw_pvscsi: pvscsi_probe() calls free_irq() before IRQ
-  setup on failure
-- [Medium] scsi: vmw_pvscsi: missing READ_ONCE() in
-  pvscsi_setup_all_rings()
-- [Medium] scsi: vmw_pvscsi: missing MMIO-to-DMA barrier in
-  pvscsi_setup_all_rings()
-- [Low] scsi: vmw_pvscsi: missing Fixes trailer on ring mask validation
-  bug fix
---
+Two independent fixes found while testing the I_T nexus series [1] on an
+iSCSI ramdisk LUN with two initiators.
 
-commit d69ea9dc59f1d8a279c17e3d7cb494217d0c4900
-Author: Matt Wang <matt.wang@broadcom.com>
+Patch 1: under a Write Exclusive reservation, a registered non-holder
+gets RESERVATION CONFLICT for no-data commands (VERIFY, START STOP UNIT,
+SYNCHRONIZE CACHE, SEEK) that an unregistered non-holder may issue.
+Tagged for stable.
 
-> scsi: vmw_pvscsi: add validation on ring entry mask
->
-> Validate and save the PVSCSI ring buffer mask during probing, and use
-> the saved value directly. Previously, an unvalidated mask could lead
-> to out-of-bounds ring buffer access.
->
-> Signed-off-by: Matt Wang <matt.wang@broadcom.com>
+Patch 2: a format 01b iSCSI TransportID is accepted with an empty ISID or
+one that is not twelve hex digits. SPEC_I_PT and REGISTER AND MOVE then
+create registrations that no session can match; REGISTER AND MOVE even
+moves the reservation to such an I_T nexus.
 
-[Severity: Low]
-This fixes an out-of-bounds ring buffer access introduced with the driver.
-Should this include:
+Both were reproduced on v6.12.113 and tested there with the fixes ported,
+with the different- and same-initiator PR suites from [1] unchanged.
+drivers/target compiles with W=1 and no new warnings after each patch.
 
-  Fixes: 851b164231d1 ("[SCSI] vmw_pvscsi: SCSI driver for VMware's virtual=
- HBA.")
+The same testing found a reference count underflow in REGISTER AND MOVE
+to a destination that is not yet registered; a fix for it will follow
+separately.
 
-> diff --git a/drivers/scsi/vmw_pvscsi.c b/drivers/scsi/vmw_pvscsi.c
-> index 3271045a7b3da..b65bc6979351d 100644
-> --- a/drivers/scsi/vmw_pvscsi.c
-> +++ b/drivers/scsi/vmw_pvscsi.c
+[1] https://lore.kernel.org/all/362d9b46-7a57-41e6-baf8-d281479beced@gmail.com/
 
-[ ... ]
+Ciro Iriarte (2):
+  scsi: target: core: Fix no-data commands from Write Exclusive
+    registrants
+  scsi: target: core: Reject malformed ISIDs in iSCSI TransportIDs
 
-> @@ -514,6 +529,25 @@ static void pvscsi_setup_all_rings(const struct pvsc=
-si_adapter *adapter)
-> =20
->  	pvscsi_write_cmd_desc(adapter, PVSCSI_CMD_SETUP_RINGS,
->  			      &cmd, sizeof(cmd));
-> +	adapter->cmpNumEntriesLog2 =3D s->cmpNumEntriesLog2;
+ drivers/target/target_core_fabric_lib.c | 17 +++++++++++------
+ drivers/target/target_core_pr.c         | 24 ++++++++++++------------
+ 2 files changed, 23 insertions(+), 18 deletions(-)
 
-[Severity: Medium]
-Is an MMIO-to-DMA ordering barrier missing between pvscsi_write_cmd_desc()
-and reading s->cmpNumEntriesLog2 (and likewise for s->reqNumEntriesLog2
-and s->msgNumEntriesLog2)?
+-- 
+2.55.0
 
-pvscsi_write_cmd_desc() only issues writel() calls.  On arm64, writel()
-emits dma_wmb() before the store, has no memory clobber in __raw_writel(),
-and leaves __io_aw() empty, so the compiler or hardware can order the load
-from DMA-coherent adapter->rings_state before the final MMIO write
-completes.  That would read the stale 0 written by memset() and fail
-pvscsi_probe() or pvscsi_host_reset().  An MMIO readback such as
-pvscsi_reg_read(adapter, PVSCSI_REG_OFFSET_COMMAND_STATUS) (as in
-pvscsi_setup_req_threshold()) or an explicit dma_mb()/mb() would order
-the read.
-
-> +	result =3D pvscsi_validate_cmdring_log2(adapter->cmpNumEntriesLog2,
-> +					      adapter->cmp_pages,
-> +					      PVSCSI_MAX_NUM_CMP_ENTRIES_PER_PAGE);
-> +	if (!result) {
-> +		dev_err(dev, "invalid cmpNumEntriesLog2: %u\n",
-> +			adapter->cmpNumEntriesLog2);
-> +		goto clear_ring_sizes;
-> +	}
-
-[Severity: Medium]
-Can a double fetch of s->cmpNumEntriesLog2, s->reqNumEntriesLog2, or
-s->msgNumEntriesLog2 bypass ring-size validation here?
-
-adapter->rings_state is DMA-coherent memory writable by the device.
-Because these fields are read without READ_ONCE() and passed into the
-static helper pvscsi_validate_cmdring_log2(), the compiler can inline the
-check and re-fetch from s->*NumEntriesLog2 or sink the store past the
-branch, allowing a concurrent device write to leave an unvalidated value
-in adapter->*NumEntriesLog2.  Snapshotting each field once with
-READ_ONCE() into a local variable, validating it, and only then storing it
-into adapter avoids the TOCTOU.
-
-[ ... ]
-
-> @@ -954,12 +1005,16 @@ static int pvscsi_host_reset(struct scsi_cmnd *cmd)
-> =20
->  	pvscsi_reset_all(adapter);
->  	adapter->use_msg =3D use_msg;
-> -	pvscsi_setup_all_rings(adapter);
-> -	pvscsi_unmask_intr(adapter);
-> +	rings_ready =3D pvscsi_setup_all_rings(adapter);
-> +	if (rings_ready) {
-> +		pvscsi_unmask_intr(adapter);
-> +	} else {
-> +		pvscsi_mask_intr(adapter);
-> +	}
-> =20
->  	spin_unlock_irqrestore(&adapter->hw_lock, flags);
-> =20
-> -	return SUCCESS;
-> +	return rings_ready ? SUCCESS : FAILED;
->  }
-
-[Severity: Medium]
-Does the failure path in pvscsi_host_reset() leave the adapter in a broken
-state for subsequent I/O and interrupts?
-
-When pvscsi_setup_all_rings() fails, it zeroes adapter->*NumEntriesLog2,
-but pvscsi_host_reset() does not call ll_adapter_reset(adapter) to detach
-partially configured rings, leaves adapter->use_msg restored to true, and
-does not gate later ring accesses.  Returning FAILED from
-eh_host_reset_handler does not stop further I/O on the host (for instance,
-scsi_ioctl_reset() for SG_SCSI_RESET_HOST immediately restarts host queues
-without offlining devices).  With reqNumEntriesLog2 =3D=3D 0, (1 << 0) is 1
-and MASK(0) is 0, so pvscsi_queue_ring() can queue a command into
-req_ring[0] while interrupts are masked, hanging it until timeout.  A
-racing or shared ISR can also run pvscsi_process_completion_ring() and
-schedule pvscsi_process_msg_ring() with zeroed log2 sizes.  Calling
-ll_adapter_reset(adapter), clearing adapter->use_msg, and tracking a
-rings-ready state checked before ring operations would prevent this.
-
-[ ... ]
-
-> @@ -1489,7 +1544,11 @@ static int pvscsi_probe(struct pci_dev *pdev, cons=
-t struct pci_device_id *id)
->  	 * From this point on we should reset the adapter if anything goes
->  	 * wrong.
->  	 */
-> -	pvscsi_setup_all_rings(adapter);
-> +	if (!pvscsi_setup_all_rings(adapter)) {
-> +		dev_err(&pdev->dev, "failed to initialize PVSCSI rings\n");
-> +		error =3D -EINVAL;
-> +		goto out_reset_adapter;
-> +	}
-
-[Severity: Medium]
-Does jumping to out_reset_adapter here call free_irq() before any IRQ has
-been requested?
-
-out_reset_adapter falls through to out_release_resources, which calls
-pvscsi_shutdown_intr(adapter).  Because neither pci_alloc_irq_vectors()
-nor request_irq() has run yet, pvscsi_shutdown_intr() unconditionally
-calls free_irq(pci_irq_vector(adapter->dev, 0), adapter) and triggers a
-WARN in __free_irq() for trying to free an already-free IRQ.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222063325.2737=
-07-1-matt.wang@broadcom.com?part=3D1
