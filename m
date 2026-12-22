@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942938;
-	b=3rLZz3nX+6MTGvctBcoFwrjHs+ri1yZ8KyvECRo+VLQluB8sTZA6ugy3lDPA0u+gtO2w
-	 vuEchsAT6tqfgWGYY0+k6YjGu4CsPP6O/XRQLK6c879KZjbwhoRRKZtfMZGwXa2z+INyT
-	 Sx1xK1xmUJuTNY7rNKNLKmRIjpjnvY7QCzElUqZHLGsZx1jKrDIeoT64ZGaRovigyp6gG
-	 HuD1K4kIcOS4euPTZHV5XW1buQK2D6uaPr2kRl0xBy4//fkygctLDVuX/ZgSavjRi+Amq
-	 QaZrfahHx4oThb8A7a3QjWePaHfPncjmuhv3IwjZ+aIp3A6vBra4qY42S3toWknFPYw==
+	t=1797943545;
+	b=M6ICNS2fAjrma7uwCT+LwV2VwROiG6lzguKZw6C3n9s9tMZbLOMhTA0GU3wyiEC5148x
+	 3LM5YeL0+NjIYbWz7nAzNI1msmSh5JlTFI0Ma9fz3AjUh64urRUqexJiV6TSQPEoynvzQ
+	 jiayS8XsH56DGxC78QhTbC9sXq+LnGr9sakiC3HO8x+G1IGQ5qxtlhmBJ03J1T6PlXMRT
+	 EQyAuU/4r8L6vRufsOULmhqVTNzrax1wKtU3wb/ur0EAi7vwxnrScRlcEVHiNDpoUzA2H
+	 mOzKFqUUeOCGrySv9+edOq9BXy42EqNFHTwaeNad1mk4uDvyQGjRZrYnEf5Ux+tzc9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943545;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dSne7FVX7oW0+ooU98YEl5peo1fNyWOpu/DDM4zP4E8=;
-	b=g9vlY4EbjKDA5Z5saAISRy2qIxJtVbpAVMWV/7t0A38Qd0uPO+Y+8keCk6ybPI4sYM+a
-	 a5xTrMlaj0sFCzrDXF1ChFNs7rv0x6/HAm3DPNT9OBtbTzJRp2BnPYFdsE/yo8/SpRI+i
-	 IvE/ZlH4cgnbzVwP6Th7b+iLX4IEonLOERShd78QDSx//DM8/47KRa8+4054KL+dV8HOy
-	 XiAIMguHNFAXUqezV/Sy6HieQgKQV3AG2sWBFraQ/zQk8JT7/T+THFxnGknsRLkzenhKg
-	 kxvDgc5hnPpwq/Tmd0OpTqHShAYfgNQxPCPIFZZO2OmBwdauLyEiOjgr6oNjshl4EUw==
+	bh=pkmk6n0v+5WvzOoB4e2S10HyPnjhJq7elkDMEPx3wv0=;
+	b=JP9TLgUcuPa2yJM1DcM4rtGktFPjOwqfS733U1V77MRK2K+bgFGzIrHr0Fbz3ir/8G16
+	 cHhsgyZ8Q1k636n23LAzkj0F9jF6Z7gTeAo5l6JUqwGzioObqquGvtnvVjsqX04Nzb8kZ
+	 ar1KqCvFo7zrCca5LCCzG/WhGrTUBDUnm58rszAEcRqYYw82Ybx+VJ/n4Kl0YyOefxyfT
+	 Tf8SG4+ztxHiWTCb6Jsvqx4p/UqMgYfTrzv640HHTn9jcM8jq8DaXIG9PRKPP9A6D77Ha
+	 XbIA/Idp2tuo71cvZKuheHUNueLkeKhlNwvKttTnauQLO+nnKc6tyq578cvmFDFWWmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ5kBtSa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hASwF8MR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2861606A31A
-	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:35:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DBAF606A31A
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ5kBtSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F791F000D9;
-	Tue, 22 Dec 2026 12:35:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hASwF8MR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03A41F000D9;
+	Tue, 22 Dec 2026 12:45:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797942938;
-	bh=dSne7FVX7oW0+ooU98YEl5peo1fNyWOpu/DDM4zP4E8=;
+	s=k20260515; t=1797943545;
+	bh=pkmk6n0v+5WvzOoB4e2S10HyPnjhJq7elkDMEPx3wv0=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ZQ5kBtSaTPpILILSGtEUoKrlX2Cfn4RbK0zKBhBrys09stE7t0u9abTYe0K7JEZoj
-	 IAemMtshiTlbF+gGz25mPw9wL9j3kmaOw4RtiQ17AAvsxcPBucqC7cWlKQM9UqcqO+
-	 XqLKKPq7cKtR7fWnJhrF9SVLmJpkdBZUPhyKglVo6bCND3KaL6W8qB2MtDJ+NkCvJ8
-	 /NoQOAIvOMVZoPPSua8Su8IDaBLjPilTdmJDnuvnrSsna6vFyni7Fa/fvKlUUHDPqJ
-	 o0xoKfoD8FXzGLsQ++dW1I1UebAUNJp045Rxfgq441tRWHLlYj3IdF40btaNHicsF2
-	 JHIiQINngx6vA==
-Message-ID: <sashiko-outbox-284269@kernel.org>
+	b=hASwF8MRAJw0DTUTCGdmJ6f4aQty0rFb4Rqw1ACabvAohEgj6uw5M0EIrOOyOkAll
+	 sN9z9SqiOyn2d+jyEhpcpsOP969MTF4sudbQelHyj8vYU//GEWA1komlkMjahKhyc2
+	 6SsKGYdNY/ybXl66IYN7OatHLGluz1G9DGuSzakSJbeWjDCzw+mrCDjxkSMdU76W5o
+	 bKjKkD3DLvdK8QB4B/eWy47Y9of1CYKFseX3fH/sg+MGv7Qo0QiJh+LPSJ2FvgFgmu
+	 jzgwJj9Ch2ke0acmaSEjpT4evHbayPLOAxRwXqQlfhXWN8ACiYAZAaCVapkOPG8lGn
+	 0NizteR6yikXA==
+Message-ID: <sashiko-outbox-284296@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/9] scsi: ufs: core: Disable W-LUN runtime PM during
- error handling
+Subject: Re: [PATCH v2 6/9] scsi: ufs: core: Stop EH work during
+ ufshcd_remove()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Po-Wen Kao" <powenkao@google.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261222122110.689729-8-powenkao@google.com>
+In-Reply-To: <20261222122110.689729-7-powenkao@google.com>
 References: <20261222122110.689729-1-powenkao@google.com>
- <20261222122110.689729-8-powenkao@google.com>
+ <20261222122110.689729-7-powenkao@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,130 +60,143 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:35:37 +0000
+Date: Tue, 22 Dec 2026 12:45:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] scsi: ufs: W-LUN PM disable lets rpm_get_suppliers() resume
-  consumer LUNs
-- [Medium] scsi: ufs: W-LUN PM disable makes __ufshcd_suspend_prepare()
-  skip suspend
+- [High] scsi: ufs: cancel_work_sync() in ufshcd_remove() deadlocks with
+  resume
+- [Medium] scsi: ufs: ufshcd_schedule_eh_work() skips ERROR state on
+  shutting_down
+- [Medium] scsi: ufs: ufshcd_err_handler() clobbers fatal state during
+  ufshcd_remove()
 --
 
-commit 34ce4311164d5a65b8437c97b01a459b3d19df30
+commit 0c891b63892d14e49b5b2255624928a876c608ed
 Author: Brian Kao <powenkao@google.com>
 
-scsi: ufs: core: Disable W-LUN runtime PM during error handling
+scsi: ufs: core: Stop EH work during ufshcd_remove()
 
-This commit disables runtime PM on hba->ufs_device_wlun in
-ufshcd_err_handling_prepare() and re-enables it in
-ufshcd_err_handling_unprepare() to prevent concurrent W-LUN runtime
-resumes while error handling is running.
+This commit sets hba->shutting_down under host_lock and cancels eh_work
+synchronously at the start of ufshcd_remove(), gates
+ufshcd_schedule_eh_work() on !hba->shutting_down, and clears any remaining
+scheduled-EH state before tearing down the SCSI host.
 
 > diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-> index dbebe78e31639..aa920939e1dfb 100644
+> index 3d4b730394754..dbebe78e31639 100644
 > --- a/drivers/ufs/core/ufshcd.c
 > +++ b/drivers/ufs/core/ufshcd.c
-> @@ -6896,6 +6896,8 @@ static void ufshcd_err_handling_prepare(struct ufs_=
-hba *hba)
->  	 */
->  	pm_runtime_get_sync(hba->dev);
->  	ufshcd_rpm_get_sync(hba);
-> +	/* Block concurrent W-LUN runtime resume until unprepare(). */
-> +	__pm_runtime_disable(&hba->ufs_device_wlun->sdev_gendev, false);
->  	if (pm_runtime_status_suspended(&hba->ufs_device_wlun->sdev_gendev) ||
->  	    hba->is_sys_suspended) {
->  		enum ufs_pm_op pm_op;
+> @@ -6847,7 +6847,7 @@ void ufshcd_schedule_eh_work(struct ufs_hba *hba)
+>  	lockdep_assert_held(&hba->host->host_lock);
+> =20
+>  	/* handle fatal errors only when link is not in error state */
+> -	if (hba->ufshcd_state !=3D UFSHCD_STATE_ERROR) {
+> +	if (hba->ufshcd_state !=3D UFSHCD_STATE_ERROR && !hba->shutting_down) {
+>  		if (hba->force_reset || ufshcd_is_link_broken(hba) ||
+>  		    ufshcd_is_saved_err_fatal(hba))
+>  			hba->ufshcd_state =3D UFSHCD_STATE_EH_SCHEDULED_FATAL;
 
 [Severity: Medium]
-Can disabling runtime PM on hba->ufs_device_wlun allow consumer SCSI LUNs
-to transition to RPM_ACTIVE while the W-LUN supplier is still
-RPM_SUSPENDED?
+Should fatal errors still transition hba->ufshcd_state to UFSHCD_STATE_ERROR
+when hba->shutting_down is set?
 
-Consumer LUNs are linked to ufs_device_wlun with DL_FLAG_PM_RUNTIME in
-ufshcd_setup_links().  When disable_depth is non-zero on an RPM_SUSPENDED
-supplier, pm_runtime_get_sync() returns -EACCES, which rpm_get_suppliers()
-explicitly treats as success:
+ufshcd_remove() only converts UFSHCD_STATE_EH_SCHEDULED_FATAL before
+ufshcd_rpm_get_sync() and scsi_remove_host(), while interrupts stay enabled
+until ufshcd_disable_intr().  If a fatal link or controller error arrives
+during teardown, ufshcd_schedule_eh_work() now returns without changing
+hba->ufshcd_state.
 
-drivers/base/power/runtime.c:rpm_get_suppliers() {
-	...
-	retval =3D pm_runtime_get_sync(link->supplier);
-	/* Ignore suppliers with disabled runtime PM. */
-	if (retval < 0 && retval !=3D -EACCES) {
-		pm_runtime_put_noidle(link->supplier);
-		return retval;
-	}
-	refcount_inc(&link->rpm_active);
-	...
-}
+Commands issued during scsi_remove_host() then see UFSHCD_STATE_OPERATIONAL
+in ufshcd_queuecommand() and are submitted to the dead controller instead of
+failing immediately with DID_ERROR.  They stall on SCSI timeouts and
+escalate into SCSI EH, which calls ufshcd_issue_tm_cmd() on the already
+destroyed hba->tmf_queue.
 
-CPU0 (eh_work)                    CPU1 (consumer LUN resume)
-ufshcd_err_handling_prepare()
-  __pm_runtime_disable(wlun_dev)
-                                  sdev_runtime_resume()
-                                    rpm_get_suppliers()
-                                      pm_runtime_get_sync(wlun_dev)
-                                        returns -EACCES (ignored)
-                                      refcount_inc(&link->rpm_active)
-                                    sd_resume_common() -> 0
-                                    blk_post_runtime_resume()
-                                      <-- consumer RPM_ACTIVE while
-                                          wlun_dev is RPM_SUSPENDED
+Setting hba->ufshcd_state =3D UFSHCD_STATE_ERROR on fatal errors when
+hba->shutting_down is true (while still skipping queue_work()) would avoid
+this.
 
-When manage_runtime_start_stop is unset, sd_resume_common() returns 0
-without queuing a SCSI command, so blk_mq_quiesce_tagset() does not block
-it and the consumer queue clears pm_only while the host is resetting.
+[ ... ]
 
-If error handling fails or skips reset, ufshcd_err_handling_unprepare()
-re-enables runtime PM on ufs_device_wlun while it remains RPM_SUSPENDED
-with usage_count pinned by link->rpm_active.  Future I/O on that
-RPM_ACTIVE consumer then never resumes the W-LUN.
+> @@ -11052,6 +11054,23 @@ static void ufshcd_wl_shutdown(struct scsi_devic=
+e *sdev)
+>   */
+>  void ufshcd_remove(struct ufs_hba *hba)
+>  {
+> +	spin_lock_irq(&hba->host->host_lock);
+> +	WRITE_ONCE(hba->shutting_down, true);
+> +	spin_unlock_irq(&hba->host->host_lock);
+> +	cancel_work_sync(&hba->eh_work);
+
+[Severity: High]
+Can cancel_work_sync(&hba->eh_work) deadlock with system resume by
+transitively waiting on hba->host_sem?
+
+ufshcd_wl_system_suspend() acquires hba->host_sem and holds it across system
+sleep until ufshcd_wl_resume() releases it.  Because hba->eh_wq is not
+WQ_FREEZABLE, an already-queued eh_work can run during sleep and block in
+down(&hba->host_sem) before checking hba->shutting_down.
+
+CPU0 (hot-remove)         CPU1 (eh_wq)              CPU2 (system resume)
+-----------------         ------------              --------------------
+device_lock(hba->dev)
+ufshcd_remove()
+  shutting_down =3D true
+                          ufshcd_err_handler()
+                            down(&hba->host_sem)
+                            (held since suspend)
+  cancel_work_sync(
+    &hba->eh_work)
+                                                    device_resume(hba->dev)
+                                                      device_lock(hba->dev)
+                                                      <-- blocks wl_resume()
+                                                          from up(&host_sem)
+
+ *** DEADLOCK ***
+
+device_release_driver_internal() holds device_lock(hba->dev) across
+ufshcd_remove(), while dpm_resume() must resume hba->dev before child
+ufs_device_wlun can pass dpm_wait_for_superior() and release host_sem in
+ufshcd_wl_resume().  Because host_sem is a semaphore, lockdep stays silent.
+
+> +
+> +	/*
+> +	 * Clear any scheduled-EH state left by a cancelled eh_work so
+> +	 * scsi_remove_host() commands do not loop on SCSI_MLQUEUE_HOST_BUSY
+> +	 * in ufshcd_queuecommand().
+> +	 */
+> +	spin_lock_irq(&hba->host->host_lock);
+> +	if (hba->ufshcd_state =3D=3D UFSHCD_STATE_EH_SCHEDULED_FATAL)
+> +		hba->ufshcd_state =3D UFSHCD_STATE_ERROR;
+> +	else if (hba->ufshcd_state =3D=3D UFSHCD_STATE_EH_SCHEDULED_NON_FATAL)
+> +		hba->ufshcd_state =3D UFSHCD_STATE_OPERATIONAL;
+> +	spin_unlock_irq(&hba->host->host_lock);
 
 [Severity: Medium]
-Does disabling W-LUN runtime PM also cause a racing system suspend to skip
-__ufshcd_wl_suspend()?
+What happens if eh_work is already running for a fatal error when
+ufshcd_remove() sets hba->shutting_down?
 
-__ufshcd_suspend_prepare() runs without hba->host_sem.  With disable_depth
-non-zero, pm_runtime_suspended() in ufshcd_rpm_ok_for_spm() returns false,
-forcing a call to ufshcd_rpm_resume(), whose -EACCES return is ignored:
+ufshcd_err_handling_should_stop() returns true once hba->shutting_down is
+set.  When ufshcd_err_handler() stops early on that check, it resets
+hba->ufshcd_state to UFSHCD_STATE_OPERATIONAL without recovering the link:
 
-drivers/ufs/core/ufshcd.c:__ufshcd_suspend_prepare() {
-	...
-	if (!rpm_ok_for_spm || !ufshcd_rpm_ok_for_spm(hba)) {
-		/* RPM state is not ok for SPM, so runtime resume */
-		ret =3D ufshcd_rpm_resume(hba);
-		if (ret < 0 && ret !=3D -EACCES) {
-			ufshcd_rpm_put(hba);
-			return ret;
-		}
-	}
-	...
+drivers/ufs/core/ufshcd.c:ufshcd_err_handler() {
+    ...
+	if (ufshcd_err_handling_should_stop(hba)) {
+		if (hba->ufshcd_state !=3D UFSHCD_STATE_ERROR)
+			hba->ufshcd_state =3D UFSHCD_STATE_OPERATIONAL;
+    ...
 }
 
-CPU0 (eh_work, holds host_sem)    CPU1 (system suspend)
-ufshcd_err_handling_prepare()
-  __pm_runtime_disable(wlun_dev)
-                                  __ufshcd_suspend_prepare()
-                                    ufshcd_rpm_ok_for_spm() -> false
-                                    ufshcd_rpm_resume() -> -EACCES
-                                    returns 0 (ignores -EACCES)
-                                  ufshcd_wl_system_suspend()
-                                    down(&hba->host_sem) [blocks]
-ufshcd_err_handling_unprepare()
-  pm_runtime_enable(wlun_dev)
-  up(&hba->host_sem)
-                                    pm_runtime_suspended(dev) -> true
-                                      <-- skips __ufshcd_wl_suspend()
+The same happens if eh_work already moved to UFSHCD_STATE_RESET and jumps to
+skip_err_handling.  By the time cancel_work_sync(&hba->eh_work) returns,
+hba->ufshcd_state is already UFSHCD_STATE_OPERATIONAL, so this check does
+not transition it to UFSHCD_STATE_ERROR.
 
-Instead of aborting system suspend on a failed W-LUN resume, suspend
-proceeds.  If error handling leaves ufs_device_wlun in RPM_SUSPENDED
-(for example after reset fails or is skipped), ufshcd_wl_system_suspend()
-sees pm_runtime_suspended(dev) as true once host_sem is released.
-
-It then skips __ufshcd_wl_suspend() and marks hba->is_sys_suspended =3D tru=
-e,
-leaving the UFS device in a mismatched power state during system sleep.
+Commands issued during scsi_remove_host() are then dispatched to the
+unrecovered controller, time out, and escalate into SCSI EH against the
+destroyed hba->tmf_queue.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222122110.6897=
-29-1-powenkao@google.com?part=3D7
+29-1-powenkao@google.com?part=3D6
