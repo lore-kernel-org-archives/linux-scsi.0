@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943586;
-	b=ayXV+LtcPZ/tIuZQdJYtqYjTIT+DTAuiy8ySOlbxgYggNO6570wpLEa0hyfyA4rOKgm3
-	 Yj0TjVgrp3k9ctO8oVoVKs/khD/bIxa5I17ZNrBjYkKZp0PaDF2gtxqJvcsiv1RNJ4cpf
-	 OFcSOs3khL8SX3XcHa5cGrVEzygYRrGFpy+shcVdr4JL2mU3AwstrwilvvsrMnpUQePtl
-	 dogIRWVTi4sfwSczjbXj8vgCVWnR+XJdrdusNXpxzSrJ5iEqmQIczhtTkE4VTicRz1AZ9
-	 k4sZFldnDOlrZkk1oPKer2WZw/22tWWyjmH7xmzuqaWBZZvuw5Fe7jnp9rI/cANb8mg==
+	t=1797943860;
+	b=4D2TXoZn3fU6+KfIFGMFhHrUHFFEELZrLT+g6XsBa2cB5fW78U/PjwObcvgYXTQhuWl3
+	 /sjaQNieF04aGGDae8AdyB3gv3QZvlMdCHYRAAfgZC6tk1vrBgtVYFou4aOWEkdClBL7G
+	 lk8AOaAeimPpUWaqBJscOPzKFLCgcaPaKwkGe+be/JUOteYbSrkmK4NgaZOHMSBrpUh/V
+	 COGIMbk3/AENSkYS9vnC/yd+oKsnXruQg3iI2RIadl7b63vXbxiER/4lkHP7Sib1joBuz
+	 HT1tQanFO/J+3H6QSOVuEpjuAeDGGL4nV4jKxjk7a5MV3RAGqXv8cRaaE2mChJF68EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943860;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kkyIQQWzhC/AtYUGz4wI6zwAiu9snFZ2gXObrSwfPv0=;
-	b=0STEwWIiTcejBIy4voENTG8eMIoUO2XSRm7sBnSpjCnbS1QlDeTo19cteNtkiK8UmQnO
-	 15GvRUC8Qs4TTS5yofRdMuQlIr7JyfxQ/Hrs3hN0Ue9CQe4lQ6L9i5XgA8yQPakLHgYDZ
-	 fcNx2lgu2iBZ7gE07aw44bIqvxz4D8Fjv6zfyWJvsJYeL4csRisHCCawtGRQvq3JWDxTR
-	 b2+dq+Jfq62e9ecWrfS9Mtvj5nPbGHEd2jpAdkVgmzdnUn7HvAXh6INqjdLgb9csU5Blc
-	 Joqwkg7g/+x7y6XEYe1CnR0XiYoqJRBvy5PsG9UV0TwWTSTQtYb5gJ5CILjVyEhoi+w==
+	bh=IDbQ4KS6kNz7aEz6PCS1WsACDJdkq5X/HMZamnEbH4w=;
+	b=N5GGNu4ZrTeb7DVL1knPb+0rlfYP0o4K4VHv3CxG11QyNQ3b4gXKz7URI+ao7H4O+8B7
+	 h2hVR7DQxV1zaeE6USAYWGvKyLOXyyvAL1X4SSOnftGUvTOVdpZRvQinn86ZQoi3nh9Bi
+	 5jL6p5ML6Nis35F7YvsAXiM6rCiksWRL7MYjQ0YWyqTOVfaXPD81dRVIYHmghjYIaU0jl
+	 BMKmPyK9jSoU6p2CZTHwvHxaDSfoIpiAS0UmnML+fGb/rcgKI6mExwEZSFHtUxgXOTg3l
+	 xnsf/s8hK2RYXK7YhESu1X3dOBEqSBphJ/1763RV/+qiYDJE9Y+8X5x88NjLXyGl+qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIu6R1iJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKiaRs2E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D099606A31A
-	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:46:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B3A606A31A
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:50:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIu6R1iJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9EBA1F000D9;
-	Tue, 22 Dec 2026 12:46:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKiaRs2E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AD481F000D9;
+	Tue, 22 Dec 2026 12:50:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797943585;
-	bh=kkyIQQWzhC/AtYUGz4wI6zwAiu9snFZ2gXObrSwfPv0=;
+	s=k20260515; t=1797943859;
+	bh=IDbQ4KS6kNz7aEz6PCS1WsACDJdkq5X/HMZamnEbH4w=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=KIu6R1iJdHPSzLXwU66tvO2vUQGRzHXAhbp5iz2E87RyBwnyebMVtx9PmZAQ+53RB
-	 +btMM7OBDcx+4aN7yfwJfmdOkvnx042/4D3Bh7ZL4be/TmTBfLAB+WxajC2KIrY267
-	 XVpzibN6KhnPTTIX7nqpjgCiCJpxqiUeyLOFR+oEUqlwk/OAsSv5b2apBu8bjQP10J
-	 E+WyoZwiK+3V2QU54EkcbTE2Q2kbu9t8qNqneFfJ/P9Ybp6eX8d83ELkGETFjNkQCG
-	 MCRFbRt4aokiB5A+4woq688aMefapJSTFwCJPRn0WIrVc3fC6Ako5UiwQEhMLGiSk/
-	 glb/t97Pkp2Pw==
-Message-ID: <sashiko-outbox-284299@kernel.org>
+	b=TKiaRs2E0Vn9cdwa7NCRZtAaFWmelyYwyxu2cUThaPEqMgsnw7JAVJg2+ZHRvOUMT
+	 7DHwnxnsu6VwyGGxkpisn49y12K4XR6d2auaJ0p5SPsD4e4fFLSg3Dp4AkQzuAA2o2
+	 Roijw4aK12d8iLn+j5KXucOjK5mXYboqUBC44sSDcWnJSUvfCWaJ3YCOViEIOtgh42
+	 XC+rQxJpyWWK7820AZkiWXVGxZpJgvlLKAJm7yccbxRjn1sh2h4nCn7qBLuZvijJuN
+	 8avV+y4K7S4kmVM4YN2GOZVVhkK0mM5I9Tia6OWEWyYM4iLRH+JrCXeH89OZSvYPw1
+	 r9mZe2Mjax0eg==
+Message-ID: <sashiko-outbox-284311@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 8/9] scsi: ufs: core: Activate suspended devices in
- PM error recovery
+Subject: Re: [PATCH v2 9/9] scsi: ufs: core: Schedule EH and fail retries on
+ resume error
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Po-Wen Kao" <powenkao@google.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261222122110.689729-9-powenkao@google.com>
+In-Reply-To: <20261222122110.689729-10-powenkao@google.com>
 References: <20261222122110.689729-1-powenkao@google.com>
- <20261222122110.689729-9-powenkao@google.com>
+ <20261222122110.689729-10-powenkao@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,89 +60,107 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:46:25 +0000
+Date: Tue, 22 Dec 2026 12:50:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: ufs: pm_runtime_set_active(hba->dev) bypasses genpd and
-  variant resume
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: ufs: __ufshcd_wl_resume() EH trigger races with
+  ufshcd_link_recovery()
+- [Low] scsi: ufs: unpaired READ_ONCE(ufshcd_state) in
+  __ufshcd_wl_resume()
 --
 
-commit dae4f038cab46a8acc661dda12a1c6f3eb3d665a
+commit 5e62ed1e4be6af5dd80696ac2b41d480298869e9
 Author: Brian Kao <powenkao@google.com>
 
-scsi: ufs: core: Activate suspended devices in PM error recovery
+scsi: ufs: core: Schedule EH and fail retries on resume error
 
-This commit updates ufshcd_recover_pm_error() to activate hba->dev and
-wlun_dev when they are suspended even if power.runtime_error is zero,
-and transitions the HBA to UFSHCD_STATE_ERROR if PM recovery fails.
+This commit schedules fatal error recovery via
+ufshcd_force_error_recovery() when __ufshcd_wl_resume() fails, and
+fast-fails subsequent resume retries with -EIO while hba->ufshcd_state
+is UFSHCD_STATE_EH_SCHEDULED_FATAL or UFSHCD_STATE_ERROR.
 
 > diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-> index aa920939e1dfb..4df28d819ed1e 100644
+> index 4df28d819ed1e..78db909be7107 100644
 > --- a/drivers/ufs/core/ufshcd.c
 > +++ b/drivers/ufs/core/ufshcd.c
-
-[ ... ]
-
-> @@ -6964,44 +6964,65 @@ static void ufshcd_recover_pm_error(struct ufs_hb=
-a *hba)
->  	struct scsi_device *sdev;
->  	struct request_queue *q;
->  	bool resume_sdev_queues =3D false;
-> -
-> -	hba->is_sys_suspended =3D false;
-> +	int ret;
+> @@ -10646,6 +10646,12 @@ static int __ufshcd_wl_resume(struct ufs_hba *hb=
+a, enum ufs_pm_op pm_op)
+>  {
+>  	int ret;
+>  	enum uic_link_state old_link_state =3D hba->uic_link_state;
+> +	enum ufshcd_state state =3D READ_ONCE(hba->ufshcd_state);
+> +
+> +	/* Fail retries fast while runtime_error is 0; fatal EH recovers PM. */
+> +	if (state =3D=3D UFSHCD_STATE_EH_SCHEDULED_FATAL ||
+> +	    state =3D=3D UFSHCD_STATE_ERROR)
+> +		return -EIO;
 > =20
->  	/*
-> -	 * Ensure the parent's error status is cleared before proceeding
-> -	 * to the child, as the parent must be active to activate the child.
-> +	 * Ensure the parent's error or suspended status is cleared before
-> +	 * proceeding to the child, as the parent must be active to activate
-> +	 * the child. A failed runtime resume leaves RPM_SUSPENDED with
-> +	 * runtime_error =3D=3D 0.
->  	 */
-> -	if (hba->dev->power.runtime_error) {
-> -		/* hba->dev has no functional parent thus simplily set RPM_ACTIVE */
-> -		pm_runtime_set_active(hba->dev);
-> +	if (hba->dev->power.runtime_error || !pm_runtime_active(hba->dev)) {
-> +		struct device *parent =3D hba->dev->parent;
-> +
-> +		if (parent)
-> +			pm_runtime_get_sync(parent);
-> +		__pm_runtime_disable(hba->dev, false);
-> +		ret =3D pm_runtime_set_active(hba->dev);
-> +		pm_runtime_enable(hba->dev);
-> +		if (parent)
-> +			pm_runtime_put_sync(parent);
-> +		if (ret)
-> +			return ret;
-> +
->  		resume_sdev_queues =3D true;
->  	}
+>  	WRITE_ONCE(hba->pm_op_in_progress, true);
+
+[Severity: Low]
+Is this unlocked READ_ONCE(hba->ufshcd_state) a data race against the
+plain writes to hba->ufshcd_state?
+
+All writers in ufshcd.c (such as ufshcd_schedule_eh_work(),
+ufshcd_err_handler(), and ufshcd_remove()) assign hba->ufshcd_state
+without WRITE_ONCE() while holding hba->host->host_lock, which violates
+LKMM and triggers KCSAN warnings when resume overlaps with error
+handling.  Either reading hba->ufshcd_state under host_lock here or
+pairing the writers with WRITE_ONCE() would close the race.
+
+> @@ -10744,6 +10750,8 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba=
+, enum ufs_pm_op pm_op)
+>  	if (!ret)
+>  		ufshcd_clk_gating_resume(hba);
+>  	WRITE_ONCE(hba->pm_op_in_progress, false);
+> +	if (ret)
+> +		ufshcd_force_error_recovery(hba);
+> =20
+>  	return ret;
+>  }
 
 [Severity: Medium]
-Can calling pm_runtime_set_active(hba->dev) on a suspended HBA leave its
-genpd and host-variant runtime PM state out of sync?
+Can ufshcd_force_error_recovery() race with an already-dispatched
+ufshcd_link_recovery() and leave W-LUN PM unrecovered?
 
-When a runtime resume fails (such as in ufshcd_err_handling_prepare()),
-genpd_runtime_resume() rolls back with genpd_stop_dev(),
-genpd_power_off(), and genpd_drop_performance_state(), leaving
-performance_state at 0.
+If a hardware error queues eh_work while __ufshcd_wl_resume() is
+running, ufshcd_err_handler() checks ufshcd_in_wl_rpm_callback()
+without serialization and commits to ufshcd_link_recovery(), which
+returns early without calling ufshcd_recover_pm_error():
 
-Because pm_runtime_set_active() does not invoke genpd_runtime_resume(),
-forcing hba->dev to RPM_ACTIVE after ufshcd_reset_and_restore() leaves
-the controller running without genpd_start_dev() or its required-opps
-performance-state vote.
+CPU0 (__ufshcd_wl_resume)      CPU1 (ufshcd_err_handler)
+pm_op_in_progress =3D true
+...                            ufshcd_in_wl_rpm_callback() -> true
+resume fails, unwinds
+pm_op_in_progress =3D false
+ufshcd_force_error_recovery()
+  force_reset =3D true
+  state =3D EH_SCHEDULED_FATAL
+  queue_work(eh_work)
+                               ufshcd_link_recovery()
+                                 force_reset =3D false  <-- wipes EH trigger
+                                 state =3D UFSHCD_STATE_RESET
+                                 ufshcd_host_reset_and_restore() -> 0
+                                 state =3D UFSHCD_STATE_OPERATIONAL
+                               return  /* skips ufshcd_recover_pm_error() */
+                               [re-queued eh_work]
+                               ufshcd_err_handling_should_stop() -> true
 
-On the next genpd_runtime_suspend(), genpd_stop_dev() runs a second time
-without an intervening start, and genpd_drop_performance_state()
-overwrites gpd_data->rpm_pstate with 0 permanently.
+Because ufshcd_link_recovery() clears hba->force_reset and resets
+hba->ufshcd_state, the re-queued eh_work exits immediately in
+ufshcd_err_handling_should_stop().  That leaves ufs_device_wlun in
+RPM_SUSPENDED with runtime_error =3D=3D 0, hba->clk_gating.is_suspended
+still true, and consumer LUNs stalled in blk_queue_enter().
 
-This also bypasses custom host-variant runtime_resume callbacks such as
-ufs_rockchip_runtime_resume(), leaving resources like host->ref_out_clk
-disabled and causing an unbalanced clk_disable_unprepare() on the next
-runtime suspend.
+Conversely, if ufshcd_link_recovery() fails while racing with
+__ufshcd_wl_resume()'s unwind or parent suspend, it sets
+UFSHCD_STATE_ERROR; the re-queued eh_work again bails out in
+ufshcd_err_handling_should_stop(), leaving the host dead so all later
+resumes fast-fail with -EIO.  The same overwrite can happen when
+ufshcd_eh_timed_out() calls ufshcd_link_recovery() directly while
+pm_op_in_progress is set.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222122110.6897=
-29-1-powenkao@google.com?part=3D8
+29-1-powenkao@google.com?part=3D9
