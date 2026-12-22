@@ -1,63 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.237.72.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898384;
-	b=bneEqpls4qg+1R5wEnPo2bdpgv8MjXe2d/ohMRKUUU1Kx/DsZ/oXyWEnrDziySz8Q/qu
-	 V6Pv5WE5G08kUqptkLJsGoJ+EPB1p8jYvQruK9f/BsSSTRWh+JGgFRKia/MEdwlvnAj1f
-	 vWHcMvchshc1RWLzpit5WPKI9BO9s1/8bWX9bkBUsWFu3Es+qCY+cnytMOrJnORFQfqmV
-	 YZVlCn7RnQmJUmWMlVZxrUJFJPxy1iT2yY8zYxV+UJbvgef97KjKqYb1UCp2h/XMrXcxr
-	 wE9xcUgIumN78sgSBWcHk9ZbHryf2YaRuQmL2b4P0VO+DWdzm7JpH+0HFF3ZguqE55w==
+	t=1797904949;
+	b=f+Oz+whFyFujr2MtlMamAS6pHwsF1yEfW798CusM6ZlTnXMP3wUdMpByASUUTqtojwHf
+	 IXk81AqJfG3JfokT93qtTKDBdQ1iVuiEUOjnJ59oufqEjQWm+U4LmsuAPHhhhWbZGcFqm
+	 UWT7V1BfUUq4V56ktQNSocOEByyRTs9mqjjLbPO4lX56q9/u2U+PfvBPQKJKaDxyoW8Vz
+	 D7YOmmCud/xTO+LYMCiWa03IOolgbGurUPqOpyPo+1YbP7eLVubm68Za/7EEUZYnHb2dI
+	 FkmKYfbgzs3gfEHaMwi6O2NPDFYnX3YqAZl2LB1DzuHuc5zD5bv+58LzsRNcPyYgqbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898384;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JkZeuLuiJuoVwFuUBJ54QOBWIrWrC/T0IZzk9pLM9dQ=;
-	b=DrI8HbL6JSWXYFtEV5gDENc39vap8DrPF0tFWmpND2fBWnsxnuUq3vCzFurxN4gueHTf
-	 1xzGvbmCYKCfvXqbZiobQF8s4CKcuJ1Bh/9hKfHSHaRyMjghl58L3BRyt2oREZsN1TQ4o
-	 BafirfwE2oRdUfl38nHcX3YCqKyCHirERBBx+szAS/DZKc71KJj4pMPPD7buc3uDAZDjY
-	 yRI9o+exDFen/p2HR9rV1LWjMbXg0oCXNxFm/J6jH1g1NMx7vZ+6/b/rZigX+wvQ7Ibe9
-	 APWHqJqXz+bfdd71VRvNZcmwlPlBfQzl8Au+q4S7YdBn6m4uZc8ND2IsXGHDqNZI/mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904949;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=aq987IJKK21teUwDE623BTYMqZOmx1PujCm+Ssk3vmY=;
+	b=yb1y90VmEk24X7HyxUZNf/X76mTMpl9sHaKDo4PqO1isCslnKukNsfGKWjVJfY0ZEu7g
+	 MMOLY0nvxqpFr0lExrDZUa1YMCH5NUINMvBlZlgX4PzeaJASTas3vUGvEGvJMaPh1rcUz
+	 fLJWYgYfdEhBjDaDh8ALBbuZ/uLiIK+t3SwbhKwFxsj+2kzBN5xmnjdH2+ABP3LKhkT0L
+	 8IZ8ODWRZ2fDSBjwz+5ahl7cVzwrg/e4Wc+DYdPnlOQpcP6AM8P9bITkIzqcPSzc5woo9
+	 FIjGcmvPyImZlJG0hoWQCApR+pTGOlLjUG9lgE6MV1hy5BhQgKWCfofll8BCHXwdgkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ipAcxgBq;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77DD6606A31A;
-	Tue, 22 Dec 2026 00:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DD6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ipAcxgBq
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=52.237.72.81
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.237.72.81])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CED0B606A31A;
+	Tue, 22 Dec 2026 02:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED0B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=JkZeuLuiJuoVwFuUBJ54QOBWIrWrC/T0IZzk9pLM9dQ=;
-	b=ipAcxgBqX23sL1KYalZ4Y+GQa6qGb2AMILRrMLUBWNZOV8WyP05HHuiZ25dO8p
-	QTPnGTkMWmf6w7ro2dM83DAJTJ3v99XoUNFQony7JYS2b5WfD+F82ogjohpP5eeO
-	xVl/fJmdFHmsZTCbU0cWkJJaCFT8H4FeowxvwB4hMaXTs=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgC3rRiKwClrFPGLAA--.36706S2;
-	Tue, 22 Dec 2026 08:12:58 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAXxFmGwClro4gzAQ--.48067S2;
-	Tue, 22 Dec 2026 08:12:56 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Sathya Prakash <sathya.prakash@broadcom.com>,
- Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
- Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
- Ranjan Kumar <ranjan.kumar@broadcom.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: MPT-FusionLinux.pdl@broadcom.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [BUG] scsi: mpt3sas: deadlock between reset_in_progress_mutex and
- _scsih_fw_event_cleanup_queue()
-Date: Tue, 22 Dec 2026 08:12:54 +0800
-Message-ID: <179789837450.243262.13690781014341372178@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=aq987IJKK21teUwDE623BTYMqZOmx1PujCm+Ssk3vmY=;
+	b=G0QOfaSCx1qxpKZt2iJKuWBr4KQTLUjui664/2TCH3kDM6j5ZXUlpyd3o5Q9rf
+	4czOUJ8UnsI40vL52zYPjwCexrI3dLVVX9UdLfQMWSHeczASkZdb1kV3KtJjOZLH
+	DeuXlJEP7+5TawYa8m5ky+d0vdH8T+VeDoPrLxbYou8BA=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBW3gAa2ilrZKwXAA--.533S2;
+	Tue, 22 Dec 2026 10:02:04 +0800 (CST)
+From: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+    "Martin K. Petersen" <mkp@kernel.org>
+Cc: John Garry <john.garry@linux.dev>,
+    Jason Yan <yanaijie@huawei.com>,
+    linux-scsi@vger.kernel.org,
+    stable@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: [PATCH v3] scsi: libsas: Bound the host name copy in manufacturer
+ information
+Message-ID: <179790490708.12556.8714176506819604150@stu.xidian.edu.cn>
+Date: Tue, 22 Dec 2026 10:01:47 +0800
+X-CM-TRANSID:BrQMCkBW3gAa2ilrZKwXAA--.533S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJFW8ury8tF4xCF45ZryfXrb_yoW5GF17pF
+	Z3C39Fga4UJry8GanrWw1xua4rAa18JFyUKFWUGwn5urW8WF97ArWvkF45tF98t3Z2grWU
+	AF4vqF98ua15A3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9S14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j
+	6r4UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
+	xwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
+	4UYxBIdaVFxhVjvjDU0xZFpf9x0JUmLvtUUUUU=
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUPBWspPeI+OQAAsX
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -66,122 +75,63 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgC3rRiKwClrFPGLAA--.36706S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXrykGF1xZw4xtw1DCFWrAFb_yoWrKw1kpr
-	ZxJF9xtF4DCw1IqrsrWw4UAw4UZr1rKF4DJr40qFs5Zw45AryvqFWIkF4F9FyrCr97Aana
-	q39FgrWS9FWUAFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4UJVW0owA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
-	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCY02Av
-	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jJvtZUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmUKAgAAsv
 
-Hi,
+The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
+from the SCSI host template name. For short names, the fixed-size
+copy can read beyond the end of the string, as reported by KASAN.
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-remaining deadlock between ioc->reset_in_progress_mutex in
-mpt3sas_base_hard_reset_handler() and cancel_work_sync() in
-_scsih_fw_event_cleanup_queue() on ioc->firmware_event_thread.
+Use memcpy_and_pad() to limit the copy to the vendor ID field and
+fill any unused bytes with spaces. The product ID currently ends in
+a NUL and the unused product revision field contains four zero bytes.
+Space-pad these fields too, as required for the left-aligned ASCII
+fields in this response.
 
-I am sending this as a bug report rather than a patch because avoiding
-cancel_work_sync() unconditionally during reset conflicts with the
-back-to-back reset serialization invariant for
-MPT3SAS_REMOVE_UNRESPONDING_DEVICES documented in commit e2fac6c44ae0
-("scsi: mpt3sas: Fix deadlock while cancelling the running firmware
-event").
+Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+---
+Changes in v3:
+- Martin K. Petersen asked about space padding. Since kzalloc()
+  leaves zeros, use memcpy_and_pad() again to bound the vendor ID
+  copy and pad it with spaces.
+- Apply the same rule to the product ID and revision. Replace the
+  product ID's trailing NUL with a space and fill the four unused
+  revision bytes with spaces.
+- Omit John Garry's Reviewed-by from v2 because the padding on
+  the wire has changed.
 
-1. Deadlock paths
------------------
-Thread A (e.g., _base_fault_reset_work() at
-drivers/scsi/mpt3sas/mpt3sas_base.c:695) enters
-mpt3sas_base_hard_reset_handler() (mpt3sas_base.c:8945):
+Changes in v2:
+- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
+  instead of memcpy_and_pad() since resp_data is already zeroed,
+  as suggested by John Garry.
 
-  mpt3sas_base_hard_reset_handler()
-  -> mutex_lock(&ioc->reset_in_progress_mutex) (mpt3sas_base.c:8965)
-  -> _base_clear_outstanding_commands() (mpt3sas_base.c:8992, :8807)
-    -> mpt3sas_scsih_clear_outstanding_scsi_tm_commands()
-       (drivers/scsi/mpt3sas/mpt3sas_scsih.c:11889)
-      -> _scsih_fw_event_cleanup_queue()
-         (mpt3sas_scsih.c:11907, :3795)
-        -> cancel_work_sync(&fw_event->work) (mpt3sas_scsih.c:3857)
+v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
+v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
 
-Meanwhile, Thread B runs on the ordered workqueue
-ioc->firmware_event_thread in _firmware_event_work()
-(mpt3sas_scsih.c:12069) -> _mpt3sas_fw_work() (mpt3sas_scsih.c:11943)
-and can invoke mpt3sas_base_hard_reset_handler() ->
-mutex_lock(&ioc->reset_in_progress_mutex) (for example via
-_scsih_sas_ir_config_change_event() at :12030 -> _scsih_ir_fastpath() at
-:10150, :10228, or via config/TM helpers during event handling).
+ drivers/scsi/libsas/sas_host_smp.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Even with commit e2fac6c44ae0 skipping cancel_work_sync() when
-fw_event == ioc->current_event and event !=
-MPT3SAS_REMOVE_UNRESPONDING_DEVICES (mpt3sas_scsih.c:3829-3834), two
-deadlock paths remain:
-
-1) Window before ioc->current_event is set:
-   When a worker on firmware_event_thread dequeues &fw_event->work and
-   starts _firmware_event_work() -> _mpt3sas_fw_work(), it has not yet
-   assigned ioc->current_event = fw_event (mpt3sas_scsih.c:11945) or
-   removed fw_event from ioc->fw_event_list (:11946).  If
-   _scsih_fw_event_cleanup_queue() calls dequeue_next_fw_event()
-   (:3812) in this window, fw_event != ioc->current_event, so it calls
-   cancel_work_sync(&fw_event->work) while holding
-   reset_in_progress_mutex.  Once _mpt3sas_fw_work() reaches
-   mpt3sas_base_hard_reset_handler(), both threads deadlock.
-
-2) MPT3SAS_REMOVE_UNRESPONDING_DEVICES is still cancelled synchronously:
-   When ioc->current_event->event ==
-   MPT3SAS_REMOVE_UNRESPONDING_DEVICES, line 3830 explicitly proceeds to
-   cancel_work_sync(&fw_event->work) while holding
-   reset_in_progress_mutex.  Once _mpt3sas_fw_work() moves past the
-   shost_recovery loop (:11962-11971) into
-   _scsih_remove_unresponding_devices() (:11972) or
-   _scsih_scan_for_devices_after_reset() (:11977), any config read or
-   reset trigger that invokes mpt3sas_base_hard_reset_handler() blocks
-   on reset_in_progress_mutex and deadlocks with Thread A.
-
-(As a side note, _scsih_fw_event_cleanup_queue() also calls
-cancel_work_sync(&fw_event->work) on events requeued with
-_scsih_fw_event_requeue() at :3702, which use delayed_work rather than
-work.)
-
-2. Why a simple change is non-trivial
--------------------------------------
-Skipping cancel_work_sync() for MPT3SAS_REMOVE_UNRESPONDING_DEVICES
-during reset breaks the back-to-back host reset invariant explained in
-mpt3sas_scsih.c:3821-3827 (concurrent or back-to-back execution of
-_scsih_remove_unresponding_devices() against device-list rebuilds).
-Conversely, checking shost_recovery before acquiring
-reset_in_progress_mutex in mpt3sas_base_hard_reset_handler() leaves a
-TOCTOU window and violates callers expecting reset completion
-synchronization.
-
-3. Possible fix directions
---------------------------
-1) Never call mpt3sas_base_hard_reset_handler() synchronously from
-   firmware_event_thread (e.g., schedule fault_reset_work or return when
-   reset is already active), or
-2) Mark an in-flight firmware event before queueing / under
-   fw_event_lock (closing the current_event assignment window) and use
-   non-blocking cancel_work() / cancel_delayed_work() during
-   shost_recovery while synchronizing MPT3SAS_REMOVE_UNRESPONDING_DEVICES
-   outside reset_in_progress_mutex or via an explicit state check.
-
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.  Maintainer guidance on the preferred approach would
-be appreciated.
-
-Thanks.
+diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
+index 2ecb8535634c1558b53772423daaec75fe6ee247..dc87a5938b4bf3e4579778e0945f13e673b4b32d 100644
+--- a/drivers/scsi/libsas/sas_host_smp.c
++++ b/drivers/scsi/libsas/sas_host_smp.c
+@@ -267,10 +267,11 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
+ 
+ 	case SMP_REPORT_MANUF_INFO:
+ 		resp_data[2] = SMP_RESP_FUNC_ACC;
+-		memcpy(resp_data + 12, shost->hostt->name,
+-		       SAS_EXPANDER_VENDOR_ID_LEN);
+-		memcpy(resp_data + 20, "libsas virt phy",
++		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
++			       shost->hostt->name, strlen(shost->hostt->name), ' ');
++		memcpy(resp_data + 20, "libsas virt phy ",
+ 		       SAS_EXPANDER_PRODUCT_ID_LEN);
++		memset(resp_data + 36, ' ', SAS_EXPANDER_PRODUCT_REV_LEN);
+ 		reslen = 64;
+ 		break;
+ 
+-- 
+2.34.1
 
