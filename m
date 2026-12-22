@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942172;
-	b=HWvHX9eehRCuRxfiHdCAjBfG68TxxUR5u1KV33U0U5keL1NLaVZqoYtigWh2jVn5a/iU
-	 gt/9zHqcYaqJGvNc3Nz9o4df8yvrGVyaOm3Py9ole3RhsOQadQ7I6MRGG3ayNsgny8+d2
-	 0yMq9FVh131JdvZuajvotRAIjJ5ctrxLocqhcSxfIjZuPcTMZ6Vo+nAhWe9tL3SOtiO/9
-	 zZsqzMtbL550X8H+f61b8YChtsxoRT1dxFYcmwzsEhbxznahoxNmc9CrzuJT4DB9kLjZr
-	 Kt+ViCLVzih+pVgJmFan9agNTqkXZ1K0uc+iEYPUm3khQfmanau+NZ65ByP3cnud3bg==
+	t=1797942824;
+	b=y9Guz5cXC8WG/CJn4KnI30WAjzvoiwTzJN4NfQu1++u8IH6QHMPfocllvgT4JINUxCVh
+	 7tmBsmCvRDAarstWANMOzk2EttIyGMr6MyGmdExr/p3tC9oELAr8r8vKu0CnkfZ/qJg/m
+	 uyOvPS+i8+Uzh/422ZBIezCcIUvGXit9SyUokCJ2BS4DgTgNVzrmGN3MJihTWNUw8ALBq
+	 bSy5QMkmQrHq11g2OxXMWH0kt+1jDn+UMpTgbeQiZmePgw1UgHoV6sVbuHlJ69W6UI5rq
+	 6eAOR2F41MfdMUmTCkBbpZzNTDjxBWEY9/kwP3xe1E/dfd6lpA3Oioy5UJkq9rNNZLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=99gkzcLv9hat6EWgMwMSevyzAEHPGibL4JtcqkJqvlc=;
-	b=Su/pqz/mAB1hAU9PyRL5FXWSniVuYM/VwdQ5812s7pUhhbG2jwTU1vjyibc4XWNFA+0O
-	 0iHeC95RCLMk/AqItFvZzADYRob77sWmmupKsdU/PcrDBt2trN0TGad5SF4hhsDAlq5wc
-	 WfCimKpzPaem2A2MvokjLk2N4MolthDq25d6t1G+v4OAOaTGupBDFQGxiRx6r1OSj/ddl
-	 mmu4f4NQoxG3c5hZOcF90Qq/xUkqcma9eFlFtJXsoZL2WNVFgKnma8KJ8AJE59aDNi9y3
-	 A2bip0MY83kPG96Yph6C82Uqmsmy+eCVQYSc6DA3/szD97rVUuCtwawH7YxPMn1dyig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942824;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5q3ycjId0JHkVZbKFyiWJPLlOcAyymkatR7+mYLl+yc=;
+	b=esHv+M757iHkMMcjMg/7A4j1nCBLPriDwgQ3ugZoZSIxnYhoTVhV1oSTv8AcTmC6Tvwd
+	 09nNjxOWJaohPKH06qD1qM7t2nobNOohjTQ7cFDijjthy0hXG4Zqzk9q31vAT7SpnEfhf
+	 Q5EgawovG2MPjNYGZw3DYPNtD3NBwM7sk1xVRhOp1diEgzJhp27VsL5b36ZG/AxLbJ6nZ
+	 nVsYbVGIFQpa2JYua6IZK7AQBXLJat4QMzymuZOTu4PCEspC0PXyuEkb1rP5bfJfnfkPQ
+	 /sZlNCZkfyPSYMIrbH7JDHCrdnblbWlH1Zg0VwLD0Q/IQvLh7o1y6bHm8PXO7f0yfxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f3bXjxjY;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdrW2+db;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54382606A334
-	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54382606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C42606A333
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f3bXjxjY
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso661354b3a.3
-        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 04:22:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797942172; x=1798546972; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=99gkzcLv9hat6EWgMwMSevyzAEHPGibL4JtcqkJqvlc=;
-        b=f3bXjxjYi6ScB4qB7hyEY9z9zosuPcHMsf1KwzzsCXzxO6H49uniggFKiLjIhlMh56
-         qZyqOZKwcc8dkqYl9ERCV4cZcjJYJ2+ptcIAyQGosikuwZOwBrB7d/li1R4FNG5nUbV9
-         qgGoFTvj5jZxYWlTR4meahh8uVyo5zAzWGBSnjlUT+KUHGUntgbOLwXHU7UHyfTBSfrO
-         44QLlHWjR6bcjiEIFr1hCXJCVYyKNKqiHoYVUTNuXO9/ePDAbN6/nfqso624PXOoMl7a
-         qNOx1AxLi5oXZ82WXi5IHGm3/12n97n4+dWxjra0v3gUVzNpfft9YiHYeZtqa38M35Z+
-         bdGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942172; x=1798546972;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=99gkzcLv9hat6EWgMwMSevyzAEHPGibL4JtcqkJqvlc=;
-        b=IFoNxUAww4nzqUQKKjrMrIxRU6vjibiVZGBVnhBrfilyzgBDzyP1G6nQ01YNhtiKm0
-         6TJ3N/CRDc8gBTY7zl34ZhujiPzK4WHtmBYrkVGteENeiv6mkgy9VlaWtS7qgup547dl
-         KF2LwlUmOdgsVyTAh7Pccfs9UG7uU39sMr8zB9bLJYxYZBmDfPakneOX5ZZ4ZUI6S4mU
-         GtQAC6oq8uH6SJ8jcvB/gcLg+qWuhgR+tPyA1kBGIOEhKuIKlCDvvjp7GosVCLuX9a7J
-         bmWY5X8mJPg3AxfHziwDtQb+Km1ZvyHRogaaUyoNSG3akFkMz7PxgTC2zYWZnSz6G0o9
-         6DxQ==
-X-Gm-Message-State: AB4q+uH07VO1+cgcnZWfokZlhoqm+Bd3HVZmNLVqjlBSZzkhfk/FSRQu
-	1zKqJlusZKhclfDL0FpfIEk85cLNolB1hFLIqJT5SW3epm6bHDbrNlprXedvSU3KP6zMmhwa4AB
-	4wUVCJIoVW25n19laGpAZ38JZT5GntGXkZXcskkQ1jf5awZWxWMI2lelvF/Mm3+uUgDfPz8htX5
-	O5JK8fwJ4zSGlc0uwxf0kqdAMWAntGzrk3Z/XANbe1cMzA7t+prQ7v
-X-Received: from pfbmc41.prod.google.com ([2002:a05:6a00:76a9:b0:8e0:661b:2e5a])
- (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:999:b0:8e1:2adb:635e with SMTP id d2e1a72fcca58-8f274e281dbmr1858397b3a.47.1797942171383;
- Tue, 22 Dec 2026 04:22:51 -0800 (PST)
-Date: Tue, 22 Dec 2026 20:20:01 +0800
-In-Reply-To: <20261222122110.689729-1-powenkao@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdrW2+db
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EE541F000DA;
+	Tue, 22 Dec 2026 12:33:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797942824;
+	bh=5q3ycjId0JHkVZbKFyiWJPLlOcAyymkatR7+mYLl+yc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=OdrW2+dbGvJ2uUKxBBJGYKT9yXxryxYcQNn/IRSMOslu6azNJ1FcZlCAnmSvVje3P
+	 zcCTAn0xP2qtqwh6SA97lpKIHpmUJyx8EVIghVAke2+OABJp7u5K99AfehqfSSJZXF
+	 p0k5fMVTYbJSVLKJwH79RdiylWao/QGAIQnllPhwlv/cDhgDL8tb9m9rcF+EjeJDRA
+	 TpHS4dVtze3OaZ441/Bf1enuSCFC9FjNRNUe5dkSZf9of44QFd7UnL/LHtxJKaVQB9
+	 XCQtrjiRh8lYoZCW5VgDjWTe9wxo6Heli2l+s1n9mDS56lry2dGMFPiRIUdmLQo9iL
+	 PTc+dArGrMSSw==
+Message-ID: <sashiko-outbox-284264@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/9] scsi: ufs: core: Fix clock gating suspend hold
+ accounting
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Po-Wen Kao" <powenkao@google.com>, linux-scsi@vger.kernel.org
+In-Reply-To: <20261222122110.689729-6-powenkao@google.com>
+References: <20261222122110.689729-1-powenkao@google.com>
+ <20261222122110.689729-6-powenkao@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -77,84 +59,81 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261222122110.689729-1-powenkao@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222122110.689729-10-powenkao@google.com>
-Subject: [PATCH v2 9/9] scsi: ufs: core: Schedule EH and fail retries on
- resume error
-From: Po-Wen Kao <powenkao@google.com>
-To: linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Brian Kao <powenkao@google.com>, stable@vger.kernel.org, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>, 
-	Stanley Jhu <stanleyjhu@google.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
-	Can Guo <can.guo@oss.qualcomm.com>, John Garry <john.garry@linux.dev>, 
-	Hyeoncheol Jeong <hyenc.jeong@samsung.com>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
-	Praveen Talari <praveen.talari@oss.qualcomm.com>, open list <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Tue, 22 Dec 2026 12:33:43 +0000
 
-From: Brian Kao <powenkao@google.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: ufs: unlocked pm_runtime_status_suspended() races in
+  ufshcd_recover_pm_error()
+--
 
-Since commit eef1d74bf88f ("PM: runtime: Only set runtime_error on
-suspend callback failures"), a failed W-LUN runtime resume leaves
-ufs_device_wlun in RPM_SUSPENDED with runtime_error == 0. Because
-__ufshcd_wl_resume() never schedules error handling, later retries can
-mask the failure while consumer LUNs stay stalled in blk_queue_enter().
+commit 363d2415eaea58f8d42a38d7b5ba16589c18f4b4
+Author: Brian Kao <powenkao@google.com>
 
-Schedule fatal error handling via ufshcd_force_error_recovery() on
-failure in __ufshcd_wl_resume() after clearing pm_op_in_progress, and
-fast-fail retries with -EIO when hba->ufshcd_state is
-UFSHCD_STATE_EH_SCHEDULED_FATAL or UFSHCD_STATE_ERROR. In
-UFSHCD_STATE_ERROR this prevents link-off or hibern8 resume retries from
-masking a dead host, matching pre-eef1d74bf88f runtime_error behavior.
+scsi: ufs: core: Fix clock gating suspend hold accounting
 
-This depends at runtime on the preceding teardown, W-LUN runtime PM
-disable, and PM recovery activation patches, plus
-commit 657d7c48b84f ("block: Keep RPM_ACTIVE in
-blk_pre_runtime_resume() when already active").
+This commit moves clock-gating suspend hold tracking into
+ufshcd_clk_gating_suspend() and ufshcd_clk_gating_resume(), keeps the hold
+across failed system resumes as well as runtime resumes, and releases it in
+ufshcd_recover_pm_error() when the W-LUN is not suspended.
 
-Fixes: eef1d74bf88f ("PM: runtime: Only set runtime_error on suspend callback failures")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Brian Kao <powenkao@google.com>
----
-Note: Commit 657d7c48b84f ("block: Keep RPM_ACTIVE in
-blk_pre_runtime_resume() when already active") merged in v7.4-rc4 is a
-hard runtime prerequisite and is not yet an ancestor of base-commit
-e9eeb9739955 (7.5/scsi-staging). All QEMU and hardware testing was run
-with 657d7c48b84f applied.
+> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+> index 605bff02526f3..3d4b730394754 100644
+> --- a/drivers/ufs/core/ufshcd.c
+> +++ b/drivers/ufs/core/ufshcd.c
 
- drivers/ufs/core/ufshcd.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+[ ... ]
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 4df28d819ed1..78db909be710 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -10646,6 +10646,12 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- {
- 	int ret;
- 	enum uic_link_state old_link_state = hba->uic_link_state;
-+	enum ufshcd_state state = READ_ONCE(hba->ufshcd_state);
-+
-+	/* Fail retries fast while runtime_error is 0; fatal EH recovers PM. */
-+	if (state == UFSHCD_STATE_EH_SCHEDULED_FATAL ||
-+	    state == UFSHCD_STATE_ERROR)
-+		return -EIO;
- 
- 	WRITE_ONCE(hba->pm_op_in_progress, true);
- 
-@@ -10744,6 +10750,8 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- 	if (!ret)
- 		ufshcd_clk_gating_resume(hba);
- 	WRITE_ONCE(hba->pm_op_in_progress, false);
-+	if (ret)
-+		ufshcd_force_error_recovery(hba);
- 
- 	return ret;
- }
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+> @@ -6958,6 +6991,9 @@ static void ufshcd_recover_pm_error(struct ufs_hba =
+*hba)
+>  		resume_sdev_queues =3D true;
+>  	}
+> =20
+> +	if (!pm_runtime_status_suspended(wlun_dev))
+> +		ufshcd_clk_gating_resume(hba);
 
+[Severity: Medium]
+As reported by Bart Van Assche on v1 [1], can this lockless
+pm_runtime_status_suspended() check drop the clock-gating suspend hold while
+a concurrent __ufshcd_wl_resume() is still running?
+
+pm_runtime_status_suspended() only checks runtime_status =3D=3D RPM_SUSPEND=
+ED
+without wlun_dev->power.lock, so it returns false during RPM_RESUMING. If
+a failed runtime resume leaves wlun_dev RPM_SUSPENDED with runtime_error
+zero, a concurrent caller can re-enter __ufshcd_wl_resume() during EH:
+
+CPU0 (eh_work)                    CPU1 (rpm_dev_flush_recheck_work)
+ufshcd_err_handling_prepare()
+  ufshcd_rpm_get_sync() -> err
+                                  ufshcd_rpm_get_sync()
+                                    rpm_resume(wlun_dev)
+                                      status =3D RPM_RESUMING
+                                      __ufshcd_wl_resume()
+ufshcd_recover_pm_error()
+  !pm_runtime_status_suspended()
+    ufshcd_clk_gating_resume()    <-- drops hold during resume
+ufshcd_err_handling_unprepare()
+  ufshcd_release()
+    queue gate_work               <-- gates clocks while resume runs
+
+Because __ufshcd_wl_resume() does not call ufshcd_hold(), dropping the
+suspend hold lets ufshcd_gate_work() gate host clocks and enter hibern8
+while __ufshcd_wl_resume() is still accessing controller registers.
+
+Saving hba->is_sys_suspended before clearing it and calling
+ufshcd_clk_gating_resume() only when pm_runtime_set_active(wlun_dev)
+succeeds, or when is_sys_suspended was set and runtime_status is RPM_ACTIVE
+under wlun_dev->power.lock, avoids this race.
+
+This is resolved later in the series by commits "scsi: ufs: core: Disable
+W-LUN runtime PM during error handling" and "scsi: ufs: core: Activate
+suspended devices in PM error recovery", but leaves a window for bisection
+and standalone stable backports.
+
+[1] https://lore.kernel.org/r/4892fd2d-f7bc-4e07-9144-62dd027ba6fd@acm.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222122110.6897=
+29-1-powenkao@google.com?part=3D5
