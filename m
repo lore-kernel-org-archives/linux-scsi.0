@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924120;
-	b=C1DWqu6Kgn+51IGoLB5sRyNtBOKJVGm0/cEiElzbOm/XDqwsZ3y6vv51wwm0Wbr/VvnO
-	 g66ZcKrLkDXIRUHVpPpCsa0Qk6r0iSw4U+7lgftmrzk+l9kRl78dICLCkYwi9fAbmbY74
-	 eiWTlLB+F+KwB98A0hcKlTruuWbakHbdE7DYOHooIa9HBHLqLLLbaal1eQspm8rKzzpoO
-	 GMoaTb/ufDdzlVc9X+nIVmKLTI3P6jKrEcXD3iQ3ZX7nv1VRy26WSct170UgCH4zP2mA0
-	 ycZoJt8YG5s0imiDQhPeOxd4pj3iB0+A6f4nq+o+um6WUnNetkbps60anI+J8KJdDCA==
+	t=1797924614;
+	b=p/J6CGeUR2WAFEIli53kXKC7UtOfKzCf9cCjVF4rhRczhkWK6YN+lRMM7pFu9gpK+a0d
+	 jVQP2a1J4xeFhA6RgE0dsqPgiZMv16SE2w6BynkzFEjJA9LqNFdCsOZv4GtqAaDYsT6UX
+	 z8S0ZbzzpjRqgGcPJNXlBUgQ7JAH7N5ph+Kp0p9ul7vYaDtBp57el1UYu0rnr5GBt1bj4
+	 aWkh8HQXOctR9Dv9BFrSPWumymTkzN2lsUmT7dY3pTtFQ5pmf1bfRHB1cmmlfu1zodtr1
+	 ob2fHAXr3LqqT8PfRB3z8Gkay0DstKewDRRjkQIT7SeRkDIhd4wlsePC5NJ3FCmwQKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924120;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rKA4/IT7gC4PNWbuu5ZeXCszbM+aLjNL4c2cNDI/tzc=;
-	b=fm121zySeAv3RrEWP/RNitKxQxcaxZYcTsdYhquKvBtkuKiTRxqmQcGTTXQEk6M6TpZK
-	 /V63PQOVR0PAYCjujqd3MzBcCKZJBm6F/NaurPMWCYkZe5kQ+fHc6ft99lVMuO2EG7FsJ
-	 LxGY27QLsJXKjghIjz0otxgF8q+5f3yC2EbWaZKFMJg2FFzccJwon3d7FYCqVuuYfk2GN
-	 QtXjU3WqtwtQzvdzsYOZla7/RLGawLqJubRh2QktQsUoboFvazdnbUiK0fkUFYtmS6NJN
-	 M0abY9ubNZ6Zg0si6hNoF/paoe6ho+felcAIT3m7doDj34f0A9vZLUPKrIjStU1GfFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924614;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lw08d6VhggCxOhCCKH8lPWJV8YUlXb1VTOmFIHNz0pc=;
+	b=AupCTwGXfw6xwwaZZJX3HuTzqZ7IMFiscCmtqNX5M/Nd4gtTw4Tsq6ByeK+8rUDDVrNc
+	 RMOBXeXRweVdJWd7gH9qQmAi6PATet/AkBDtOdWUk2skDs5Gd3fQkvx/9ZpsLflBPtwu1
+	 XbQGE2xZOjlv1BzS8zNxJ5UVc8umFN0bBQXye0bo83QbcCaJUmoHDJsRLNsrbwbVOiroH
+	 +BWTNG4g5erlDWVx20mC8LgVRqd4CpeA6XbYpipZFX2r1ZS0mMUiYZeEF4b2cIIBkpufL
+	 rHe1Xtfd58g8As2pteCf9DF3EzavNBIBmk2OTyxfOg6aavCIZpYnICIK70ye5+aU/Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqpZeGMF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHaEMUNM;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A80606A68D;
-	Tue, 22 Dec 2026 07:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32CAB606A31A
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 07:30:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CAB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqpZeGMF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32FD01F000D9;
-	Tue, 22 Dec 2026 07:21:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797924119;
-	bh=rKA4/IT7gC4PNWbuu5ZeXCszbM+aLjNL4c2cNDI/tzc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CqpZeGMFml42FdCn0rkLM1KaLCoh0gwlfJRiY6X53Tj7ki0MRPcB9yVqgoen4pXFS
-	 eKcMBVE595mNba+yLRR6wDcPhsfrofj4oS7v9a1OvQFBmrpRxWpANaU01amnMVf8KW
-	 poVlqhrI/74vSISiQ/cGMLmgm7QeViFD20A3HCEo5g5MfUc14pS7wUrJVEAC1kLqPe
-	 jhChNXi+DWT9G9qgps7view3gE+7K7QP+MpumGAtIDyK1ffk9nBnC/oKInsc8GwvvV
-	 T3Mv3cBngIPGWIz48eYfGKuCeFk3qgpglMs9iF7HQbJjVgQx5uEOJmj58vJPwBnpac
-	 nz7vUs1+Tm3dg==
-Message-ID: <sashiko-outbox-283922@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] scsi: target: core: Fix no-data commands from Write
- Exclusive registrants
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ciro Iriarte" <ciro.iriarte+software@gmail.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <7f0c044e-0b69-46c6-ba39-a5b325a80806@gmail.com>
-References: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
- <7f0c044e-0b69-46c6-ba39-a5b325a80806@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHaEMUNM
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3869f03af6aso612370eec.1
+        for <linux-scsi@vger.kernel.org>; Mon, 21 Dec 2026 23:30:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797924613; x=1798529413; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lw08d6VhggCxOhCCKH8lPWJV8YUlXb1VTOmFIHNz0pc=;
+        b=NHaEMUNM8DxLU6JwyiKd78WIz8pQqtRQ0CD4h0V7X8kys4K//eX1ppe82iUmLF7zM6
+         ewX47c2SxmyYKvoAmhnAPNtksuzWHWwp2Es1tfofBNEetmQxfxjnL/PS47AYjtrCTfBZ
+         lHNn8AXa6csOUjWjOl4ifv/g8AN/uG8wa7t8IrGzA/Yhw27OAWlyVg3mZAjuLhHLxQDO
+         BNEMlziZXX8BfFIChqKMFxYb3E2W3GHco3AKJe0G+xHlPQRo7m4/H9wJrD975OUY7xfe
+         h95kD4XMWMiztqyB7GoPZwuZuh5tU0gRCadAde1SGfeOMRfRnDy8JMrADdtUe3YhThtI
+         zGZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797924613; x=1798529413;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lw08d6VhggCxOhCCKH8lPWJV8YUlXb1VTOmFIHNz0pc=;
+        b=2FGt6rkPL+MNpStzCgwliNWDQj5Vir1DZkLulK3XlHxGNFFuDqUgSJx0gXKfgXifpQ
+         l914Pa6aDHKEhVQz35Aj2Hkb8NSp+h0nvjndvOCpwYxXovkiZHZ+glrfX0+BEe0vif6b
+         yLy8HcJ4eeZhqL3cCrV2DlRIiFwOhUJmRB+ySNPmugjAkMz15OwCgjQrkhda3f0O/yZ5
+         DYloa5XMbUCIEc5Z2UnU8wb1X3w7z0yDQY0KjT90XNctvq5WZfekZXHlGMlg0yoe1PJk
+         NLOfu4HqutpQLqj5GNxkD2PVuc5WXvrsFg1N/h3AOQIYCKYu8RdrglokiK5+8Kk+ucEi
+         GmHA==
+X-Forwarded-Encrypted: i=1; AL+hErE8eFRtvvqPvIF0SzC/1IXM/ORhv8rr6Q4yulpgEov4a2iljbLh5piYGjY1L2KS0WjbTVHGYrxGDD/D@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0ggNQKoZmrbq1PWsJ4vo/i2fKNue8DA/5XDoy/M/WjFIt0KUt
+	W2Bcm+bOeC40UWqzwALdRIGZlRW3ID8IFf4G2gGeQpIBhzwZG8pph/KN
+X-Gm-Gg: AZFdTZejTgT3yGplntrXaxBAAAJA/4ljCmogQLch16nI2nbAv0fimgIEhTcVIARxuYc
+	rzLG1ZWMvZr2fr7KkznKZjo/d7t6vNlKT455VfBbe+DoDruOqSrqccgCLDZDGG+mMqLrrznXsGe
+	bmJe25WxelfFn1M9UL732G+GSqlVQUBztIzAvKoxLfqnezzp7+SF75r/rjQLt5j+KU5gO0TAAlR
+	PkJ+tIl3sP590RqS8whtEvE+aHeKcA0MYJ0VtiSm+C8VnbvLq1t+3vmhkfU34Th8ZmqH2pAEfiC
+	Wd+LianpvQscM7FnWhFjkA7mWiTW5y5FsmKwYO3P+o3dbNp2k+j1DXIR01+wpH6wkHlwdcyaFMS
+	Xu5B7xx24UP3DCMoQOfLFRrdp3yEMYhkPsWAgLEE6dMDseyo7nnvgU1tXWP1uUlEjdMsDYmXhXz
+	iztmo5wn8XOYfJy6siWRcQb9c+Dcc/dNJi7etWtQug4Jsl6Fd4XNTxzgMc3sHy8dVeVEkGZqigU
+	tnx8+UUWC/R3HbR1YTbzy22R6Uyy0d5QCus8ABtbqayF2OTvgy94wIj1Gt5su6s9NlmS3U8U6wo
+	dwLvBR8Wj3kbrcPlTusU8vMSMuNspXgAqrHuheyppKwhean7Oq7bv9lDXG9G+NJ9aiqS3TNFHCP
+	kkb3YTGu+ivaVDj5wCzugtlSWDCoJWoF1Q/9e
+X-Received: by 2002:a05:7300:dc05:b0:389:9ebd:5538 with SMTP id 5a478bee46e88-38b145b4eacmr1980562eec.0.1797924613068;
+        Mon, 21 Dec 2026 23:30:13 -0800 (PST)
+Received: from ub-linux711.fyre.ibm.com ([170.225.223.17])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3927a5sm30105628eec.22.2026.12.21.23.30.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 23:30:12 -0800 (PST)
+From: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
+To: njavali@marvell.com,
+	James.Bottomley@HansenPartnership.com,
+	martin.petersen@oracle.com
+Cc: GR-QLogic-Storage-Upstream@marvell.com,
+	linux-scsi@vger.kernel.org,
+	Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
+Subject: [PATCH] scsi: qla2xxx: Fix missing kernel-doc for rsp_q_in parameter
+Date: Mon, 21 Dec 2026 23:29:59 -0800
+Message-ID: <20261222072959.423878-1-chelsyratnawat2001@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,116 +98,33 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 07:21:58 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] scsi: target: core_scsi3_pr_seq_non_holder() allows mutating
-  DMA_NONE CDBs
-- [Medium] scsi: target: core_scsi3_pr_seq_non_holder() permits
-  DMA_BIDIRECTIONAL
-- [Low] target: core_scsi3_pr_seq_non_holder() overrides explicit PR OUT
-  conflicts
-- [Low] target: core_scsi3_pr_seq_non_holder() duplicates Write
-  Exclusive fallback
---
+The kernel-doc comment for qla_chk_cont_iocb_avail() does not describe
+the rsp_q_in parameter, which triggers:
 
-commit 03da72556f94907b302d905a33bc5498fbf80bd9
-Author: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+Warning: drivers/scsi/qla2xxx/qla_isr.c:3912 function parameter
+'rsp_q_in' not described in 'qla_chk_cont_iocb_avail'
 
-scsi: target: core: Fix no-data commands from Write Exclusive registrants
+Add the missing description.
 
-This commit changes core_scsi3_pr_seq_non_holder() to allow any command
-whose data_direction is not DMA_TO_DEVICE from a registered non-holder
-under a Write Exclusive reservation, matching the fallback used for
-unregistered non-holders.
+Signed-off-by: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
+---
+ drivers/scsi/qla2xxx/qla_isr.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core=
-_pr.c
-> index 7b0a328766109..37562b903edf4 100644
-> --- a/drivers/target/target_core_pr.c
-> +++ b/drivers/target/target_core_pr.c
-> @@ -578,18 +578,18 @@ static int core_scsi3_pr_seq_non_holder(struct se_c=
-md *cmd, u32 pr_reg_type,
-> =20
->  			return 0;
->  		}
-> -       } else if (we && registered_nexus) {
-> -               /*
-> -                * Reads are allowed for Write Exclusive locks
-> -                * from all registrants.
-> -                */
-> -               if (cmd->data_direction =3D=3D DMA_FROM_DEVICE) {
-> -                       pr_debug("Allowing READ CDB: 0x%02x for %s"
-> -                               " reservation\n", cdb[0],
-> -                               core_scsi3_pr_dump_type(pr_reg_type));
-> -
-> -                       return 0;
-> -               }
-> +	} else if (we && registered_nexus) {
-> +		/*
-> +		 * Write Exclusive does not distinguish registered from
-> +		 * unregistered I_T nexuses: refuse only commands that
-> +		 * transfer data to the device, as for an unregistered one.
-> +		 */
-> +		if (cmd->data_direction !=3D DMA_TO_DEVICE) {
-> +			pr_debug("Allowing implicit CDB: 0x%02x for %s reservation\n",
-> +				 cdb[0], core_scsi3_pr_dump_type(pr_reg_type));
-> +
-> +			return 0;
-> +		}
->  	}
+diff --git a/drivers/scsi/qla2xxx/qla_isr.c b/drivers/scsi/qla2xxx/qla_isr.c
+index 33776330956c..54f7d256f2c6 100644
+--- a/drivers/scsi/qla2xxx/qla_isr.c
++++ b/drivers/scsi/qla2xxx/qla_isr.c
+@@ -3906,6 +3906,7 @@ void qla24xx_nvme_ls4_iocb(struct scsi_qla_host *vha,
+  * @vha: host adapter pointer
+  * @rsp: respond queue
+  * @pkt: head iocb describing how many continuation iocb
++ * @rsp_q_in: value of the response queue in-pointer (producer index)
+  * Return: 0 all iocbs has arrived, xx- all iocbs have not arrived.
+  */
+ static int qla_chk_cont_iocb_avail(struct scsi_qla_host *vha,
+-- 
+2.43.0
 
-[Severity: High]
-Does allowing every DMA_NONE command from a registered Write Exclusive
-non-holder let destructive and mutating commands bypass the reservation?
-
-On an iblock or fileio LUN with emulate_tpws enabled, a registered
-non-holder can send WRITE_SAME with UNMAP=3D1 and a zero transfer length
-(DMA_NONE).  Because sbc_setup_write_same() and target_cmd_size_check() do
-not reject DMA_NONE, sbc_execute_write_same_unmap() discards the blocks.
-
-On tcmu LUNs, DMA_NONE commands such as WRITE_SAME(16) with NDOB=3D1,
-FORMAT_UNIT, or SANITIZE now reach userspace under PR emulation.
-Zero-length write commands such as WRITE(10) or UNMAP also arrive as
-DMA_NONE and complete with SAM_STAT_GOOD instead of a reservation conflict.
-
-Allowlisting the safe no-data commands in the switch statement of
-core_scsi3_pr_seq_non_holder() instead of relaxing the direction fallback
-would avoid these bypasses.
-
-[Severity: Medium]
-Should this check reject DMA_BIDIRECTIONAL as well as DMA_TO_DEVICE?
-
-Fabrics that pass DMA_BIDIRECTIONAL to target_init_cmd(), such as
-xen-scsiback and efct_lio, now bypass Write Exclusive for registered
-non-holders.  rd_execute_rw() and fd_execute_rw_aio() treat any direction
-other than DMA_FROM_DEVICE as a write, overwriting the reserved LUN.
-
-On efct_lio, transport_generic_new_cmd() also allocates uninitialized
-kernel pages for data CDBs and skips write_pending() when data_direction
-is not DMA_TO_DEVICE, writing host memory onto the LUN where it can be
-read back.
-
-Checking explicitly for DMA_FROM_DEVICE and DMA_NONE (if keeping a
-direction fallback) would prevent DMA_BIDIRECTIONAL commands from passing.
-
-[Severity: Low]
-Can a zero-length PRO_RESERVE or PRO_REGISTER_AND_MOVE from a registered
-non-holder now override the explicit conflict set in the switch above?
-
-Those service actions set ret =3D 1 with other_cdb =3D 0, but the early ret=
-urn
-checks if (!ret && !other_cdb) and lets them fall through here.  A DMA_NONE
-request now returns 0 and reaches target_scsi3_emulate_pr_out(), returning
-TCM_PARAMETER_LIST_LENGTH_ERROR instead of SAM_STAT_RESERVATION_CONFLICT.
-
-[Severity: Low]
-This branch now duplicates the we && !registered_nexus fallback earlier in
-core_scsi3_pr_seq_non_holder().  Checking ((reg_only || all_reg) &&
-registered_nexus) first lets a single else if (we) branch handle all
-Write Exclusive non-holders and removes the dead !registered_nexus check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/3b6ef252-c1c7-4f71-=
-8c40-0acdf84a8c7b@gmail.com?part=3D1
