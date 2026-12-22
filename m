@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972377;
-	b=m3jXxrxcAc4v8+vhR/lf62qz6e2o9smBUO5A4sut2fPelmZuXrNm8Ta9iG2mWt2tRRdc
-	 wnVeJysAM6vTVtDdJZAKfHgh447WeX5wG1V12KY0reJqpFz3kPgT3+AmIC5WQMT5Dls/L
-	 cKEU8SfOVXRyHsFttEMIyvNJHKxzQdx1QoEY9BHzSN9lA6thr6Qpyrugf3RyHHlM7Dxt+
-	 pk76NWZTBLvaVBUZvlL2bCInl3BJbzVxfv2LeLxN2KnkI0MGxvoEEVIxVSfqPJOPFoyUE
-	 mwul5Gtazru5YNHIAH51MFGF4ifF3s0o+NZ+Iw38rCdRLSGAdgdbqRwfFOzKE2E6/Pg==
+	t=1797972381;
+	b=Q+5m6bsTifp5ouDVKnaWa6h1C5RsqTRQXIbNRAxErmNLB8V5Mwyu9gz7pCVv3IYPOhpL
+	 krL7mMH9Iy06DIY4wdhCgqlIHY8Rua11Bd9ftc2ObN3OrD2fbNPTv+M/WwVwlPhzIuNGA
+	 GI/gfNWxNW1IfXUzZR5NRoA+wxewOpnhuT6vFvPzD2BG6IFblUD4ns6KBL3P9CzCogfo5
+	 0TzNnkslrksw2Q3BC3zjexfSvs/28cgEIsxXcYeMLT/6V1DC/fPnwVSJIVQKXK3NAOEiU
+	 J8krPjOIEEIJjaMK8CHEiLzc26Z53neBUHYwmAs39gKeSwSW0YpT4nqPiyKUXVJoYxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rigNxjDin9Si3ZVlyPshaAuXcNP0ArUFOY9sorNOynw=;
-	b=m8ZlgcsUhFcg+fsVlPjQuD81ERLz1KVFuvnbF3YzhMXYAlWRI/2I74YPgOufEilUsjFX
-	 LKh5vrBQy+VVDhnFdIyY0KyNTjPFy5hKg/3Qbrdc8OBNe2JLNBedlNsfs7VNr/eL1prDC
-	 Ocf0Ro+lkGpY0xUrBhSqhs5Y6WsxAkk5VVZmMXdexSL3AAzhlPIJ8zJLVLCW6aX5vw4wj
-	 UjDfd1d2m/oSQzqKJeiq9QEj4Jl9bgsEV6hXEn/UIPWlu/QoTLrYUJW/4odigZlS+B/qU
-	 1G92BFLqkdECjZTLfeKqdFPWZiz/R5/0/1NEdcBe2voaYvo0x3m8NOZdobUA9/jTC4w==
+	bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
+	b=H8e/1RVkZQg4ebTHosW5I8haQ17SpFzsmqyx132FNOIv2tEKtrGCMbjaKZ0NwSnRYy1D
+	 4JZ7KxWnl/d/11xsyGUcjTsLfqjmc08KQP24qOM96fXgiPSVYm3nYU0qzZmvmm9CqZr8g
+	 BNnQc00leDC7mzj3yL0cKplOCx/CoK04MvvmI8dqEZZE3Me1DXxFhbpX+FkPo4MEUaInW
+	 o5ySxk/kSwie0hah5VsvVbgdxtlnBnL5g5ofdAJjnJcrEv83uFE27kAeXRDN7O/awUSuB
+	 PfYVKv3jax3iemJsEJl+7X3rGYM0Js9uz2w0kL/0wS15GQUwPkJwcPmFGOgvsdqHyjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAgLjch3;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CS+Pro9L;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B29606A339
-	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 20:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B29606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CA2606A338
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 20:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0CA2606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAgLjch3
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a2a394335so1564435eec.1
-        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:46:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CS+Pro9L
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b546061d58so2565067c88.1
+        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:46:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797972375; x=1798577175; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797972380; x=1798577180; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=rigNxjDin9Si3ZVlyPshaAuXcNP0ArUFOY9sorNOynw=;
-        b=LAgLjch3PAyI+Bq69ugUDH1s4Jr6z3PWsuGcsi3nWy5LeLxO2Y0pf2lqStFal7afoO
-         KjokWIt2mD7nZNI8bM+RKwUKCGEyyO9ffdlwpXRhr8aIMzuuofkw9CgYqyNyzl+sGuT3
-         bfwfgD5Iq60txfSNQF3bgWr02Twg/DvohQDjoNFrLwLPhjXCfs6NH9X1fQVQ2c3hNDd1
-         LSoaMV5pxB9/bii94Q3vAEsBGNcXm/THjTNk8Atn0kNHjLkRhPsruvMJGmpu0FLj9nb5
-         NSNE3eM7/WL38xfueeE9oY5e7guXltcHx/xKTx0L5kviqSYBSy/38RnjZCcztZeJnj/6
-         XbeQ==
+        bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
+        b=CS+Pro9L4dGX5zAz98g9K4Tq8IBhogs/qdQJW98U5VB7cXEiKy2v9JzAKdWZowXA/A
+         eXvTBgzYPE90D06xEjXTlXmrdozplMlWUFD+vm9Led2m1x/+zUho+Oe+e1c4oRnNjgDF
+         NtDlg452aHW8xcn2oP5/PNSL4zx36PDksg8uvs6EuTOMQzDcwliajLDpuRsj1dvAqLrM
+         jt/G6JDnNj3a526GjDqoij/94twui8FNDQloFYKG0QN7jnJLTMOIvQk8pI8h5geZbilw
+         bmyHY2lzXkruM/4AxXpr0CrZyy91GgWvXK1udfliuAcXhY1GDNrEFw1GI1habuHGbO3v
+         y9jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972375; x=1798577175;
+        d=1e100.net; s=20260707; t=1797972380; x=1798577180;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rigNxjDin9Si3ZVlyPshaAuXcNP0ArUFOY9sorNOynw=;
-        b=OSq32202oUPhcb9Km5VHaOR0wNliZBlUvibvEZ0tFCZAokT0VeIr6Y17oGahstMa2u
-         oCQ2mf8Xr7xtRjMVR1os1CTyZSm55aqSIj/x1VW6Ws7XMtcxNXfnPura7HdCbnzF8vv7
-         0g/En302p4KWKrMCSRX+kZk2inXQT2Nq1OF0I5ozYgPdGCd7rt5AQ3ebXxRslQ9KmrsR
-         AkLkogQNuIaLqnSBMCnQKInpwpXPTWeyuF/q3hjOFwsr6aZDN+XUcAbvOcgtCQXWUH4R
-         WkkILdOy+BUjgx5zXukAUpy7igv3x+ioVREtEI/rrRqUb68JfwOTAIVub/FiMA4ksbLW
-         OK4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHOwrC3yEN2JfV69wPeLgfrIhHwx/9z8Kg+k66Jq5I8L0Jv7qHcBNWKTWB3UNq2x42tMOXmT823cUQH@vger.kernel.org
-X-Gm-Message-State: AB4q+uES/I9l/2TAxWqHBFoMh3EXrUjvrj2o07q4Nmep6RvOt1D94FX1
-	jga+1puAF3VQRdd0FH95rdInRR9YRS8HlPSyYFBu3wmCjWWKVSCO26fT
-X-Gm-Gg: AZFdTZddV7S6F2ylgsG9+mgdmdXP2CtYAXBJVZYa5oGDq9C8tG0fp1dyXKZQrRAr39g
-	8+dG0t+11IschJmSbq1Koina4KU7ZegRPljik3QXZeRABpQOsRAZPyn9FknRkuLdAihajm3S+Jp
-	HhEZaq51O2yk/pXAjn73UtqNsSNtKfv5Q7XFiJi5iRRqPd7Sur7DldjqiQ9H+WM+jzwcT1eeHSR
-	WQggFEfzg3F2Z0zXzq1rxSCsoRh+piwfisdNfuwibFG52ZmSQHhHPys9uacHaXA3StrR2cGZll+
-	Q6qMOT7E5mn0fhYDDtn/2TIBlgvUhZbyqc/wiB14jPfHYnIWFRhTrvfvXIyPnYulx79eoD0gJtI
-	tz8kRumJ/mpn6Jx0iuybinc4HUP0+6TbjhqlAhjzh8yIiliAFf1hjSJjrx+lrSYP+idMSVcQRXu
-	D85UAFEEr2JW88gYk4UUsxSez2Ey9ib4bp4XCkEjbWyDo6IZ5EP3g5qX2Vhl0s4NfNfV03hF53o
-	SemH8TTjHXPUC2KbpC1L2PUKjB8iHdFVALTBh6KL1xL4hzF4sQd30mt8GBbgY/iVlD5vT83GHz0
-	59ksTqQx7Njq3zVhB9tW7cMOQ6KLlOyhjYl1urHqpq02NPQ/7M6MS1K5U8w+xuVPfi2jIkgqTrs
-	u2jQRVRfwWb/IDxqA3n0U2r3cRB604IJY6YmWhZHO
-X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38b277f529amr4274293eec.32.1797972375169;
-        Tue, 22 Dec 2026 12:46:15 -0800 (PST)
+        bh=YlfUVpA57LM9FdPrkLQTKcpYysKd6RhJ1TkyZSMjHsE=;
+        b=pbfgpKjTBGEN7tWfUrwOYtFbp8Yk7DsLx0b6YmhKvqe8xiKlI9kIGGa8Hv1Jem/aA5
+         i0piEFwXT6Quu7TMAhZpu8OggCf3jgx58ORpZ0U9f1UOqg6w4YrWs9Gnq40fyPVjx99I
+         bg94iSTg5/UO5oCEb6cHyIfGF+/ube2VN5zB9q51VQCZ/oSLjaTeRbqhdtZBTUcCp36w
+         7l8OB9KXscEqe5hzZ1+HMOs8JJdS12HtSdfLh+gQGlFmiFAu0PBQe16w9x1EZneRNfNO
+         HZAjatNau7p0ul+qsaZXobWVvHOGBfkJc3g+yCplDRe3bO7fobCnUHWfeCkmVPHt9PH7
+         lWvA==
+X-Forwarded-Encrypted: i=1; AL+hErEzPMzOeyXZDKEEHgFwnEU8rQ4eDHlyrUsa3PLf1AWy9m0zI3zmcEBA941n7BrvsuZfxhwM6jcgiNAq@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1pD9Icpe07lKf2eEXWi/i+5p6mghP9bZ33C5vrBAd/TBP23Is
+	dRJBN50y9sAcrbXn6X+oUt7dDZUjK4GB32i9qDMWUg9UAff7PzekA6ww
+X-Gm-Gg: AZFdTZf6S91lyxpBfxoACBpRGGEcbfxnB6E0ZekvGelaWqU4e11XgirpFBDjkdsNQsD
+	FJbVCRVtbtSDgu67Ej6JSLWl80OkcM/J6wepNNmQvJTdX0/uGhKwSaWVa6ynnx+o74KWBPwU7NT
+	2Vf9c7mdMMstDIgtWPA6yPEzU+H0XoLTd6E+KX+tOZ5rA27MxPqL4m8JfMFGs3cIeeVhUUrh+T/
+	7Oce4iepYA0uplmsxon9EGGeWs2bd17o91KUPmlmgkenX6LL51qclXKT2OwxJtCGYY+pIxIhr6L
+	CQeEZtrjm+4ZuyxIXhR+H5iFpubM9PsWtosmkVl2V2c6cLW3vI+qAK1x2inhGCijEn5E6J+aYAQ
+	MT0oNDX/pAEpIuTVeznk+n/QvH3vgqu3A9/7YmsAdASeOBuLX93YeRcBXgfoz/RFaYix913LXJW
+	798Y19Y3HUFs4xbPMphGEKcs/8nwFz42foviD7cFTjujIf2H9dW5w1nsgsrBIRwv+x9MHkRHJI3
+	ZJXwj1h5SfRkQQpBJkD8bQSFdWPx3JB1DYRNCNWCCs2+gpZLMpvzmWcRe6vhf9ncJK7TWo7RHdF
+	IozkrTbl0A7J9vlQ5Hud50uveO5Clcthe86QPn08EnJjT7VDiQgwUbyicargwaPRPeJ/dFjvuyD
+	uaodAx1CPqgian6EplA==
+X-Received: by 2002:a05:701a:cc8b:20b0:1b6:2db5:7882 with SMTP id a92af1059eb24-1c9b74152abmr2993358c88.9.1797972379886;
+        Tue, 22 Dec 2026 12:46:19 -0800 (PST)
 Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm35317899eec.21.2026.12.22.12.46.13
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm34481490c88.15.2026.12.22.12.46.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:46:14 -0800 (PST)
+        Tue, 22 Dec 2026 12:46:19 -0800 (PST)
 Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
 From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 To: Martin K. Petersen <mkp@kernel.org>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 2/3] scsi: target: core: Fix LUN ACL dependency leak in SPEC_I_PT REGISTER
-Date: Tue, 22 Dec 2026 17:45:07 -0300
-Message-ID: <599c6297-f852-4ba5-b2ba-b32a82fff68a@gmail.com>
+Subject: [PATCH 3/3] scsi: target: core: Do not take a pr_kref on a dying se_dev_entry
+Date: Tue, 22 Dec 2026 17:45:08 -0300
+Message-ID: <3a1da98d-cdc2-42c0-a5b5-e687f28a0a06@gmail.com>
 In-Reply-To: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
 References: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -101,111 +101,102 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-core_scsi3_decode_spec_i_port() takes a se_dev_entry pr_kref and, for an
-explicit mapped LUN, a configfs dependency on its se_lun_acl for the I_T
-nexus that received the command and for every TransportID in the
-parameter list. On success it calls __core_scsi3_add_registration() for
-each registration, which drops the pr_kref of the main registration but
-not the configfs dependency. The loop then releases only the node ACL
-and TPG dependencies of the TransportID entries, so the se_lun_acl
-dependencies are never released.
+core_get_se_deve_from_rtpi() walks nacl->lun_entry_hlist under RCU and
+takes a reference with kref_get(&deve->pr_kref) on the matching entry.
+core_disable_device_list_for_node() unlinks an entry with
+hlist_del_rcu(), drops the initial pr_kref, waits for pr_comp and frees
+the entry with call_rcu(). A reader that found the entry before it was
+unlinked can therefore call kref_get() after the count has reached zero
+and pr_comp has completed. The removal then does not wait for the
+reader, and the entry is freed after the RCU grace period while the
+REGISTER AND MOVE or SPEC_I_PT command that looked it up still uses it.
+The dynamic to explicit mapped LUN conversion in
+core_enable_device_list_for_node() retires the old entry the same way.
 
-Once an initiator has used SPEC_I_PT, the mapped LUNs of the receiving
-initiator and of every initiator named in the list can no longer be
-removed: rmdir of the lun_acl fails with -EBUSY even after the
-registrations are cleared and the sessions are gone, and target_core_mod
-cannot be unloaded until reboot.
+__core_scsi3_do_alloc_registration() and
+__core_scsi3_check_aptpl_registration() take the reference on an entry
+returned by target_nacl_find_deve() under RCU in the same way.
 
-The failure path has the opposite problem for the receiving I_T nexus.
-Its holder has a NULL dest_se_deve, so the cleanup loop skips it and
-leaks both the pr_kref taken by __core_scsi3_alloc_registration() and
-the configfs dependency. Removing that mapping then blocks forever in
-core_disable_device_list_for_node() waiting for pr_comp.
+Use kref_get_unless_zero() in all three places and treat an entry whose
+pr_kref is already zero as not found. The ALL_TG_PT lookup in
+__core_scsi3_alloc_registration() is not affected: it takes the
+reference under lun_deve_lock while the entry is still on
+lun->lun_deve_list, and the removal paths take it off that list before
+dropping the initial reference.
 
-Before commit f32ba612ef0f ("scsi: target: Fix crash during SPEC_I_PT
-handling") the success loop called core_scsi3_lunacl_undepend_item() for
-each TransportID entry, which dropped the dependency but put the pr_kref
-a second time; that commit removed the call and with it the undepend.
-The NULL check added to the failure path by commit d8ab68bdb294 ("scsi:
-target: Fix NULL pointer dereference in core_scsi3_decode_spec_i_port()")
-turned the crash on the local holder into the leak.
+Found by code inspection. With an mdelay() added between the lookup and
+the reference and the mapped LUN removed during the delay, a SPEC_I_PT
+REGISTER naming that initiator triggers "refcount_t: addition on 0;
+use-after-free." in core_get_se_deve_from_rtpi(), followed by an
+underflow when the command drops the reference. A stress loop without
+the delay did not hit the window.
 
-Record the se_dev_entry of the receiving I_T nexus in its holder like
-the others. On success, release the configfs dependency after
-__core_scsi3_add_registration() has dropped the pr_kref. On failure,
-release both for every holder. Mappings created by demo mode have no
-se_lun_acl and take no configfs dependency.
-
-Fixes: f32ba612ef0f ("scsi: target: Fix crash during SPEC_I_PT handling")
-Fixes: d8ab68bdb294 ("scsi: target: Fix NULL pointer dereference in core_scsi3_decode_spec_i_port()")
+Fixes: 29a05deebf6c ("target: Convert se_node_acl->device_list[] to RCU hlist")
+Fixes: 3ccd6e83df8a ("target: Fix PR registration + APTPL RCU conversion regression")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 ---
- drivers/target/target_core_pr.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ drivers/target/target_core_device.c | 8 ++++++--
+ drivers/target/target_core_pr.c     | 9 +++++----
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
+index c5d5d6a91f..97e6084bc1 100644
+--- a/drivers/target/target_core_device.c
++++ b/drivers/target/target_core_device.c
+@@ -219,8 +219,12 @@ struct se_dev_entry *core_get_se_deve_from_rtpi(
+ 		}
+ 		if (lun->lun_tpg->tpg_rtpi != rtpi)
+ 			continue;
+-
+-		kref_get(&deve->pr_kref);
++		/*
++		 * A zero pr_kref means core_disable_device_list_for_node()
++		 * has already unlinked the entry and is about to free it.
++		 */
++		if (!kref_get_unless_zero(&deve->pr_kref))
++			continue;
+ 		rcu_read_unlock();
+ 
+ 		return deve;
 diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 7b0a328766..74b201511c 100644
+index 74b201511c..059ba8a452 100644
 --- a/drivers/target/target_core_pr.c
 +++ b/drivers/target/target_core_pr.c
-@@ -1555,6 +1555,7 @@ core_scsi3_decode_spec_i_port(
- 		return TCM_INSUFFICIENT_REGISTRATION_RESOURCES;
- 	}
- 
-+	tidh_new->dest_se_deve = local_pr_reg->pr_reg_deve;
- 	tidh_new->dest_pr_reg = local_pr_reg;
- 	list_add_tail(&tidh_new->dest_list, &tid_dest_list);
- 
-@@ -1820,10 +1821,15 @@ core_scsi3_decode_spec_i_port(
- 	 * was received.
- 	 */
- 	list_for_each_entry_safe(tidh, tidh_tmp, &tid_dest_list, dest_list) {
-+		struct se_lun_acl *dest_lacl;
-+		u64 mapped_lun;
-+
- 		dest_tpg = tidh->dest_tpg;
- 		dest_node_acl = tidh->dest_node_acl;
- 		dest_se_deve = tidh->dest_se_deve;
- 		dest_pr_reg = tidh->dest_pr_reg;
-+		dest_lacl = dest_se_deve->se_lun_acl;
-+		mapped_lun = dest_se_deve->mapped_lun;
- 
- 		list_del(&tidh->dest_list);
- 		kfree(tidh);
-@@ -1831,14 +1837,20 @@ core_scsi3_decode_spec_i_port(
- 		memset(i_buf, 0, PR_REG_ISID_ID_LEN);
- 		core_pr_dump_initiator_port(dest_pr_reg, i_buf, PR_REG_ISID_ID_LEN);
- 
-+		/*
-+		 * __core_scsi3_add_registration() drops the dest_se_deve
-+		 * pr_kref, but not the configfs dependency taken by
-+		 * core_scsi3_lunacl_depend_item(); drop that one here.
-+		 */
- 		__core_scsi3_add_registration(cmd->se_dev, dest_node_acl,
- 					dest_pr_reg, 0, 0);
-+		if (dest_lacl)
-+			target_undepend_item(&dest_lacl->se_lun_group.cg_item);
- 
- 		pr_debug("SPC-3 PR [%s] SPEC_I_PT: Successfully"
- 			" registered Transport ID for Node: %s%s Mapped LUN:"
- 			" %llu\n", dest_tpg->se_tpg_tfo->fabric_name,
--			dest_node_acl->initiatorname, i_buf, (dest_se_deve) ?
--			dest_se_deve->mapped_lun : 0);
-+			dest_node_acl->initiatorname, i_buf, mapped_lun);
- 
- 		if (dest_pr_reg == local_pr_reg)
- 			continue;
-@@ -1881,9 +1893,7 @@ core_scsi3_decode_spec_i_port(
+@@ -691,14 +691,14 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
+ 	} else {
+ 		rcu_read_lock();
+ 		pr_reg->pr_reg_deve = target_nacl_find_deve(nacl, mapped_lun);
+-		if (!pr_reg->pr_reg_deve) {
++		if (!pr_reg->pr_reg_deve ||
++		    !kref_get_unless_zero(&pr_reg->pr_reg_deve->pr_kref)) {
+ 			rcu_read_unlock();
+ 			pr_err("Unable to locate PR deve %s mapped_lun: %llu\n",
+ 				nacl->initiatorname, mapped_lun);
+ 			kmem_cache_free(t10_pr_reg_cache, pr_reg);
+ 			return NULL;
  		}
+-		kref_get(&pr_reg->pr_reg_deve->pr_kref);
+ 		rcu_read_unlock();
+ 	}
+ 	pr_reg->pr_res_mapped_lun = mapped_lun;
+@@ -997,13 +997,14 @@ static int __core_scsi3_check_aptpl_registration(
+ 			 */
+ 			rcu_read_lock();
+ 			pr_reg->pr_reg_deve = target_nacl_find_deve(nacl, mapped_lun);
+-			if (!pr_reg->pr_reg_deve) {
++			if (!pr_reg->pr_reg_deve ||
++			    !kref_get_unless_zero(&pr_reg->pr_reg_deve->pr_kref)) {
+ 				pr_err("Unable to locate PR APTPL %s mapped_lun:"
+ 					" %llu\n", nacl->initiatorname, mapped_lun);
++				pr_reg->pr_reg_deve = NULL;
+ 				rcu_read_unlock();
+ 				continue;
+ 			}
+-			kref_get(&pr_reg->pr_reg_deve->pr_kref);
+ 			rcu_read_unlock();
  
- 		kmem_cache_free(t10_pr_reg_cache, dest_pr_reg);
--
--		if (dest_se_deve)
--			core_scsi3_lunacl_undepend_item(dest_se_deve);
-+		core_scsi3_lunacl_undepend_item(dest_se_deve);
- 
- 		if (is_local)
- 			continue;
+ 			pr_reg->pr_reg_nacl = nacl;
 -- 
 2.55.0
 
