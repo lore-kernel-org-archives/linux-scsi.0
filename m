@@ -1,65 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797915627;
-	b=hoY6CAX4uKbuvpyhc5mvEIWcESTbaVBjlf/RunScgZXWxUXCNbQlfZabCJ9g3FLwFfgC
-	 vI0NPWF2ZuuuvzzuyLVwxyDRD86d8x1K4xHcL5J6lGZi2q/fwzX+zv7p0MOsY0bV6PZmw
-	 PGWdzBSk17cVB8z6UExIsYkGLHFyzZqu0+kiPsf3MWxIpdah4CWzIWTU5cQqVZnS1SlBo
-	 zn7j5aQx2geZZINGDC6o6/EiyMzT5LCuJ0PDg1odW8/v/0eNTw5J6QDp1Q/CMtw+4lWnM
-	 WgV0lA5br1SzzyMdAIoeCcmO7SpsH2CME4ecD/XOB+V94LIB1aGdXCP0FkqX7zyInPQ==
+	t=1797915630;
+	b=s6vW8AQ2Bg8rkltPOPL+z/rpsqWzu/t/y0hFMVSu4YluD5YL8yGuIypB3sgzXnFGYnaE
+	 +pZ49hHk3TFkapT8Y86qVu0HZM7BKmbGlYP406ZC4gu9jSEYUMF/U7WAoLXOK4xLO/cNv
+	 Ukm9hGmCCK0wnE/aFybTSInkkCH76p1hoZCdG65pOrKJ2jjt5QHahLvuvl1v0zSIvBb4X
+	 Dqz399pyxwOfKq66yLoNTxeT2VedcYnozQrZEagLpvKDnZQ+YcBJrdXea1jbO+qDd9l+K
+	 /GJDD23u5/bP6hTQri41oKAa0ZJMlhvWh/OJ7A720qrrF1kkGACMhS8BtagEqt2Nr4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915627;
-	h=DMARC-Filter:DKIM-Signature:Cc:Date:Content-Type:From:Message-Id:
-	 Subject:X-Mailer:X-Lms-Return-Path:Content-Transfer-Encoding:To:
-	 Mime-Version:X-Original-From;
-	bh=atTUFKKBWvohApCOe8qMwxM5fL1dlzsCCwz6YIQFrFI=;
-	b=tOoLY9VpBv+0iPaJ8wYe6nNyMkJAGaGlxgUnk4jbQsJmw8ttXqNGNs4xYxRLATEZWrsJ
-	 0q4CiTbhM4G7/w4Nu2vJaXQYRfLXxQoEj1hBj9OeMMUk/n/8YIWGkzKSLCi/uM/9uDgvY
-	 ifm4wIRFKkXPlkqlG3rHmKaQqu4MXJU2TrJOK1As+/74rLTdPRJLucLQfPVfI1DZGR8pR
-	 L/7rUyJu50qYoo3lyTi8u2KowMhmEkULYL/iZU5JKEbBD0RsW6rOckgiGI2F2foQr6kDT
-	 SXtm/I2vpvb7/zmOLCKR1hXN9SRHX0KZsvfw4m17Q8D94AOmGE7T6eDRmJMIriyvAgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915630;
+	h=DMARC-Filter:DKIM-Signature:From:Message-Id:X-Lms-Return-Path:
+	 X-Mailer:References:X-Original-From:Content-Transfer-Encoding:
+	 In-Reply-To:To:Cc:Subject:Mime-Version:Date:Content-Type;
+	bh=z2Is8lFtQpRV6aVprWk+0YHLkhEPlgo0LxxXmET+rpA=;
+	b=X+hTCI6oTGyPZRecRnkOUUW/RdwrW5n70DAbfSdeXTrR9TBDQnOz8LV0lD8sy9EunP8T
+	 vaFLnioFmaiR2BVBF7vULCS8J0JJ/FcPOy3CY+fmWYEqB4mXe4i7JCBn+wC3hBEhwxWA2
+	 7kGN7bnX+NzIaRl86Ldy+MUhbMGf9qWbHA5hkBO78rez4tdK9CizV43HZHYV7HfAL171Z
+	 WpqWGSTJaF/cziNIxPq/VPUaDF6lQtKWt3UdfEApUT9r7G1OCGq+nN9S/ChT01ZIuvqva
+	 u82ZOs5UajSOnVRk695o4dAgxSM3PMY7M01e7nyiRaUgo2Mf3Br6zpeaKjcfFq9FUeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="WL/jE1ZA";
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=BXze2qMK;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78645606A31A
-	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 05:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78645606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85D6606A334
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 05:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A85D6606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WL/jE1ZA
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=BXze2qMK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797915620; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797915625; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=atTUFKKBWvohApCOe8qMwxM5fL1dlzsCCwz6YIQFrFI=;
- b=WL/jE1ZAcqoMI68c4miE6oTq79QR41NqNYiaIqOojmwIf9aYGJ9n4k9VOiCwo/bPisgtAJ
- cpuEP/wHCGmDtKXNu3Zdb1o6HdnjeWtTKQP05FM61h0vxmzMBzStJroALFqRAEePefLJE5
- Un274fDF8Vzjun4FioQd5+z685FHbIrM/kgVqtQ+jWhalkqPOIKyPG6xaPe0SnM6xkkIP3
- NdTy4mMhDUZDdFf3Nd0PSl1DPIg434HLzWNx25umuVAU1VYAjnBS834DgLYxV2CY8g1wTb
- cDUV0aBjN89N38XhBBQ4tGdf47qGu3u45dBe2vIfZx3k4FcrXEPv6ALdSKbp8A==
-Cc: "Laurence Oberman" <loberman@redhat.com>, 
-	<MPT-FusionLinux.pdl@broadcom.com>, <linux-scsi@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
-Date: Tue, 22 Dec 2026 13:00:14 +0800
-Content-Type: text/plain; charset=UTF-8
+ bh=z2Is8lFtQpRV6aVprWk+0YHLkhEPlgo0LxxXmET+rpA=;
+ b=BXze2qMKM7zFz2qa+lC0oilDKFVMzRJJpT0Gf278m3PZuiwa/DuBB5dwDAEnquhzL4d928
+ BL6hQJsF4jbVrM8hN7lDsnTw7gdFKX7llieGUcvYgjN5gWmI4gOMkqatszpgWqRAmzD5DC
+ OwWIQMozHnD2GLj12LXdh7e0HOvBrv7R5CnKj6pJqZ0PBrAIAB3yEqvX9+6ZQNRFqw9kw7
+ G34BLQmbe2HALpVe1+3PVHEFjXKodHhKqa2daJN+OQLFC3gY2mElNGRROz/A1dV0e7r8qt
+ B1yc3YEkV2F8IfX+kQ4fA76vcDicq18Pte8flXUkLcSJaNIWCR1tFHgrxldVRw==
 From: "Jia Zhu" <zhujia.zj@bytedance.com>
-Message-Id: <20261222050014.12237-1-zhujia.zj@bytedance.com>
-Subject: [PATCH v2] scsi: mpt3sas: Fix use-after-free when dead IOC removal races with hotplug
+Message-Id: <20261222050019.12262-1-zhujia.zj@bytedance.com>
+X-Lms-Return-Path: <lba+26b2a03e7+298e18+vger.kernel.org+zhujia.zj@bytedance.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Lms-Return-Path: <lba+26b2a03e2+c465d8+vger.kernel.org+zhujia.zj@bytedance.com>
+References: <20261221140344.4310-1-zhujia.zj@bytedance.com> <f8c05147857a8696b2f3d633e6eb533f48f682cc.camel@redhat.com> <ac08f72a3ae5780afcbe1b2d1363b20535ed902d.camel@redhat.com>
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
 Content-Transfer-Encoding: 7bit
-To: "Sathya Prakash" <sathya.prakash@broadcom.com>, 
+In-Reply-To: <ac08f72a3ae5780afcbe1b2d1363b20535ed902d.camel@redhat.com>
+To: "Laurence Oberman" <loberman@redhat.com>
+Cc: "Sathya Prakash" <sathya.prakash@broadcom.com>, 
 	"Sreekanth Reddy" <sreekanth.reddy@broadcom.com>, 
 	"Suganath Prabu Subramani" <suganath-prabu.subramani@broadcom.com>, 
 	"Ranjan Kumar" <ranjan.kumar@broadcom.com>, 
 	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K . Petersen" <mkp@kernel.org>
+	"Martin K . Petersen" <mkp@kernel.org>, 
+	<MPT-FusionLinux.pdl@broadcom.com>, <linux-scsi@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
+Subject: Re: [PATCH] scsi: mpt3sas: Fix use-after-free when dead IOC removal races with hotplug
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -69,112 +70,27 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+Date: Tue, 22 Dec 2026 13:00:19 +0800
+Content-Type: text/plain; charset=UTF-8
 
-The fault watchdog starts a kthread to remove a dead IOC. If PCIe
-hotplug removes the device first, scsih_remove() can free the SCSI host
-and its embedded IOC before the kthread uses them. The PCI device can
-also be freed. Module unload can free the driver's text while the
-kthread is still running.
+On Mon, 2026-12-21 at 10:45 -0500, Laurence Oberman wrote:
+> Hi Jia,
+>
+> Following up on my earlier mail.
+>
+> I tested your patch with only the pci_dev and module references,
+> passing pdev to the kthread, and the device_is_registered() check.
+> The watchdog and remove_host changes were left out. The diff I used
+> is below.
 
-Take references to the PCI device and the module before starting the
-kthread, and pass the PCI device as its argument. Check whether the
-device is still registered under the PCI rescan/remove lock before
-removing it. Release the references if thread creation fails or when
-the thread exits.
+Hi Laurence,
 
-Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
-Cc: stable@vger.kernel.org
-Tested-by: Laurence Oberman <loberman@redhat.com>
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
----
-Changes in v2:
-- Drop the unneeded watchdog and remove_host changes (Laurence Oberman,
-  Sashiko).
-- Add Laurence Oberman's Tested-by tag from SAS3224 hardware testing.
-- Link to v1: https://lore.kernel.org/r/20261221140344.4310-1-zhujia.zj@bytedance.com
+Thanks a lot for reproducing this!
 
- drivers/scsi/mpt3sas/mpt3sas_base.c | 44 +++++++++++++++++------------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+Agreed on dropping the watchdog and remove_host changes. It looks like
+you might have forgotten to paste the diff here, so I went ahead and
+sent out v2 based on your description, along with your Tested-by tag.
+Please let me know if anything differs from what you had in mind.
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
-index b33a3e49608dd..7d63511450b46 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-@@ -599,25 +599,21 @@ static void _clone_sg_entries(struct MPT3SAS_ADAPTER *ioc,
- 
- /**
-  *  mpt3sas_remove_dead_ioc_func - kthread context to remove dead ioc
-- * @arg: input argument, used to derive ioc
-+ * @arg: PCI device to remove
-  *
-- * Return:
-- * 0 if controller is removed from pci subsystem.
-- * -1 for other case.
-+ * Return: Does not return (the thread exits with status 0).
-  */
- static int mpt3sas_remove_dead_ioc_func(void *arg)
- {
--	struct MPT3SAS_ADAPTER *ioc = (struct MPT3SAS_ADAPTER *)arg;
--	struct pci_dev *pdev;
-+	struct pci_dev *pdev = arg;
- 
--	if (!ioc)
--		return -1;
-+	pci_lock_rescan_remove();
-+	if (device_is_registered(&pdev->dev))
-+		pci_stop_and_remove_bus_device(pdev);
-+	pci_unlock_rescan_remove();
- 
--	pdev = ioc->pdev;
--	if (!pdev)
--		return -1;
--	pci_stop_and_remove_bus_device_locked(pdev);
--	return 0;
-+	pci_dev_put(pdev);
-+	module_put_and_kthread_exit(0);
- }
- 
- /**
-@@ -710,6 +706,8 @@ _base_fault_reset_work(struct work_struct *work)
- 
- 	doorbell = mpt3sas_base_get_iocstate(ioc, 0);
- 	if ((doorbell & MPI2_IOC_STATE_MASK) == MPI2_IOC_STATE_MASK) {
-+		struct pci_dev *pdev;
-+
- 		ioc_err(ioc, "SAS host is non-operational !!!!\n");
- 
- 		/* It may be possible that EEH recovery can resolve some of
-@@ -740,15 +738,25 @@ _base_fault_reset_work(struct work_struct *work)
- 		 * take some time to execute.
- 		 */
- 		ioc->remove_host = 1;
--		/*Remove the Dead Host */
--		p = kthread_run(mpt3sas_remove_dead_ioc_func, ioc,
--		    "%s_dead_ioc_%d", ioc->driver_name, ioc->id);
--		if (IS_ERR(p))
-+		pdev = pci_dev_get(ioc->pdev);
-+		if (!pdev)
-+			return;
-+		if (!try_module_get(THIS_MODULE)) {
-+			pci_dev_put(pdev);
-+			return;
-+		}
-+
-+		p = kthread_run(mpt3sas_remove_dead_ioc_func, pdev,
-+				"%s_dead_ioc_%d", ioc->driver_name, ioc->id);
-+		if (IS_ERR(p)) {
-+			module_put(THIS_MODULE);
-+			pci_dev_put(pdev);
- 			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc thread failed !!!!\n",
- 				__func__);
--		else
-+		} else {
- 			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc thread success !!!!\n",
- 				__func__);
-+		}
- 		return; /* don't rearm timer */
- 	}
- 
--- 
-2.39.5 (Apple Git-154)
+Best regards,
+Jia
