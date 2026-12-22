@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942163;
-	b=EojfFU8RGbTYMCqIPY9HdInsPywp1NO18cjCyfxcgcg4RGbyU8fya50GDK0OX/gPJRjU
-	 qAR6ivppqgde7/gjRkuXUb4J/9TujpCZ4n0wUco7kbQgksfn2Iu/fi89zlMIJ7C1rmKof
-	 HJ8scny1eEQdssZzvk086wf5oz5yvJNp2brwiASEmO1K/xDmk15d1vOB37D67VfLvgStc
-	 mCqEP4Ju8Wz9tzqcUz4lO2NGziP4PqW6x1Ljdssw0D2TLSqp2kz8mJ5gD5fI/JwDPaltV
-	 sSJFd5jVWcy3/q04ustXUqZ3/VkCiIKDg6QC/1G+lmOlPHkP38bcgQ4jQd0IB9aAhZg==
+	t=1797942172;
+	b=HWvHX9eehRCuRxfiHdCAjBfG68TxxUR5u1KV33U0U5keL1NLaVZqoYtigWh2jVn5a/iU
+	 gt/9zHqcYaqJGvNc3Nz9o4df8yvrGVyaOm3Py9ole3RhsOQadQ7I6MRGG3ayNsgny8+d2
+	 0yMq9FVh131JdvZuajvotRAIjJ5ctrxLocqhcSxfIjZuPcTMZ6Vo+nAhWe9tL3SOtiO/9
+	 zZsqzMtbL550X8H+f61b8YChtsxoRT1dxFYcmwzsEhbxznahoxNmc9CrzuJT4DB9kLjZr
+	 Kt+ViCLVzih+pVgJmFan9agNTqkXZ1K0uc+iEYPUm3khQfmanau+NZ65ByP3cnud3bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942172;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=8lX2adKOs+cQYEc7lgmCCZ9KjuYGdjxtXJCYRg9iqSo=;
-	b=c3Sm4+AyTjPbFVK3+EETzH8vIV1JFUJXnPptJO7fd7YLIkmqW7wQJqXqCBDME+9nsRpC
-	 KaAllEQa7xIMw6TtQ4RhrsJWPNhNEs2eOv5EVtz5VZ5glT5WgY4YdVfTJF6eUP2DSNINr
-	 bmDBtEDCMoRvX7obHS/qXP5mFceG3mBKPf/vjN7RI9WMyVqk/9Zm+A/wt/W/oYXa5dOBz
-	 zyeyhYkLHauQNmHwWeO/u1u+dtD8Opj4VYurAFvRnPhWnkdMNUMByjXTFRpK+Xzrj4CNe
-	 i4YWdDemc6s/ZonK+VSmEvrNFmcZl9msx21p3yiFo32rZiXMdbNMLhCRyfvvAIAXo+Q==
+	bh=99gkzcLv9hat6EWgMwMSevyzAEHPGibL4JtcqkJqvlc=;
+	b=Su/pqz/mAB1hAU9PyRL5FXWSniVuYM/VwdQ5812s7pUhhbG2jwTU1vjyibc4XWNFA+0O
+	 0iHeC95RCLMk/AqItFvZzADYRob77sWmmupKsdU/PcrDBt2trN0TGad5SF4hhsDAlq5wc
+	 WfCimKpzPaem2A2MvokjLk2N4MolthDq25d6t1G+v4OAOaTGupBDFQGxiRx6r1OSj/ddl
+	 mmu4f4NQoxG3c5hZOcF90Qq/xUkqcma9eFlFtJXsoZL2WNVFgKnma8KJ8AJE59aDNi9y3
+	 A2bip0MY83kPG96Yph6C82Uqmsmy+eCVQYSc6DA3/szD97rVUuCtwawH7YxPMn1dyig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PGma+fR4;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f3bXjxjY;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADD8606A333
-	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADD8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54382606A334
+	for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 12:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54382606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PGma+fR4
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b58410c467so930854a91.1
-        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 04:22:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f3bXjxjY
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso661354b3a.3
+        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 04:22:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797942162; x=1798546962; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797942172; x=1798546972; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8lX2adKOs+cQYEc7lgmCCZ9KjuYGdjxtXJCYRg9iqSo=;
-        b=PGma+fR46xn+9tcMPjlDdPAiDvkzzGiEfKoWxAUsgK80hyTMedcIi3pNRo9v2tTUVn
-         z3svOqQ5BLuZbaEq2jXeuiLnXkETO+sPqe7l0dTRCh6sIaS8v3A94ZQPKPX4rjncwbgk
-         /+djAkMlkwzvD8KUYNuM2JZq/VbTZmu9kSTvJCGzhfMYsU7CxcKeJxe7608YagrXQrUB
-         vMLL/gDuvxUX5edlpeoWbX+/KuuiDx7SXSHF3yrwSetGyI4nhUBrM/kROS8GT83NmwRH
-         9/QnWgqdQ0FUp7P7LusKZ5MasrIXC6IauSbEA9dp97um86Luqw99nE9TmXSESI+N90jN
-         ppjQ==
+        bh=99gkzcLv9hat6EWgMwMSevyzAEHPGibL4JtcqkJqvlc=;
+        b=f3bXjxjYi6ScB4qB7hyEY9z9zosuPcHMsf1KwzzsCXzxO6H49uniggFKiLjIhlMh56
+         qZyqOZKwcc8dkqYl9ERCV4cZcjJYJ2+ptcIAyQGosikuwZOwBrB7d/li1R4FNG5nUbV9
+         qgGoFTvj5jZxYWlTR4meahh8uVyo5zAzWGBSnjlUT+KUHGUntgbOLwXHU7UHyfTBSfrO
+         44QLlHWjR6bcjiEIFr1hCXJCVYyKNKqiHoYVUTNuXO9/ePDAbN6/nfqso624PXOoMl7a
+         qNOx1AxLi5oXZ82WXi5IHGm3/12n97n4+dWxjra0v3gUVzNpfft9YiHYeZtqa38M35Z+
+         bdGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942162; x=1798546962;
+        d=1e100.net; s=20260707; t=1797942172; x=1798546972;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8lX2adKOs+cQYEc7lgmCCZ9KjuYGdjxtXJCYRg9iqSo=;
-        b=ZSH83LQ9CD8vurpzX5MwVyzaamA5FWy4l1wn0jpv1IyfLHUQGTNnd6euOtF/bbqOIw
-         Jo3U0flZxDNhB888c5HfHTt30ywXsp6EMKs/tC3P6cQwxhm+FBcgj6X8B8WmQqUZS6HX
-         smjN9+VcNN3mLpB6n75ZQyrzlb7UY1jfUgUEwDMLWcVLlfCKVqHDYdAC1q7LYaCNynE5
-         QGGc7kyIsSTJNo/4XvO271N1V37GMKiTzsQsYBbOg0iubo5XtsQOuQnhTmWrpXq+y0O3
-         /vXQhynE5YujW4vEW0tL+3FTukQs5oqqqbw2iEf3ozesCTGy8NDBCU+S66dcstXcEfPg
-         LVtA==
-X-Gm-Message-State: AB4q+uHLat34k82128ayg26AomCNN3kONKmY+M060vi+m06MAhM0LUHR
-	r4NXn6AUwHR08c9oZsSzjy+qFT0zNJxAC3Wo0RVbH5PI0mhc07/Dayv4TpyAuV+3ak5/ZQh4mq+
-	81OW1qnnoOLH5RZWpTQYTQf3QMXYYQUCABd3D/AELXRMKywvTdYHhNHVrs8VOQOWz7we7H394my
-	RIwaTNyqpyGoltO2s8J9hG6i9SRgMV0paQUKLTnD5SEQE1bp1it38J
-X-Received: from pjbfz23.prod.google.com ([2002:a17:90b:257:b0:3bb:70cd:c8ee])
+        bh=99gkzcLv9hat6EWgMwMSevyzAEHPGibL4JtcqkJqvlc=;
+        b=IFoNxUAww4nzqUQKKjrMrIxRU6vjibiVZGBVnhBrfilyzgBDzyP1G6nQ01YNhtiKm0
+         6TJ3N/CRDc8gBTY7zl34ZhujiPzK4WHtmBYrkVGteENeiv6mkgy9VlaWtS7qgup547dl
+         KF2LwlUmOdgsVyTAh7Pccfs9UG7uU39sMr8zB9bLJYxYZBmDfPakneOX5ZZ4ZUI6S4mU
+         GtQAC6oq8uH6SJ8jcvB/gcLg+qWuhgR+tPyA1kBGIOEhKuIKlCDvvjp7GosVCLuX9a7J
+         bmWY5X8mJPg3AxfHziwDtQb+Km1ZvyHRogaaUyoNSG3akFkMz7PxgTC2zYWZnSz6G0o9
+         6DxQ==
+X-Gm-Message-State: AB4q+uH07VO1+cgcnZWfokZlhoqm+Bd3HVZmNLVqjlBSZzkhfk/FSRQu
+	1zKqJlusZKhclfDL0FpfIEk85cLNolB1hFLIqJT5SW3epm6bHDbrNlprXedvSU3KP6zMmhwa4AB
+	4wUVCJIoVW25n19laGpAZ38JZT5GntGXkZXcskkQ1jf5awZWxWMI2lelvF/Mm3+uUgDfPz8htX5
+	O5JK8fwJ4zSGlc0uwxf0kqdAMWAntGzrk3Z/XANbe1cMzA7t+prQ7v
+X-Received: from pfbmc41.prod.google.com ([2002:a05:6a00:76a9:b0:8e0:661b:2e5a])
  (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:51c3:b0:3b9:ba83:1545 with SMTP id 98e67ed59e1d1-3bbbb44e525mr1692417a91.22.1797942161483;
- Tue, 22 Dec 2026 04:22:41 -0800 (PST)
-Date: Tue, 22 Dec 2026 20:20:00 +0800
+ 2002:a05:6a00:999:b0:8e1:2adb:635e with SMTP id d2e1a72fcca58-8f274e281dbmr1858397b3a.47.1797942171383;
+ Tue, 22 Dec 2026 04:22:51 -0800 (PST)
+Date: Tue, 22 Dec 2026 20:20:01 +0800
 In-Reply-To: <20261222122110.689729-1-powenkao@google.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -80,9 +80,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261222122110.689729-1-powenkao@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222122110.689729-9-powenkao@google.com>
-Subject: [PATCH v2 8/9] scsi: ufs: core: Activate suspended devices in PM
- error recovery
+Message-ID: <20261222122110.689729-10-powenkao@google.com>
+Subject: [PATCH v2 9/9] scsi: ufs: core: Schedule EH and fail retries on
+ resume error
 From: Po-Wen Kao <powenkao@google.com>
 To: linux-scsi@vger.kernel.org
 Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
@@ -92,181 +92,69 @@ Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.c
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
 	"Martin K. Petersen" <mkp@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
 	Can Guo <can.guo@oss.qualcomm.com>, John Garry <john.garry@linux.dev>, 
-	Hyeoncheol Jeong <hyenc.jeong@samsung.com>, Praveen Talari <praveen.talari@oss.qualcomm.com>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, open list <linux-kernel@vger.kernel.org>
+	Hyeoncheol Jeong <hyenc.jeong@samsung.com>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+	Praveen Talari <praveen.talari@oss.qualcomm.com>, open list <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
 From: Brian Kao <powenkao@google.com>
 
 Since commit eef1d74bf88f ("PM: runtime: Only set runtime_error on
-suspend callback failures"), a failed runtime resume leaves hba->dev or
+suspend callback failures"), a failed W-LUN runtime resume leaves
 ufs_device_wlun in RPM_SUSPENDED with runtime_error == 0. Because
-ufshcd_recover_pm_error() only checks power.runtime_error, it skips
-activating both devices, leaving consumer LUNs stalled in
-blk_queue_enter(). Leaving hba->dev suspended also causes
-pm_runtime_get_sync(&starget->dev) to re-run hba->dev's resume callback
-on an already-restored HBA and fail W-LUN activation with -EBUSY.
+__ufshcd_wl_resume() never schedules error handling, later retries can
+mask the failure while consumer LUNs stay stalled in blk_queue_enter().
 
-Activate hba->dev (preserving already-disabled runtime PM) and wlun_dev
-whenever either is suspended or has runtime_error set, holding their
-parents active meanwhile. When activating wlun_dev, also resume its
-request queue with blk_pre_runtime_resume() and
-blk_post_runtime_resume(), since pm_runtime_set_active() bypasses
-sdev_runtime_resume() and leaves the queue pm_only.
+Schedule fatal error handling via ufshcd_force_error_recovery() on
+failure in __ufshcd_wl_resume() after clearing pm_op_in_progress, and
+fast-fail retries with -EIO when hba->ufshcd_state is
+UFSHCD_STATE_EH_SCHEDULED_FATAL or UFSHCD_STATE_ERROR. In
+UFSHCD_STATE_ERROR this prevents link-off or hibern8 resume retries from
+masking a dead host, matching pre-eef1d74bf88f runtime_error behavior.
 
-Return an error from ufshcd_recover_pm_error() if either activation
-fails, before clearing hba->is_sys_suspended, releasing clock gating, or
-resuming consumer queues. In ufshcd_err_handler(), set
-UFSHCD_STATE_ERROR on failure instead of leaving the host
-UFSHCD_STATE_OPERATIONAL with a broken PM state.
-
-This depends at runtime on disabling W-LUN runtime PM during error
-handling (so pm_runtime_set_active(wlun_dev) succeeds with
-disable_depth > 0).
+This depends at runtime on the preceding teardown, W-LUN runtime PM
+disable, and PM recovery activation patches, plus
+commit 657d7c48b84f ("block: Keep RPM_ACTIVE in
+blk_pre_runtime_resume() when already active").
 
 Fixes: eef1d74bf88f ("PM: runtime: Only set runtime_error on suspend callback failures")
 Cc: stable@vger.kernel.org # v7.3+
 Signed-off-by: Brian Kao <powenkao@google.com>
 ---
-Note: Depends at runtime on Patch 7 in this series, and needs Patches 1
-and 5 to build.
+Note: Commit 657d7c48b84f ("block: Keep RPM_ACTIVE in
+blk_pre_runtime_resume() when already active") merged in v7.4-rc4 is a
+hard runtime prerequisite and is not yet an ancestor of base-commit
+e9eeb9739955 (7.5/scsi-staging). All QEMU and hardware testing was run
+with 657d7c48b84f applied.
 
- drivers/ufs/core/ufshcd.c | 74 +++++++++++++++++++++++++++------------
- 1 file changed, 52 insertions(+), 22 deletions(-)
+ drivers/ufs/core/ufshcd.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index aa920939e1df..4df28d819ed1 100644
+index 4df28d819ed1..78db909be710 100644
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -6956,7 +6956,7 @@ static inline bool ufshcd_err_handling_should_stop(struct ufs_hba *hba)
- }
- 
- #ifdef CONFIG_PM
--static void ufshcd_recover_pm_error(struct ufs_hba *hba)
-+static int ufshcd_recover_pm_error(struct ufs_hba *hba)
+@@ -10646,6 +10646,12 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
  {
- 	struct scsi_target *starget = hba->ufs_device_wlun->sdev_target;
- 	struct device *wlun_dev = &hba->ufs_device_wlun->sdev_gendev;
-@@ -6964,44 +6964,65 @@ static void ufshcd_recover_pm_error(struct ufs_hba *hba)
- 	struct scsi_device *sdev;
- 	struct request_queue *q;
- 	bool resume_sdev_queues = false;
--
--	hba->is_sys_suspended = false;
-+	int ret;
- 
- 	/*
--	 * Ensure the parent's error status is cleared before proceeding
--	 * to the child, as the parent must be active to activate the child.
-+	 * Ensure the parent's error or suspended status is cleared before
-+	 * proceeding to the child, as the parent must be active to activate
-+	 * the child. A failed runtime resume leaves RPM_SUSPENDED with
-+	 * runtime_error == 0.
- 	 */
--	if (hba->dev->power.runtime_error) {
--		/* hba->dev has no functional parent thus simplily set RPM_ACTIVE */
--		pm_runtime_set_active(hba->dev);
-+	if (hba->dev->power.runtime_error || !pm_runtime_active(hba->dev)) {
-+		struct device *parent = hba->dev->parent;
+ 	int ret;
+ 	enum uic_link_state old_link_state = hba->uic_link_state;
++	enum ufshcd_state state = READ_ONCE(hba->ufshcd_state);
 +
-+		if (parent)
-+			pm_runtime_get_sync(parent);
-+		__pm_runtime_disable(hba->dev, false);
-+		ret = pm_runtime_set_active(hba->dev);
-+		pm_runtime_enable(hba->dev);
-+		if (parent)
-+			pm_runtime_put_sync(parent);
-+		if (ret)
-+			return ret;
-+
- 		resume_sdev_queues = true;
- 	}
++	/* Fail retries fast while runtime_error is 0; fatal EH recovers PM. */
++	if (state == UFSHCD_STATE_EH_SCHEDULED_FATAL ||
++	    state == UFSHCD_STATE_ERROR)
++		return -EIO;
  
--	if (wlun_dev->power.runtime_error) {
--		int ret;
--
-+	if (wlun_dev->power.runtime_error ||
-+	    pm_runtime_status_suspended(wlun_dev)) {
- 		/*
- 		 * starget, parent of wlun, might be suspended if wlun resume failed.
- 		 * Make sure parent is resumed before set child (wlun) active.
-+		 * W-LUN runtime PM is already disabled by
-+		 * ufshcd_err_handling_prepare().
- 		 */
- 		pm_runtime_get_sync(&starget->dev);
- 		ret = pm_runtime_set_active(wlun_dev);
- 		pm_runtime_put_sync(&starget->dev);
--		if (!ret && hba->dev_info.b_rpm_dev_flush_capable) {
-+		if (ret)
-+			return ret;
-+
-+		q = hba->ufs_device_wlun->request_queue;
-+		if (q->rpm_status != RPM_ACTIVE) {
-+			blk_pre_runtime_resume(q);
-+			blk_post_runtime_resume(q);
-+		}
-+		if (hba->dev_info.b_rpm_dev_flush_capable) {
- 			hba->dev_info.b_rpm_dev_flush_capable = false;
- 			cancel_delayed_work(&hba->rpm_dev_flush_recheck_work);
- 		}
- 		resume_sdev_queues = true;
- 	}
+ 	WRITE_ONCE(hba->pm_op_in_progress, true);
  
--	if (!pm_runtime_status_suspended(wlun_dev))
--		ufshcd_clk_gating_resume(hba);
-+	hba->is_sys_suspended = false;
-+	ufshcd_clk_gating_resume(hba);
+@@ -10744,6 +10750,8 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ 	if (!ret)
+ 		ufshcd_clk_gating_resume(hba);
+ 	WRITE_ONCE(hba->pm_op_in_progress, false);
++	if (ret)
++		ufshcd_force_error_recovery(hba);
  
- 	/*
--	 * If wlun device had runtime error, we also need to resume those
--	 * consumer scsi devices in case any of them has failed to be
--	 * resumed due to supplier runtime resume failure. This is to unblock
--	 * blk_queue_enter in case there are bios waiting inside it.
-+	 * If hba->dev or wlun_dev was recovered from a runtime error or
-+	 * suspended state, we also need to resume those consumer scsi devices
-+	 * in case any of them has failed to be resumed due to supplier runtime
-+	 * resume failure. This is to unblock blk_queue_enter in case there are
-+	 * bios waiting inside it.
- 	 */
- 	if (resume_sdev_queues) {
- 		shost_for_each_device(sdev, shost) {
-@@ -7011,10 +7032,13 @@ static void ufshcd_recover_pm_error(struct ufs_hba *hba)
- 				pm_request_resume(q->dev);
- 		}
- 	}
-+
-+	return 0;
+ 	return ret;
  }
- #else
--static inline void ufshcd_recover_pm_error(struct ufs_hba *hba)
-+static inline int ufshcd_recover_pm_error(struct ufs_hba *hba)
- {
-+	return 0;
- }
- #endif
- 
-@@ -7275,12 +7299,18 @@ static void ufshcd_err_handler(struct work_struct *work)
- 		hba->force_reset = false;
- 		spin_unlock_irqrestore(&hba->host->host_lock, flags);
- 		err = ufshcd_reset_and_restore(hba);
--		if (err)
-+		if (err) {
- 			dev_err(hba->dev, "%s: reset and restore failed with err %d\n",
- 					__func__, err);
--		else
--			ufshcd_recover_pm_error(hba);
-+		} else {
-+			err = ufshcd_recover_pm_error(hba);
-+			if (err)
-+				dev_err(hba->dev, "%s: PM error recovery failed with err %d\n",
-+					__func__, err);
-+		}
- 		spin_lock_irqsave(&hba->host->host_lock, flags);
-+		if (err)
-+			hba->ufshcd_state = UFSHCD_STATE_ERROR;
- 	}
- 
- skip_err_handling:
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
