@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923880;
-	b=b6L/wpc+9k2hHCQEazkYKUM21G0qsNiEZXVDZmR5pMxfRS1d82gZz6flU3L+5b6i1bwI
-	 mvQhQWLbsNmiXQltvf2eovVvG2SEjiOW2Gdgq8iyQWN0wVnGLGwRS/5CQ6FVOMnAf4G7A
-	 F5DAqvDxMQdFKzmPNVZ2A4jmFuS/C969ei9yo7cgPSYBctXAhIyXP3zR7brB+ZRq43ogK
-	 qqniJSdisBA9OQuXkDGjnVv3XSYSZ96priEhtoIFdhU3RFgnZdbbAiHmI6R4m9uJQJ6T8
-	 NvYezOKVDyHY+dJkhjZCul/dsgk9UBEGNgMUuuB9iH5PBmH1QiVOFYv/YDR4a5NVHrQ==
+	t=1797924120;
+	b=C1DWqu6Kgn+51IGoLB5sRyNtBOKJVGm0/cEiElzbOm/XDqwsZ3y6vv51wwm0Wbr/VvnO
+	 g66ZcKrLkDXIRUHVpPpCsa0Qk6r0iSw4U+7lgftmrzk+l9kRl78dICLCkYwi9fAbmbY74
+	 eiWTlLB+F+KwB98A0hcKlTruuWbakHbdE7DYOHooIa9HBHLqLLLbaal1eQspm8rKzzpoO
+	 GMoaTb/ufDdzlVc9X+nIVmKLTI3P6jKrEcXD3iQ3ZX7nv1VRy26WSct170UgCH4zP2mA0
+	 ycZoJt8YG5s0imiDQhPeOxd4pj3iB0+A6f4nq+o+um6WUnNetkbps60anI+J8KJdDCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924120;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TcGd7tf4eoytUM8M7m9rkAEhesbxMEMAATmBpAenc4I=;
-	b=yrO6Nv2UeuR436eX5273uZwgPewWZ4BNZu/K28uM1kZGA5Brz04EDMaWSAwTce71Und9
-	 rfodhKASGn6ktC2QQvBm2T+Sqo6fzpX5cdvKM9mo+1OoPqge3X8gbrW387Pb5pwHYSL25
-	 /beuLx87bkS0rz5bj8dMwZDZ6WywbHU2E/Bs4reSw0hK38K3fmKsl36MEYfXVfI8mxFRP
-	 AnZ9e56bCrv82GZggWV03NoD6h+hR9YKt9E0KAZ2xCbvSor6on1QW5Gd1VUooYr1tWyCw
-	 c8Fm73fZq+ssIyVmtY2CGSUH9k9LnqXA1dyuJQRHR8tUuUP3uMhcR0cfEusafs27bCg==
+	bh=rKA4/IT7gC4PNWbuu5ZeXCszbM+aLjNL4c2cNDI/tzc=;
+	b=fm121zySeAv3RrEWP/RNitKxQxcaxZYcTsdYhquKvBtkuKiTRxqmQcGTTXQEk6M6TpZK
+	 /V63PQOVR0PAYCjujqd3MzBcCKZJBm6F/NaurPMWCYkZe5kQ+fHc6ft99lVMuO2EG7FsJ
+	 LxGY27QLsJXKjghIjz0otxgF8q+5f3yC2EbWaZKFMJg2FFzccJwon3d7FYCqVuuYfk2GN
+	 QtXjU3WqtwtQzvdzsYOZla7/RLGawLqJubRh2QktQsUoboFvazdnbUiK0fkUFYtmS6NJN
+	 M0abY9ubNZ6Zg0si6hNoF/paoe6ho+felcAIT3m7doDj34f0A9vZLUPKrIjStU1GfFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hU9PLsC/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqpZeGMF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C035606A333;
-	Tue, 22 Dec 2026 07:18:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A80606A68D;
+	Tue, 22 Dec 2026 07:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU9PLsC/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2801F000D9;
-	Tue, 22 Dec 2026 07:17:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqpZeGMF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32FD01F000D9;
+	Tue, 22 Dec 2026 07:21:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797923879;
-	bh=TcGd7tf4eoytUM8M7m9rkAEhesbxMEMAATmBpAenc4I=;
+	s=k20260515; t=1797924119;
+	bh=rKA4/IT7gC4PNWbuu5ZeXCszbM+aLjNL4c2cNDI/tzc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hU9PLsC/KqzKjup2FabOnrFJuTK8KC18lGSSl2kJ0enJlm0rtuW5+m5lkQU7FbbSJ
-	 NQ28xR0fW5Cups3HyVqmmAUTrlg9rojUt9FDMW3l9sAF4/p5mZFuynY4/tM8TUJyL2
-	 UnFbHRC+17Yb/pYvFFnsTlctpAfIdpTvw8lxeEk93wt4UIZsrdCn3ZzOVFMgjGaWTF
-	 DFty47PAcPwA+6LQVVzWeZChltC8Aa4BNnX2yeeznTNXWElw+BEiN+BgHbYgN4Tylp
-	 3Jd6Wi1SCdKv1T6JVO3o7AZTukEAKC4KtAtqAIJ70bI28ULDq1HpDO1YNw5lbyXSr+
-	 dG6uxapZnv5Og==
-Message-ID: <sashiko-outbox-283920@kernel.org>
+	b=CqpZeGMFml42FdCn0rkLM1KaLCoh0gwlfJRiY6X53Tj7ki0MRPcB9yVqgoen4pXFS
+	 eKcMBVE595mNba+yLRR6wDcPhsfrofj4oS7v9a1OvQFBmrpRxWpANaU01amnMVf8KW
+	 poVlqhrI/74vSISiQ/cGMLmgm7QeViFD20A3HCEo5g5MfUc14pS7wUrJVEAC1kLqPe
+	 jhChNXi+DWT9G9qgps7view3gE+7K7QP+MpumGAtIDyK1ffk9nBnC/oKInsc8GwvvV
+	 T3Mv3cBngIPGWIz48eYfGKuCeFk3qgpglMs9iF7HQbJjVgQx5uEOJmj58vJPwBnpac
+	 nz7vUs1+Tm3dg==
+Message-ID: <sashiko-outbox-283922@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] scsi: target: core: Reject malformed ISIDs in iSCSI
- TransportIDs
+Subject: Re: [PATCH 1/2] scsi: target: core: Fix no-data commands from Write
+ Exclusive registrants
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ciro Iriarte" <ciro.iriarte+software@gmail.com>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <709c8c0b-cb8e-4a42-8246-2d1f8a9681a1@gmail.com>
+In-Reply-To: <7f0c044e-0b69-46c6-ba39-a5b325a80806@gmail.com>
 References: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
- <709c8c0b-cb8e-4a42-8246-2d1f8a9681a1@gmail.com>
+ <7f0c044e-0b69-46c6-ba39-a5b325a80806@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -61,94 +61,116 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 07:17:59 +0000
+Date: Tue, 22 Dec 2026 07:21:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] scsi: target: TOCTOU strlen() OOB read in
-  iscsi_parse_pr_out_transport_id()
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] scsi: target: core_scsi3_pr_seq_non_holder() allows mutating
+  DMA_NONE CDBs
+- [Medium] scsi: target: core_scsi3_pr_seq_non_holder() permits
+  DMA_BIDIRECTIONAL
+- [Low] target: core_scsi3_pr_seq_non_holder() overrides explicit PR OUT
+  conflicts
+- [Low] target: core_scsi3_pr_seq_non_holder() duplicates Write
+  Exclusive fallback
 --
 
-commit 81863a69d28a2deea4fe6cf47fcc2c10202998ad
+commit 03da72556f94907b302d905a33bc5498fbf80bd9
 Author: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 
-scsi: target: core: Reject malformed ISIDs in iSCSI TransportIDs
+scsi: target: core: Fix no-data commands from Write Exclusive registrants
 
-This commit tightens ISID validation in iscsi_parse_pr_out_transport_id()
-so that format 01b iSCSI TransportIDs must carry exactly twelve
-hexadecimal digits after the ",i,0x" separator.
+This commit changes core_scsi3_pr_seq_non_holder() to allow any command
+whose data_direction is not DMA_TO_DEVICE from a registered non-holder
+under a Write Exclusive reservation, matching the fallback used for
+unregistered non-holders.
 
-> diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/tar=
-get_core_fabric_lib.c
-> index ccfeba64518c2..150832cb7a147 100644
-> --- a/drivers/target/target_core_fabric_lib.c
-> +++ b/drivers/target/target_core_fabric_lib.c
-> @@ -299,6 +299,7 @@ static bool iscsi_parse_pr_out_transport_id(
->  	u32 tid_len;
->  	int i;
->  	u8 format_code;
-> +	u8 isid[6];
+> diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core=
+_pr.c
+> index 7b0a328766109..37562b903edf4 100644
+> --- a/drivers/target/target_core_pr.c
+> +++ b/drivers/target/target_core_pr.c
+> @@ -578,18 +578,18 @@ static int core_scsi3_pr_seq_non_holder(struct se_c=
+md *cmd, u32 pr_reg_type,
 > =20
->  	/*
->  	 * The 4-byte iSCSI TransportID header (FORMAT CODE + 2-byte ADDITIONAL
-> @@ -373,13 +374,17 @@ static bool iscsi_parse_pr_out_transport_id(
+>  			return 0;
 >  		}
->  		/*
->  		 * The registration code reads the ISID as a C string, so
-> -		 * require a NUL inside the rest of the descriptor.  Keep the
-> -		 * existing minimum of 8 bytes after the separator: a valid
-> -		 * ISID is twelve hex digits, and target_isid_to_bin() falls
-> -		 * back to the first eight characters of anything else.
-> +		 * require a NUL inside the rest of the descriptor.  The ISID
-> +		 * is six bytes (RFC 7143) carried as the twelve hex digits of
-> +		 * its value.  Reject anything else, an empty ISID included:
-> +		 * it would be registered with isid_present_at_reg set and a
-> +		 * binary ISID that target_isid_to_bin() makes up from the
-> +		 * text (zero for an empty one).
->  		 */
-> -		if (buf + tid_len - p < 8 || !memchr(p, '\0', buf + tid_len - p)) {
-> -			pr_err("Incomplete or unterminated ISID in iSCSI Initiator port Trans=
-portID\n");
-> +		if (!memchr(p, '\0', buf + tid_len - p) ||
-> +		    strlen(p) !=3D 2 * sizeof(isid) ||
-> +		    hex2bin(isid, p, sizeof(isid))) {
-> +			pr_err("Malformed ISID in iSCSI Initiator port TransportID\n");
->  			return false;
->  		}
->  		*port_nexus_ptr =3D p;
+> -       } else if (we && registered_nexus) {
+> -               /*
+> -                * Reads are allowed for Write Exclusive locks
+> -                * from all registrants.
+> -                */
+> -               if (cmd->data_direction =3D=3D DMA_FROM_DEVICE) {
+> -                       pr_debug("Allowing READ CDB: 0x%02x for %s"
+> -                               " reservation\n", cdb[0],
+> -                               core_scsi3_pr_dump_type(pr_reg_type));
+> -
+> -                       return 0;
+> -               }
+> +	} else if (we && registered_nexus) {
+> +		/*
+> +		 * Write Exclusive does not distinguish registered from
+> +		 * unregistered I_T nexuses: refuse only commands that
+> +		 * transfer data to the device, as for an unregistered one.
+> +		 */
+> +		if (cmd->data_direction !=3D DMA_TO_DEVICE) {
+> +			pr_debug("Allowing implicit CDB: 0x%02x for %s reservation\n",
+> +				 cdb[0], core_scsi3_pr_dump_type(pr_reg_type));
+> +
+> +			return 0;
+> +		}
+>  	}
 
-[Severity: Critical]
-Can the unbounded strlen(p) read past the mapped buffer if a guest
-modifies the TransportID between memchr() and strlen()?
+[Severity: High]
+Does allowing every DMA_NONE command from a registered Write Exclusive
+non-holder let destructive and mutating commands bypass the reservation?
 
-When a LUN is exported to both vhost-scsi and an iSCSI TPG,
-vhost_scsi_map_to_sgl() pins live guest RAM directly into the scatterlist
-and transport_kmap_data_sg() maps multi-page buffers with vmap(), which
-places an unmapped guard page at the end of the mapping.
+On an iblock or fileio LUN with emulate_tpws enabled, a registered
+non-holder can send WRITE_SAME with UNMAP=3D1 and a zero transfer length
+(DMA_NONE).  Because sbc_setup_write_same() and target_cmd_size_check() do
+not reject DMA_NONE, sbc_execute_write_same_unmap() discards the blocks.
 
-CPU0 (host)                       CPU1 (guest)
-core_scsi3_decode_spec_i_port()
-  spin_lock(&dev->se_port_lock)
-  ...
-  iscsi_parse_pr_out_transport_id()
-    memchr(p, '\0', ...)
-                                  overwrites trailing NUL in guest RAM
-    strlen(p)  <-- faults on vmap() guard page
+On tcmu LUNs, DMA_NONE commands such as WRITE_SAME(16) with NDOB=3D1,
+FORMAT_UNIT, or SANITIZE now reach userspace under PR emulation.
+Zero-length write commands such as WRITE(10) or UNMAP also arrive as
+DMA_NONE and complete with SAM_STAT_GOOD instead of a reservation conflict.
 
-Because core_scsi3_decode_spec_i_port() calls
-target_parse_pr_out_transport_id() while holding dev->se_port_lock, a
-guard-page fault inside strlen(p) crashes the host in atomic context or
-leaves dev->se_port_lock wedged.
+Allowlisting the safe no-data commands in the switch statement of
+core_scsi3_pr_seq_non_holder() instead of relaxing the direction fallback
+would avoid these bypasses.
 
-In addition, hex2bin(isid, p, sizeof(isid)) validates into a discarded
-stack array while *port_nexus_ptr =3D p still hands back a pointer into
-guest-writable memory, so a concurrent guest write can bypass the ISID
-check after validation.
+[Severity: Medium]
+Should this check reject DMA_BIDIRECTIONAL as well as DMA_TO_DEVICE?
 
-Computing the length directly from the pointer returned by memchr() avoids
-the second unbounded scan, and copying or formatting from the validated
-isid bytes avoids re-reading guest memory.
+Fabrics that pass DMA_BIDIRECTIONAL to target_init_cmd(), such as
+xen-scsiback and efct_lio, now bypass Write Exclusive for registered
+non-holders.  rd_execute_rw() and fd_execute_rw_aio() treat any direction
+other than DMA_FROM_DEVICE as a write, overwriting the reserved LUN.
+
+On efct_lio, transport_generic_new_cmd() also allocates uninitialized
+kernel pages for data CDBs and skips write_pending() when data_direction
+is not DMA_TO_DEVICE, writing host memory onto the LUN where it can be
+read back.
+
+Checking explicitly for DMA_FROM_DEVICE and DMA_NONE (if keeping a
+direction fallback) would prevent DMA_BIDIRECTIONAL commands from passing.
+
+[Severity: Low]
+Can a zero-length PRO_RESERVE or PRO_REGISTER_AND_MOVE from a registered
+non-holder now override the explicit conflict set in the switch above?
+
+Those service actions set ret =3D 1 with other_cdb =3D 0, but the early ret=
+urn
+checks if (!ret && !other_cdb) and lets them fall through here.  A DMA_NONE
+request now returns 0 and reaches target_scsi3_emulate_pr_out(), returning
+TCM_PARAMETER_LIST_LENGTH_ERROR instead of SAM_STAT_RESERVATION_CONFLICT.
+
+[Severity: Low]
+This branch now duplicates the we && !registered_nexus fallback earlier in
+core_scsi3_pr_seq_non_holder().  Checking ((reg_only || all_reg) &&
+registered_nexus) first lets a single else if (we) branch handle all
+Write Exclusive non-holders and removes the dead !registered_nexus check.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/3b6ef252-c1c7-4f71-=
-8c40-0acdf84a8c7b@gmail.com?part=3D2
+8c40-0acdf84a8c7b@gmail.com?part=3D1
