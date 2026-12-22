@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940043;
-	b=NjJpkQJX7aQf9bkx78H2E/AsdeJtGSvNt3clzB4NUQkctdpr0ngUCy/6sssLowlKxA37
-	 zxmnnpFZvuKdlxKkGCxrS9hhXoG9XfEvIE9NuZr1rfhN4+hUcPuZRbNucGf7HByDi8oMv
-	 qZYhy8vn0HFPBykruyRFM0JB8pv5yDnmhop4aQ80GKz2gXjHwHkj0tqh2fqf8wWZUxIBb
-	 fcdIGe56iwKBrSL9l18ClmYosKtSLsA1yqsTzuqX+M9qyckxHE16gsqR754F4+8/n/KvM
-	 IfiqRqBd0GdW9tNtu5pQmuu+5iups1LKZl3XT6OoN9ODgWdOJ/NquB/B6kbgvU6kySA==
+	t=1797940305;
+	b=ABoLQnsnLswb9wEt39EQZkPPo7IL2mudJbDyBIDOYpLx/OlsbMCv41KYkRztLV8UCgK8
+	 dzcz5VeqlCcLYuAruqAURcncuoRMCXQ419iH0NyWNN4YTFkV+4G4GZljOjlrRRobVFMf2
+	 wTWEFO9YX1bscfm3Ft8aoMoU3oMxq5M9RhJiHUFa50oxfzHa4MFv+37KKeyFsZomuN6Zc
+	 IBSJj0YqNsMDnb830s+jHyqUwcYBtQbNrwqOWVxXVApKg8vSF4+mKFMNGSx8YIMf1pNoJ
+	 mF0VrABZc908kAQu59BUnhYP+pkk/b+S0NS9piuvB10M1rN7BuY5Kk4YZOy6C7acGdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940043;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7Y08/1RwJ1RW97pCnan84zMPtFI6W7V7atOsCySG5AI=;
-	b=r1Ng3vr42JGEf10RlhMDwU+xpm9m9lEwQp8t3JB/zcJNI0Vml+99WQb0GlSpWpuan8+c
-	 mwSh8GVDZLvrBTsOwt+wdZwDPeVCc9T6ObxUf5PqizmmHPcMzk0pF4HMaTdHNdXcsXCje
-	 KQs8kNkXUmArgCuLqW+Q6Jk7qHaxSAKd6qL5mqpaHiy3bONYVMF7vmRrUjfpvvcghvyqD
-	 faCDvU7DCIUGcG/87gJ4fe5Go6e4jiKLZ4uF7SkS1tWDlWCaXj/9zc7ZygcEqeGbq4juH
-	 /q1adshRV6EyFMlDyVFah99/OfikHIiXJf1rGCqI+q3sOvA6zL2icH/meZhq2bNi6Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940305;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=k8UclxVuVk9RXauE4FO9cBYK0bmQnQJYRAEsvrnhMhc=;
+	b=Gha7vOkW7HU/RzEk9BHEnkz5zlacsA/xcnQ5P7frVt7OOz0t8zkLm3KPH4hhp/aASPOR
+	 tBF4x5JOEfaf+Joga4i4a7msNeQDlK+Oxxt3pPLrndU6Or65EQAvO7MAF30zzyeqxn3NQ
+	 wsrdDl2Ri5Wfh6N5TpO2vXPT/DEzmWnTSvBDDNTNZA3SiJSjbvPOPsu24EsTRu7S7brLo
+	 Yqx5YgyZZU78fKQ2p9+mY2i6wXxL4Jf88ZV+1LvVdrOeJI2e679/os8fPG26SJ26fhqZY
+	 QMq2xZE22Y73i/F35Rx4eQ1D5MPWzin+tEtBZcKswZbOa53fcLbFpbVh7d17BgFBbTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=KM8hySe7;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck0ILdd2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A63606A33B;
-	Tue, 22 Dec 2026 11:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A63606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1113F606A683;
+	Tue, 22 Dec 2026 11:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=KM8hySe7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797940034; bh=7Y08/1RwJ1RW97pCnan84zMPtFI6W7V7atOsCySG5AI=;
-	h=From:To:Cc:Subject:Date;
-	b=KM8hySe7FrpdFxaD9Pp5N/1QrVZ6XmskCsJL5UAEi2Pk8pgiEMfO1pLHKyLx/2sMb
-	 +8hxXT0SQ2Zouet6DkLtvXLvHMyGmZmAZ/eWYO0QnSB9wAbHm4QhiFLZYxwP5MM4Qp
-	 ZRmEBVce8FKyzAvGP/3moRYW2PCZLXsKaIEeOvjk=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id BC69D0EE; Tue, 22 Dec 2026 19:47:06 +0800
-X-QQ-mid: xmsmtpt1797940026t8a8pb08f
-Message-ID: <tencent_EF54380B21C1E7A0D1B5BC9F36B853E8EE0A@qq.com>
-X-QQ-XMAILINFO: NEMPemWw9Fvgi7+haoHMgrF2N5qiTeIEDNOttZB7yrLBoggM/JolDE8r8eWtas
-	 QTqMZ0LPcsCjVrv2piJo5XurTvnM5CTp5w4G/mQ0Jb/4xMFB5KwB1frTz4lHU1uh9Sa+LYw5CydO
-	 Iy4VjqAVS/6IxA6C1kJyxLHi7vyhl3Lyy6DjK1/pxZusqTuxtdFNDo0FV9W2LOi+K83a2wH4bl80
-	 jSvOTJJMZnJALWtZ+2B68nsGloLlPRu2HeHED8t0mdfelBbb2ioaX38SRWEqcVED8gmSmAEpqBcP
-	 b2cSU4SfYDKS8NzEalWshclGYKn5HG/Zeq2S3+5xoBYAyH5kVoChL0CgYklAjPueUYASRG3ZAAkQ
-	 ORijxwxAcpT7ldJf1/ezaldrHd9S3Jut5lLJa38vVAUicfgEzbM+/rt91+NOnuALnqfHUGEeqP2x
-	 2wMXpFlPLu88tqd7rg6IP1eVy45ZSwnUOeuOGtWYpiofL40QRHvD2t6V1UZRjo4MPqK1N5oHEOoR
-	 HxNgiFqPGHKBTVlQ7AsBEiC6esyt5uH4SMweHuiJx/1UvySpgODMlq1Hx9OfWsa4Z5mHAgirAt+i
-	 Fa5PCos6wHBQnS+RnjcVj9yWciZTQJ3lhk+swVirpi2tYR880/vUI5UFWd3BwVflFX4Ts2d/FSZG
-	 LMlQEYo7UWZamaY6oL8P+I+gPmlVcLb7PmI5xaB7E5UEAKgf/BzuX+CmPS4aVXPtkWkVZ+v+diQD
-	 cXnoW5ayYCJ75S+juPPe1ju847Gr9jhBmK2tBRlndCH82gUpHILDR6UhbHmWdpx6aCP8Hy6ZUJqt
-	 EYPWybejxU/oFTMJStiBqPWmUeH3/p+LIPxcqcE4JZNXf4Q9sLGkwxVkcz8MvratEazqIrcdcxz7
-	 j31b1tR4k8nAF80uX08XoyAAwDK5xPOBpp7Gy98usT6xSYHRmztHyyde1iWI0GIyr4V2beYD2HvH
-	 I3jD8QOyPkle0bBt5PD3UmJiu3nlKe6bhW4cyAQ50H2gPGLfCD7r0yClQe2fc+Xf99I/coOmgqME
-	 RxUIsOiFjpnwQg+2zOCLEQn0snaP9b6TE4NlzgsUIJIfiFrnbBc6jkXP2poO8GEJmWnSZ369Lwir
-	 DsttHJW/t2bx9tp58=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Jingyi Sun <1045704958@qq.com>
-To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] scsi: core: avoid integer overflow in scsi_report_lun_scan()
-Date: Tue, 22 Dec 2026 19:47:04 +0800
-X-OQ-MSGID: <20261222114704.47393-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck0ILdd2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A3321F000DA;
+	Tue, 22 Dec 2026 11:51:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797940304;
+	bh=k8UclxVuVk9RXauE4FO9cBYK0bmQnQJYRAEsvrnhMhc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ck0ILdd2ChfrhjFJxCfJuom0bBDB1OpqZBcoAOeUFYRoH4ZabEiMxjzGV7Pto2dEd
+	 gcHZWBZB0piAcCXSoYm+hU5FYxsmBsXjXhpkUyDC8Zd8zBnyc0xQ4c5BefLVa4iyI+
+	 2Z7qza88EekruGAWVm3JwEW1AjL7wbgzarutuMZ+M3F0Zz0T8VXl85rX731q83ue90
+	 z28/ObK8FXpGC+97cLY2zKelB9HDp6m6t/bxVHctG6qPLo7WDXrKmMSqmTAtO/0MSw
+	 vSVmcXzXoXOIbO8lBOzf6s3VWRCpNJUJ8LX9YYkX03rte2YJ8sMD9pqc1oUcC0rfrj
+	 k69dBsKbmCnBQ==
+Message-ID: <sashiko-outbox-284224@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host
+ controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Larisa Grigore" <larisa.grigore@oss.nxp.com>
+Cc: linux-scsi@vger.kernel.org, linux-arm-msm@vger.kernel.org, imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
+ <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -80,96 +61,99 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 11:51:43 +0000
 
-In scsi_report_lun_scan(), the 32-bit LUN list length returned by the
-target in the first four bytes of lun_data is added to
-sizeof(struct scsi_lun) (8 bytes) without overflow checking:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ufs: s32n7: missing SCM_STATUS readback before reset_config DME
+  writes
+- [Low] ufs: dwc: Missing linux/bits.h include in ufshci-dwc.h
+--
 
-    if (get_unaligned_be32(lun_data->scsi_lun) +
-        sizeof(struct scsi_lun) > length) {
-        length = get_unaligned_be32(lun_data->scsi_lun) +
-                 sizeof(struct scsi_lun);
-        kfree(lun_data);
-        goto retry;
-    }
+commit 32585d0afcb3729f9d891eea48b53a7e1933970e
+Author: Larisa Grigore <larisa.grigore@oss.nxp.com>
 
-If a faulty or malicious target reports a length in [0xfffffff8,
-0xffffffff]:
+ufs: s32n7: Add NXP S32N79 UFS host controller driver
 
-  - On 32-bit architectures (where size_t is 32 bits), the addition
-    wraps modulo 2^32 to 0..7, which is less than the initial 4096-byte
-    buffer length.  The retry check is bypassed and num_luns is computed
-    as 0x1fffffff, causing the subsequent loop to read far out of bounds
-    past lun_data.
+This commit adds a platform driver for the Synopsys DWC-based UFS host
+controller on the NXP S32N79 SoC, along with the required DWC RMMI, M-PHY,
+and BUSTHRTL register definitions.
 
-  - On 64-bit architectures (where size_t is 64 bits), the comparison
-    succeeds, but assigning the 64-bit sum into unsigned int length
-    truncates it to 0..7.  On retry, kmalloc(0) returns ZERO_SIZE_PTR
-    (or allocates fewer than 8 bytes), leading to an invalid pointer
-    dereference when lun_data->scsi_lun is read again.
+> diff --git a/drivers/ufs/host/ufs-nxp-s32n7.c b/drivers/ufs/host/ufs-nxp-=
+s32n7.c
+> new file mode 100644
+> index 0000000000000..a1d4b2348e7b0
+> --- /dev/null
+> +++ b/drivers/ufs/host/ufs-nxp-s32n7.c
 
-Read the reported length once into lun_len and use check_add_overflow()
-to detect overflow before comparing or retrying, falling back cleanly
-with ret = 1 when the reported length exceeds 32-bit bounds.
+[ ... ]
 
-Fixes: acd6d7382622 ("scsi: retry report-luns when reported LU count requres more memory")
-Link: https://lore.kernel.org/all/6785b8f2-e089-4e02-848d-6c3327f67750@gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- drivers/scsi/scsi_scan.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+> +static int ufs_s32n7_link_startup_pre_change(struct ufs_hba *hba)
+> +{
 
-diff --git a/drivers/scsi/scsi_scan.c b/drivers/scsi/scsi_scan.c
-index 52f3b525d2fd..1b8ddf3fa533 100644
---- a/drivers/scsi/scsi_scan.c
-+++ b/drivers/scsi/scsi_scan.c
-@@ -34,6 +34,7 @@
- #include <linux/kthread.h>
- #include <linux/spinlock.h>
- #include <linux/async.h>
-+#include <linux/overflow.h>
- #include <linux/slab.h>
- #include <linux/unaligned.h>
- 
-@@ -1448,7 +1449,7 @@ static int scsi_report_lun_scan(struct Scsi_Host *shost,
- 	__must_hold(&shost->scan_mutex)
- {
- 	unsigned char scsi_cmd[MAX_COMMAND_SIZE];
--	unsigned int length;
-+	unsigned int length, lun_len, new_len;
- 	u64 lun;
- 	unsigned int num_luns;
- 	int result;
-@@ -1570,16 +1571,21 @@ static int scsi_report_lun_scan(struct Scsi_Host *shost,
- 	/*
- 	 * Get the length from the first four bytes of lun_data.
- 	 */
--	if (get_unaligned_be32(lun_data->scsi_lun) +
--	    sizeof(struct scsi_lun) > length) {
--		length = get_unaligned_be32(lun_data->scsi_lun) +
--			 sizeof(struct scsi_lun);
-+	lun_len = get_unaligned_be32(lun_data->scsi_lun);
-+	if (check_add_overflow(lun_len, sizeof(struct scsi_lun), &new_len)) {
-+		sdev_printk(KERN_WARNING, sdev,
-+			    "scsi scan: REPORT LUNS length %u too large\n",
-+			    lun_len);
-+		ret = 1;
-+		goto out_err;
-+	}
-+	if (new_len > length) {
-+		length = new_len;
- 		kfree(lun_data);
- 		goto retry;
- 	}
--	length = get_unaligned_be32(lun_data->scsi_lun);
- 
--	num_luns = (length / sizeof(struct scsi_lun));
-+	num_luns = lun_len / sizeof(struct scsi_lun);
- 
- 	SCSI_LOG_SCAN_BUS(3, sdev_printk (KERN_INFO, sdev,
- 		"scsi scan: REPORT LUN scan\n"));
--- 
-2.43.0
+[ ... ]
 
+> +	/*
+> +	 * Each MPHY start-up sequence must begin with the PHY held in reset.
+> +	 * The PHY may still be running here (host reset / error recovery), so
+> +	 * first restore the register to its reset value (PHY_RESET =3D 1) befo=
+re
+> +	 * changing the SRAM configuration. No delay or readback is required
+> +	 * between the two writes.
+> +	 */
+> +	writel(SCM_STATUS_PHY_RESET(1), ufs->reg_scm + SCM_STATUS);
+> +
+> +	/*
+> +	 * The M-PHY firmware runs from the internal ROM:
+> +	 *  SCM_STATUS.SRAM_BYPASS =3D 1
+> +	 *  SCM_STATUS.SRAM_EXT_LD_DONE =3D 0
+> +	 */
+> +	writel(SCM_STATUS_PHY_RESET(1) | SCM_STATUS_SRAM_BYPASS(1),
+> +	       ufs->reg_scm + SCM_STATUS);
+> +
+> +	/* MPHY reset configuration: vendor attributes set while PHY in reset. =
+*/
+> +	ret =3D ufshcd_dwc_dme_set_attrs(hba, ufs->soc_data->reset_config,
+> +				       ufs->soc_data->reset_config_count);
+
+[Severity: Low]
+Does this need a readback of SCM_STATUS before calling
+ufshcd_dwc_dme_set_attrs()?
+
+ufshc and scm are separate MMIO blocks, and arm64 ioremap() uses posted
+Device-nGnRE writes that are not ordered across peripherals. During host
+reset or error recovery when the M-PHY is still running, the reset_config
+DME writes could reach UFSHC before PHY_RESET lands in SCM.
+
+A readl(ufs->reg_scm + SCM_STATUS) after the second write would flush the
+posted write before issuing the UIC commands.
+
+[ ... ]
+
+> diff --git a/drivers/ufs/host/ufshci-dwc.h b/drivers/ufs/host/ufshci-dwc.h
+> index 6c290e2721065..a62fa56355e95 100644
+> --- a/drivers/ufs/host/ufshci-dwc.h
+> +++ b/drivers/ufs/host/ufshci-dwc.h
+> @@ -12,9 +12,17 @@
+> =20
+>  /* DWC HC UFSHCI specific Registers */
+>  enum dwc_specific_registers {
+> +	DWC_UFS_REG_BUSTHRTL	=3D 0xC0,
+>  	DWC_UFS_REG_HCLKDIV	=3D 0xFC,
+>  };
+> =20
+> +/* Clock Gating Enable: core generates the ufs_idle_ind signal. */
+> +#define DWC_UFS_BUSTHRTL_CGE		BIT(12)
+> +/* Low-Power Power Gating Enable. */
+> +#define DWC_UFS_BUSTHRTL_LP_PGE		BIT(16)
+> +/* Low Power - AH8 Power Gating Enable. */
+> +#define DWC_UFS_BUSTHRTL_LP_AH8_PGE	BIT(17)
+
+[Severity: Low]
+Should ufshci-dwc.h include linux/bits.h for BIT()? The header currently
+has no includes, so adding BIT() macros makes it no longer self-contained
+and will break builds if included before linux/bits.h.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ufs-s32=
+n7-v14-0-3de35659645a@oss.nxp.com?part=3D14
