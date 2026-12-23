@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020744;
-	b=ip8qoUXYYDEs06eHTzmKF25Oesd7mhDhme8udew2oMGneQ6r+UWjpayPehBAow7QYQqV
-	 PtJlvdHKdlqsQ+76NJ96YAPOcHURCgsCx9ymw4N3miThsTfz96lJVnyDw/XAugg9chqcb
-	 Fh1+Pvt/QcbJ3yHIUZCbly1zkNNigH+4JGx1fpNhWdSC3FtRiYJcDZRjWoETzDgB+rvvt
-	 aDCEx3O9IyirIHcF9+RtIBKvA+TmfMITuQfahbz2WEWi+liyG7sIrAFmnw4cgtgIiQgWO
-	 t0Kfymv27KsGCXI6IYSvCbCQXdYoBVHOfFbqi5Fy2ALo9J96MCDN+IMKduVeQeo9k+A==
+	t=1798020748;
+	b=G93iMtxDbV10KzGYE4vDqsxYBxWgQUVCNM7O3ZlcohHEZH4XXt5hOvrhwkktLOYyt6Ix
+	 ptV6W1c/XsUrsQiywfugDTvfuY5BjhXxrk1X0IBtUQsyWNxWeIgyLo+6t82TWivaK3G82
+	 HdSulyWvGrXebbCT50q80NjoSt698NF1X481wL879ltqRMzz3rSVzFSCGYenES5cj2msz
+	 kdWBIGXbdECx1D+2qrAd1P0ffAqKMt2nZK+lvFhMnsh5vfUnxH/Mgam8dQAPJmpCGLQz2
+	 IScu9GFXVeWZUzb30jI8AOynzQICoWW4A59oATRRNNhOEtUugXaoSKZrjwYpwa42TNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020748;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=+5LfaIJ8uB38doAtTsrPOtoNOaEFrhy2+4D5jF8YDow=;
-	b=hDfXb3URU5o5jBZARC3jFwmLS14xcHO68kEWMT5yEipPbdcE+NHw8GdU4JKsj+tfaUgn
-	 oM5i4k354dwMD1r9Thjrga5mKraM63i/XBJUrt0ZT+O8oBG1PzRREZzYvvRGlRWXdjgz0
-	 MxWOXS2ZAOAWKDkho5+kkOcYdjRxNRGs6oxZAIzBhyOKF8/C/00iEtyWMm2iw3U62uaSq
-	 pyUJd/4InsCuU0xHWyPwHaYztEDfi4T4hown+7wiuBi/6VpvzqMeWT9QLHNLKQJElum7N
-	 /5YCjwSMxRmYkQnl6B2jUazltespmk+TPxqXMRnjeot8Nji8I+USn0NmED9vy4jvnBg==
+	bh=TYgfMEl9SN1rsJtyUMFTKRmls/1+1tiCpXXeKl20GK0=;
+	b=K6HWF1Rav3mvFX39IZUjciodcxiCiW3TnalgRNSlJkcEWMBUKEIlFEabqakyadQOFjEL
+	 Y2j7NgIwfs6HvLZMhC3ILd8iZyNPGmQ7vHCt9ryB3oIaEY8ZHVQI+iYOls/z/mEMVGDYn
+	 0tEnx6R2toT2o5Hb7gncikbCYNLwseN2EbVJh8+LwxAjN+B+QOXCO2tB8pmup9mIxMDrv
+	 CrgqoYl7vz37SqF5aPTlB8XrnRZiUA8mG4Um5vu+kGOcU8sDoXnRw0nF4/NHWlU/KVWYo
+	 C6yRq0i7tz9nXSnoRyzIh71zjAkVe5ZiRglPCSDus4mQz9/Xfp2s33aVbTJYXiakBIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Xp8yS3Zv;
-	arc=none smtp.remote-ip=209.85.210.225
-Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Jawmkx2o;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB18F606A334
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB18F606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782D1606A334
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 782D1606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Xp8yS3Zv
-Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8f22cb83019so885035b3a.0
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:12:23 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Jawmkx2o
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so830467a91.0
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:12:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798020743; x=1798625543;
+        d=1e100.net; s=20260707; t=1798020748; x=1798625548;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+5LfaIJ8uB38doAtTsrPOtoNOaEFrhy2+4D5jF8YDow=;
-        b=NQDhMVSULpGZuM1FXRjh2vOXX+qYs60Inb9tBzdEapDBHIUA946ALHzVRs9UoHnmCR
-         ME7oa8BOt84AMhQnh/eTTnJHEbqA7Q1RRSgvmBmE1LIhNllGIYvFa5ZVLptFj2314a9+
-         QySH8vpnApwUi4cxzs5UOAZzmtc8b8uObnhBshObMURWg1sT7sPwzdmDt+MIcXwTYRyo
-         tHzDobkw0udr7/EgERS1ZsIdNa+5dnXnrglRy3nza7dnGfQ6aGy+5E92jiCA+fH5f5mE
-         GiI2rwXAzaCiTcRukC+kHWMIxqnvAhFxtsFQp9LuHYS7mZ1D7Vuj+z0H2jgZ2iDON1bn
-         fdfQ==
-X-Gm-Message-State: AB4q+uFw5/1YYCybJoFBpUzaf0OjG4hf5tfWTnn5ED93FwBAN2MgYW79
-	wSWEo5vkL1i4ek1ybJ6iCazKxPTo4sgn2Q67FwkmF0YLS+fIFrP2ynN1wGHKAnyyKTfdIH0hZMV
-	WIKCh4f/6SdGhKpt1wQUjjtU5yLiwLJF1CxtpeT8eHYaFtuyrOgZt5YStDbzCiTsmBg/ZEGMINJ
-	EDyk8NPF9QkmfPW+lvFAFw6kATdGuXyhejFJ5voO6B/nTZlIlkSrXsU8KflUPyjiw2rj+VnjrQt
-	439TgAaizmiMY2puu4=
-X-Gm-Gg: AZFdTZcVG2tx0+HAk4BQG6YlB/Tk50uFsCimqPHzkRDjWCNl8nKfb1dQJV3jASHapxr
-	LeC3+JE1wIv+q4rw4P/yOMudOz2Wtez9ybcjUbcWDuCmaZtoXdt6i7nxQat/BWcGbS3s4QsHSAn
-	RNwtu3bU8ON6wnsv0TlPnvez3VNHYaM6xaoTx2nzgk8Jeg/sZh11XYNdLuxRdtw4ElifbZp8v07
-	rSEcz6ZRZwYrgq7NP7GdPUSbgNxQNd8qwr/p4NLUuU0caq+Dvd16rOeMszF5G9Nwg4Um3i46EBZ
-	W1bAuk5/Vf1/NlYN48/hqEQWG6eqQQCdrMRSwcQPYTpcNKcso/TJzXUMko6rufqHVhpWYjzHLnZ
-	7gjh2mWPtK9mZDReIsISkbrmCDCuay7LRjO7FeG6EmSrFl8HmsAsDphQEQesOJ3rT6DILRA3Ik6
-	uF3rUakrNBDktg/x4sbiTzqkyCSnKkDjgcjr+DvkiygKoYZocLABQ=
-X-Received: by 2002:a05:6a00:390e:b0:8f2:29ca:aba with SMTP id d2e1a72fcca58-8f274d70720mr4291890b3a.23.1798020743232;
-        Wed, 23 Dec 2026 02:12:23 -0800 (PST)
+        bh=TYgfMEl9SN1rsJtyUMFTKRmls/1+1tiCpXXeKl20GK0=;
+        b=z+oerjJLTjLZliFpRSud8MlSlHoTzH2WpuyPz9Lflc9XN8giEp+W/Q7tKdnoDeBK3e
+         KVEADfjI51uBb/Kdi0p8uJfxQf3+KdejNZJWu/h7yNSwqHKGF2uZu1N3DzWNlgyfxsgc
+         ScZ58y6k2JozTyaxTn/0lujDknQ/eOLvvN8pCo3NODxpXyfsWAQ8xGOFxYTEE6h5huCi
+         OYiGqes0kwJpm0kaopyceYmUys7lu7S3q+mAjazBaVQDxFEpuEGSfZjAtLuw7OhDHFrw
+         eVSCAejE2uCHX+mIDeBLisdZ1xY7+rzocTv8uS1sKSDbwQUTM3UfOdwB6KKQ82GJ+zh/
+         5WuQ==
+X-Gm-Message-State: AB4q+uGUVGoirq2MzwdfZgdVv/pUYaOqsQNm0btiF+cDzDmb0CC4nfCR
+	WjYfE79rG3cyVJnw8OuANha904Hhlr0aUH/POjo71BAQEsCn75iqYQwt0Xuw1Fsxi9bgulZtaD3
+	gfrwRjIdtPhp7GYrFp6TYvFthrDIvuVoVwT19CQhgWBJnN9CSvTbcKcfcjhJiRu8NO/jNjI/eeH
+	vUXxU9GBCG6J3hiInKnfNdALPLbSZTO+jRV9Y0gkHKvzPUCTZEgohBTZ3A3Nc5wCwsscjqo4SL5
+	DHVeLGEJIMMrXvCHHY=
+X-Gm-Gg: AZFdTZdATLO7YokAJXzWNRiVpnxADxMfWVKxLcgQMUjE6/BXXPsDYpWrdvBGprG7jWN
+	8zmpaZQBlrh/yHw7OX1TlzXaX0vZna27J879SQAyMwAcf6Ss1XuUq+/8kI/6KuiMDZuwHOJKqFY
+	mFhwsGaBBjUf1g/qezPMe/l3377y5LLD9ikgE60+bTV5aJlwV3m+2E7sUCpW18qFPXMYM+bOg3j
+	94isWaAIm2UY1aUlStPTToPONJRnut4Q6EThJBOBwIdvY+sVh2UR3f/0o2A/7gmkm1DhNkDLeVd
+	nEDYJaYC7ym0BtcTX+TScBH5YTzVOPK2XpCvL4mTA8JHe2YvNwVm07ENqB7onCqEv3W49Oqektc
+	KYGRjF+xZiyqOSYuuefwQLhcK0toFNJGgj93nWW9AOI7IXLchfIjiyYr3X+xV4XgiwWMqXgln7b
+	BMpVugzwmMFwxyqKoZNMwj3OJJdjzYq8gr5vEcNXUMEPN6qjTJpfo=
+X-Received: by 2002:a17:90b:33cc:b0:3b9:48d8:46d5 with SMTP id 98e67ed59e1d1-3bbbb7d3e31mr4530852a91.42.1798020747640;
+        Wed, 23 Dec 2026 02:12:27 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8f2460a31adsm285346b3a.2.2026.12.23.02.12.22
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b99fcc3ad6sm3353082a91.4.2026.12.23.02.12.27
         for <linux-scsi@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 23 Dec 2026 02:12:23 -0800 (PST)
+        Wed, 23 Dec 2026 02:12:27 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f17334f36fso16555665ad.3
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:12:21 -0800 (PST)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f79fd09dcdso1855905ad.2
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:12:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798020741; x=1798625541; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1798020746; x=1798625546; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+5LfaIJ8uB38doAtTsrPOtoNOaEFrhy2+4D5jF8YDow=;
-        b=Xp8yS3Zvq67i56LKOjrB2VHcpZUkFnQVDnvc5M/U+d4mkImO4Ftb3gPcUy4uaFxCt/
-         9pun6YOKt3ncqMisk8CwdVclPE/UKEfvHjyuZK2oU9m3whCpgjdszfYhwsc84X5xMQFl
-         Q3vxpjn2oGI7nvly3k9w4jj5BEmF92HqVR5Qg=
-X-Received: by 2002:a17:902:cec8:b0:2e2:d834:a40f with SMTP id d9443c01a7336-2f771d43c5emr44191325ad.9.1798020741121;
-        Wed, 23 Dec 2026 02:12:21 -0800 (PST)
-X-Received: by 2002:a17:902:cec8:b0:2e2:d834:a40f with SMTP id d9443c01a7336-2f771d43c5emr44191055ad.9.1798020740500;
-        Wed, 23 Dec 2026 02:12:20 -0800 (PST)
+        bh=TYgfMEl9SN1rsJtyUMFTKRmls/1+1tiCpXXeKl20GK0=;
+        b=Jawmkx2oJe+IN9fFY0HwmCIVxx2AhV8h4Bm58Az2Y0YHS7oNy8GmdhxF0mAiVOG+b/
+         juvW83f2A3nSs57lF61f4rz42vgOvGycV3Fi79CmhKp5flziz8XnAz4h4cTqJJlnPfBC
+         mtaPPLW4EW2IJeX6loLNaJc9eXXOEZjsg26K0=
+X-Received: by 2002:a17:902:e80c:b0:2f7:66f9:c653 with SMTP id d9443c01a7336-2f7722ea32emr52078205ad.39.1798020745723;
+        Wed, 23 Dec 2026 02:12:25 -0800 (PST)
+X-Received: by 2002:a17:902:e80c:b0:2f7:66f9:c653 with SMTP id d9443c01a7336-2f7722ea32emr52077905ad.39.1798020745096;
+        Wed, 23 Dec 2026 02:12:25 -0800 (PST)
 Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm18166995ad.32.2026.12.23.02.12.18
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm18166995ad.32.2026.12.23.02.12.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:12:20 -0800 (PST)
+        Wed, 23 Dec 2026 02:12:24 -0800 (PST)
 From: Sweeti Vandure <sweeti.vandure@broadcom.com>
 To: linux-scsi@vger.kernel.org,
 	"Martin K . Petersen" <mkp@kernel.org>
@@ -97,9 +97,9 @@ Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
 	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
 	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 03/12] scsi: megaraid_sas: free IOCTL SGE buffers using the saved DMA handle
-Date: Wed, 23 Dec 2026 23:52:07 +0530
-Message-ID: <20261223182216.16251-4-sweeti.vandure@broadcom.com>
+Subject: [PATCH v2 04/12] scsi: megaraid_sas: validate SR-IOV VF affiliation size before copying
+Date: Wed, 23 Dec 2026 23:52:08 +0530
+Message-ID: <20261223182216.16251-5-sweeti.vandure@broadcom.com>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
 References: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
@@ -115,79 +115,67 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The IOCTL SGE buffers are freed using the length and DMA address read
-back from the command frame, which firmware can still write to at that
-point, so a mismatched free is possible.
+The SR-IOV VF affiliation response is parsed and then copied into a
+fixed-size buffer using a firmware-supplied size and entry count,
+without checking them against the buffer's capacity, so an oversized
+report overflows the buffer.
 
-Save the DMA handle when the buffer is allocated and use that to free
-it instead.
+Reject a response whose size or LD count exceeds what the buffer can
+hold, and request a rescan instead, as is done when the DCMD fails.
+Copy the validated response and zero the remainder of the buffer so no
+stale entries from a previous, larger response are left behind.
 
-Fixes: c4a3e0a529ab ("[SCSI] MegaRAID SAS RAID: new driver")
+Fixes: 229fe47cd046 ("[SCSI] megaraid_sas: Add Dell PowerEdge VRTX SR-IOV VF support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
 ---
- drivers/scsi/megaraid/megaraid_sas_base.c | 27 ++++++++++++++---------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+Changes in v2:
+ - Reject a response whose size or ldCount exceeds the buffer instead
+   of clamping the copy, so a truncated map with an unclamped size or
+   ldCount is never stored. Zero the rest of the buffer after the copy.
+
+ drivers/scsi/megaraid/megaraid_sas_base.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
-index 5b4671403500..b88ee4daef48 100644
+index b88ee4daef48..7b5e3f196116 100644
 --- a/drivers/scsi/megaraid/megaraid_sas_base.c
 +++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-@@ -8275,6 +8275,7 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
- 	struct megasas_sge32 *kern_sge32 = NULL;
- 	struct megasas_cmd *cmd;
- 	void *kbuff_arr[MAX_IOCTL_SGE];
-+	dma_addr_t buf_handle_arr[MAX_IOCTL_SGE];
- 	dma_addr_t buf_handle = 0;
- 	int error = 0, i;
- 	void *sense = NULL;
-@@ -8285,6 +8286,7 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
- 	u32 sge_sz, sge_bytes;
- 
- 	memset(kbuff_arr, 0, sizeof(kbuff_arr));
-+	memset(buf_handle_arr, 0, sizeof(buf_handle_arr));
- 
- 	if (ioc->sge_count > MAX_IOCTL_SGE) {
- 		dev_printk(KERN_DEBUG, &instance->pdev->dev, "SGE count [%d] >  max limit [%d]\n",
-@@ -8401,6 +8403,7 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
- 			error = -ENOMEM;
- 			goto out;
- 		}
-+		buf_handle_arr[i] = buf_handle;
- 
- 		/*
- 		 * We don't change the dma_coherent_mask, so
-@@ -8523,16 +8526,20 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
- 
- 	for (i = 0; i < ioc->sge_count; i++) {
- 		if (kbuff_arr[i]) {
--			if (instance->consistent_mask_64bit)
--				dma_free_coherent(&instance->pdev->dev,
--					le32_to_cpu(kern_sge64[i].length),
--					kbuff_arr[i],
--					le64_to_cpu(kern_sge64[i].phys_addr));
--			else
--				dma_free_coherent(&instance->pdev->dev,
--					le32_to_cpu(kern_sge32[i].length),
--					kbuff_arr[i],
--					le32_to_cpu(kern_sge32[i].phys_addr));
-+			/*
-+			 * Free using the size/handle this function itself
-+			 * requested from dma_alloc_coherent(), not by
-+			 * re-reading kern_sge{32,64}[i] out of cmd->frame.
-+			 * cmd->frame is device-writable DMA-coherent memory;
-+			 * firmware may have altered the length/phys_addr
-+			 * fields by completion time, and dma_free_coherent()
-+			 * must be called with the exact (size, dma_handle)
-+			 * pair returned by the matching dma_alloc_coherent().
-+			 */
-+			dma_free_coherent(&instance->pdev->dev,
-+					  ioc->sgl[i].iov_len,
-+					  kbuff_arr[i],
-+					  buf_handle_arr[i]);
- 			kbuff_arr[i] = NULL;
- 		}
+@@ -2560,6 +2560,17 @@ static int megasas_get_ld_vf_affiliation_12(struct megasas_instance *instance,
  	}
+ 
+ 	if (!initial) {
++		if (new_affiliation->size > (MAX_LOGICAL_DRIVES + 1) *
++					    sizeof(struct MR_LD_VF_AFFILIATION) ||
++		    new_affiliation->ldCount > MAX_LOGICAL_DRIVES) {
++			dev_warn_ratelimited(&instance->pdev->dev,
++					     "SR-IOV: Invalid LD/VF affiliation (size %u, ldCount %u) for scsi%d\n",
++					     new_affiliation->size,
++					     new_affiliation->ldCount,
++					     instance->host->host_no);
++			retval = 1;
++			goto out;
++		}
+ 		if (!new_affiliation->ldCount) {
+ 			dev_warn(&instance->pdev->dev, "SR-IOV: Got new LD/VF "
+ 			       "affiliation for passive path for scsi%d\n",
+@@ -2627,10 +2638,16 @@ static int megasas_get_ld_vf_affiliation_12(struct megasas_instance *instance,
+ 	}
+ out:
+ 	if (doscan) {
++		u32 buf_sz = (MAX_LOGICAL_DRIVES + 1) *
++			     sizeof(struct MR_LD_VF_AFFILIATION);
++
+ 		dev_warn(&instance->pdev->dev, "SR-IOV: Got new LD/VF "
+ 		       "affiliation for scsi%d\n", instance->host->host_no);
++		/* new_affiliation->size was validated against buf_sz above */
+ 		memcpy(instance->vf_affiliation, new_affiliation,
+ 		       new_affiliation->size);
++		memset((u8 *)instance->vf_affiliation + new_affiliation->size,
++		       0, buf_sz - new_affiliation->size);
+ 		retval = 1;
+ 	}
+ 
 -- 
 2.52.1
 
