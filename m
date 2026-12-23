@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021354;
-	b=sxArZJf+vS1YuzFbQpEAEEE1ht7OREQz3DzUUNygKgS0O+XsHqMQkU7UffuR/eiRSEWQ
-	 XoazebUA5DVodbTs80QzyWrAeNgC0daAnri36t/A++brzWO7s0N3Dy2AhGq0AvcqiwMqT
-	 rqEh87VOrzW9+/Z4TSdXZYLeYfpu9qFyklUArNECu6EJygucy4++U6CKF826sciSSRva8
-	 uhGBORdsxvndnQ/e0NwO6p5j7I54zxNxkV/ahSvf08kmxtpXTEsjnTsfWQ1Mg4I7FZou2
-	 XvoE32kgUpiBXeQnb9vXzKA8S5l6NaZsLqf/C1gYEJAQabp3fk7XCAS9p+qA/nnluDg==
+	t=1798021464;
+	b=Jz13WXIegqxFJRVAFeUMi9qeW8gdhdMF0UsQ1BMyNLgpJRtjoa3YE88xjhzL7a5haPK7
+	 Kbp5zFudujSajc9H866HZONk4WWNDHhLxWwRv0ES7hWOnfxGlUWdOw2XtdyJwm13PFCyx
+	 Ekq10O1pM+vtODHQ0mHP2wE8mfUUSOoomAorHZAMRLAnRHnxTQ6bfN4D3edKwmzVtAh2H
+	 23mzKe3DgnXPEeGev8EnfCeQAjkZW0l5a1MsDSfOr7rLVH+8nxXRM6YhUayIWkCWLnG28
+	 fGPCAFlHRz1BooSaCG06VKxC18tEa71m9HLo67idD3JFbUd0i1/8g/GgnAdhI+FE7WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021464;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gvOcLqvvcxctQHQzS+KXGywoa9r1j7p1IN32joFXzO4=;
-	b=o4Bye7BjAm1DMFkuc4pSmvENUJxv/S96CjSC4yLgFV2gZq2aKdcMd1LMhV/Wl5MZi/EP
-	 rWK9j0tuWblscDL3ASlOHOcY8fw9jWpZr1cPwkkdlswhZK7KIxWyW1CQIl9DH/GpiuVXR
-	 pQRP1aQCkl5LhxF6j/VwklFhcmLsXGjhEgRNH21NUYBbHGxSxHUAZYWASXnMU7lJYANez
-	 bmYZbr9ABz9LOvc/ydA4r9XYINybxRBBd+t+qJxrp2xfS0Hr9InNdXxuQq/Ssx7DmPzlJ
-	 jW3N6ToDxQotiCqCLvDR0+XqxgiVe3oxWRHFlkqfNMRmYSn34yZbFbxxWM9vKn9SBsg==
+	bh=l958Okk00p85jBQ1zAmbzTgrWqfiyD6aHlDShvPhz8M=;
+	b=NIrgAaNhPd0l9wBANg+JUyLO9zyZwibIZmQV+O7zgIqtQ8zpo5YqzjIfwcPVHfQrS+mZ
+	 qT7YEzhg6qAVnxbmAUZmIEkzBMBv1sl0RUYZPFOmcPId3ZCvtoFNwM+bkxjHM7gjVvOpZ
+	 u2a8MLZobyjsYAUUgEG+VMfkIFfTDnWf0Jd4A1LyI9oSOSNVJCIQCeRTS5wk3dq/wYSRD
+	 usx8lqq6XtsNjoYnN5M7Om2hVG5dHjwxeVDzBDKsvd/9YxkU4OlEqEHH1cTKyAfHqXiWX
+	 sjJuHkgP2RN7cisMG2Fbnlrj2WNbYaE3JdU2H3NWNiUXlgVBtdbl7/FT8jp3B//ZTNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P40sse+5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9Uz46ui;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FBE606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A71E6606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P40sse+5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6E141F000D9;
-	Wed, 23 Dec 2026 10:22:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9Uz46ui
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5525A1F000DC;
+	Wed, 23 Dec 2026 10:24:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798021353;
-	bh=gvOcLqvvcxctQHQzS+KXGywoa9r1j7p1IN32joFXzO4=;
+	s=k20260515; t=1798021464;
+	bh=l958Okk00p85jBQ1zAmbzTgrWqfiyD6aHlDShvPhz8M=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=P40sse+5mlDcj3vHl3zw7adv5LZRTqXKNo8LsVuf/MTorFSgW+jlDGknQrxTTpTFp
-	 ySr46s2+ZEpHvTsrW8VsKjwaYW20Yzf95F+Qz5G+Lq3ZcRBgHuJ8FH/dM6/dmOQPZ6
-	 VRVIyPX2p91VBh61PuJluRcAxXTO4IjWsSr0d0hAuNo27wa+4JOAJ40x5pqFf5x6nG
-	 AjtvKlNIfmJF1wlaFvO1fooSeKNn+55YLnGrXvmvzjga1imlZorJuW0jO2Fg2pwjhJ
-	 lVN5d4GEJKQovGd+P2iKNKD5OiqPQbq+I+93imt/ajXS5luQeCmewaOyoGrX3irjBG
-	 +/FxjF1iQowtw==
-Message-ID: <sashiko-outbox-285911@kernel.org>
+	b=m9Uz46uiTfIzwS7diGOnvHYahs5/OYm9I9l4fXu/yQyh29I819V++FSnwvJj8PDO3
+	 yEwVabsyoYg1du+sxx9u+jZGwwNMR+E1acO3Cr11W0a5jO/UMf9vmOPBTi/zZVh928
+	 DoJSOALlPNoju1E53YSZ1GRVH9khITxgWXfo9LR5moC9+7yitWX3bBpUL+qIAMUt+t
+	 Qc20bkQB4AS7e0MI2tcS5XR/fQe9+AJ0Fw06/EoH/9bu6S0UsZjt0Pz5QWuviOW9MU
+	 fz9mvY2/HOlwifSAv41R2Uo7UcQlI+NP8qAWJ+OExnD1Cfbju8ceItk67kU2gkNgPf
+	 /TwWxqGk/O8MA==
+Message-ID: <sashiko-outbox-285916@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/12] scsi: megaraid_sas: validate SR-IOV VF
- affiliation size before copying
+Subject: Re: [PATCH v2 06/12] scsi: megaraid_sas: bound RAID map descriptor
+ element counts in MR_PopulateDrvRaidMap
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sweeti Vandure" <sweeti.vandure@broadcom.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261223182216.16251-5-sweeti.vandure@broadcom.com>
+In-Reply-To: <20261223182216.16251-7-sweeti.vandure@broadcom.com>
 References: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
- <20261223182216.16251-5-sweeti.vandure@broadcom.com>
+ <20261223182216.16251-7-sweeti.vandure@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,85 +60,139 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 10:22:33 +0000
+Date: Wed, 23 Dec 2026 10:24:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: megaraid_sas: DMA double-fetch underflow in VF
-  affiliation copy
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] scsi: megaraid_sas: MR_PopulateDrvRaidMap() leaves partial
+  map on error
+- [Medium] scsi: megaraid_sas: hardirq/host_lock storm on dynamic RAID
+  map rejection
+- [Low] scsi: megaraid_sas: duplicate bounds-check blocks in
+  MR_PopulateDrvRaidMap()
+- [Low] scsi: megaraid_sas: missing READ_ONCE() on DMA desc_elems count
 --
 
-commit f8336b4b04aad3fbc61708cb55517407c7a40920
+commit 14ef50049561618961542ae5430f3e41929576a7
 Author: Sweeti Vandure <sweeti.vandure@broadcom.com>
 
-scsi: megaraid_sas: validate SR-IOV VF affiliation size before copying
+scsi: megaraid_sas: bound RAID map descriptor element counts in MR_Populate=
+DrvRaidMap
 
-This commit validates the firmware-supplied size and LD count of the
-SR-IOV VF affiliation response against the buffer capacity in
-megasas_get_ld_vf_affiliation_12(), rejects oversized responses, and
-zeros the unused tail of instance->vf_affiliation after copying.
+This commit validates firmware-supplied descriptor element counts against
+their destination array capacities in MR_PopulateDrvRaidMap(), returning 1
+if any descriptor exceeds its limit.
 
-> diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/meg=
-araid/megaraid_sas_base.c
-> index ef16d4300b67e..c073023720343 100644
-> --- a/drivers/scsi/megaraid/megaraid_sas_base.c
-> +++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-> @@ -2560,6 +2560,17 @@ static int megasas_get_ld_vf_affiliation_12(struct=
- megasas_instance *instance,
->  	}
+> diff --git a/drivers/scsi/megaraid/megaraid_sas_fp.c b/drivers/scsi/megar=
+aid/megaraid_sas_fp.c
+> index b8b388a4e28ff..394a1a41323ee 100644
+> --- a/drivers/scsi/megaraid/megaraid_sas_fp.c
+> +++ b/drivers/scsi/megaraid/megaraid_sas_fp.c
+> @@ -195,34 +195,60 @@ static int MR_PopulateDrvRaidMap(struct megasas_ins=
+tance *instance, u64 map_id)
+>  			le32_to_cpu(fw_map_dyn->desc_table_size);
 > =20
->  	if (!initial) {
-> +		if (new_affiliation->size > (MAX_LOGICAL_DRIVES + 1) *
-> +					    sizeof(struct MR_LD_VF_AFFILIATION) ||
-> +		    new_affiliation->ldCount > MAX_LOGICAL_DRIVES) {
-> +			dev_warn_ratelimited(&instance->pdev->dev,
-> +					     "SR-IOV: Invalid LD/VF affiliation (size %u, ldCount %u) for s=
-csi%d\n",
-> +					     new_affiliation->size,
-> +					     new_affiliation->ldCount,
-> +					     instance->host->host_no);
-> +			retval =3D 1;
-> +			goto out;
-> +		}
->  		if (!new_affiliation->ldCount) {
->  			dev_warn(&instance->pdev->dev, "SR-IOV: Got new LD/VF "
->  			       "affiliation for passive path for scsi%d\n",
-> @@ -2627,10 +2638,16 @@ static int megasas_get_ld_vf_affiliation_12(struc=
-t megasas_instance *instance,
->  	}
->  out:
->  	if (doscan) {
-> +		u32 buf_sz =3D (MAX_LOGICAL_DRIVES + 1) *
-> +			     sizeof(struct MR_LD_VF_AFFILIATION);
+>  		for (i =3D 0; i < le32_to_cpu(fw_map_dyn->desc_table_num_elements); ++=
+i) {
+> +			u32 desc_elems =3D le32_to_cpu(desc_table->raid_map_desc_elements);
+
+[Severity: Low]
+Should desc_table->raid_map_desc_elements be read with READ_ONCE()?
+
+desc_table points into fusion->ld_map[], which is DMA-coherent memory.
+Without READ_ONCE(), the compiler is free to reload the count from DMA
+memory after the bounds check (for example across the ldTgtIdToLd loop),
+allowing a concurrent DMA write to bypass the check.
+
 > +
->  		dev_warn(&instance->pdev->dev, "SR-IOV: Got new LD/VF "
->  		       "affiliation for scsi%d\n", instance->host->host_no);
-> +		/* new_affiliation->size was validated against buf_sz above */
->  		memcpy(instance->vf_affiliation, new_affiliation,
->  		       new_affiliation->size);
-> +		memset((u8 *)instance->vf_affiliation + new_affiliation->size,
-> +		       0, buf_sz - new_affiliation->size);
->  		retval =3D 1;
->  	}
+>  			switch (le32_to_cpu(desc_table->raid_map_desc_type)) {
+>  			case RAID_MAP_DESC_TYPE_DEVHDL_INFO:
+> +				if (desc_elems > MAX_RAIDMAP_PHYSICAL_DEVICES_DYN) {
+> +					dev_warn_ratelimited(&instance->pdev->dev,
+> +							     "RAID map descriptor has too many elements (%u)\n",
+> +							     desc_elems);
+> +					return 1;
+> +				}
 
 [Severity: Medium]
-Can a concurrent DMA write to new_affiliation->size still overflow
-instance->vf_affiliation and underflow the memset() length?
+Can returning 1 here trigger an unbounded hardirq and host_lock storm on
+async map updates?
 
-new_affiliation is allocated with dma_alloc_coherent() and remains mapped
-to the device until dma_free_coherent() at the end of
-megasas_get_ld_vf_affiliation_12().
+When an async RAID map update completes via megasas_isr_fusion() ->
+complete_cmd_fusion() -> megasas_complete_cmd(), megasas_complete_cmd()
+runs under host_lock in hardirq context and still calls
+megasas_sync_map_info() when MR_ValidateMapInfo() fails:
 
-If the device or hypervisor raises new_affiliation->size above buf_sz
-after validation, the re-reads in memcpy() and memset() overflow
-instance->vf_affiliation and cause the u32 subtraction
-buf_sz - new_affiliation->size to underflow.
+drivers/scsi/megaraid/megaraid_sas_base.c:megasas_complete_cmd() {
+    ...
+			if (status =3D=3D MFI_STAT_OK &&
+			    (MR_ValidateMapInfo(instance, (instance->map_id + 1)))) {
+				instance->map_id++;
+				fusion->fast_path_io =3D 1;
+			} else {
+				fusion->fast_path_io =3D 0;
+			}
 
-new_affiliation->ldCount is also re-read directly from DMA memory in the
-affiliation comparison loops after validation.  Reading size and ldCount
-once with READ_ONCE() into local variables and using those locals for
-validation, loops, memcpy(), and memset() would avoid the double fetch.
+			if (instance->adapter_type >=3D INVADER_SERIES)
+				megasas_set_ld_removed_by_fw(instance);
+
+			megasas_sync_map_info(instance);
+    ...
+}
+
+Because instance->map_id is not incremented on failure,
+megasas_sync_map_info() re-submits MR_DCMD_LD_MAP_GET_INFO with
+MEGASAS_DCMD_MBOX_PEND_FLAG using the old map's stale sequence numbers.
+Firmware then immediately completes the DCMD again with the same oversized
+map, repeatedly memsetting drv_map (~1.33 MiB) and fusion->max_map_sz
+under host_lock in hardirq context and starving SCSI I/O.  Skipping
+megasas_sync_map_info() on validation failure, as the boot and resume
+paths already do, would avoid the loop.
+
+[ ... ]
+
+>  			case RAID_MAP_DESC_TYPE_TGTID_INFO:
+> +				if (desc_elems > MAX_LOGICAL_DRIVES_DYN) {
+> +					dev_warn_ratelimited(&instance->pdev->dev,
+> +							     "RAID map descriptor has too many elements (%u)\n",
+> +							     desc_elems);
+> +					return 1;
+> +				}
+
+[Severity: Low]
+This six-line bounds check and warning block is duplicated across all four
+switch cases, and none of the warnings report which descriptor type failed
+or what limit was exceeded.  Could these share an error path that logs the
+descriptor type, desc_elems, and capacity limit?
+
+[ ... ]
+
+>  			case RAID_MAP_DESC_TYPE_SPAN_INFO:
+> +				if (desc_elems > MAX_LOGICAL_DRIVES_DYN) {
+> +					dev_warn_ratelimited(&instance->pdev->dev,
+> +							     "RAID map descriptor has too many elements (%u)\n",
+> +							     desc_elems);
+> +					return 1;
+> +				}
+
+[Severity: Medium]
+Does returning 1 mid-loop leave fusion->ld_drv_map[instance->map_id & 1]
+partially populated?
+
+MR_PopulateDrvRaidMap() writes header fields and earlier descriptors
+(including ldTgtIdToLd) before reaching ARRAY_INFO or SPAN_INFO, so a
+failure here leaves valid LD indices in ldTgtIdToLd while ldSpanMap stays
+zeroed.  On in-place callers like megasas_get_map_info() during probe or
+resume, non-fast-path consumers such as
+megasas_set_dynamic_target_properties() and megasas_build_ldio_fusion() do
+not check fusion->fast_path_io and rely on ldTgtIdToLd remaining 0xffff,
+so they configure LD properties and I/O routing from zeroed or rejected
+map data.
+
+Validating all descriptors in a pre-pass, or resetting drv_map to zero and
+ldTgtIdToLd to 0xff on a shared error label before returning 1, would
+match the other RAID map layouts.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223182216.1625=
-1-1-sweeti.vandure@broadcom.com?part=3D4
+1-1-sweeti.vandure@broadcom.com?part=3D6
