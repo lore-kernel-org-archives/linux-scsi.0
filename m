@@ -1,104 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020778;
-	b=4rCelg6uyUhUye7+hzwpuUOGOq0xUF2pfsfplLLZaUg+mleW44TdmB08/6ExTsaP0MVd
-	 Srl8z6Sha/5hSGtRXLm3hNaTy5HjtprJy30GJg5A4yGbUk5DO01pIelK1o6zCk6/4Zish
-	 V87W024bBPOf1w8ct5p7AjkheDsRxYqtpD0JsGefSuJOA9sEzmBEsxABcoL1Gb8pEPJb4
-	 fTEiQhDI2WOe7WiwqY/r7bepKlD+SynAsd2Y9ic0zwYbVhHPvgXc/KwuTG+vGK5+06wLn
-	 2pqq5M+cKpCREe+Esl4EvKIEutyYzDuqXb7clclx1/bfv/9KHfkpn8o19/nbI4yh8cw==
+	t=1798020784;
+	b=dNd41UjbBYv06UP/gCz/xVMMhU/hUYubS3+pdvxBLn+3/zWwUdl0NG14aSapOfgoPB3x
+	 z7FpAK23Y3/8DAW+ygqo5ePvpP6IS5JnDnCebxsjamog0wmiAwPS+Sc6M/+sDg1G0rqCW
+	 K91qMxvzLpJ9ftqetHX3f+HwFCtpJ7zA00qeGmiKEfbfMMnljeNzTGoizG+sJTrWk09dN
+	 fp22CmnLVcxVN4F9Ik2bQG+c/+1yIkGxl/uRJIQfPajwivQOZKN+Vgp6FohAejEDNStao
+	 C5VJzALTn6Jr7n6A5vcS2LRXXMDz3qaZdflY/tK7SI5AtpmMtUEruly6IUgOFcZ9DtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020784;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=3BCuNXdXl5uKMkF0ekEqlr0CDowZs3cIQtQ7w6f4Og4=;
-	b=Xa2jxyS6PXfks7YUjdMpjLM50JIXJVZkr09BagBP4HC8HmKw+hI0BFRvLzbRrYs6oXDZ
-	 oSOoiiFYyUpMus4GPUqLd8oaGv6773Yf3KOPa4DQOOho8mu1xnj1eFKBt6fLmCBtek6m/
-	 vSkM2gCrq2+6hnhUecI5IffATad0VJ0gMT0hBbwZso5dn7LSwEQT4CqnIr4lvP3CBmeTK
-	 4PFICJ9Ap2/APZ8R/wlfHg3VnsUPYpur3JPXQ2wFRG8wtBBuSx+264AlLcLstJnSJKT1y
-	 aFnhIxhyjSEXokSBkQDPqrCJgOBfbNx2W6EbMatSnio5xtUPTazSxpyPN44NGDyCQAg==
+	bh=AWHfbIH1JoQaoM0WmqNrXE5G+XzTBGM9iT3UTTemsqs=;
+	b=UdrEjhTR3I7v0pn4dEhD1QKeMYsSBYxByQBZPMkZLrFpuUkirByhnz+qsvwxozy0ct8S
+	 zyjJdOZhapYGxukNXuEomz/1ND1m8jmyYWK3aNZinxXPHm/mh9+kLriZ0IyVbyW22vmmd
+	 iOnN2pcBzu/UeBUIMPhUv8+kpvIqu3jT1GZhZmL6k1tD6go+ZO35TUCihXWdzu6raWfh2
+	 ewCEBufKNzAUlYpt75Cc6S3W6DG/I19c8kftm+Q2o9HrYrXQaL0LnjTgy3sPi1G09rM+H
+	 NNF6KOH/QdYOttOw/hJVtccDsgWRmsNpPXbRyzGofX+2ispGfLy3tqbzAEZOEViv+vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=H03c2uKf;
-	arc=none smtp.remote-ip=209.85.128.228
-Received: from mail-yw1-f228.google.com (mail-yw1-f228.google.com [209.85.128.228])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dBNCqOrM;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BBE606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78BBE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A02A4606A333
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:13:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A02A4606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=H03c2uKf
-Received: by mail-yw1-f228.google.com with SMTP id 00721157ae682-8b7d25a7276so14637787b3.3
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:12:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dBNCqOrM
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3bbce259cf9so881104a91.1
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:13:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798020777; x=1798625577;
+        d=1e100.net; s=20260707; t=1798020783; x=1798625583;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3BCuNXdXl5uKMkF0ekEqlr0CDowZs3cIQtQ7w6f4Og4=;
-        b=pFBbWsi9pkyaeEpxF0VxxQ2m0+JL8vvbtskuNc31c25f73lg1MkgnZeffluaT2dRRW
-         7p2ee2wtBfMXYUCsDwSs7YbRMc+vUwiJt5e17BBv54m5OPkQIdMggGXKj36syaGgxabS
-         ZvQufdsAPfzko2PRbdXsdRmBJXLErmEmtXEAAJrUF2OE/O9Sz2Mb2IJEG9c1oDBJwh1V
-         FjAjqwTCKKxd7jnFwqN/ncII0R+U9J86X4P8i3rOU88nz7Zc2bkqepv1wR6HspJBhkBB
-         xY97g57HfiQ/HPMB8Y8NN8WDXEq0XY1Rpe6awsMJapsPl2mZxBTw8O84S6uIw9g1PPkR
-         Guow==
-X-Gm-Message-State: AB4q+uHiHuxk4cD8nTcfBakPPV/rw2SFudsiueI1UyjfEBS7NQ+ps3yC
-	d69QnSAYyUSfW66Pd+wsQVffAfSvHKt9qNG6hz/N4UrMfugR2edUyA2KUsah8eX+bGuMfAF4D0z
-	CWegpmF11Wkc2O1wULfTsrxvLzJK+bQoc7d/3tb4vlpFwNvn2WZE600V8+gfbXODPO5c0+ogJqk
-	dWyszc2GsHVkmTFItMn7Ap3mGZVf39LWVNQuDd1atO4xsB/y09SJCdrGQ5m1tBwHr4lA59W5h4e
-	fYXLcbtpq1yPUS4Qss=
-X-Gm-Gg: AZFdTZeUoZ+yjPop43a3UW+q7PcrEzMa60/mPkwjFUAB5Hwrhus05Q6BoIuNuieTDZ+
-	VyVEGMFrLSDGq8FsUBOQvqqcNltxCriqkC/W6aVnY+4ZWqA4XhZ/70qA03y6G0cUMFt4oYo9ZBx
-	ieI3n4vMJiEC+kvvonumBYMo5sjI1uYpgv5z4njUiBviuBG4keMf+9py8RLjfD3TkND7jYAu4OC
-	mSbmwSjz9KfKlaO+OEPg0FAznB9ksjLXRYK/xgEBd7SyxDE7gfwAohckTpvEHbv1gFuAmPLmxKX
-	LbbdkSCLojD6sNjdrh9pRgaWMfHroV/1nkwn2rQ9hZhACX/SmHiNpFquuoa3Y310zqaxiCjqTpW
-	s360+4elg1GXHJm3rHSzHIB0Q+kbgsD/kNW0PlTkhj3rXypKRFidgQ/7S+snV0/wbHEovY36Idl
-	Tg7HEv3aO/n83KDTcP1/uIJayxoler+mKckdPYeHlsnXeVgj8rDTI=
-X-Received: by 2002:a05:690e:1189:b0:682:f7c:ecb7 with SMTP id 956f58d0204a3-6820f7cee75mr1573600d50.7.1798020777413;
-        Wed, 23 Dec 2026 02:12:57 -0800 (PST)
+        bh=AWHfbIH1JoQaoM0WmqNrXE5G+XzTBGM9iT3UTTemsqs=;
+        b=M5uJRbeMve227vOvelt8nzqk5ioynGREC/IxKM5yGi9M4sES8X9s7qSjdugYGGdkKv
+         4fku0C6Ph09celANUs+KlkRkIUZUN+K/XpF1ZZYd+mIUstRCtDh1RzeKoLo9aYYTuqN0
+         ZPBhAhAfcTH2Wh53z//AvGIjCOCHD7vPTbiwFpcwraJZJD1MYt7O7zHtbISliE5kJS+L
+         OePSXoGGw8Kqd0p/TQfsq3N+Jfq5a68CPKpEtcQv5yegplUtwpkgvSfCL9nNNgFzuDtQ
+         q6Rs9MQVGH6qo+CWLfqLGZtU62R2ww3xGA9pJ4o65gig36cTPiutc7aUwOAAQoOj3KQi
+         YPOQ==
+X-Gm-Message-State: AB4q+uGTIYgIFMsKD9rTKvgxOmNDoXv7Z2EvvtbmQNf9IVTpiAQSW346
+	4uOIWV048v6Htid5cF0/SQWpMwxWIjIfVUWlE6tE8bMI6XV1PS7WekHkx/RCGccJ9B2ghOUdkVP
+	Z0F8OYwrY4xtSYdrqcjh9MIy02qOmVSey4uO1/jJs94gsuPG3HmcNnZl9UQu6uI//240JTZnGek
+	MMKpGNQ/4SoMlPFfyEift1fLme0pN+GAJxTtVX/rGtLWtCxmVqhk4yPm401T93eQ0ktQ8r3TPRY
+	DNUcLhSwPevgjQDqf8=
+X-Gm-Gg: AZFdTZf6jLwysLokzaJiVYYy3jSRbNzY3u7hdnLYHyyxj6mntZ7S8Qn1ZiN2is2zYVB
+	3ETP6YYhuYXJ/4Sgp0pc+dhDtydlGBaqHZrpW6zsVCjgPSWk7/SM0kpb4sRnVxtcc2+8vNVfw9u
+	932We4liW7JcvWOen15E25o2iFd/B6ZEYRR6HeQHbUJxD5aD0LdBvZwoydLdIjeFfFdpReJjOrL
+	BsspSTjQ2C+7kRSiE0dMz/yMTgrJANhM+7pf2Afk2zukARrHHI1AqGvJK6+zAAe0IG4BysTxjf7
+	njlJt5NCgB8+ewe2KZdXrG/QmANxsBNgbCBEo9K3TYLKnH/uoMM18oBo0ywrtRn1RE2wvMzkoNY
+	V0sv3LvMWk/dHG1e5VjpWs20t7AwejATjvz1aSmcPuTxMOgrGtjX9Jju/4vSzoAOGCKZbMbNZsg
+	ZwlLiKojmkyrakWiw2b2D/hVuzL7PrMV6f2MON9DL/PMxGEKfeqH4=
+X-Received: by 2002:a17:90b:588b:b0:3bb:97b9:9829 with SMTP id 98e67ed59e1d1-3bbbb482f97mr3031519a91.18.1798020782633;
+        Wed, 23 Dec 2026 02:13:02 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-681d94a5821sm430318d50.12.2026.12.23.02.12.57
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c9340f6bsm7284413a91.3.2026.12.23.02.13.02
         for <linux-scsi@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 23 Dec 2026 02:12:57 -0800 (PST)
+        Wed, 23 Dec 2026 02:13:02 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f716ab12f6so23736255ad.0
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:12:57 -0800 (PST)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd65070d3feso1156135a12.0
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:13:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798020776; x=1798625576; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1798020781; x=1798625581; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3BCuNXdXl5uKMkF0ekEqlr0CDowZs3cIQtQ7w6f4Og4=;
-        b=H03c2uKf0VbuxcXmKEQqppkR7HzruDyU3bgvKyCFfnk1hTHfOMNo17Z/c7KOynHtFX
-         W2jD6eQ+w6NgaTmQ+NmHKNlieTeIhwcbntna/CIRRBYXPIZnEmHXB7eI4gUwjziaeKhn
-         xn7ph7kvPg/2nlzowiMvfHucnI0ONh9lLmbHw=
-X-Received: by 2002:a17:903:298f:b0:2f7:66f9:c648 with SMTP id d9443c01a7336-2f772142fd1mr45003295ad.34.1798020776282;
-        Wed, 23 Dec 2026 02:12:56 -0800 (PST)
-X-Received: by 2002:a17:903:298f:b0:2f7:66f9:c648 with SMTP id d9443c01a7336-2f772142fd1mr45003045ad.34.1798020775746;
-        Wed, 23 Dec 2026 02:12:55 -0800 (PST)
+        bh=AWHfbIH1JoQaoM0WmqNrXE5G+XzTBGM9iT3UTTemsqs=;
+        b=dBNCqOrMwbgvx/9p5xQGoO57/fcStQ6fyiEj1Y+18ga9m1QZ2YHpzaB4zTTsT1Hsnz
+         /3bFbq/IlN+aKUzCNGvtXfjMc+8hOiYX/uk/HXgdT6V0WraC6Btl/UtY/iOu46wYS0BW
+         kBwf74bD5gx6AT9mhQVbDx5WL9ReiBDSSymKY=
+X-Received: by 2002:a17:903:22d1:b0:2f7:6018:ce1c with SMTP id d9443c01a7336-2f7658899e9mr43467555ad.12.1798020781099;
+        Wed, 23 Dec 2026 02:13:01 -0800 (PST)
+X-Received: by 2002:a17:903:22d1:b0:2f7:6018:ce1c with SMTP id d9443c01a7336-2f7658899e9mr43467375ad.12.1798020780492;
+        Wed, 23 Dec 2026 02:13:00 -0800 (PST)
 Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm18166995ad.32.2026.12.23.02.12.53
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm18166995ad.32.2026.12.23.02.12.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:12:55 -0800 (PST)
+        Wed, 23 Dec 2026 02:12:59 -0800 (PST)
 From: Sweeti Vandure <sweeti.vandure@broadcom.com>
 To: linux-scsi@vger.kernel.org,
 	"Martin K . Petersen" <mkp@kernel.org>
 Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
 	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
-	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>
-Subject: [PATCH v2 11/12] scsi: megaraid_sas: fix incorrect struct type in megasas_debugfs_release()
-Date: Wed, 23 Dec 2026 23:52:15 +0530
-Message-ID: <20261223182216.16251-12-sweeti.vandure@broadcom.com>
+	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 12/12] scsi: megaraid_sas: validate host_device_list count before use as loop bound
+Date: Wed, 23 Dec 2026 23:52:16 +0530
+Message-ID: <20261223182216.16251-13-sweeti.vandure@broadcom.com>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
 References: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
@@ -114,31 +115,77 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The debugfs release handler reads back private data using a type that
-is never defined anywhere, instead of the type actually used to
-allocate it.
+The host-device-list rescan loop uses a firmware-written count value
+directly as a loop bound without byte-swapping it or checking it
+against the buffer's actual capacity, so an out-of-range value drives
+the loop past the end of the allocated list.
 
-Use the correct type.
+Byte-swap the count and, if it exceeds the buffer's capacity, ignore
+the device list but still run the PD and VD channel scans, which do
+not depend on it. Read the count with READ_ONCE() and re-check it
+against the index on each iteration, since the buffer is shared with
+the device list query and can be refilled while the loop sleeps in
+scsi_add_device().
 
-Fixes: ba53572bf02d ("scsi: megaraid_sas: Export RAID map through debugfs")
+Fixes: f6fe57310811 ("scsi: megaraid_sas: Add support for DEVICE_LIST DCMD in driver")
+Cc: stable@vger.kernel.org
 Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
 ---
- drivers/scsi/megaraid/megaraid_sas_debugfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+ - Use dev_warn_ratelimited() for the invalid count message.
+ - Read the count with READ_ONCE() and re-check it against the index
+   on every iteration, as the buffer can be refilled while the loop
+   sleeps in scsi_add_device().
+ - On an invalid count, ignore only the device list instead of
+   returning, so the PD and VD channel scans still run.
 
-diff --git a/drivers/scsi/megaraid/megaraid_sas_debugfs.c b/drivers/scsi/megaraid/megaraid_sas_debugfs.c
-index 81698cd83f5a..80725749b316 100644
---- a/drivers/scsi/megaraid/megaraid_sas_debugfs.c
-+++ b/drivers/scsi/megaraid/megaraid_sas_debugfs.c
-@@ -79,7 +79,7 @@ megasas_debugfs_raidmap_open(struct inode *inode, struct file *file)
- static int
- megasas_debugfs_release(struct inode *inode, struct file *file)
- {
--	struct megasas_debug_buffer *debug = file->private_data;
-+	struct megasas_debugfs_buffer *debug = file->private_data;
+ drivers/scsi/megaraid/megaraid_sas_base.c | 26 ++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
+index 50bf6e8b0ff2..524484ebb4e4 100644
+--- a/drivers/scsi/megaraid/megaraid_sas_base.c
++++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+@@ -8920,6 +8920,7 @@ void megasas_add_remove_devices(struct megasas_instance *instance,
+ 	u16 pd_index = 0;
+ 	u16 ld_index = 0;
+ 	u16 channel = 0, id = 0;
++	u32 count;
+ 	struct Scsi_Host *host;
+ 	struct scsi_device *sdev1;
+ 	struct MR_HOST_DEVICE_LIST *targetid_list = NULL;
+@@ -8929,7 +8930,30 @@ void megasas_add_remove_devices(struct megasas_instance *instance,
  
- 	if (!debug)
- 		return 0;
+ 	if (instance->enable_fw_dev_list) {
+ 		targetid_list = instance->host_device_list_buf;
+-		for (i = 0; i < targetid_list->count; i++) {
++
++		/*
++		 * count is a firmware-written __le32 field in a DMA-coherent
++		 * buffer. Used raw as a loop bound it is never byte-swapped
++		 * and never checked against the buffer's actual capacity, so
++		 * a firmware-supplied out-of-range value drives the loop
++		 * below to read past host_device_list[].
++		 */
++		count = le32_to_cpu(READ_ONCE(targetid_list->count));
++		if (count > (MEGASAS_MAX_PD + MAX_LOGICAL_DRIVES_EXT)) {
++			dev_warn_ratelimited(&instance->pdev->dev,
++					     "Invalid host_device_list count %u; ignoring the device list\n",
++					     count);
++			count = 0;
++		}
++
++		for (i = 0; i < count; i++) {
++			/*
++			 * The buffer is shared with the device list query and
++			 * may be refilled while scsi_add_device() sleeps below;
++			 * never index past the count it currently holds.
++			 */
++			if (i >= le32_to_cpu(READ_ONCE(targetid_list->count)))
++				break;
+ 			targetid_entry = &targetid_list->host_device_list[i];
+ 			if (targetid_entry->flags.u.bits.is_sys_pd) {
+ 				channel = le16_to_cpu(targetid_entry->target_id) /
 -- 
 2.52.1
 
