@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013793;
-	b=XeU1TyCRkdvKd6lbkwk0lPAbGE/rYc3MZiPiXlUEpH5FkOmxlTZ0G3m4+wPIQNcng2DO
-	 O9ZJ52mDzmDF7t99xznv/+BlI/aeSoorfqF+iFaIUyehrfkAs+yruJP4y6m9d1KTqEhQ6
-	 6G6kmP/2fiRcG0AfBEJrwFJDFCcAf71BJ8NyOFgS9R0T+qWoMqmd8v2nR40fVAaz5PEOD
-	 E+5WmwO2JPUmFhtul/NMTRcdm6K/xEN0ESf+qSopUr6+Hxk06oSEo8I4p/ksM9sd235u5
-	 6brZY1VxR6THH8Z97T/a98ONiLYEIv5qSqoE/KjkkaSOFnhGg3MgA9xWPTybHRMNh3Q==
+	t=1798013814;
+	b=L01CqbyShbJ8LXs55crXyS2zaofioZaDxar7tMw4uTEUyXFv6w6cD6nitaqBAlWYuBby
+	 EXb7g+mTAlj+U2TUwOMztzsqtxiPK5w7D/r/sPLwOpsYLOTAenAu3qfLhA9Gffu3NkuDh
+	 a22xIilNk7nzzZBG1/RbW36Fo+6JwIAIWMUg4EWYm7gLyhKgir2Qvpn5vo6QnnmJS69Go
+	 lr9JQ/VqT4BtMnnTHhf//mQlhNmtm8PYnNx63baMNG+npbG6pnMoPGAdk4SISZJtIJCut
+	 ElZqcumE8biouLwQmoq7hSoerICY5NJSE1lmA2aVWqLUVwnR2MungymZsag0hIKdvZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013793;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=n7RpT5kWnePXomPaQc/T1N9iLMeu3Hc6q47y2HjqkBQ=;
-	b=dBQlbY5PiKSGC+LlTiQf0frda11Fboq9NAxytsLixlPVlIFP1/prpzAaLHTEJZE9ygTh
-	 NigKimDFIAKncFO/LaMBZeeDoj/xXPWavKOa+eqdgPQHqMGJDs/H4vmnsZ4AY6yl1CbBY
-	 nTHTTxFHjV5YLvmGVH0E7s0N9vydAcCEHdRj+/1qYWDkL+bnA/tNQ+a/EDbZ62hSTFYtu
-	 UVCMVB3Sg0aOUgNr8NiXz2XW7u1sDX8FZXPBLVzJ2uxOjXyp+4TH61GfB+QCxrA6ILUuF
-	 q4sheQJ+Zc9DHDwbCMzLy42lQp+tpzcEUwjYtvRFlEmSDzp+8eQiYJtsmXnnS4JlCbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013814;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZpJMSCdLCsDYFtH2cLSeMmuQ3rbkIi/wKPm7nMj2h4w=;
+	b=xFCpqtdWrfSrDd2fnE9sWTjLhHlM93e8Z7SRbJ0fubReJN9RUl0dFsMnbk0N0kEGmRPL
+	 osFclsUDakioO7zkavvFdhUKaZDgP5Ni7PCCPACwKcp2yVwtPm3y0ycfoHpLbDcLh/vmg
+	 yGsdOGZOiQ29NcacVSUzxpg/ux6H5ovkuWuXVKufvpEsgAuWtoK1qWjEbHBlJEh+gJqAm
+	 i6h59kp3/7RrbifG/vPD/XN8ba+x7WUrKyIMZpzu4fT9vKIymP4BXY4i88bpn6STWA91f
+	 SvRQj3K+Dr8J2wFQnwfLepqW5ycAHfql9yNp9go8HM54ePOWhDyGfFynZ/4jwaPVTzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VI2e0Ey1;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSXPK05c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291D1606A33A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291D1606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07465606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VI2e0Ey1
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d03109f4cso1758169eec.0
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 00:16:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798013792; x=1798618592; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n7RpT5kWnePXomPaQc/T1N9iLMeu3Hc6q47y2HjqkBQ=;
-        b=VI2e0Ey16ttjgyTYvgzzldam/B1KkAfKh4dhQ9cJpImmp5HTs0OMI38MrX73bqqqHr
-         rG3mEcZYw7iDick9MQwZeZMeZu2TSB/ue3vSvcaJsxBHBQzRi/gAITIyj+BXg5zlfqIR
-         GVWpgaZcXxPz8sWZfD6FXoUsStr6Y0kVuWl93X/9DZJXMSq1j7BXggwUfMHvqrowrDwJ
-         09qLtyOzr0az2AW99cjKB/kIndoQ6GtwruH5fKsfjHJO+ldZpbRL/Bi+YMnNTJ3r51iB
-         d+PsyqX+aCFuPouE2s6oquIOuWc6oDeGJObJ51dypWR9f8wKN0bNdHcQ8z8UlzLTXhKa
-         xMFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798013792; x=1798618592;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n7RpT5kWnePXomPaQc/T1N9iLMeu3Hc6q47y2HjqkBQ=;
-        b=Su4DSnklMY7j4/ttEnTvL1m7UjEfz+73tg5+jJsnW8p7QGwbx6omGxVfP3ANC9/xMJ
-         zztkaNqVI6RaNhpZSa+MT6GR46EjXJ7GuKoKapPjRaTQePZLCVgMpV6eaQEU0NO4/mPn
-         vWQCk8FWhftQJmrhILW6LHxhNQ044ry6AEamdZAhQfBMAfFT08JekWgoinBX1xfNHach
-         doND3t0z+X04X9MgUliMLB6LZlwtT7QUnMyBPqGgCgIuf5JFS0jvb1Lh6bLuNdeOt6Cl
-         dmtQf5wluJkK9dBajfpqbrIWa9XrNU/9oxzW7Tw9K7LfpR/veDMVBTijNXnPXrIYCXLW
-         99hQ==
-X-Forwarded-Encrypted: i=1; AL+hErGiUWF1twHOZhiRZqzbGTnm56IsAoRmOqxzG/50QO/udVroJPkjyYxFTUxvU7DLo2T0eLiH1yFaJaP0@vger.kernel.org
-X-Gm-Message-State: AB4q+uENEX/3veGfKRJHR0kNkXfYXKhzIMtXzwxmx93Ojoee7J1U+MFW
-	c4twn5FN723BVTaPHMtYVOlt1sYpT6MHJnZguOb1m00K6spJESnfxURdpMHAury3
-X-Gm-Gg: AZFdTZdEWEG6fwB3VPlwLE3ugcW4T5t4ZI1U9Cz/1NDOpWXF0wKETdYjNrY6wAsNtb5
-	dQbkP1C7HhD89sSyMvyC5iYBVrf4PerRHUvDgaieag1mFcGqWo2D5Gwoyrj/PkmDK767kV1cxx3
-	drhl5eIWb6wDh+htCvtTrfhVDYDxU/3x0heVinSeaTQrYuGFCYyjWuUPYND8Luk0j137/JzxOX6
-	/0hGtCbgRbK7JLsN3WYESpE42juLZSQ9Gy2XiXUZZvJL3Kd2zhlgL1oGswKFl5yG+4r3gCs7hR/
-	zeqsV5wMAhrGSGdmR4FZw0BKWCaF6JrbrFYD96ITMBuCylxWv0h1XvZfG4+0yL9O3qs1oipSbG7
-	imZWaiIP+tplUnQ7HbmGmZ5k63aqDVYgED8LB50bKYPVm6pXOLeSBUjTE+M6p0Av88Cmuk9YSKF
-	XklE4mQ4XIMXKSp0i8CULWgFgD99tbvsXQfPl9cOR1fjGTLsOq6+EHZx9dqTm2LGeLfvMcZlOv9
-	lF7wNSEu33IoSIu5FT/KNNlu4ezQBGXnfjeSAXcGh33aDFt00Rzai4RG74bpAIT85hTBmPrcVNH
-	vg9KUBKoGOqgAiY21f3J2YNnDQSfxLyV1xR7KPmnf0/4lGf3T/IWoZ8a4jqK4w==
-X-Received: by 2002:a05:7300:6da4:b0:38a:68b2:729 with SMTP id 5a478bee46e88-38b277cf83bmr6279345eec.25.1798013792130;
-        Wed, 23 Dec 2026 00:16:32 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm39488759eec.21.2026.12.23.00.16.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:16:31 -0800 (PST)
-Subject: [PATCH] scsi: smartpqi: Free OFA host memory in pqi_remove_ctrl()
-From: Alex Guo <alexguo1023@gmail.com>
-To: Don Brace <don.brace@microchip.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: storagedev@microchip.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 08:16:27 +0000
-Message-ID: <179801378753.3163454.197872259873600351@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSXPK05c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DFD51F000D9;
+	Wed, 23 Dec 2026 08:16:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798013813;
+	bh=ZpJMSCdLCsDYFtH2cLSeMmuQ3rbkIi/wKPm7nMj2h4w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PSXPK05crHSMM/UtZ+7FyRQ/AEKK2+h3G72K9ZSYE9qC65hd9cR+U9Z/sbqz0fK3b
+	 MYJ2p1vYjmlAn5luxASVGQWgQZ1fejOI4FCzIP65tTbvCb3XS3itzL7C8IoiYSbxx4
+	 fOFVW2nRx3RAsg1yqPfcXxZ1300J98cCnLh/NNRwlLm/onbSGJdKdHSml3Y0CGznKU
+	 xSF1PV1fZDBZM+dOPoIej3FnhWPnMVhrTV+fFEU8s9lpKqelxyUsqI/KIDqGtgpazb
+	 vL5h6hTtdc54HHcul6D0iYAtDx2RHVZu7AK3slVBCmIJ86JUfD5x7OfshN8LlFITaj
+	 eqio4/JboxZYA==
+Message-ID: <sashiko-outbox-285783@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: esas2r: Free the firmware buffer in
+ esas2r_kill_adapter()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alex Guo" <alexguo1023@gmail.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <179801307160.3150435.1906067656989953342@gmail.com>
+References: <179801307160.3150435.1906067656989953342@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -92,57 +59,80 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 08:16:53 +0000
 
-When the firmware requests memory for an Online Firmware Activation
-(OFA), pqi_ofa_memory_alloc_worker() allocates it with
-pqi_host_setup_buffer() into ctrl_info->ofa_memory: a coherent DMA
-descriptor block, a chunk pointer array and the coherent chunks
-themselves. The buffer is released only when the OFA completes,
-aborts or is cancelled (pqi_process_soft_reset() and the
-PQI_EVENT_OFA_CANCELED event).
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] scsi: esas2r: unlocked firmware buffer free races with ioctls
+  on teardown
+- [Low] scsi: esas2r: duplicate free_fw_buffers() logic in
+  esas2r_kill_adapter()
+--
 
-pqi_remove_ctrl() frees ctrl_log_memory but never ofa_memory, and
-pqi_free_ctrl_resources() does not either. If the controller is removed,
-or the module unloaded, after the memory allocation event and before the
-OFA finishes, ctrl_info is freed while the coherent buffers are still
-allocated, and they are leaked.
+commit f4b636b4d569227cfbd18a08160bb843b9f6ddef
+Author: Alex Guo <alexguo1023@gmail.com>
 
-Free ofa_memory in pqi_remove_ctrl(), next to ctrl_log_memory.
-pqi_host_free_buffer() does nothing when no OFA buffer is allocated.
+scsi: esas2r: Free the firmware buffer in esas2r_kill_adapter()
 
-Fixes: 4fd22c13ad44 ("scsi: smartpqi: add ofa support")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+This commit frees the coherent DMA buffer in a->firmware.data during
+adapter teardown in esas2r_kill_adapter() to prevent leaking it after a
+partial firmware transfer.
 
-    Similar fixes:
-    - 058311b72f54 scsi: smartpqi: Add fw log to kdump (added the same kind of host-buffer free, pqi_host_free_buffer(&ctrl_log_memory), to pqi_remove_ctrl())
-    - f305a7b6ca21 scsi: mpi3mr: Fix throttle_groups memory leak (missing release in the free path)
-    
-    Not done: no reproducer; not run on hardware.
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/smartpqi/smartpqi_init.c.
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+> diff --git a/drivers/scsi/esas2r/esas2r_init.c b/drivers/scsi/esas2r/esas=
+2r_init.c
+> index 0a35f19537680..7f9299d246ae6 100644
+> --- a/drivers/scsi/esas2r/esas2r_init.c
+> +++ b/drivers/scsi/esas2r/esas2r_init.c
+> @@ -571,6 +571,13 @@ void esas2r_kill_adapter(int i)
+>  					  (dma_addr_t)a->ppfs_api_buffer);
+>  			a->fs_api_buffer =3D NULL;
+>  		}
+> +		if (a->firmware.data) {
+> +			dma_free_coherent(&a->pcid->dev,
+> +					  (size_t)a->firmware.orig_len,
+> +					  a->firmware.data,
+> +					  (dma_addr_t)a->firmware.phys);
+> +			a->firmware.data =3D NULL;
+> +		}
 
- drivers/scsi/smartpqi/smartpqi_init.c | 1 +
- 1 file changed, 1 insertion(+)
+[Severity: High]
+Can freeing a->firmware.data here race with concurrent firmware ioctls?
 
-diff --git a/drivers/scsi/smartpqi/smartpqi_init.c b/drivers/scsi/smartpqi/smartpqi_init.c
-index 9401d9347404..2a39b286c3c7 100644
---- a/drivers/scsi/smartpqi/smartpqi_init.c
-+++ b/drivers/scsi/smartpqi/smartpqi_init.c
-@@ -9131,6 +9131,7 @@ static void pqi_remove_ctrl(struct pqi_ctrl_info *ctrl_info)
- 		ctrl_info->pqi_mode_enabled = false;
- 	}
- 	pqi_host_free_buffer(ctrl_info, &ctrl_info->ctrl_log_memory);
-+	pqi_host_free_buffer(ctrl_info, &ctrl_info->ofa_memory);
- 	pqi_unregister_scsi(ctrl_info);
- 	if (ctrl_info->pqi_mode_enabled)
- 		pqi_revert_to_sis_mode(ctrl_info);
--- 
-2.43.0
+esas2r_kill_adapter() runs this dma_free_coherent() without any lock and
+before clearing esas2r_adapters[i] or calling scsi_remove_host(a->host).
 
+Meanwhile, /proc/scsi/esas2r/ATTONode (mode 0444) and the char device stay
+open across PCI unbind until esas2r_exit(), so an EXPRESS_IOCTL_RW_FIRMWARE
+ioctl can reach esas2r_write_fw() or esas2r_read_fw() during teardown:
+
+CPU0                              CPU1
+esas2r_kill_adapter()             esas2r_ioctl_buf()
+                                    esas2r_write_fw()
+  if (a->firmware.data)
+    dma_free_coherent(...)
+    a->firmware.data =3D NULL
+                                      memcpy(a->firmware.data, ...)
+                                        <-- use-after-free / NULL deref
+  ...
+  esas2r_adapters[i] =3D NULL
+  scsi_remove_host(a->host)
+
+Depending on timing, this causes a use-after-free or NULL pointer
+dereference in esas2r_write_fw() / esas2r_read_fw(), a double free if
+free_fw_buffers() runs concurrently, or a leak if allocate_fw_buffers()
+runs after a->firmware.data is cleared.
+
+Teardown needs to synchronize against firmware ioctl access or free
+a->firmware.data only after ioctl entry points can no longer reach the
+adapter.
+
+[Severity: Low]
+Can this reuse free_fw_buffers() from drivers/scsi/esas2r/esas2r_ioctl.c
+instead of duplicating it?  esas2r.h already declares esas2r_read_fw() and
+esas2r_write_fw(), so exporting free_fw_buffers() as a shared helper keeps
+the firmware buffer cleanup in one place.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801307160.315043=
+5.1906067656989953342@gmail.com?part=3D1
