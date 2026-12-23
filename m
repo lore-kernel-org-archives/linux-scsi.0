@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996294;
-	b=5Fbdaepp805t6nLcMzZD6FMqoFIjurTSgCXufBJpLVb0SGmntrlh+rCNHryCI6i/rUWH
-	 CiShlSbNTl15QrXa6Tw2QguxEbGP77Gppe8R2+ZDrAzu3EPiSjKBVmtgG5yDHRkPu4e4t
-	 4J84oQdUGOC4WMgaFw8I5G8HjJ6PA9u3tjCOBit9MI4xVRkJOXQzLT33RClMnykM70PJK
-	 udylZ/RAQ1TRtVPv3HQWUH6KDEAe1CM4UecdhfnaCjMH9GcUfbAWATV+rflgR+M5w+r8f
-	 Vp5vri1YstDkLwvL3dWM09262/v9T0t4sMGwRsx94NTzKWvlsql0kH73tlEzgwQNG0Q==
+	t=1798000200;
+	b=bPZB6buQEWwBuHxY38cz/AHS7N/4Nc96q150l65ol+KthPZKwoakpFCH9Me7sY0GluEc
+	 xVd/iOtqOKv7untY8CnnT/Bgp79ZSY+8zi/jqVft6VhDc1MT0Ehvo55Rfsw9aYiqoukrm
+	 R075KJvHT5vUL60hjyTfJj5pxzJnK/4NK8qVHmD+LTzceBdKv9iL1p+8JqQu4LeqVJqQk
+	 VY8yBriiXAmbeZRfkaWG0hBz6xj+yP+Enq8BSrio+n6rh++vpvTCz3ymlAm6KUjk3JgDY
+	 HfFb1B3lj/3UBvsD/fwDtgtI1t5RYb4B2II9g2LqdHVE7ySHIHbvytAA7nTJD9HgYeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996294;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DXm9bA3jCfU8Pl2Rg2wpUyl+L6TRYwEU+ghBeUON3Qc=;
-	b=18dojEeU/FN1MUa7tQWHuAEU8ExBUASjA+ta/hAZNacnP8NJvirF/kKJYclaU6/D786F
-	 Vvw4yaaCghQFFFgKCSAl2ul1n0DOOLl/tKFuXdYMKNx1BHzmv15GFOg7FS1CzoPeHxFFG
-	 weBGDbgNZmGwtsw4KLOVy55k5JFQ+QFGrrWbWho50FXQEa5LU3Wb+ztB1oVxsU8uz7lo0
-	 UwjaOllK0tF1Qq+mjg4pUxk0rnk4bUfdjZ/7h2B057EFBnOhFlpoY9Z0WJ+HMRpKXSfrf
-	 BL5Voz8R3fbpTShRHfPdi33j0PzSiFYgtFGR6nEgJAOp9wTSY3/hprOkEScXXiZTpcQ==
+	bh=xv6lFMp74OfKVMitZtjyU9sCug+oFpMPCKEI6q+zSVo=;
+	b=uYUxxlcCYvbcvArENeKR4iDtoOf+htpZVcDJzFgYKg1wuUaiiFdFfFzYzH/sEzsiVBU7
+	 Co9qekniik9v/jbKZClqG0CsuqJJ6CSvo1JFksChuIULh0gLfNz6mUtls08V/b3y2BewF
+	 FKH/xuftYvA/UmadrEh62tJ9LTQtr70dfz0ZezELW2jn16aI6d8VXvu2nAYM/yhR9rd63
+	 22UIz3dtHXMpSw5GPLRP8g339Hj8muikOhRSJ5qZXdxLzx59MnF7xX0caK+kThcY3Cp3N
+	 pDNOlTEsFaIq29mPT0Pj5VmNYns5Nkf2PN6UEjHtanCuOaBwHyrmKgDSQwN3/vHoxKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=SGFimzBv;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D23606A31A;
-	Wed, 23 Dec 2026 03:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D23606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 6589ebc6fe8011f19a56ed5b684f684d-20261223
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:fb1c214a-a310-4e93-ad9c-4c603bb8a090,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:6ea5bc9bf3533e57ae304db0c8c45be5,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
-	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
-	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6589ebc6fe8011f19a56ed5b684f684d-20261223
-X-User: huxiaoying@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <huxiaoying@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1916570872; Wed, 23 Dec 2026 11:24:43 +0800
-From: Tom Hu <huxiaoying@kylinos.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>
-Cc: linux-usb@vger.kernel.org,
-	usb-storage@lists.one-eyed-alien.net,
-	Oliver Neukum <oneukum@suse.com>,
-	linux-scsi@vger.kernel.org,
-	Hans de Goede <hdegoede@redhat.com>
-Subject: [PATCH] usb: storage: Ignore UAS driver for SanDisk 3.2Gen1 storage device
-Date: Wed, 23 Dec 2026 11:24:08 +0800
-Message-Id: <20261223032408.919843-1-huxiaoying@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954C9606A681;
+	Wed, 23 Dec 2026 04:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954C9606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=SGFimzBv
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jvJtt6lKHzlfvpq;
+	Wed, 23 Dec 2026 04:29:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1798000189; x=1800592190; bh=xv6lFMp74OfKVMitZtjyU9sC
+	ug+oFpMPCKEI6q+zSVo=; b=SGFimzBvMh3/5e39ojqOlab8JGx0qn9L5w1cKYa2
+	RrcjM0yTlkl2u9/aBRcibLAmszg1xekxkV3wjzeu/M4S/2nCwEzbWz4KH91sHQI2
+	9H5YHzrvbbZoyLggRAhHK1GlEB2xXu4iBxm2e0DLR5OoEixgZRaykGCKjnaYPu6G
+	n9OTdyUIxKIgtuUi6dJYS7xQYZ26LdRsvLAEGK/pLOnLp4nT6Kb2Zu2Yc1yKHiUV
+	HZaW4BnSp3ZRYf7vwIGFde3qNCj6ixLcwsaiHhzOuwh+wamv3sre6jDbENdk+gIB
+	/4DcwB2uF9g5kXD9OEfVJwFDRsaeywiEz8WM86+y3A684w==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id W5oGgnk8FvBb; Wed, 23 Dec 2026 04:29:49 +0000 (UTC)
+Received: from [172.16.36.126] (unknown [128.92.140.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jvJth4nXpzlfvpW;
+	Wed, 23 Dec 2026 04:29:48 +0000 (UTC)
+Message-ID: <344a25bf-ef20-423b-b9dd-4f82a8fb6228@acm.org>
+Date: Tue, 22 Dec 2026 20:29:47 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -71,57 +70,123 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [LSF/MM/BPF TOPIC] UFS driver architecture: defining block and
+ SCSI boundaries
+To: Jaemyung Lee <ldc.jml@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jaemyung Lee <jaemyung.lee@samsung.com>,
+ lsf-pc@lists.linux-foundation.org, linux-scsi@vger.kernel.org,
+ linux-block@vger.kernel.org,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Avri Altman <avri.altman@wdc.com>,
+ Bean Huo <beanhuo@iokpp.de>, Hannes Reinecke <hare@suse.de>,
+ Jiang Jianjun <jiangjianjun3@huawei.com>,
+ Andreas Hindborg <a.hindborg@kernel.org>
+References: <2026121929-emboss-arrogance-86d4@gregkh>
+ <20261223031622.197626-1-jaemyung.lee@samsung.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261223031622.197626-1-jaemyung.lee@samsung.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The SanDisk 3.2Gen1 flash drive (0781:55a3) intermittently fails to
-enumerate after a warm reboot when bound to the uas driver. When this
-happens, the device behind the VL817 USB 3.0 hub (2-1.2) times out on
-the xHCI Address Device command and is eventually left unenumerated:
+On 12/22/26 7:16 PM, Jaemyung Lee wrote:
+> The experience with ub shows how much of SCSI we might end up
+> implementing again. Even a successful transition can take years.
+> The old IDE driver and libata supported many of the same PATA devices
+> for over a decade.
 
-  xhci_hcd 0000:04:00.3: Timeout while waiting for setup device command
-  usb 2-1.2: device not accepting address 4, error -62
-  usb 2-1.2: device not accepting address 5, error -71
-  usb 2-1-port2: attempt power cycle
-  usb 2-1.2: device not accepting address 6, error -71
-  usb 2-1.2: device not accepting address 7, error -71
-  usb 2-1-port2: unable to enumerate USB device
+Why to reimplement the SCSI core? An important goal of the Linux kernel
+as a project is *not* to duplicate code. Is the above perhaps a proposal
+to duplicate the SCSI core into every SCSI driver? That doesn't make
+sense to me.
 
-On restart the uas shutdown callback puts the device back into
-usb-storage mode and calls usb_reset_device(). With UAS enabled the
-device intermittently stops responding on the following boot. Forcing
-the device to be handled by the usb-storage driver through
-usb-storage.quirks=0781:55a3:u made 300 consecutive reboot cycles pass.
+> Given that cost, shouldn't we start assessing now whether such a
+> transition will be necessary?
 
-Add a US_FL_IGNORE_UAS quirk for this device so it falls back to
-usb-storage automatically without requiring a kernel command line
-parameter.
+I think we should preserve the UFS driver user space ABI. I haven't seen
+a good reason yet in this e-mail thread why to modify that ABI.
 
-Reported-by: Tom Hu <huxiaoying@kylinos.cn>
-Tested-by: Tom Hu <huxiaoying@kylinos.cn>
-Signed-off-by: Tom Hu <huxiaoying@kylinos.cn>
-Cc: stable@vger.kernel.org
----
- drivers/usb/storage/unusual_uas.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+> On Fri, Dec 18, 2026 at 07:17:58AM -0800, Bart Van Assche wrote:
+> In the original RUFS RFC thread [1], Bart Van Assche wrote:
+>> Huh? As long as I was attending JEDEC meetings I insisted on using
+>> commands already standardized by T10 and *not* introducing new commands.
+>>
+>> I do not want to give UFS vendors the freedom to introduce new commands
+>> without coordinating with a standards body that has more experience with
+>> the introduction of new commands, e.g. T10.
+> 
+> I fully agree with your concern. Vendors should not be free to introduce
+> their own commands without coordination with the relevant standards bodies.
+> We should reuse existing T10 commands wherever possible, regardless of
+> how the Linux driver is implemented.
+> 
+> What I would like to discuss is the evolution of the standard itself.
+> 
+> UFS 4.1, section 11.2, leaves room for UFS Native Commands but defines
+> none. I'm not suggesting we implement support for undefined commands.
+> Even if JEDEC defines them, that alone wouldn't justify a separate
+> Linux driver.
+> 
+> But as UFS finds more uses beyond mobile devices, I'd hesitate to
+> base the long-term design of the Linux UFS driver on the assumption
+> that JEDEC and T10 will always evolve in step.
+> 
+> Given your experience at JEDEC, I'd be interested in your view on
+> how much effort it takes to keep the two standards aligned and
+> whether that will remain practical in the long term.
 
-diff --git a/drivers/usb/storage/unusual_uas.h b/drivers/usb/storage/unusual_uas.h
-index d6f86d5..5b9c014 100644
---- a/drivers/usb/storage/unusual_uas.h
-+++ b/drivers/usb/storage/unusual_uas.h
-@@ -52,6 +52,13 @@ UNUSUAL_DEV(0x059f, 0x1061, 0x0000, 0x9999,
- 		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
- 		US_FL_NO_REPORT_OPCODES | US_FL_NO_SAME),
- 
-+/* Reported-by: Tom Hu <huxiaoying@kylinos.cn> */
-+UNUSUAL_DEV(0x0781, 0x55a3, 0x0000, 0x9999,
-+		"SanDisk",
-+		"3.2Gen1",
-+		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
-+		US_FL_IGNORE_UAS),
-+
- /* Reported-by: Zhihong Zhou <zhouzhihong@greatwall.com.cn> */
- UNUSUAL_DEV(0x0781, 0x55e8, 0x0000, 0x9999,
- 		"SanDisk",
--- 
-2.25.1
+My experience at JEDEC is that I haven't seen any good proposals for new
+commands in JEDEC. As an example, UFS FBO (File Based Optimization) is
+something that has been proposed in JEDEC and that is not supported by
+any other type of storage device I know of. However, I think that FBO is
+strictly inferior to ZBC (Zoned Block Commands), ZNS (Zoned Namespaces)
+and FDP (Flexible Data Placement).
 
+Additionally, introducing new storage commands is only a small part of
+the effort. The much bigger effort is to add support for the new
+interface in the block layer and the more than 50 filesystems supported
+by the Linux kernel. Adding support for a major new interface (e.g. ZBC,
+ZNS or FDP) to Linux kernel filesystems is such a huge effort that it
+may not be worth it to deviate from the traditional, zoned or FDP
+approaches.
+
+> These are reasonable solutions to real problems. But keeping UFS
+> under SCSI has a maintenance cost too. As UFS evolves, how far
+> should we keep extending the SCSI core to accommodate it? Is that
+> the best long-term approach for both UFS and SCSI?
+
+Hmm ... why would the SCSI core have to be modified if UFS evolves? If
+UFS devices only accept SCSI commands, no changes in the SCSI core
+should be needed, isn't it?
+
+> If we eventually do need a separate driver, how much harder will
+> the transition be if we wait until then to start evaluating it?
+> 
+> I'd like to look at that question now, together with the people who
+> have built and maintained UFS and SCSI. If we can address these
+> issues within SCSI without adding unnecessary complexity to either
+> subsystem, I'd be happy to work in that direction. If we agree that
+> a transition is needed, I'm prepared to do my share of the
+> development, testing and long-term maintenance.
+> 
+> Would you be open to broadening the LSF/MM/BPF discussion along those
+> lines? I realize this may mean rewriting the proposal, and I'd be
+> happy to do that.
+I think the above questions are the wrong questions. The question that
+should be raised is whether anyone can come up with a new block device
+interface that is interesting enough to convince filesystem developers
+to spend 10 years to implement that new interface. I think 10 years is
+about how long it took between the introduction of ZBC / ZNS and mature
+support in multiple Linux kernel filesystems.
+
+A proposal for a new block device interface that supports NAND devices
+better than the ZBC, ZNS and FDP standards would be a very interesting
+topic for the LSF/MM/BPF summit in my opinion. Creating a new UFS driver
+in which the SCSI core is included and that breaks the UFS user space
+ABI is probably something nobody outside your employer is enthusiast
+about.
+
+Bart.
