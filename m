@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029071;
-	b=XtnsSsasntdVQUgSZv/Tu/Q3cJhTW/CV4YmfgYCU8nlSwlGUVZqr8g2vCZ7TCz6UCwul
-	 1WVSEawj681K++yGlzIkRttwwcyZh4YNHgUBVugdKdDvbIWJf2Yy6e8fWXc+QZxkBvpGP
-	 U7CGVoYYra8+syA0RcbeJr2BpvCwXX+6dI4jmMsV4/RSUQIDIo1T/ueICI614MWabNC8j
-	 pgbFnBicnIOaClTkE1kxWzUwyyjTyd+Tn3MthDF17OO/+SpS2rFg+Brj2R3+BNyZEXiVB
-	 zy5TFdCFZPBXRaUaScE0NKhyAS0baLAaUbg2hcGC/MuSgbEtsa8c13fuKJgsKppGEng==
+	t=1798029207;
+	b=cn02Baa+hVrwyr2PJv9eiHERKg3IP4R/PtQfQBkTSSkjQEHyPM/OgWh8onRK1tWaibHK
+	 zr9I+w3hax6sT6qumXx3DkFmAOPzazkNlkrAMfGzZ+oSRT0wlmGIqgwAOk3Wbv9t4nPBq
+	 JaTFw2d8DqJZDQBty7e0YM8sybt2HRBGu8BTJ2T0oEt8D3d+SihcsNOHgm0L2raFCqKpH
+	 StBMv4FQ4wk739STNBAiry5KcsRHd+P4SpX+twUdLjMyP1DBvnlKkT/8/QBzd27V3Idcc
+	 cOvQ5qAYQjDVDAS+UsvO9PlM1d4ssol507VxNekaiPugQMU0579PfJ4kk0MsfgWEqpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029207;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ECsQE0jE+2IYLHV0LGTZQnvhXJf06LDlkQDjtFOzv3Y=;
-	b=mWloiYTs/NhyBBJGyGeZokf3ZdNTWyVzteIobekQG25OACs15AwJeolEgfvJjLqMFBld
-	 HmsE++HjGPRYYdmz0iTQKpTHL2lImkxJ9leHR5GLejNahSo+Ti4S+vER4/B5+TwMHbQIn
-	 nZmjvSLH1+CAI0vj5akNOFAhzc+GOTheI3J89Ms4umZ/LuKVKHZPUPaYU/O0/t5NM4q7z
-	 NjyivlBn1laZTyJCmYaN4Dhdhwjis3H07kpO1w73cwak8A9hFY7P0FStUwl2hzf0JWN77
-	 MT3U/G9goTmhqpKwh4JSxQ6Pey4WoeHZ1gSGbvNXD1o1JM+LbvhQD5beeWN14f1/wGg==
+	bh=R5WZ6kCt1+Hp43JlLiD/jnwjDvIJXFTOz8LMR4y8XWg=;
+	b=qflqMDxxTuuVPckul36TSo7GQAp89howwx1LJuXfiRUvJj9RD0jGVKWhWzn/JIBCo5y8
+	 xvt3/riGxhKlA+CQRPxoof2jYU0ekA3QzAf0K2mVdYrI7S4Itm+4ZlqpjyQEIav1cKKcZ
+	 g3JqEWoTMwOIsBFNjteTNZHbsb2sSGalf3h6Jop9rPTjqlK2BFEJmM8lUAE6rNfh81Zs4
+	 7pNPG7CAgsaDTYZugevTE2lx86k4R1hj8zjypEO7XhAr+bHCnXS25qu+GHzCDpl6/ju1h
+	 dNjHnIVh5MWZgvsZz9j6tkaZETCunWVrg2emS4wxOv1byWe77cTtzTPYexmcoVJ6mZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBwnXMYq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf2oNmJg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FD2606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 12:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B463606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 12:33:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBwnXMYq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD48B1F000D9;
-	Wed, 23 Dec 2026 12:31:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf2oNmJg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95441F000D9;
+	Wed, 23 Dec 2026 12:33:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029070;
-	bh=ECsQE0jE+2IYLHV0LGTZQnvhXJf06LDlkQDjtFOzv3Y=;
+	s=k20260515; t=1798029206;
+	bh=R5WZ6kCt1+Hp43JlLiD/jnwjDvIJXFTOz8LMR4y8XWg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KBwnXMYqHDE6lbKN7enl3scSvDy+hCeeuTptVs+jW2PLAlY+wOAI9vzTfng5XpRuR
-	 t6Oo1MkJGwdrbBiXAbc0jxF68h84lZNu1KFYetFKX8M4FjuN4andtpGxw+lOh+VMgX
-	 N4BMj20YqEpOKP4ro+h307G71bDYOjj9LSTJuc5prUuSCPxGNmia1TrCtuIno8I+5Z
-	 JXieQFUrD8o3yHSU/slaXhm6SE1tuNJcQ8FFo48HFthztM/Hn2eE/DuzmyZHe5g/Rq
-	 L/MimyVk7gANvNdY5lZS1DY8gZ9J8cc+Nul9YTDGynYgIJSMfKTq/SeU86OSNXBqfW
-	 hemWlZPp4YNog==
-Message-ID: <sashiko-outbox-286095@kernel.org>
+	b=Pf2oNmJgp8PTE6+9zv9kaFhK6EAywc9jWJuyskQTkJZnxR+bHRkAYx6Na6vL4PV1U
+	 qQ6GEe1SfK01BBoFKbQCEWRwjWLgRYfMseBMv+Lol7NpIsEtX3BgncUvTYmP9aRJD0
+	 8Ba4VwmDOFUxkRU2gAdfUnVbtZ/dmU3ebaDHzgI4fk+NjNEc17N3ImI9i2XZZRIb1w
+	 QpCLxi6YGJXqcijb+Can8dXlHUpaeOfv/e/KsBUBWlo99o6Yl95T0SuyqxyFjkl6wC
+	 E5oOxv0YEY/fOBoDVGvgji8xpLVwGLZsybsksvAWn7pPJ3PIPGozCfNY7asixSoRa0
+	 AFNNaZpKQEHJw==
+Message-ID: <sashiko-outbox-286101@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] scsi: esas2r: Free the firmware buffer in
- esas2r_kill_adapter()
+Subject: Re: [PATCH v2] scsi: ips: Free the flash buffer in ips_free()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alex Guo" <alexguo1023@gmail.com>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <179802821124.3369736.18416661069806693501@gmail.com>
-References: <179802821124.3369736.18416661069806693501@gmail.com>
+In-Reply-To: <179802839656.3380996.9499700944248531156@gmail.com>
+References: <179802839656.3380996.9499700944248531156@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,81 +59,86 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:31:09 +0000
+Date: Wed, 23 Dec 2026 12:33:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] scsi: esas2r: unlocked esas2r_free_fw_buffers() races with
-  ioctls on teardown
+- [Medium] scsi: ips: race on ips_free_flash_copperhead() in
+  ips_release()
 --
 
-commit d35ece12da0cf537dea6b695b7861e2b520c35ff
+commit 558095aa667ded1f24377a68b1038868c9dafaa8
 Author: Alex Guo <alexguo1023@gmail.com>
 
-scsi: esas2r: Free the firmware buffer in esas2r_kill_adapter()
+scsi: ips: Free the flash buffer in ips_free()
 
-This patch exports free_fw_buffers() as esas2r_free_fw_buffers() and calls =
-it
-in esas2r_kill_adapter() after scsi_remove_host() to release a->firmware.da=
-ta
-if a partial firmware transfer left it allocated.
+This commit calls ips_free_flash_copperhead() from ips_free() to avoid
+leaking the firmware flash buffer during adapter teardown, and adds an
+early return when ha->flash_data is NULL.
 
-> diff --git a/drivers/scsi/esas2r/esas2r_init.c b/drivers/scsi/esas2r/esas=
-2r_init.c
-> index 0a35f19537680..09f477dfe924b 100644
-> --- a/drivers/scsi/esas2r/esas2r_init.c
-> +++ b/drivers/scsi/esas2r/esas2r_init.c
-> @@ -630,6 +630,9 @@ void esas2r_kill_adapter(int i)
-> =20
->  			scsi_remove_host(a->host);
-> =20
-> +			/* The sysfs files and SCSI devices are gone by now */
-> +			esas2r_free_fw_buffers(a);
+> diff --git a/drivers/scsi/ips.c b/drivers/scsi/ips.c
+> index 85c4fb164743b..1cf3b06218273 100644
+> --- a/drivers/scsi/ips.c
+> +++ b/drivers/scsi/ips.c
+> @@ -1862,9 +1862,12 @@ ips_flash_firmware(ips_ha_t * ha, ips_passthru_t *=
+ pt, ips_scb_t * scb)
+>  static void
+>  ips_free_flash_copperhead(ips_ha_t * ha)
+>  {
+> +	if (!ha->flash_data)
+> +		return;
 > +
->  			esas2r_log_dev(ESAS2R_LOG_INFO,
->  				       &(a->host->shost_gendev),
->  				       "scsi_host_put() called");
+>  	if (ha->flash_data =3D=3D ips_FlashData)
+>  		test_and_clear_bit(0, &ips_FlashDataInUse);
+> -	else if (ha->flash_data)
+> +	else
+>  		dma_free_coherent(&ha->pcidev->dev, ha->flash_len,
+>  				  ha->flash_data, ha->flash_busaddr);
+>  	ha->flash_data =3D NULL;
+> @@ -4237,6 +4240,7 @@ ips_free(ips_ha_t * ha)
+>  			ha->ioctl_len =3D 0;
+>  		}
+>  		ips_deallocatescbs(ha, ha->max_cmds);
+> +		ips_free_flash_copperhead(ha);
+> =20
+>  		/* free memory mapped (if applicable) */
+>  		if (ha->mem_ptr) {
 
-[Severity: High]
-Can this unlocked esas2r_free_fw_buffers() call race with concurrent firmwa=
-re
-ioctls on a->firmware.data?
+[Severity: Medium]
+Can this call to ips_free_flash_copperhead() race with the interrupt
+handler and double free ha->flash_data?
 
-Neither esas2r_remove() nor esas2r_kill_adapter() removes
-/proc/scsi/esas2r/ATTONode or unregisters the esas2r character device; those
-are only torn down on module unload in esas2r_exit().
+In ips_release(), ips_sh[i] is cleared and ips_free(ha) runs before
+free_irq().  Once ips_sh[i] is NULL, do_ipsintr() takes its if (!host)
+branch and invokes (*ha->func.intr)(ha) without host->host_lock.
 
-During a PCI unbind or hot-unplug, a local user can still issue
-EXPRESS_IOCTL_RW_FIRMWARE on ATTONode with channel 0xFF.  In
-esas2r_ioctl_buf(), channel 0xFF uses esas2r_proc_host->hostdata directly,
-bypassing esas2r_adapters[], and enters esas2r_write_fw() or esas2r_read_fw=
-().
+CPU0                             CPU1 (<hardirq>)
+ips_release()
+  ips_sh[i] =3D NULL
+  ips_free(ha)
+    ips_free_flash_copperhead()
+      if (!ha->flash_data)
+                                 do_ipsintr()
+                                   if (!host)
+                                     (*ha->func.intr)(ha)
+                                       ...
+                                         ips_cleanup_passthru()
+                                           ips_free_flash_copperhead()
+                                             if (!ha->flash_data)
+                                             dma_free_coherent(...)
+      dma_free_coherent(...)  <-- double free
+      ha->flash_data =3D NULL
 
-Because no lock protects a->firmware.data across esas2r_kill_adapter(),
-esas2r_write_fw(), and esas2r_read_fw(), teardown can race with an ioctl:
+If an IPS_CMD_DOWNLOAD command is still pending on the controller and
+completes before free_irq() runs, both contexts see ha->flash_data as
+non-NULL and call dma_free_coherent() on the same buffer.  When
+ha->flash_data points to the global ips_FlashData, a second
+test_and_clear_bit() can instead clear another adapter's ownership of
+ips_FlashDataInUse.
 
-CPU0                              CPU1
-esas2r_kill_adapter()
-  scsi_remove_host(a->host)
-                                  esas2r_proc_ioctl_buf()
-                                    esas2r_ioctl_buf() /* ch 0xFF */
-                                      esas2r_write_fw()
-                                        ...
-                                        esas2r_free_fw_buffers(a)
-                                          if (a->firmware.data)
-  esas2r_free_fw_buffers(a)
-    if (a->firmware.data)
-      dma_free_coherent(...)
-                                            dma_free_coherent(...)
-                                              <-- double free
-
-Depending on timing, this can also cause a use-after-free or NULL pointer
-dereference while the ioctl accesses a->firmware.data, or leak a newly
-allocated buffer if allocate_fw_buffers() runs after teardown.
-
-Synchronizing a->firmware.data accesses and blocking or draining firmware
-ioctls before freeing the buffer would prevent this race.
+Calling free_irq() before ips_free() in ips_release() would ensure no
+interrupt handler runs concurrently with teardown.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179802821124.336973=
-6.18416661069806693501@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179802839656.338099=
+6.9499700944248531156@gmail.com?part=3D1
