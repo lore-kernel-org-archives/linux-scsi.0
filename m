@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013753;
-	b=kS4KIn8DaGbt7uIzhcCgvbEcPtXreJ+am1M4A9E2IX+a+HHE+YvfGCT4jnl+y86hdhhC
-	 LCyhuIcPJNEOoyetgf6EO0Li8JHODRexyr+eYEdwZpU590E84Z/KRz2gtpw0JKEkAMaH2
-	 T81NXA6elZiEdBwuSFgjvR42qJFPHgAWQ8e6BZ5Lo3ThEau2YJE6ruVKPIH5/18bWJcDY
-	 9GLO8+/SblTxQP48JNYhyhZtGZ7GIb/XhnTT1e8NDeiUyZOH0bt8NfdHWnuR+wAi01SkE
-	 Mj8nf5oJkDcChFbSWY60Zxn4uUlz81myAWyL29PDD03zFolWFg+l/iQmtFBvdCPIHUA==
+	t=1798013793;
+	b=XeU1TyCRkdvKd6lbkwk0lPAbGE/rYc3MZiPiXlUEpH5FkOmxlTZ0G3m4+wPIQNcng2DO
+	 O9ZJ52mDzmDF7t99xznv/+BlI/aeSoorfqF+iFaIUyehrfkAs+yruJP4y6m9d1KTqEhQ6
+	 6G6kmP/2fiRcG0AfBEJrwFJDFCcAf71BJ8NyOFgS9R0T+qWoMqmd8v2nR40fVAaz5PEOD
+	 E+5WmwO2JPUmFhtul/NMTRcdm6K/xEN0ESf+qSopUr6+Hxk06oSEo8I4p/ksM9sd235u5
+	 6brZY1VxR6THH8Z97T/a98ONiLYEIv5qSqoE/KjkkaSOFnhGg3MgA9xWPTybHRMNh3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID;
-	bh=8jDpCvskVrrInSHY66iiMV34TEL+qZWp/9NroAd5Ihc=;
-	b=FJ19rOeFVX+XpjJgzbfJMexBuyW5lKCE7VHJPtn7Kwtk+P1HfFa7qdd0rT6dZYpYICdX
-	 P0rkegBLBq1XoYfly1WwoMAhAbdScMs+c8XfkHMEteRR5HZ3Vk96AR+V/4PxCBND0O4Bf
-	 xYME3ElmdroojUtfywnkjsxCgqoHAcJfFslf2MGzn7+10pKnqpe0oXukXXNRZQl5aLtWy
-	 U1+url07bo3JzYeJNfLcCw+8uPUWsSJztk3JAGqaZuPNPLAp5vQDP2Ebu1Iypyr+xYRnd
-	 TjZdQ6NixzA3YGiNCfUOKfsDWvLv1LuyzxfnJRpf/8ASYJ+2KpQhDtBF2LozrH+GNDQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=n7RpT5kWnePXomPaQc/T1N9iLMeu3Hc6q47y2HjqkBQ=;
+	b=dBQlbY5PiKSGC+LlTiQf0frda11Fboq9NAxytsLixlPVlIFP1/prpzAaLHTEJZE9ygTh
+	 NigKimDFIAKncFO/LaMBZeeDoj/xXPWavKOa+eqdgPQHqMGJDs/H4vmnsZ4AY6yl1CbBY
+	 nTHTTxFHjV5YLvmGVH0E7s0N9vydAcCEHdRj+/1qYWDkL+bnA/tNQ+a/EDbZ62hSTFYtu
+	 UVCMVB3Sg0aOUgNr8NiXz2XW7u1sDX8FZXPBLVzJ2uxOjXyp+4TH61GfB+QCxrA6ILUuF
+	 q4sheQJ+Zc9DHDwbCMzLy42lQp+tpzcEUwjYtvRFlEmSDzp+8eQiYJtsmXnnS4JlCbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbDiZroh;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VI2e0Ey1;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3240606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3240606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291D1606A33A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291D1606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbDiZroh
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1097618c88.0
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 00:15:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VI2e0Ey1
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d03109f4cso1758169eec.0
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 00:16:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798013752; x=1798618552; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798013792; x=1798618592; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8jDpCvskVrrInSHY66iiMV34TEL+qZWp/9NroAd5Ihc=;
-        b=BbDiZrohB3nvNVafUjKIUdJ4YtYREiWegfoTiLXGqACPVbf+Bg13SbfL/auCqLv7xE
-         mFab891BQtJS5teEY+d8UeMdcL4oakxuWhkbGyzNYKMvJ+s67R89DLeW2hzla4Dd625B
-         Xvg5HwgYGZqkAqBj1zkD5BD+TOCjleEUCDSs6klthE8dTnKPCvuGVCOUzY1+Qa57v7w1
-         /T8ClqLowuPPMCHHhZKI4jnOm9V8imiqBinlq1OBo2+zdP0qR8wJfwAMLBYBlGVSdDfM
-         utpUYjVbpK2JJf7at4j8dmPTHSEuvvQQogl7Z2RetsCaARWzTP/0rgDg9mA6phWkOBCr
-         Osbg==
+        bh=n7RpT5kWnePXomPaQc/T1N9iLMeu3Hc6q47y2HjqkBQ=;
+        b=VI2e0Ey16ttjgyTYvgzzldam/B1KkAfKh4dhQ9cJpImmp5HTs0OMI38MrX73bqqqHr
+         rG3mEcZYw7iDick9MQwZeZMeZu2TSB/ue3vSvcaJsxBHBQzRi/gAITIyj+BXg5zlfqIR
+         GVWpgaZcXxPz8sWZfD6FXoUsStr6Y0kVuWl93X/9DZJXMSq1j7BXggwUfMHvqrowrDwJ
+         09qLtyOzr0az2AW99cjKB/kIndoQ6GtwruH5fKsfjHJO+ldZpbRL/Bi+YMnNTJ3r51iB
+         d+PsyqX+aCFuPouE2s6oquIOuWc6oDeGJObJ51dypWR9f8wKN0bNdHcQ8z8UlzLTXhKa
+         xMFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798013752; x=1798618552;
+        d=1e100.net; s=20260707; t=1798013792; x=1798618592;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8jDpCvskVrrInSHY66iiMV34TEL+qZWp/9NroAd5Ihc=;
-        b=OCKC0wFO4lUCPMyQWc8t0Q54gRUrJxZShb/1jf3LOZ9a8aor7knRMp7QzTXjSai3yL
-         1L+QsI99db6lQVMYqYzx3vgD0zN/ZfRduTsQlbWyb0p81fn8Pq784qOHMMwKccja6Wui
-         kK0zboe+0VcU4789BCyWW2XjMxR0RL479pFccjFoABhLZHdyT/dt58xSbTMPuE/Z1NV6
-         Xmm+jq5kah+0EB4lVb3+wqj3VRC4i5ZQx9I7mMfaodHBVZPbagYVZbtd+FTf/FLgOuxj
-         PO/Mb3Dr+wSm7ZkQkGylAA6YyHuPf5xImWtPWWaxcx8YMfNRNfFMzq6pGBMSnR6eFU0h
-         KU8A==
-X-Gm-Message-State: AB4q+uH5PoulvBFN/RG8shYm5SRIySYauYW3NM3WbOk7y8akgD08B43H
-	yJjTycjDujRTCVF7R5CXa3ZLpAdL9nSZF3ILeNUCoLqdfKIlAWLh+Bj/
-X-Gm-Gg: AZFdTZeN//JJ5CNfaxvp/DhcOufHSIY9CkvTg1K59szgdBcFnUfav1ibZyHBYLGHQFY
-	3Fboi15FwuTIqWcHOcInK6yo7BD/1P63FUmTtZG1M3KMNR81ESGGZtQ12i3YYFAguFlo7pDIvHn
-	v/a3yKjkVeVSOzufV/GLQfpPTcWtwYr+SGjg2OgbPt0pqY8jNqPMSPqd9TTdq1Dtnu0lCnpePI0
-	0cFfZYy34yyFkl068AjqmcQwspMZH/ZpQ3+4J3P/YQ1Ww6NVPv7FkkMkLrbaYz3xtwOKSlWecIH
-	9ZGcRs7xPV7zaPhg5CcQMCL8ILIkdQy/4sluOkxAwl1JAqRrqSNe+0Ze5qY8riw8BOvweRtT/Qa
-	v2R70wu+3iGwOeOt/22OIH6Yts8pPhl9+70aDpU0s3VyTQpMPnb+FvbqeivhcRL4k1LZq9W8Wh7
-	hwPUzaWQpABadcJswGPxmjz/PL+LenerBtUgfIcPQbdHkM89i3XGkAgxlHNcuwSDJbuI18SZLtS
-	T38Q6qrfRlsd4lzcVVpN7+2fzE4lk01WNFErc7vPncroR8th99ghpoOoL6F+eNdJnBfkauChiIo
-	hEcBooL1ia1WcrT8qepXYVa41A+TqNKatjQu/NAOB0FVXYUqZjmx/ZwdP3D0fg==
-X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr4077027c88.1.1798013751991;
-        Wed, 23 Dec 2026 00:15:51 -0800 (PST)
+        bh=n7RpT5kWnePXomPaQc/T1N9iLMeu3Hc6q47y2HjqkBQ=;
+        b=Su4DSnklMY7j4/ttEnTvL1m7UjEfz+73tg5+jJsnW8p7QGwbx6omGxVfP3ANC9/xMJ
+         zztkaNqVI6RaNhpZSa+MT6GR46EjXJ7GuKoKapPjRaTQePZLCVgMpV6eaQEU0NO4/mPn
+         vWQCk8FWhftQJmrhILW6LHxhNQ044ry6AEamdZAhQfBMAfFT08JekWgoinBX1xfNHach
+         doND3t0z+X04X9MgUliMLB6LZlwtT7QUnMyBPqGgCgIuf5JFS0jvb1Lh6bLuNdeOt6Cl
+         dmtQf5wluJkK9dBajfpqbrIWa9XrNU/9oxzW7Tw9K7LfpR/veDMVBTijNXnPXrIYCXLW
+         99hQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiUWF1twHOZhiRZqzbGTnm56IsAoRmOqxzG/50QO/udVroJPkjyYxFTUxvU7DLo2T0eLiH1yFaJaP0@vger.kernel.org
+X-Gm-Message-State: AB4q+uENEX/3veGfKRJHR0kNkXfYXKhzIMtXzwxmx93Ojoee7J1U+MFW
+	c4twn5FN723BVTaPHMtYVOlt1sYpT6MHJnZguOb1m00K6spJESnfxURdpMHAury3
+X-Gm-Gg: AZFdTZdEWEG6fwB3VPlwLE3ugcW4T5t4ZI1U9Cz/1NDOpWXF0wKETdYjNrY6wAsNtb5
+	dQbkP1C7HhD89sSyMvyC5iYBVrf4PerRHUvDgaieag1mFcGqWo2D5Gwoyrj/PkmDK767kV1cxx3
+	drhl5eIWb6wDh+htCvtTrfhVDYDxU/3x0heVinSeaTQrYuGFCYyjWuUPYND8Luk0j137/JzxOX6
+	/0hGtCbgRbK7JLsN3WYESpE42juLZSQ9Gy2XiXUZZvJL3Kd2zhlgL1oGswKFl5yG+4r3gCs7hR/
+	zeqsV5wMAhrGSGdmR4FZw0BKWCaF6JrbrFYD96ITMBuCylxWv0h1XvZfG4+0yL9O3qs1oipSbG7
+	imZWaiIP+tplUnQ7HbmGmZ5k63aqDVYgED8LB50bKYPVm6pXOLeSBUjTE+M6p0Av88Cmuk9YSKF
+	XklE4mQ4XIMXKSp0i8CULWgFgD99tbvsXQfPl9cOR1fjGTLsOq6+EHZx9dqTm2LGeLfvMcZlOv9
+	lF7wNSEu33IoSIu5FT/KNNlu4ezQBGXnfjeSAXcGh33aDFt00Rzai4RG74bpAIT85hTBmPrcVNH
+	vg9KUBKoGOqgAiY21f3J2YNnDQSfxLyV1xR7KPmnf0/4lGf3T/IWoZ8a4jqK4w==
+X-Received: by 2002:a05:7300:6da4:b0:38a:68b2:729 with SMTP id 5a478bee46e88-38b277cf83bmr6279345eec.25.1798013792130;
+        Wed, 23 Dec 2026 00:16:32 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm29103694c88.4.2026.12.23.00.15.50
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm39488759eec.21.2026.12.23.00.16.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:15:51 -0800 (PST)
-Subject: [PATCH] scsi: qla4xxx: Free saved_acb in qla4xxx_mem_free()
+        Wed, 23 Dec 2026 00:16:31 -0800 (PST)
+Subject: [PATCH] scsi: smartpqi: Free OFA host memory in pqi_remove_ctrl()
 From: Alex Guo <alexguo1023@gmail.com>
-To: Nilesh Javali <njavali@marvell.com>,
- Manish Rangankar <mrangankar@marvell.com>,
+To: Don Brace <don.brace@microchip.com>,
  "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
  "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 08:15:45 +0000
-Message-ID: <179801374531.3162511.7450072616346321423@gmail.com>
+Cc: storagedev@microchip.com, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 08:16:27 +0000
+Message-ID: <179801378753.3163454.197872259873600351@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -92,27 +93,34 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-qla4_84xx_config_acb() allocates ha->saved_acb when called with
-ACB_CONFIG_DISABLE (internal loopback test on ISP8042) and frees it only
-when called later with ACB_CONFIG_SET, which restores the ACB. If the
-adapter is removed, or the module is unloaded, between the two calls,
-the saved ACB is never restored and nothing else frees it, so the buffer
-is leaked when the host is freed.
+When the firmware requests memory for an Online Firmware Activation
+(OFA), pqi_ofa_memory_alloc_worker() allocates it with
+pqi_host_setup_buffer() into ctrl_info->ofa_memory: a coherent DMA
+descriptor block, a chunk pointer array and the coherent chunks
+themselves. The buffer is released only when the OFA completes,
+aborts or is cancelled (pqi_process_soft_reset() and the
+PQI_EVENT_OFA_CANCELED event).
 
-Free ha->saved_acb in qla4xxx_mem_free(), the common teardown helper
-called from qla4xxx_free_adapter(), and clear the pointer.
+pqi_remove_ctrl() frees ctrl_log_memory but never ofa_memory, and
+pqi_free_ctrl_resources() does not either. If the controller is removed,
+or the module unloaded, after the memory allocation event and before the
+OFA finishes, ctrl_info is freed while the coherent buffers are still
+allocated, and they are leaked.
 
-Fixes: 7ab284c9fb8b ("[SCSI] qla4xxx: Implementation of ACB configuration during Loopback for ISP8042")
+Free ofa_memory in pqi_remove_ctrl(), next to ctrl_log_memory.
+pqi_host_free_buffer() does nothing when no OFA buffer is allocated.
+
+Fixes: 4fd22c13ad44 ("scsi: smartpqi: add ofa support")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-   
+
     Similar fixes:
-    - f65241e7294e qla4xxx: Fix memory leak for ha->saved_acb (same field; moved the free to the exit path of qla4_84xx_config_acb)
-    - 7b963c055570 qla4xxx: Fix memory leak in func qla4_84xx_config_acb() (same function, same buffer lifetime)
+    - 058311b72f54 scsi: smartpqi: Add fw log to kdump (added the same kind of host-buffer free, pqi_host_free_buffer(&ctrl_log_memory), to pqi_remove_ctrl())
+    - f305a7b6ca21 scsi: mpi3mr: Fix throttle_groups memory leak (missing release in the free path)
     
     Not done: no reproducer; not run on hardware.
-
-    Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/qla4xxx/ql4_os.c.
+    
+    Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/smartpqi/smartpqi_init.c.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -120,23 +128,21 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/scsi/qla4xxx/ql4_os.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/scsi/smartpqi/smartpqi_init.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
-index c9d9fc7c81fb..7b7c950ebcdb 100644
---- a/drivers/scsi/qla4xxx/ql4_os.c
-+++ b/drivers/scsi/qla4xxx/ql4_os.c
-@@ -4224,6 +4224,9 @@ static void qla4xxx_mem_free(struct scsi_qla_host *ha)
- 
- 	vfree(ha->reset_tmplt.buff);
- 
-+	kfree(ha->saved_acb);
-+	ha->saved_acb = NULL;
-+
- 	pci_release_regions(ha->pdev);
- }
- 
+diff --git a/drivers/scsi/smartpqi/smartpqi_init.c b/drivers/scsi/smartpqi/smartpqi_init.c
+index 9401d9347404..2a39b286c3c7 100644
+--- a/drivers/scsi/smartpqi/smartpqi_init.c
++++ b/drivers/scsi/smartpqi/smartpqi_init.c
+@@ -9131,6 +9131,7 @@ static void pqi_remove_ctrl(struct pqi_ctrl_info *ctrl_info)
+ 		ctrl_info->pqi_mode_enabled = false;
+ 	}
+ 	pqi_host_free_buffer(ctrl_info, &ctrl_info->ctrl_log_memory);
++	pqi_host_free_buffer(ctrl_info, &ctrl_info->ofa_memory);
+ 	pqi_unregister_scsi(ctrl_info);
+ 	if (ctrl_info->pqi_mode_enabled)
+ 		pqi_revert_to_sis_mode(ctrl_info);
 -- 
 2.43.0
 
