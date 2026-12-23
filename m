@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021464;
-	b=Jz13WXIegqxFJRVAFeUMi9qeW8gdhdMF0UsQ1BMyNLgpJRtjoa3YE88xjhzL7a5haPK7
-	 Kbp5zFudujSajc9H866HZONk4WWNDHhLxWwRv0ES7hWOnfxGlUWdOw2XtdyJwm13PFCyx
-	 Ekq10O1pM+vtODHQ0mHP2wE8mfUUSOoomAorHZAMRLAnRHnxTQ6bfN4D3edKwmzVtAh2H
-	 23mzKe3DgnXPEeGev8EnfCeQAjkZW0l5a1MsDSfOr7rLVH+8nxXRM6YhUayIWkCWLnG28
-	 fGPCAFlHRz1BooSaCG06VKxC18tEa71m9HLo67idD3JFbUd0i1/8g/GgnAdhI+FE7WA==
+	t=1798021597;
+	b=4TwUK96PFLMYj9SlOPAveOHapOSG9oSlznPmVIb+PteahL1TwX3kqbVvlkJmzol19EKp
+	 qc+8mO8MiXRc6YtvTnZ5ANh5xc9+/H/Q1iKuxLZapuJPbu5DqU6DoIhJ1qfF6TI1lNCbr
+	 pU4d32baYn60BsTonzWr64fPUxiWaeJ5j9l3ShjNawumihXCk+zo6w/0h0tBpRkAxL4Qe
+	 9assg/O0wpOkPm3KJnDndgaT2GgC3M5NXF3s6KVhLDq6UAV39yh5Me2Re5iu2x0RxDVeq
+	 bnl8U/ar1bBCjaOH9DojevX1iNUby63/zrsrDHbT1q+rh35b6bhABpOjro0DwCuF5+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021597;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l958Okk00p85jBQ1zAmbzTgrWqfiyD6aHlDShvPhz8M=;
-	b=NIrgAaNhPd0l9wBANg+JUyLO9zyZwibIZmQV+O7zgIqtQ8zpo5YqzjIfwcPVHfQrS+mZ
-	 qT7YEzhg6qAVnxbmAUZmIEkzBMBv1sl0RUYZPFOmcPId3ZCvtoFNwM+bkxjHM7gjVvOpZ
-	 u2a8MLZobyjsYAUUgEG+VMfkIFfTDnWf0Jd4A1LyI9oSOSNVJCIQCeRTS5wk3dq/wYSRD
-	 usx8lqq6XtsNjoYnN5M7Om2hVG5dHjwxeVDzBDKsvd/9YxkU4OlEqEHH1cTKyAfHqXiWX
-	 sjJuHkgP2RN7cisMG2Fbnlrj2WNbYaE3JdU2H3NWNiUXlgVBtdbl7/FT8jp3B//ZTNQ==
+	bh=/cLAOcb1zO4QDKNO1etERabSWTIi9cKjzvXQIIbXoQ0=;
+	b=NxMPylO9mWa+5kuCSzZpqZF6VU0kBx2qdTEKE9iJB3Kf0CTuL+Cr/8awMrUdnbXeerkm
+	 jY80J+4whwI3VprNA/K55J30SpnTIzzDgduuWtLEwPlMaE464vB4ufLy/0nwUvsioTXTT
+	 GbgJBtl6HA8bts2CAEw32nSgzR4EFGjkr6beFce79gNRimVFYS7B4+KLFgvVDV9Wbbilr
+	 I4AyWV0j+qEfbzC/USc3s3ji12PNT+65m4kHZUWCsl1Y8w96Gx36bhgtEjwO0P4idJ07P
+	 WkwOPVZ9qcc0N+Ra+LDOKF3vCzq5VKNGPijBwEtQuLe/nSzMdkqoVhLa5ROBEeikhCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9Uz46ui;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCu9qKix;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A71E6606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471F4606A337
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:26:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9Uz46ui
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5525A1F000DC;
-	Wed, 23 Dec 2026 10:24:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCu9qKix
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F2A11F000D9;
+	Wed, 23 Dec 2026 10:26:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798021464;
-	bh=l958Okk00p85jBQ1zAmbzTgrWqfiyD6aHlDShvPhz8M=;
+	s=k20260515; t=1798021597;
+	bh=/cLAOcb1zO4QDKNO1etERabSWTIi9cKjzvXQIIbXoQ0=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=m9Uz46uiTfIzwS7diGOnvHYahs5/OYm9I9l4fXu/yQyh29I819V++FSnwvJj8PDO3
-	 yEwVabsyoYg1du+sxx9u+jZGwwNMR+E1acO3Cr11W0a5jO/UMf9vmOPBTi/zZVh928
-	 DoJSOALlPNoju1E53YSZ1GRVH9khITxgWXfo9LR5moC9+7yitWX3bBpUL+qIAMUt+t
-	 Qc20bkQB4AS7e0MI2tcS5XR/fQe9+AJ0Fw06/EoH/9bu6S0UsZjt0Pz5QWuviOW9MU
-	 fz9mvY2/HOlwifSAv41R2Uo7UcQlI+NP8qAWJ+OExnD1Cfbju8ceItk67kU2gkNgPf
-	 /TwWxqGk/O8MA==
-Message-ID: <sashiko-outbox-285916@kernel.org>
+	b=hCu9qKixpsU0GhapovvfitQ4kVm/wHTFOkR/jTLQ6+l6ciGzGkDFMT21ZMfiX0JGi
+	 ABdlJ3Rq3ECerynrTXosBmBoULa7hi+waswUCM4dwme9v6TvyxYI11ggYvJxkHhiRH
+	 25m21re9pRFH6Kjo9xexge2DJ85sDP1WeVVn2qjP9PjIk1n9l0OVWP5THYuH2/ZlRz
+	 mRtmJIiDkk8ll5IdUxx0aIawuXIJJ/bETjbHGI3xa+nkk8ppv8ORtBPBKwxWkDZBpb
+	 yeMRQq+N8lOT70D/SnO32TR9G+4vgeDPwO7wUsGJBVZqoo7rOmEhri7W3yZYkCEA64
+	 euHLzObJ+g9GA==
+Message-ID: <sashiko-outbox-285918@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/12] scsi: megaraid_sas: bound RAID map descriptor
- element counts in MR_PopulateDrvRaidMap
+Subject: Re: [PATCH v2 07/12] scsi: megaraid_sas: embed hotplug work in the
+ instance to fix aen_event leak
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sweeti Vandure" <sweeti.vandure@broadcom.com>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261223182216.16251-7-sweeti.vandure@broadcom.com>
+In-Reply-To: <20261223182216.16251-8-sweeti.vandure@broadcom.com>
 References: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
- <20261223182216.16251-7-sweeti.vandure@broadcom.com>
+ <20261223182216.16251-8-sweeti.vandure@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,139 +60,100 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 10:24:23 +0000
+Date: Wed, 23 Dec 2026 10:26:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] scsi: megaraid_sas: MR_PopulateDrvRaidMap() leaves partial
-  map on error
-- [Medium] scsi: megaraid_sas: hardirq/host_lock storm on dynamic RAID
-  map rejection
-- [Low] scsi: megaraid_sas: duplicate bounds-check blocks in
-  MR_PopulateDrvRaidMap()
-- [Low] scsi: megaraid_sas: missing READ_ONCE() on DMA desc_elems count
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] scsi: megaraid_sas: hang and stale aen_cmd when cancelling
+  hotplug_work
 --
 
-commit 14ef50049561618961542ae5430f3e41929576a7
+commit 3316523def17cc3a879c976b7797297c63244d1d
 Author: Sweeti Vandure <sweeti.vandure@broadcom.com>
 
-scsi: megaraid_sas: bound RAID map descriptor element counts in MR_Populate=
-DrvRaidMap
+scsi: megaraid_sas: embed hotplug work in the instance to fix aen_event leak
 
-This commit validates firmware-supplied descriptor element counts against
-their destination array capacities in MR_PopulateDrvRaidMap(), returning 1
-if any descriptor exceeds its limit.
+This commit embeds hotplug_work in struct megasas_instance instead of
+allocating a megasas_aen_event per AEN, and cancels hotplug_work in
+megasas_suspend() and megasas_detach_one() both after controller shutdown
+and again after interrupts are destroyed.
 
-> diff --git a/drivers/scsi/megaraid/megaraid_sas_fp.c b/drivers/scsi/megar=
-aid/megaraid_sas_fp.c
-> index b8b388a4e28ff..394a1a41323ee 100644
-> --- a/drivers/scsi/megaraid/megaraid_sas_fp.c
-> +++ b/drivers/scsi/megaraid/megaraid_sas_fp.c
-> @@ -195,34 +195,60 @@ static int MR_PopulateDrvRaidMap(struct megasas_ins=
-tance *instance, u64 map_id)
->  			le32_to_cpu(fw_map_dyn->desc_table_size);
+> diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/meg=
+araid/megaraid_sas_base.c
+> index 63df00d0259a9..7a6ffb0d529af 100644
+> --- a/drivers/scsi/megaraid/megaraid_sas_base.c
+> +++ b/drivers/scsi/megaraid/megaraid_sas_base.c
+
+[ ... ]
+
+> @@ -7809,12 +7799,8 @@ megasas_suspend(struct device *dev)
+>  	megasas_flush_cache(instance);
+>  	megasas_shutdown_controller(instance, MR_DCMD_HIBERNATE_SHUTDOWN);
 > =20
->  		for (i =3D 0; i < le32_to_cpu(fw_map_dyn->desc_table_num_elements); ++=
-i) {
-> +			u32 desc_elems =3D le32_to_cpu(desc_table->raid_map_desc_elements);
-
-[Severity: Low]
-Should desc_table->raid_map_desc_elements be read with READ_ONCE()?
-
-desc_table points into fusion->ld_map[], which is DMA-coherent memory.
-Without READ_ONCE(), the compiler is free to reload the count from DMA
-memory after the bounds check (for example across the ldTgtIdToLd loop),
-allowing a concurrent DMA write to bypass the check.
-
+> -	/* cancel the delayed work if this work still in queue */
+> -	if (instance->ev !=3D NULL) {
+> -		struct megasas_aen_event *ev =3D instance->ev;
+> -		cancel_delayed_work_sync(&ev->hotplug_work);
+> -		instance->ev =3D NULL;
+> -	}
+> +	/* stop any pending or running hotplug work */
+> +	cancel_delayed_work_sync(&instance->hotplug_work);
+> =20
+>  	tasklet_kill(&instance->isr_tasklet);
+> =20
+> @@ -7823,6 +7809,9 @@ megasas_suspend(struct device *dev)
+> =20
+>  	megasas_destroy_irqs(instance);
+> =20
+> +	/* no AEN completion can requeue the work now */
+> +	cancel_delayed_work_sync(&instance->hotplug_work);
 > +
->  			switch (le32_to_cpu(desc_table->raid_map_desc_type)) {
->  			case RAID_MAP_DESC_TYPE_DEVHDL_INFO:
-> +				if (desc_elems > MAX_RAIDMAP_PHYSICAL_DEVICES_DYN) {
-> +					dev_warn_ratelimited(&instance->pdev->dev,
-> +							     "RAID map descriptor has too many elements (%u)\n",
-> +							     desc_elems);
-> +					return 1;
-> +				}
+>  	if (instance->msix_vectors)
+>  		pci_free_irq_vectors(instance->pdev);
 
-[Severity: Medium]
-Can returning 1 here trigger an unbounded hardirq and host_lock storm on
-async map updates?
+[Severity: High]
+Can calling cancel_delayed_work_sync(&instance->hotplug_work) after
+megasas_shutdown_controller() and megasas_destroy_irqs() deadlock suspend
+and leave a stale instance->aen_cmd?
 
-When an async RAID map update completes via megasas_isr_fusion() ->
-complete_cmd_fusion() -> megasas_complete_cmd(), megasas_complete_cmd()
-runs under host_lock in hardirq context and still calls
-megasas_sync_map_info() when MR_ValidateMapInfo() fails:
+Previously, megasas_aen_polling() cleared instance->ev on entry, so suspend
+skipped cancel_delayed_work_sync() for an already-running worker.  Now
+cancel_delayed_work_sync() waits unconditionally while megasas_aen_polling()
+never checks instance->unload and continues issuing DCMDs to a hibernated
+controller:
 
-drivers/scsi/megaraid/megaraid_sas_base.c:megasas_complete_cmd() {
-    ...
-			if (status =3D=3D MFI_STAT_OK &&
-			    (MR_ValidateMapInfo(instance, (instance->map_id + 1)))) {
-				instance->map_id++;
-				fusion->fast_path_io =3D 1;
-			} else {
-				fusion->fast_path_io =3D 0;
-			}
+CPU0                         kworker
+megasas_suspend()
+  megasas_shutdown_controller()
+                             megasas_aen_polling()
+                               megasas_update_device_list()
+                                 megasas_get_ld_vf_affiliation()
+                                   megasas_issue_blocked_cmd(..., 0)
+                                     wait_event(...)  <-- sleeps forever
+  cancel_delayed_work_sync()  <-- deadlocks
 
-			if (instance->adapter_type >=3D INVADER_SERIES)
-				megasas_set_ld_removed_by_fw(instance);
+On SR-IOV adapters, megasas_get_ld_vf_affiliation_111() and
+megasas_get_ld_vf_affiliation_12() pass a zero timeout to
+megasas_issue_blocked_cmd(), so wait_event() sleeps forever with the
+controller shut down or interrupts destroyed.  On non-SR-IOV adapters,
+DCMDs from megasas_aen_polling() stall suspend for 180 seconds and trigger
+megaraid_sas_kill_hba() on MFI_SERIES.
 
-			megasas_sync_map_info(instance);
-    ...
-}
+Even for events without update DCMDs, megasas_aen_polling() still calls
+megasas_register_aen() once instance->aen_cmd is NULL, leaking a command
+slot and leaving a stale instance->aen_cmd that causes megasas_resume() ->
+megasas_start_aen() -> megasas_register_aen() to return early without
+re-registering AEN with resumed firmware.
 
-Because instance->map_id is not incremented on failure,
-megasas_sync_map_info() re-submits MR_DCMD_LD_MAP_GET_INFO with
-MEGASAS_DCMD_MBOX_PEND_FLAG using the old map's stale sequence numbers.
-Firmware then immediately completes the DCMD again with the same oversized
-map, repeatedly memsetting drv_map (~1.33 MiB) and fusion->max_map_sz
-under host_lock in hardirq context and starving SCSI I/O.  Skipping
-megasas_sync_map_info() on validation failure, as the boot and resume
-paths already do, would avoid the loop.
+megasas_detach_one() has the same cancel placement after controller shutdown
+and megasas_destroy_irqs(), and also runs scsi_remove_host() beforehand so
+megasas_aen_polling() can scan or remove devices on a removed host.
 
-[ ... ]
-
->  			case RAID_MAP_DESC_TYPE_TGTID_INFO:
-> +				if (desc_elems > MAX_LOGICAL_DRIVES_DYN) {
-> +					dev_warn_ratelimited(&instance->pdev->dev,
-> +							     "RAID map descriptor has too many elements (%u)\n",
-> +							     desc_elems);
-> +					return 1;
-> +				}
-
-[Severity: Low]
-This six-line bounds check and warning block is duplicated across all four
-switch cases, and none of the warnings report which descriptor type failed
-or what limit was exceeded.  Could these share an error path that logs the
-descriptor type, desc_elems, and capacity limit?
-
-[ ... ]
-
->  			case RAID_MAP_DESC_TYPE_SPAN_INFO:
-> +				if (desc_elems > MAX_LOGICAL_DRIVES_DYN) {
-> +					dev_warn_ratelimited(&instance->pdev->dev,
-> +							     "RAID map descriptor has too many elements (%u)\n",
-> +							     desc_elems);
-> +					return 1;
-> +				}
-
-[Severity: Medium]
-Does returning 1 mid-loop leave fusion->ld_drv_map[instance->map_id & 1]
-partially populated?
-
-MR_PopulateDrvRaidMap() writes header fields and earlier descriptors
-(including ldTgtIdToLd) before reaching ARRAY_INFO or SPAN_INFO, so a
-failure here leaves valid LD indices in ldTgtIdToLd while ldSpanMap stays
-zeroed.  On in-place callers like megasas_get_map_info() during probe or
-resume, non-fast-path consumers such as
-megasas_set_dynamic_target_properties() and megasas_build_ldio_fusion() do
-not check fusion->fast_path_io and rely on ldTgtIdToLd remaining 0xffff,
-so they configure LD properties and I/O routing from zeroed or rejected
-map data.
-
-Validating all descriptors in a pre-pass, or resetting drv_map to zero and
-ldTgtIdToLd to 0xff on a shared error label before returning 1, would
-match the other RAID map layouts.
+Checking instance->unload in megasas_aen_polling() and cancelling
+hotplug_work before megasas_shutdown_controller() (and before
+scsi_remove_host() in megasas_detach_one()) would avoid both the hang and
+post-shutdown AEN re-registration.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223182216.1625=
-1-1-sweeti.vandure@broadcom.com?part=3D6
+1-1-sweeti.vandure@broadcom.com?part=3D7
