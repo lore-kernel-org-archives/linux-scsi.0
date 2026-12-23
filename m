@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798003494;
-	b=vMuWdAHel0awAXtYp1/QTxhbsn08ybt0MlgEZiPrMVRIGE0MSkW5HhTsP9AnKs4vbAWE
-	 5LPSNFB2eYqeTzD+goUqcfFNS3+vyUbo16z40Nj+8oU9EUQSzgchOsqytCOjxNWfdadXx
-	 B2BolaSXTzJMF56daBy7NBIqFtIgF0ivvPQTYtXxyCGyLCmCBmQXjA4tG5aDCVUolwSkm
-	 FlI+6WDchQNKyqAoG+49aNVmDBi895GaO+QmgzBQvr1r7CoyyRQ+gB1XMpRBSNPkpjijt
-	 KWWwWcYL/4O2uhQAib8IlbJ5q7ZJpd6u2CGFuvwKal/8bF/I3P3d52qszo20MHfBvXg==
+	t=1798011281;
+	b=C3TAGBZfZls+Pt1ZyEkSQxovAIlkeI+hHwekZAGShd/W0lwuK0GcTy1fBFUeQmvUB1FI
+	 Hn0LnEhIlPgJPl7U2rEYLE64BVSaCreN/qhh5h/pzTLQk13m+GJ+kYtSB0pGDAp/tcHGR
+	 DN0qCAad3M/IXH6tascQeOKn0+pf/kLvgzLEGXleUnVbw2tj0lsiXQb52yNpds6szbJ39
+	 kc94dILzZ3s8nuLMZNOIXSc9IgWgattmqPpXseAy3sLN/rdwjakxVT7/VJLvFG9BC29Xk
+	 EpwRzV6FWaqUiwJ7YVT2TxqA9aPgnNHkSoa/2bJOI3SWhX3RJtqC22OU19xo1UzIUug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003494;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EbtQoa60Ir1j7FjoMbQed6OOAWhfsLLaMxOA7JO/MUc=;
-	b=yNXkdYGDusZR83b5owXP8kje7Occc0jpFk2VK2wVVrTHpl/SdzWtTgvjRO2XEkZZnvkG
-	 sJlaL/f9zh9iwoEpwT3ftVravdWQafhLTk2Pb3exgKvAoPM7k8wSXcZLBH8UdSlrQv1LE
-	 OgcotKLNaHQlXUJJf/rnVKQ9/kYLBrlQsxxDWR7H2beuhphAjGdxcPwOgm8YXi1Se9pOm
-	 pPpVrJqJpjdUQ1N44l1gh84faMyMitkTVan/2uB7Hrj3ho5YMfZvB1TVd8LWXk2UJqQMS
-	 vIaXNdY1vVuJHSivr+POXgZBZB0Xyfp5xz+PTHsQKSNyvRW0S5oI0bXA74XxCQe9f/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ioHE62xfyav+pjnzs1LlSXtpuFxR+udf+SgbNGnvSIg=;
+	b=GHJedw+QuqvG8t7fYT+3SYA9OLqQSf3T5/L2/7ZfRL5yBhlC/wEjXn5YsIkbjU2z+ryL
+	 1bPKDDEG9ZCPcVBeLW9RTh9IG/nBqOT0MMMpLB3nnWiz7o39oIf3+iKyKIkvdbm/10Qh0
+	 T9MoJY7ne6YolP9ICtsrljj+Q9D5gX5+6rP4YIcsey7W98OpMdq+CfpUBYIVjB3sZ8ys7
+	 5aaJpXyakZlFqjK7U9IzsBs677LuUMkQPmStDp2mkAkK2sc9Es5z6/scCCotWuUxdHIaE
+	 GVGG/fRuAlH+y/WjN4y33ZfNjX7VVrX+LqOG9MoqWwqkfGeR6wUSdBmiizL3ch7UhhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFhruiQF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG0cg6DH;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8F8606A31A;
-	Wed, 23 Dec 2026 05:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC62606A33B
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 07:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC62606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFhruiQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725311F000D9;
-	Wed, 23 Dec 2026 05:24:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798003493;
-	bh=EbtQoa60Ir1j7FjoMbQed6OOAWhfsLLaMxOA7JO/MUc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VFhruiQF7ApWnViZqjtxQ39/gVtYDKqUff0QZLllQGJSsQyos/Ym6kbdWSuwIOcjB
-	 8y66MuDNO4o1B5YimpUIE1fHyr9/+h7A9B6VFLZ+9gb+83hJ5XxwtI9kHVv3+R8+1j
-	 zQdXB6Z9izGGl2+wnfuYc/OkTEMIKYTFZfxNaa85ioOrPHRrhi7M3B1uDRPMgMz90x
-	 d/Imur5D+buzBdKvQgQnKOJmSJBi/8dKqBCAURXtkcJsoUxm3OZus3RJQ1+YKoVMZl
-	 x/4fbGcSCar6C1qSAsroccTW3W7Vrr07HgHan2lnrxxCAg+yUD0zDTCt1YH9oHVYKX
-	 7vSCLRvZK67lA==
-Message-ID: <sashiko-outbox-285564@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: target: tcmu: defer ring free on configure
- failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bin Luo" <luob87709@gmail.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20261223051210.505-1-luob87709@gmail.com>
-References: <20261223051210.505-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG0cg6DH
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38adbe81e8dso1938165eec.1
+        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 23:34:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798011280; x=1798616080; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ioHE62xfyav+pjnzs1LlSXtpuFxR+udf+SgbNGnvSIg=;
+        b=yG0cg6DHJQSv2EQ5ZWdglfpWKZFObC2GQhHU3JrfVaHiSKbEFVhfOjF6Yc1EW24Flg
+         DTtz+0WQfnZZB+SWXwBrcWoy/DjMaCP/gf7hWfgmrEbGJ9OpnUNufSabFdorT1Izm/hK
+         VOpprdlvkC4MF68F5hzjRT53CJefWPMj/pHD01DUDamIeBVRa/ALKmYcJnavd5/cPgD5
+         KOKZhaf80dnDNdD6DEMyjfc0OWIQzSkzqSxEjk2vKHCowVWd+lQKvPr8NtXwSXpz0Zoz
+         SPh0zuVL401cSkds2dz6RupBIyTMl13ARQQfqJK58ZxEwqiAUg3VlwUEZBxc/IGNwliI
+         PDrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798011280; x=1798616080;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ioHE62xfyav+pjnzs1LlSXtpuFxR+udf+SgbNGnvSIg=;
+        b=QAT9MuvJWtYxUy9NXOJHGIPrKyFyyOokzpTP3zvgkEXwn5YCzq/5Wto9qgaboIC2W8
+         HnTzdE7rFI6fPtWZQ96vOMBb1OlvjsVOtr8Lv4hW21Z4aeHFuL6bol4czMMp1Vw0yH8Q
+         20Tod02fzpXP0uGDAQ5WMpkD3Tq7F2YZqHvDknEiriIaoLTUwnw9R2eVENfKnqoN9CUE
+         +iJV/p+p9dxrtAK80SM8KhXwURtG2OH5fmlW6zqdMsAwGY/LLNe/tq4nVG6nHxAgijpF
+         7mFBbVM5B2JLS8fqFc0DI0fJRtEpng3LgHxxkcwMk2w5FH15L4jDHxAdYihF4Yal12qP
+         voJg==
+X-Forwarded-Encrypted: i=1; AL+hErH6T4A4xZhQRhJOLQX0yVlEY39g/2ROf3Y0Qf3mJfcB0vc2mlreaZ1ggGx48UklP9msi+Ckhba+hgKc@vger.kernel.org
+X-Gm-Message-State: AB4q+uHW6lxNVEOWZFL6ghdtsn0jUErwQG6YruFbvel1PwQU1NceqI3T
+	VW3YHdtu5JYCwjlZgnUnJwkBESBd0COikKCZXEG0Ck0lHiM46LU0l9hx
+X-Gm-Gg: AZFdTZcJrmAhcF4OQQwiORdTiNurRXXIBO/zYEWwVX67a2Xu8zE+LPUtlVubHUGY/BK
+	J+EyKzCLErYUImpIqj/hWCRQpR9YS7IEiGIVSOnSYSGAsFzhUIHVPxlWWdgmTQf7MO/YM3jd1K6
+	TI13OiQbqvdoth02gkHo9ama1rwaYaqccs8CQRXl692cendS4VBZaUQ0A9IT0hvLNGubEGZ+AX/
+	MvrNdxMe3+hRaFJ8RzcjwYXcFOaGee0m5JZwXrw5VjxIYKNVulykDP2iC27u60giVss0sOtN5ce
+	yGpXmAQ8Sjuj5oG7Ml7QRORgJznElR+FIu4YdQuZIXUbpyEjQmM0NtAqrexWh8vXHLvbHXDjGWH
+	R5xEelXuP0Je/WhBETkY5cz2Doc61UpJKlabUZDCJ0RzEzSN/cGo6qO2FBlgXMgbQnfGEsGf4J8
+	zNnnpIEcZLdeGepI5wVDU3gPnCYayXrTZK7gRDZGYy5vjED65FG509j0e1AsoJG4r+abWLLj+6X
+	dtiV6pPlnz8om4mbik9SwKl2X1mGm82bo1ZkSuRwlKebMfysuQ60cGfr7nbEP9B0pm0Lyy/zf31
+	SEfin1zj9onaCZIikG8FGE3BqbIKPnvDQup6PJ9dObmg
+X-Received: by 2002:a05:7301:e8e:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-38b277e6468mr7639507eec.14.1798011280107;
+        Tue, 22 Dec 2026 23:34:40 -0800 (PST)
+Received: from jm-X870 ([2001:e60:112c:7e44:d170:748f:54de:f870])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm14609851eec.15.2026.12.22.23.34.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 23:34:39 -0800 (PST)
+From: Jaemyung Lee <ldc.jml@gmail.com>
+X-Google-Original-From: Jaemyung Lee <jaemyung.lee@samsung.com>
+To: Bart Van Assche <bvanassche@acm.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jaemyung Lee <jaemyung.lee@samsung.com>,
+	lsf-pc@lists.linux-foundation.org,
+	linux-scsi@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Avri Altman <avri.altman@wdc.com>,
+	Bean Huo <beanhuo@iokpp.de>,
+	Hannes Reinecke <hare@suse.de>,
+	Jiang Jianjun <jiangjianjun3@huawei.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>
+Subject: Re: [LSF/MM/BPF TOPIC] UFS driver architecture: defining block and SCSI boundaries
+Date: Wed, 23 Dec 2026 16:34:33 +0900
+Message-ID: <20261223073433.218324-1-jaemyung.lee@samsung.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <344a25bf-ef20-423b-b9dd-4f82a8fb6228@acm.org>
+References: <344a25bf-ef20-423b-b9dd-4f82a8fb6228@acm.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,162 +112,99 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 05:24:53 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] scsi: target: tcmu: deferred data_bitmap free breaks configfs
-  parameter updates
-- [Medium] scsi: target: tcmu: concurrent enable races on kref check and
-  buffer free
-- [Low] scsi: target: tcmu: Fixes trailer cites wrong introducing commit
---
+Bart Van Assche wrote:
+> Why to reimplement the SCSI core? An important goal of the Linux kernel
+> as a project is *not* to duplicate code. Is the above perhaps a proposal
+> to duplicate the SCSI core into every SCSI driver? That doesn't make
+> sense to me.
 
-commit 402edcbe2d78671b95570fdf88ee8b8f646d5549
-Author: Bin Luo <luob87709@gmail.com>
+No. I cited ub as a warning, not as a model to follow. If we end up
+reimplementing most of the SCSI core and sd in a UFS driver, I would
+consider that a strong argument against taking this approach.
 
-> scsi: target: tcmu: defer ring free on configure failure
->
-> In tcmu_configure_device(), uio_register_device() exposes the UIO device
-> before tcmu_send_dev_add_event() waits for userspace to handle
-> TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
-> this window, taking a reference on udev->kref via tcmu_vma_mapped().
->
-> If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
-> the UIO device and falls through to err_register, immediately calling
-> vfree(udev->mb_addr) and freeing udev->data_bitmap and info->name even
-> though an active VMA still holds udev->kref. Unregistering UIO does not
-> revoke existing VMAs, so a subsequent page fault in tcmu_vma_fault()
-> calls vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
-> get_page(NULL). In addition, skipping tcmu_release() after UIO
-> unregistration leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
->
-> Unregister the UIO device before dropping the configure reference, clear
-> udev->inode and TCMU_DEV_BIT_OPEN, and defer freeing mb_addr,
-> data_bitmap, and info->name when kref_read(&udev->kref) > 1 so active
-> VMAs remain valid until unmapped (cleaned up by tcmu_dev_kref_release()
-> or on a subsequent enable). On re-entry to tcmu_configure_device(),
-> return -EBUSY while a VMA still holds a reference and release any
-> leftover buffers once the mapping is gone. Also serialize
-> bitmap_free(udev->data_bitmap) under udev->cmdr_lock in err_vzalloc.
->
-> Fixes: c22adc0b0cbe ("tcmu: fix crash when removing the tcmu device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: bin luo <luob87709@gmail.com>
+What I'd like to find out is how much of that work blk-mq already
+does today, how much UFS actually needs from SCSI, and how much we
+would have to implement again. I'm asking this about UFS, not
+proposing a change to every SCSI driver.
 
-[Severity: Low]
-Does the Fixes tag point to the right commit?  Commit c22adc0b0cbe ("tcmu:
-fix crash when removing the tcmu device") moved teardown into
-tcmu_dev_kref_release() and nulled udev->mb_addr on err_register, whereas
-tcmu_configure_device() has exposed the UIO device before sending
-TCMU_CMD_ADDED_DEVICE and unconditionally vfree'd udev->mb_addr on
-err_netlink since the driver was added.  Should this be:
+> I think we should preserve the UFS driver user space ABI. I haven't seen
+> a good reason yet in this e-mail thread why to modify that ABI.
 
-  Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
+I agree. I'm not asking to change the ABI on existing systems.
+That's why I said we might have to maintain ufshcd for a very long
+time, even if we decided to use a different driver on new platforms.
 
-> diff --git a/drivers/target/target_core_user.c b/drivers/target/target_co=
-re_user.c
-> index 481b16f3e61eb..cd51cdf28bd6f 100644
-> --- a/drivers/target/target_core_user.c
-> +++ b/drivers/target/target_core_user.c
-> @@ -2214,6 +2214,25 @@ static int tcmu_configure_device(struct se_device =
-*dev)
->  	size_t data_size;
->  	int ret =3D 0;
-> =20
-> +	/*
-> +	 * If a previous configure attempt failed while userspace still held a
-> +	 * mapping, defer re-enabling until all VMAs have been released.
-> +	 */
-> +	if (kref_read(&udev->kref) > 1)
-> +		return -EBUSY;
-> +
-> +	/*
-> +	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
-> +	 * before freeing buffers kept alive from a prior failed configure.
-> +	 */
-> +	smp_acquire__after_ctrl_dep();
-> +	vfree(udev->mb_addr);
-> +	udev->mb_addr =3D NULL;
-> +	mutex_lock(&udev->cmdr_lock);
-> +	bitmap_free(udev->data_bitmap);
-> +	udev->data_bitmap =3D NULL;
-> +	mutex_unlock(&udev->cmdr_lock);
+> My experience at JEDEC is that I haven't seen any good proposals for new
+> commands in JEDEC. As an example, UFS FBO (File Based Optimization) is
+> something that has been proposed in JEDEC and that is not supported by
+> any other type of storage device I know of. However, I think that FBO is
+> strictly inferior to ZBC (Zoned Block Commands), ZNS (Zoned Namespaces)
+> and FDP (Flexible Data Placement).
 
-[Severity: Medium]
-Can concurrent enable writes race here and free a live udev->mb_addr or
-double-free it?
+FBO lets the host ask the device to optimize the layout of data
+that has already been written. ZBC and ZNS constrain how the host
+writes data, while FDP lets the host give placement hints at write
+time. These address different parts of the problem.
 
-configfs only holds a per-fd buffer->mutex and a shared
-down_read(&frag->frag_sem), and target_configure_device() checks
-DF_CONFIGURED without locking and sets it only after configure_device()
-returns.  Two threads writing to the enable attribute via separate open
-descriptors can enter tcmu_configure_device() concurrently while
-udev->kref is still 1:
+I don't want to argue which is better. I agree that getting a new
+interface supported across the block layer and filesystems would be
+a major effort. But my question is about the driver below the existing
+block interface.
 
-CPU0                              CPU1
-tcmu_configure_device()
-  udev->mb_addr =3D vzalloc(...)
-                                  tcmu_configure_device()
-                                    kref_read(&udev->kref) =3D=3D 1
-                                    vfree(udev->mb_addr)
-                                    udev->mb_addr =3D NULL
-  mb->version =3D ...               <-- use-after-free
+> Hmm ... why would the SCSI core have to be modified if UFS evolves? If
+> UFS devices only accept SCSI commands, no changes in the SCSI core
+> should be needed, isn't it?
 
-The same lack of serialization also allows two retries after a deferred
-err_netlink to double-free udev->mb_addr, or a concurrent enable to race
-with err_netlink once kref_put() drops udev->kref back to 1 before
-err_register frees the buffers.
+I agree that UFS has to follow the SCSI architecture model and the
+semantics of the SCSI commands it adopts. However, compliance with
+those standards does not mean that the Linux SCSI core can remain
+unchanged as UFS evolves.
 
-[ ... ]
+Take START STOP UNIT as an example. Nothing about the command changed.
+What we needed was a way for the PM path to fail the command rather
+than wait for recovery while holding a lock that recovery needed.
+That required a change to the SCSI core [1].
 
-> @@ -2306,14 +2325,28 @@ static int tcmu_configure_device(struct se_device=
- *dev)
->  	return 0;
-> =20
->  err_netlink:
-> -	kref_put(&udev->kref, tcmu_dev_kref_release);
->  	uio_unregister_device(&udev->uio_info);
-> +	mutex_lock(&udev->cmdr_lock);
-> +	udev->inode =3D NULL;
-> +	mutex_unlock(&udev->cmdr_lock);
-> +	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
-> +	kref_put(&udev->kref, tcmu_dev_kref_release);
-> +	/*
-> +	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
-> +	 * Keep the ring buffer and metadata alive until the last VMA closes
-> +	 * (freed via tcmu_dev_kref_release() or on a subsequent configure).
-> +	 */
-> +	if (kref_read(&udev->kref) > 1)
-> +		return ret;
-> +	smp_acquire__after_ctrl_dep();
->  err_register:
->  	vfree(udev->mb_addr);
->  	udev->mb_addr =3D NULL;
->  err_vzalloc:
-> +	mutex_lock(&udev->cmdr_lock);
->  	bitmap_free(udev->data_bitmap);
->  	udev->data_bitmap =3D NULL;
-> +	mutex_unlock(&udev->cmdr_lock);
->  err_bitmap_alloc:
->  	kfree(info->name);
->  	info->name =3D NULL;
+In the other direction, ufshcd needs to send a NOP OUT during
+recovery. That's a UFS management operation, not a SCSI command,
+but it shares the transfer slots with SCSI I/O. The SCSI core now
+provides a reserved command path [2] that ufshcd uses for this [3].
 
-[Severity: Medium]
-Does returning early here leave udev->data_bitmap non-NULL and block
-subsequent configfs parameter updates on the unconfigured device?
+I think both changes make sense. The SCSI core already leaves a
+number of decisions to low-level drivers, and making the core more
+flexible can benefit other drivers too.
 
-When userspace later unmaps the VMA, tcmu_vma_close() drops udev->kref
-from 2 back to 1 (the tcmu_alloc_device() reference), so
-tcmu_dev_kref_release() does not run and udev->data_bitmap remains set.
-tcmu_set_max_blocks_param(), tcmu_set_data_pages_per_blk(), and
-tcmu_set_cmd_ring_size() all check if (udev->data_bitmap) and will return
--EINVAL even after all VMAs close.
+But what I'd like to discuss is where we draw the line.
 
-Since active VMA callbacks never access udev->data_bitmap or info->name,
-only vfree(udev->mb_addr) needs to be deferred when
-kref_read(&udev->kref) > 1.
+If we keep moving policy decisions into the low-level driver or letting
+it bypass common policies, how much of the benefit of sharing those
+policies do we retain? Is that a good direction for SCSI itself?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223051210.505-=
-1-luob87709@gmail.com?part=3D1
+I'm not claiming that a separate UFS driver is already the better
+choice. But I think we should weigh the cost of keeping the two
+layers in sync against the cost of implementing and maintaining a
+separate driver.
+
+> I think the above questions are the wrong questions. The question that
+> should be raised is whether anyone can come up with a new block device
+> interface that is interesting enough to convince filesystem developers
+> to spend 10 years to implement that new interface. I think 10 years is
+> about how long it took between the introduction of ZBC / ZNS and mature
+> support in multiple Linux kernel filesystems.
+
+I'd be interested in that discussion too, but I see it as a separate
+topic.
+
+Even if the block interface stays exactly as it is today, I think
+it's worth discussing whether keeping UFS under the SCSI mid-layer
+is still the best long-term choice for both UFS and SCSI.
+
+[1] https://lore.kernel.org/r/20221018202958.1902564-4-bvanassche@acm.org
+[2] https://patch.msgid.link/20251031204029.2883185-6-bvanassche@acm.org
+[3] https://patch.msgid.link/20251031204029.2883185-29-bvanassche@acm.org
+
+Regards,
+Jaemyung
