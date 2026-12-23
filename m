@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013633;
-	b=SvheK5uqIicxqDs3+6abZq3fNfwpxlRrbaN+vVXK4jtOM5um3k1Jv8BswvBIfDny4tWP
-	 VCZrnS2ueyn80X9By7Zrz57UgjAvs2djfgMQe3wxEFZfGHGVJVRSe5VoZBHZdu+l2dhmt
-	 TYlvAiS6erdPum0bIu92aBd2QZlBZw653RgyZIh6AVztPcRTL86TtOKnE4lSwALtx77ON
-	 UmsijeAN/OZqIYDikXYmEDzT8VCP9bbQdH/oAvKFIqSoQvPxsW4j8PrmgzeG5q/qj1fTy
-	 NMeBuFBlM+zElyNXgkKmgQDs10ciZxFmW3gNIK6a+QH0k0G+n6kYILVEx66DxmC8zJQ==
+	t=1798013753;
+	b=kS4KIn8DaGbt7uIzhcCgvbEcPtXreJ+am1M4A9E2IX+a+HHE+YvfGCT4jnl+y86hdhhC
+	 LCyhuIcPJNEOoyetgf6EO0Li8JHODRexyr+eYEdwZpU590E84Z/KRz2gtpw0JKEkAMaH2
+	 T81NXA6elZiEdBwuSFgjvR42qJFPHgAWQ8e6BZ5Lo3ThEau2YJE6ruVKPIH5/18bWJcDY
+	 9GLO8+/SblTxQP48JNYhyhZtGZ7GIb/XhnTT1e8NDeiUyZOH0bt8NfdHWnuR+wAi01SkE
+	 Mj8nf5oJkDcChFbSWY60Zxn4uUlz81myAWyL29PDD03zFolWFg+l/iQmtFBvdCPIHUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013633;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fG9Das6A1wegMtb3KV6GsdvVkeZ6QR8VwN2PQp0aNvM=;
-	b=5kRIOPPbzpP9rK5wyZ/Pc2UtGimvz7VR0Oai4ONfSrwpVOObIa2SjiZ6+UrVOccS6/+6
-	 NI3ZY6kOqtD9TjJPOHqbG4iTcez7LxXHckM6Dl58jb5Jmf27ALKpggYXOlKcnlHlI1OqP
-	 DSr4HbSiczjYv7ozeKHE1StxvQNZt7NRfEJ8xZ556zB9amrfOrCCxstEKzT8yKTBI6TRd
-	 QXkjDEPVfHflkgiHxf4LlbZaMbAF5wMMMm9TqCl870/qV2uoMR9BmMMfD14G3XRZ3Fg14
-	 Q9OmkMOlpfMIWiqkiCS16FY/BUB81tqGkpK1i5PSiW0Ukt+vbzZTna+EIqhC/5IGpEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013753;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
+	 Date:Message-ID;
+	bh=8jDpCvskVrrInSHY66iiMV34TEL+qZWp/9NroAd5Ihc=;
+	b=FJ19rOeFVX+XpjJgzbfJMexBuyW5lKCE7VHJPtn7Kwtk+P1HfFa7qdd0rT6dZYpYICdX
+	 P0rkegBLBq1XoYfly1WwoMAhAbdScMs+c8XfkHMEteRR5HZ3Vk96AR+V/4PxCBND0O4Bf
+	 xYME3ElmdroojUtfywnkjsxCgqoHAcJfFslf2MGzn7+10pKnqpe0oXukXXNRZQl5aLtWy
+	 U1+url07bo3JzYeJNfLcCw+8uPUWsSJztk3JAGqaZuPNPLAp5vQDP2Ebu1Iypyr+xYRnd
+	 TjZdQ6NixzA3YGiNCfUOKfsDWvLv1LuyzxfnJRpf/8ASYJ+2KpQhDtBF2LozrH+GNDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUb+x3hk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbDiZroh;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF77606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3240606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:15:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3240606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUb+x3hk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE3B1F000DD;
-	Wed, 23 Dec 2026 08:13:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013632;
-	bh=fG9Das6A1wegMtb3KV6GsdvVkeZ6QR8VwN2PQp0aNvM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lUb+x3hkqUT0KOMfU0u8ueXw1OeRxE3/sc2GnjzWGXK/tt8M1s0s8n38gpiqAxslZ
-	 z8qzzPJ5blCvuTEO43blxmYdX57FWxZsmhLVNvUd+vYKpOhjd1IWSRy6yuLLZz0+Ok
-	 XIdmBcqrRVgDJjXwOhxvAjc7o5c4NEW50/Ej3BfcCur/IKLGOQtl0Rj9ZAj2jsTJ22
-	 018uMvVD73px7I4xyNO3ITJRnFy7QgTjn7YnzN0U3Muw+9giloRjVHR4varUALew2w
-	 7xuTAihDmry8YFgZxBuTo77SbHdWAsGlowCo8mnt/dTWDibJf1TSNsSthoyM/Kw71r
-	 qxEyglyWKWO4A==
-Message-ID: <sashiko-outbox-285779@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: qla2xxx: Free exlogin and exchoffld buffers in
- qla2x00_mem_free()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Guo" <alexguo1023@gmail.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <179801277967.3145053.8155719947455161012@gmail.com>
-References: <179801277967.3145053.8155719947455161012@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbDiZroh
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1097618c88.0
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 00:15:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798013752; x=1798618552; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8jDpCvskVrrInSHY66iiMV34TEL+qZWp/9NroAd5Ihc=;
+        b=BbDiZrohB3nvNVafUjKIUdJ4YtYREiWegfoTiLXGqACPVbf+Bg13SbfL/auCqLv7xE
+         mFab891BQtJS5teEY+d8UeMdcL4oakxuWhkbGyzNYKMvJ+s67R89DLeW2hzla4Dd625B
+         Xvg5HwgYGZqkAqBj1zkD5BD+TOCjleEUCDSs6klthE8dTnKPCvuGVCOUzY1+Qa57v7w1
+         /T8ClqLowuPPMCHHhZKI4jnOm9V8imiqBinlq1OBo2+zdP0qR8wJfwAMLBYBlGVSdDfM
+         utpUYjVbpK2JJf7at4j8dmPTHSEuvvQQogl7Z2RetsCaARWzTP/0rgDg9mA6phWkOBCr
+         Osbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798013752; x=1798618552;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8jDpCvskVrrInSHY66iiMV34TEL+qZWp/9NroAd5Ihc=;
+        b=OCKC0wFO4lUCPMyQWc8t0Q54gRUrJxZShb/1jf3LOZ9a8aor7knRMp7QzTXjSai3yL
+         1L+QsI99db6lQVMYqYzx3vgD0zN/ZfRduTsQlbWyb0p81fn8Pq784qOHMMwKccja6Wui
+         kK0zboe+0VcU4789BCyWW2XjMxR0RL479pFccjFoABhLZHdyT/dt58xSbTMPuE/Z1NV6
+         Xmm+jq5kah+0EB4lVb3+wqj3VRC4i5ZQx9I7mMfaodHBVZPbagYVZbtd+FTf/FLgOuxj
+         PO/Mb3Dr+wSm7ZkQkGylAA6YyHuPf5xImWtPWWaxcx8YMfNRNfFMzq6pGBMSnR6eFU0h
+         KU8A==
+X-Gm-Message-State: AB4q+uH5PoulvBFN/RG8shYm5SRIySYauYW3NM3WbOk7y8akgD08B43H
+	yJjTycjDujRTCVF7R5CXa3ZLpAdL9nSZF3ILeNUCoLqdfKIlAWLh+Bj/
+X-Gm-Gg: AZFdTZeN//JJ5CNfaxvp/DhcOufHSIY9CkvTg1K59szgdBcFnUfav1ibZyHBYLGHQFY
+	3Fboi15FwuTIqWcHOcInK6yo7BD/1P63FUmTtZG1M3KMNR81ESGGZtQ12i3YYFAguFlo7pDIvHn
+	v/a3yKjkVeVSOzufV/GLQfpPTcWtwYr+SGjg2OgbPt0pqY8jNqPMSPqd9TTdq1Dtnu0lCnpePI0
+	0cFfZYy34yyFkl068AjqmcQwspMZH/ZpQ3+4J3P/YQ1Ww6NVPv7FkkMkLrbaYz3xtwOKSlWecIH
+	9ZGcRs7xPV7zaPhg5CcQMCL8ILIkdQy/4sluOkxAwl1JAqRrqSNe+0Ze5qY8riw8BOvweRtT/Qa
+	v2R70wu+3iGwOeOt/22OIH6Yts8pPhl9+70aDpU0s3VyTQpMPnb+FvbqeivhcRL4k1LZq9W8Wh7
+	hwPUzaWQpABadcJswGPxmjz/PL+LenerBtUgfIcPQbdHkM89i3XGkAgxlHNcuwSDJbuI18SZLtS
+	T38Q6qrfRlsd4lzcVVpN7+2fzE4lk01WNFErc7vPncroR8th99ghpoOoL6F+eNdJnBfkauChiIo
+	hEcBooL1ia1WcrT8qepXYVa41A+TqNKatjQu/NAOB0FVXYUqZjmx/ZwdP3D0fg==
+X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr4077027c88.1.1798013751991;
+        Wed, 23 Dec 2026 00:15:51 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm29103694c88.4.2026.12.23.00.15.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:15:51 -0800 (PST)
+Subject: [PATCH] scsi: qla4xxx: Free saved_acb in qla4xxx_mem_free()
+From: Alex Guo <alexguo1023@gmail.com>
+To: Nilesh Javali <njavali@marvell.com>,
+ Manish Rangankar <mrangankar@marvell.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 08:15:45 +0000
+Message-ID: <179801374531.3162511.7450072616346321423@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,52 +91,52 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:13:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: qla2xxx: DMA-after-free of offload buffers on
-  probe_failed path
---
+qla4_84xx_config_acb() allocates ha->saved_acb when called with
+ACB_CONFIG_DISABLE (internal loopback test on ISP8042) and frees it only
+when called later with ACB_CONFIG_SET, which restores the ACB. If the
+adapter is removed, or the module is unloaded, between the two calls,
+the saved ACB is never restored and nothing else frees it, so the buffer
+is leaked when the host is freed.
 
-commit d80be1cf742bdeb4ea79133e217424287575750e
-Author: Alex Guo <alexguo1023@gmail.com>
+Free ha->saved_acb in qla4xxx_mem_free(), the common teardown helper
+called from qla4xxx_free_adapter(), and clear the pointer.
 
-scsi: qla2xxx: Free exlogin and exchoffld buffers in qla2x00_mem_free()
+Fixes: 7ab284c9fb8b ("[SCSI] qla4xxx: Implementation of ACB configuration during Loopback for ISP8042")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
+   
+    Similar fixes:
+    - f65241e7294e qla4xxx: Fix memory leak for ha->saved_acb (same field; moved the free to the exit path of qla4_84xx_config_acb)
+    - 7b963c055570 qla4xxx: Fix memory leak in func qla4_84xx_config_acb() (same function, same buffer lifetime)
+    
+    Not done: no reproducer; not run on hardware.
 
-This commit calls qla2x00_free_exlogin_buffer() and
-qla2x00_free_exchoffld_buffer() from qla2x00_mem_free() so those DMA
-buffers are released on the probe failure and PCI error teardown paths.
+    Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/qla4xxx/ql4_os.c.
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
 
-> diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
-> index f4e33d3e29abf..60ef126afbdd9 100644
-> --- a/drivers/scsi/qla2xxx/qla_os.c
-> +++ b/drivers/scsi/qla2xxx/qla_os.c
-> @@ -5105,6 +5105,8 @@ static void
->  qla2x00_mem_free(struct qla_hw_data *ha)
->  {
->  	qla2x00_free_fw_dump(ha);
-> +	qla2x00_free_exlogin_buffer(ha);
-> +	qla2x00_free_exchoffld_buffer(ha);
+ drivers/scsi/qla4xxx/ql4_os.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-[Severity: Medium]
-Can this cause DMA-after-free on ha->exlogin_buf and ha->exchoffld_buf on
-the probe failure path?
+diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
+index c9d9fc7c81fb..7b7c950ebcdb 100644
+--- a/drivers/scsi/qla4xxx/ql4_os.c
++++ b/drivers/scsi/qla4xxx/ql4_os.c
+@@ -4224,6 +4224,9 @@ static void qla4xxx_mem_free(struct scsi_qla_host *ha)
+ 
+ 	vfree(ha->reset_tmplt.buff);
+ 
++	kfree(ha->saved_acb);
++	ha->saved_acb = NULL;
++
+ 	pci_release_regions(ha->pdev);
+ }
+ 
+-- 
+2.43.0
 
-When qla2x00_probe_one() fails after qla2x00_setup_chip() registers these
-buffers (for example if scsi_add_host() fails), probe_failed calls
-qla2x00_free_device() -> qla2x00_mem_free().
-
-Unlike qla2x00_remove_one(), qla2x00_free_device() only disables host
-interrupts without stopping firmware or resetting the chip, and
-pci_disable_device() runs afterward.
-
-Active firmware with PCI bus mastering enabled can still DMA into the
-freed buffers, causing IOMMU faults or host memory corruption.  Stopping
-firmware or resetting the chip before qla2x00_mem_free() on probe_failed
-would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801277967.314505=
-3.8155719947455161012@gmail.com?part=3D1
