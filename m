@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798003066;
-	b=gIuuT7vDAtOA46J/kyp6j9nBIXci+CR/4ktsqn0vrLL7QiFQddf21X3uGq+eb95xQjBA
-	 4pz20YWrvvdeDpi4bDMDlEJSd2CuaS4Nff1orhOKrlMrB2gWBGXCR0YY5rgICmlcGJCo6
-	 dZsL/iIaRcpKWlFT8MHwihnEYHEWQTWnxY1ZNRL7w0VnD7rjtRQ7h76VbTshb+c74AWqp
-	 wn4eDQs+mG+UELUXvbIxdtcZ0M0KtrcEgQRX50pJwY1DbFWnAAJ4ojnWWkU2d/LK6gWr0
-	 yBN0omittBOdnQYxcJtk8EJrMgGC+SmmKTnEr9LKIZ76dLCMWZGvlWFZlnNQ7sGigMw==
+	t=1798003494;
+	b=vMuWdAHel0awAXtYp1/QTxhbsn08ybt0MlgEZiPrMVRIGE0MSkW5HhTsP9AnKs4vbAWE
+	 5LPSNFB2eYqeTzD+goUqcfFNS3+vyUbo16z40Nj+8oU9EUQSzgchOsqytCOjxNWfdadXx
+	 B2BolaSXTzJMF56daBy7NBIqFtIgF0ivvPQTYtXxyCGyLCmCBmQXjA4tG5aDCVUolwSkm
+	 FlI+6WDchQNKyqAoG+49aNVmDBi895GaO+QmgzBQvr1r7CoyyRQ+gB1XMpRBSNPkpjijt
+	 KWWwWcYL/4O2uhQAib8IlbJ5q7ZJpd6u2CGFuvwKal/8bF/I3P3d52qszo20MHfBvXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003066;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Pn0pP8srNZvZu2NKr+r2xvMtiSGY+InDuTv2ZbNwANI=;
-	b=sSrdL+1IaAw7sdO3JlTyvStUKE8qYZlo6AVL3YPjsAWPznBcckCzCNxsN+z/Y5Y5fH3M
-	 P+JA/VXk66F3eLk5gdFNrEtZ0pq9BPTY2JxY9b1SoicD99kq2ud6VDcYI1LvU5bKj0Vln
-	 DPDe17a8ea486Gx3551FpME8ewn02IsoEPFEbG3W4ItcCALqlNBY97nxvNuIFTUzuc9XO
-	 nz38iuyoXGyM3p0CT0xxZ1N80FCEfQIdW+JGML/A4yZmi0lFqMd/3B7ploHTH0SMEXArP
-	 8zcjM1t7p9qv6/giNdezi6PpuQysEC24GvjS0zSXY97tETtRuTkU/Bx64xgeMY2D1GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003494;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EbtQoa60Ir1j7FjoMbQed6OOAWhfsLLaMxOA7JO/MUc=;
+	b=yNXkdYGDusZR83b5owXP8kje7Occc0jpFk2VK2wVVrTHpl/SdzWtTgvjRO2XEkZZnvkG
+	 sJlaL/f9zh9iwoEpwT3ftVravdWQafhLTk2Pb3exgKvAoPM7k8wSXcZLBH8UdSlrQv1LE
+	 OgcotKLNaHQlXUJJf/rnVKQ9/kYLBrlQsxxDWR7H2beuhphAjGdxcPwOgm8YXi1Se9pOm
+	 pPpVrJqJpjdUQ1N44l1gh84faMyMitkTVan/2uB7Hrj3ho5YMfZvB1TVd8LWXk2UJqQMS
+	 vIaXNdY1vVuJHSivr+POXgZBZB0Xyfp5xz+PTHsQKSNyvRW0S5oI0bXA74XxCQe9f/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CYog8RD5;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFhruiQF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72126606A333;
-	Wed, 23 Dec 2026 05:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72126606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8F8606A31A;
+	Wed, 23 Dec 2026 05:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CYog8RD5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Pn
-	0pP8srNZvZu2NKr+r2xvMtiSGY+InDuTv2ZbNwANI=; b=CYog8RD5issAbopmZR
-	uoSyqYR1wbpHduCRMYqv99U8luzLwYdEz/BpByPZ53+FC8YjRe0TrMKuXXL5SCQm
-	JfNBLTVu3HOtPNS/I/mqC/N0o1kRTGTSbUzcS85nboDKTs6xOMSuaPswKff7SGBD
-	at3/djaTe2GOOtMMYuNij8T+s=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDnhyZwWStr+hHEQg--.31717S2;
-	Wed, 23 Dec 2026 13:17:36 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: bostroesser@gmail.com,
-	mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org
-Subject: [PATCH] scsi: target: tcmu: reject malformed completion ring entries
-Date: Wed, 23 Dec 2026 05:17:36 +0000
-Message-Id: <20261223051736.632431-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFhruiQF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725311F000D9;
+	Wed, 23 Dec 2026 05:24:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798003493;
+	bh=EbtQoa60Ir1j7FjoMbQed6OOAWhfsLLaMxOA7JO/MUc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VFhruiQF7ApWnViZqjtxQ39/gVtYDKqUff0QZLllQGJSsQyos/Ym6kbdWSuwIOcjB
+	 8y66MuDNO4o1B5YimpUIE1fHyr9/+h7A9B6VFLZ+9gb+83hJ5XxwtI9kHVv3+R8+1j
+	 zQdXB6Z9izGGl2+wnfuYc/OkTEMIKYTFZfxNaa85ioOrPHRrhi7M3B1uDRPMgMz90x
+	 d/Imur5D+buzBdKvQgQnKOJmSJBi/8dKqBCAURXtkcJsoUxm3OZus3RJQ1+YKoVMZl
+	 x/4fbGcSCar6C1qSAsroccTW3W7Vrr07HgHan2lnrxxCAg+yUD0zDTCt1YH9oHVYKX
+	 7vSCLRvZK67lA==
+Message-ID: <sashiko-outbox-285564@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: target: tcmu: defer ring free on configure
+ failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bin Luo" <luob87709@gmail.com>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
+In-Reply-To: <20261223051210.505-1-luob87709@gmail.com>
+References: <20261223051210.505-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,133 +60,162 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnhyZwWStr+hHEQg--.31717S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4xKrW8XFy3Aw4fXry8Grg_yoWruw47pa
-	yrC348tr4Fqr18Ja92qF4rXF1rZrs3Wr1DK3yaga4rA3Waqw1jgFykKry7trWDAF9a9F43
-	GayjqFs8GrnrXFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j0tC7UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RAYJmsrWXBXsgAA3T
+Date: Wed, 23 Dec 2026 05:24:53 +0000
 
-The TCMU userspace handler controls cmd_tail and completion-entry lengths in
-a shared mapping. A zero-length PAD leaves cmdr_last_cleaned unchanged while
-it differs from cmd_tail, so tcmu_handle_completions() loops indefinitely in
-the UIO irqcontrol path with cmdr_lock held.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] scsi: target: tcmu: deferred data_bitmap free breaks configfs
+  parameter updates
+- [Medium] scsi: target: tcmu: concurrent enable races on kref check and
+  buffer free
+- [Low] scsi: target: tcmu: Fixes trailer cites wrong introducing commit
+--
 
-Validate the tail and each entry's progress, alignment, ring bounds, pending
-bytes, and type-specific minimum size before consuming it. Mark the device
-broken and stop processing malformed ring contents.
+commit 402edcbe2d78671b95570fdf88ee8b8f646d5549
+Author: Bin Luo <luob87709@gmail.com>
 
-Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Tested: On the baseline, an empty-ring control write returned, while the
-        zero-length PAD irqcontrol write did not return before the 12-second
-        QEMU timeout. The patched kernel logged the malformed ring, returned
-        from irqcontrol, and powered down. Baseline and fixed x86-64 builds
-        passed; strict checkpatch.pl passed.
-Patch: https://gist.github.com/shaos26/a61f3ae0f5ff4a6e82c5015b176b6653
+> scsi: target: tcmu: defer ring free on configure failure
+>
+> In tcmu_configure_device(), uio_register_device() exposes the UIO device
+> before tcmu_send_dev_add_event() waits for userspace to handle
+> TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
+> this window, taking a reference on udev->kref via tcmu_vma_mapped().
+>
+> If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
+> the UIO device and falls through to err_register, immediately calling
+> vfree(udev->mb_addr) and freeing udev->data_bitmap and info->name even
+> though an active VMA still holds udev->kref. Unregistering UIO does not
+> revoke existing VMAs, so a subsequent page fault in tcmu_vma_fault()
+> calls vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
+> get_page(NULL). In addition, skipping tcmu_release() after UIO
+> unregistration leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
+>
+> Unregister the UIO device before dropping the configure reference, clear
+> udev->inode and TCMU_DEV_BIT_OPEN, and defer freeing mb_addr,
+> data_bitmap, and info->name when kref_read(&udev->kref) > 1 so active
+> VMAs remain valid until unmapped (cleaned up by tcmu_dev_kref_release()
+> or on a subsequent enable). On re-entry to tcmu_configure_device(),
+> return -EBUSY while a VMA still holds a reference and release any
+> leftover buffers once the mapping is gone. Also serialize
+> bitmap_free(udev->data_bitmap) under udev->cmdr_lock in err_vzalloc.
+>
+> Fixes: c22adc0b0cbe ("tcmu: fix crash when removing the tcmu device")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: bin luo <luob87709@gmail.com>
 
- drivers/target/target_core_user.c | 50 +++++++++++++++++++++++++++++--------
- 1 file changed, 39 insertions(+), 11 deletions(-)
+[Severity: Low]
+Does the Fixes tag point to the right commit?  Commit c22adc0b0cbe ("tcmu:
+fix crash when removing the tcmu device") moved teardown into
+tcmu_dev_kref_release() and nulled udev->mb_addr on err_register, whereas
+tcmu_configure_device() has exposed the UIO device before sending
+TCMU_CMD_ADDED_DEVICE and unconditionally vfree'd udev->mb_addr on
+err_netlink since the driver was added.  Should this be:
 
-diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-index 481b16f3e61eb..3c3c62351ecd0 100644
---- a/drivers/target/target_core_user.c
-+++ b/drivers/target/target_core_user.c
-@@ -1444,6 +1444,7 @@ static bool tcmu_handle_completions(struct tcmu_dev *udev)
- 	struct tcmu_mailbox *mb;
- 	struct tcmu_cmd *cmd;
- 	bool free_space = false;
-+	u32 cmd_tail;
- 
- 	if (test_bit(TCMU_DEV_BIT_BROKEN, &udev->flags)) {
- 		pr_err("ring broken, not handling completions\n");
-@@ -1452,31 +1453,55 @@ static bool tcmu_handle_completions(struct tcmu_dev *udev)
- 
- 	mb = udev->mb_addr;
- 	tcmu_flush_dcache_range(mb, sizeof(*mb));
-+	cmd_tail = READ_ONCE(mb->cmd_tail);
-+	if (cmd_tail >= udev->cmdr_size ||
-+	    !IS_ALIGNED(cmd_tail, TCMU_OP_ALIGN_SIZE))
-+		goto broken;
- 
--	while (udev->cmdr_last_cleaned != READ_ONCE(mb->cmd_tail)) {
-+	while (udev->cmdr_last_cleaned != cmd_tail) {
- 
- 		struct tcmu_cmd_entry *entry = udev->cmdr + udev->cmdr_last_cleaned;
-+		size_t ring_left = head_to_end(udev->cmdr_last_cleaned,
-+					       udev->cmdr_size);
-+		size_t pending = spc_used(cmd_tail, udev->cmdr_last_cleaned,
-+					  udev->cmdr_size);
-+		u32 len_op, entry_len;
-+		enum tcmu_opcode op;
- 		bool keep_buf;
- 
- 		/*
- 		 * Flush max. up to end of cmd ring since current entry might
- 		 * be a padding that is shorter than sizeof(*entry)
- 		 */
--		size_t ring_left = head_to_end(udev->cmdr_last_cleaned,
--					       udev->cmdr_size);
- 		tcmu_flush_dcache_range(entry, ring_left < sizeof(*entry) ?
- 					ring_left : sizeof(*entry));
-+		len_op = READ_ONCE(entry->hdr.len_op);
-+		entry_len = tcmu_hdr_get_len(len_op);
-+		op = tcmu_hdr_get_op(len_op);
-+
-+		if (!entry_len || !IS_ALIGNED(entry_len, TCMU_OP_ALIGN_SIZE) ||
-+		    entry_len > ring_left || entry_len > pending)
-+			goto broken;
- 
- 		free_space = true;
- 
--		if (tcmu_hdr_get_op(entry->hdr.len_op) == TCMU_OP_PAD ||
--		    tcmu_hdr_get_op(entry->hdr.len_op) == TCMU_OP_TMR) {
--			UPDATE_HEAD(udev->cmdr_last_cleaned,
--				    tcmu_hdr_get_len(entry->hdr.len_op),
-+		if (op == TCMU_OP_PAD) {
-+			if (entry_len != ring_left)
-+				goto broken;
-+			UPDATE_HEAD(udev->cmdr_last_cleaned, entry_len,
- 				    udev->cmdr_size);
- 			continue;
- 		}
--		WARN_ON(tcmu_hdr_get_op(entry->hdr.len_op) != TCMU_OP_CMD);
-+
-+		if (op == TCMU_OP_TMR) {
-+			if (entry_len < sizeof(struct tcmu_tmr_entry))
-+				goto broken;
-+			UPDATE_HEAD(udev->cmdr_last_cleaned, entry_len,
-+				    udev->cmdr_size);
-+			continue;
-+		}
-+		if (op != TCMU_OP_CMD || entry_len < sizeof(*entry))
-+			goto broken;
- 
- 		keep_buf = !!(entry->hdr.uflags & TCMU_UFLAG_KEEP_BUF);
- 		if (keep_buf)
-@@ -1493,9 +1518,7 @@ static bool tcmu_handle_completions(struct tcmu_dev *udev)
- 		if (!tcmu_handle_completion(cmd, entry, keep_buf))
- 			break;
- 
--		UPDATE_HEAD(udev->cmdr_last_cleaned,
--			    tcmu_hdr_get_len(entry->hdr.len_op),
--			    udev->cmdr_size);
-+		UPDATE_HEAD(udev->cmdr_last_cleaned, entry_len, udev->cmdr_size);
- 	}
- 	if (free_space)
- 		free_space = tcmu_run_tmr_queue(udev);
-@@ -1512,6 +1535,11 @@ static bool tcmu_handle_completions(struct tcmu_dev *udev)
- 		tcmu_set_next_deadline(&udev->inflight_queue, &udev->cmd_timer);
- 
- 	return free_space;
-+
-+broken:
-+	pr_err("malformed completion ring on %s\n", udev->name);
-+	set_bit(TCMU_DEV_BIT_BROKEN, &udev->flags);
-+	return false;
- }
- 
- static void tcmu_check_expired_ring_cmd(struct tcmu_cmd *cmd)
+  Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
 
+> diff --git a/drivers/target/target_core_user.c b/drivers/target/target_co=
+re_user.c
+> index 481b16f3e61eb..cd51cdf28bd6f 100644
+> --- a/drivers/target/target_core_user.c
+> +++ b/drivers/target/target_core_user.c
+> @@ -2214,6 +2214,25 @@ static int tcmu_configure_device(struct se_device =
+*dev)
+>  	size_t data_size;
+>  	int ret =3D 0;
+> =20
+> +	/*
+> +	 * If a previous configure attempt failed while userspace still held a
+> +	 * mapping, defer re-enabling until all VMAs have been released.
+> +	 */
+> +	if (kref_read(&udev->kref) > 1)
+> +		return -EBUSY;
+> +
+> +	/*
+> +	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
+> +	 * before freeing buffers kept alive from a prior failed configure.
+> +	 */
+> +	smp_acquire__after_ctrl_dep();
+> +	vfree(udev->mb_addr);
+> +	udev->mb_addr =3D NULL;
+> +	mutex_lock(&udev->cmdr_lock);
+> +	bitmap_free(udev->data_bitmap);
+> +	udev->data_bitmap =3D NULL;
+> +	mutex_unlock(&udev->cmdr_lock);
+
+[Severity: Medium]
+Can concurrent enable writes race here and free a live udev->mb_addr or
+double-free it?
+
+configfs only holds a per-fd buffer->mutex and a shared
+down_read(&frag->frag_sem), and target_configure_device() checks
+DF_CONFIGURED without locking and sets it only after configure_device()
+returns.  Two threads writing to the enable attribute via separate open
+descriptors can enter tcmu_configure_device() concurrently while
+udev->kref is still 1:
+
+CPU0                              CPU1
+tcmu_configure_device()
+  udev->mb_addr =3D vzalloc(...)
+                                  tcmu_configure_device()
+                                    kref_read(&udev->kref) =3D=3D 1
+                                    vfree(udev->mb_addr)
+                                    udev->mb_addr =3D NULL
+  mb->version =3D ...               <-- use-after-free
+
+The same lack of serialization also allows two retries after a deferred
+err_netlink to double-free udev->mb_addr, or a concurrent enable to race
+with err_netlink once kref_put() drops udev->kref back to 1 before
+err_register frees the buffers.
+
+[ ... ]
+
+> @@ -2306,14 +2325,28 @@ static int tcmu_configure_device(struct se_device=
+ *dev)
+>  	return 0;
+> =20
+>  err_netlink:
+> -	kref_put(&udev->kref, tcmu_dev_kref_release);
+>  	uio_unregister_device(&udev->uio_info);
+> +	mutex_lock(&udev->cmdr_lock);
+> +	udev->inode =3D NULL;
+> +	mutex_unlock(&udev->cmdr_lock);
+> +	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
+> +	kref_put(&udev->kref, tcmu_dev_kref_release);
+> +	/*
+> +	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
+> +	 * Keep the ring buffer and metadata alive until the last VMA closes
+> +	 * (freed via tcmu_dev_kref_release() or on a subsequent configure).
+> +	 */
+> +	if (kref_read(&udev->kref) > 1)
+> +		return ret;
+> +	smp_acquire__after_ctrl_dep();
+>  err_register:
+>  	vfree(udev->mb_addr);
+>  	udev->mb_addr =3D NULL;
+>  err_vzalloc:
+> +	mutex_lock(&udev->cmdr_lock);
+>  	bitmap_free(udev->data_bitmap);
+>  	udev->data_bitmap =3D NULL;
+> +	mutex_unlock(&udev->cmdr_lock);
+>  err_bitmap_alloc:
+>  	kfree(info->name);
+>  	info->name =3D NULL;
+
+[Severity: Medium]
+Does returning early here leave udev->data_bitmap non-NULL and block
+subsequent configfs parameter updates on the unconfigured device?
+
+When userspace later unmaps the VMA, tcmu_vma_close() drops udev->kref
+from 2 back to 1 (the tcmu_alloc_device() reference), so
+tcmu_dev_kref_release() does not run and udev->data_bitmap remains set.
+tcmu_set_max_blocks_param(), tcmu_set_data_pages_per_blk(), and
+tcmu_set_cmd_ring_size() all check if (udev->data_bitmap) and will return
+-EINVAL even after all VMAs close.
+
+Since active VMA callbacks never access udev->data_bitmap or info->name,
+only vfree(udev->mb_addr) needs to be deferred when
+kref_read(&udev->kref) > 1.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223051210.505-=
+1-luob87709@gmail.com?part=3D1
