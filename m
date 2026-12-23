@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027109;
-	b=xMM++LiODB3DLdoJzWx/uHE4gLgBfmrKsX+ykyenZQ0HUI79R64uu+3ciWwVISppCS34
-	 Ti8/RX8o5CNg9TFbdSD+OQEC4MdzU0eaRgq6jsOxHmhAxW+i6QBu+6xL/yYhJRyk2QdMy
-	 JKpYIIEqu20L92/FRMZ+FXopDOe3lNjDFBgNWL6RwE9CQXgRNcR/eYidyeihYh+JXBXc/
-	 ZbNm3n6KtvywIndNiMrEN2nfXu9mZn2YijC/V6pZfReBphnFRXEC1D1qY3uTI7gIBUvU0
-	 x1OQA2pBLYU6/kIVPmK4TwGTlh0qqU27usP7zVwo9+svKedDjiYuYcTk4XUJcN22GVA==
+	t=1798028162;
+	b=UJvGeuWmI7KsbhC4sl0GgN9/LuTWsyBl3nOglQ3yKSRdCvoe6bdoJLW8tqs29cPlUp11
+	 YHtfyiCo7ckA1YWoUE70nwwK46ITArLOeAuNWHKU7ohllyw9jIH56Hzoh2W/Gk+WWG759
+	 /DdHWRljlOg5YKX0lkTfHKCJ22DocCnmHqLDFge80ybghZCxhVCwBVLETy2NkRKTUkcgY
+	 6GAcBmnubRt7Z0DBXbJIiXjeygExe/8geyBDQoVxHEVvY0Fb+FCXKu0IeiLfsaUI8i8GL
+	 VbbNuMowGPZw2EyEyLaVXM0FH+dgK5gQRkgeF8zoEQYHzMyrnbry4QSkynAmUNq8eaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027109;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XpHnMhoHgCauzzeD/tzIlfakFuLTdmtcm4+q/BEqvqc=;
-	b=SZjQL+hw+K+zK9Hlj2WVdzOjMGxM0yIPkZlT9mR0+6peVwQ3suGRPOYEHs/IzoKTEHpI
-	 RhPXB3kgVwILhn442X5S/0GCQU7qD4Xor1uE5ne9a9E5Tu+3TSP5V0kpCZdSZkH1HgsI+
-	 NjxPzATUff5yEgMUM7cjo9QYwbSSsW/Q0u8vXbY6ojFj2y/6JvdHvT4R8Pjn+m8YASZg7
-	 LSsvklH4RIXTSKjprt/l/m3K4rSe0ZcNhlik/2O1Cpd6hW2FAXwV1Od+7tCZOOPS0QWZQ
-	 0nYy0VMZSNGZdftR9B3KFP2UErgqHtR2mfUYqFFRd6J1tMAvz/3gMFxBWm8baQq3oKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028162;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=foF/9h5ck0qs4vRNvqDS02OU413UqfdaBxBkPV9vhfo=;
+	b=cG/5PH5RsyZnFfbQUiaQDicVIAjqaRsJdMrAK6tsWv9uBKrAoy4cOEBnMtvFWFuhAl5B
+	 UyXOY9JWtoWfK4ox6K0C6lj8tk2IhBLX3UpSunjXMqAVb+phm8FZfkK9dJ48+CC4/tZIT
+	 syNV/NLYMQ7WbtbmqZYnFjnj5f3Xn3TjplhO9dBXH41EzIDvgxLzorgIAJeXuTfTGZD9+
+	 r6U9pp2qbgdqSPEWFOzprjn0hlsHHgt4qZCpWyVc6wMG3alrky+GZTpUwnmGzwgxS91sg
+	 xTwIPW3q1xZGaTaGxnSVyoyKn9XuLtb+FIcbkYzR3pLsM6lhtpA/xUjCMeNlQQPFycg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc98Z+2t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BMImkcaB;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C1C606A337;
-	Wed, 23 Dec 2026 11:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A37B606A31F
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 12:16:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A37B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc98Z+2t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCCD1F000D9;
-	Wed, 23 Dec 2026 11:58:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798027108;
-	bh=XpHnMhoHgCauzzeD/tzIlfakFuLTdmtcm4+q/BEqvqc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mc98Z+2t3V5Ff0qVik/zq9g32cGDOtwP+vcerfBIkIRrgtpbOLGu1U0YyQywT8FY4
-	 RMxkgGOO0qqlUpLGDZvUYgrHEyipm47+md4SpjSi9hl0+PfWD3srg43PCGDBYOCrLw
-	 uwQ3Wk5xySOUo+l+B5l8IFATmUnkIxr0/2RqUmJj1ixYQ7EnBo5xPAARlu6ckt6Gte
-	 MnS86pCXpCodYBkp4TESrYAspKrsmTcB3vXdgD7HvF7O/4BPDXSMVfra3ie4fcH6qr
-	 chP1dUPUph78tEK81qD+JW5lkG+R/CR0p/zPU0Iz4/pNFCM4brx9YFUBTn86ktpELB
-	 gVla5oXhPGkLg==
-Message-ID: <sashiko-outbox-286034@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V1] scsi: ufs: qcom: Add qcom,nord-ufshc match entry
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ram Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
-References: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BMImkcaB
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f23e273f34so877620b3a.1
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 04:16:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798028162; x=1798632962; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=foF/9h5ck0qs4vRNvqDS02OU413UqfdaBxBkPV9vhfo=;
+        b=BMImkcaB+TrJ5ifRRBgKjLNgyf0dYEHUwWT5bBpD2O/deKnKoQro/0g1VY/KQL/hHD
+         64q0F1FJXAvrcGhV6M1IEKtpqQfswiUuh4xHK8QvuFpNJ66+GmMimzFMl3Otlopuoyei
+         Nq0a9Ecx9grNrIKgT40aToW8nwjYroxJ7queHfmffdHTRi9OfsEUHZbs//s7QU8PFA+u
+         cvNCaB9UL6kDN0RRWwNh5z68/p5YuBM/kn13rwMGpyARKGV/ElwGBH/fTJ2iLP1qEk0k
+         50WubyCe3qWXW3NGtX6aE2cBXAW8hy/kYm8s0hEuqmiSQKObkwCezZl9tDUBJLZ6tETK
+         yFlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798028162; x=1798632962;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=foF/9h5ck0qs4vRNvqDS02OU413UqfdaBxBkPV9vhfo=;
+        b=xJNUC+2CgrnYYEo/xUVwz8iLelXTkU4lRNvnh6PdolVflomd3bgmAvWstwZ9KpkbdK
+         jm0xK817SeTdN+xZInyGbtiOtzlOQrDcxQmaZr7bOLFcXSbMjJkH1RIC0xWGcb/eaRA8
+         PTJmK97Rwe9Jr+YqN02LV+Ha0fd7emMSJ/ynHr19Dcc2PUDNCA4Wf7hoA5lHgdi9UN0R
+         wQDuHXzqh9idj21hB81q1sQ1jFLGPNA5nfTYPfVfV9mygd+50pRC7UT9irqLeS2JkR5F
+         LbtSrrElvgUZXiALXVDOrk+87jMOFruslhs2tCiEDOdds7wW2U1HsQfWs9U4hw6duGqs
+         96SQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFv7T8PhVVbTzWSu44fB1Lvpcpaf8/hbrs8xsXlG/VK+B3P8JpuuQKIYATtWLg7mcvq5oO5GX/paPC@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBo6GvND8JEHpjtvkH5iU5GlGD9VgLci0fgYLVnTAjz2eWzclV
+	uDY0o/zZfVM9tcAhqJfLpFOeSGl80E6OGighP/ShSXo7xrerjeiZO3Qz
+X-Gm-Gg: AZFdTZfHD+31UCNBYJSPq0YqALtdQv+QsYFTcrM/9PNM7lp5VhZWZ5JLHWYaBLnyTs/
+	UN/aV4VhX9tZ7Lx1tc86EeH9y6Eyy8SYHiJHxoygccHYJsBO3lOzQUAb9BJmbObqv4ArKma4koI
+	L+1a/k9clqaCmxdqImbPj+vt/4+R74PuWeNlfjdn+5SGSvVtK1HHYFGYuFD00vfHyGmR70ufR7+
+	ZUYwOOcN+vz5lpbeBmE0axR0wH/W3hczUfuVuXFSErPOkt9NMHA8m2uEsmCXYUNrRKa1K7Vm3V7
+	o2pFVrQsYtWAkfPN35ZLNj/MmDjCNvGk3cthSoEjhSswfFGJojnviLDXcqydkGR+8r2eXj4hKbp
+	mmJv5jwp7UoB3Ha0HveIyo6FI62CMkiVck3fJDW0BlccgT59AHKqaIAgN51k6qOMalryIRhtzvu
+	UemQMxqGE90Pb0NDC3CoAvDAXlZ/RnffIr+QwG7A71qIM2VJEipPFeE0Uq3t8nycjouJrTwy71c
+	A06wXrFfwSnq+kd54vWId3ynZELyyvqQCDQyuUtDWS/KcncguxH2A+82V8NRzvgfrJBRmmGaMFO
+	XDxos8UK+hVZd/h1mif4JXmIdGCcsf/AFzocCTrWLPpoCMsgUfOTs/1AsNavoA==
+X-Received: by 2002:a17:90b:3b91:b0:3bb:f479:e25f with SMTP id 98e67ed59e1d1-3bbf479e3d6mr992052a91.8.1798028161708;
+        Wed, 23 Dec 2026 04:16:01 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm20276320a91.10.2026.12.23.04.15.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:16:01 -0800 (PST)
+Subject: [PATCH v2] scsi: smartpqi: Free OFA host memory when the controller
+ is removed
+From: Alex Guo <alexguo1023@gmail.com>
+To: Don Brace <don.brace@microchip.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: storagedev@microchip.com, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 12:15:57 +0000
+Message-ID: <179802815707.3367695.6445661894987334915@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -58,75 +93,66 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 11:58:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: ufs: qcom: nord entry enables
-  UFSHCD_QUIRK_BROKEN_LSDBS_CAP
-- [Low] scsi: ufs: qcom: missing Fixes trailer for Nord UFS suspend fix
---
+When the firmware requests memory for an Online Firmware Activation
+(OFA), pqi_ofa_memory_alloc_worker() allocates it with
+pqi_host_setup_buffer() into ctrl_info->ofa_memory: a coherent DMA
+descriptor block, a chunk pointer array and the coherent chunks
+themselves. The buffer is released only when the OFA completes, aborts
+or is cancelled.
 
-commit 42e0f50623e7fed8c4cbb275b9468acf74babe14
-Author: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
+Neither pqi_remove_ctrl() nor pqi_free_ctrl_resources() frees it. If the
+controller is removed, or the module unloaded, after the allocation and
+before the OFA finishes, ctrl_info is freed while the buffers are still
+allocated, and they are leaked.
 
-> scsi: ufs: qcom: Add qcom,nord-ufshc match entry
->
-> Nord's UFS controller does not retain its PHY state across system
-> suspend. The "qcom,nord-ufshc" compatible string has no matching
-> entry in the driver's match table, so no driver data is assigned and
-> hba->spm_lvl remains at the default UFS_PM_LVL_3. As a result,
-> ufshcd_uic_hibern8_exit() fails to bring the link out of Hibern8
-> during resume because the PHY state was not retained.
->
-> Add the "qcom,nord-ufshc" compatible entry to reuse the existing
-> ufs_qcom_sm8550_drvdata, which enables no_phy_retention and selects
-> UFS_PM_LVL_5 for system suspend. This ensures that the device and
-> link are powered down instead of relying on PHY state retention.
->
-> Signed-off-by: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
+Free ofa_memory in pqi_free_ctrl_resources(). At that point
+pqi_revert_to_sis_mode() has already reset the controller, so the
+firmware no longer uses the memory. pqi_host_free_buffer() does nothing
+when no OFA buffer is allocated.
 
-[Severity: Low]
-This fixes a system resume failure on Nord platforms.  Should it
-include:
+Fixes: 4fd22c13ad44 ("scsi: smartpqi: add ofa support")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-  Fixes: 5e97460df08d ("arm64: dts: qcom: Add device tree for Nord SoC seri=
-es")
+    Changes in v2:
+    - Free the buffer in pqi_free_ctrl_resources(), after the controller has
+      been reset, instead of in pqi_remove_ctrl() while the firmware could
+      still access it (Sashiko review).
+    - v1: https://lore.kernel.org/r/179801378753.3163454.197872259873600351@gmail.com
+    
+    Not fixed here: the Sashiko review also noted that the event and OFA work
+    items are not cancelled on removal. This is an existing problem, as
+    ctrl_info itself is freed under them. Waiting for them in
+    pqi_remove_ctrl() is not a simple addition: requests are blocked there,
+    and pqi_event_worker() and pqi_ofa_quiesce_worker() can wait for blocked
+    or outstanding requests, so it could hang the removal. I left that out
+    because I cannot test it.
+    
+    Similar fixes:
+    - 058311b72f54 scsi: smartpqi: Add fw log to kdump (frees the same kind of host buffer, ctrl_log_memory, on removal)
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
 
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 6afb8498b8c26..7744f9baac314 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -3063,6 +3063,7 @@ static const struct of_device_id ufs_qcom_of_match[=
-] __maybe_unused =3D {
->  	{ .compatible =3D "qcom,sm8550-ufshc", .data =3D &ufs_qcom_sm8550_drvda=
-ta },
->  	{ .compatible =3D "qcom,sm8650-ufshc", .data =3D &ufs_qcom_sm8550_drvda=
-ta },
->  	{ .compatible =3D "qcom,sa8255p-ufshc", .data =3D &ufs_qcom_sa8255p_drv=
-data },
-> +	{ .compatible =3D "qcom,nord-ufshc", .data =3D &ufs_qcom_sm8550_drvdata=
- },
+ drivers/scsi/smartpqi/smartpqi_init.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-[Severity: Medium]
-Does reusing ufs_qcom_sm8550_drvdata unintentionally enable
-UFSHCD_QUIRK_BROKEN_LSDBS_CAP on Nord?
+diff --git a/drivers/scsi/smartpqi/smartpqi_init.c b/drivers/scsi/smartpqi/smartpqi_init.c
+index 9401d9347404..4ebeca62ef43 100644
+--- a/drivers/scsi/smartpqi/smartpqi_init.c
++++ b/drivers/scsi/smartpqi/smartpqi_init.c
+@@ -9098,6 +9098,7 @@ static void pqi_free_interrupts(struct pqi_ctrl_info *ctrl_info)
+ static void pqi_free_ctrl_resources(struct pqi_ctrl_info *ctrl_info)
+ {
+ 	pqi_free_interrupts(ctrl_info);
++	pqi_host_free_buffer(ctrl_info, &ctrl_info->ofa_memory);
+ 	if (ctrl_info->queue_memory_base)
+ 		dma_free_coherent(&ctrl_info->pci_dev->dev,
+ 			ctrl_info->queue_memory_length,
+-- 
+2.43.0
 
-ufs_qcom_sm8550_drvdata sets both no_phy_retention and
-UFSHCD_QUIRK_BROKEN_LSDBS_CAP, which ufs_qcom_advertise_quirks() copies
-into hba->quirks.  In ufshcd_hba_capabilities(), that quirk ignores
-MASK_LSDB_SUPPORT and forces hba->lsdb_sup to true.
-
-Unlike SM8550 and SM8650, Nord's UFS controller is MCQ-capable.  If Nord
-does not support legacy single-doorbell mode and MCQ is disabled (for
-example via ufshcd_core.use_mcq_mode=3D0), forcing hba->lsdb_sup to true
-bypasses the check in ufshcd_add_scsi_host() that should return -EINVAL.
-
-If Nord only needs no_phy_retention as described in the commit message,
-should this use ufs_qcom_milos_drvdata (or a shared
-no_phy_retention-only drvdata) instead?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223114805.2357=
-464-1-ram.dwivedi@oss.qualcomm.com?part=3D1
