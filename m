@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983952;
-	b=ec+T2Ecj2uMYqNg5DbnPOlnpfGdQse3kNP9u71KMvV0tNosuGFfZhd/ZeuvbwckTDRSg
-	 kg7aZoFs2nGO92Rl/nCRMhbR0DlIUQAPwh5sGLGZexLmQji+6815OINHTHg/08MhtW1Jf
-	 LUTxxrxcQi7kWNT4CdUMw5FCwLCiACI5nGmdb7B0JHz6BZ0IwLf6GKNq+/ba18NXaT8V/
-	 YUJDlacEY5Av8vZW1JG5KsUm/K3q8JUCBjWUV3pQiv0q7xzsHbQuRC2/tZ+c4X6NFSDb0
-	 jZ/ZGWXNiZhVA+BwxMwd6eDbCtYpQ/2sw6mr1PbPSYlNrhU5nJ421g72I2/fkYYLNAw==
+	t=1797984029;
+	b=nrYdQqYjkTtU7lM9LTpkzVwAo2WKqfxTLYzUinr7Z8dfFt6JqQnl8KE+8d2dCKYgQ5RL
+	 sKFCB2XIY5iSzFUnui4ZDSo/KpcnV8w2P7E5Q8zh8q/0Brmbt5sdeGIfc9EyXHjttoWWE
+	 IfIuGQA7vyCraP9cTb6jYOD68jFUbzBq5XCwNYKoB4Ln35UAV2TBDjyoqNlJfb4sjAjq4
+	 dDvh0TTWlTSSpac4NDnxVVoCSIoC0M9FHNbWjDL+Tt06Tg7sK8kBrhPpD7FDgcf56W3h1
+	 NhW2wfPulQVJqR7/A9hDXBWpKOP0JeRhyNnxFYNhE2zlAALR5ZQP5Nc9jAkLMbwM3WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984029;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+pszGN47Y2+sYnf+SnybjkyIXudKgXsQ/sEzjklLLsc=;
-	b=hBS5GYTkr5EP064NCqBBNP9m1SKqI9gxxlnZiAWZ8rAMKIbrY0nP3IWm25XK1u3FjndG
-	 bEX+fXnwUajQ2MWXW+4v79vRk+qjG4S48YzE2qusZdwLMBuLa0VQrL0NTJeuUeGrbm5lC
-	 xW828MYk0Q10XULqLfCqu4nzJuCfZfJyNvtdy2EJQCcXkkEs/VERZUJQ866mPyorNbRXa
-	 QwxtjWmrzX8q31UHAapSr28LcvMEtGto4/Z0yvLdk/myXybExaRiPxv/khb11OeLdlRMN
-	 C3LdVMvrHtvgXtqnVanBbzFK7FxJvXXdA8Ty4eO9/6i5/kSxym8CpZ3b3jOGPRMIeOA==
+	bh=nvezgCqwkq5zjoQkf4yt01QM/IyDceVh04bBd+kU6jI=;
+	b=VhiJ8mqoed4AeBJca4Qa3jRJPZFpxaIN1yzlnUItqrtm4fgvHUI2bB06h6XXy/+1dlLL
+	 TpNPEHpFfBvOLmj/f98n1rn11UpSVE0/Qra1SQxcC2NAFe2ScUcXGhNWyhwqSmIhQhDTy
+	 28kPTi0gT7J6uw8EBuVw9TsFiIhM+tMfTCoAmPeoCKDA7FN0Uf/DH9P/uyebtp9ozOtpb
+	 T5fB+TkGpVJvMfPmCAm8uB9kTJSFx8Nvfj1zF0rSTPeyEkHkuJHHP54kQtIigaIvPM4ir
+	 n+i0hyesZCeX5K0GyQ4Sm2FRjpGGPY8WN0IJ8cu3gXnKsUjEWahc52R7177MXKhwXMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxQtLLAS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7GOije+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC245606A31A;
-	Tue, 22 Dec 2026 23:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD74606A334;
+	Wed, 23 Dec 2026 00:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxQtLLAS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493541F000D9;
-	Tue, 22 Dec 2026 23:59:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7GOije+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CAC11F000D9;
+	Wed, 23 Dec 2026 00:00:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983952;
-	bh=+pszGN47Y2+sYnf+SnybjkyIXudKgXsQ/sEzjklLLsc=;
+	s=k20260515; t=1797984029;
+	bh=nvezgCqwkq5zjoQkf4yt01QM/IyDceVh04bBd+kU6jI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AxQtLLASqOa5g+F0CY3SYzv9JcVVtl8F8gc2iir/+5nFvpHGx4yc0IY1gkJ39B1Ne
-	 rUHqtQ+mmpFm2tpPN+8tQ8eT0jnZtZK36cmpkZnhoSxAH7CBqgIQ2wnXnq8Qo0Abvv
-	 fbTidDEXDECCZg/ID0g1DRN+HCHJ+Wjl6r5cg+a6NKY/QclFQOy79aLTyCX/e5+XpU
-	 KRa3NrMBZQ2r7Jd+mLfb0+q+LDBIRAbfPwHVsmckjsAKwUC1DHw1Q7ZH1EUF96rcUW
-	 kJ9cu7wYOUGZNzUiDv/+b2VVw837d2ZL+W+IhyJ1Cwz515u7XoSS91PfOaEHUEh/KA
-	 UgvLAe9nZMsAw==
-Message-ID: <sashiko-outbox-285159@kernel.org>
+	b=S7GOije+mbLxLg9umO13pKThnkIjtI7FpKj4yM/3lqy+tcpwW/OU4DkmOCWDFQcmr
+	 FswoU6l/onLRMe4RyaeyDO9YKJ9wTUiwdBj3GSmrYjcXoeFLGXhgpscOMFMa4KTwwY
+	 okmQciWMkHftme5jnweHhDi4v2S2+m/JCbLfFphr/YG6u7MMOKpQZHjeOSOXd8oY8u
+	 G81gYlQqA+I5M2cvpKVkq2hCpabcKfLW3ChHU/uGBkpeKwSzGS6K6VESjdefDmVlZL
+	 RqPWT/GafqIkBd/2PSZ4gpM6I3hMooL9s9r0qXgenPg2rPHObVAItdHpK8Gr3NhMr1
+	 1Cl6Ec2UnmuKA==
+Message-ID: <sashiko-outbox-285160@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] scsi: target: core: Reject malformed ISIDs in
- iSCSI TransportIDs
+Subject: Re: [PATCH v2 1/4] scsi: target: core: Only let reads pass a Write
+ Exclusive reservation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ciro Iriarte" <ciro.iriarte+software@gmail.com>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <c9e3ead8-5f3c-44ea-aad7-a54ee0913b5c@gmail.com>
+In-Reply-To: <72d1a948-bd56-4c8a-b727-7f1b618c2c33@gmail.com>
 References: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
  <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com>
- <c9e3ead8-5f3c-44ea-aad7-a54ee0913b5c@gmail.com>
+ <72d1a948-bd56-4c8a-b727-7f1b618c2c33@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -62,84 +62,83 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 23:59:11 +0000
+Date: Wed, 23 Dec 2026 00:00:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] scsi: target: missing Fixes trailer for commit c66ac9db8d4a
-- [Low] scsi: target: unused linux/ctype.h include in
-  target_core_fabric_lib.c
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: target: core_scsi3_pr_seq_non_holder() rejects
+  zero-length reads
 --
 
-commit 1e830f8226b582e4038bf9307d68398182248b2f
+commit ec8a5710d405b8d4e5fc22c414f2b3a230a79b14
 Author: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 
-> scsi: target: core: Reject malformed ISIDs in iSCSI TransportIDs
->
-> iscsi_parse_pr_out_transport_id() accepts a format 01b iSCSI TransportID
-> as long as at least eight bytes and a NUL follow the ",i,0x" separator.
-> It does not look at the ISID itself, so an empty ISID (a NUL right after
-> the separator) or one that is not twelve hex digits is accepted. The
-> registration that SPEC_I_PT or REGISTER AND MOVE then creates has
-> isid_present_at_reg set and a binary ISID that target_isid_to_bin() makes
-> up from the text: zero for an empty ISID, and for other malformed text a
-> value that no iSCSI session reports.
->
-> The field carries the hexadecimal digits converted from the binary iSCSI
-> initiator session identifier (T10 03-203r2, the TransportID update for
-> SPC-3), and the ISID is six bytes (RFC 7143, section 11.12.5). Twelve
-> digits is the form that preserves all six bytes, the one in which
-> lio_sess_get_initiator_sid() reports the ISID of a session and
-> iscsi_get_pr_transport_id() returns it in READ FULL STATUS, and since
-> commit fb8fd1da808f ("scsi: target: core: Compare all six ISID bytes
-> when identifying a nexus") the only form that can match a session.
-> Reject any other ISID, so that the command fails with INVALID FIELD IN
-> PARAMETER LIST as for the other malformed TransportIDs.
->
-> The parameter list can change while it is parsed: vhost-scsi maps guest
-> pages into it. The parser so far returned a pointer into it, lower-cased
-> the ISID there, and the callers later read it as a C string. Take the
-> ISID length from the NUL that memchr() finds, decode the twelve digits
-> once, and return the ISID as text rebuilt from the decoded bytes in a
-> buffer that the caller provides. The registration code receives the same
-> lower-case text as before, and the REGISTER AND MOVE ISID no longer
-> aliases the mapped parameter list. Registrations restored from APTPL
-> metadata do not go through this parser and are not affected.
->
-> Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+scsi: target: core: Only let reads pass a Write Exclusive reservation
 
-[Severity: Low]
-This fixes unvalidated ISID parsing and the raw buffer pointer return in
-iscsi_parse_pr_out_transport_id().  Should this include:
+This commit restricts the data-direction fallback in
+core_scsi3_pr_seq_non_holder() under Write Exclusive reservations to
+unlisted commands with DMA_FROM_DEVICE for both registered and unregistered
+non-holders.
 
-  Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-
-> diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/tar=
-get_core_fabric_lib.c
-> index ccfeba64518c2..a74add8bc9f6a 100644
-> --- a/drivers/target/target_core_fabric_lib.c
-> +++ b/drivers/target/target_core_fabric_lib.c
+> diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core=
+_pr.c
+> index 7b0a328766109..479d075d42efb 100644
+> --- a/drivers/target/target_core_pr.c
+> +++ b/drivers/target/target_core_pr.c
 
 [ ... ]
 
-> @@ -372,41 +373,24 @@ static bool iscsi_parse_pr_out_transport_id(
+> @@ -578,18 +543,19 @@ static int core_scsi3_pr_seq_non_holder(struct se_c=
+md *cmd, u32 pr_reg_type,
+> =20
+>  			return 0;
+>  		}
+> -       } else if (we && registered_nexus) {
+> -               /*
+> -                * Reads are allowed for Write Exclusive locks
+> -                * from all registrants.
+> -                */
+> -               if (cmd->data_direction =3D=3D DMA_FROM_DEVICE) {
+> -                       pr_debug("Allowing READ CDB: 0x%02x for %s"
+> -                               " reservation\n", cdb[0],
+> -                               core_scsi3_pr_dump_type(pr_reg_type));
+> -
+> -                       return 0;
+> -               }
+> +	}
+> +	/*
+> +	 * Write Exclusive non-holders may read.  Only the commands that the
+> +	 * switch above does not decide are judged by data direction, and
+> +	 * only DMA_FROM_DEVICE counts as a read: a command without a data
+> +	 * transfer, such as WRITE SAME with UNMAP=3D1, ERASE or MOVE MEDIUM,
+> +	 * can still change the medium.
+> +	 */
+> +	if (we && other_cdb && cmd->data_direction =3D=3D DMA_FROM_DEVICE) {
+> +		pr_debug("Allowing READ CDB: 0x%02x for %s reservation\n",
+> +			 cdb[0], core_scsi3_pr_dump_type(pr_reg_type));
+> +
+> +		return 0;
+>  	}
 
-[ ... ]
+[Severity: Medium]
+Does this regress zero-length reads (READ_10, READ_12, READ_16) and
+zero-length SERVICE_ACTION_IN_16 commands (such as READ CAPACITY(16)) from
+unregistered Write Exclusive non-holders?
 
-> -			if (isdigit(*p)) {
-> -				p++;
-> -				continue;
-> -			}
-> -			*p =3D tolower(*p);
-> -			p++;
-> -		}
-> +		snprintf(isid_str, PR_REG_ISID_LEN, "%*phN", (int)sizeof(isid), isid);
+The switch in core_scsi3_pr_seq_non_holder() allows READ_CAPACITY and
+SERVICE_ACTION_IN_12, while those commands fall through to other_cdb =3D 1.
+For a zero transfer or allocation length, iscsit_setup_scsi_cmd() clears
+ISCSI_FLAG_CMD_READ and sets cmd->data_direction to DMA_NONE.
 
-[Severity: Low]
-With isdigit() and tolower() removed here, #include <linux/ctype.h> in
-drivers/target/target_core_fabric_lib.c is no longer used and can be
-dropped.
+Previously, unregistered Write Exclusive non-holders were permitted any
+command with cmd->data_direction !=3D DMA_TO_DEVICE, so these zero-length
+commands completed with good status.  Requiring DMA_FROM_DEVICE now fails
+them with a reservation conflict, breaking compliant initiators.
+
+Should READ_10, READ_12, READ_16, and the read-only SERVICE_ACTION_IN_16
+service actions be explicitly allowed in the switch rather than relying on
+cmd->data_direction?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/5813530f-317e-4164-=
-b85d-9e03d36290b3@gmail.com?part=3D4
+b85d-9e03d36290b3@gmail.com?part=3D1
