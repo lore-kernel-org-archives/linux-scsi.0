@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014478;
-	b=JjWqpnbPW0EqS3uYsC0IRFaEGthuzcnpV+yoRPgHN81LSGJfvpINvygu4BXBGn12trOQ
-	 HrSlF8V+P7udd5YVsO60QOOC7Gwvmb7D0hR8V8Zq4zxJ6IdOaFP5f7yApvRj8QMDd6fkR
-	 /0MUaT+XZd3mgl6dMc85PlJB9D4NyQ/ji+8B3UuEA4/UUaW72KV4vZFLAU8BgKzf5A/P4
-	 pOcKGmLH2JBAaG4AU3y07D0Kq1+6FnfKg+SPw2u5QU7w81qDoWu4itNCWCKfnBn8uIPOf
-	 Wlks8RuPMVZ4sEz7QVj6qYOgk+6lJCh4ah52uQFvQ8TqdWZf480GTfQb4IaPfccrauA==
+	t=1798020730;
+	b=p/WIIgik5gVliVNWZEzW61VyT8a8s+SZwS0hXU2bvH8Gn60qgSFI3KxFL6fiKMoQ/OMN
+	 xRW6DkGxfPFq/tUSHI6GEGuzUUg/H5tWv2LKxjLlaQONuZD4HTApRMdgZB+P0/4WBjVj/
+	 YZqVf0jb8Qlm3z1a+375BjnLALUlu+a0BgNurBt7ep2jvHnOPBxpd04RlFsEJDfnbvX14
+	 OBxXLiXX49ke5FebYoa6DNoI9XSzSa21mMRruRTO5GJVfrCJoB7WaYjt4PVMVL59Phox/
+	 yDmaH9+nKSqeieVEw5+Up1ebUcFwkCR6YTLb+xsOyYMitcIk5suLs+/+HwlZ2Bf05sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014478;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Grqaj99RbZUg/BlK4xSmASpimO+dXFRCWIxfW9HgtgA=;
-	b=NMN4cCzkfbVsiBf0MDo9vF5W0wSgcqpoPXDiEG+efCHqhLjwi/x1ZH7Ug9nAzp+1Bfsx
-	 0yg6i1p0MDYUEtNmtxLxGK7TjY5pC42u3Nbrn0y87dbbyAAt2OmiqFO4m6nu0dcJQci7G
-	 OlVyC5mkQLDrhykFpjGFngxl8xFmD7J8gUuto9AD5JGwmuPIGgDwOqgAl32btQu2aJmIr
-	 7cZqILma8zZxGA0M1XLWUwCmzFHPbHOfLANLGNRk6EtZXRNM/dAToC10IG0uYcQ070wFi
-	 DeEc3hQjrXdeVBMR7GaRDewwuboupHEkuUIaf78mXvJPq+xs12Rl28+JQyT+T1K2hOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020730;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=ZCX/UkxgVA2GOzl8xqbIuYDxvCN4g0Jw7zBFIDwEpWI=;
+	b=2RA6lDHzoLfnh1nEEgaB8NN8KA+FrJNZbJRHssxfjDX6AAIFzgFaUC8xrMFtNBExG+eN
+	 CnT/xY5WwouzwvU9xwbeE1jZjtsVpXMo8cGdvhmCjVqFv7R5b8eVM8w0WuC9UPfs5gHHA
+	 3+4pXADPzGXsmGc3ueYIjM0s0E7Gk0no6vNRw1MV/W6Cw+sJGertTKnJ9iE3e/x4pl5zE
+	 rSL1UWJJyLdMA7F/a+xy+CupDtlc7t2ijz7+IIQwIQCN/yLYXOmx2hqaA3JLhr7yry+ne
+	 D8FbVJi0RxCcMy023w3PQChYBq5J1JRrEl2g2HF+QKCqh6ZC/kNoMbsQHQLrBzaO+ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m3/MG8cq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Bt6KH9Qd;
+	arc=none smtp.remote-ip=209.85.210.228
+Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01793606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D38606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 10:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48D38606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3/MG8cq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD6201F000D9;
-	Wed, 23 Dec 2026 08:27:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798014477;
-	bh=Grqaj99RbZUg/BlK4xSmASpimO+dXFRCWIxfW9HgtgA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m3/MG8cqbOAyr4SW+mSnHmDktrjoc/BEUILbc2hRF7DK9wtLlCQKFSQV9NigNZ4Gz
-	 0s4OOTXEg79vb2DPwG0PoDLELSTn3yrMVTtoSYuYYlcha778Cd4Lt241Vyxuqky/zp
-	 cUn13H66v1TY8G+kIP0QSDp/SJa9vb4rLO6rGhqsQ19kRd8IqJe6OMJsH4YNrAM55H
-	 Ep0dMSK+dnBWwyATgVVHhMdISlJCMmOn3OXB3AI5LVzHOx/c1Xbd480aoE8feC+7yX
-	 jU7l6X0SBkw3j4kfLBlbljyJ3M0GvoTvs9PoZYmn+olz1C/XIE89u8SmhJ+0jTJtxr
-	 pBtXCQOAebCRg==
-Message-ID: <sashiko-outbox-285804@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: smartpqi: Free OFA host memory in
- pqi_remove_ctrl()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Guo" <alexguo1023@gmail.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <179801378753.3163454.197872259873600351@gmail.com>
-References: <179801378753.3163454.197872259873600351@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Bt6KH9Qd
+Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8b2f59de176so1326924b3a.2
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:12:10 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798020730; x=1798625530;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZCX/UkxgVA2GOzl8xqbIuYDxvCN4g0Jw7zBFIDwEpWI=;
+        b=oDVJwhKtGk88ALzu8s49FqYhI4QDZ/P2TFqfOGYnKsUi7yjJa0uIBu2EAE1elDRShV
+         gPgOxAScz5P9bTGCBn0dcIARBU7fVNo9KTsm7Gn1JcL/AUs1wfeHbaj6e1iU/y7TELW7
+         m6eT2Lta+yEMAf4ypb7CXPCyAlwIwIR4Kz8nN9r+COFNDfSbTVEye0CKub4nx0NK5jlP
+         UCHPDTjGKyh1G+rqNqE2QxJus8BZoFeYsoNAGS/ndxfVwa/KzjQiX7fjlXJDjcbjk4ab
+         5D2+VJV53qLo7sGMBPtRWEwbJlkR+VOe/NviNX4kxd7agrb1emTD5yJmP6arEWjhXFwV
+         OARA==
+X-Gm-Message-State: AB4q+uFLit5OMVlekNR+wIq0eHsUVjWFA/nlyqyilVRyC0b7G4ksQhav
+	bo1emJWlcybluehM3B+vy0Jo7fnS/CXbNvoXk5xr3xfG3TsXjcB/p2uFiKcXixPqYGRVb7jmszL
+	Qqn6uUfr1lh3zLkTPlon9u0pnnWbuVQpcLQH5pvFuLWCsGzSjxijm8eYHDaBmZT+S/MaFCXaaxj
+	bH3pCm0GJbxr1iCMP/WQmIgkHfUsiqJyTVxbkcNteLcHFkH6jGSUgOVH4/GTnRkXQPBajlpm2Ij
+	yLMS6ggLclWZ/zYiDY=
+X-Gm-Gg: AZFdTZdlN8RBQJEUrVxT5VqeKCXY1qifQcfOLh+6VWWrWkCoUCLkg2fUinZrZMROjCI
+	5pXy9dRdk981Vc8bDlut/u6EyTAFnbddF9fOSMjTT7c1MeHD7ye1JyG7OO7r4eU6xkrg+vAKx5B
+	qLWoW9/aDIhMSMAHYGMjNhAWctEfSxaYUQ2Bpeh8fLYKdIN0JpjUYRgmppgGgw1hdHODGZ0kprp
+	RDAWBjM5zLIEuOXdpaITOZaCRRpbybzlQEWl8tUUUOjHVitPgQGUiz0Ftw650iF/Vm3i09LuUcj
+	FM4dccNTUlbuaQOr4eZa337CAvBmm8A/sjbYic7vYnimD/gLRKPA7WeytIOqxL1oEttqfx2mRf0
+	VBeIrWvz07ztrb91xXmcrjqTITBFwb5Qf+U4I1KfL/MYsHUE0pUHq0x3I24jmFR0hl7dmFjv+oB
+	mRVbXaCg0ehkqvEttDUrxQ8hIBFqRyakLpwx2eY0XqwKV8pqOJcUM=
+X-Received: by 2002:a05:6a00:b44:b0:8e0:91dc:9944 with SMTP id d2e1a72fcca58-8f274e01fc7mr4627224b3a.25.1798020729631;
+        Wed, 23 Dec 2026 02:12:09 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8f246258b7bsm251232b3a.6.2026.12.23.02.12.09
+        for <linux-scsi@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 23 Dec 2026 02:12:09 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f51aeea895so24694685ad.3
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:12:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798020728; x=1798625528; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZCX/UkxgVA2GOzl8xqbIuYDxvCN4g0Jw7zBFIDwEpWI=;
+        b=Bt6KH9Qds8JaovakwagKKvGmidtB53FlfuoBbJtb6mnJQU+nhHySrSbsjhH257Ld8I
+         qwqbyusVfyDvv8UT0hRmNV8kNsvR9Ua4mhBB2tBEGLNYKHN2AUqvoLY5FM/yUdrnlO6X
+         6Vnyx6eWovUUdVsBcUQJ/c0ZLdtsQRrNbMgpY=
+X-Received: by 2002:a17:903:948:b0:2f7:31f2:4819 with SMTP id d9443c01a7336-2f7722ff833mr44695715ad.14.1798020727901;
+        Wed, 23 Dec 2026 02:12:07 -0800 (PST)
+X-Received: by 2002:a17:903:948:b0:2f7:31f2:4819 with SMTP id d9443c01a7336-2f7722ff833mr44695505ad.14.1798020727389;
+        Wed, 23 Dec 2026 02:12:07 -0800 (PST)
+Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f789e4669dsm18166995ad.32.2026.12.23.02.12.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 02:12:06 -0800 (PST)
+From: Sweeti Vandure <sweeti.vandure@broadcom.com>
+To: linux-scsi@vger.kernel.org,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
+	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
+	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>
+Subject: [PATCH v2 00/12] scsi: megaraid_sas: fix out-of-bounds accesses, leaks and teardown races
+Date: Wed, 23 Dec 2026 23:52:04 +0530
+Message-ID: <20261223182216.16251-1-sweeti.vandure@broadcom.com>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,89 +107,50 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:27:57 +0000
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] scsi: smartpqi: premature DMA free of ofa_memory in
-  pqi_remove_ctrl()
-- [Medium] scsi: smartpqi: unsynchronized ofa_memory free races with OFA
-  workers
---
+This series fixes a set of problems in the megaraid_sas driver:
 
-commit 0531f363e6f53f9803f1f285fb99d51ec1aa4573
-Author: Alex Guo <alexguo1023@gmail.com>
+ - out-of-bounds accesses driven by user-supplied (MEGASAS_IOC_FIRMWARE:
+   patches 2, 3) or firmware-supplied values (patches 1, 4, 5, 6, 9, 12);
+ - resource leaks on the probe failure path and on cancelled hotplug
+   work (patches 7, 10);
+ - a use-after-free on adapter detach caused by tearing down debugfs
+   after the memory it exposes was freed (patch 8);
+ - an incorrect struct type in the debugfs release handler (patch 11).
 
-scsi: smartpqi: Free OFA host memory in pqi_remove_ctrl()
 
-This commit adds a pqi_host_free_buffer() call for ctrl_info->ofa_memory
-in pqi_remove_ctrl() to avoid leaking Online Firmware Activation coherent
-DMA buffers on controller removal.
+The series applies cleanly to both Linus' tree and mkp/scsi
+7.5/scsi-queue (60a37fefc2cf).
 
-> diff --git a/drivers/scsi/smartpqi/smartpqi_init.c b/drivers/scsi/smartpq=
-i/smartpqi_init.c
-> index 9401d93474044..2a39b286c3c75 100644
-> --- a/drivers/scsi/smartpqi/smartpqi_init.c
-> +++ b/drivers/scsi/smartpqi/smartpqi_init.c
-> @@ -9131,6 +9131,7 @@ static void pqi_remove_ctrl(struct pqi_ctrl_info *c=
-trl_info)
->  		ctrl_info->pqi_mode_enabled =3D false;
->  	}
->  	pqi_host_free_buffer(ctrl_info, &ctrl_info->ctrl_log_memory);
-> +	pqi_host_free_buffer(ctrl_info, &ctrl_info->ofa_memory);
->  	pqi_unregister_scsi(ctrl_info);
->  	if (ctrl_info->pqi_mode_enabled)
->  		pqi_revert_to_sis_mode(ctrl_info);
+Sweeti Vandure (12):
+  scsi: megaraid_sas: validate firmware device/target IDs before array
+    indexing
+  scsi: megaraid_sas: validate sgl_off against frame size in
+    megasas_mgmt_fw_ioctl
+  scsi: megaraid_sas: free IOCTL SGE buffers using the saved DMA handle
+  scsi: megaraid_sas: validate SR-IOV VF affiliation size before copying
+  scsi: megaraid_sas: clamp firmware sense length before copying to
+    sense_buffer
+  scsi: megaraid_sas: bound RAID map descriptor element counts in
+    MR_PopulateDrvRaidMap
+  scsi: megaraid_sas: embed hotplug work in the instance to fix
+    aen_event leak
+  scsi: megaraid_sas: fix debugfs/DMA-teardown ordering use-after-free
+    in detach
+  scsi: megaraid_sas: avoid can_queue underflow when firmware reports
+    zero commands
+  scsi: megaraid_sas: fix DMA/memory resource leak on probe failure path
+  scsi: megaraid_sas: fix incorrect struct type in
+    megasas_debugfs_release()
+  scsi: megaraid_sas: validate host_device_list count before use as loop
+    bound
 
-[Severity: High]
-Can freeing ctrl_info->ofa_memory here cause a DMA use-after-free while the
-controller is still running in PQI mode?
+ drivers/scsi/megaraid/megaraid_sas.h         |   7 +-
+ drivers/scsi/megaraid/megaraid_sas_base.c    | 360 ++++++++++++-------
+ drivers/scsi/megaraid/megaraid_sas_debugfs.c |   2 +-
+ drivers/scsi/megaraid/megaraid_sas_fp.c      |  34 +-
+ drivers/scsi/megaraid/megaraid_sas_fusion.c  |  24 +-
+ 5 files changed, 292 insertions(+), 135 deletions(-)
 
-During an OFA, pqi_ofa_memory_alloc_worker() passes the coherent DMA
-addresses in ctrl_info->ofa_memory to firmware via pqi_host_memory_update().
-On graceful removal, pqi_remove_ctrl() frees this buffer before
-pqi_unregister_scsi() and pqi_revert_to_sis_mode() reset the controller.
-
-Until pqi_reset() runs, firmware can still DMA into the freed memory, causi=
-ng
-IOMMU faults or memory corruption.  Moving this free into
-pqi_free_ctrl_resources() after controller reset and interrupt teardown,
-alongside the other coherent buffers, would avoid freeing active DMA memory.
-
-[Severity: Medium]
-Does this unlocked pqi_host_free_buffer() call race with the OFA work items?
-
-Unlike pqi_shutdown(), which calls pqi_wait_until_ofa_finished(),
-pqi_remove_ctrl() runs with interrupts still enabled and without cancelling
-event_work, ofa_memory_alloc_work, or ofa_quiesce_work.  Because
-pqi_host_free_buffer() only clears host_memory after freeing everything:
-
-CPU0                                  CPU1 (kworker)
-pqi_remove_ctrl()                     pqi_ofa_process_event()
-  pqi_host_free_buffer()                pqi_host_free_buffer()
-    hm =3D desc->host_memory
-                                          hm =3D desc->host_memory
-    dma_free_coherent(..., hm)
-    desc->host_memory =3D NULL
-                                          dma_free_coherent(..., hm)
-                                            <-- double free / use-after-free
-
-Both CPUs observe the same host_memory pointer and double free the coherent
-chunks, host_chunk_virt_address, and host_memory; pqi_process_soft_reset() =
-in
-ofa_quiesce_work has the same race.
-
-It can also race with pqi_ofa_memory_alloc_worker(): pqi_host_setup_buffer()
-publishes host_memory before pqi_host_alloc_buffer() sets bytes_allocated, =
-so
-pqi_host_free_buffer() can free host_memory out from under
-pqi_host_alloc_mem() or pqi_host_memory_update() while leaking chunks.
-
-Finally, if ofa_memory_alloc_work runs after pqi_remove_ctrl() observes
-host_memory =3D=3D NULL, the newly allocated ofa_memory is still leaked.
-Cancelling the event and OFA work items after disabling interrupts, before
-freeing ofa_memory, would close these races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801378753.316345=
-4.197872259873600351@gmail.com?part=3D1
