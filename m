@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013814;
-	b=L01CqbyShbJ8LXs55crXyS2zaofioZaDxar7tMw4uTEUyXFv6w6cD6nitaqBAlWYuBby
-	 EXb7g+mTAlj+U2TUwOMztzsqtxiPK5w7D/r/sPLwOpsYLOTAenAu3qfLhA9Gffu3NkuDh
-	 a22xIilNk7nzzZBG1/RbW36Fo+6JwIAIWMUg4EWYm7gLyhKgir2Qvpn5vo6QnnmJS69Go
-	 lr9JQ/VqT4BtMnnTHhf//mQlhNmtm8PYnNx63baMNG+npbG6pnMoPGAdk4SISZJtIJCut
-	 ElZqcumE8biouLwQmoq7hSoerICY5NJSE1lmA2aVWqLUVwnR2MungymZsag0hIKdvZw==
+	t=1798014478;
+	b=JjWqpnbPW0EqS3uYsC0IRFaEGthuzcnpV+yoRPgHN81LSGJfvpINvygu4BXBGn12trOQ
+	 HrSlF8V+P7udd5YVsO60QOOC7Gwvmb7D0hR8V8Zq4zxJ6IdOaFP5f7yApvRj8QMDd6fkR
+	 /0MUaT+XZd3mgl6dMc85PlJB9D4NyQ/ji+8B3UuEA4/UUaW72KV4vZFLAU8BgKzf5A/P4
+	 pOcKGmLH2JBAaG4AU3y07D0Kq1+6FnfKg+SPw2u5QU7w81qDoWu4itNCWCKfnBn8uIPOf
+	 Wlks8RuPMVZ4sEz7QVj6qYOgk+6lJCh4ah52uQFvQ8TqdWZf480GTfQb4IaPfccrauA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014478;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZpJMSCdLCsDYFtH2cLSeMmuQ3rbkIi/wKPm7nMj2h4w=;
-	b=xFCpqtdWrfSrDd2fnE9sWTjLhHlM93e8Z7SRbJ0fubReJN9RUl0dFsMnbk0N0kEGmRPL
-	 osFclsUDakioO7zkavvFdhUKaZDgP5Ni7PCCPACwKcp2yVwtPm3y0ycfoHpLbDcLh/vmg
-	 yGsdOGZOiQ29NcacVSUzxpg/ux6H5ovkuWuXVKufvpEsgAuWtoK1qWjEbHBlJEh+gJqAm
-	 i6h59kp3/7RrbifG/vPD/XN8ba+x7WUrKyIMZpzu4fT9vKIymP4BXY4i88bpn6STWA91f
-	 SvRQj3K+Dr8J2wFQnwfLepqW5ycAHfql9yNp9go8HM54ePOWhDyGfFynZ/4jwaPVTzg==
+	bh=Grqaj99RbZUg/BlK4xSmASpimO+dXFRCWIxfW9HgtgA=;
+	b=NMN4cCzkfbVsiBf0MDo9vF5W0wSgcqpoPXDiEG+efCHqhLjwi/x1ZH7Ug9nAzp+1Bfsx
+	 0yg6i1p0MDYUEtNmtxLxGK7TjY5pC42u3Nbrn0y87dbbyAAt2OmiqFO4m6nu0dcJQci7G
+	 OlVyC5mkQLDrhykFpjGFngxl8xFmD7J8gUuto9AD5JGwmuPIGgDwOqgAl32btQu2aJmIr
+	 7cZqILma8zZxGA0M1XLWUwCmzFHPbHOfLANLGNRk6EtZXRNM/dAToC10IG0uYcQ070wFi
+	 DeEc3hQjrXdeVBMR7GaRDewwuboupHEkuUIaf78mXvJPq+xs12Rl28+JQyT+T1K2hOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSXPK05c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m3/MG8cq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07465606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01793606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:27:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSXPK05c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DFD51F000D9;
-	Wed, 23 Dec 2026 08:16:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3/MG8cq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD6201F000D9;
+	Wed, 23 Dec 2026 08:27:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013813;
-	bh=ZpJMSCdLCsDYFtH2cLSeMmuQ3rbkIi/wKPm7nMj2h4w=;
+	s=k20260515; t=1798014477;
+	bh=Grqaj99RbZUg/BlK4xSmASpimO+dXFRCWIxfW9HgtgA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PSXPK05crHSMM/UtZ+7FyRQ/AEKK2+h3G72K9ZSYE9qC65hd9cR+U9Z/sbqz0fK3b
-	 MYJ2p1vYjmlAn5luxASVGQWgQZ1fejOI4FCzIP65tTbvCb3XS3itzL7C8IoiYSbxx4
-	 fOFVW2nRx3RAsg1yqPfcXxZ1300J98cCnLh/NNRwlLm/onbSGJdKdHSml3Y0CGznKU
-	 xSF1PV1fZDBZM+dOPoIej3FnhWPnMVhrTV+fFEU8s9lpKqelxyUsqI/KIDqGtgpazb
-	 vL5h6hTtdc54HHcul6D0iYAtDx2RHVZu7AK3slVBCmIJ86JUfD5x7OfshN8LlFITaj
-	 eqio4/JboxZYA==
-Message-ID: <sashiko-outbox-285783@kernel.org>
+	b=m3/MG8cqbOAyr4SW+mSnHmDktrjoc/BEUILbc2hRF7DK9wtLlCQKFSQV9NigNZ4Gz
+	 0s4OOTXEg79vb2DPwG0PoDLELSTn3yrMVTtoSYuYYlcha778Cd4Lt241Vyxuqky/zp
+	 cUn13H66v1TY8G+kIP0QSDp/SJa9vb4rLO6rGhqsQ19kRd8IqJe6OMJsH4YNrAM55H
+	 Ep0dMSK+dnBWwyATgVVHhMdISlJCMmOn3OXB3AI5LVzHOx/c1Xbd480aoE8feC+7yX
+	 jU7l6X0SBkw3j4kfLBlbljyJ3M0GvoTvs9PoZYmn+olz1C/XIE89u8SmhJ+0jTJtxr
+	 pBtXCQOAebCRg==
+Message-ID: <sashiko-outbox-285804@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: esas2r: Free the firmware buffer in
- esas2r_kill_adapter()
+Subject: Re: [PATCH] scsi: smartpqi: Free OFA host memory in
+ pqi_remove_ctrl()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alex Guo" <alexguo1023@gmail.com>
 Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <179801307160.3150435.1906067656989953342@gmail.com>
-References: <179801307160.3150435.1906067656989953342@gmail.com>
+In-Reply-To: <179801378753.3163454.197872259873600351@gmail.com>
+References: <179801378753.3163454.197872259873600351@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,79 +60,89 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:16:53 +0000
+Date: Wed, 23 Dec 2026 08:27:57 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] scsi: esas2r: unlocked firmware buffer free races with ioctls
-  on teardown
-- [Low] scsi: esas2r: duplicate free_fw_buffers() logic in
-  esas2r_kill_adapter()
+- [High] scsi: smartpqi: premature DMA free of ofa_memory in
+  pqi_remove_ctrl()
+- [Medium] scsi: smartpqi: unsynchronized ofa_memory free races with OFA
+  workers
 --
 
-commit f4b636b4d569227cfbd18a08160bb843b9f6ddef
+commit 0531f363e6f53f9803f1f285fb99d51ec1aa4573
 Author: Alex Guo <alexguo1023@gmail.com>
 
-scsi: esas2r: Free the firmware buffer in esas2r_kill_adapter()
+scsi: smartpqi: Free OFA host memory in pqi_remove_ctrl()
 
-This commit frees the coherent DMA buffer in a->firmware.data during
-adapter teardown in esas2r_kill_adapter() to prevent leaking it after a
-partial firmware transfer.
+This commit adds a pqi_host_free_buffer() call for ctrl_info->ofa_memory
+in pqi_remove_ctrl() to avoid leaking Online Firmware Activation coherent
+DMA buffers on controller removal.
 
-> diff --git a/drivers/scsi/esas2r/esas2r_init.c b/drivers/scsi/esas2r/esas=
-2r_init.c
-> index 0a35f19537680..7f9299d246ae6 100644
-> --- a/drivers/scsi/esas2r/esas2r_init.c
-> +++ b/drivers/scsi/esas2r/esas2r_init.c
-> @@ -571,6 +571,13 @@ void esas2r_kill_adapter(int i)
->  					  (dma_addr_t)a->ppfs_api_buffer);
->  			a->fs_api_buffer =3D NULL;
->  		}
-> +		if (a->firmware.data) {
-> +			dma_free_coherent(&a->pcid->dev,
-> +					  (size_t)a->firmware.orig_len,
-> +					  a->firmware.data,
-> +					  (dma_addr_t)a->firmware.phys);
-> +			a->firmware.data =3D NULL;
-> +		}
+> diff --git a/drivers/scsi/smartpqi/smartpqi_init.c b/drivers/scsi/smartpq=
+i/smartpqi_init.c
+> index 9401d93474044..2a39b286c3c75 100644
+> --- a/drivers/scsi/smartpqi/smartpqi_init.c
+> +++ b/drivers/scsi/smartpqi/smartpqi_init.c
+> @@ -9131,6 +9131,7 @@ static void pqi_remove_ctrl(struct pqi_ctrl_info *c=
+trl_info)
+>  		ctrl_info->pqi_mode_enabled =3D false;
+>  	}
+>  	pqi_host_free_buffer(ctrl_info, &ctrl_info->ctrl_log_memory);
+> +	pqi_host_free_buffer(ctrl_info, &ctrl_info->ofa_memory);
+>  	pqi_unregister_scsi(ctrl_info);
+>  	if (ctrl_info->pqi_mode_enabled)
+>  		pqi_revert_to_sis_mode(ctrl_info);
 
 [Severity: High]
-Can freeing a->firmware.data here race with concurrent firmware ioctls?
+Can freeing ctrl_info->ofa_memory here cause a DMA use-after-free while the
+controller is still running in PQI mode?
 
-esas2r_kill_adapter() runs this dma_free_coherent() without any lock and
-before clearing esas2r_adapters[i] or calling scsi_remove_host(a->host).
+During an OFA, pqi_ofa_memory_alloc_worker() passes the coherent DMA
+addresses in ctrl_info->ofa_memory to firmware via pqi_host_memory_update().
+On graceful removal, pqi_remove_ctrl() frees this buffer before
+pqi_unregister_scsi() and pqi_revert_to_sis_mode() reset the controller.
 
-Meanwhile, /proc/scsi/esas2r/ATTONode (mode 0444) and the char device stay
-open across PCI unbind until esas2r_exit(), so an EXPRESS_IOCTL_RW_FIRMWARE
-ioctl can reach esas2r_write_fw() or esas2r_read_fw() during teardown:
+Until pqi_reset() runs, firmware can still DMA into the freed memory, causi=
+ng
+IOMMU faults or memory corruption.  Moving this free into
+pqi_free_ctrl_resources() after controller reset and interrupt teardown,
+alongside the other coherent buffers, would avoid freeing active DMA memory.
 
-CPU0                              CPU1
-esas2r_kill_adapter()             esas2r_ioctl_buf()
-                                    esas2r_write_fw()
-  if (a->firmware.data)
-    dma_free_coherent(...)
-    a->firmware.data =3D NULL
-                                      memcpy(a->firmware.data, ...)
-                                        <-- use-after-free / NULL deref
-  ...
-  esas2r_adapters[i] =3D NULL
-  scsi_remove_host(a->host)
+[Severity: Medium]
+Does this unlocked pqi_host_free_buffer() call race with the OFA work items?
 
-Depending on timing, this causes a use-after-free or NULL pointer
-dereference in esas2r_write_fw() / esas2r_read_fw(), a double free if
-free_fw_buffers() runs concurrently, or a leak if allocate_fw_buffers()
-runs after a->firmware.data is cleared.
+Unlike pqi_shutdown(), which calls pqi_wait_until_ofa_finished(),
+pqi_remove_ctrl() runs with interrupts still enabled and without cancelling
+event_work, ofa_memory_alloc_work, or ofa_quiesce_work.  Because
+pqi_host_free_buffer() only clears host_memory after freeing everything:
 
-Teardown needs to synchronize against firmware ioctl access or free
-a->firmware.data only after ioctl entry points can no longer reach the
-adapter.
+CPU0                                  CPU1 (kworker)
+pqi_remove_ctrl()                     pqi_ofa_process_event()
+  pqi_host_free_buffer()                pqi_host_free_buffer()
+    hm =3D desc->host_memory
+                                          hm =3D desc->host_memory
+    dma_free_coherent(..., hm)
+    desc->host_memory =3D NULL
+                                          dma_free_coherent(..., hm)
+                                            <-- double free / use-after-free
 
-[Severity: Low]
-Can this reuse free_fw_buffers() from drivers/scsi/esas2r/esas2r_ioctl.c
-instead of duplicating it?  esas2r.h already declares esas2r_read_fw() and
-esas2r_write_fw(), so exporting free_fw_buffers() as a shared helper keeps
-the firmware buffer cleanup in one place.
+Both CPUs observe the same host_memory pointer and double free the coherent
+chunks, host_chunk_virt_address, and host_memory; pqi_process_soft_reset() =
+in
+ofa_quiesce_work has the same race.
+
+It can also race with pqi_ofa_memory_alloc_worker(): pqi_host_setup_buffer()
+publishes host_memory before pqi_host_alloc_buffer() sets bytes_allocated, =
+so
+pqi_host_free_buffer() can free host_memory out from under
+pqi_host_alloc_mem() or pqi_host_memory_update() while leaking chunks.
+
+Finally, if ofa_memory_alloc_work runs after pqi_remove_ctrl() observes
+host_memory =3D=3D NULL, the newly allocated ofa_memory is still leaked.
+Cancelling the event and OFA work items after disabling interrupts, before
+freeing ofa_memory, would close these races.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801307160.315043=
-5.1906067656989953342@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801378753.316345=
+4.197872259873600351@gmail.com?part=3D1
