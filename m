@@ -1,85 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798002733;
-	b=cP3f+qB27UpdcKknFpjHU7CS8hNwHYVhmA/epT0eDwTaTc894kTNNhynKo9O5k8HXvEo
-	 Gjf3Jgl60aw7LGZBCo5QjJBGaiyxPPTilGzU0cNiOcr6BYZv2Ml+89zhem8oh1gXU1jq2
-	 5U2crPodemsYBA01ab2aIa5bWCPLHQSv8wIAz935R/x6e7eJYrsnKoUi+wPt11abPpxU3
-	 UCKqRIyUMZ6DTu7ZmGjXsr0UHTJpREs/KA8Jc0hCCgYX9yCvQJNowvxstBp8adEWgHoP/
-	 ALLv4nIMg73lnKhAVRkTWKTYiCqCntV3pEIWzhDeLqwrY7mrT9FeMlr9Ed1etGJuGrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798002733;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=bQ69qH/4NHX6c1rofdFRt53xX/Kvx4fNqwEr7LB8nVg=;
-	b=VHA3qx3jRVdthYwuqgX93B7qMripJijQLr8xLEjbDtwauHkua990anZeiq5T0WA+zHh6
-	 YrQPUKoaTZgps6BpGtSrhbEKQwsbjQ027ho6GXmqCB817czN3D+Fmg8d+l2tzcgqqc1Xw
-	 NtM5JySnEXO+gwAq9/oFWuKKlzScxG7ufSzNiOCAnuQUjcWfqSObKKsV9N2otgsDqh7t4
-	 hnavut1aXObArtyLZ+4+/5jKD/hilZqcbFGPNr+CL5w4YhOR22PmWyZo2ZBIizVlZKdQ0
-	 pKB5S+NHXA1kxUZQj0tfI3+zd4HyjLW7po4rguMBrG7LpPE00TXRIAuNxB1LjXZ2Pig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMXGOhi1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF31606A333;
-	Wed, 23 Dec 2026 05:12:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMXGOhi1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798002732;
-	b=p8ldxaflrcyKziM/Z/vOc5pPAqT0/BGv+nxwkxoIQkGRTtA3iQ3ZERl3n6uK/IR+kahx
-	 7tF9E5tkdB+gskxYxvXnLjmeCBFzQaUv/boE8sp9sbgcUnX1qK/wqPfNdl7g+G1gqw5TR
-	 grsY+F6Pef3+NAP7BBMrgno/LRL2uGK5KR01Jr4ug3g2iFhZk1ViM7kM6Rqz3zCPz/9TE
-	 WaOI0Aid+rIPB4fkq9d2FJOTS4EvLnKDlXaLye3hUpXHd4ZeQ4DCLuLFDB9DnicLbH0ot
-	 w4Ey5d5UCpBY2hkWZjrNEbp2YIFcMV6xNcJQBOdVBJqOBcIRardT91Wwwi9eP4qntDg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798002732;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=bQ69qH/4NHX6c1rofdFRt53xX/Kvx4fNqwEr7LB8nVg=;
-	b=wG3FAnsIJTGuD343emMSCNUGRWqkEeLMoQudmhKRBEHrrSehSoP6rMRmi8SFEntAi7GM
-	 egID90KnSvw8F54P8k+c85t8dtriaQyolwCQ+jsnq3Cr772xU9OL9O29FUGuSjuHkNWs/
-	 W92ZPzQSaNA/0R32OjhWMmh1TGremPK2zwkczVM1jHXdd8YUASn7ZQfrjV0WJZ4pbkE2T
-	 eDtlm/yZp7+k6jGD0fhW6DbVZt4fh2p1veLWm+ZzXzHCO3Fyk73d72FowhPoLfQpAX8Bc
-	 ZLG6OCIK6W3nJh9vpWNAJ3Xo28hTSvoUB9vOPQfJNfvlneW1zO5Y+07RGDUYj0fwVGw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798003066;
+	b=gIuuT7vDAtOA46J/kyp6j9nBIXci+CR/4ktsqn0vrLL7QiFQddf21X3uGq+eb95xQjBA
+	 4pz20YWrvvdeDpi4bDMDlEJSd2CuaS4Nff1orhOKrlMrB2gWBGXCR0YY5rgICmlcGJCo6
+	 dZsL/iIaRcpKWlFT8MHwihnEYHEWQTWnxY1ZNRL7w0VnD7rjtRQ7h76VbTshb+c74AWqp
+	 wn4eDQs+mG+UELUXvbIxdtcZ0M0KtrcEgQRX50pJwY1DbFWnAAJ4ojnWWkU2d/LK6gWr0
+	 yBN0omittBOdnQYxcJtk8EJrMgGC+SmmKTnEr9LKIZ76dLCMWZGvlWFZlnNQ7sGigMw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003066;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Pn0pP8srNZvZu2NKr+r2xvMtiSGY+InDuTv2ZbNwANI=;
+	b=sSrdL+1IaAw7sdO3JlTyvStUKE8qYZlo6AVL3YPjsAWPznBcckCzCNxsN+z/Y5Y5fH3M
+	 P+JA/VXk66F3eLk5gdFNrEtZ0pq9BPTY2JxY9b1SoicD99kq2ud6VDcYI1LvU5bKj0Vln
+	 DPDe17a8ea486Gx3551FpME8ewn02IsoEPFEbG3W4ItcCALqlNBY97nxvNuIFTUzuc9XO
+	 nz38iuyoXGyM3p0CT0xxZ1N80FCEfQIdW+JGML/A4yZmi0lFqMd/3B7ploHTH0SMEXArP
+	 8zcjM1t7p9qv6/giNdezi6PpuQysEC24GvjS0zSXY97tETtRuTkU/Bx64xgeMY2D1GA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CYog8RD5;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 11B5D1F000D9;
-	Wed, 23 Dec 2026 05:12:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798002732;
-	bh=bQ69qH/4NHX6c1rofdFRt53xX/Kvx4fNqwEr7LB8nVg=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=JMXGOhi1uE+mWaOFPcK4kpQLaarudKeIWHRjCFwVGTlMnd9PtjMG+l0fTbqymDMrc
-	 TXV3gxkyUBNmhNBj/es7rRTDQ5oqpon6MBcJq9Q+eAsCZkKwQu1s42SJU0wCumJzk7
-	 V67Qh1iSZZqnFqfwNcztBJBrvoaKfqLCW+e/AQpsYShN6ZQy/BnYxJR8hCXReZLfPl
-	 0Q9ZCNw8tIFFDIXl0zFjl0Y8R1HYU+x7Tvi55FoVc2P/+rgZwRnpyad8BuCpE7wV2g
-	 adOzBEgMXZRmoLNJ6hlS+znbtAgh+sfHi+h7DwStGqH8CMzlo1vgEzJvs7jhHLdwx9
-	 X+5RZY0TlpIPQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 655CE56DD4;
-	Wed, 23 Dec 2026 05:12:11 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Bodo Stroesser <bostroesser@gmail.com>, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] scsi: target: tcmu: defer ring free on configure failure
-Date: Wed, 23 Dec 2026 13:12:10 +0800
-Message-ID: <20261223051210.505-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72126606A333;
+	Wed, 23 Dec 2026 05:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72126606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CYog8RD5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Pn
+	0pP8srNZvZu2NKr+r2xvMtiSGY+InDuTv2ZbNwANI=; b=CYog8RD5issAbopmZR
+	uoSyqYR1wbpHduCRMYqv99U8luzLwYdEz/BpByPZ53+FC8YjRe0TrMKuXXL5SCQm
+	JfNBLTVu3HOtPNS/I/mqC/N0o1kRTGTSbUzcS85nboDKTs6xOMSuaPswKff7SGBD
+	at3/djaTe2GOOtMMYuNij8T+s=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDnhyZwWStr+hHEQg--.31717S2;
+	Wed, 23 Dec 2026 13:17:36 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: bostroesser@gmail.com,
+	mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org
+Subject: [PATCH] scsi: target: tcmu: reject malformed completion ring entries
+Date: Wed, 23 Dec 2026 05:17:36 +0000
+Message-Id: <20261223051736.632431-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -89,113 +60,133 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798002730; l=3637;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=acBuzcnQLfHYnjp1M1yfBnWB10eo2Ch1aAD44IHYDPs=;
- b=k600PfEc9Sd++3TzIyOIXmH6/j4ama2rPW8R2rkYP15LAsy9dP74+4dkmqc6NrWZXcMxrzl+z
- 11HwiDBUD67D9VEQuBQR4M7SMTQfjpL+J2aTGKgZloOoghT3AvTC5TS
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnhyZwWStr+hHEQg--.31717S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4xKrW8XFy3Aw4fXry8Grg_yoWruw47pa
+	yrC348tr4Fqr18Ja92qF4rXF1rZrs3Wr1DK3yaga4rA3Waqw1jgFykKry7trWDAF9a9F43
+	GayjqFs8GrnrXFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j0tC7UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RAYJmsrWXBXsgAA3T
 
-From: Bin Luo <luob87709@gmail.com>
+The TCMU userspace handler controls cmd_tail and completion-entry lengths in
+a shared mapping. A zero-length PAD leaves cmdr_last_cleaned unchanged while
+it differs from cmd_tail, so tcmu_handle_completions() loops indefinitely in
+the UIO irqcontrol path with cmdr_lock held.
 
-In tcmu_configure_device(), uio_register_device() exposes the UIO device
-before tcmu_send_dev_add_event() waits for userspace to handle
-TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
-this window, taking a reference on udev->kref via tcmu_vma_mapped().
+Validate the tail and each entry's progress, alignment, ring bounds, pending
+bytes, and type-specific minimum size before consuming it. Mark the device
+broken and stop processing malformed ring contents.
 
-If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
-the UIO device and falls through to err_register, immediately calling
-vfree(udev->mb_addr) and freeing udev->data_bitmap and info->name even
-though an active VMA still holds udev->kref. Unregistering UIO does not
-revoke existing VMAs, so a subsequent page fault in tcmu_vma_fault()
-calls vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
-get_page(NULL). In addition, skipping tcmu_release() after UIO
-unregistration leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
-
-Unregister the UIO device before dropping the configure reference, clear
-udev->inode and TCMU_DEV_BIT_OPEN, and defer freeing mb_addr,
-data_bitmap, and info->name when kref_read(&udev->kref) > 1 so active
-VMAs remain valid until unmapped (cleaned up by tcmu_dev_kref_release()
-or on a subsequent enable). On re-entry to tcmu_configure_device(),
-return -EBUSY while a VMA still holds a reference and release any
-leftover buffers once the mapping is gone. Also serialize
-bitmap_free(udev->data_bitmap) under udev->cmdr_lock in err_vzalloc.
-
-Fixes: c22adc0b0cbe ("tcmu: fix crash when removing the tcmu device")
-Cc: stable@vger.kernel.org
-Signed-off-by: bin luo <luob87709@gmail.com>
+Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- drivers/target/target_core_user.c | 35 ++++++++++++++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+Tested: On the baseline, an empty-ring control write returned, while the
+        zero-length PAD irqcontrol write did not return before the 12-second
+        QEMU timeout. The patched kernel logged the malformed ring, returned
+        from irqcontrol, and powered down. Baseline and fixed x86-64 builds
+        passed; strict checkpatch.pl passed.
+Patch: https://gist.github.com/shaos26/a61f3ae0f5ff4a6e82c5015b176b6653
+
+ drivers/target/target_core_user.c | 50 +++++++++++++++++++++++++++++--------
+ 1 file changed, 39 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-index 481b16f..cd51cdf 100644
+index 481b16f3e61eb..3c3c62351ecd0 100644
 --- a/drivers/target/target_core_user.c
 +++ b/drivers/target/target_core_user.c
-@@ -2214,6 +2214,25 @@ static int tcmu_configure_device(struct se_device *dev)
- 	size_t data_size;
- 	int ret = 0;
+@@ -1444,6 +1444,7 @@ static bool tcmu_handle_completions(struct tcmu_dev *udev)
+ 	struct tcmu_mailbox *mb;
+ 	struct tcmu_cmd *cmd;
+ 	bool free_space = false;
++	u32 cmd_tail;
  
-+	/*
-+	 * If a previous configure attempt failed while userspace still held a
-+	 * mapping, defer re-enabling until all VMAs have been released.
-+	 */
-+	if (kref_read(&udev->kref) > 1)
-+		return -EBUSY;
-+
-+	/*
-+	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
-+	 * before freeing buffers kept alive from a prior failed configure.
-+	 */
-+	smp_acquire__after_ctrl_dep();
-+	vfree(udev->mb_addr);
-+	udev->mb_addr = NULL;
-+	mutex_lock(&udev->cmdr_lock);
-+	bitmap_free(udev->data_bitmap);
-+	udev->data_bitmap = NULL;
-+	mutex_unlock(&udev->cmdr_lock);
-+
- 	ret = tcmu_update_uio_info(udev);
- 	if (ret)
- 		return ret;
-@@ -2306,14 +2325,28 @@ static int tcmu_configure_device(struct se_device *dev)
- 	return 0;
+ 	if (test_bit(TCMU_DEV_BIT_BROKEN, &udev->flags)) {
+ 		pr_err("ring broken, not handling completions\n");
+@@ -1452,31 +1453,55 @@ static bool tcmu_handle_completions(struct tcmu_dev *udev)
  
- err_netlink:
--	kref_put(&udev->kref, tcmu_dev_kref_release);
- 	uio_unregister_device(&udev->uio_info);
-+	mutex_lock(&udev->cmdr_lock);
-+	udev->inode = NULL;
-+	mutex_unlock(&udev->cmdr_lock);
-+	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
-+	kref_put(&udev->kref, tcmu_dev_kref_release);
-+	/*
-+	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
-+	 * Keep the ring buffer and metadata alive until the last VMA closes
-+	 * (freed via tcmu_dev_kref_release() or on a subsequent configure).
-+	 */
-+	if (kref_read(&udev->kref) > 1)
-+		return ret;
-+	smp_acquire__after_ctrl_dep();
- err_register:
- 	vfree(udev->mb_addr);
- 	udev->mb_addr = NULL;
- err_vzalloc:
-+	mutex_lock(&udev->cmdr_lock);
- 	bitmap_free(udev->data_bitmap);
- 	udev->data_bitmap = NULL;
-+	mutex_unlock(&udev->cmdr_lock);
- err_bitmap_alloc:
- 	kfree(info->name);
- 	info->name = NULL;
--- 
-2.43.0
-
-
+ 	mb = udev->mb_addr;
+ 	tcmu_flush_dcache_range(mb, sizeof(*mb));
++	cmd_tail = READ_ONCE(mb->cmd_tail);
++	if (cmd_tail >= udev->cmdr_size ||
++	    !IS_ALIGNED(cmd_tail, TCMU_OP_ALIGN_SIZE))
++		goto broken;
+ 
+-	while (udev->cmdr_last_cleaned != READ_ONCE(mb->cmd_tail)) {
++	while (udev->cmdr_last_cleaned != cmd_tail) {
+ 
+ 		struct tcmu_cmd_entry *entry = udev->cmdr + udev->cmdr_last_cleaned;
++		size_t ring_left = head_to_end(udev->cmdr_last_cleaned,
++					       udev->cmdr_size);
++		size_t pending = spc_used(cmd_tail, udev->cmdr_last_cleaned,
++					  udev->cmdr_size);
++		u32 len_op, entry_len;
++		enum tcmu_opcode op;
+ 		bool keep_buf;
+ 
+ 		/*
+ 		 * Flush max. up to end of cmd ring since current entry might
+ 		 * be a padding that is shorter than sizeof(*entry)
+ 		 */
+-		size_t ring_left = head_to_end(udev->cmdr_last_cleaned,
+-					       udev->cmdr_size);
+ 		tcmu_flush_dcache_range(entry, ring_left < sizeof(*entry) ?
+ 					ring_left : sizeof(*entry));
++		len_op = READ_ONCE(entry->hdr.len_op);
++		entry_len = tcmu_hdr_get_len(len_op);
++		op = tcmu_hdr_get_op(len_op);
++
++		if (!entry_len || !IS_ALIGNED(entry_len, TCMU_OP_ALIGN_SIZE) ||
++		    entry_len > ring_left || entry_len > pending)
++			goto broken;
+ 
+ 		free_space = true;
+ 
+-		if (tcmu_hdr_get_op(entry->hdr.len_op) == TCMU_OP_PAD ||
+-		    tcmu_hdr_get_op(entry->hdr.len_op) == TCMU_OP_TMR) {
+-			UPDATE_HEAD(udev->cmdr_last_cleaned,
+-				    tcmu_hdr_get_len(entry->hdr.len_op),
++		if (op == TCMU_OP_PAD) {
++			if (entry_len != ring_left)
++				goto broken;
++			UPDATE_HEAD(udev->cmdr_last_cleaned, entry_len,
+ 				    udev->cmdr_size);
+ 			continue;
+ 		}
+-		WARN_ON(tcmu_hdr_get_op(entry->hdr.len_op) != TCMU_OP_CMD);
++
++		if (op == TCMU_OP_TMR) {
++			if (entry_len < sizeof(struct tcmu_tmr_entry))
++				goto broken;
++			UPDATE_HEAD(udev->cmdr_last_cleaned, entry_len,
++				    udev->cmdr_size);
++			continue;
++		}
++		if (op != TCMU_OP_CMD || entry_len < sizeof(*entry))
++			goto broken;
+ 
+ 		keep_buf = !!(entry->hdr.uflags & TCMU_UFLAG_KEEP_BUF);
+ 		if (keep_buf)
+@@ -1493,9 +1518,7 @@ static bool tcmu_handle_completions(struct tcmu_dev *udev)
+ 		if (!tcmu_handle_completion(cmd, entry, keep_buf))
+ 			break;
+ 
+-		UPDATE_HEAD(udev->cmdr_last_cleaned,
+-			    tcmu_hdr_get_len(entry->hdr.len_op),
+-			    udev->cmdr_size);
++		UPDATE_HEAD(udev->cmdr_last_cleaned, entry_len, udev->cmdr_size);
+ 	}
+ 	if (free_space)
+ 		free_space = tcmu_run_tmr_queue(udev);
+@@ -1512,6 +1535,11 @@ static bool tcmu_handle_completions(struct tcmu_dev *udev)
+ 		tcmu_set_next_deadline(&udev->inflight_queue, &udev->cmd_timer);
+ 
+ 	return free_space;
++
++broken:
++	pr_err("malformed completion ring on %s\n", udev->name);
++	set_bit(TCMU_DEV_BIT_BROKEN, &udev->flags);
++	return false;
+ }
+ 
+ static void tcmu_check_expired_ring_cmd(struct tcmu_cmd *cmd)
 
