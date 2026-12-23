@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013328;
-	b=jUO7cUchhJ4A4KjTHj71Wx+hK5ZTQe9+YYV+eRAWpDIjihL2kwS4+kSSrHuyTM3dzjE8
-	 PPjRZPapbL98KhLez0OA11QXGM6zmeogSAD16aKCq7I+l8l9v8c6Z/5MFkkbR+YhXhsHD
-	 fqgDSkb4RwN+qTKqDVcOEuXJvd5sskKOjmbFa8MXuG8Hp1oGIg6YZyVQn9uGd6zpHg8uh
-	 e4C/TLvb3KhPf6zHP2CXRF2zUASx6Q6GsavWu91tRLAEXqUIvxURRWJMunRYTENlmpwW6
-	 7z4ujE1EjhF2J5PYym3Ai5BYF1eCXjnPfJnAYiYxxRa4haSixaZQxYuGWlE0UDPn0rg==
+	t=1798013477;
+	b=DLhv5/k+Gt7CiXo/oVZ6ajA3/dypnW37opsikAUmVt3IUYHEpcfMyX5uChmA8JLdhZZQ
+	 NXQktdgOv4fzPm1Lls0je89fVPz0tvhYMHSSNQol0d2yX5lADgprNr00K/WE9g90WM9Po
+	 lXFlnq8WfhRzQz/yUHzH4CJQgwa2WpVfzuESVwOwLTy7pIPECWDF7kMDzg4l7v8GAfNqj
+	 Fh5qNANjXz9yo7UoxK7PA7Mf/TVEnYc7LiRn3VyDIR0pbFX/MIC5aIA7Hf5KEGgMukQXy
+	 v7utpYkZnfyR5gT2r4aHsKkU9Z8u8saoZxLf+90l3SwDZdUqVL9t12TZUCfisUuKd+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013328;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CJUGvYPiZD2DsR/lcZoSUP4JrgAMLd52WJ/dNoVk/SY=;
-	b=T5xa/wDsRYqHlwvH+2/7sRDCJ4xKU4uqzmF8ALjXzrnLgcRFBy9pRgWZyLIdW/49B1ot
-	 qLOwreV3mZWyg1n1hZJQzEO+gNdrWT6/llGY0Ynh7+KriQ6ddvdd7UzGGJ4A9rNYen3qG
-	 kLqEHk9N+5wgkjZA2kdM4jMoH+4Emw69FwKCJzMQrAoZIU5KpOR970+39TDMs3DnRBord
-	 MexMa2ImHesQqbh9m5zHNY7C/2s5N3RS5cHT3NjuAkqWy9zp6fMozBvrv3v7hLk1l9RZ9
-	 k1T9Ho5yjgfeiZPAhQEVDTZLQZnJ+/UboGKdSXwxHcUdzcpPYaZRzRCBAC5vAhhrpyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013477;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
+	 Date:Message-ID;
+	bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
+	b=akDLFUue3jW56LvA6XDdYc0zOevuZQjXrUDIKnhYc6h5I7vbjO0z8fp48XWBZDKj9tsl
+	 PwWVtSzXTCAr69mZtXv/M4vazyd+Q7ibpcLSSheiatSYazv9b92KJ5t0NbYyCLYAqnA06
+	 fEM5c5tbFNxEjLHKYPqz58Itk1vTKie/Ydrs6hlqTcXtoBfRb0uJ423YOPh2qFYzrLxgd
+	 xPGuwTD34/Y7y8XGfKQaer18IQzmZiGIem5MNpQg10FB3DIlt1UAxPb/2dqIre2nTe7oZ
+	 oYUbtqr/LRMm3N4lbtS4fI7JE2r9/qzwVugArkzVBsViGnY2ixq8kzOsVT8aDcnn0wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IID0LOwK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcHZFxlW;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F068606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:08:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3D3606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:11:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE3D3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IID0LOwK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B991F000DA;
-	Wed, 23 Dec 2026 08:08:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013327;
-	bh=CJUGvYPiZD2DsR/lcZoSUP4JrgAMLd52WJ/dNoVk/SY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IID0LOwK+HQDR2+5zHHuJmTbQpJNQXoHy5nK3KUfJR2+IPjX0++KMANFQgFGvBciF
-	 +LLk6u4TxrfY2bEsrL+dDiXaehUb4KFH92Bis+3Yb2Z2CzIL2sICBpHLQFu3MlaVtp
-	 3ItlO4EC3aqN8f/dDJU5h/oyKD/pCbNl0dmhiYMApcARjdw1/5OLu9s2ttsD/3ofg3
-	 Cx51jrwSWVuK9XrO9eHQ2X5k0CKHtmtkUO3VNSQ4MV7QkhDHB5MnbQZDweQbQ6BcKD
-	 HxtUSbmIEyNOGVOeOeBa0YaVPlUkFe7MsJmBNyQJ66ZfWTJQ7WBelYoeZSoM1bHMkH
-	 L1iHTop8y0Ycg==
-Message-ID: <sashiko-outbox-285770@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: lpfc: Free vmid_priority_range in
- lpfc_vmid_vport_cleanup()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Guo" <alexguo1023@gmail.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <179801259878.3140591.18386061914640511154@gmail.com>
-References: <179801259878.3140591.18386061914640511154@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcHZFxlW
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38adbe81e8dso1967608eec.1
+        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 00:11:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798013476; x=1798618276; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
+        b=JcHZFxlWoiys7KjYTHcTIFHIyZEheOYy3wgEu3Q7HyFabACp/1BEZpi/37KA4WLpTw
+         teAdosd5diYHq4qn2KvHPeqXZLWMZ4RNp96ZQ0NbnZYZ5sqFR6C8vtP6szpXu9jEEDr+
+         KJOHvS2/fcfvydwz0azAJlvhZdiN09cNl9Lyucok9rsig7vpDH52ZIZD0sFmak84rhMX
+         3G5MPN0LzoYP46TC20emy1wl7ECcvdQK/BofMCMxOcgsfXCrdvV+TFDCc0FgujXMpiun
+         XOb51ZfEe2GXyoTIW6WggcstYffxIWsvlDBZ/dlrWqyIHLLspKjPNQuoFHu35KupmBvq
+         TigA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798013476; x=1798618276;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
+        b=urTgbnZv6x6w0t/8bBCCUVj7TzMNRa7okLirQTqyls3IJuLRroG6n9L0P4mZeg9isL
+         FDtjgKeoFRUkyDJG4dd85Mt4wCw/cu+PyXc3m2iJq3TGQwcIkIzhUd7NRX1AlA1WxKkG
+         luKNaMBKI3/iYE8ZDZ16HyKMVIrHVcVqPozi19cwldbF40zsZTj4rXrEknUXcTQLBxIu
+         N8h4h1bPTqeiHD4XMkPkJhyXX6/s/C3cg8y1fdoUFdF4/3vCFL1GQByv28GXGcqZl82Q
+         RxDKgejC/o8xrPU8He+z7AtqO62VZV5NElpKKr2/MO5hp5Mi3zCdnKWc4EfGXcCm8Fxg
+         f3CQ==
+X-Gm-Message-State: AB4q+uGjU5xNKWcBvP855vAfJU8I3wl1u+OY9AveE7v0yPm75wMtUmR+
+	xCRrvbG+oUgnuighABlWMUyPc5TF+WaS3wnVjc8PnPeVMKWVJeS41ya9
+X-Gm-Gg: AZFdTZc8Libsd1gWEnInUDetOHUQxi9vwsZFmjlGXNr8esVAH4CT0+j3q/MKyNMuBd7
+	upxL/sARwPjVDH2i+YX3231QIr6YBerMHTEBW6BrRDy+noiz3dlfEuZvMzEezJGhWt5c21lqcZv
+	EIOTkStIuVSOV6dEgW1xBZHNPjuYwfRYvWxM1Fhv4HwZIL5+LMJviII2DJIy8syYBVNJYeOvph7
+	uIibHxsAVTt2mMDNQAzpjAYatAdmxMaSv2tbm/TSIT10g9+quSL6bNvkpROYF5ZiM8cC6TWzIC/
+	FYXJyNG/A5+De1nxsNpOM0cLdQEKmPFAOXFUnr4fOg/VEhkNqLBWF2gUQJCEN/JhS2OaXl0KL5e
+	bPc1V+dSO3MgGW7AI86hzFnb0dNjYKxfgpWYJ6yNc26H7t2eCMof8n9AMeMRURGcO/D3YMBdzRv
+	ELxNPn4vGuiCpp0t3V80mc5rKNenGrPBELwQcqec5h6Lq0F7Cwuj19gLRda9LN8IppRy6GRxzUo
+	RClIsUTiXbTBOM71kpj/pJ8xns4CqLLp9QYA8fyDYQJ2F4658EH5N1a701wXecg4eQohDArfOJd
+	5qUOgjbQz46jRryjYpxZ/I3yPH81oPjkxQDSRgfmAQ5YfZUqgoWvUDBUVgwK9Q==
+X-Received: by 2002:a05:7300:80d6:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-38b18345007mr6090447eec.8.1798013475633;
+        Wed, 23 Dec 2026 00:11:15 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm1820802eec.28.2026.12.23.00.11.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:11:15 -0800 (PST)
+Subject: [PATCH] scsi: fnic: Free io_req tables on fnic_scsi_drv_init()
+ failure
+From: Alex Guo <alexguo1023@gmail.com>
+To: Satish Kharat <satishkh@cisco.com>, Sesidhar Baddela <sebaddel@cisco.com>,
+ Karan Tilak Kumar <kartilak@cisco.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 08:11:11 +0000
+Message-ID: <179801347142.3158229.4933497850938522152@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,83 +92,54 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:08:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: lpfc: UAF/NULL deref freeing vmid_priority_range before
-  quiescing users
---
+fnic_scsi_drv_init() allocates one io_req_table per copy WQ in
+fnic->sw_copy_wq[]. If scsi_add_host() fails, or if the later
+mempool_create_slab_pool() fails (after which scsi_remove_host() is
+called), the function returns an error without freeing these tables.
 
-commit 533d8918a864c39ea8eaf95b182b6e59f77a78e8
-Author: Alex Guo <alexguo1023@gmail.com>
+fnic_probe() then jumps to err_out_scsi_drv_init, which does not call
+fnic_free_ioreq_tables_mq(); that is only done under
+err_out_free_stats_debugfs, which this jump skips. Probe ends with
+kfree(fnic), so the tables are leaked.
 
-scsi: lpfc: Free vmid_priority_range in lpfc_vmid_vport_cleanup()
+Call fnic_free_ioreq_tables_mq() on both failure paths of
+fnic_scsi_drv_init(), as the function already does for a failed
+allocation of one of the tables, and as fnic_nvme_drv_init() does on its
+error paths.
 
-This commit frees vport->vmid_priority_range and clears the pointer in
-lpfc_vmid_vport_cleanup() to avoid leaking the bitmap on vport teardown.
+Fixes: 9243626c211e ("scsi: fnic: Modify fnic interfaces to use FDLS")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-> diff --git a/drivers/scsi/lpfc/lpfc_scsi.c b/drivers/scsi/lpfc/lpfc_scsi.c
-> index 3f39cc0650298..d0f5d771b24c5 100644
-> --- a/drivers/scsi/lpfc/lpfc_scsi.c
-> +++ b/drivers/scsi/lpfc/lpfc_scsi.c
-> @@ -5484,6 +5484,7 @@ void lpfc_vmid_vport_cleanup(struct lpfc_vport *vpo=
-rt)
->  	kfree(vport->qfpa_res);
->  	kfree(vport->vmid_priority.vmid_range);
->  	kfree(vport->vmid);
-> +	bitmap_free(vport->vmid_priority_range);
-> =20
->  	if (!hash_empty(vport->hash_table))
->  		hash_for_each(vport->hash_table, bucket, cur, hnode)
-> @@ -5492,6 +5493,7 @@ void lpfc_vmid_vport_cleanup(struct lpfc_vport *vpo=
-rt)
->  	vport->qfpa_res =3D NULL;
->  	vport->vmid_priority.vmid_range =3D NULL;
->  	vport->vmid =3D NULL;
-> +	vport->vmid_priority_range =3D NULL;
->  	vport->cur_vmid_cnt =3D 0;
->  }
+    Similar fixes:
+    - 54428671aac8 scsi: fnic: Test for memory allocation failure and return error code (introduced fnic_free_ioreq_tables_mq() for the first-table-failure path in the same function)
+    
+    Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/fnic/fnic_main.c.
+    
+ drivers/scsi/fnic/fnic_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[Severity: Medium]
-Can freeing vport->vmid_priority_range here cause a use-after-free or
-NULL pointer dereference?
+diff --git a/drivers/scsi/fnic/fnic_main.c b/drivers/scsi/fnic/fnic_main.c
+index a19c0b0d812d..3ccb46969a5d 100644
+--- a/drivers/scsi/fnic/fnic_main.c
++++ b/drivers/scsi/fnic/fnic_main.c
+@@ -656,6 +656,7 @@ static int fnic_scsi_drv_init(struct fnic *fnic)
+ 	err = scsi_add_host(fnic->host, &pdev->dev);
+ 	if (err) {
+ 		dev_err(&fnic->pdev->dev, "fnic: scsi add host failed: aborting\n");
++		fnic_free_ioreq_tables_mq(fnic);
+ 		return err;
+ 	}
+ 	fc_host_maxframe_size(fnic->host) = iport->max_payload_size;
+@@ -688,6 +689,7 @@ static int fnic_scsi_drv_init(struct fnic *fnic)
+ 	fnic->io_req_pool = mempool_create_slab_pool(2, fnic_io_req_cache);
+ 	if (!fnic->io_req_pool) {
+ 		scsi_remove_host(fnic->host);
++		fnic_free_ioreq_tables_mq(fnic);
+ 		return -ENOMEM;
+ 	}
+ 
+-- 
+2.43.0
 
-Previously, vport->vmid_priority_range was never freed or cleared in
-lpfc_vmid_vport_cleanup().  During teardown, lpfc_pci_remove_one_s4()
-calls lpfc_cleanup() before flushing phba->wq or stopping
-phba->worker_thread in lpfc_sli4_hba_unset().
-
-CPU0                                CPU1 (worker_thread)
-lpfc_pci_remove_one_s4()
-  lpfc_cleanup(vport)
-    lpfc_vmid_vport_cleanup(vport)
-      bitmap_free(vmid_priority_range)
-                                    lpfc_cmpl_els_qfpa()
-                                      lpfc_init_cs_ctl_bitmap(vport)
-                                        bitmap_zero(
-                                          vport->vmid_priority_range, ...)
-                                          <-- use-after-free
-      vport->vmid_priority_range =3D NULL
-  ...
-  flush_workqueue(phba->wq)
-  lpfc_sli4_hba_unset()
-    kthread_stop(phba->worker_thread)
-
-Unlike qfpa_res and vmid_range, which lpfc_cmpl_els_qfpa() reallocates
-when NULL, the cs_ctl bitmap helpers in drivers/scsi/lpfc/lpfc_els.c
-dereference vport->vmid_priority_range without a NULL check or
-vport->vmid_lock.
-
-Depending on timing relative to the NULL assignment, bitmap_zero()
-either corrupts freed slab memory or triggers a NULL pointer
-dereference.  Inactive VMID polling in worker_thread and in-flight
-NVMe-FC I/O before lpfc_nvme_destroy_localport() can hit the same race.
-
-Deferring bitmap_free() until worker_thread, phba->wq, and NVMe localport
-teardown have finished would avoid this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801259878.314059=
-1.18386061914640511154@gmail.com?part=3D1
