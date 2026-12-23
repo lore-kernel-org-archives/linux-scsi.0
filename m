@@ -1,89 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013477;
-	b=DLhv5/k+Gt7CiXo/oVZ6ajA3/dypnW37opsikAUmVt3IUYHEpcfMyX5uChmA8JLdhZZQ
-	 NXQktdgOv4fzPm1Lls0je89fVPz0tvhYMHSSNQol0d2yX5lADgprNr00K/WE9g90WM9Po
-	 lXFlnq8WfhRzQz/yUHzH4CJQgwa2WpVfzuESVwOwLTy7pIPECWDF7kMDzg4l7v8GAfNqj
-	 Fh5qNANjXz9yo7UoxK7PA7Mf/TVEnYc7LiRn3VyDIR0pbFX/MIC5aIA7Hf5KEGgMukQXy
-	 v7utpYkZnfyR5gT2r4aHsKkU9Z8u8saoZxLf+90l3SwDZdUqVL9t12TZUCfisUuKd+g==
+	t=1798013565;
+	b=jo3+6/rJI/CBkmQDgGa0f3xsvYWTT/XR+92ztJfLcDdDSGWPQxNy6omLTWVttxfYUgy+
+	 jc6Abl4J2qMB2OGY/ZFCZw7KYw/pMcFQBz3L9W0YRJyfgQE0LHrX6kjKOMrlk6hMOph6n
+	 ksEoA+wcFk8KDgbJ4EPn5u8jmPOCUmLb1PI1CCFxJPJffY4RJMn4zjFoqQ7e1KG86ZQEu
+	 txE0zAgtB2+Nf8n/l1Zw2ST5l/gmgwJajevjSjKkKVHc6nN1YIzZ5CxOfpglyXZmfntCX
+	 zuFFxR2fyGrYLNOLw7L8Sb0T5zZStbqEvoPZN+U7IwC2/gFAS3wemb4gzXZJ6XyRIGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID;
-	bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
-	b=akDLFUue3jW56LvA6XDdYc0zOevuZQjXrUDIKnhYc6h5I7vbjO0z8fp48XWBZDKj9tsl
-	 PwWVtSzXTCAr69mZtXv/M4vazyd+Q7ibpcLSSheiatSYazv9b92KJ5t0NbYyCLYAqnA06
-	 fEM5c5tbFNxEjLHKYPqz58Itk1vTKie/Ydrs6hlqTcXtoBfRb0uJ423YOPh2qFYzrLxgd
-	 xPGuwTD34/Y7y8XGfKQaer18IQzmZiGIem5MNpQg10FB3DIlt1UAxPb/2dqIre2nTe7oZ
-	 oYUbtqr/LRMm3N4lbtS4fI7JE2r9/qzwVugArkzVBsViGnY2ixq8kzOsVT8aDcnn0wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013565;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QxydVcMwSgvAhl4ebWB5D4JlUdwWFE9D5yJFDDq4JQM=;
+	b=XtFWVgFsxf7+3icqMKFC5i+X9vU42gui5a5G1wd/alXG02HAaFlJZLhxY+VPZQ4msDrG
+	 56XvSmwmx4bKPseeWj8QsBXBHOMhqlmOYuFDlW5oiqsF0lIBt131KvSXnbL/OQ+HQcPHY
+	 EKrcltR9NM7zmV8Sm6766Z70M076XvV90KLgetyyxWdI3wGKby0d12Ut9a+fTXzeATTZX
+	 Auk7ddenZqB46de766z21dALLS3lX7OIY14CfYb91U1JZ53Fu5k3t/eA692hEEizWGJlT
+	 uPktOQ72G2MRFMdIDchAGGXJeJXaEpGF5uocD7Y8135d8CktD24g2Y8PPLrHetEmE7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcHZFxlW;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckbl5m7f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3D3606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE3D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54161606A336
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 08:12:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcHZFxlW
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38adbe81e8dso1967608eec.1
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 00:11:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798013476; x=1798618276; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
-        b=JcHZFxlWoiys7KjYTHcTIFHIyZEheOYy3wgEu3Q7HyFabACp/1BEZpi/37KA4WLpTw
-         teAdosd5diYHq4qn2KvHPeqXZLWMZ4RNp96ZQ0NbnZYZ5sqFR6C8vtP6szpXu9jEEDr+
-         KJOHvS2/fcfvydwz0azAJlvhZdiN09cNl9Lyucok9rsig7vpDH52ZIZD0sFmak84rhMX
-         3G5MPN0LzoYP46TC20emy1wl7ECcvdQK/BofMCMxOcgsfXCrdvV+TFDCc0FgujXMpiun
-         XOb51ZfEe2GXyoTIW6WggcstYffxIWsvlDBZ/dlrWqyIHLLspKjPNQuoFHu35KupmBvq
-         TigA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798013476; x=1798618276;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
-        b=urTgbnZv6x6w0t/8bBCCUVj7TzMNRa7okLirQTqyls3IJuLRroG6n9L0P4mZeg9isL
-         FDtjgKeoFRUkyDJG4dd85Mt4wCw/cu+PyXc3m2iJq3TGQwcIkIzhUd7NRX1AlA1WxKkG
-         luKNaMBKI3/iYE8ZDZ16HyKMVIrHVcVqPozi19cwldbF40zsZTj4rXrEknUXcTQLBxIu
-         N8h4h1bPTqeiHD4XMkPkJhyXX6/s/C3cg8y1fdoUFdF4/3vCFL1GQByv28GXGcqZl82Q
-         RxDKgejC/o8xrPU8He+z7AtqO62VZV5NElpKKr2/MO5hp5Mi3zCdnKWc4EfGXcCm8Fxg
-         f3CQ==
-X-Gm-Message-State: AB4q+uGjU5xNKWcBvP855vAfJU8I3wl1u+OY9AveE7v0yPm75wMtUmR+
-	xCRrvbG+oUgnuighABlWMUyPc5TF+WaS3wnVjc8PnPeVMKWVJeS41ya9
-X-Gm-Gg: AZFdTZc8Libsd1gWEnInUDetOHUQxi9vwsZFmjlGXNr8esVAH4CT0+j3q/MKyNMuBd7
-	upxL/sARwPjVDH2i+YX3231QIr6YBerMHTEBW6BrRDy+noiz3dlfEuZvMzEezJGhWt5c21lqcZv
-	EIOTkStIuVSOV6dEgW1xBZHNPjuYwfRYvWxM1Fhv4HwZIL5+LMJviII2DJIy8syYBVNJYeOvph7
-	uIibHxsAVTt2mMDNQAzpjAYatAdmxMaSv2tbm/TSIT10g9+quSL6bNvkpROYF5ZiM8cC6TWzIC/
-	FYXJyNG/A5+De1nxsNpOM0cLdQEKmPFAOXFUnr4fOg/VEhkNqLBWF2gUQJCEN/JhS2OaXl0KL5e
-	bPc1V+dSO3MgGW7AI86hzFnb0dNjYKxfgpWYJ6yNc26H7t2eCMof8n9AMeMRURGcO/D3YMBdzRv
-	ELxNPn4vGuiCpp0t3V80mc5rKNenGrPBELwQcqec5h6Lq0F7Cwuj19gLRda9LN8IppRy6GRxzUo
-	RClIsUTiXbTBOM71kpj/pJ8xns4CqLLp9QYA8fyDYQJ2F4658EH5N1a701wXecg4eQohDArfOJd
-	5qUOgjbQz46jRryjYpxZ/I3yPH81oPjkxQDSRgfmAQ5YfZUqgoWvUDBUVgwK9Q==
-X-Received: by 2002:a05:7300:80d6:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-38b18345007mr6090447eec.8.1798013475633;
-        Wed, 23 Dec 2026 00:11:15 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm1820802eec.28.2026.12.23.00.11.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:11:15 -0800 (PST)
-Subject: [PATCH] scsi: fnic: Free io_req tables on fnic_scsi_drv_init()
- failure
-From: Alex Guo <alexguo1023@gmail.com>
-To: Satish Kharat <satishkh@cisco.com>, Sesidhar Baddela <sebaddel@cisco.com>,
- Karan Tilak Kumar <kartilak@cisco.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 08:11:11 +0000
-Message-ID: <179801347142.3158229.4933497850938522152@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckbl5m7f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1BC71F000D9;
+	Wed, 23 Dec 2026 08:12:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798013564;
+	bh=QxydVcMwSgvAhl4ebWB5D4JlUdwWFE9D5yJFDDq4JQM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ckbl5m7fkNdg4rYwoh/IE8rslks9GYS92a1XKr/xZ8T+YoDjJ/L3Q5H8noU0O6D96
+	 ydjVu/g6xFTMI2zKx3Bb/vKgRFkpUNXfb+baz5iN68gIjR4ZJ+EIGEHbBh9r/2OwET
+	 fBOIZ+CIZhATW/pgiFS85jKAoYJt1UdkTKUkb+YAI0zv1CHx99Tw8fPvy1Jf5CMOX2
+	 y/2ZESfrYfH7HpyM95skvFnn8eE5R9KxvcFvcAgHIuE2D8yC62puFM+plUc2Aph1zu
+	 JMk4u0lxE16Ql4aN/oDUlTaWoGES9FCQ+MVTVNdoFWn2ysQwWlOQAbGIWtp6BQWpsc
+	 W4lXLQSPht7nQ==
+Message-ID: <sashiko-outbox-285775@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: ips: Free the flash buffer in ips_free()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alex Guo" <alexguo1023@gmail.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <179801271593.3143763.9819992114217726352@gmail.com>
+References: <179801271593.3143763.9819992114217726352@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -92,54 +58,74 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 08:12:44 +0000
 
-fnic_scsi_drv_init() allocates one io_req_table per copy WQ in
-fnic->sw_copy_wq[]. If scsi_add_host() fails, or if the later
-mempool_create_slab_pool() fails (after which scsi_remove_host() is
-called), the function returns an error without freeing these tables.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: ips: ips_free_flash_copperhead() clears lock bit on
+  NULL =3D=3D NULL
+--
 
-fnic_probe() then jumps to err_out_scsi_drv_init, which does not call
-fnic_free_ioreq_tables_mq(); that is only done under
-err_out_free_stats_debugfs, which this jump skips. Probe ends with
-kfree(fnic), so the tables are leaked.
+commit 98a7c6f0f62886b8715ea8e1e4f345172632715a
+Author: Alex Guo <alexguo1023@gmail.com>
 
-Call fnic_free_ioreq_tables_mq() on both failure paths of
-fnic_scsi_drv_init(), as the function already does for a failed
-allocation of one of the tables, and as fnic_nvme_drv_init() does on its
-error paths.
+scsi: ips: Free the flash buffer in ips_free()
 
-Fixes: 9243626c211e ("scsi: fnic: Modify fnic interfaces to use FDLS")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+This commit calls ips_free_flash_copperhead() from ips_free() to release
+the Copperhead flash buffer on adapter teardown and failed init paths.
 
-    Similar fixes:
-    - 54428671aac8 scsi: fnic: Test for memory allocation failure and return error code (introduced fnic_free_ioreq_tables_mq() for the first-table-failure path in the same function)
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/fnic/fnic_main.c.
-    
- drivers/scsi/fnic/fnic_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/drivers/scsi/ips.c b/drivers/scsi/ips.c
+> index 85c4fb164743b..0e2f64b21016d 100644
+> --- a/drivers/scsi/ips.c
+> +++ b/drivers/scsi/ips.c
+> @@ -4237,6 +4237,7 @@ ips_free(ips_ha_t * ha)
+>  			ha->ioctl_len =3D 0;
+>  		}
+>  		ips_deallocatescbs(ha, ha->max_cmds);
+> +		ips_free_flash_copperhead(ha);
 
-diff --git a/drivers/scsi/fnic/fnic_main.c b/drivers/scsi/fnic/fnic_main.c
-index a19c0b0d812d..3ccb46969a5d 100644
---- a/drivers/scsi/fnic/fnic_main.c
-+++ b/drivers/scsi/fnic/fnic_main.c
-@@ -656,6 +656,7 @@ static int fnic_scsi_drv_init(struct fnic *fnic)
- 	err = scsi_add_host(fnic->host, &pdev->dev);
- 	if (err) {
- 		dev_err(&fnic->pdev->dev, "fnic: scsi add host failed: aborting\n");
-+		fnic_free_ioreq_tables_mq(fnic);
- 		return err;
- 	}
- 	fc_host_maxframe_size(fnic->host) = iport->max_payload_size;
-@@ -688,6 +689,7 @@ static int fnic_scsi_drv_init(struct fnic *fnic)
- 	fnic->io_req_pool = mempool_create_slab_pool(2, fnic_io_req_cache);
- 	if (!fnic->io_req_pool) {
- 		scsi_remove_host(fnic->host);
-+		fnic_free_ioreq_tables_mq(fnic);
- 		return -ENOMEM;
- 	}
- 
--- 
-2.43.0
+[Severity: Medium]
+Can this clear ips_FlashDataInUse while another adapter holds
+ips_FlashData?
 
+ips_free_flash_copperhead() does not check that ha->flash_data is
+non-NULL before comparing it against ips_FlashData:
+
+drivers/scsi/ips.c:ips_free_flash_copperhead() {
+	if (ha->flash_data =3D=3D ips_FlashData)
+		test_and_clear_bit(0, &ips_FlashDataInUse);
+	...
+}
+
+When both pointers are NULL, the comparison succeeds and clears bit 0
+of ips_FlashDataInUse on every idle teardown or failed probe.
+
+With ips=3Dcdboot:1 in module builds, ips_module_init() registers the PCI
+driver before ips_detect() calls ips_setup(), so initial adapters probe
+with ips_cd_boot =3D=3D 0 and leave ips_FlashData NULL.  A later hotplug
+probe allocates ips_FlashData in ips_init_phase1(), allowing this race:
+
+CPU0                            CPU1
+ips_free(ha0)
+  ips_free_flash_copperhead()
+    ha0->flash_data =3D=3D
+      ips_FlashData (NULL=3D=3DNULL)
+                                ips_insert_device()
+                                  ips_init_phase1()
+                                    ips_FlashData =3D dma_alloc_coherent(..=
+.)
+                                ips_flash_copperhead()
+                                  test_and_set_bit(0, &ips_FlashDataInUse)
+    test_and_clear_bit(0,
+      &ips_FlashDataInUse)  <-- clears active lock bit
+
+Once CPU0 clears the lock bit, another flash request can acquire
+ips_FlashData and corrupt the firmware image being flashed on CPU1.
+
+Returning early when !ha->flash_data in ips_free_flash_copperhead()
+would avoid matching NULL against NULL.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801271593.314376=
+3.9819992114217726352@gmail.com?part=3D1
