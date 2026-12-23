@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984108;
-	b=AlRBGDYBCXtRmUL8Hb1+Q2sMGFMvenUcDWVe3AiqlitTwy7162CJuPxbQWoBWYH94cY9
-	 bYvauJN3ea7PsuDhp1D2U55F1og/fD8V2KyKZ90vxNZ2FqnCg6aPY4OAw82VaPIW3JS31
-	 guwBf9m9To/TWExVVaA5g5DtfKPZYjHZE6BcHC6tOblI1BvSSn7ykmceHcWN0wUVAbrxD
-	 DBI8Viru/USDmGVpUiB/IQVDb12ngYqaqKynf1wFReyXxaOJiV60tDkhzAgl8pzQERjbC
-	 HTwa8dgvduJcafvvkEuF/5gn6EkVV0UwvFX/hvTKryV/IAL5PeGnedQscv6NJDf/D/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984108;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CkNgSOW16V8MuSVqrYcQnV3Prl+KZtqp2cosZtviiYc=;
-	b=JoA2N1FvSO9Y6dqi5EY68mxT81CSexjwmeqwMAnH3HM5rnK+YMeLKJdeGV8M9g0morFx
-	 V7KNZwfB/3Ufb9IWexglad/RXBS9QZx4Lp5ig7ISpf2RAac9Jxp4rA2K9eRMs4e8tebZf
-	 B5Zg0I/jbT3F6r5LXDiaYTmctsoSuJw/ECSbLenlTj2L+nUgiq+PhxMdtSSottT6RpvO/
-	 TPBA6ciEWWimpQhdzybHwq9NzXfJU1/Ah47tYSY+YWlgiOknRhze+XWQ1b50w2gNGSZ7k
-	 lMrx60a50ec4Xy+GJDl9P6OhK25LnDWQrLkQQZ5ouQyk2G/UN23JV3kBMGoIA5eV0Zw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nw8HKjbO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797984228;
+	b=DmcHXTV4GNU/9EhX+oyVD9u9MnAfHuWIXSzAAe8CLWO3lMsPIdcuQ6qUK7+f3mifrAjp
+	 NJpaROkR/u4YoUTVORzneXNu0ET2tSn7C90s7JgZXhgIjZ3YyB4WRWVIy6IFBmN6/mWZh
+	 0aQA44vy7CUjiXuK3gJ2KOL9SES/CRKmllK61KXF4LbeLBP01RwizQeSl5KSK6+rUwV2a
+	 UpByyOA5SXkRQsgRYMLSOw9fRAbD4archpNbtM/QOm9tjUgtQGC2jyf5lO2JKTdFObqny
+	 sRepA6tQO83lJlNfufznXkAr2KfiNoT6aFtgWqRX5kXzV/ttcojAHpEf4HZu1vEH0UA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984228;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
+	b=eJzG/nofLEyUGMhf+ksB+qgFpeAjeNES7HYdq4Hsb0h7lAgQUL9nofafyclQCqcetSHm
+	 tTv3kTFiXCNAj9zJe81yqrsEVqZgfrKU6MQS2qe531wDGmJj0dl5GVbbV1R1hegaiy839
+	 mKWeRWXs6XCd2RKXKeavzMRMpJ6XJ8lHw8PBAhO2iWZt6FOoCABTMa6bhIW3bNv2iA7jT
+	 v6rW4bX9Y2Ot56jCNuirNs30+k3Br4peyjSU46iJaRRFMB6EaoxQLclARe4CYBPscyQX2
+	 68lUvYRmI9mzfaVVDm7F54p2s/Lov+miQNl1YLs0WhD+IbJV9PT4WgO23+fleYhfyrA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vs4C4PQV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7DB606A31A;
-	Wed, 23 Dec 2026 00:01:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784BB606A333
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 00:03:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 784BB606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nw8HKjbO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B1821F000D9;
-	Wed, 23 Dec 2026 00:01:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797984108;
-	bh=CkNgSOW16V8MuSVqrYcQnV3Prl+KZtqp2cosZtviiYc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nw8HKjbOcsEtwjujgPaqx5s1hpIzfXVuv4BFwlH3msvf5eubr0iziC8VEojx6m0lK
-	 saqzylb8ZJOpVfFOjfShCIvw2tqm7CAqYdUt5tVRfCK8K2+uOEb7lxJMcLIiyvPtIh
-	 HmRKwonF/5YpOalJsyxXPa6l99CvNzT5cmr0Odms/2a1C1NzFhq3Ss3V5zgJSpwXEM
-	 OHrT60eHNi+D7sH8Lq3R3ePc0JAu+k+YGPLJszdC9H6qV1p47vfJW4AZLnXrodvj5v
-	 4fmpxm3T2ulOJs5hyCQWOS/cAi7MVEC+we2/JWoBhhGRzGqVjcN+Rob42qrRerys+M
-	 CML53ecucEMeg==
-Message-ID: <sashiko-outbox-285161@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] scsi: target: core: Reject WRITE SAME and UNMAP
- without a data-out buffer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ciro Iriarte" <ciro.iriarte+software@gmail.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <5737067b-9103-4592-b3a9-06b4cd0589e7@gmail.com>
-References: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
- <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com>
- <5737067b-9103-4592-b3a9-06b4cd0589e7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vs4C4PQV
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6d155ead749so18375a12.1
+        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 16:03:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797984227; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oWnn7sFAdhs5ifENPJjIPwGDaTv8APR5PzwikvRqPWaMH8vifp7ZM+ZDgIFIuboHUX
+         4T//x5qeP9Xbj2nUHtOAzVzaLEmIFN5ZV6/eC+CaoIwHWEWAtYlI2dNI3sfRBuXM18X7
+         x93sYlKRGW47OMJUW3+dA44RFEyN/GjtTL//HRiSenT8gtRxdfGKb/YQ3MeXJqJCyyuV
+         zYF8cyq8qkkXLiAz0fd49oXJMC2Nu3qbyLKdKeJUd/fGHtfGm8PYIwyv97mc3zmb5KQk
+         AkNd7eTPyn3c0lucDzv64TiaN7W+HbmyKVAeV29H93g6WsRunHGfTUVYjwQjvSI+Mbjy
+         1ggg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
+        fh=URzWmOd/XOeoQ8w32YEfkAOqHeW7j/XDfYEYarSJmPc=;
+        b=aFigcyW080ZVaaGwg/l2ZL6JK2uzjMOV+s2iqf9GQ53umO5urV5nhySg2fFPiEBp5l
+         c6IeCUUjmrkKzFuNVy+otvcRDk2KYCEgKtDG5ZlBqjP9PI1wIQdHMsCKXhQ5wa5Wm90s
+         594Ci3J0OWocrH7/wm5HksDjya0MYdm2M4PHb/xx9jCPNsWIKzaQ3h1fZ4D8ENfIidbh
+         uVEbdww3XiMh0wYZ1A8xAtAM6/Zy5vtBQjrFCuVw7eHGwVRkq8yfGE2yLCt8KcjDLIBU
+         uaOvip+eKVmkSYLRXR3Wv9OtOZE0trz6JkYQwvrBTOu81sUGSSh22J2x8Lb9TJQshxee
+         Zlmw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797984227; x=1798589027; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
+        b=Vs4C4PQVrM4FTRuwImooqpEmSq+o20P8RDqogmsfQloqLI8dVkU963efJFcC6TTbx+
+         oNH641bdIJvHlWj+dN1/L9Ris8TkpXqShpg8BLQ36F48qh+c2lHGkeoq6ExK4MuRcUml
+         8xcfqhXhKC/Vs9HubEHb66RbOJ1zixKqocI64Qt4HCCPmyiLXKR4xn5tY0nwGUwoqtMa
+         uBfNYc+/Fbxyd4JZ2FDc15ENWj1n2IdqAwyXoqkxm9r0FKIXFyxKtoL3smrkvNQaqLkZ
+         Xecb/GWXeZjSeKJC1CL4eJ/ahzXJ2uRMImSbLq8PzJQfIr2K9kcI1ANA0LsnUdtvx+WI
+         xqvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797984227; x=1798589027;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
+        b=xM04YJFrklPxXKI8MfBywcy5r4EpDvW3+Z88tAovki5x4ivwTOXhg+28OI0cedCjEU
+         CbOAWj9atD4CQCssPItf/iSwD9n8xbfQP6ge7i6LKRwW3msqTaMnYfrmclP2OKxF9/Tm
+         DT+nMlxFmQMH/QBz/lRv6fGPe5xyzFahFUqiMtG4LN5O6WIdT4SryNRKLQSx03WR61Jb
+         S2MsSur1e/8MRXVkgODyvucm2kYpexrw4PW7962LnrnCmmjlO4PANZ5EC6R330OwzcSw
+         DuYJaH/1/fv7+S4FgctX1wyyJ5TYNElm1GnZwD4I18IogTF4al47C6Tk1HmqfPtaJrNL
+         PoMQ==
+X-Gm-Message-State: AB4q+uHMshknF1L6uxKMPs22gj753YGmu3Dvbz8ydoILZkwLUsTH292W
+	gNR/9ilS1ypbJSG2Nx779kUeSe6bKR4keBupUzNqN7ca2mZbcWpzm14g4J3zOBuqMGSjEPMDIwf
+	KKsVCYVbCkEWX+E7qgl0JcNiS/169MCU+k4/5sGHf
+X-Gm-Gg: AZFdTZf4fJvbs5tGobXfGLrvWectdpPirt+zGwUkeVgEeWlst48XYKE/YnIm8MCJ3E6
+	XXq9ckOhZJPFmni61w3UV15ZOlE9CL72xKbrjLTcuNVAAyACsevsLhjrsqofghyy2h+ZxJsni13
+	Xq66mSZItim9v8//N8i+pxsNf5f1B6qwFCv97EqA1Zakf6jJQv4Hr1Wveg0MVbYDWuiaP26XDmQ
+	Vv47Fw8bSFZdJOZrNrKZ5vmGl+WIpV7kabU8AeUFrQsCbGhM2sOp/p8jz4dbG6crjRBxyHLUylY
+	IGMmEqWCpP0ctyrz+lb31S8GsgK2Lj6/APjyU5vvQFpuJD7XLlv+HQOBtxqwGYfgOfSZbTyrL+p
+	JroaImrGjzzdg1hdgh+unf9lT1jbrZsOsRS3jbZGpM8NYZ+MscAxs1+IO0Q==
+X-Received: by 2002:a05:6402:1ec8:b0:6ce:f23c:14c9 with SMTP id
+ 4fb4d7f45d1cf-6d2b2e317damr100142a12.18.1797984226222; Tue, 22 Dec 2026
+ 16:03:46 -0800 (PST)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -62,78 +102,31 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 00:01:47 +0000
+References: <20261222122110.689729-7-powenkao@google.com> <71ede451-993f-4bf2-8f5c-0abce0166ae5@web.de>
+In-Reply-To: <71ede451-993f-4bf2-8f5c-0abce0166ae5@web.de>
+From: Brian Kao <powenkao@google.com>
+Date: Wed, 23 Dec 2026 08:03:34 +0800
+X-Gm-Features: Aa3M54q1w5xaELrBtQbCE5wP4IsL1m74xSRPGOc2cmyVusl5CAYEbrdEg7KNi0k
+Message-ID: <CA+=0d2bv+qLxydNrRU4bVhNfhJC1QVyg3k5a-=Uz41c4UbAceg@mail.gmail.com>
+Subject: Re: [PATCH v2 6/9] scsi: ufs: core: Stop EH work during ufshcd_remove()
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: linux-scsi@vger.kernel.org, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Avri Altman <Avri.Altman@sandisk.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Can Guo <can.guo@oss.qualcomm.com>, 
+	Chanwoo Lee <cw9316.lee@samsung.com>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, John Garry <john.garry@linux.dev>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Randall Huang <huangrandall@google.com>, 
+	Stanley Chu <stanley.chu@mediatek.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	Konstantin Vyshetsky <vkon@google.com>, stable@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: target: core: UNMAP direction check bypassed when
-  data_length is zero
-- [Low] scsi: target: commit message misstates __target_submit() SG
-  clearing
---
+On Tue, 22 Dec 2026 13:52:44 +0100, Markus Elfring wrote:
+> Under which circumstances would you become interested to apply a macro call
+> like "scoped_guard(spinlock_irq, &hba->host->host_lock)"?
 
-commit c0a72c6ffed94a0095efeeea20664100a099c4c8
-Author: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-
-scsi: target: core: Reject WRITE SAME and UNMAP without a data-out buffer
-
-This patch rejects WRITE SAME and non-empty UNMAP commands whose data
-direction is not DMA_TO_DEVICE with TCM_INVALID_FIELD_IN_COMMAND_IU.
-
-> sbc_execute_unmap() likewise parses its parameter list from whatever
-> buffer the command carries. A data-in buffer normally reaches it zeroed,
-> because core clears the first scatterlist entry of non-data commands,
-> and an UNMAP sent that way over tcm_loop unmapped nothing. That
-> clearing covers only the first entry, though, and pages that a fabric
-> passes through (vhost-scsi) can be rewritten by their owner after it, so
-> require DMA_TO_DEVICE there too when the parameter list is not empty.
-
-[Severity: Low]
-Is the statement about clearing only the first scatterlist entry still
-accurate?
-
-Commit 1ecb732b4524 ("scsi: target: Clear all control read scatterlist
-entries") changed __target_submit() to zero all cmd->t_data_nents entries
-via for_each_sg().  The vhost-scsi shared-page rationale still applies,
-so only the first-entry claim needs updating.
-
-> diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_cor=
-e_sbc.c
-> index ab606d10fce06..65d4752cf6d80 100644
-> --- a/drivers/target/target_core_sbc.c
-> +++ b/drivers/target/target_core_sbc.c
-
-[ ... ]
-
-> @@ -1200,6 +1212,10 @@ sbc_execute_unmap(struct se_cmd *cmd)
->  		return 0;
->  	}
-> =20
-> +	/* The parameter list must come from the initiator. */
-> +	if (cmd->data_direction !=3D DMA_TO_DEVICE)
-> +		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-> +
->  	if (cmd->data_length < 8) {
->  		pr_warn("UNMAP parameter list length %u too small\n",
->  			cmd->data_length);
-
-[Severity: Medium]
-Can an UNMAP command without a data-out buffer still bypass this check and
-complete with SAM_STAT_GOOD?
-
-Because the check runs in sbc_execute_unmap() after the early return on
-cmd->data_length =3D=3D 0, an UNMAP with a non-zero CDB parameter list leng=
-th
-and DMA_NONE skips overflow rejection in target_cmd_size_check(), leaving
-cmd->data_length =3D=3D 0 and returning SAM_STAT_GOOD.
-
-Deferring the check until execute time also lets __target_submit() zero
-passthrough SGLs for non-empty DMA_FROM_DEVICE UNMAP commands before they
-are rejected.
-
-Checking cmd->data_direction at parse time in sbc_parse_cdb() under
-case UNMAP would catch these before buffer allocation or execution.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/5813530f-317e-4164-=
-b85d-9e03d36290b3@gmail.com?part=3D2
+Patch 6 carries Cc: stable@vger.kernel.org # v5.12+, whereas
+scoped_guard() was added in v6.5, so avoiding it keeps v5.15 and v6.1
+LTS backports clean. Does keeping plain spin_lock_irq()/spin_unlock_irq()
+here look appropriate to you?
