@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028492;
-	b=NnVUGVs0tQedipk5drqqSkQU2QmW40KPS5b8MM1Q3lZDf9o6zKIAxx0sgKpj21SSiyol
-	 Qdgybvl7QhX1CzdOoiUxyBZQALzPW6+UCcPD+z6VkCE+FubpJgPXELuqeeYzCpoIKL+Nf
-	 RZ1oOcUw5oxjyHeZdReXWCXAazMsk7yxO88v0jFHvq8AV7QZuXSoyRGr5bY+H/ZG0r9R4
-	 AaZbIpj7l9fZLALSzlToT+B8JMEIrYpAr5jc+cLbDnIDRqJsaJqj+/OiuM2mo8n+DCiT3
-	 x3VpRMIDGdXhNB5CbVGNsS7ZNoFXpkhtyDsQZP6HAdaeec6+Ojg1CrPf6TNmxcX9p1w==
+	t=1798028864;
+	b=glhJudksQgLjJLPoh2SLNsc1EBsO2Sg6VpjVQS7uRMhxx2hTHR9iMhf3Zq44JzLLp9JI
+	 xQCMRr6mWNqLXKzAU+MT8jVHeg72vFPqcOI39hP/cVJTKzG/Ur4GBznon99H80GpwL/em
+	 NsBk/13znigs+fytCKdpnYREG9ZBeXZ+ygrLlcoSixzcml3HZ6e7z05UFRnz4w8FeHblY
+	 gc+YJq2LchN8yjW3S9ZqmfDtUNhz76khbET4ZvVdlNMasEJpfX+j6zSmkLxwGtAN+Hz8z
+	 UiZwIDto2Bhhly4Z1bbUcr8ixDoSqcBO90Q0aDtVD8tN76rp8WzSGYMX/DoMDTMeCfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028492;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID;
-	bh=b8UdROO18+5GJ8vq/PHvW8ZcG56Lr2JFEmnDWiZPcB4=;
-	b=odb5VcOh/7TPE101SRW3KNK+E7slxc8mwt6SFagdUuk9obSoFJ6UtRmELkY6Gm+kzs4r
-	 8U22Os0O1RYNhCHpj6X/hpud8uZm2DQLTe2iWGsWTElu4Q+73Els+FPKeFxprCLGcS0Uj
-	 EGHg5d3L6OE1FXMfm13OvJPHW7DqKNvWmFxDMQ2pONm4JdL15zZGIzUdCAVegDxWLVNbf
-	 vkL3eh/ooPV1EGBtNZXsNT7ogk0URuURWPRupUMjBwaSQP6GHsTkxCzCTh3uv6V76t6Wf
-	 JR+9LxJ0xlFQVCb/ass95Y1JadDO3yCCSCot5j9lMwxepyAkQPQRe11tzSX3UzlJjng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028864;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zFyNsFcM70Nacqjp0RXu1oG8q+UjB7GR44D0f2F1sCA=;
+	b=l89eIioM2wgkSi63r4jrv+TBCPzqHuW6cVNInYG2dRG7nSbPmlia9Kckm7Ak2elKC2tN
+	 Ab1bJDaiKWpgsxdm8vs97yn+34hvV133bHVwjZTsRroT9+5DqirwAPQ5z0riHLsSWm5G8
+	 7DvsOw+WLmWdfuJ6Ve4jhMByaPwk+QKIyoyEE7Q3snOFs58VOVYHv6Oyv+kspPGf5ORmO
+	 auAEPtrdJgEZIOH3spc/gHY7I+yyMz6LXPImNjhv6TtdEKVjVEnru8s3c8HVxm4eGuzy+
+	 mRo5hgBjN5gXwbRFGZCaKK6YXWCiT+sljLKSt7cO1/H8TXTc0/FmF+kWhlgEtjmqfYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJHRMLYr;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7fyVgbz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B091F60A3802
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 12:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B091F60A3802
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCDF606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 12:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJHRMLYr
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3282db206d3so13564eec.0
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 04:21:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798028491; x=1798633291; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b8UdROO18+5GJ8vq/PHvW8ZcG56Lr2JFEmnDWiZPcB4=;
-        b=OJHRMLYrspldYHilAdhIzp1AjMeTA6CRA6DDfuC/zQ8z18Xmofr0lFHkO1wa95qOYj
-         gjDyOPIbpyUA3SXMmiW9NThJ9BNR0vWFH9Y/e4u0gEKkUTLgnxuJcbP4KVo91kMHN/WQ
-         c6M8hE9obJvZGrBpR5E6u+tMWIhkCmIrlLiXUhywRvLbB7tp+4NteY8NGwQPu5mrjhUe
-         9Q0UMdG3oTy3EJ4KQBP78qU8kxcmhKNnkvPLL2P9d6WFMEWtudsj6+EJkKNuqeAqsOLJ
-         n/x6s5Ea6P8/fMLjYsjpqDD3Lic3M5KEPTQAAAPzsDnT3Re+b+5TP3Zhpjyjvy25GAXC
-         xg0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028491; x=1798633291;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b8UdROO18+5GJ8vq/PHvW8ZcG56Lr2JFEmnDWiZPcB4=;
-        b=CUhFMKZzZ9+TS+zBRRG1mrzBh6xrICIbnI4tvOdqzL4MdW4F6coJVebOU/rAgK+6NN
-         o7cH9FpMGvTyMevcMn347vM8iVUUczPl73eOWKfX480gZLIrpaL0TP1XMEPIu45FPIDg
-         eULZmgK9uI1BTNOW8xU5HerWruN9IQHyA/zRo7hiX9nC5Q4rph7cMD4GJv7FmxvqQgNm
-         L44mpzFv0E9lfA2J+pAQ8RTR7ikt8xiCzacx9vOnwZ+FPDPzCThS3Lal271nHtfW9sfe
-         CoJySoj1qjT8KOJ0FOgOMMxpzwLPJfV6CK2YjvI3BpOELrVG47uWyfQD3LFrOWONwVwR
-         0n1g==
-X-Gm-Message-State: AB4q+uGS1FpIi+YS8//rvgZI9vrl9fUqgMcoXhJaifgN/akx6oxFLSwo
-	PRqVYD7SreMxakTImSj0/oscoyjiF4TCY5ig0FoQzSkHEdokj9Q1PO/P
-X-Gm-Gg: AZFdTZc6FpXf6O/sd9zIkP6beGyYmFcszZ1DcbH1BZ2gmtisRl2KnFQPVBzK7fJ+qah
-	8nxHfAebforlSpbm6WoAEUnMjuCIzBo/nSKfUeKkQ1OwdXEThlnMG1r6bKDIBtaXh9jOG3aU6eZ
-	V1LPYjauwEyaMKn0WBtcQCLEyiQTzWPsd86TD1DR3eClKkKxIHOTHwX6p8Oa7omWifieEnfdWnC
-	kk7mFwDgvbrYS/9SMr5KHE6oedBtY7tX1ha1MtH51yK1HtJ6oQHg0/kWCi+/iPSjIzVJ+n6hZoF
-	HiU8FkVfR8qoOL8r2UEBSB60jSsnrOoukz5IS74J6oWv8tkV3KlPQb4Vv5dyXSjJukuQcvXFek7
-	P+9LdjgMOMJkpF4zeHgjlFJ7ezGh6518vum5RrVTu5WM2IJiCTpD+WC+vghAgt882xdN/nt3uXM
-	4uHciQaPI9LtNTUII4AeavprWiE+UwHWiCBT8nwiVYlC/q1h7nBWrTCFgNPfFstR/5i6lmyu9O3
-	pzm96dsJofN35qGnwy9Ro/zcAMfvap/gpU7BPRLEh+RSYaiKgXZzD0HMg21rK0Qjk+OppkPz8X1
-	umHtpMMmQ0dd7FisYikupff0M/bP3GYVFXddRAJwUbDy1bEkODpvN212w9hkUg==
-X-Received: by 2002:a05:7300:50a:b0:385:ce95:2e14 with SMTP id 5a478bee46e88-38b27b0042amr7440982eec.30.1798028490477;
-        Wed, 23 Dec 2026 04:21:30 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm6483630eec.16.2026.12.23.04.21.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:30 -0800 (PST)
-Subject: [PATCH v2] scsi: be2iscsi: Fix memory leak on beiscsi_enable_port()
- IRQ failure
-From: Alex Guo <alexguo1023@gmail.com>
-To: Ketan Mukadam <ketan.mukadam@broadcom.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 12:21:26 +0000
-Message-ID: <179802848667.3383344.13299021238037915154@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7fyVgbz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66AA91F000D9;
+	Wed, 23 Dec 2026 12:27:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798028864;
+	bh=zFyNsFcM70Nacqjp0RXu1oG8q+UjB7GR44D0f2F1sCA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F7fyVgbz91f+OmQ45oBdHtyOViqmvMojQYhIKelMpyFZfR2ZtOsZQvvApZIaC9+4q
+	 S5Xs0/0MSjMJMAfoHhLXdEayFhyuuWNMoigji8hzssrRsdVLJtu9kgrcGi2rITj6qe
+	 yfAb9a9l/ezO8RIELcPY3oBBQKDUVVvoOY78fQS2HwW2EX6dH7W5s7bsY6mGjJds3k
+	 jSU/Lb+gJaXTGWCBYuDA07B4o1jQB4+K3vmPX8ZBVlAd61boFSLq03yA/76LD3zTdt
+	 +8wmKu4GC+q4oNQz3iQge7wCsQVkFsyXnp8sW7DBXbXYYc/JqWdE9bDSpYBps5QLt2
+	 spTuKUDx0JTzQ==
+Message-ID: <sashiko-outbox-286085@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] scsi: smartpqi: Free OFA host memory when the
+ controller is removed
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alex Guo" <alexguo1023@gmail.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <179802815707.3367695.6445661894987334915@gmail.com>
+References: <179802815707.3367695.6445661894987334915@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -91,56 +59,80 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 12:27:43 +0000
 
-beiscsi_enable_port() calls beiscsi_init_port(), which allocates the
-io/eh SGL handle arrays, ep_array, conn_table and the CID tables. These
-are only released by beiscsi_cleanup_port(). If beiscsi_init_irqs() then
-fails, the cleanup_port error path calls only hwi_cleanup_port() and
-leaves them allocated.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: smartpqi: unsynchronized ofa_memory free races with OFA
+  workers
+- [Medium] scsi: smartpqi: DMA-after-free of ofa_memory if reset skipped
+  or fails
+--
 
-BEISCSI_HBA_ONLINE is not set on this path, so a later
-beiscsi_disable_port() returns early without calling
-beiscsi_cleanup_port() either, and a retry of beiscsi_enable_port()
-overwrites the pointers. The allocations are leaked.
+commit 6118f349d985fd7561393afa7155583af6dc38a1
+Author: Alex Guo <alexguo1023@gmail.com>
 
-Call beiscsi_cleanup_port() after hwi_cleanup_port() on the error path,
-the same way beiscsi_disable_port() tears the port down.
+scsi: smartpqi: Free OFA host memory when the controller is removed
 
-Fixes: dd940972f367 ("scsi: be2iscsi: Reinit SGL handle, CID tables after TPE")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+This commit calls pqi_host_free_buffer() on ctrl_info->ofa_memory in
+pqi_free_ctrl_resources() so Online Firmware Activation host buffers are
+released when a controller is removed.
 
-    Changes in v2:
-    - Correct the Fixes tag, no code change (Sashiko review). dd940972f367
-      made beiscsi_enable_port() call beiscsi_init_port() without undoing it
-      on this error path.
-    - v1: https://lore.kernel.org/r/179801266651.3142210.6155767892438769334@gmail.com
-    
-    Similar fixes:
-    - 4e2bdf7a2b84 be2iscsi : Fix memory leak in the unload path (same driver)
-    - 0c88740dd207 be2iscsi: Fix memory leak in beiscsi_alloc_mem() (same driver)
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+> diff --git a/drivers/scsi/smartpqi/smartpqi_init.c b/drivers/scsi/smartpq=
+i/smartpqi_init.c
+> index 9401d93474044..4ebeca62ef43f 100644
+> --- a/drivers/scsi/smartpqi/smartpqi_init.c
+> +++ b/drivers/scsi/smartpqi/smartpqi_init.c
+> @@ -9098,6 +9098,7 @@ static void pqi_free_interrupts(struct pqi_ctrl_inf=
+o *ctrl_info)
+>  static void pqi_free_ctrl_resources(struct pqi_ctrl_info *ctrl_info)
+>  {
+>  	pqi_free_interrupts(ctrl_info);
+> +	pqi_host_free_buffer(ctrl_info, &ctrl_info->ofa_memory);
 
- drivers/scsi/be2iscsi/be_main.c | 1 +
- 1 file changed, 1 insertion(+)
+[Severity: Medium]
+Can this unsynchronized call to pqi_host_free_buffer() race with the OFA
+workers and double free ctrl_info->ofa_memory?
 
-diff --git a/drivers/scsi/be2iscsi/be_main.c b/drivers/scsi/be2iscsi/be_main.c
-index cadcaefaa8a5..c7c724df53db 100644
---- a/drivers/scsi/be2iscsi/be_main.c
-+++ b/drivers/scsi/be2iscsi/be_main.c
-@@ -5359,6 +5359,7 @@ static int beiscsi_enable_port(struct beiscsi_hba *phba)
- 		irq_poll_disable(&pbe_eq->iopoll);
- 	}
- 	hwi_cleanup_port(phba);
-+	beiscsi_cleanup_port(phba);
- 
- disable_msix:
- 	pci_free_irq_vectors(phba->pcidev);
--- 
-2.43.0
+pqi_remove_ctrl() cancels only rescan_work and update_time_work; it does
+not wait for OFA completion or cancel event_work, ofa_memory_alloc_work,
+or ofa_quiesce_work.  pqi_host_free_buffer() has no internal locking and
+clears host_memory only after freeing all chunks and the descriptor block:
 
+CPU0 (remove)                     CPU1 (ofa_quiesce_work)
+pqi_free_ctrl_resources()         pqi_process_soft_reset()
+  pqi_host_free_buffer()            pqi_host_free_buffer()
+    load host_memory                  load host_memory (same ptr)
+    dma_free_coherent(...)            dma_free_coherent(...) <-- double free
+    kfree(host_chunk_virt_address)    kfree(...)             <-- double free
+    dma_free_coherent(host_memory)    dma_free_coherent(...) <-- double free
+    host_memory =3D NULL
+
+If pqi_ofa_memory_alloc_worker() runs concurrently, pqi_host_setup_buffer()
+publishes host_memory before setting bytes_allocated, so this call can
+free host_memory out from under chunk allocation and leak the chunks (or
+still leak the whole buffer if the worker runs after teardown).
+
+[Severity: Medium]
+Can pqi_host_free_buffer() free ctrl_info->ofa_memory while the controller
+firmware is still DMAing to it?
+
+The commit message assumes pqi_revert_to_sis_mode() has already reset the
+controller, but during an OFA soft reset pqi_process_soft_reset() clears
+ctrl_info->pqi_mode_enabled before calling pqi_ofa_ctrl_restart().
+pqi_remove_ctrl() then skips pqi_revert_to_sis_mode() while rebooting
+firmware is actively using ofa_memory.
+
+Even when pqi_mode_enabled is set, pqi_remove_ctrl() ignores errors from
+pqi_revert_to_sis_mode(), and pqi_reset() returns early without writing
+device_reset if sis_pqi_reset_quiesce() fails.
+
+Because pqi_host_free_buffer() also runs before pqi_cleanup_pci_init()
+disables PCI bus mastering via pci_disable_device(), the controller can
+continue DMAing into freed coherent memory, risking host memory corruption
+or IOMMU faults.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179802815707.336769=
+5.6445661894987334915@gmail.com?part=3D1
