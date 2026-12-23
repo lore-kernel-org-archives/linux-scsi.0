@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984029;
-	b=nrYdQqYjkTtU7lM9LTpkzVwAo2WKqfxTLYzUinr7Z8dfFt6JqQnl8KE+8d2dCKYgQ5RL
-	 sKFCB2XIY5iSzFUnui4ZDSo/KpcnV8w2P7E5Q8zh8q/0Brmbt5sdeGIfc9EyXHjttoWWE
-	 IfIuGQA7vyCraP9cTb6jYOD68jFUbzBq5XCwNYKoB4Ln35UAV2TBDjyoqNlJfb4sjAjq4
-	 dDvh0TTWlTSSpac4NDnxVVoCSIoC0M9FHNbWjDL+Tt06Tg7sK8kBrhPpD7FDgcf56W3h1
-	 NhW2wfPulQVJqR7/A9hDXBWpKOP0JeRhyNnxFYNhE2zlAALR5ZQP5Nc9jAkLMbwM3WQ==
+	t=1797984108;
+	b=AlRBGDYBCXtRmUL8Hb1+Q2sMGFMvenUcDWVe3AiqlitTwy7162CJuPxbQWoBWYH94cY9
+	 bYvauJN3ea7PsuDhp1D2U55F1og/fD8V2KyKZ90vxNZ2FqnCg6aPY4OAw82VaPIW3JS31
+	 guwBf9m9To/TWExVVaA5g5DtfKPZYjHZE6BcHC6tOblI1BvSSn7ykmceHcWN0wUVAbrxD
+	 DBI8Viru/USDmGVpUiB/IQVDb12ngYqaqKynf1wFReyXxaOJiV60tDkhzAgl8pzQERjbC
+	 HTwa8dgvduJcafvvkEuF/5gn6EkVV0UwvFX/hvTKryV/IAL5PeGnedQscv6NJDf/D/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984108;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=nvezgCqwkq5zjoQkf4yt01QM/IyDceVh04bBd+kU6jI=;
-	b=VhiJ8mqoed4AeBJca4Qa3jRJPZFpxaIN1yzlnUItqrtm4fgvHUI2bB06h6XXy/+1dlLL
-	 TpNPEHpFfBvOLmj/f98n1rn11UpSVE0/Qra1SQxcC2NAFe2ScUcXGhNWyhwqSmIhQhDTy
-	 28kPTi0gT7J6uw8EBuVw9TsFiIhM+tMfTCoAmPeoCKDA7FN0Uf/DH9P/uyebtp9ozOtpb
-	 T5fB+TkGpVJvMfPmCAm8uB9kTJSFx8Nvfj1zF0rSTPeyEkHkuJHHP54kQtIigaIvPM4ir
-	 n+i0hyesZCeX5K0GyQ4Sm2FRjpGGPY8WN0IJ8cu3gXnKsUjEWahc52R7177MXKhwXMw==
+	bh=CkNgSOW16V8MuSVqrYcQnV3Prl+KZtqp2cosZtviiYc=;
+	b=JoA2N1FvSO9Y6dqi5EY68mxT81CSexjwmeqwMAnH3HM5rnK+YMeLKJdeGV8M9g0morFx
+	 V7KNZwfB/3Ufb9IWexglad/RXBS9QZx4Lp5ig7ISpf2RAac9Jxp4rA2K9eRMs4e8tebZf
+	 B5Zg0I/jbT3F6r5LXDiaYTmctsoSuJw/ECSbLenlTj2L+nUgiq+PhxMdtSSottT6RpvO/
+	 TPBA6ciEWWimpQhdzybHwq9NzXfJU1/Ah47tYSY+YWlgiOknRhze+XWQ1b50w2gNGSZ7k
+	 lMrx60a50ec4Xy+GJDl9P6OhK25LnDWQrLkQQZ5ouQyk2G/UN23JV3kBMGoIA5eV0Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7GOije+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nw8HKjbO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD74606A334;
-	Wed, 23 Dec 2026 00:00:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7DB606A31A;
+	Wed, 23 Dec 2026 00:01:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7GOije+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CAC11F000D9;
-	Wed, 23 Dec 2026 00:00:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nw8HKjbO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B1821F000D9;
+	Wed, 23 Dec 2026 00:01:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797984029;
-	bh=nvezgCqwkq5zjoQkf4yt01QM/IyDceVh04bBd+kU6jI=;
+	s=k20260515; t=1797984108;
+	bh=CkNgSOW16V8MuSVqrYcQnV3Prl+KZtqp2cosZtviiYc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S7GOije+mbLxLg9umO13pKThnkIjtI7FpKj4yM/3lqy+tcpwW/OU4DkmOCWDFQcmr
-	 FswoU6l/onLRMe4RyaeyDO9YKJ9wTUiwdBj3GSmrYjcXoeFLGXhgpscOMFMa4KTwwY
-	 okmQciWMkHftme5jnweHhDi4v2S2+m/JCbLfFphr/YG6u7MMOKpQZHjeOSOXd8oY8u
-	 G81gYlQqA+I5M2cvpKVkq2hCpabcKfLW3ChHU/uGBkpeKwSzGS6K6VESjdefDmVlZL
-	 RqPWT/GafqIkBd/2PSZ4gpM6I3hMooL9s9r0qXgenPg2rPHObVAItdHpK8Gr3NhMr1
-	 1Cl6Ec2UnmuKA==
-Message-ID: <sashiko-outbox-285160@kernel.org>
+	b=nw8HKjbOcsEtwjujgPaqx5s1hpIzfXVuv4BFwlH3msvf5eubr0iziC8VEojx6m0lK
+	 saqzylb8ZJOpVfFOjfShCIvw2tqm7CAqYdUt5tVRfCK8K2+uOEb7lxJMcLIiyvPtIh
+	 HmRKwonF/5YpOalJsyxXPa6l99CvNzT5cmr0Odms/2a1C1NzFhq3Ss3V5zgJSpwXEM
+	 OHrT60eHNi+D7sH8Lq3R3ePc0JAu+k+YGPLJszdC9H6qV1p47vfJW4AZLnXrodvj5v
+	 4fmpxm3T2ulOJs5hyCQWOS/cAi7MVEC+we2/JWoBhhGRzGqVjcN+Rob42qrRerys+M
+	 CML53ecucEMeg==
+Message-ID: <sashiko-outbox-285161@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] scsi: target: core: Only let reads pass a Write
- Exclusive reservation
+Subject: Re: [PATCH v2 2/4] scsi: target: core: Reject WRITE SAME and UNMAP
+ without a data-out buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ciro Iriarte" <ciro.iriarte+software@gmail.com>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <72d1a948-bd56-4c8a-b727-7f1b618c2c33@gmail.com>
+In-Reply-To: <5737067b-9103-4592-b3a9-06b4cd0589e7@gmail.com>
 References: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com>
  <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com>
- <72d1a948-bd56-4c8a-b727-7f1b618c2c33@gmail.com>
+ <5737067b-9103-4592-b3a9-06b4cd0589e7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -62,83 +62,78 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 00:00:28 +0000
+Date: Wed, 23 Dec 2026 00:01:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: target: core_scsi3_pr_seq_non_holder() rejects
-  zero-length reads
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: target: core: UNMAP direction check bypassed when
+  data_length is zero
+- [Low] scsi: target: commit message misstates __target_submit() SG
+  clearing
 --
 
-commit ec8a5710d405b8d4e5fc22c414f2b3a230a79b14
+commit c0a72c6ffed94a0095efeeea20664100a099c4c8
 Author: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 
-scsi: target: core: Only let reads pass a Write Exclusive reservation
+scsi: target: core: Reject WRITE SAME and UNMAP without a data-out buffer
 
-This commit restricts the data-direction fallback in
-core_scsi3_pr_seq_non_holder() under Write Exclusive reservations to
-unlisted commands with DMA_FROM_DEVICE for both registered and unregistered
-non-holders.
+This patch rejects WRITE SAME and non-empty UNMAP commands whose data
+direction is not DMA_TO_DEVICE with TCM_INVALID_FIELD_IN_COMMAND_IU.
 
-> diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core=
-_pr.c
-> index 7b0a328766109..479d075d42efb 100644
-> --- a/drivers/target/target_core_pr.c
-> +++ b/drivers/target/target_core_pr.c
+> sbc_execute_unmap() likewise parses its parameter list from whatever
+> buffer the command carries. A data-in buffer normally reaches it zeroed,
+> because core clears the first scatterlist entry of non-data commands,
+> and an UNMAP sent that way over tcm_loop unmapped nothing. That
+> clearing covers only the first entry, though, and pages that a fabric
+> passes through (vhost-scsi) can be rewritten by their owner after it, so
+> require DMA_TO_DEVICE there too when the parameter list is not empty.
+
+[Severity: Low]
+Is the statement about clearing only the first scatterlist entry still
+accurate?
+
+Commit 1ecb732b4524 ("scsi: target: Clear all control read scatterlist
+entries") changed __target_submit() to zero all cmd->t_data_nents entries
+via for_each_sg().  The vhost-scsi shared-page rationale still applies,
+so only the first-entry claim needs updating.
+
+> diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_cor=
+e_sbc.c
+> index ab606d10fce06..65d4752cf6d80 100644
+> --- a/drivers/target/target_core_sbc.c
+> +++ b/drivers/target/target_core_sbc.c
 
 [ ... ]
 
-> @@ -578,18 +543,19 @@ static int core_scsi3_pr_seq_non_holder(struct se_c=
-md *cmd, u32 pr_reg_type,
-> =20
->  			return 0;
->  		}
-> -       } else if (we && registered_nexus) {
-> -               /*
-> -                * Reads are allowed for Write Exclusive locks
-> -                * from all registrants.
-> -                */
-> -               if (cmd->data_direction =3D=3D DMA_FROM_DEVICE) {
-> -                       pr_debug("Allowing READ CDB: 0x%02x for %s"
-> -                               " reservation\n", cdb[0],
-> -                               core_scsi3_pr_dump_type(pr_reg_type));
-> -
-> -                       return 0;
-> -               }
-> +	}
-> +	/*
-> +	 * Write Exclusive non-holders may read.  Only the commands that the
-> +	 * switch above does not decide are judged by data direction, and
-> +	 * only DMA_FROM_DEVICE counts as a read: a command without a data
-> +	 * transfer, such as WRITE SAME with UNMAP=3D1, ERASE or MOVE MEDIUM,
-> +	 * can still change the medium.
-> +	 */
-> +	if (we && other_cdb && cmd->data_direction =3D=3D DMA_FROM_DEVICE) {
-> +		pr_debug("Allowing READ CDB: 0x%02x for %s reservation\n",
-> +			 cdb[0], core_scsi3_pr_dump_type(pr_reg_type));
-> +
-> +		return 0;
+> @@ -1200,6 +1212,10 @@ sbc_execute_unmap(struct se_cmd *cmd)
+>  		return 0;
 >  	}
+> =20
+> +	/* The parameter list must come from the initiator. */
+> +	if (cmd->data_direction !=3D DMA_TO_DEVICE)
+> +		return TCM_INVALID_FIELD_IN_COMMAND_IU;
+> +
+>  	if (cmd->data_length < 8) {
+>  		pr_warn("UNMAP parameter list length %u too small\n",
+>  			cmd->data_length);
 
 [Severity: Medium]
-Does this regress zero-length reads (READ_10, READ_12, READ_16) and
-zero-length SERVICE_ACTION_IN_16 commands (such as READ CAPACITY(16)) from
-unregistered Write Exclusive non-holders?
+Can an UNMAP command without a data-out buffer still bypass this check and
+complete with SAM_STAT_GOOD?
 
-The switch in core_scsi3_pr_seq_non_holder() allows READ_CAPACITY and
-SERVICE_ACTION_IN_12, while those commands fall through to other_cdb =3D 1.
-For a zero transfer or allocation length, iscsit_setup_scsi_cmd() clears
-ISCSI_FLAG_CMD_READ and sets cmd->data_direction to DMA_NONE.
+Because the check runs in sbc_execute_unmap() after the early return on
+cmd->data_length =3D=3D 0, an UNMAP with a non-zero CDB parameter list leng=
+th
+and DMA_NONE skips overflow rejection in target_cmd_size_check(), leaving
+cmd->data_length =3D=3D 0 and returning SAM_STAT_GOOD.
 
-Previously, unregistered Write Exclusive non-holders were permitted any
-command with cmd->data_direction !=3D DMA_TO_DEVICE, so these zero-length
-commands completed with good status.  Requiring DMA_FROM_DEVICE now fails
-them with a reservation conflict, breaking compliant initiators.
+Deferring the check until execute time also lets __target_submit() zero
+passthrough SGLs for non-empty DMA_FROM_DEVICE UNMAP commands before they
+are rejected.
 
-Should READ_10, READ_12, READ_16, and the read-only SERVICE_ACTION_IN_16
-service actions be explicitly allowed in the switch rather than relying on
-cmd->data_direction?
+Checking cmd->data_direction at parse time in sbc_parse_cdb() under
+case UNMAP would catch these before buffer allocation or execution.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/5813530f-317e-4164-=
-b85d-9e03d36290b3@gmail.com?part=3D1
+b85d-9e03d36290b3@gmail.com?part=3D2
