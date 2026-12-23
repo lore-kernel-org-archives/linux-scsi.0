@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012604;
-	b=xWG8ge6MAPJ2VLwex3eryYMunx4WQ3ZLTaGq9Emp0l/nUDdcajSmWrrSQDk1j2eP/n5Y
-	 8loLV8y93oTuA6OQanXoJMJVKXGfqih3MzI9Q+AdcavF28nl8U+MA9XuJdMLn5jTA3Vao
-	 leRcoHwhjY+3rI2Z7r6ssdkMmWq0SahEPsu/B6UjNku5KAlSqYU2ngJRJjgxitqWknG+I
-	 pL2vDkKVQWPqGWyR2E5znClQibwq7SQBc5PYt8iH/JGYqzY9dc/h7P32P7g9gfkThwrGj
-	 /rMs/s9DKFdtFQB6U0toqgh0vcf2hXAJ6Kfw+jw+aPREuSIArMXuzxldvnqe4jZ9rUg==
+	t=1798012672;
+	b=Nlq0X3ZeKIou+9Fwevx+a3+BjD2iQ7WTEyPGh6sZWpcpoj71fVhdSHTl3thdf/x5Wd1G
+	 e6jShtfQCKLLa8tdIam+cMMG5r0aou2wwRQL787nyT5a7xXIznLUs7gJms6snZgOdcx3X
+	 Ff1gM4a6z59+1DH5UM+jVqOT0xU7qUGVNqF7InOf+ksV/RpocYbdESA/l8FtoWo9LzKvk
+	 ng0xudIoRRQUin5F8gK7xWcugutz1cWhY8gCrZtgLYn78mMHsUwhwVkiQU92+yeloEGiH
+	 kAHID+htIcoqNuaHCWpOOcCcDRkiPcctGhiKNkqvwNlgJmSe05mtgtXas3JBBWoy4sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
 	 Date:Message-ID;
-	bh=xOV+Y98F2jIqpIhfYA+3g4kGdzow7ivQkeAVfaOa2b8=;
-	b=OfoOMA7CvCLmm3DHpZTsieEHogIF/lHEvUszp+c20DsDqPy4nb3nwfzwYsc5khpZ6fl0
-	 XZ1XZukB4KguKdIcO2GIg3fhjZIS6SYYJGdCyjnVQErcig7EBX6oeFsaEYsTtenOYTEkV
-	 K8bK15pyw6tG4Rs/YjqcClRKZTaJJqfxPa6ACzp4bsIYxSr1W3Q4jUD3zpngae5mPkdZT
-	 uy3XPjGeT0z2i6xkXSWGQ0v3SgwKhb5VAfzzn1FGVSDRMv3Vzwy0yUJxgOjKBxL8M06E0
-	 bj2zvWpdnLWoNIIhRsNgPcWtJD2HfjYYba+n0BshlNphEfNev5Hq4oHcAKAD3xxvstA==
+	bh=z574fPOUH93LS6agf606sQvm2OM9D78+OxBX73XQBto=;
+	b=SgxvO7T+2iTUsMGt9bPXSQHPMkbOAjin/JOe7j6i67xk3UnN+M8WFOfdn5f5K9ry+CzB
+	 H7a7899eM1CzyJhb4a5geTtGJZ1ipjBcdJPhjstvtO7LCpFsxMTw1tkATGv32Xk10WRQm
+	 Go+at4CaNo/m9f8rpvsIZIsVHxJ20v9lSv01+XeL6Zcbm9i9Xbf985XW0VPEE99PVaxCu
+	 xGmcaPdYk8OAL7J0nxNnCaVffWCOY2R/5EEdbUSbKLs/mLyd+h4GsH1SjXctYi6nGttXX
+	 iNbn+Zqjpjzr77AyQ7h78OXmp8X/DgrR+O0cx0UApFtv3IPYcw8ljmtKlHuJhHwbNOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzyVG3fx;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HQyFYiT+;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F83A606A31A
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 07:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F83A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8D7606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 07:57:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8D7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzyVG3fx
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3282db206d3so728651eec.0
-        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 23:56:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HQyFYiT+
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a456f1491so1333939eec.1
+        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 23:57:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798012604; x=1798617404; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798012671; x=1798617471; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xOV+Y98F2jIqpIhfYA+3g4kGdzow7ivQkeAVfaOa2b8=;
-        b=mzyVG3fxzDR/jM+UavGqG96o1yqunEf2/jrQAXUX6e0iPoBg+B9dAy6DEEYg9lHs9d
-         0wdqbcWc/goHfhtHFTsBrmUAJJBM+uEygOXjys1axjYV26biTf7BJ5yNLszk5rX7LBOr
-         yHcTqgEPKcewXXaoVGVNKl9Nlc4KKSBsd6Oi5XhjZtF0O4dnVUrUbzEv3jzFSgJbZp2h
-         2nSOGG92+V3pyCAquns1Cfxgeh6vzzOF795je9bizbrfKCwWMZD33FZ6JvcOFmSNGd1p
-         lPZXlY38KvJSdR+cb/a3OUZuB3DgjqvZoa/+UdvtA4c499IXTY/BAYmr3A+prHbWS573
-         VgfQ==
+        bh=z574fPOUH93LS6agf606sQvm2OM9D78+OxBX73XQBto=;
+        b=HQyFYiT+rcYsvuc9pDxoVEBM0UNGqtydwjFf/iURvKaH0SZIHyRfrY08uZN4jMm6eH
+         Q3HDk7oW39dlOjsSU/Jv34DBf6eCcMGUYeZNo3V38dryeILH0zvyd60c893LjeeK5U3g
+         HWHtIYCGHqSnKxT/qGWLKo8Gkr3EkwuyIBkNaxAQfu2GBQg8xfrqAl6X0TIbaTkJo3UV
+         X5z4jZZhbrQMTpAJ0D8wJIEvkXeIqngj3EGKRiUE8wj+z49rOWMjKUXfgzkDcVC8u1Mz
+         n26bVHQmv3XTM3Tm49Xd9TlPML8bLwizP0CRp3r20KvZo7Z6LzzqreeUI8Su6dUGOPe4
+         NI5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798012604; x=1798617404;
+        d=1e100.net; s=20260707; t=1798012671; x=1798617471;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xOV+Y98F2jIqpIhfYA+3g4kGdzow7ivQkeAVfaOa2b8=;
-        b=gPYS9GnAMx6/5tNidCOhMbRw802DdYsuDh7/2wVB3Sh97wyYlAuiJfxyszF3e2Si+W
-         DSvvQzM494tNAHAdjKuF8y2q7v3FdIe0XaKWL14w/cXm7KmBVXU2JUJtztTrnwdlZNMq
-         fllStz0iqr6cPIe344wxhr/e/2TekvR977fE4kW1n24cRSil4znL+viP48SSnJ9wXzyp
-         vimzltgjMBKyMjcBfAVACLQGnFiy3dP0izFCGpCYka7BB2V0s69m/uDla746D/8uMflo
-         AFRtHS5xFNnHQNSf/+IneQSnUxjRrpBskOymrsYA4+d56UcZnJ0Ey4KVBBthjLYkevw8
-         4kiA==
-X-Gm-Message-State: AB4q+uG08r/Ahry+pgzQcpBldCW0OVEspIqZfURkLWLj75jA1Y3zDq2p
-	bESqLLU/lk3s3wM4oVfotBbAmV8rN06h2UVkuUZg/hkqHr6IcHlYn91U
-X-Gm-Gg: AZFdTZc6T5oUZywufpfbXJBXhiAkl7ytgqmY5Fb8tffNqSN4RPLBvkuA3cML2s9pkNL
-	jfVjP3de0xGAGvuthsmHaNvAbK0AmoN0iVWBd2Kuu16jeH/PqGuf0oGkuwmpfgl/g2qKN5ykyxk
-	NsrscDuYE9vA/vqiJMHPXifo86XXH2FAhTZy8U39/rkrqfq7mTgpl0DmiTFYwQmy1SVwk9Pp1Mj
-	0WVJVbJ4izu23WoLAYGi9Be7+q1CuTrgAjg4jFywWw2mz84tzFJpxXYzYLUc7PD5le5kSZr2esO
-	4KbNeD2n/4Je0MD8l8cFZF3GvIOv1KLSxTDqniVvbDYpyJMMe0FYcOra+/Ahps5XJtwpv+lbc6X
-	uxSyiweYsuiKmLNIdxgBfh2n2PEWhXFVotrNHiAbJ+PESgWb4FL1Yvl4FF5u2RiIS9PyixtdQV5
-	MoKK1pevu/RTUWop/4vZ7D/j3Ycij9QhGGaeDzJWJ81J9g7MaTmrxewVwoNjD55Q4CKDQsmtrRl
-	D7sZFmXKlFVp3AxwJxkXVX3WQ4PypfdlYF098jQNSNDDbki8EIrLrjf0u4UniKP91NUnhwrPHyN
-	p7rgoKcGOJCgadHougLdz2CKcJI1I+ZYqG6N5x3XI2z4bEEIC0NGc7iixspOPQ==
-X-Received: by 2002:a05:7300:214b:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38b2790fdcemr6792988eec.16.1798012603526;
-        Tue, 22 Dec 2026 23:56:43 -0800 (PST)
+        bh=z574fPOUH93LS6agf606sQvm2OM9D78+OxBX73XQBto=;
+        b=tCEWluxnX1peKXVNXNU7CqezKcc7EiYQHyLBPXCDAOAuJVhe48A25Pl3ATIBgPAX+j
+         dTlVLd5QIOZ4jTgo/rmraG8yZuvUh8g7w+UratXIUKddh1ken8UehZ/b3QfKBkzjPy9S
+         0xUz3Z0IKp+mMq9DK77P9CmjTFxIq09BM8f8YURtXIGOM3vEkWfxbqNLSBMaHcz+amgU
+         CV1TTs2zhTlISLEKzpZQSnQLFGMBOWBIviIR1STh8sWhh7FALfZ8Nu88IQzKzNDlGRG+
+         10fDRDX25A3/A7jP3uV4Ojm5Xpv1yNQv4dHa9Iju3vL6+BSEWsb201a7ouX5HMN0QBat
+         bOOg==
+X-Gm-Message-State: AB4q+uHzsPjaiSLeUaCvwTZfXa4WO4h+GMyGTPv57RNgfc69FwBpLjcM
+	8I8++IFW9AibREUJHyA6zaLV3n0jP3AJrdrg+lZPpFYwxuHoPObIIwZF
+X-Gm-Gg: AZFdTZfNDpWJThbRV5yS0pT9kShop+CJVxYN1XyXVZtZwrGr4G7imI87Gzumz7qyvAR
+	LbGGGoMQ70KvbnjPpuyo2nSHjAjbqLemEs6+VnYvCJ41UrjBYtG0bvmMKyE2oYPx6vohmWFUQyc
+	6EA6q/NYaJYCafCg1Z54s73JZs7xSRIPiV/HT/utYJkc9jQMgn5ED4/nbumkbIpZyIbjMfiJghw
+	irds0qjDrIfPyRHC1JT1QYpBM5/HgHwVX6e335mh7YpDBXpPP3VWSMlLhovwfo+O5h9m6i3dyOT
+	fkBT9FrO2ol9HBpP8ELALIn2S6925nZvmUlfQVFHmty8MpSBif727DkV3kM18WXEyDwCV692XWk
+	ncaWZkLEi1u19GQaq5dEptDFBTv7ET3wl2VkJcftFz8CkdAnUM7K3yHED//X3qCZJ+dLcAVs6H/
+	68Rwzbhe+o81Nt/i0XTD1TbjLegCcVpO9dTkxzVa9C9ZIQZ65OPeOo684LPRjUK7PG5dOhzAhdU
+	RTs7satwQhaV196vYcpN4cjHJR2hQ9ajOX4v0dFSoIQBZo3B74hLFJhkMPT09A8hR0rgvOMhECS
+	w0ukO0D41P2cCenT+/jbeM7qaZtA/TczT03tSLhK7XwKQkzZrPiZ2U1uC7ovhQ==
+X-Received: by 2002:a05:7301:4195:b0:38a:5951:97b7 with SMTP id 5a478bee46e88-38b148088d0mr7315542eec.2.1798012671085;
+        Tue, 22 Dec 2026 23:57:51 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm3809084eec.16.2026.12.22.23.56.41
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm40067350eec.14.2026.12.22.23.57.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:56:43 -0800 (PST)
-Subject: [PATCH] scsi: lpfc: Free vmid_priority_range in
- lpfc_vmid_vport_cleanup()
+        Tue, 22 Dec 2026 23:57:50 -0800 (PST)
+Subject: [PATCH] scsi: be2iscsi: Fix memory leak on beiscsi_enable_port() IRQ
+ failure
 From: Alex Guo <alexguo1023@gmail.com>
-To: Justin Tee <justin.tee@broadcom.com>, Paul Ely <paul.ely@broadcom.com>,
+To: Ketan Mukadam <ketan.mukadam@broadcom.com>,
  "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
  "Martin K. Petersen" <mkp@kernel.org>
 Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:56:38 +0000
-Message-ID: <179801259878.3140591.18386061914640511154@gmail.com>
+Date: Wed, 23 Dec 2026 07:57:46 +0000
+Message-ID: <179801266651.3142210.6155767892438769334@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -92,64 +92,45 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 
-lpfc_vmid_res_alloc() allocates vport->vmid_priority_range with
-bitmap_zalloc() when VMID is enabled. lpfc_vmid_vport_cleanup(), the
-teardown helper called from lpfc_cleanup(), frees qfpa_res,
-vmid_priority.vmid_range and vmid, but not vmid_priority_range. The only
-bitmap_free() of the field is on the lpfc_create_port() failure path,
-which runs before the vport is registered.
+beiscsi_enable_port() calls beiscsi_init_port(), which allocates the
+io/eh SGL handle arrays, ep_array, conn_table and the CID tables. These
+are only released by beiscsi_cleanup_port(). If beiscsi_init_irqs() then
+fails, the cleanup_port error path calls only hwi_cleanup_port() and
+leaves them allocated.
 
-As a result the bitmap is leaked for every vport that had VMID enabled
-when it is deleted, or when the driver is unbound or unloaded. Repeated
-NPIV vport create/delete cycles accumulate the leak.
+BEISCSI_HBA_ONLINE is not set on this path, so a later
+beiscsi_disable_port() returns early without calling
+beiscsi_cleanup_port() either, and a retry of beiscsi_enable_port()
+overwrites the pointers. The allocations are leaked.
 
-Free the bitmap in lpfc_vmid_vport_cleanup() and clear the pointer like
-the neighbouring fields.
+Call beiscsi_cleanup_port() after hwi_cleanup_port() on the error path,
+the same way beiscsi_disable_port() tears the port down.
 
-Fixes: 5e633302ace1 ("scsi: lpfc: vmid: Add support for VMID in mailbox command")
+Fixes: d1d5ca887c0e ("scsi: be2iscsi: Add TPE recovery feature")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-
-    Evidence that the bug can trigger:
-    lpfc_create_port() -> lpfc_vmid_res_alloc() allocates vport->vmid_priority_range
-    (lpfc_init.c:4659) when cfg_vmid_app_header/priority tagging is enabled. Teardown:
-    destroy_port() -> lpfc_cleanup() -> lpfc_vmid_vport_cleanup() (lpfc_init.c:3065,
-    lpfc_scsi.c:5476) frees the other three VMID buffers but not this one; the only other
-    bitmap_free() is the create_port error path (lpfc_init.c:4861). Every vport delete,
-    unbind or unload with VMID enabled loses the bitmap.
     
     Similar fixes:
-    - dc8e483f684a scsi: lpfc: Fix memory leak in lpfc_create_port() (same VMID allocations, unwinding of the same buffers on another path)
- 
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+    - 4e2bdf7a2b84 be2iscsi : Fix memory leak in the unload path (same driver, same missing beiscsi_cleanup_port-type release)
+    - 0c88740dd207 be2iscsi: Fix memory leak in beiscsi_alloc_mem() (same driver, error-path leak of init allocations)
+     
+    Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/be2iscsi/be_main.c.
 
- drivers/scsi/lpfc/lpfc_scsi.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/scsi/be2iscsi/be_main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/scsi/lpfc/lpfc_scsi.c b/drivers/scsi/lpfc/lpfc_scsi.c
-index 3f39cc065029..d0f5d771b24c 100644
---- a/drivers/scsi/lpfc/lpfc_scsi.c
-+++ b/drivers/scsi/lpfc/lpfc_scsi.c
-@@ -5484,6 +5484,7 @@ void lpfc_vmid_vport_cleanup(struct lpfc_vport *vport)
- 	kfree(vport->qfpa_res);
- 	kfree(vport->vmid_priority.vmid_range);
- 	kfree(vport->vmid);
-+	bitmap_free(vport->vmid_priority_range);
+diff --git a/drivers/scsi/be2iscsi/be_main.c b/drivers/scsi/be2iscsi/be_main.c
+index cadcaefaa8a5..c7c724df53db 100644
+--- a/drivers/scsi/be2iscsi/be_main.c
++++ b/drivers/scsi/be2iscsi/be_main.c
+@@ -5359,6 +5359,7 @@ static int beiscsi_enable_port(struct beiscsi_hba *phba)
+ 		irq_poll_disable(&pbe_eq->iopoll);
+ 	}
+ 	hwi_cleanup_port(phba);
++	beiscsi_cleanup_port(phba);
  
- 	if (!hash_empty(vport->hash_table))
- 		hash_for_each(vport->hash_table, bucket, cur, hnode)
-@@ -5492,6 +5493,7 @@ void lpfc_vmid_vport_cleanup(struct lpfc_vport *vport)
- 	vport->qfpa_res = NULL;
- 	vport->vmid_priority.vmid_range = NULL;
- 	vport->vmid = NULL;
-+	vport->vmid_priority_range = NULL;
- 	vport->cur_vmid_cnt = 0;
- }
- 
+ disable_msix:
+ 	pci_free_irq_vectors(phba->pcidev);
 -- 
 2.43.0
 
