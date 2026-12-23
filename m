@@ -1,98 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797993012;
-	b=XNhM8Ck3M5GvWp0bobUL2YI64yGKMDVIX921iyUlXmpcNW6s7aTI+/05utgtg2jG9alk
-	 HBfUjVWrcfheyLo7tt7jEN8wbFCVSdU7hSAkHxE9treJTUf/lsrZoBMZ/NKsz1UNVdFP/
-	 Qpv1sReEX8Elvtukwcq/4zcURr+Igvgi+oQtEyqLBum+1wV+uXyj6XBAgjtaPoZXCXK3s
-	 eKOtZRZMJAiMtdhSp1I/Ulf0YAVTzqkSLnWXvhpzHBVOrTZYJ3TqEOkhisrgGSZSm+85o
-	 RDMqc+1d6D4yqe2hVuI6vk0IBfo309luB9fJzhoa4aaoWlgOzBuHZ9GFeywlwfcv2Nw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993012;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797995791;
+	b=PXT+UeZHCbwgtCutZkwA1vCXSof0ViLVouu9pNkqKCWMSdAP1DvwOe31ogcSIAgqwPP7
+	 a4lP4gD/Mi2WIJrjre2h45ytXh1fy4hvsToWENPwBU3H3vOb0eSxWiLRbg1xBhOl/df1p
+	 yArmjaobprLG5ewpU5YUb0hPRiCuidk2ypJ7LwwgXr30rd+Ty+4Fsg7Dsixb1ci2s1H6E
+	 O3+uoL9mjyk3EgOatjJIFcfsMbXbwZUypQzIPmgz4vpgqkv82+pdMTYSyBGBIPiWLJmEv
+	 +G9WOoRYtbL7taMpu5SS7jREvRmxhZVeVDcgcwMaC7iOUm72BrKmuBEkpEzMZT2CW2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797995791;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=7JWIYaNN5s4FZPqAA8I4H1/HwoWwmYura3vsXWDOB7w=;
-	b=nOEDWhg0b3XJaeB8xvDkWI/nzW1Fx31bSgJ1QnBWY8MRXACawq1ldnm1PeeNtpmYUpym
-	 A1Ibqvdk/0miZZ1vRuBj3EOsQpm8GgOmqeBvv0wz0SauBQO4KeAGXP+7EkoPUFuD6zzFF
-	 zz9zcFfxezQcStC85zQyz8QQjnf82xflmg/AtWm++yhT5dH6nPnQLOtbvGEiSRkeC8h0I
-	 AmRWTlVJksR/H92EZsKu9hHuxBmBZ9HU2TL1x8r63IheUqQvQ509XXmFdYE2wKXIxagRQ
-	 XrvWPaC4xkFIyW3Lm3HYnafk0VhIYxDzEPp794f7MpujKX15XDE0zt8L4Zaix1RsJNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DGzOXYGc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=t5m3jpTmnf7I1io+EYsNSklgEUvY8WgKQOFPOgnrMYk=;
+	b=SU+42l6LyR0Ze9uTD9jlp2zQ7UGn1tzhSqhdJpx3tNPJICEx5XqNAkedAv/Hr9CQDC84
+	 8fHykLK/YtsiqzPKI2RLOt5cjvJet2YVkn4kqov0TyIT1a8LqKZR++QhGaLNJr5EYy2Jj
+	 eKYkAqNKZkCI/pQiUqJdjemT1WIEkpxwzMFXUtI402bkCAg+8YeXuVnDy1us4C5tEyFZH
+	 aa6RHlLCVrRsRWPaEUT5xBpwXjpIORu7Y9CT0rZJPLBhHK86Xyxp0ji+mZragF3pD/lbS
+	 +uihhuMB89Co/CZrznS5vExmf5/kAu8/1Bc9yjhNuSC4fO6ct92PQAIQZ5eTIfyRu1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbfEwIlb;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 851F9606A336
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 02:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 851F9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3977D606A31A
+	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 03:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3977D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DGzOXYGc
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so19988a12.1
-        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 18:30:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797993011; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YCBjiD9MEu8YWxZ8o+AMDLE6p3j/RQwQMNwYChWjdqWSUJXK9sDGgCFNgTMOUsG7Na
-         VW1X9JGvjXd+DUdon/g8Cjlg3ZO2hg1yACqet2B/QIdUkAFk8hTmv38uU2+QciNUk7Gl
-         XBhySi9k9t2k5g1cAAHKQp9b4bllkhyDjr8sCfkzITTUz1VveAt+jnp1EfGIs1BVUR6O
-         3gNc2TsclEklOy+BAw63ggjeZZJCNiGFoB8aRb3mT96nMP2Gmwhmavt0drc+hllcJXWf
-         peiQyOwyPzuQM6KQOvP6Xm72LdeJbAgo224PobYMu4mbcb654ual+5o+vwAsMG2Pqmap
-         pjsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=7JWIYaNN5s4FZPqAA8I4H1/HwoWwmYura3vsXWDOB7w=;
-        fh=gUfsL9ppqjROwdjOOpA7gVU01au1qshFQ+BhECdF0Kg=;
-        b=UiAwRA42PA+czgtbbrzoARFvbChk+PLJBXYNwycW8k1YAVpZa+2a5/XOWwomGtCC6+
-         VGsoWt4Cz9olOlzXBunykUyqUbSEI/l6lf1zvlMYbT3h7wb9vfFmMRDnHx4QZEDn1puB
-         QOmk2IX2F/rHIApbuskB0EjggTin/7q+w6cTgo9Pv+0mbk5SJU0Tg6leaOs02bclGwQ+
-         wsbK5DgmPUl6eagHUs3gbkHfGor3XuaKV6H1XR1+Lr4eTi9zhsYEaGn/xl4PRjhe9o9F
-         sZhEqqnlwtC4BHi9MbcHFNhJBTHsiHbC6SA4Te3q3fWM6BN9hDH0CYU+zDXpsYBzNZ9G
-         xOuw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbfEwIlb
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bb719a2acdso869498a91.1
+        for <linux-scsi@vger.kernel.org>; Tue, 22 Dec 2026 19:16:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797993011; x=1798597811; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7JWIYaNN5s4FZPqAA8I4H1/HwoWwmYura3vsXWDOB7w=;
-        b=DGzOXYGcgKpK/HIL9cwOhnxIdbkBW0H5UiS2YsbgGxMn0x1R8DdcIQbULp4QSlrrH8
-         Ah6//POZfimdDJBP6uDpTtCJ/4DVrP0/rmKtkvNPQEWKdUyQl1SR5RMnL0c0xM4WSSsg
-         n7k5gSqnd1FI1T3hDw7Cu17X7VhGy5jF+E95Kmx7ZlV35NPFDegpUuWH1lLJC6vbKJ3B
-         3efGmuCfO10YRDfjBgcBzGXIr1AEorJALwy5rHkOpel0zPAMXORtQxdOztyWqhXod0Sd
-         4Ub1Nw3gF7uQ/XNEL20X12IbEha0jmtGLlT91sB/CUODgPrl7KuMQfg72APnoOTKtvyR
-         sYCA==
+        d=gmail.com; s=20260707; t=1797995791; x=1798600591; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=t5m3jpTmnf7I1io+EYsNSklgEUvY8WgKQOFPOgnrMYk=;
+        b=RbfEwIlbDgwJVfRVDqyByjIHmCVL/n2fhELyytj2cwDe9Wo6rOsAEnJ4uDlpr6J2Ci
+         XKRReJd9kq6JhpjcjHpQ7UrGNQTVXOs8UDlH4pMKFLR8W7R/DMi6Im9MMsjV6nnVeFRG
+         LNhWUwJ2paLdTctkJ97EfFQWFOXR9X+VX+B8qS3Afafn5255StmAbArvciALNR45Xn+C
+         LbjWDOZh5VFXGP+Qlb18FExd2qRGWQjmkhJO38QrMK/F94uZ/AR9x0qZmlC8ptwfrSnb
+         tCNQFXVymLlOIUvsVy2npcLX+/4tfBfIECC2BVSaz0XPClOhoW4HZNH1bPo8E614iaZs
+         l7tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797993011; x=1798597811;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7JWIYaNN5s4FZPqAA8I4H1/HwoWwmYura3vsXWDOB7w=;
-        b=DHeTINEw4lhDswhsgXw83tY0tPGYRqfjeNng06J3RCEWHyvqZNFp00WmxEXV2T1V7f
-         /6du1KEpiEhZxwg2efVECKk2QNbJFtuHtVWSPLTUZPcQtxbUoJI7UAzGSr2/do37pWaW
-         vyJ/Qf7WDjc5NT9p6GwcT1S+KnV5puqDdA+Xx22TQwujCb2NkdwZ9gi8cXjSZi0ISwA6
-         CXJCWGJ5OeyfMhp1tFJh7HvnE8+T53I3OkOVfYnABGv8lFc+os3ecPwAdHKpyhrSp2Ob
-         wS04KEG8dFwKlplSotWlDzbQZp2SrpI1Jl6Fl44pHFrAdg9Gy0HjryyoZWmv/0azro2j
-         6fAQ==
-X-Gm-Message-State: AB4q+uHmgWSmRyhLi9bYxmNLPcDNgJ/4OYw07e2StunNzhW4xOfWUESo
-	+1FSOpwGNP/kyj69KKzR/nyIk2JFJo5GIMuEZV3U1UfiRcFXNeSmGPG9H2X2tjm+0B5qlNHUUX4
-	jgh6Nnt5mQ2P8h3F9c9IMPQJh4kGr8mK8P5JFLf36ucX1MkVRANNxHltytkE=
-X-Gm-Gg: AZFdTZeIaKGZcyQew4aar2rK7Lz9A2JbHcg1VUz+UCrDyJ+eAREwcLQqFP01FYCDyM8
-	ArdND1GmxPSjp7IFjUdR9LI2WH02rTwADK+xxlC2JaY9FUTfDcg7o3PJQ1cZ+GnbGNXd9o1QIQS
-	2Hp57GpISEfUSpjSSLf7We4661NQ2xyE0gKKQIOX34+7GBK4UJY/U3uKUfbxpY6o8plU75xD0fu
-	KTNMqfMgdl1JQa9TOd5fr2fkn7uXHMAwZCiJ/dn33cgqh9ga26B73ypRW3/VwJEmYDi8pDZcs2p
-	p+HMAVqP6m853K94OW3OMKO7Pf5Q0DAEYl6RVw8dVLL1fkQbu3p/bhRFJkH2z5OXv0GP7xb7WtP
-	6ii8Lk0kUHtJnNqOFhw3vBNEj/XL7BGBtfUDN0cJHBiofVJuIN09dG0dwWt8=
-X-Received: by 2002:a05:6402:190d:b0:6c1:ea17:60f1 with SMTP id
- 4fb4d7f45d1cf-6d2b4b19cc8mr122625a12.17.1797993010539; Tue, 22 Dec 2026
- 18:30:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797995791; x=1798600591;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t5m3jpTmnf7I1io+EYsNSklgEUvY8WgKQOFPOgnrMYk=;
+        b=uzLdyTALInhUqVdtRtIpcbrjCPtejuAwgFMQIeWSHtcynG8+5jJ5stQ6mOSoO9cqwv
+         oOf8nZckb2J+awYcVF+r1Z0hCsfmHgg3xDSujCXbfjzCPrqsTZP9ssLycatdKvRc4bgV
+         oTdgbCh8REzV7xe+jIvVmP5K6TBsmq3Jic3IITfQvQtH/ePM5dohYGSdUJ6x9V2U+tai
+         EvWFLYjjCJomsKV5NoP17YA38NBIvgUshGxKVYTchklwfd1Fe/XFO/lwVFjFOd5ANUnx
+         L1JONFHCuvb3DniRIE/OzV1hsXtLLn/8ltX1rKsVrppEonyZMl0f7s1hj4Vgv9oGRlSz
+         Y+eQ==
+X-Forwarded-Encrypted: i=1; AL+hErFOw9+vIq4/dnNgxzfpjpO+j0ilawWFjOHUMS/L5eHlrn4lcGcag0lMq865z+GwSjBgbZgR0WSK0FXx@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKxwyJ1hqPqIgYrzX4JwoTzo/ORlhLxYweSI32jKcR8W9s457h
+	yyHPN6tpc1zdAQouu5LC3qDTkHoH7/g9uSmI8BLGfUrcrLLjYCfBROZd
+X-Gm-Gg: AZFdTZeDf52c1VnkPzXhpKGTJx/vCiULpZo2/9Lk755l87W2b6ulGdXLe1HJAo5SsoS
+	IPw9hDlMrMC8KDiv3l9WmQkDDag8kP602taJl+JuOHnw7EVYllBBYplYEcvIgI6PQQ5EG5jC71h
+	e78sDrvsXW3mK3hld/i1j7iPJu2qI2fiMP9cKw0QTIcvC3aWSR2M9Gx0+e5NEnPp+VM20U2MYdZ
+	Xjfwyok78Ukwc1/W1+i8nOg9SR4VIacNRpd1hw93GsY7iHnHOxDw6y/OHvDrxYVGq+azyyYN1Lx
+	Rk7rCfO1aLuIfY+GxzC0i+iuJV/Amu8hCrYQe0I1zo5wSylUFjgVTTLytIQWnAp2gAlt2+joZZg
+	c9V0THJwD6c0D0lk9fVIRkA/1FO5WODffsuOlqz/mOvJP6L3w5C9j/8GhxFhzEsxD7clsgl7Xn1
+	rA29J5dmj28PxlArvGRlGCvVNFPYkbcCBEx6QFt3wYrbsDukh9WkCJK/VZkNY3RbDqaOGWbhGix
+	oXsXj1gnJTTKQeBG/1sHkGpz/wVJMyPVh4FKlVasKiaO4P7cEyiY0dELqIRkc983GXY5IZ0qGdq
+	W8KJS3xvnkh3l/WJicClEK6VrOqXYYIHotjuqSn/Q51iNgSFPjCU8oPAuUxZNuuy6A==
+X-Received: by 2002:a17:90b:1c09:b0:3bb:8308:2d47 with SMTP id 98e67ed59e1d1-3bbbb438c24mr3898704a91.10.1797995790569;
+        Tue, 22 Dec 2026 19:16:30 -0800 (PST)
+Received: from jm-X870 ([2001:e60:112c:7e44:d170:748f:54de:f870])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3casm9555405b3a.16.2026.12.22.19.16.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:16:30 -0800 (PST)
+From: Jaemyung Lee <ldc.jml@gmail.com>
+X-Google-Original-From: Jaemyung Lee <jaemyung.lee@samsung.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bart Van Assche <bvanassche@acm.org>
+Cc: Jaemyung Lee <jaemyung.lee@samsung.com>,
+	lsf-pc@lists.linux-foundation.org,
+	linux-scsi@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Avri Altman <avri.altman@wdc.com>,
+	Bean Huo <beanhuo@iokpp.de>,
+	Hannes Reinecke <hare@suse.de>,
+	Jiang Jianjun <jiangjianjun3@huawei.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>
+Subject: Re: [LSF/MM/BPF TOPIC] UFS driver architecture: defining block and SCSI boundaries
+Date: Wed, 23 Dec 2026 12:16:22 +0900
+Message-ID: <20261223031622.197626-1-jaemyung.lee@samsung.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2026121929-emboss-arrogance-86d4@gregkh>
+References: <2026121929-emboss-arrogance-86d4@gregkh>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -102,36 +112,124 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222122110.689729-1-powenkao@google.com> <20261222122110.689729-8-powenkao@google.com>
- <sashiko-outbox-284269@kernel.org>
-In-Reply-To: <sashiko-outbox-284269@kernel.org>
-From: Brian Kao <powenkao@google.com>
-Date: Wed, 23 Dec 2026 10:29:56 +0800
-X-Gm-Features: Aa3M54rVVoyjHJtxkRYca_28pb57XHQAHQqxml254UfL_FPB2FcFPR7oiVjJ-ac
-Message-ID: <CA+=0d2ZzZT3o7Y0HUH9_rBC=RTQCJcjdCsRD1yLq3n44XX_2jw@mail.gmail.com>
-Subject: Re: [PATCH v2 7/9] scsi: ufs: core: Disable W-LUN runtime PM during
- error handling
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 12:35:37 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can disabling runtime PM on hba->ufs_device_wlun allow consumer SCSI LUNs
-> to transition to RPM_ACTIVE while the W-LUN supplier is still
-> RPM_SUSPENDED?
+On Fri, Dec 18, 2026 at 07:17:58AM -0800, Bart Van Assche wrote:
+> Below is a summary of the problems with attaching a standalone UFS
+> driver directly to blk-mq and bypassing the SCSI mid-layer, ordered
+> from biggest concern to smallest concern.
 
-Keeping as is. On non-fatal EH, wlun_dev is already RPM_ACTIVE so
-rpm_resume() returns 1. During fatal EH, consumer I/O stays blocked by
-host state and tagset quiesce until Patch 8 activates wlun_dev before
-unquiescing. If recovery fails, the host stays in UFSHCD_STATE_ERROR
-and all I/O fails with DID_ERROR.
+Thank you for taking the time to review the code in such detail.
+Your comments on recovery, sense handling and what we still need to
+test on real hardware have been particularly helpful.
 
-> [Severity: Medium]
-> Does disabling W-LUN runtime PM also cause a racing system suspend to skip
-> __ufshcd_wl_suspend()?
+RUFS is a proof of concept for a UFS driver that uses blk-mq directly
+while keeping the SCSI command and response semantics required by UFS.
+We posted the RFC with only basic I/O working to get early feedback
+on that design.
 
-Keeping as is. On recovery success, Patch 8 activates wlun_dev before
-releasing host_sem so ufshcd_wl_system_suspend() runs normally. The
-remaining window only applies when fatal EH fails and leaves the host
-dead in UFSHCD_STATE_ERROR.
+We focused on EH and PM in the proposal because I thought they showed
+most clearly where SCSI and ufshcd have to coordinate. I agree that
+the deadlocks we cited don't establish a need for a separate driver.
+Your replies made me realize that we need to look beyond EH and PM
+to judge whether a transition could be worth the cost.
+
+On Sat, Dec 19, 2026 at 12:53:02PM +0100, Greg Kroah-Hartman wrote:
+> On Fri, Dec 18, 2026 at 07:17:58AM -0800, Bart Van Assche wrote:
+>> - Block device paths: moving away from /dev/sd* (and /dev/block/sda*,
+>>   by-name symlinks, Android fstab/vold, and udev SCSI rules) to
+>>   /dev/ufs* breaks existing userspace and boot configurations.
+>
+> This alone should be a non-starter.
+
+I agree. A kernel update must not break an existing system.
+If the block device paths change, I don't see how we could preserve
+the full userspace ABI. RUFS cannot replace ufshcd today, and I'm
+not proposing that we switch existing devices to it.
+
+The experience with ub shows how much of SCSI we might end up
+implementing again. Even a successful transition can take years.
+The old IDE driver and libata supported many of the same PATA devices
+for over a decade.
+
+If a separate UFS driver ever proves worthwhile, we'd still have to
+preserve the existing userspace ABI on deployed systems. That could
+mean maintaining ufshcd for a very long time, even if new platforms
+started using a different driver.
+
+Given that cost, shouldn't we start assessing now whether such a
+transition will be necessary?
+
+On Fri, Dec 18, 2026 at 07:17:58AM -0800, Bart Van Assche wrote:
+> Linux requires stable userspace ABIs, and UFS has a large deployed
+> userspace ecosystem (Android, ChromeOS, automotive, embedded):
+
+The more systems depend on UFS, the more careful we have to be about
+compatibility. I think that also makes it worth asking now how well
+the current design will serve those systems as UFS evolves.
+
+In the original RUFS RFC thread [1], Bart Van Assche wrote:
+> Huh? As long as I was attending JEDEC meetings I insisted on using
+> commands already standardized by T10 and *not* introducing new commands.
+>
+> I do not want to give UFS vendors the freedom to introduce new commands
+> without coordinating with a standards body that has more experience with
+> the introduction of new commands, e.g. T10.
+
+I fully agree with your concern. Vendors should not be free to introduce
+their own commands without coordination with the relevant standards bodies.
+We should reuse existing T10 commands wherever possible, regardless of
+how the Linux driver is implemented.
+
+What I would like to discuss is the evolution of the standard itself.
+
+UFS 4.1, section 11.2, leaves room for UFS Native Commands but defines
+none. I'm not suggesting we implement support for undefined commands.
+Even if JEDEC defines them, that alone wouldn't justify a separate
+Linux driver.
+
+But as UFS finds more uses beyond mobile devices, I'd hesitate to
+base the long-term design of the Linux UFS driver on the assumption
+that JEDEC and T10 will always evolve in step.
+
+Given your experience at JEDEC, I'd be interested in your view on
+how much effort it takes to keep the two standards aligned and
+whether that will remain practical in the long term.
+
+Even with today's commands, we have to decide which layer should
+control what gets through during recovery. Normal I/O can wait while
+the SCSI host is in recovery. But if the PM path holds a lock that
+recovery needs, waiting for START STOP UNIT can cause a deadlock.
+ufshcd sets SCMD_FAIL_IF_RECOVERING so the SCSI core can fail that
+command instead of making it wait.
+
+When ufshcd sends a NOP OUT to check that the device responds during
+recovery, the opposite is true. The command must get through while
+normal I/O is stopped. ufshcd uses a reserved command for this and,
+after quiescing the blk-mq tag set, reopens just the queue of the
+pseudo SCSI device.
+
+These are reasonable solutions to real problems. But keeping UFS
+under SCSI has a maintenance cost too. As UFS evolves, how far
+should we keep extending the SCSI core to accommodate it? Is that
+the best long-term approach for both UFS and SCSI?
+
+If we eventually do need a separate driver, how much harder will
+the transition be if we wait until then to start evaluating it?
+
+I'd like to look at that question now, together with the people who
+have built and maintained UFS and SCSI. If we can address these
+issues within SCSI without adding unnecessary complexity to either
+subsystem, I'd be happy to work in that direction. If we agree that
+a transition is needed, I'm prepared to do my share of the
+development, testing and long-term maintenance.
+
+Would you be open to broadening the LSF/MM/BPF discussion along those
+lines? I realize this may mean rewriting the proposal, and I'd be
+happy to do that.
+
+[1] https://lore.kernel.org/rust-for-linux/94ee6bd1-8126-4a99-9b9c-d58e16fd9d9e@acm.org/
+
+Regards,
+Jaemyung
