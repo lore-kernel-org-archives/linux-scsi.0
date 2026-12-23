@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026568;
-	b=s3GjhruOErWXYuVWSdDiisaEqY3GKuwxcHgBfVap1JTnKKQMZLbKNOjrkszcUvo2n0gq
-	 YkayCI1uQxOGqkSKGq1qAj4KisYWl0mHVtpKJNULFrbivLVpE57eRcu7QIBttWcYseon3
-	 RAwWciFt7/ZLRQ3wbSbXY+gH8luT1yPxMIDh0uNraKZOh55jHFeu8EeZB1tVQyMBTZIxq
-	 vcJ4sQkeFCqWIOGShgfN3X0TZh1oWa82rHpbQp2VBzMGMlTd2VRCgeRd+Jgzm98WfITd6
-	 fehKBsOBVH7twr3MCk2eapGjsQeK7KrciBQeg+Gi7AvZZ5EZ5gAWnQ9x7043QJ5c8EQ==
+	t=1798027109;
+	b=xMM++LiODB3DLdoJzWx/uHE4gLgBfmrKsX+ykyenZQ0HUI79R64uu+3ciWwVISppCS34
+	 Ti8/RX8o5CNg9TFbdSD+OQEC4MdzU0eaRgq6jsOxHmhAxW+i6QBu+6xL/yYhJRyk2QdMy
+	 JKpYIIEqu20L92/FRMZ+FXopDOe3lNjDFBgNWL6RwE9CQXgRNcR/eYidyeihYh+JXBXc/
+	 ZbNm3n6KtvywIndNiMrEN2nfXu9mZn2YijC/V6pZfReBphnFRXEC1D1qY3uTI7gIBUvU0
+	 x1OQA2pBLYU6/kIVPmK4TwGTlh0qqU27usP7zVwo9+svKedDjiYuYcTk4XUJcN22GVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026568;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=B6h9M+761lfwFimwCMquegYcsmtf/iPvUw85OVSNK04=;
-	b=DjgcgwGhth1WAR2xacS3IlhnerAoQSTvE9cOn/v5Z2nuL76pESgAxftWyF/IXYAvLU0Y
-	 DlnQjOU/n9Ucv82mfHw4zTiW0WGN4fKU7KrDLHmckzSFdblm2gdc1SJFsXncvTLHxN6N5
-	 ee0jx/cq1wCID8YhSbLYktu6dWufbPziM9Yuel4Bg6ArseDPw+eVqm3v2IuU6MdcAiiZK
-	 0sMIlmZoL00gj4zQYvoYqteF4Bi0k9ttn/d1uU8+T98HorKAIOVU4JFT5AJINAjk1ErgV
-	 +qsFvPVXgfqkx3UoSBUPbGeD6ntxfbSUot9T2oOv5KB3zDFueJvuGCOrd2US+cCJS8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027109;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XpHnMhoHgCauzzeD/tzIlfakFuLTdmtcm4+q/BEqvqc=;
+	b=SZjQL+hw+K+zK9Hlj2WVdzOjMGxM0yIPkZlT9mR0+6peVwQ3suGRPOYEHs/IzoKTEHpI
+	 RhPXB3kgVwILhn442X5S/0GCQU7qD4Xor1uE5ne9a9E5Tu+3TSP5V0kpCZdSZkH1HgsI+
+	 NjxPzATUff5yEgMUM7cjo9QYwbSSsW/Q0u8vXbY6ojFj2y/6JvdHvT4R8Pjn+m8YASZg7
+	 LSsvklH4RIXTSKjprt/l/m3K4rSe0ZcNhlik/2O1Cpd6hW2FAXwV1Od+7tCZOOPS0QWZQ
+	 0nYy0VMZSNGZdftR9B3KFP2UErgqHtR2mfUYqFFRd6J1tMAvz/3gMFxBWm8baQq3oKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aikHQ+bs;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i1Jkt2zS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc98Z+2t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234CC606A31F
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 11:49:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234CC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C1C606A337;
+	Wed, 23 Dec 2026 11:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aikHQ+bs;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i1Jkt2zS
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNBSg7U4125997
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 11:49:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=B6h9M+761lfwFimwCMquegYcsmtf/iPvUw8
-	5OVSNK04=; b=aikHQ+bsQG8kRoQVCSw7gI0bdnqx4sp3blaYRpgHD5dT0oioQKc
-	xXakGFyz7F4d4zViy8ubQwxBytB1Xv73Yy7RPQAeCxciJAEW7WILb2fjvf3hNk+i
-	BCoRM0gYVuSC4n9ZX6Zbcbkc4BPSBzOhIhxVzYrxYsfx2ZEVYtRhCHdhWzgU/X+D
-	VAKqbHtMXIMa6kbhnI6lK7It2VFHYoAPzcyvorDXpBCmny5rPhsaOsfESlzh3ch5
-	ZuECNo3kNCUYra8u2RigEQkrH1EUW7pAmGdRQTEt3HnJt6Ot0wJhDMg0VKEC5Qgm
-	7+QeRLXMGOeVQvXUfdAGtf0drDXDMTB9lKw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr3jp261e-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 11:49:27 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17334f36fso17008565ad.3
-        for <linux-scsi@vger.kernel.org>; Wed, 23 Dec 2026 03:49:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798026566; x=1798631366; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B6h9M+761lfwFimwCMquegYcsmtf/iPvUw85OVSNK04=;
-        b=i1Jkt2zShqXHo/+RCdAsSl4CDK47iuCbTOC2bNvDivksBIbYatfiMBxXzkj8ReqbJG
-         gLVU5qGiruNZ+kmaocp7aHYenDvBYLmjn0aTkA5XIFUZG1rtdwVMOVvWRCCBu7qpyhpo
-         S2ZGGKcsp06dX8/HxN3ZSpyVzbO/FkL9Nxiq9VYwFlI0mowHXX2TV6lGp6tYG5dntNml
-         hsnd0CG20mrNDSb8Ml6dYgLtR2d3HXxeZ8bFZz/DI8miLFXtP59K/RE9587UJSQ3JI1f
-         N4oujVkS7s0GtvSn1uspHDIFGJfEwL1b1nIxATJupGhYbwBlfXesgriJFMkQnKfrp0hA
-         znbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798026566; x=1798631366;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B6h9M+761lfwFimwCMquegYcsmtf/iPvUw85OVSNK04=;
-        b=zWl+FMoYgg6GD6u6ULqGehtnOxB3bo6kdrOO7MhEspS6thUBauQzDaJLzW/XgoAU4X
-         qLtmzwivBJdQJpnEpSSfHN/WuN2j68UGVLnSyWvpUgO3Q9XTLIjBoHq8K4pmDdGD281h
-         FN9aGSlykAWR0Wr5tMq0CyoC3pmEXzizQQT5ybOy6/kRmLpxECbYClbs+MhGNdpOQXGU
-         pHPsrktccau5kf6SLmJ5clhQnICqTnMt/k/Exb3A0agwy0E1YF+cGU6kYiePc/9fF6EH
-         7D5c7uUqciQtwwQm8j/kISEcKk5tLR1O8rMBnkLJangCm+hxWH1RY6/naR+JUmh8ELDI
-         y0Wg==
-X-Forwarded-Encrypted: i=1; AL+hErGk0Bp/qE5Cn+y284S0/9pVhnkinCQuMHmlAVfDVEVC0fka/5xZVFW0ZY/5uR4XrPhKtm124mPWcR4T@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTeL1kWYlrEy+ay43pz+rCIyWXU9Ac5y9idCCfJ95KYh8E3MyQ
-	K5nV4xQlJYTOkiZ3OTzXOGjZqgeX9P1s/AquC701/WIjHTENx0MSSwfsknG0pekTF/yCe8YYX1k
-	z+wwUTGEzdvH8er/FDm9DqsBT1V+Cjehqu/9WneD+0C42oMegx/k3qcaT0xJJ9A+T
-X-Gm-Gg: AZFdTZdPze45uGv/YA4k3R9xP+1sbeAZLd0S583bkfRj2+3uiEfBNRpyk4KAxPiKR/5
-	06vl263IIydraJzgByCSYeN8XuHAhGMNXcJOIaH93Ud1GojhMyriR5j4Gi4HtWtOnu38ZBadHlx
-	7HxdapUY9XZQIIyu5gOIKceIPhLIl6Gz6HPYRpoqeNpC6ma6bZY1VKhBBoPreg64l2lsD46x2BN
-	yNfWGhzDrMadBUxX4Or2M1RsL2+15vHEKwdedlJCT2JJhvSiyNjJNSDZi9wLyYErSmiURBb7yS4
-	0K4bnuur3PGulyABz1FKbhf93IPhkzF9R/sg5Co3CoNc1Q/GkD9RzFjuhG8yRWOJBxO4fVjCbHN
-	lx/gRr3x83zSj50m8YIN0sguZpazggwWq7dnp6rSVpmBYLRNrRWYCuskhnUE8XQFiYB9REe/BPC
-	OerRB21/ei+CCtjxs=
-X-Received: by 2002:a17:903:94b:b0:2f0:a904:dd15 with SMTP id d9443c01a7336-2f77210e90dmr42736825ad.24.1798026565977;
-        Wed, 23 Dec 2026 03:49:25 -0800 (PST)
-X-Received: by 2002:a17:903:94b:b0:2f0:a904:dd15 with SMTP id d9443c01a7336-2f77210e90dmr42736635ad.24.1798026565446;
-        Wed, 23 Dec 2026 03:49:25 -0800 (PST)
-Received: from hu-rdwivedi-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm92795275ad.66.2026.12.23.03.49.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:49:25 -0800 (PST)
-From: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
-To: mani@kernel.org, James.Bottomley@HansenPartnership.com, mkp@kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc98Z+2t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCCD1F000D9;
+	Wed, 23 Dec 2026 11:58:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798027108;
+	bh=XpHnMhoHgCauzzeD/tzIlfakFuLTdmtcm4+q/BEqvqc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Mc98Z+2t3V5Ff0qVik/zq9g32cGDOtwP+vcerfBIkIRrgtpbOLGu1U0YyQywT8FY4
+	 RMxkgGOO0qqlUpLGDZvUYgrHEyipm47+md4SpjSi9hl0+PfWD3srg43PCGDBYOCrLw
+	 uwQ3Wk5xySOUo+l+B5l8IFATmUnkIxr0/2RqUmJj1ixYQ7EnBo5xPAARlu6ckt6Gte
+	 MnS86pCXpCodYBkp4TESrYAspKrsmTcB3vXdgD7HvF7O/4BPDXSMVfra3ie4fcH6qr
+	 chP1dUPUph78tEK81qD+JW5lkG+R/CR0p/zPU0Iz4/pNFCM4brx9YFUBTn86ktpELB
+	 gVla5oXhPGkLg==
+Message-ID: <sashiko-outbox-286034@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH V1] scsi: ufs: qcom: Add qcom,nord-ufshc match entry
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ram Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org
-Subject: [PATCH V1] scsi: ufs: qcom: Add qcom,nord-ufshc match entry
-Date: Wed, 23 Dec 2026 17:18:05 +0530
-Message-Id: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
+References: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -116,64 +59,74 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=X5bHu2Te c=1 sm=1 tr=0 ts=6b2bb547 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=wrtEPkx1dks8rp9XLpkA:9 a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-GUID: gtLoQltFfPCW6V74Dj_4Ndvku-YUxhCu
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA0NCBTYWx0ZWRfX6rqvxwqcU+0m
- TH80VGW7su9XZw2DLC2ZMXyOblhykzHEBIBVAnQqPI7S8fNFzS7qiFpLTxUMAEiHJxhWDRPHdU4
- 12ApcokdmGzwKBPvDNzIl68HbxXrqMI=
-X-Proofpoint-ORIG-GUID: gtLoQltFfPCW6V74Dj_4Ndvku-YUxhCu
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA0NCBTYWx0ZWRfX4mVaIFazJwO5
- hS2tAsdYhRDTQSPAzvHb+WQlHv8M6/RKpeEPpTtFReEdcHWU1dlCgSNlFby5cf2tNKGDh4Uzad2
- inykbSNjHk/i/lAlccT9SLFEQYWkpVqvAdDtlvuzC8daj0jD1sO/kXurfxN30bL+J4GM2IKscch
- QKzMH166XXKewSQuYyGhjxOSRJ7Hv8Hal5NVApbVMHdoPE5trS3NQH3MllcfPkPl2+4jaawMSyw
- aq2Y2k/+txzHLyWFjMc6/FkUH/461iu9cSoGeRpjoTuKTTOLzwsj42bSXZvzXrIuMQ44H6ERcNm
- jk+wad88hSyhlG5Sri7IfYFAwwtZ86EKNx5btsDuksKw4juNIF+Ket78Ht75k3QILX5kILowpvN
- O6rAW7m8XpLEAtS9kN3VCEcTqLBzyU/VdlD0ej9gNYI9ynYXqh3iVInEYmNunJdlqdi4cOOFOwD
- yvL0/HOvlgIm9soRqkA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 clxscore=1011 priorityscore=1501
- lowpriorityscore=0 impostorscore=0 malwarescore=0 bulkscore=0 spamscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230044
+Date: Wed, 23 Dec 2026 11:58:28 +0000
 
-Nord's UFS controller does not retain its PHY state across system
-suspend. The "qcom,nord-ufshc" compatible string has no matching
-entry in the driver's match table, so no driver data is assigned and
-hba->spm_lvl remains at the default UFS_PM_LVL_3. As a result,
-ufshcd_uic_hibern8_exit() fails to bring the link out of Hibern8
-during resume because the PHY state was not retained.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: ufs: qcom: nord entry enables
+  UFSHCD_QUIRK_BROKEN_LSDBS_CAP
+- [Low] scsi: ufs: qcom: missing Fixes trailer for Nord UFS suspend fix
+--
 
-Add the "qcom,nord-ufshc" compatible entry to reuse the existing
-ufs_qcom_sm8550_drvdata, which enables no_phy_retention and selects
-UFS_PM_LVL_5 for system suspend. This ensures that the device and
-link are powered down instead of relying on PHY state retention.
+commit 42e0f50623e7fed8c4cbb275b9468acf74babe14
+Author: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
 
-Signed-off-by: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
----
- drivers/ufs/host/ufs-qcom.c | 1 +
- 1 file changed, 1 insertion(+)
+> scsi: ufs: qcom: Add qcom,nord-ufshc match entry
+>
+> Nord's UFS controller does not retain its PHY state across system
+> suspend. The "qcom,nord-ufshc" compatible string has no matching
+> entry in the driver's match table, so no driver data is assigned and
+> hba->spm_lvl remains at the default UFS_PM_LVL_3. As a result,
+> ufshcd_uic_hibern8_exit() fails to bring the link out of Hibern8
+> during resume because the PHY state was not retained.
+>
+> Add the "qcom,nord-ufshc" compatible entry to reuse the existing
+> ufs_qcom_sm8550_drvdata, which enables no_phy_retention and selects
+> UFS_PM_LVL_5 for system suspend. This ensures that the device and
+> link are powered down instead of relying on PHY state retention.
+>
+> Signed-off-by: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
 
-diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-index 6afb8498b8c2..7744f9baac31 100644
---- a/drivers/ufs/host/ufs-qcom.c
-+++ b/drivers/ufs/host/ufs-qcom.c
-@@ -3063,6 +3063,7 @@ static const struct of_device_id ufs_qcom_of_match[] __maybe_unused = {
- 	{ .compatible = "qcom,sm8550-ufshc", .data = &ufs_qcom_sm8550_drvdata },
- 	{ .compatible = "qcom,sm8650-ufshc", .data = &ufs_qcom_sm8550_drvdata },
- 	{ .compatible = "qcom,sa8255p-ufshc", .data = &ufs_qcom_sa8255p_drvdata },
-+	{ .compatible = "qcom,nord-ufshc", .data = &ufs_qcom_sm8550_drvdata },
- 	{},
- };
- MODULE_DEVICE_TABLE(of, ufs_qcom_of_match);
--- 
-2.34.1
+[Severity: Low]
+This fixes a system resume failure on Nord platforms.  Should it
+include:
 
+  Fixes: 5e97460df08d ("arm64: dts: qcom: Add device tree for Nord SoC seri=
+es")
+
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 6afb8498b8c26..7744f9baac314 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+> @@ -3063,6 +3063,7 @@ static const struct of_device_id ufs_qcom_of_match[=
+] __maybe_unused =3D {
+>  	{ .compatible =3D "qcom,sm8550-ufshc", .data =3D &ufs_qcom_sm8550_drvda=
+ta },
+>  	{ .compatible =3D "qcom,sm8650-ufshc", .data =3D &ufs_qcom_sm8550_drvda=
+ta },
+>  	{ .compatible =3D "qcom,sa8255p-ufshc", .data =3D &ufs_qcom_sa8255p_drv=
+data },
+> +	{ .compatible =3D "qcom,nord-ufshc", .data =3D &ufs_qcom_sm8550_drvdata=
+ },
+
+[Severity: Medium]
+Does reusing ufs_qcom_sm8550_drvdata unintentionally enable
+UFSHCD_QUIRK_BROKEN_LSDBS_CAP on Nord?
+
+ufs_qcom_sm8550_drvdata sets both no_phy_retention and
+UFSHCD_QUIRK_BROKEN_LSDBS_CAP, which ufs_qcom_advertise_quirks() copies
+into hba->quirks.  In ufshcd_hba_capabilities(), that quirk ignores
+MASK_LSDB_SUPPORT and forces hba->lsdb_sup to true.
+
+Unlike SM8550 and SM8650, Nord's UFS controller is MCQ-capable.  If Nord
+does not support legacy single-doorbell mode and MCQ is disabled (for
+example via ufshcd_core.use_mcq_mode=3D0), forcing hba->lsdb_sup to true
+bypasses the check in ufshcd_add_scsi_host() that should return -EINVAL.
+
+If Nord only needs no_phy_retention as described in the commit message,
+should this use ufs_qcom_milos_drvdata (or a shared
+no_phy_retention-only drvdata) instead?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223114805.2357=
+464-1-ram.dwivedi@oss.qualcomm.com?part=3D1
