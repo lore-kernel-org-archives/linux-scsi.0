@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109000;
-	b=e2kvNU0Dqcl3+jXeIA5MQy8efkVpyc4/hQvizs5T+MxN2Ra6C7IAk1LSVFnVTU9Xt4qQ
-	 CbcsazCUr0CRfMnceLpjH8GFIh7fsYvwJQ9xuo10789Dg98TU077LWDNbh/MtDIQFZRS+
-	 /St/EIkJS4m9Bs4whWB947RQyV1ebpsfuCu+4oMB11MN6y61z1aNgaY+S+GxexW7h2Z7o
-	 Sy4gg4Mj0m3xfwueCYj2etYO0OynwbQnhaoh1KYtfVUmHuX69WW4F40N9nL6gQRsrn+Fz
-	 qY3SYFQNj+rA4szLotRpo8YVUmES8yBerwErzyoKjr/AraDPPNkYUFthGgyQNTs8kwQ==
+	t=1798112613;
+	b=1JemH7yxp7KY/VlvDH6QrMTjiDbIuZ3kVSjoKiyn1pMLak1k09zCK+ALPwS9megvf/XG
+	 X2eJFTrsf0OSJn09o4MPMKg1FjDTCYYUmYTK5ROBRnDqccfj+1N1VqGmy1j6jJv74qL1g
+	 OahEyb93NNzK8/oHbKfsNgy4VOUVjy/1emtRcPhsma+L53ChtdvLSStVq/6E/I1mHQChy
+	 uHbQm05O6QamhLkwQjWbvysTpBJAcD4ScsyYf5etiSzN6lrGQr9wXwFtNrJqrM3zsX6ZS
+	 Iuqn1Ad5oqoZlQTKIoUbaG31OhBNAoOnesNCdBaZPKHFKgHRlqlkjCaYu+BuLcXbWXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109000;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WCf2KkiIIphLsp8H0V12XEe+U7u05hyKMMBnTb8eO7E=;
-	b=MlHVOnk+G0wHrB8h6Pgk4mmBMMTzF5SBP+2NkYA8m5icn+LwmGKc05pG6pOK/JXuXWzg
-	 /26qQVkMUzySHUP+PIB3pQqGhqWPe1BXzS/IvXiVvtFG1jlwiPEnjVP34XPkuniHiT7Hz
-	 bVfxcUa9vI2HSZvK2BPlj8Vi01r8djuyDN1OQmj7QGk4ihpRJkyKm0Mmdgv0aeb/rkBM9
-	 pi7ozM9qEbrueOw/ngzEohmSHcmbruj3yCafJiyogPp1mrX17EpqR7C0fBO5f4n7tM1EO
-	 VHREOizfmtFacfkGKS0kLS7q/O/+OEZCiLe0AQUkfD5ynLguvcAH6XuMz/QPUVeXl9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112613;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=Stm48DSyjVrM8+bPFfnEdlgk0975wW4jiNiY+W+madI=;
+	b=dve89p3sGzdmHx8AJvyqkW3KoSNJs80aNdSaU5kd4REFGPGamY6h8Q6/17RKyJVT7GnY
+	 nKVsZT+QPkrTkPFSppQHBRWyyM0IPfN112EUuR1HGvTmDWLFmQDgUFUfP7bm9aQAgYT85
+	 DxrW4qyVZEWajls8w1zZlLC8H5w3LVwAePJlW8CEvkIQ7pRcUX0liEofrzFhXlWe10baW
+	 gdTN1NFgrWpXJ3OES1/Guo251n7Cr+IosUJ5A2v5nJkcb+npjI5FAHSbTGXHiPzt4+Mcf
+	 mL+jTO96fNW+ATcPBqPeyc6KYNtnpSGJYBeYRATbROAB1YCLHRa4iWHM4epSalMFfvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dreschner.net;
-	spf=pass smtp.mailfrom=dreschner.net;
-	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=Ezp10kwk;
-	arc=none smtp.remote-ip=159.195.37.255
-Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDiYaHtD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28C40606A320;
-	Thu, 24 Dec 2026 10:43:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28C40606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E78606A31A
+	for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 11:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=Ezp10kwk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
-	s=202602; t=1798108998;
-	bh=7PjLS3/qh6XJeVifC/gKWSfF6HGR9OvcOrjO2ljnm0Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ezp10kwkeoievfSoieP3myU2ZLa+AEvDrzIilW+faZUOwCW6+a2CFbe+IK7q8mauM
-	 1AWsIrh6R2FztVcI6Xwnm6ZmeEGj3lniOrhsP9M6Lcpx5f14YU4onCPCUY6R/8hDsE
-	 M+Uaa6f9TMnuE+z/CueVvMJaJh4ppVvMs4yFj2b3d+AIAt2Q8+jm+//zL59MsIWuQR
-	 ufp6J7Zz01Y88OdC6qoINo3yiQomt9RB2RVqw8Uj2s6ALXoKWY0Qn3CgyHnJSOOQBv
-	 nBplhrfrXFEfe3/VGfKGh8zhsEeSUuzeulAstzc/m8D9kEmVg/iwH/SnVC4PIdCJ8E
-	 Q/8a8hRIpo7q1Ne7/PkZfSt1NmXa/gdZ3SLifTsHvcNIej4bCb3gMucKJAf69YJ7uo
-	 zABc/yZOqa8QUqOkWpqjC/VtVu3v0j1e+9HK6KvwLc6bZE+3Ep6LyxFbfj8pl1rPFf
-	 4neTNK1cQQtjd5WjZLZAsTlaiLiME6ekX3R2ah6fnHTCdZ65uEO1jMKd3cb9316qC+
-	 ussEwRXc7/gzbp+3vKOGEn+WquQ3xancognKySdoLypOzyvMNnPIxeDXMyp2/luCZZ
-	 JKj8f69WXixpnijJryE+EggXej2tfWTHocWmNl2imTe+7U1GWAG0zEEOM4GOhR9aqB
-	 kA7m3+ZRYoEWcwM0/iDFmRmo=
-Received: from [192.168.100.143] (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by server-g12.dreschner.net (Postfix) with ESMTPSA id 2E3005F7F2;
-	Thu, 24 Dec 2026 11:43:18 +0100 (CET)
-Message-ID: <85e19e38-d64d-47c7-ac3d-e88013d92299@dreschner.net>
-Date: Thu, 24 Dec 2026 11:43:17 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDiYaHtD
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 3A3DA1F000DC
+	for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 11:43:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798112613;
+	bh=Stm48DSyjVrM8+bPFfnEdlgk0975wW4jiNiY+W+madI=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=EDiYaHtDbxzZSbYN+YD8GCYT/lywmemsd8+JmJe2F0NZjcJHUVmhkpqvjELvgEpVK
+	 4rI5VmTo9KPVsu4o22vlYSg8PV0/vJ1IY6BZRE1AxSr9gpmVUVXLh+piyJ4q2517HH
+	 cMp6o7oQ1Pwrgl+KT96zdseKNdeS5MQ9dj3YG48jnRo81cE7ZGsBarcDs3OZNtXuac
+	 vYHHJtPEfcslloc5bEQCzLUYWWYnK6OaFiO64fJ5plq/oAkF9ABlNQuDpb2MbOE1jg
+	 HroYWnv0h7aY3TV8EIKjQrg38fcpAFtGJ9AUjLP/ZGlV/5otaavakP1ObmZcIqPkTs
+	 3UIyM926nHEIw==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 2D19024006A0; Thu, 24 Dec 2026 11:43:33 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-scsi@vger.kernel.org
+Subject: [Bug 222477] Virtio SCSI disk names swap on warm reboot and cause a
+ root-mount panic on Nutanix AHV
+Date: Thu, 24 Dec 2026 11:43:33 +0000
+X-Bugzilla-Reason: AssignedTo
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: None
+X-Bugzilla-Product: IO/Storage
+X-Bugzilla-Component: SCSI
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: high
+X-Bugzilla-Who: vivekanand.devworks@gmail.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: linux-scsi@vger.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: cf_kernel_version
+Message-ID: <bug-222477-11613-7gnoYcbcG6@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222477-11613@https.bugzilla.kernel.org/>
+References: <bug-222477-11613@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -65,42 +83,15 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] ata: libata-scsi: avoid stalls when switching
- between PMP links
-To: sashiko-reviews@lists.linux.dev,
- David Dreschner <kernel-2026@dreschner.net>
-Cc: linux-ide@vger.kernel.org, linux-scsi@vger.kernel.org,
- dlemoal@kernel.org, cassel@kernel.org
-References: <20261224094406.3659364-1-kernel-2026@dreschner.net>
- <20261224094406.3659364-3-kernel-2026@dreschner.net>
- <sashiko-outbox-287172@kernel.org>
-Content-Language: de-DE, en-US
-From: David Dreschner <kernel-2026@dreschner.net>
-In-Reply-To: <sashiko-outbox-287172@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Thanks. This answers both reviews. Claude Code (claude-opus-5-6)
-checked the points in the source, tested them in a VM and drafted
-this mail.
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222477
 
-1. device_blocked below 0: right, 13 to 44 times per 1.5 million
-    commands. v3 no longer clears it: libata sets max_device_blocked
-    to 1 and does not need that. The speed is the same. 7 to 14 cases
-    remain, because scsi_finish_command() has the same race.
+Vivek Anand (vivekanand.devworks@gmail.com) changed:
 
-2. Lost wake-up: right, but the command then only waits for the
-    delayed retry, as it does without the patch. With the race window
-    widened to 300 us, nothing hung.
+           What    |Removed                     |Added
+----------------------------------------------------------------------------
+     Kernel Version|                            |7.3.6
 
-3. Waking only ap->excl_link: with three devices, that was not
-    faster, so I would like to keep it simple and wake all links.
-
-4. Second attempt: right, but the patch is still faster. With one
-    read at a time on two devices, they did 5,927 and 5,924 reads per
-    second (without the patch: 5,258 and 5,164).
-
-Damien, Niklas: I will wait for your comments before I send v3.
-
-David
+--=20
+You are receiving this mail because:
+You are the assignee for the bug.=
