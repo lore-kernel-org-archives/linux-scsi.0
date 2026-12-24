@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105462;
-	b=Fh+9vVV2nlZgAR2P+GosJzCktvZhsdR2iQmDS/ieq3PvMLk53PWqlbv69K7hmPGwbE7c
-	 7FCFEs/9bp5VxskR12krvbrGBUwxNCrZ7PAjmwp4hB0dsUCGzwS4+CXCUTGdQasF6BuvP
-	 qDlNu48UFWQ+9Z81tVhpxdmEti8Nuj2aeZOz+U8s5SGVS6YD7LWatmFJDz3Be/ffgtC33
-	 HkOnfvuyNjGB1P3lFT6Ht/MzcqZv/OvHBvP49pENkPJy59+1MXHm3EXg9iHMb+pETrI4g
-	 IXwgPaXDLUbyDX4/Jlj0eCKX6YndoTg1DAHYyMf17mACQJ6mpcFWceevDe2lNTsd0PA==
+	t=1798106181;
+	b=ndQnopxo9rdbG0mQ0q3qFZa218hVQ/Cg28izrnWUm8EW1ndEoeY5KKxwWGnF4M0lNPr2
+	 8JE7xkw2AaN+eN31xQvyKRFyfTArj9E21soN2PhP4Olt9k/O34vTOs/ysA576jGOICpGH
+	 y9poBIT/LHGQx2Y41DdgbDFGTZvDy5YW+ozr8TZJn0vUKrl8nSQbFd7XGAMrBWg+kzKgN
+	 PLaAFCQ40fEyomW71Pu7QoDYZh7BmI9pA0GFkb69hJogL7oUYP+ldwUoPnXRmTbZmV9WM
+	 lQUemH8bykpAW4ne+UJragH1KBpLZULlX6KgEw4GZY1dU+V6zhsH8S1qCC85n3+L7jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105462;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/ocmT7apyQxVbZSQEmwsKQUp2dmkmOAhxcKkUi8U3GQ=;
-	b=WagdZkb81Cl+ThXcCeRJd1s5fA09E27jgzIPeKiIalpooWFTKyrq4l8KlSAMSyafbui+
-	 OItFzc2SfGpdeNYBMowv2ojyzhRj3yV63n+JMUPpsOMlo1NIdsO75EKFIyiErlLytLJyJ
-	 FklsS/uaNhiZoJpEzieW2HzpkNRSsAIu9Yhd9ybtb89Z/oufUyhASVHrDXRddm8mgNPlo
-	 ps9MwfN93sQWv/UmbX+s/MSgd2cF4ZU/PgMyvS4PlRkJ6gHWj2kDfHBob2jBnx+UmnsRR
-	 ZENDVaM7qABGSOUB3P9tuKTE2UTIIugyhsLjUSG2bAL8lfYU9XXBVaSVICL9phys/Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106181;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GFFQ+eZ/ZTAIzdh0fLEJug2esMXY/QL8OCaUl9bFGyI=;
+	b=sXrPlp44L0PAwfUqaLuhCzqb8AIg6dzlqWdFVsE94R4wzAlGj2UfS8cM+7jZ/mOmfpas
+	 0oTTknsrISaTT4/5PJXmdo6X+zgtiNzj+pWS1Cw4jwVzV49ZSjBBebaK8x8pa+8ssBGMa
+	 t5oDvcOowo6jS3bmK/QvjJHCmX+xV0/MxQIhRZf1OOAyE/cqADhIrPpqDDWMmThohQ2l/
+	 v3qQ42NRcofIRNMzpKh2/s+KPyvdMHySloCfyGcIEzCh5b/yu/6uwhCh8O0Uf/6nsyySb
+	 3hUZfabYNXixldk94GT5Nzp58XQkrG2PUuhbqNjvshjUaunyD38lwGi6X8nhHqrNP1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dreschner.net;
-	spf=pass smtp.mailfrom=dreschner.net;
-	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=PrnVAcIG;
-	arc=none smtp.remote-ip=159.195.37.255
-Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+ldKZZg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E47606A327;
-	Thu, 24 Dec 2026 09:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E47606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFAA606A31A;
+	Thu, 24 Dec 2026 09:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=PrnVAcIG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
-	s=202602; t=1798105460;
-	bh=1quX2konvdc+RIQ7zd4VYM3uh9X/8iUsnTqfxaKMO10=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PrnVAcIG14mDV5oJGbk7NwOmubhwx9Qq9XWFj8LkAdlz5fzmYupX0nifz6AVtIVkO
-	 KXy0gFdaScEC5sGiMs8foya56U9AYEemLg/iyZPgkl+AKPNBxINyV65xzTtuRSyIm2
-	 fP1doU3YU+lDy31tiExsWXeXCmdc/FrVrA+wWgQmblIc2AerHOap5CC7h97Ypzeiej
-	 0Sstfr2S5zFqFmymoy2iO4p9XEa2CNk/RHQ4j5W99rqxj0xoHKIOAiIH+Zz5bfT6kB
-	 om5nEqnxShD6vyPq9/b/Nq+C9BxdCled8GqatkAo4JudyGeOYM8G6Ld281BZRpG8I6
-	 uhLaUQtufZ0vsOHOTkESHGmn5cE293hFDZWNfa6cB8SCHbR552WchkPxFINYuu7E/S
-	 14B1rjB0cX0E0J+QKPhbvI1JEg56GuoMAYjAg8wr9A5ewGI6CeeWL12lNXM8Ey5ewN
-	 2Bp11Vf3Vt2dCkmfhcorB+3hD1R5UaXfz8LTc8+UuYeT0KyVMHwSdRA69fO/JLMyfo
-	 SO6UGZB3BrQaZQeBm7lTNSenDTVf88cZkoRPRNWb4HgJwE7KZH0yrueSGg5J38sGEG
-	 x2Bhoc6tung33Qp6AiudLhRe8EP4XHU/5DMDPzEdjWiBlWXgxjEAgnzgMRQSU47aaJ
-	 Podm+L5lRWqcPUKMH0+zw4dU=
-Received: from tuxedo.lan.heidelberg.dreschner.net (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by server-g12.dreschner.net (Postfix) with ESMTPSA id 3F87E5F912;
-	Thu, 24 Dec 2026 10:44:20 +0100 (CET)
-From: David Dreschner <kernel-2026@dreschner.net>
-To: dlemoal@kernel.org,
-	cassel@kernel.org
-Cc: James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	linux-ide@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Dreschner <kernel-2026@dreschner.net>
-Subject: [PATCH v2 2/2] ata: libata-scsi: avoid stalls when switching between PMP links
-Date: Thu, 24 Dec 2026 10:44:06 +0100
-Message-ID: <20261224094406.3659364-3-kernel-2026@dreschner.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224094406.3659364-1-kernel-2026@dreschner.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+ldKZZg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A6F1F000D9;
+	Thu, 24 Dec 2026 09:56:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798106180;
+	bh=GFFQ+eZ/ZTAIzdh0fLEJug2esMXY/QL8OCaUl9bFGyI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I+ldKZZgFNrnrYeeo2QiIEYPHtWw6HXV0gHMlLteOQsBdn0RcBIFC0ExHDIe66Oph
+	 d3h5hjDWEOgc8QGx+hTzHydq85Mm4+jjh5K8fnMj+pYSOMywSiUDA0pKXt9vxshIhR
+	 MDn4nURA//y3wyMpGMK575FGZsbV/7KIyAL2dxrKv41fm0DhDie66yraoqfzGO9QP+
+	 24OvyaxpzdFSozKDxgECC202ygpz/OO6gtyOr+obKlUPg8HXxZ0jTT1kfMdBOK5FwO
+	 wrIaC9qMFtTRKaOVz1cs6YWasLvgoKvKLxmICmhtlrp4Q16OlQC9M7w5Lh2YVpUMiz
+	 45V7dgeT595wQ==
+Message-ID: <sashiko-outbox-287166@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] scsi: core: Add scsi_device_run_queue()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Dreschner" <kernel-2026@dreschner.net>
+Cc: linux-ide@vger.kernel.org, linux-scsi@vger.kernel.org, dlemoal@kernel.org, cassel@kernel.org
+In-Reply-To: <20261224094406.3659364-2-kernel-2026@dreschner.net>
 References: <20261224094406.3659364-1-kernel-2026@dreschner.net>
+ <20261224094406.3659364-2-kernel-2026@dreschner.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -78,131 +60,115 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 09:56:20 +0000
 
-Behind a port multiplier with command-based switching, only one device can
-have active commands. libata refuses commands for the others with
-SCSI_MLQUEUE_HOST_BUSY. When the port becomes idle, often nothing reruns
-their queues, so they wait 4 to 8 ms for the blk-mq retry (HZ=250).
-host_blocked also stops the device that is using the port.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: race in scsi_device_run_queue() can underflow
+  sdev->device_blocked
+- [Medium] scsi: scsi_device_run_queue() races with scsi_queue_rq()
+  device_blocked set
+--
 
-Rerun the queues of the other links when the port becomes idle, and return
-SCSI_MLQUEUE_DEVICE_BUSY to block only the refused device. Each change
-alone made some workloads slower.
+commit 122081cf863c530d25822d135fb90c98a3f683f1
+Author: David Dreschner <kernel-2026@dreschner.net>
 
-4 KiB random reads per second on two SATA SSDs behind an ASM1092R:
+scsi: core: Add scsi_device_run_queue()
 
-                     before           after
-  both, QD1     7383 + 7364     7437 + 7440
-  both, QD8     8861 + 8836   20675 + 21126
+This commit adds scsi_device_run_queue(), an exported helper that LLDs can
+call to clear sdev->device_blocked and asynchronously run a device's blk-mq
+hardware queues.
 
-The downside: a device with one small command at a time now gets only one
-turn per batch of the other device. 4 KiB reads (QD1) on one device and
-256 KiB writes (QD16) on the other, in a VM with a simulated port
-multiplier:
+> diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
+> index ab39514cc0c6b..9b00930bb58b6 100644
+> --- a/drivers/scsi/scsi_lib.c
+> +++ b/drivers/scsi/scsi_lib.c
+> @@ -660,6 +660,32 @@ static void scsi_run_queue_async(struct scsi_device =
+*sdev)
+>  	}
+>  }
+> =20
+> +/**
+> + * scsi_device_run_queue - run the queue of a device
+> + * @sdev: device to run the queue of
+> + *
+> + * For LLDs that refused a command in ->queuecommand() with
+> + * SCSI_MLQUEUE_DEVICE_BUSY because of another device, and can accept it=
+ now.
+> + * The caller must prevent @sdev from being freed. Does not sleep.
+> + */
+> +void scsi_device_run_queue(struct scsi_device *sdev)
+> +{
+> +	struct request_queue *q =3D sdev->request_queue;
+> +
+> +	/* scsi_restart_operations() runs all queues after the recovery. */
+> +	if (scsi_host_in_recovery(sdev->host))
+> +		return;
+> +
+> +	/* The reference makes blk_mq_destroy_queue() wait. */
+> +	if (!percpu_ref_tryget(&q->q_usage_counter))
+> +		return;
+> +	/* Otherwise, scsi_dev_queue_ready() could refuse the command. */
+> +	atomic_set(&sdev->device_blocked, 0);
 
-                      before       after
-  reads per second      1994          83
-  longest read         48 ms       20 ms
-  writes            144 MB/s    293 MB/s
+[Severity: Medium]
+Can this atomic_set() race with scsi_dev_queue_ready() and underflow
+sdev->device_blocked?
 
-Claude Code (claude-opus-5-5 and claude-opus-5-6) found the cause, wrote
-the patch and this changelog, and tested it in a VM.
+CPU0                              CPU1
+scsi_dev_queue_ready()
+  sbitmap_get(&sdev->budget_map)
+  !atomic_read(&sdev->device_blocked)
+  scsi_device_busy(sdev) > 1
+                                  scsi_device_run_queue()
+                                    atomic_set(&sdev->device_blocked, 0)
+  atomic_dec_return(&sdev->device_blocked)
+    <-- underflows to -1
 
-Signed-off-by: David Dreschner <kernel-2026@dreschner.net>
----
- drivers/ata/libata-scsi.c | 44 ++++++++++++++++++++++++++++++++++++---
- include/linux/libata.h    |  1 +
- 2 files changed, 42 insertions(+), 3 deletions(-)
+Because scsi_dev_queue_ready() tests !atomic_read(&sdev->device_blocked)
+rather than <=3D 0, a negative value keeps every subsequent concurrent
+command on the slow path where scsi_device_busy(sdev) > 1 rejects it.
+That throttles the device to queue depth 1 until a command completes in
+scsi_finish_command() or scsi_set_blocked() resets it, and exposes the
+negative value through the device_blocked sysfs attribute.
 
-diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index cd3d9731d..6322bb6c1 100644
---- a/drivers/ata/libata-scsi.c
-+++ b/drivers/ata/libata-scsi.c
-@@ -1831,6 +1831,40 @@ enum scsi_timeout_action ata_scsi_requeue_deferred_qc(struct ata_port *ap,
- 	return action;
- }
- 
-+static void ata_scsi_run_link_queue(struct ata_link *link)
-+{
-+	/* Cleared under ap->lock before the sdev is freed. */
-+	struct scsi_device *sdev = link->device[0].sdev;
-+
-+	if (sdev)
-+		scsi_device_run_queue(sdev);
-+}
-+
-+/*
-+ * If the port is idle and a command was refused with ATA_DEFER_PORT, run the
-+ * queues of all links other than @link, which just completed a command. Start
-+ * with the links after it: a fixed order could starve the last links.
-+ */
-+static void ata_scsi_run_deferred_links(struct ata_link *link)
-+{
-+	struct ata_port *ap = link->ap;
-+	struct ata_link *other;
-+
-+	if (!(ap->pflags & ATA_PFLAG_PORT_DEFERRED) || ap->nr_active_links)
-+		return;
-+
-+	ap->pflags &= ~ATA_PFLAG_PORT_DEFERRED;
-+
-+	ata_for_each_link(other, ap, EDGE) {
-+		if (other->pmp > link->pmp)
-+			ata_scsi_run_link_queue(other);
-+	}
-+	ata_for_each_link(other, ap, EDGE) {
-+		if (other->pmp < link->pmp)
-+			ata_scsi_run_link_queue(other);
-+	}
-+}
-+
- static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
- {
- 	struct ata_queued_cmd *qc = link->deferred_qc;
-@@ -1838,6 +1872,8 @@ static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
- 
- 	lockdep_assert_held(ap->lock);
- 
-+	ata_scsi_run_deferred_links(link);
-+
- 	/*
- 	 * If we have a deferred qc, then qc_defer() is defined and we can use
- 	 * this callback to determine if this qc is good to go, unless EH has
-@@ -1958,7 +1994,9 @@ static int ata_scsi_qc_issue(struct ata_port *ap, struct ata_queued_cmd *qc)
- 		ret = SCSI_MLQUEUE_DEVICE_BUSY;
- 		goto free_qc;
- 	case ATA_DEFER_PORT:
--		ret = SCSI_MLQUEUE_HOST_BUSY;
-+		/* Block only this device, not the one using the port. */
-+		ap->pflags |= ATA_PFLAG_PORT_DEFERRED;
-+		ret = SCSI_MLQUEUE_DEVICE_BUSY;
- 		goto free_qc;
- 	default:
- 		WARN_ON_ONCE(1);
-@@ -2014,8 +2052,8 @@ static int ata_scsi_qc_issue(struct ata_port *ap, struct ata_queued_cmd *qc)
-  *	spin_lock_irqsave(host lock)
-  *
-  *	RETURNS:
-- *	0 on success, SCSI_ML_QUEUE_DEVICE_BUSY or SCSI_MLQUEUE_HOST_BUSY if the
-- *	command needs to be deferred.
-+ *	0 on success, SCSI_MLQUEUE_DEVICE_BUSY if the command needs to be
-+ *	deferred.
-  */
- static int ata_scsi_translate(struct ata_device *dev, struct scsi_cmnd *cmd,
- 			      ata_xlat_func_t xlat_func, struct ata_port *ap)
-diff --git a/include/linux/libata.h b/include/linux/libata.h
-index f2fd0899c..78ff0aff3 100644
---- a/include/linux/libata.h
-+++ b/include/linux/libata.h
-@@ -276,6 +276,7 @@ enum {
- 	ATA_PFLAG_PIO32		= (1 << 20),  /* 32bit PIO */
- 	ATA_PFLAG_PIO32CHANGE	= (1 << 21),  /* 32bit PIO can be turned on/off */
- 	ATA_PFLAG_EXTERNAL	= (1 << 22),  /* eSATA/external port */
-+	ATA_PFLAG_PORT_DEFERRED	= (1 << 23),  /* cmd refused, port was busy */
- 
- 	/* struct ata_queued_cmd flags */
- 	ATA_QCFLAG_ACTIVE	= (1 << 0), /* cmd not yet ack'd to scsi lyer */
--- 
-2.56.1
+Checking atomic_read(&sdev->device_blocked) <=3D 0 or using
+atomic_dec_if_positive() in scsi_dev_queue_ready() would avoid the
+underflow.
 
+> +	blk_mq_run_hw_queues(q, true);
+
+[Severity: Medium]
+What prevents scsi_device_run_queue() from racing with a ->queuecommand()
+that just returned SCSI_MLQUEUE_DEVICE_BUSY and losing the wakeup?
+
+When ->queuecommand() refuses a command because another device is busy, it
+has already released the LLD lock before returning to scsi_queue_rq().
+Another CPU completing I/O on the other device can call
+scsi_device_run_queue() in the window before scsi_set_blocked() runs and
+before blk_mq_dispatch_rq_list() splices the request back onto
+hctx->dispatch:
+
+CPU0                              CPU1
+blk_mq_dispatch_rq_list()
+  list_del_init(&rq->queuelist)
+  scsi_queue_rq()
+    ->queuecommand()
+      /* unlocks LLD, returns
+         SCSI_MLQUEUE_DEVICE_BUSY */
+                                  scsi_device_run_queue()
+                                    atomic_set(&sdev->device_blocked, 0)
+                                    blk_mq_run_hw_queues(q, true)
+                                      /* rq not in hctx->dispatch yet */
+    scsi_set_blocked()
+      /* resets device_blocked */   <-- wakeup lost
+  list_splice_tail_init(..., &hctx->dispatch)
+
+If rq was the only pending request, blk_mq_run_hw_queues() sees an empty
+dispatch list and skips scheduling a run.  CPU0 then overwrites
+sdev->device_blocked back to max_device_blocked, so subsequent retries are
+refused across multiple timer intervals on an idle port.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224094406.3659=
+364-1-kernel-2026@dreschner.net?part=3D1
