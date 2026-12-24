@@ -1,84 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118700;
-	b=q0XFtzDN6dNDlyE6fyJUbfr5fdo1HB58QAcGw0BDYhlRXqlLpF07EQNwBRxJicjRWvMj
-	 lm+dphFqpFJW+0YB3WNQvyZropwPodDVVpC0cZcqoTnBYNhar4gtp/eQGO6FrvdokiAw8
-	 G8HD9ojuY04zzJfXbTnXwdAc575DrMFbJf7uK/nPuie5S1MkeW42IpWwoPrjZztf+0kHB
-	 kcbqcDp5/seQ0X+TkszHlreu2Nug6IFGTeDnLOS44qhM0TwUSBRWqdCHC3tSKcinYlhPs
-	 TM4rw6HOb44pjLqbYK271bnVeAdj5k0HxAAG71f/KQSjXjXJ4F9Tff3ytA45WXyWyYA==
+	t=1798120281;
+	b=S7FBCiT8u101nkSB91yGiYt+2LeVk4VB0GaZy6sFDtBkEKoURrI7ju3LzxH39NeHdvxu
+	 vSFZi+PpCya/Qj+UMxF/0n0FghVtTQphH+etOw7CHIzEusCNVoAU7hT+x/veEemEoDCCu
+	 5Tz1XaQlYXTkH6X2hkW19Pqm14wxTYMpZRBPi7ZhLGUGS9eDgZtN39von1Lu2sLBGKcg8
+	 9LU2d+jqmJtlEUW6P7J+6CnB/8XLjsusLl9wPbHvrEYMeW90ktAb8NTmf+HMQUuI1aG70
+	 lSXgnW8MRwBHnVYDa+kndT54sydtMuUuFMdyzv/AoK7X5AUdQX5FW2ThdtZANiT1Q7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=HDA1/2VBGar2ZSQ0VJ12MVWGk7KH71VQ/Y7F4dUk4R8=;
-	b=LEyM1TniT3QcoXGBsQNlEm/XTHg1CRqMXIbZjfP2A+Qve6pZtXY10wccWJxVkoyzDumk
-	 GKlSstU+b4mUFAHghIWdcY4jnN2ZPAiiqeYrcIOhg9HHuT3u9QeqozFaomhrA6JU55+L0
-	 TswNPdxB2DnGgIumzWSQtK9w5MuEKUgf9v2EuLSUAqXYTIHD7M24RMZy0uI6SfAL0gmAR
-	 IlkJPsRDi2+mWGU3hVKFE7jnHtg7FlGCTIBkdpGAO9iwPBeITscM9g65OPKRvsU1lnXu2
-	 8x0XsdBEQpNVH6yXV0YkULUMPHLkTDXqLMQA34147q0lcR/hZYtFh5G9Wyi5Zh+7OVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120281;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=rMFcfifLptfgEKNr0U2nmdByycwdPpNnOM+RZg8wXxU=;
+	b=HfXjPWtSRjAbdELGsPLtK/506AzbkKvFe+Jtw4fmYysKxBe+XlS9kbOwk9MCNikSGbW1
+	 pfpcIthPi1zhgMNytz12EQLjIGUeanOXIV2GrLnUw0AvyZcerGak4TuMF3GkNbAVtsnJ7
+	 sCV9WInxuGhr3jw3oIhHd7q3VviQklYm0+Sse9n5OYF6ZCUX7lURoSTPb8sQE6YY0KO/8
+	 u9cS5BI1XEr3t/YZ9Mww/4/m3WUE8T3viHScy5pxc7EHMckuhMlkfha0zm3qDg5XtVpaN
+	 6WFxGqwmNunH4wWKqTU5j0++vPsVu29kHkt4QUPMFKIwgR8tKoXzyAEq+nH9raJ3x+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtwX2aAd;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leap-io-kernel.com;
+	spf=pass smtp.mailfrom=leap-io-kernel.com;
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=EoEYrz+r;
+	arc=none smtp.remote-ip=103.126.93.136
+Received: from mail-m93136.xmail.ntesmail.com (mail-m93136.xmail.ntesmail.com [103.126.93.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5926A606A31A
-	for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 13:25:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5926A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA73606A31A;
+	Thu, 24 Dec 2026 13:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA73606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtwX2aAd
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so1828515b3a.0
-        for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 05:25:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798118700; x=1798723500; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HDA1/2VBGar2ZSQ0VJ12MVWGk7KH71VQ/Y7F4dUk4R8=;
-        b=jtwX2aAdrLDM/Q0PwpkXjCyv3oSc33bKYHHhcZhQ6QTnT/G8hfwBgeB40mlAjq9kq6
-         k9tsKCeb0JVh2sGK+IoYXuw7CObmbAoDzLypX9aN3zCYNW90HMwfhdN8Pe1P41WqUEPM
-         vpGnOPYwZ1J4OvoCmDbZ2gJcv2nRifIh9efWVIvD7Gga0O/IsigQlCmVPARaNI2XfMZ/
-         MwfMC9KZKmi9xhKXGWkt2lk/L4CoRpmSZhL/4Y8fJ1BbFir7rf/B51QnTuy9kfHQyvag
-         5nID7SYTv4VR5yz3l9uK+7nMNz2KnMK3PzUXI7cb0lqd8Z6T6hiVRucSCU4auIyw+3gk
-         e5sA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798118700; x=1798723500;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HDA1/2VBGar2ZSQ0VJ12MVWGk7KH71VQ/Y7F4dUk4R8=;
-        b=OjEIR3s/bN1gM3dD7GZs8nHGL36SSN+fI43/h9GXJmhQRPhGV5cSIacLEiIvDKphCm
-         k4ufvtbFejts3Dp9T8WMU2ioy+E2/e/x05UKvRo9f/rrtfAMnPhkBob48GzILtjwnz8M
-         TYvl/J4sYLma1eLNe24rAVAoF8R6dshN6ubOiGGcm0IffpTkihgitwy9zlB6LSXJerQz
-         cDYKY0luiob+Nvs5qpnMerdTRZiL8Dra4qCoRtdsZJGKIzf1/iFcKZ3WoF8IMpvJcydQ
-         smevHO2GghMid/Wdk1+ttb9d32+f2K7b5KyAqX8Xle6ESx/nyzAcINIdPHjHkVPYeeGZ
-         eBVw==
-X-Forwarded-Encrypted: i=1; AL+hErElhUpV9Q45ruKkb77An1xQ0W8IfAcljUejLPWrHXEu4yEs+dzu7w+GbpKyTsrYozNxO4eLWuezy7Lh@vger.kernel.org
-X-Gm-Message-State: AB4q+uFm+X2hrAmO74+iR31ie1wKQN3WvLxpLT6OlA+i7VxMxiQp3Rig
-	6D+92IAe5q/QeIqyg+on899GQGSSb4HdR6RsmgTmkw8BOTQdAAxb4dwI
-X-Gm-Gg: AZFdTZe2UMdQvmAy9Uf1yFNDX82IOLt+657h95++xkOZJU2o7+OZCvBeOu5WGSJGGBL
-	/QHk9MaV218uiA6dgxQGmByCERpMWOVb7C2C1vRo0dK+vZJhZVVlz7PGNy0NvBIrqTrtUvyWhMK
-	hspg27nwfhv5Lh0yB6NNs8uGmH1M78kyuwHbw8ERlWvhxBGeIxZugV7o+hLGDtGY7HWlCjxVwW8
-	orY1J/LkR/F3+z2qrYkDDloYcrewKNn94E9KFM2TMYS5BBdE4N+NP0ymWkfvpmvMMihZMfiF6NZ
-	LgvaLxiJHxGmzZ65D7EsciN4Hz028kWdd43qMdhT6TGKNQuPa0UqIOk5kSAU/3C/uhB3SO8Vshd
-	zZj8A+3jb1ofxtDvEKMO67K1Xd9DGc/9hFW/4URSfFpPI4HWIFPhU5oZdFgt4HCdjtEAI8OH0LV
-	cVSN6DsUcUmrE1q2sHdFJsjv9J1yJskn6AE8TBKMXojbzaDFAJqO7yXMG0u+AyAShB8QxCe3ZFH
-	8ZuYYR3FcEwrVzR5O3zWznMnNX0CzWlcharLcFVmD1rb8QXFkyexwU41APVLxXZjM5hjp1ThuEx
-	MuMyximJmySAyWMBPP1B1c72BQ1qFUyzrVqQm6E6CF1xcUrCA2IN4pyNzMw=
-X-Received: by 2002:a05:6a00:1f0e:b0:8f2:32aa:2bdf with SMTP id d2e1a72fcca58-8f274c0ebe3mr7214626b3a.4.1798118699662;
-        Thu, 24 Dec 2026 05:24:59 -0800 (PST)
-Received: from [192.168.29.85] ([2405:201:a414:19d6:26e4:d370:f06c:7003])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b372sm13216374b3a.13.2026.12.24.05.24.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:24:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=EoEYrz+r
+Received: from [10.0.66.4] (unknown [222.130.22.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7223f0719;
+	Thu, 24 Dec 2026 21:51:07 +0800 (GMT+08:00)
+Message-ID: <ab03d6f9-831b-4fe7-9c80-637a0f5d49c8@leap-io-kernel.com>
+Date: Thu, 24 Dec 2026 21:51:05 +0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -88,107 +48,69 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] scsi: be2iscsi: Fix NULL pointer dereference in memory
- cleanup
-From: mdshahid03@gmail.com
-To: mdshahid03@gmail.com
-Cc: ketan.mukadam@broadcom.com, James.Bottomley@HansenPartnership.com, 
- mkp@kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <179484870918.18018.12288622784632288336.b4-reply@b4>
-References: <20261107093611.42311-1-mdshahid03@gmail.com>
- <179484870918.18018.12288622784632288336.b4-reply@b4>
-Date: Thu, 24 Dec 2026 18:54:43 +0530
-Message-Id: <179811868359.11890.1629482583997994074.b4-reply@b4>
-X-Mailer: b4 0.16.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: leapraid: fix incorrect dev_hdl logging
+To: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>,
+ "Martin K . Petersen" <mkp@kernel.org>,
+ "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: Hannes Reinecke <hare@kernel.org>, Damien Le Moal <dlemoal@kernel.org>,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204170642.290027-1-hmjm081106@gmail.com>
+From: Dongdong Hao <doubled@leap-io-kernel.com>
+In-Reply-To: <20261204170642.290027-1-hmjm081106@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2a851deda03aekunmb947e87c517fb1
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSkpMVh4YQ09PGEpCTk5PQlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVQk
+	JJTkpVSktLVUpCS0JZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=EoEYrz+r05S6X12Cz/pnsLQlo9yXmKl9FpOg5T1X5W4JIIkVgyvglooIiawwF9ZydTlkygebTLPUj7sR32j4j0qsnMrWJ/ZWjWoyJVMLcXkYK49TdXM4nLGYbxLrYSsNsQVejfprzRi5bCNBgwdKmhhEVlG0KSQ8+wHpbYbjGdPeFj2NG9oRBcdHwm6UydqvLcPY5YPjbb5VICKWamIWx5n5c+SQCYkrk7En/n8sQIQZLXxlJuc1/pwS3HJqefN4aoLWEowuC6K2pxnq2DugXelhOm/SasOS5llcS+R9d4HbzoVCRSF/eGmvRL9n12SttUrGV2XVh2d3Dr2fTq+TBQ==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=rMFcfifLptfgEKNr0U2nmdByycwdPpNnOM+RZg8wXxU=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi
+在 2026/12/5 1:06, Hezekiah Mogere Joseph Mayaka 写道:
+> dev_hdl is __le16 but is passed to dev_info() without conversion, so
+> big-endian systems log the wrong handle. Device operation is not
+> affected.
+> 
+> Print the local hdl variable instead, which already holds the
+> converted value.
+> 
+> Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
+> Signed-off-by: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
+> ---
+>  drivers/scsi/leapraid/leapraid_func.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
+> index 573bccf1a4ce..9547f970a756 100644
+> --- a/drivers/scsi/leapraid/leapraid_func.c
+> +++ b/drivers/scsi/leapraid/leapraid_func.c
+> @@ -4886,7 +4886,7 @@ static void leapraid_scan_vol_after_reset(struct leapraid_adapter *adapter)
+>  			leapraid_sas_volume_add(adapter, &evt_data);
+>  			dev_info(&adapter->pdev->dev,
+>  				 "add volume: hdl=0x%04x\n",
+> -				 vol_p1->dev_hdl);
+> +				 hdl);
+>  		}
+>  	}
+>  
 
-can i get some review comment on it.
+Hi Hezekiah,
 
-Thanks
-Shahid.
-On 2026-11-16 22:35 +0530, mdshahid03@gmail.com wrote:
-> Hi ,
-> 
-> could you please review and give your feedback, when time permits.
-> 
-> Thanks
-> Shahid.
-> 
-> On 2026-11-07 15:06 +0530, mdshahid03@gmail.com wrote:
-> > From: Mohammad Shahid <mdshahid03@gmail.com>
-> > 
-> > During memory allocation ,DMA memory may be allocated successfully
-> > before the descriptor array allocation fails.
-> > 
-> > In this case ,mem_descr->mem_array is NULL,but cleanup path tries
-> > to access it.
-> > 
-> > Use mem_arr_orig to free the DMA allocation of the current
-> > descriptor and handle previously allocated descriptors separately.
-> > 
-> > Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
-> > ---
-> >  drivers/scsi/be2iscsi/be_main.c | 34 ++++++++++++++++++++-------------
-> >  1 file changed, 21 insertions(+), 13 deletions(-)
-> > 
-> > diff --git a/drivers/scsi/be2iscsi/be_main.c b/drivers/scsi/be2iscsi/be_main.c
-> > index fd18d4d3d219..95706b5db7be 100644
-> > --- a/drivers/scsi/be2iscsi/be_main.c
-> > +++ b/drivers/scsi/be2iscsi/be_main.c
-> > @@ -2549,22 +2549,30 @@ static int beiscsi_alloc_mem(struct beiscsi_hba *phba)
-> >  	kfree(mem_arr_orig);
-> >  	return 0;
-> >  free_mem:
-> > -	mem_descr->num_elements = j;
-> > -	while ((i) || (j)) {
-> > +	/* Free DMA allocations of the current descriptor */
-> > +	for (; j > 0; j--) {
-> > +		dma_free_coherent(&phba->pcidev->dev,
-> > +			mem_arr_orig[j - 1].size,
-> > +			mem_arr_orig[j - 1].virtual_address,
-> > +			(unsigned long)
-> > +			mem_arr_orig[j - 1].bus_address.u.a64.address);
-> > +	}
-> > +
-> > +	/* Free previously completed descriptors */
-> > +	while (i > 0) {
-> > +		i--;
-> > +		mem_descr--;
-> > +
-> >  		for (j = mem_descr->num_elements; j > 0; j--) {
-> >  			dma_free_coherent(&phba->pcidev->dev,
-> > -					    mem_descr->mem_array[j - 1].size,
-> > -					    mem_descr->mem_array[j - 1].
-> > -					    virtual_address,
-> > -					    (unsigned long)mem_descr->
-> > -					    mem_array[j - 1].
-> > -					    bus_address.u.a64.address);
-> > -		}
-> > -		if (i) {
-> > -			i--;
-> > -			kfree(mem_descr->mem_array);
-> > -			mem_descr--;
-> > +				mem_descr->mem_array[j - 1].size,
-> > +				mem_descr->mem_array[j - 1].virtual_address,
-> > +				(unsigned long)
-> > +				mem_descr->mem_array[j - 1].bus_address.u.a64.address);
-> >  		}
-> > +
-> > +		kfree(mem_descr->mem_array);
-> > +
-> >  	}
-> >  	kfree(mem_arr_orig);
-> >  	kfree(phba->init_mem);
-> > -- 
-> > 2.43.0
-> > 
-> > 
-> 
-> 
-> 
-> 
+Thanks for the patch. The fix looks good to me.
 
+Your patch prompted us to take a closer look at endianness
+handling in the leapraid driver, and we found several other
+related issues.
 
+We are preparing a patch series to address these issues and
+would like to include your patch in the series.
+
+Thanks again for your contribution.
+
+Best regards,
+Dongdong
