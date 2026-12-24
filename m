@@ -1,56 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118355;
-	b=igAUlTlorIcks/IML6GaYg9FjLj/OfwGyrmsqf8le9clkyOKACkfyl7Vs9q0PMJ3/r1f
-	 mBdiHhUNk6Zw3zO2NqGTLrykalDDfjoQERnntyElaE4Vd44xexFH+Y2kay5Tvzb99z18a
-	 dNWE8ayhwTa3bqLL5RWvO6+Y3ZD9m+RFN+kYTJryjJZzEDvJu0BS7VVdZX9Nn5HG4hDXh
-	 oJSKmNCJ4wr0mCDtC2lDq7KLb0NAfxIwk7d7S74BKeuqPlzeMDwHkPcg3onq5JJ7Y1gdD
-	 sWLglJaiGZHSDAB2vFoL7wddLere29zWHCvU6/C/34o9r7MVzSvgj3VMvMEMw6XTXjQ==
+	t=1798118449;
+	b=jb3b7shXmimzJq0Gzb2HoavCuF2ZQuaxH8u500qniBYY7TNDkIDZIN9Dc1fvkyzpbp85
+	 jAbzjeBw3sRaccgKlStUvls6de/qmLezCsBf14xWMD11/lHlpoPnQEj4FOIv+r29VjFvH
+	 9fxjpJOEkh5YVIX6VpQ1O3+PDlVumMu+LmYC1GAHLbHcUEHrYy1wfQAJE+gPoYaVCllXA
+	 1d7bZesTOZbrXbZOXUI5lt5ZkI96qOKnMtsnQouCzN2unzkkaY/+mcXDoZMfkNCWQkWqB
+	 lc6p95alIloR5awwQiVpuxIvjP0bgJDhY7NVQulryZx6l70tRmQFUk+BAOqhLiVihow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yDmOcQa2ZoFJ4qOYCiWWuedBnsCPLzNpT0GY350GN24=;
-	b=P/lpCtzVh2G2iglZfnT9pyhl8LMt2ItT1NAqOTsnQZohJ1+A1eHhi7OQhcwnPf2795jZ
-	 vzqPpJzXDhpcJXot2UmmQ1iWmdHuhMhj9x/Qw0mTddkWldYgUygZPAzG2LvxYTLExkLP7
-	 IGbO5hlvcH/U61fbJEyUs9IhgFvddBEwdis/rtHT4zAM+8YGLjguR/HIhsoQuba3UgD7q
-	 Ye6hO+9KvZsUXOZ79WSPCeoxVI80Aq3Ng4cP0eeBeXewr+Uo8KJN/ZgPigePflmVAGVni
-	 hSHbdNOFPmlBfH45hImOAPukJYBctiO0Rvezzr7WbzAMlkn+qhooi3wclxa190Loyyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118449;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=V/XqIe7vqy1huXjkY4/MlWxpQeJQQX4EUWJ19A01ngk=;
+	b=KK2tzvAYvHRMiEmCV4Mt/rh321hkAj5AyQVvIrKN5UFCzogNNOkuX2ofyGBQREQwgMMJ
+	 1UZ0rmWRHWxVb3DFzYXjmmVgFmNHCWS5e/qZwBZyMOqbR9Y2Yr4IL/nIy26XbBe3YVbDT
+	 cDLA/AN6/OH90HADc+4jwIsX9PqOFyv5cRjEIxxQd/XjrP/Emavv37PxTezfIdPhkNECP
+	 Y2UTH5bDTz5qZn/qQ33k1XMek5EHszTcHUrC9VHuQMR0VGwYLtf401l24Nzn5pZb0IEYa
+	 MWvF80Rr8PQFRP/Sf7OGMkPZDm4S+FiIjwE+y4wzbxUhtKM3Jps7oEx+ax3Shn86vuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHwqWUUG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leap-io-kernel.com;
+	spf=pass smtp.mailfrom=leap-io-kernel.com;
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=KyGZVNnk;
+	arc=none smtp.remote-ip=156.224.83.191
+Received: from mail-m83191.xmail.ntesmail.com (mail-m83191.xmail.ntesmail.com [156.224.83.191])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C170606A31A;
-	Thu, 24 Dec 2026 13:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3C8606A31A;
+	Thu, 24 Dec 2026 13:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3C8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHwqWUUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6881F000D9;
-	Thu, 24 Dec 2026 13:19:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798118355;
-	bh=yDmOcQa2ZoFJ4qOYCiWWuedBnsCPLzNpT0GY350GN24=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XHwqWUUGQ7aInRQHAS+HWSemqSsRuHXifZABF7xHzpp5Sa1+gvrGWEA+SRZrJuib1
-	 SxF+oy5kv5V/8lG1cCFLX9e0wySrl2mAujH/vD537NOXMESf8FOyQZzHfgZK71irLp
-	 m0cUW2N7sX5ZBSC81YgfFW8PwDCsqNbjj9RdUBUao1ptTpsFNjdoU0hVIQ70AC87Gs
-	 iiowl9o+YyiFnLTPzdNYg4oe0J53d48orWE3PFHgFWX7jkK1XQ1wuPgGCZXBEcXTKu
-	 7zQHHNXIrBmT26GvPLbD6i49BT/BM+iUICMoPFC7eGwVfoMT0CfY5q7gOnEdZCHfXR
-	 9+v+QMnAyZpeQ==
-Message-ID: <sashiko-outbox-287364@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] scsi: target: iscsi: only reuse the waiting Text
- command for a continuation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Sawyer" <james@jamessawyer.co.uk>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, linux-rdma@vger.kernel.org
-In-Reply-To: <20261224-iscsi-text-double-listadd-v4-1-44dd6962588f@jamessawyer.co.uk>
-References: <20261224-iscsi-text-double-listadd-v4-1-44dd6962588f@jamessawyer.co.uk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=KyGZVNnk
+Received: from [10.0.66.4] (unknown [222.130.22.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 722369a79;
+	Thu, 24 Dec 2026 21:20:35 +0800 (GMT+08:00)
+Message-ID: <ebb64b2b-cd69-4b07-8a03-a706ea356fb1@leap-io-kernel.com>
+Date: Thu, 24 Dec 2026 21:20:33 +0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,98 +48,148 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:19:14 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] scsi: leapraid: deadlock between adapter_reset_mutex and
+ leapraid_clean_active_fw_evt()
+To: Keqin Zhang <2024302183046@whu.edu.cn>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179791928684.243262.12331260322423663305@whu.edu.cn>
+From: Dongdong Hao <doubled@leap-io-kernel.com>
+In-Reply-To: <179791928684.243262.12331260322423663305@whu.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2a835e96503aekunmc76d4f0f514891
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0xKVkodHR1JTUIfShhOTlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVQk
+	JJTkpVSktLVUpCS0JZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=KyGZVNnkGPWp/NesEmhzauqKaCK/i5aEHZ2iZv68pkiZyNupsm/TBZd+WqzMezT2awTop9bJr5HunFJxTpI0d/hD+0FE6x9/zNS9VtR7pTpc3ssfS1l9Xu9IcAgKMtfJxtyQNTKwNooX5NgzJ8HBI2nRMJOqgk8XkrfJveZ8KqfOtGkUci8Bbf16m9nY4eZOdjYmXyCI8+WE2nWYmLCO4oHBMYKV8Cm81wuSEwqOuvwizkL+h7owh8FmWFKHBGcXh1QWUoaH13cbfNXvG7WpMpf6WTCsy8eLBxDRBhDCK+J3Uhpt3cLZww11WPQ1iRtw/pJFz1lqaI0A200PD3+G2g==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=V/XqIe7vqy1huXjkY4/MlWxpQeJQQX4EUWJ19A01ngk=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] scsi: target: iscsi: iscsit_find_text_cmd() allows UAF and
-  double-free
---
+在 2026/12/22 14:01, Keqin Zhang 写道:
+> Hi,
+> 
+> During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+> deadlock between adapter->reset_desc.adapter_reset_mutex in
+> leapraid_hard_reset_handler() and cancel_work_sync() in
+> leapraid_clean_active_fw_evt().
+> 
+> I am sending this as a bug report rather than a patch because simply
+> skipping cancel_work_sync() during hard reset allows active firmware
+> event work (including LEAPRAID_EVT_REMOVE_DEAD_DEV /
+> leapraid_hardreset_async_logic()) to run concurrently with controller
+> reset and topology scanning.
+> 
+> 1. Deadlock paths
+> -----------------
+> Thread A enters leapraid_hard_reset_handler()
+> (drivers/scsi/leapraid/leapraid_func.c:6689) and holds
+> adapter_reset_mutex across leapraid_clean_active_fw_evt():
+> 
+>   leapraid_hard_reset_handler()
+>   -> mutex_lock(&adapter->reset_desc.adapter_reset_mutex)
+>      (leapraid_func.c:6696)
+>   -> leapraid_clean_active_cmds() (leapraid_func.c:6743, :634)
+>     -> leapraid_clean_active_fw_evt()
+>        (leapraid_func.c:637, :3054)
+>       -> cancel_work_sync(&fw_evt->work)
+>          (leapraid_func.c:3071 on dequeued fw_evt, and
+>           leapraid_func.c:3086 on adapter->fw_evt_s.cur_evt)
+> 
+> Meanwhile, Thread B runs on the ordered workqueue
+> adapter->fw_evt_s.fw_evt_thread in leapraid_run_fw_evt_work()
+> (leapraid_func.c:2995) -> leapraid_fw_work() (leapraid_func.c:5112).
+> Any firmware event handler that calls leapraid_hard_reset_handler() on
+> command timeout or error recovery blocks on adapter_reset_mutex held by
+> Thread A.  For example:
+> 
+>   leapraid_run_fw_evt_work() (leapraid_func.c:2995)
+>   -> leapraid_fw_work() (leapraid_func.c:5112)
+>     -> leapraid_set_led() (leapraid_func.c:5151, :5039)
+>       -> leapraid_send_enc_cmd() (leapraid_func.c:5058, :4987)
+>         -> leapraid_hard_reset_handler() (leapraid_func.c:5030)
+>           -> mutex_lock(&adapter->reset_desc.adapter_reset_mutex)
+>              (leapraid_func.c:6696)
+> 
+> Two paths in leapraid_clean_active_fw_evt() trigger this deadlock:
+> 1) Lines 3077-3088 explicitly take adapter->fw_evt_s.cur_evt and call
+>    cancel_work_sync(&fw_evt->work) whenever cur_evt_task != current.
+>    When cur_evt is blocked on adapter_reset_mutex inside
+>    leapraid_hard_reset_handler(), Thread A deadlocks waiting for
+>    cur_evt to exit.
+> 2) Even for items on fw_evt_list, there is a window after
+>    fw_evt_thread starts executing leapraid_run_fw_evt_work() and before
+>    leapraid_fw_work() assigns cur_evt under fw_evt_lock (:5118-5121)
+>    where leapraid_next_fw_evt() (:3070) can dequeue fw_evt and call
+>    cancel_work_sync(&fw_evt->work) (:3071) on the active work item.
+> 
+> 2. Why a simple change is non-trivial
+> -------------------------------------
+> Skipping cancel_work_sync() on cur_evt during hard reset avoids waiting
+> for a blocked event worker, but if cur_evt is already executing
+> LEAPRAID_EVT_REMOVE_DEAD_DEV -> leapraid_hardreset_async_logic()
+> (leapraid_func.c:5146, :4969) or another topology/device event, it
+> would continue mutating sas_dev_list / raid_volume_list and
+> shost_recover_async concurrently with leapraid_hard_reset_handler()'s
+> post-reset topology rebuild (:6757-6766).  Conversely, checking
+> shost_recovering before acquiring adapter_reset_mutex in
+> leapraid_hard_reset_handler() introduces a TOCTOU race and breaks
+> callers that rely on adapter_reset_mutex to wait for the active reset
+> to finish.
+> 
+> 3. Possible fix directions
+> --------------------------
+> 1) Avoid calling leapraid_hard_reset_handler() synchronously from
+>    fw_evt_thread (for example, queue an async reset request or bail out
+>    when shost_recovering is already set and let the active reset finish
+>    cleaning up), or
+> 2) During reset (as opposed to remove/shutdown where host_removing is
+>    set and adapter_reset_mutex is not held), use non-blocking
+>    cancel_work() on queued items and coordinate cur_evt completion
+>    (especially LEAPRAID_EVT_REMOVE_DEAD_DEV) outside
+>    adapter_reset_mutex.
+> 
+> I have not reproduced this on hardware; it was found by code inspection
+> against v7.4-rc4.  Maintainer guidance on the preferred synchronization
+> design would be appreciated.
+> 
+> Thanks.
 
-commit 2ca179655b5721b6a820fa087edade94cb9f87bf
-Author: James Sawyer <james@jamessawyer.co.uk>
+Hi Keqin,
 
-scsi: target: iscsi: only reuse the waiting Text command for a continuation
+Thanks for the detailed report.
 
-This commit adds iscsit_find_text_cmd() and uses it across iscsi_target,
-isert, and cxgbit so Text continuation PDUs only match a Text command with
-the expected ITT and TTT and an empty, final payload.
+We had also noticed this potential deadlock in leapraid while
+looking into similar issues in mpt3sas discussed on the mailing
+list.
 
-> diff --git a/drivers/target/iscsi/iscsi_target_util.c b/drivers/target/is=
-csi/iscsi_target_util.c
-> index c1888c42afdd5..e798535088a17 100644
-> --- a/drivers/target/iscsi/iscsi_target_util.c
-> +++ b/drivers/target/iscsi/iscsi_target_util.c
-> @@ -354,6 +354,45 @@ struct iscsit_cmd *iscsit_find_cmd_from_itt(
-[ ... ]
-> +struct iscsit_cmd *iscsit_find_text_cmd(struct iscsit_conn *conn,
-> +					struct iscsi_text *hdr)
-> +{
-> +	struct iscsit_cmd *cmd;
-> +	u32 ttt =3D be32_to_cpu(hdr->ttt);
-> +
-> +	if (ntoh24(hdr->dlength) || !(hdr->flags & ISCSI_FLAG_CMD_FINAL) ||
-> +	    (hdr->flags & ISCSI_FLAG_TEXT_CONTINUE)) {
-> +		pr_err("Text continuation with data or without the F bit, ITT: 0x%08x =
-TTT: 0x%08x\n",
-> +		       hdr->itt, ttt);
-> +		return NULL;
-> +	}
-> +
-> +	spin_lock_bh(&conn->cmd_lock);
-> +	list_for_each_entry(cmd, &conn->conn_cmd_list, i_conn_node) {
-> +		if (cmd->init_task_tag =3D=3D hdr->itt &&
-> +		    cmd->iscsi_opcode =3D=3D ISCSI_OP_TEXT &&
-> +		    cmd->targ_xfer_tag =3D=3D ttt) {
-> +			spin_unlock_bh(&conn->cmd_lock);
-> +			return cmd;
-> +		}
-> +	}
-> +	spin_unlock_bh(&conn->cmd_lock);
+The key observation here is that the deadlock involves two
+concurrent hard reset requests, one from the firmware event
+worker and the other from a different execution context.
 
-[Severity: Critical]
-Can pipelined Text continuations still cause a double free or use-after-free
-on the returned cmd?
+We have carefully considered both approaches you suggested.
+However, both would introduce additional complexity into the
+existing reset and recovery paths.
 
-iscsit_find_text_cmd() matches init_task_tag, iscsi_opcode, and
-targ_xfer_tag, then drops conn->cmd_lock without checking cmd->i_state or
-consuming cmd->targ_xfer_tag.
+We believe that hard reset requests from the firmware event
+worker should always yield to an ongoing reset initiated by
+another thread.
 
-Two pipelined continuations with CmdSN > MaxCmdSN both match cmd and queue
-ISTATE_REMOVE twice in iscsit_sequence_cmd().  iscsit_immediate_queue() then
-calls iscsit_free_cmd(cmd, false) twice, double-freeing cmd->buf_ptr and the
-session tag on an unauthenticated discovery session.
+Specifically, we would use mutex_trylock() only when
+leapraid_hard_reset_handler() is called from the firmware event
+worker, while retaining the existing mutex_lock() behavior for
+all other callers.
 
-Because cmd->i_state and cmd->targ_xfer_tag are not synchronized with TX, a
-pipelined continuation can also race with the previous response:
+This approach should break the circular dependency while
+preserving the existing reset serialization and synchronous
+firmware event cleanup.
 
-RX thread                         TX thread
-iscsit_find_text_cmd()
-  returns cmd (unlocked)
-iscsit_setup_text_cmd()
-  cmd->i_state =3D ISTATE_SEND_TEXTRSP
-                                  iscsit_send_text_rsp()
-                                    ...
-                                    cmd->i_state =3D ISTATE_SENT_STATUS
-iscsit_process_text_cmd()
-  iscsit_ack_from_expstatsn()
-    iscsit_free_cmd(cmd, false)
-  iscsit_sequence_cmd(conn, cmd, ...)  <-- use-after-free
+Further comments and suggestions are welcome.
 
-iscsit_build_text_rsp() also never resets cmd->targ_xfer_tag to 0xFFFFFFFF
-when completed is true, leaving finished Text commands matchable until
-ExpStatSN acknowledges them.
-
-Pipelining an immediate or out-of-order CmdSN continuation with an
-out-of-window CmdSN leaves dangling pointers on conn->response_queue_list or
-sess->sess_ooo_cmdsn_list.  On isert, concurrent reuse also races with
-isert_do_control_comp() and can re-run INIT_WORK() on isert_cmd->comp_work.
-
-Synchronizing cmd->targ_xfer_tag and cmd->i_state under conn->cmd_lock and
-cmd->istate_lock, resetting cmd->targ_xfer_tag to 0xFFFFFFFF once completed,
-and atomically verifying and clearing continuation eligibility in
-iscsit_find_text_cmd() would close these windows.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-iscsi-text=
--double-listadd-v4-1-44dd6962588f@jamessawyer.co.uk?part=3D1
+Thanks,
+Dongdong
