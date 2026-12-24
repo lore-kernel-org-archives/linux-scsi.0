@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126227;
-	b=WzYWRVsv3QTbk8ZFt1vaXE4jY26M4OUo4+zRJY0SN/IGKkmtj11iJh1h669cLIqzK5lZ
-	 mDNX3O5XqOzWH1x6Z7NlYSRFU06GB+exeTmWYd/eo5wHrkEOTcd8Tkg893PlsV5S0Qca+
-	 BJmN4lqvuOF6zz/nFFFLTDWpjJgzw7Crx8MMzckR10wPx8lPP2AJVHxROFEgk7ATXbX5B
-	 Rd4NLresqB/jBV8m5JrPZZepZqR+M6mI4TdWN6C9ZLUIwEUV3r8HxP7XaS/nelszmK4kd
-	 W50M1UAQJUeQLLO8vcpbfybkSVcT66eEqzT/b26SkT6yeqabAsGHkU2X1rqGIop5Qpw==
+	t=1798139435;
+	b=WX5AX398o9vcM8BIlEYEdd0k+2bRwCdDgGcMtA+FAEXaU8onRDeSo26k4MaK9lfrkk3X
+	 d9GLNjtZ/F4mkSByHMZXxvBz7ZKRoJmoxl8U60fJLysSMpiWDrpMv7dlJ/MbcdubGyKG9
+	 SIwLB22oJ3FGZFmvLKD2YFGmR1Bgunv9ehB1iTtTRvIcYIvNEqAd+fArLPtLsstV7how2
+	 gbxLab7MJBi44qIjMYE7DFh4Fv3H9ZpCx/MNOgi3t8ai9Ek2KYWNUBzElzNxLYMleCDWj
+	 MgZRg/U29yItMGUcugUmtR447TjB9W543NhhTfNeLtNt7gkAEVv+0LUcshOTIqtE86g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139435;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+AmWG/nkJFQMqRXVErHf51xQZ//REbWJtUlaDXWUFdk=;
-	b=BX01gh5Iv7FhQvDzYPW0vA3jwWFF1b+pVLrjCGl2v9kJWsCbYUkH7COhcEs5aL5sjEbR
-	 Vy8XMaaQF3ku7FynlhpzDqb1uCy5RA0UC1LPlLMXsMfEZmRGdBn+DG5pBq4kO5upNWsTI
-	 thI7RyHJVlguHrvSVxaPAafsDgUwnSlk+un9cKxGM66V2Eee6reomxRfP+Ogk5mH/Ol9+
-	 K2DQWQAdGGyhD0i8azwEyBpP5NfOxuIHm7wVUQ/CQwfByOnJF9l8WC/6nm7uHwDlU1CEm
-	 kOaCFvcHrlHuLiZzXsVwYISdQNvRpeFmz/lBeXF54Smqhh96/kYLiC7aVhvVFcW+dKg==
+	bh=KjjM1l3QjJE8WFZ//Hi11TWCGA+kn3BVZhm9IRJAmkU=;
+	b=uIVVd1VZS+pKX6OwasHuHGlrAtp7NSfvNfxGyC5o+oY/9bZ7m80qz6Fxm0oDh7emhi3V
+	 4PtVT2RZNc8eP9d1ep1RI8ejZM+EyPOxOpIXGoLWZ+ez6YSlbPT42NE/rniOk+MzIcyJF
+	 PtzlAVF2Nz/QDJV2ZcfC+gu7lQxcW+eBD79Kkf3ZmwSXA22QMBhCeS2RrP6S5Gld0rQmV
+	 khVqLSSECv1wVUCOCnDJG7lp7pU/iCLq952olDMoU6wRQAASqjwdZYGsal3lFOJ9ENMNC
+	 2/1gl4HyOWYhPNTDMewM336u61ozn9+/BrI3KnEdBAo9LMupb7fkvwZx42QvGXJouVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XT4Lt/uG";
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ui/bQJrb";
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD42606A31F
-	for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 15:30:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD42606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E98B606A31F
+	for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 19:10:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E98B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XT4Lt/uG
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71cb9ffaa52so310733eaf.1
-        for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 07:30:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ui/bQJrb
+Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-716d85c01f6so812742eaf.0
+        for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 11:10:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798126226; x=1798731026; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798139433; x=1798744233; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+AmWG/nkJFQMqRXVErHf51xQZ//REbWJtUlaDXWUFdk=;
-        b=XT4Lt/uG+K9B9A06KeqRT9I+oUyf9xOH81rjVAGTx/RiVix45EDohyCEPfcKbYxP79
-         Vl5q4XM66GwuqlGr3lZfsHp3D3pmqr/mhIOHP2Dumsi1GsGK1gcRMTx1dRQzfdRSxdKY
-         tpB7AP680Smuaygi2/WVQOR4sK0JiP6RIh/V5MD2loxnJxJKeK8RCcGKgycusO0wm8N8
-         8kzXMjf6WW7iC9wb9gyCBoylM9sFx0pLmzwBhi293p/N95Ka8Js0+bHwgWwW2rpMoG6J
-         fgJKvBdZhQ90gq+LLZGiGAKUqovrK+2BHAsZ7N/9Mh9lRufBb40obKNafJFkQtMtl6SL
-         +rMw==
+        bh=KjjM1l3QjJE8WFZ//Hi11TWCGA+kn3BVZhm9IRJAmkU=;
+        b=Ui/bQJrbf6qeguqVB+gyZrewkSSbLzLygvAmd97Vf9WKlEkzcEqe2dMbZHfoLabnK/
+         XGCcoRXRN29X5maLzYPkQr9eI0NzpqdRHZqClW9qOu1PaZtYgk8kQorgrSAl0PLu5KU9
+         g5OrUycsfwYQlqshPIeFcXvqZN6oK62qEZuyU7Pk1c6bSgmIf7fq+2EBugCfTTyk4COq
+         4JQEihwEQwq6csRg1h8xw7StKT0SrKtFrstAHOoWa0NqQYaD4yLA7c70YZwVjJ4dXG1X
+         udOgMX6M/EXBcyUq6JQGzAA1RW7vFbytiQ9dsiXW7Wzf+SFpQ4rNIZLVhkoBjbfiO1ZJ
+         0iIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798126226; x=1798731026;
+        d=1e100.net; s=20260707; t=1798139433; x=1798744233;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+AmWG/nkJFQMqRXVErHf51xQZ//REbWJtUlaDXWUFdk=;
-        b=RCuXEAB31oOR2bijMpQgLFoiQz+iVLfY7Ip7REM1ozUdn5OYw3HeKVZqrXhQyS21eP
-         AH0yPIpuNAIO0njJh09zop2rjzwk06uz1y5GhAPuL0qoHc20m18ZtTlvBwJ0LqjwRIFZ
-         PnBp4xtzv1SDRDapekN+tlWwIrOPaEp4c8rklVB77Gp45RDJsigKqZfcj+3w0wL54A+2
-         j0ft56g8DTk3g9rVy9JMd6OtQxz2bOIpcadl4/kQ+m/SXEbCU/+N5J1ZRLF2EtkOkbbD
-         ZQ4EqydpAFYX6rglA60zuIr0nV9bvszJFWFEbT0TyWT0o3FV5qtGTqGYwIWnjdzFu5Be
-         TIUw==
-X-Forwarded-Encrypted: i=1; AL+hErHvYZitC5FDMjQ9AvSvpCs/aCJ3QQYLXbywaXMjcIJyykgcOQiPePgziGh2OfgFUZtW9Zaq1znWYDuF@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+4jorrjNjp9bu8leTjpFsQxb4ZAlSSIsjdAcnAP7/hHPYSC4j
-	mtZSgq2RRSNhcD2TKPWW7b1Ovg/pQLR3vw/8DMO4ihV1WHHE15GqIM3S
-X-Gm-Gg: AZFdTZdHNoXscnICTUYpd3/n8U9N4agP98Z0oXvdB0lopaqdL5sginGShiFa11i4tIV
-	DFT593KLPfqsJx936hcdC20qD9eFyLgxVKiUVBZZRgcyWYQ7aFlx0lO2jxow62KMObfNW/OOErH
-	Fy/mY2kNuBgxMIoBFU24wu8+PbLhSkRkqyVnkNHfyqw1mLmTUc+w28E/AfqEj6y8wT3ETIPMR+8
-	x647RIJvhk1Uzl9zCCz0COXDwr4csH2yMBLlEYzTZDxpJRDRHJsQ3KHJwWON4G4JNJZjgaNbPl9
-	QszrT5bFdRoaZ1/PSVuQGDmfC3kiiM+4Wy5xm3FmrM8VPQ+lwm3SCHkO3KZ9twGFPsX4rwK6x6h
-	iVFcqQPIunGkJhvi1jAmDSJpY4jaipw4UwcnZAFDxddLwUOyN1NlIKziM1pvseCOSyl/a7gdOB/
-	fu3Gl0T3sPeAJvaXI2v+Ti/oDSSMbCm5p2vHPukH+cvqirCP32+kuWnnF5EK63Iuc9nmC6O79wE
-	K30MFvdDV701/aMfBXdmh4vqsfzEsp+rpRi6ko1pUWOZ/ZCPzEhfKg8YpfiHMYZ93upMJ4L6NC2
-	QldMc+tgS0dUeNzG2qZD+N0mpiSRL1/7aBt7FWFI9wbyIrhw0zgltdolHAh0aAc2C8TL38gsQ4M
-	n5EyBCcc=
-X-Received: by 2002:a05:6820:a0a:b0:724:986:6018 with SMTP id 006d021491bc7-73ac7113c06mr6976841eaf.58.1798126225819;
-        Thu, 24 Dec 2026 07:30:25 -0800 (PST)
+        bh=KjjM1l3QjJE8WFZ//Hi11TWCGA+kn3BVZhm9IRJAmkU=;
+        b=CYvToSb9xg/EzQIQACJL2yJUMSl0L7eu3bgyjtDlEVvWhwpKime+0hoZpk3LoY23kt
+         pZ5OchUUAPlrYYoOHGt59qZXfBCDUfTwI0DJO50TbTodrrH/ydoTuE1L01Rq8gktD/lZ
+         RSBHEuSXJSCEEWr5DYU3oGZLayFtkCcqsz+Mjs9rBr4E8ND+STeTLEdh0X0NN7EhQgdn
+         e8TJSRmfRRHnI1JZfIoodzq5w1ME7XxZ9W4xdw6muleBzMWxqEnU6GO4xMhX8wfLmFWR
+         2vNLUWtzVy3gpIILX755T+mZCSpLmdlQvLwoOP6LHoC7j0mB/8NdldQwkw6h09L1dmnF
+         aQhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGCHxX9JF2Be0xODSqO1FvPohM+I7esqTZxBATr8MfGLlfJ3ehxIacVNj5M2D2PMUJhOJG7THn3Q/Uz@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBhdu8TR+9X/SLjwlpRZuVHdsY7+cFgqFyPhf/Uqwmwb7HQZEa
+	H7ZIjBWwrFHxDtbwJQLree6UGSXK29wdC/JOK3V4P8l4Z2NdG4or3wkSdbo4NYkPM4BDcw==
+X-Gm-Gg: AZFdTZeMNYdeTvBMve4qOB6vioov9jrQyzpH/7JxcXy4zy5gFyusj7jA6PUAqUoeP+3
+	wF9D3EXhpqyO1bomOCTVpbsxq104S77iv2QW5kkfjjYuMsIhgSmpinZOd/ZKB27Xy2ICEJaA1AE
+	eLRvwU9gosBD13slZY59qDolzUCGQwIuUhGU7yT93yHP5NNlYcHBIw0dlj/+j+xKu0kZZS5PdJv
+	kqpdeuUA75k+R0DibsD7u59ZF4br8zHuySlddH27cmn9ODl8SqvuWeJR6XA5WiFm3xTKs2pub3h
+	YCanpj7AY+jnFebEpN9DpK5M35z0VYlNUHxGgnC4IB5NIRXSQl4iGHsfu8BUlAIq1wExevwVYaF
+	icuDlYAaWMoDxCN44CQt+Kraic9eJltY17t9O7UTBATT7rFOZsyNHwEcahhEuNhgd7FgDnDiCeY
+	wf66MHf8Jvxr+w9TxdEZQaKpg0kw/RSTTBIDx9cl1tkPCG1q7pyZ1rVWQPipwtDJHBEiOvynObD
+	68DUt1W7CJG2rPWfXoiMKWRxIddpS/ec5FOHuupaedR9V1QFpTJjki8loFYHaskMSpLdA420PyM
+	Vb1m42xxb2HRCe6l/Hj1v4dT/3en6ZfMcacIxctgGx5EG//WYfj10kGfeVnTU75psXZ8asnwH8D
+	7lpk03Spk/ejUzF/PnA2KzLyTi3M=
+X-Received: by 2002:a05:6820:c85:b0:737:9be3:ddc8 with SMTP id 006d021491bc7-73ac4002d18mr7574103eaf.24.1798139433271;
+        Thu, 24 Dec 2026 11:10:33 -0800 (PST)
 Received: from fedora (c-76-142-242-58.hsd1.tx.comcast.net. [76.142.242.58])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm12482817eaf.7.2026.12.24.07.30.24
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-73788b39dd2sm9362447eaf.11.2026.12.24.11.10.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 07:30:25 -0800 (PST)
+        Thu, 24 Dec 2026 11:10:32 -0800 (PST)
 From: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
 To: Dongdong Hao <doubled@leap-io-kernel.com>
 Cc: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
@@ -87,9 +87,9 @@ Cc: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
-Subject: [PATCH] scsi: leapraid: don't warn on a task management request from user space
-Date: Thu, 24 Dec 2026 09:29:47 -0600
-Message-ID: <20261224152947.580581-1-hmjm081106@gmail.com>
+Subject: [PATCH] scsi: leapraid: return -ENOMEM when the PHY array allocation fails
+Date: Thu, 24 Dec 2026 13:09:11 -0600
+Message-ID: <20261224190911.678592-1-hmjm081106@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
@@ -102,32 +102,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The func field of the request is copied from user space by the ioctl
-handler, so WARN_ON() here can be triggered by any caller that is able
-to open the device. A WARN_ON() is meant for kernel bugs, not for bad
-input, and it panics the machine when panic_on_warn is set.
+leapraid_internal_exp_add() returns -EPERM when allocating the
+expander PHY array fails. Return -ENOMEM instead, which is the error
+for a failed allocation.
 
-Drop the WARN_ON() and keep rejecting the request with -EINVAL.
-
-Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
 Signed-off-by: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
 ---
- drivers/scsi/leapraid/leapraid_app.c | 2 +-
+ drivers/scsi/leapraid/leapraid_func.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/leapraid/leapraid_app.c b/drivers/scsi/leapraid/leapraid_app.c
-index 84eef50947ae..1885e0cf0813 100644
---- a/drivers/scsi/leapraid/leapraid_app.c
-+++ b/drivers/scsi/leapraid/leapraid_app.c
-@@ -365,7 +365,7 @@ static int leapraid_ctl_do_command(struct leapraid_adapter *adapter,
- 		}
+diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
+index 573bccf1a4ce..fa82320b2fed 100644
+--- a/drivers/scsi/leapraid/leapraid_func.c
++++ b/drivers/scsi/leapraid/leapraid_func.c
+@@ -3766,7 +3766,7 @@ static int leapraid_internal_exp_add(struct leapraid_adapter *adapter,
+ 		dev_err(&adapter->pdev->dev,
+ 			"%s: Failed to alloc expander phy array, count=%u\n",
+ 			__func__, topo_node_exp->phys_num);
+-		rc = -EPERM;
++		rc = -ENOMEM;
+ 		goto out_fail;
  	}
  
--	if (WARN_ON(ctl_sp_mpi_req->func == LEAPRAID_FUNC_SCSI_TMF)) {
-+	if (ctl_sp_mpi_req->func == LEAPRAID_FUNC_SCSI_TMF) {
- 		rc = -EINVAL;
- 		goto out_cleanup;
- 	}
 -- 
 2.56.1
 
