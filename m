@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798190741;
-	b=h5FbtiJ4b9f8fPUHNscx3QeIViUWtbaTzbKc1CqtRwHMb4sQA8pddM4DsxkLJMOQjepV
-	 WCoOGToKGI8u9AaJy/duKqMY2JNXmWvDdcBtgEQCvuJSlJ9zyrjZVHSNY1VCEm98qLSJp
-	 j7U2M839hs68S9EoJCxUOId//4FR0j/5N8HnGA3DOyFWDMJIjMLS3du5UIshl2Cf9BExO
-	 gp6QUwVOL027hN5ieekumy0V+DGxAxTWkTGCicLOlgjU5AbwpbSLJQOLXYJ+iEthIm5wR
-	 5xqfw2kUaNe7BctlkUrXvAsPgvb/AChvflUKUHUoviDlTGRq6y3fSweTtdoRrekpNeQ==
+	t=1798196839;
+	b=lh9LIFhK0otPxV2UBnbiuflRjVpXgwaPA7cIeXnq+K8iqpUeY5rjVHe9a2zg2p2ir21n
+	 /QgHZXS3Iw0vRg/nLLLJviVqA+8aSCFymjApBnAQMls4F33ILvR3brfydv/bJDnzpmON6
+	 tV2O88RbM/2rNyK/6V1q+QWtKvRTjlHZ7OBvxdHsrtIna5i8EpgH7J9cX6ZkX4hj2z0YB
+	 l+rMIiuGpT6VEZeFq2e8vYIQu5R9FNcPwBHdLeNrbJfqbPZWYJ6ei6qGLO6jSCRsGwtU5
+	 qlq2RCW3GbTpuC7Ve4P9DWvcdAaVo5GNUAT65IKcdnZTo22MOlEeDCmInkphoErX/EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798190741;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7zplQNqT1MVrweZR+YWG81K/4T1FP53dH2bvAn7MRMo=;
-	b=Kd0hd7r3TfofvLvZg8izmak0K+CMWUIX6FzcgGWffHCUZt9VpX1sIMqx0+R/HI74aVig
-	 4JQ1gCQO4MEjFJmSRZhP3++xjaYXhocjx2SFDyTXcA7qDhM40tEdnmhhPfYG2URmx8GSz
-	 9AhxUkeQ1vt/m1os1ZDD3bmY3ux6C+3QoPyLC1psO9h/LYhyhY2yttccAN4+ggMJhAvkz
-	 NPIgBlAYWqKfBEzwYGXHJYPWP2xzkltB8+W49DcertUJ1YKVUwVCotAoyJb1dSf/HBrmy
-	 u+kils75bTZonZRprQ9STuXJBkF55YLsC1X5Alw27BR8EAw/Z2NVh0+//Bq/64aeVtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196839;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=TPv5DwmT7v9StSCWO8/sragHOt8EIFJafFS08D8l8GA=;
+	b=gl1Y7G+4qB4h0G2LLGpxTZdt87tYblWra4cdBZxZkBtiQmE76VQMAkLyOZkngNFoiwm2
+	 eswekv0SoqYDDLi2f9PEkFVagVegsMTVFyxZVU853MK5AfETrKOfBpgAAKnNkWyWpyWVh
+	 XsoxsudDT638X9HlXLQ0K1LzL+biNiLwovdmPewR7E2/SVpd8Z7IoIHskwf6KFWNFbBhs
+	 a3blyQLYKSbZxNPQ5Td1kOG3vC1kr6oyXCC0fzAwFvtG3qfDkDCmJKDZVtU2tjAqiViO0
+	 5FOdZPUo2m7Hxmdd6vuIW++DgQlulUiJ+gmN+tRRBTlLex+LTO7Nvq/qxEkjvdsFEpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APWCOduz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LUrVWdpu;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3C7606A31A
-	for <linux-scsi@vger.kernel.org>; Fri, 25 Dec 2026 09:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289CB606A31F
+	for <linux-scsi@vger.kernel.org>; Fri, 25 Dec 2026 11:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 289CB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APWCOduz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F95B1F000D9;
-	Fri, 25 Dec 2026 09:25:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798190740;
-	bh=7zplQNqT1MVrweZR+YWG81K/4T1FP53dH2bvAn7MRMo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=APWCOduzXA4SxCrxvHL9zPiRtfr8OdDF8+B+gU7z1fFGJEhfqRYYXUrImXFBLBjuf
-	 8gg2RU/dLX3CvtydxjnhrmsJklFAmghsCWYV5IvjH8Z+I2bBbALVsYO++gNIBKmgLd
-	 5gQuPmuwpDAZne51gs9dR/aVgAel5vUbase9xc3AbEO0308ytQTg0IH56MrfYFqyXi
-	 h/IKeTFtrE3pUb6k67l/cJNiOUAIqMQb04iHrxxDTQg89Ed6a7lQtJ/dKrjjM/T1t4
-	 TOdZ5rTXDNVwa+1VovjSBiOp5Vm989TAUGmpb1UBwnQaGee17kT6MBehYkum2iBXIe
-	 ZvGnGA23wBhMw==
-Message-ID: <sashiko-outbox-288102@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: hisi_sas: Use threaded IRQ for v1 CQ completions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ginger Li" <ginger.jzllee@gmail.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261225091116.37845-1-ginger.jzllee@gmail.com>
-References: <20261225091116.37845-1-ginger.jzllee@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LUrVWdpu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=TP
+	v5DwmT7v9StSCWO8/sragHOt8EIFJafFS08D8l8GA=; b=LUrVWdpuZUsYAy5mFJ
+	7vfCirvifTmEcKw1Gel66Zmx6dcj4hr2yOUOLled51n+wFSGxv/R1MONYEX9PhiG
+	cyJhHmO7b9iTG6QAN14eXxfUW0/RTMkcTdk9B7C0q5PUBB9yRUE40cqqzgV+Akjr
+	emNHd+rffvgX+DyzkAWTXIf9o=
+Received: from shaos-yushu.wingtecher.com (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3f7EzTi5rS8OpQg--.11118S2;
+	Fri, 25 Dec 2026 19:06:28 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: James.Bottomley@HansenPartnership.com
+Cc: mkp@kernel.org,
+	bvanassche@acm.org,
+	dlemoal@kernel.org,
+	linux-scsi@vger.kernel.org,
+	Shawn Shao <shawnq1@163.com>
+Subject: [PATCH] scsi: csiostor: validate VPD keyword lengths
+Date: Fri, 25 Dec 2026 11:06:27 +0000
+Message-Id: <20261225110627.158369-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,157 +62,94 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:25:39 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f7EzTi5rS8OpQg--.11118S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuryxCr4xKr18WF4kXF17trb_yoW5WryDpF
+	90k343Zw4Uta9xWw1Skr4fAFnYyas7Ar4xKayfW3WrZ3Z3KFWjgFykJFyY9F18Wrs5Zr1U
+	Zrn5Ja1fu3yUJaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRW7K7UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RQHFWsuTjSxhwAA3+
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] scsi: hisi_sas: missing cq->irq_no init in
-  interrupt_init_v1_hw()
-- [Medium] scsi: hisi_sas: per-IO kthread latency and empty IRQs on v1
-  single-queue CQ
-- [Low] scsi: hisi_sas: inaccurate Fixes trailers and dropped words in
-  commit message
---
+The csiostor VPD-R parser trusts keyword lengths while walking a fixed
+1024-byte EEPROM buffer. A zero-length RV keyword at the end of the buffer
+returns a value offset equal to VPD_LEN, and the checksum loop reads one byte
+past the allocation before rejecting the data.
 
-commit fb59b08da2079c6d0742f1e54cf94229ddd503d4
-Author: Ginger Li <ginger.jzllee@gmail.com>
+Check each keyword payload against the declared VPD-R end. Require RV to
+contain its checksum byte and EC to contain the bytes copied by the driver,
+so malformed EEPROM contents are rejected before checksum and copy access.
 
-> scsi: hisi_sas: Use threaded IRQ for v1 CQ completions
->
-> cq_interrupt_v1_hw() completes slots in hard-IRQ context while holding
-> hisi_hba->lock. The shared core takes sas_dev->lock and hisi_hba->lock
-> with plain spin_lock() in process context, so a completion interrupt can
-> spin on a lock held by the interrupted submission path. In addition,
-> cq_interrupt_v1_hw() calls slot_complete_v1_hw(), which further calls
-> hisi_sas_slot_index_free(). It takes hisi_hba->lock again, causing a
-> potential self-deadlock if the slot idx falls within the
-> HISI_SAS_RESERVED_IPTT range.
->
-> This patch splits the handler as v2 and v3 do. The hard-IRQ part acknowle=
-dges
-> returns IRQ_WAKE_THREAD. The threaded handler registered with completes t=
-he
-> queue without hisi_hba->lock, which should be safe since the thread
-> serializes access to the queue pointer.
->
-> This potential bug was found by an experimental static analyzer
-> for concurrency bugs. The fix was assisted by an AI assistant (Claude).
->
-> Fixes: 64d631873258 ("scsi: hisi_sas: lock sensitive regions when servici=
-ng CQ interrupt")
-> Fixes: 27a3f2292ea2 ("hisi_sas: Add cq interrupt handler")
-> Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+Fixes: a3667aaed569 ("[SCSI] csiostor: Chelsio FCoE offload driver")
 
-[Severity: Low]
-Does 27a3f2292ea2 ("hisi_sas: Add cq interrupt handler") actually
-introduce either deadlock?  At that commit cq_interrupt_v1_hw() and
-hisi_sas_slot_task_free() did not take hisi_hba->lock, and sas_dev->lock
-did not exist.
+---
+Tested: The deterministic ASan/UBSan model reproduces a one-byte heap read past the 1024-byte baseline buffer for a zero-length RV keyword at the buffer end. Patched malformed cases are rejected; valid one-byte RV and RV with reserved trailing bytes pass.
+Reproduction material: https://gist.github.com/shaos26/a9502b9acf372aacecf31c32d21c516d
 
-The hisi_hba->lock self-deadlock came from e85d93b21267 ("scsi: hisi_sas:
-Use device lock to protect slot alloc/free") taking hisi_hba->lock in the
-slot-free path alongside 64d631873258 ("scsi: hisi_sas: lock sensitive
-regions when servicing CQ interrupt").  The hard-IRQ versus process-context
-deadlock came from e9dc5e11c97e ("scsi: hisi_sas: replace
-spin_lock_irqsave/spin_unlock_restore with spin_lock/spin_unlock") after
-81f338e9709d ("scsi: hisi_sas: use threaded irq to process CQ interrupts")
-converted only v2 and v3.  Replacing the 27a3f2292ea2 tag with Fixes tags
-for e85d93b21267 and e9dc5e11c97e would target stable backports accurately.
+drivers/scsi/csiostor/csio_hw.c | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-Also, the second paragraph drops words in two sentences ("acknowledges
-returns IRQ_WAKE_THREAD" and "registered with completes the queue").
+diff --git a/drivers/scsi/csiostor/csio_hw.c b/drivers/scsi/csiostor/csio_hw.c
+index b5a36615a22b..949ac73d8a18 100644
+--- a/drivers/scsi/csiostor/csio_hw.c
++++ b/drivers/scsi/csiostor/csio_hw.c
+@@ -261,23 +261,28 @@ struct t4_vpd_hdr {
+ static int
+ csio_hw_get_vpd_keyword_val(const struct t4_vpd_hdr *v, const char *kw)
+ {
+-	int32_t i;
+-	int32_t offset , len;
++	s32 i;
++	s32 offset, len, end;
+ 	const uint8_t *buf = &v->id_tag;
+ 	const uint8_t *vpdr_len = &v->vpdr_tag;
++
+ 	offset = sizeof(struct t4_vpd_hdr);
+-	len =  (uint16_t)vpdr_len[1] + ((uint16_t)vpdr_len[2] << 8);
++	len = (uint16_t)vpdr_len[1] + ((uint16_t)vpdr_len[2] << 8);
+ 
+ 	if (len + sizeof(struct t4_vpd_hdr) > VPD_LEN)
+ 		return -EINVAL;
++	end = offset + len;
++
++	for (i = offset; i + VPD_INFO_FLD_HDR_SIZE <= end;) {
++		if (buf[i + 2] > end - i - VPD_INFO_FLD_HDR_SIZE)
++			return -EINVAL;
+ 
+-	for (i = offset; (i + VPD_INFO_FLD_HDR_SIZE) <= (offset + len);) {
+-		if (memcmp(buf + i , kw, 2) == 0) {
++		if (memcmp(buf + i, kw, 2) == 0) {
+ 			i += VPD_INFO_FLD_HDR_SIZE;
+ 			return i;
+ 		}
+ 
+-		i += VPD_INFO_FLD_HDR_SIZE + buf[i+2];
++		i += VPD_INFO_FLD_HDR_SIZE + buf[i + 2];
+ 	}
+ 
+ 	return -EINVAL;
+@@ -351,6 +356,12 @@ csio_hw_get_vpd_params(struct csio_hw *hw, struct csio_vpd *p)
+ } while (0)
+ 
+ 	FIND_VPD_KW(i, "RV");
++	if (!vpd[i - 1]) {
++		csio_err(hw, "invalid VPD RV keyword length %u\n",
++			 (unsigned int)vpd[i - 1]);
++		kfree(vpd);
++		return -EINVAL;
++	}
+ 	for (csum = 0; i >= 0; i--)
+ 		csum += vpd[i];
+ 
+@@ -360,6 +371,11 @@ csio_hw_get_vpd_params(struct csio_hw *hw, struct csio_vpd *p)
+ 		return -EINVAL;
+ 	}
+ 	FIND_VPD_KW(ec, "EC");
++	if (vpd[ec - 1] < EC_LEN) {
++		csio_err(hw, "invalid VPD EC keyword length\n");
++		kfree(vpd);
++		return -EINVAL;
++	}
+ 	FIND_VPD_KW(sn, "SN");
+ #undef FIND_VPD_KW
+ 
 
-> diff --git a/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c b/drivers/scsi/hisi_s=
-as/hisi_sas_v1_hw.c
-> index 5fcb8d5002f52..41fb1ebcb0fae 100644
-> --- a/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c
-> +++ b/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c
-
-[ ... ]
-
-> @@ -1522,11 +1520,19 @@ static irqreturn_t cq_interrupt_v1_hw(int irq, vo=
-id *p)
->  	/* update rd_point */
->  	cq->rd_point =3D rd_point;
->  	hisi_sas_write32(hisi_hba, COMPL_Q_0_RD_PTR + (0x14 * queue), rd_point);
-> -	spin_unlock(&hisi_hba->lock);
-> =20
->  	return IRQ_HANDLED;
->  }
-> =20
-> +static irqreturn_t cq_interrupt_v1_hw(int irq, void *p)
-> +{
-> +	struct hisi_sas_cq *cq =3D p;
-> +
-> +	hisi_sas_write32(cq->hisi_hba, OQ_INT_SRC, 1 << cq->id);
-> +
-> +	return IRQ_WAKE_THREAD;
-> +}
-> +
->  static irqreturn_t fatal_ecc_int_v1_hw(int irq, void *p)
->  {
->  	struct hisi_hba *hisi_hba =3D p;
-
-[Severity: Medium]
-Does moving v1 completions into an IRQF_ONESHOT thread regress per-I/O
-latency and add empty wakeups?
-
-Unlike v2 and v3, v1 sets OQ_INT_COAL_CNT to 1 in init_reg_v1_hw() and
-never sets shost->nr_hw_queues, so scsi_mq_setup_tags() routes all SCSI
-I/O through cq[0].  Every individual completion on cq[0] now pays a
-kthread wakeup and scheduler dispatch while the other queue_count - 1
-CQ threads sit idle.
-
-In addition, acking OQ_INT_SRC here and reading COMPL_Q_0_WR_PTR only
-after cq_thread_v1_hw() is scheduled widens the ack-to-read window.
-Completions arriving in that gap latch a pending IRQ while masked by
-IRQF_ONESHOT, get drained in the current run, and then fire a second
-empty cq_thread_v1_hw() wakeup as soon as the IRQ is unmasked.
-
-[ ... ]
-
-> @@ -1656,8 +1662,9 @@ static int interrupt_init_v1_hw(struct hisi_hba *hi=
-si_hba)
->  		if (irq < 0)
->  			return irq;
-> =20
-> -		rc =3D devm_request_irq(dev, irq, cq_interrupt_v1_hw, 0,
-> -				      DRV_NAME " cq", &hisi_hba->cq[i]);
-> +		rc =3D devm_request_threaded_irq(dev, irq, cq_interrupt_v1_hw,
-> +					       cq_thread_v1_hw, IRQF_ONESHOT,
-> +					       DRV_NAME " cq", &hisi_hba->cq[i]);
->  		if (rc) {
->  			dev_err(dev, "irq init: could not request cq interrupt %d, rc=3D%d\n",
->  				irq, rc);
-
-[Severity: High]
-Does this leave hisi_hba->cq[i].irq_no at 0, causing a use-after-free of
-struct sas_task during abort or timeout handling?
-
-Unlike interrupt_init_v2_hw() and interrupt_init_v3_hw(), this loop never
-assigns hisi_hba->cq[i].irq_no =3D irq.  Because v1 has no poll queues,
-hisi_sas_sync_cq() calls synchronize_irq(0), which is a no-op on arm64
-and does not wait for cq_thread_v1_hw() to finish:
-
-CPU0                              CPU1
-cq_thread_v1_hw()
-  slot_complete_v1_hw()
-    task->task_state_flags |=3D
-      SAS_TASK_STATE_DONE
-    (preempted)
-                                  hisi_sas_abort_task()
-                                    hisi_sas_sync_cq(cq)
-                                      synchronize_irq(0)  /* no-op */
-                                    return TMF_RESP_FUNC_COMPLETE
-                                  libsas frees struct sas_task
-    hisi_sas_slot_task_free()
-    task->task_done(task)  <-- use-after-free
-
-Initializing hisi_hba->cq[i].irq_no =3D irq fixes the missed wait, though
-doing so will expose v1 to the pre-existing sleep-in-atomic bug in
-hisi_sas_abort_task(), which calls hisi_sas_sync_cq() while holding
-task->task_state_lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225091116.3784=
-5-1-ginger.jzllee@gmail.com?part=3D1
