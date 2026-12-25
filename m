@@ -1,85 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798174277;
-	b=f2nGYHRP76yAsW335J0e7t/c0xDNvfh3+17B1EAqwybzxWS3KBYnRGiHQtWOuIzPX9uC
-	 bWvQIxBeED4CdajraLbPHyFSRTXreY7kG/Zm7r8jw/RAlwoyK2G89SAEsXuyYoX0DhLhv
-	 uZXptreOAgv80/FTR2TItpkloHoopin8r5RfykME5IT/G+UMpyxAecq5JaXUZmiTG8xPf
-	 L8JWajyDU2TZMxMNQLNJyLFr+mgSiNU9VdIEYqUneOFujAXPsXozk6yAFX2ZY5yLcbKJp
-	 fe5HMv+RWseF8xBYA/LsehmGfsBSVLxv6Jd+v7C15XexCvSrntkzgpe+pb4Bqfy+hCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174277;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
-	b=BSvnECGDLzx+cE7U7q7JucqC4pnrfFXXDMKfBjXyLiy5HnpD1pSjwP9CzFFZ0zUfdE1s
-	 kDajJ6cg71NtLYki2RMj4f+41/l6ZQ5+/zOKD2QguINvQ4LFbmIPcphfSRz1r0jXP7ccc
-	 OSS32sS77wUJcqf67qx8Qm8nzRpYJA2HhRgfzAnf74hPduuhX7VTkS7UhO2xR5KqZJ3MQ
-	 TdXKGtmuJRSz1h1uXcmC4M36Op/e18ruU6x5YMdEqmVSdoLuOQ3weJU36LSDzgzU7roGj
-	 EzTb3ZxR6KCJHNmZDVPICSiLKsDi1wkfunBOYeotru3mKsDZRSE6OE6EG+yQd27pHOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRcnKw7m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A351606A33D;
-	Fri, 25 Dec 2026 04:51:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRcnKw7m
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798174276;
-	b=bViDvt7fzNfBxuo3nCD7Rte7zSnsUlgiYBoyBPKucXc1LO73/Ke+xeoR29JHQqyl4eCu
-	 XfSbxhUquA1sAy7Wrp0WRMUbQSj7TmGc86xDk0EDjcqivczdURbykMw9/zb5PpUV+pf6v
-	 K3mgbLE3fEpwPHWABA0u8ALGEeHMX/finXKFKZ2AFUkVf66v2oF5jmjMgIeGoj8nkcdIg
-	 byGwfhFPpIAuaTbhUy9qpMgV/SwyFWPLXhqXyEMy3YvMY0gW35ujJiwEZy7P9LaD/IzN/
-	 /ATJKUzVQAJLrmkG2a9pGA/X9t2+PBgPvUts0M++1vuH/dBjT5i41GMtaV8V1IFCOHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798174276;
-	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
-	b=RTiSATvB+Nutzgx8zDNuDdYiKzJy52vqVZjw+KNXutfCFkHwqp6vvG7XZV/Cq/5q+KYC
-	 6DvpXaaSLD2uTe8Mw+ZWwBFBIx7s7P0PBw9y2ux9vi0sXL2sZGu0+smDy1bA1TKED9d4+
-	 gc0pYhb3FtojGalMibbU0RmfAOGd7OlN1uj0ruCSMNLIDaCmiqJkaiMZCOhu8H5MiQ5Kb
-	 M0Dwis/nwy9uhaz0d5zoKVXGDjMwfrbsOcSTGyMLLglGXAMkpa4rGh6eVQoO1YuNsJPmo
-	 abMK2D5jmslvZWz7KgeelRRYwXiQYfElYVI9es4YXEOL/Xp4eS6mr3xHnBvPsSV8LNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798184791;
+	b=XMtBIIOgcAQG8GraWm6hilUEslbU/8gagHFSEcvnqiPebtb/ygOPsjZX/NyZDUFWS3/t
+	 nghI0mXBlTzLcRyFBhYDSq68o/lgMaj5Qhic/zGVHLm+OBUmkFrEPlGpJNtVojuZk4L6D
+	 0+myB9qyJM0rJMP3bZ4Ne6Tr463O8qHhKmx78RK2KtX8HVZ33xp2NKqMU/oGhKd4W4Rj+
+	 75ISRjdHkMJOCPnESoNWmnPcK7MdZeDn67WeHFJ5OEUruT3GFwX5WXFEzbTUKa45zDUBo
+	 eYCw0T2OZ+eH4Hojw+U5ZhjwNGlm2cfuWxWCxMhmAFVPwnMLmKBBXwurujz+2syKqRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184791;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Lut0mhyS+z4ruakWdquu4IQyGkV4s984cOmOkTK+vpg=;
+	b=OExKp0b7kflLcph2LWMHUjDZVvAhNrMoIzZ39U9rMGYKjTFR7J7asSMbN7XRNWcZSj/G
+	 X4DF7D4mmZwWRdRkVAWSgP3VDbA2CsFjeIDYfwUEAptY8fAhoMcYgXr4uK4E2ueZEYkL7
+	 GkDFCy1+yGTcTnYn0OkazH4HdA7xaSFaIo7DKy13dqmCFXrUlKgbhSpzZZBmrBA22KDBy
+	 b3+qiEQKnv97L+gXar7MPdlgq8F4TaDo72+1zYrM8fWDGw2R3g8Oa/jbLTW7/5r+ZIOQv
+	 ywvTBYswRRQ6pjx2yg+aMRc7sYTx9lgMnedIpYFPENNf/CsMVi51g0RspHoCVfKii2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YP/bDSIj";
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5AD431F000D9;
-	Fri, 25 Dec 2026 04:51:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798174276;
-	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=GRcnKw7mD8nmGCWo5q9FuBNgFAteKc716SJR5rSnZneKHeAfp7VOSBRYAHWj6f5wI
-	 D8xv884mE6E8lr/bH2OTbqVd9u4ktr4HnELY76VtKw3UFLxO4kiIaDu7p5vlkCHl8g
-	 yKMLzxHxZX+k5R2SBMRIEpqcKm3FsJ75j95lWYPQUhYDEiyQGENMoMTDPbYwgEX0ZP
-	 juofsMhItlbNHjAApMv/p7KselEulYYY7mP2AGVSBGY9UJYjNJnj+atO7pg3r39jKI
-	 lS9qa9CjKldfgBZHVjX1e+IMheolukAQmoLERWev8QRv7Spl2wBZ3/ZlWJXHrLqbmB
-	 cYcnjeqCBazXw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A76345782B;
-	Fri, 25 Dec 2026 04:51:15 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Subject: [PATCH] scsi: target: iscsi: Read sk_user_data and orig_data_ready
- under sk_callback_lock
-Date: Fri, 25 Dec 2026 12:51:14 +0800
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Mike Christie <michael.christie@oracle.com>, 
- Dmitry Bogdanov <d.bogdanov@yadro.com>, target-devel@vger.kernel.org, 
- linux-scsi@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <20261225045114.375-1-luob87709@gmail.com>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9291606A31A
+	for <linux-scsi@vger.kernel.org>; Fri, 25 Dec 2026 07:46:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9291606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YP/bDSIj
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f717c964faso29278135ad.2
+        for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 23:46:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798184790; x=1798789590; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lut0mhyS+z4ruakWdquu4IQyGkV4s984cOmOkTK+vpg=;
+        b=YP/bDSIj8u+r1Oeu2xDIPibu8SekOgC3u3mszc9AsZEc5ou0jWzQWoGVSPS+oNF5Vk
+         xdNeKOTjrjU3ET02Ih2Hn/QOipbNXDtT6VkRqFe4NQJ6cRjpheZKxd+tebTISCbGgUJO
+         kLC19WMNoRW2p+6zY1xLwO1WTiRjmkZVGbJ6Cx7brKvuiCMLRRAmT2QJn3KOFnQhUb2D
+         394pBjM5W6ntqly1IFO1YkLHpyMR9tLKubmXF5KuV3FKtfmJRBgO5BlDwEf9EFS3CieX
+         51ka2aLQGpr/r/VRXEvtncoBb23B9Kr6aerP0WNagewbgrrHwa2xBDW0/YhE6g47eLwv
+         xHDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798184790; x=1798789590;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lut0mhyS+z4ruakWdquu4IQyGkV4s984cOmOkTK+vpg=;
+        b=TcRhBxDRdBN20VDSDVImNLWJevj72KP8E1JpjxrKVEV3RbtuBEWTRsY+mbInO/QpHO
+         OmD2Jwtkl4RfB+k7b8vQ/oN33isFDCtNNhEbR7KnpCM7ks1VggIoVBSKZ84dLkR4kbzB
+         9NUEb30qOzO7x8OkYPuGtW3lGkNE0RarB3n+cjoUx+kAEwV4ri13uZ6o3N44Uexq8e4K
+         FQmf+00u4KDn2oFUr1QT3EHdL6NM3ENhh6LiFkB/4kCFdI7LWiDPejHw1vmn+lJvBDfA
+         1I/oqJBkuChSpkzxvD9io+zgFjWZ628/FXSjOk4MFTV+Ysn9qAq0VmWGQc2BiBYkCfWZ
+         dmkw==
+X-Gm-Message-State: AB4q+uHaWA/wzvTQ+4DXSVxvFgg87xZBRKRcwvl6zIi98QHuUH+w+0ye
+	niUmtO6n+EXjEg8DttqavNI5kHpVM6IIcKmUDSrlE06bFVZSMiQySIdR
+X-Gm-Gg: AZFdTZcH+SseGT0eiJ398kHfVQp5dxHuVWmq2ceujPuRnKXjh8e/pdvgB8zsVLU+P9b
+	9flg1zZl41MfrCmk4yJfxpS1+3o3FHgFs4betU3uIHQI+XKRXy7bXLeV5LNOsiuWN6nPqryGLvd
+	4JRtYydYla/nc7sIUbDa6jXEVx6qxQCb3YVLHhHys6GQc5qI65pV6dBNEqr/PwiliItosga0WJU
+	qNjZsWcnMMXHPhPBxHEbCZhSAdJpbs6Yk+EYUTBvZi6zg2GnAMsxwQfg7FWOEm3qhySs4T5DSR/
+	XaAyCDibHIrRSVDM0FZp4+b9ihLDJZNzOf+Bkaq0yaOOtbGa1hfNULPs4kN3tOzFWWtUvixHYMj
+	giAy9dPH4pGTna6ASxxpK3gnmGRBOPawmhWFHSnQQVwRKW7mMFzfyfuBdgF7quBFhBBGkZiQOGb
+	I1LIpvlhtF3Mu06uXfANe3pB/qkWDpscbEh1dZdobnfzx9yIsooatDHQVY6M3ozzJTsHiblS5sJ
+	j0XknQ2rp7qccfgj8Q1acz58e+45ws+BLcUtXOdvQbKcZuqwGBOpktARlCp4naGDt87BZchXZx4
+	pSMAQp0r6DuX7pXkNuuBxZI88KXg7r4dbqRRFa63i+u8Koxolp1Gh97R7Us+szrFF7yD48KVAfU
+	fyWmpGxs=
+X-Received: by 2002:a17:902:fc8e:b0:2f0:6cc3:74ec with SMTP id d9443c01a7336-2f7722f82eamr106022445ad.12.1798184789905;
+        Thu, 24 Dec 2026 23:46:29 -0800 (PST)
+Received: from localhost.localdomain ([175.159.215.10])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7bfsm126725075ad.37.2026.12.24.23.46.27
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 23:46:29 -0800 (PST)
+From: Ginger Li <ginger.jzllee@gmail.com>
+To: aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org
+Subject: [PATCH] scsi: ips: Disable interrupts in ips_eh_abort()
+Date: Fri, 25 Dec 2026 15:46:27 +0800
+Message-ID: <20261225074627.35258-1-ginger.jzllee@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -89,88 +94,54 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798174274; l=2621;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=tUEq5kyIDURXg7FWGan8WE8fNPuXO1ExV3P62GM0vfE=;
- b=WBOW/SF6QsubXW3FaWh0KjlPumymKHGvSUZ1nwmbE5MAU8vQ8p8H8wpeVS7P0I9BWChMCh1GI
- PacIyxmKL27BrulWhqrvvGXidvawz2i93rcqSXZtdpXq2R/7RSil0dM
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+do_ipsintr() takes host_lock in hard-IRQ context, while ips_eh_abort(),
+which runs in the SCSI error-handler thread in process context, takes it
+with interrupts enabled. If the adapter interrupts the CPU running the
+abort, do_ipsintr() spins on host_lock forever.
 
-iscsi_target_sk_data_ready() has two lock-ordering bugs against concurrent
-socket callback setup and teardown:
+Take host_lock with spin_lock_irqsave() and release it with
+spin_unlock_irqrestore() in ips_eh_abort().
 
-First, it reads conn = sk->sk_user_data before acquiring sk_callback_lock,
-then checks sk->sk_user_data instead of conn under the lock. If
-iscsi_target_set_sock_callbacks() installs sk->sk_user_data concurrently,
-conn can remain NULL and be dereferenced when testing conn->login_flags.
+This potential bug was found by an experimental static analyzer 
+for concurrency bugs.
 
-Second, when LOGIN_FLAGS_READ_ACTIVE is already set, it releases
-sk_callback_lock before reading and invoking conn->orig_data_ready. Once
-the lock is dropped, iscsi_target_do_login_rx() on its error path can
-restore the socket callbacks, clear sk->sk_user_data, and free conn,
-leaving iscsi_target_sk_data_ready() to dereference a freed iscsit_conn.
-
-Match iscsi_target_sk_state_change() by reading sk->sk_user_data and
-caching conn->orig_data_ready while holding sk_callback_lock, then calling
-the cached callback after releasing the lock.
-
-Fixes: d381a8010a05 ("iscsi-target: Add login negotiation multi-plexing support")
-Fixes: 1c130ae00b76 ("iscsi-target: make sure to wake up sleeping login worker")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Fixes: e83b47309f73 ("scsi: core: Drop Scsi_Host.default_lock")
+Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
 ---
- drivers/target/iscsi/iscsi_target_nego.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/scsi/ips.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -382,17 +382,21 @@
+diff --git a/drivers/scsi/ips.c b/drivers/scsi/ips.c
+--- a/drivers/scsi/ips.c
++++ b/drivers/scsi/ips.c
+@@ -779,6 +779,7 @@
+ 	ips_copp_wait_item_t *item;
+ 	int ret;
+ 	struct Scsi_Host *host;
++	unsigned long flags;
  
- static void iscsi_target_sk_data_ready(struct sock *sk)
- {
--	struct iscsit_conn *conn = sk->sk_user_data;
-+	struct iscsit_conn *conn;
-+	void (*orig_data_ready)(struct sock *sk);
- 	bool rc;
+ 	METHOD_TRACE("ips_eh_abort", 1);
  
- 	trace_sk_data_ready(sk);
--	pr_debug("Entering iscsi_target_sk_data_ready: conn: %p\n", conn);
+@@ -794,7 +795,7 @@
+ 	if (!ha->active)
+ 		return (FAILED);
  
- 	write_lock_bh(&sk->sk_callback_lock);
--	if (!sk->sk_user_data) {
-+	conn = sk->sk_user_data;
-+	if (!conn) {
- 		write_unlock_bh(&sk->sk_callback_lock);
- 		return;
+-	spin_lock(&host->host_lock);
++	spin_lock_irqsave(&host->host_lock, flags);
+ 
+ 	/* See if the command is on the copp queue */
+ 	item = ha->copp_waitlist.head;
+@@ -815,7 +816,7 @@
+ 		ret = (FAILED);
  	}
-+	pr_debug("Entering iscsi_target_sk_data_ready: conn: %p\n", conn);
-+	orig_data_ready = conn->orig_data_ready;
-+
- 	if (!test_bit(LOGIN_FLAGS_READY, &conn->login_flags)) {
- 		write_unlock_bh(&sk->sk_callback_lock);
- 		pr_debug("Got LOGIN_FLAGS_READY=0, conn: %p >>>>\n", conn);
-@@ -406,9 +410,9 @@
- 	if (test_and_set_bit(LOGIN_FLAGS_READ_ACTIVE, &conn->login_flags)) {
- 		write_unlock_bh(&sk->sk_callback_lock);
- 		pr_debug("Got LOGIN_FLAGS_READ_ACTIVE=1, conn: %p >>>>\n", conn);
--		if (iscsi_target_sk_data_ready == conn->orig_data_ready)
-+		if (iscsi_target_sk_data_ready == orig_data_ready)
- 			return;
--		conn->orig_data_ready(sk);
-+		orig_data_ready(sk);
- 		return;
- 	}
+ 
+-	spin_unlock(&host->host_lock);
++	spin_unlock_irqrestore(&host->host_lock, flags);
+ 	return ret;
+ }
  
 -- 
-2.43.0
-
+2.46.0
 
