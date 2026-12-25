@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798184791;
-	b=XMtBIIOgcAQG8GraWm6hilUEslbU/8gagHFSEcvnqiPebtb/ygOPsjZX/NyZDUFWS3/t
-	 nghI0mXBlTzLcRyFBhYDSq68o/lgMaj5Qhic/zGVHLm+OBUmkFrEPlGpJNtVojuZk4L6D
-	 0+myB9qyJM0rJMP3bZ4Ne6Tr463O8qHhKmx78RK2KtX8HVZ33xp2NKqMU/oGhKd4W4Rj+
-	 75ISRjdHkMJOCPnESoNWmnPcK7MdZeDn67WeHFJ5OEUruT3GFwX5WXFEzbTUKa45zDUBo
-	 eYCw0T2OZ+eH4Hojw+U5ZhjwNGlm2cfuWxWCxMhmAFVPwnMLmKBBXwurujz+2syKqRg==
+	t=1798185172;
+	b=wmae7Ho/MccSKGtCvlHnx0K5HYZkI2RrnzEVYn+Tf9gs2cDwhbZXy/tWw4BVm1J4QuWT
+	 jXZ4rb2ZSLzgadZOzgXemh48pNNPqMwWqY3ct3mwd0PkIV+QF4RrqN4PQtt9dpfRlibK1
+	 LQAmKemhLP+5cTX+RwFgHVRZ9mEKe04BBd4FL3kosfiWYUCZAB1uuf6y5S7jbdEsu2cmQ
+	 xdtZQRcM0oSH8L2nRi3UnryewwGOBP5WaxtafZySbjMkvoEEusdnSLKdFtZnjEc+nxyMX
+	 BtdhcCZI/pVPhR0scx9AyZ2MQcX2dCF/Kzf2UC/1cPoG3fpBB0fSa6MMPNLfhswjYBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184791;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Lut0mhyS+z4ruakWdquu4IQyGkV4s984cOmOkTK+vpg=;
-	b=OExKp0b7kflLcph2LWMHUjDZVvAhNrMoIzZ39U9rMGYKjTFR7J7asSMbN7XRNWcZSj/G
-	 X4DF7D4mmZwWRdRkVAWSgP3VDbA2CsFjeIDYfwUEAptY8fAhoMcYgXr4uK4E2ueZEYkL7
-	 GkDFCy1+yGTcTnYn0OkazH4HdA7xaSFaIo7DKy13dqmCFXrUlKgbhSpzZZBmrBA22KDBy
-	 b3+qiEQKnv97L+gXar7MPdlgq8F4TaDo72+1zYrM8fWDGw2R3g8Oa/jbLTW7/5r+ZIOQv
-	 ywvTBYswRRQ6pjx2yg+aMRc7sYTx9lgMnedIpYFPENNf/CsMVi51g0RspHoCVfKii2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798185172;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yCIbNAPR+5OBpWOCsjWIt0X6v1KXeiE2rV7xQw7R8Ug=;
+	b=eveCrBXjn59LwnEqY5ABFRjMW3JZ8wG8/t/L9GSkJ/QPyCNBpc/Q+hGWWRu4Dr8vrX9T
+	 kRUg+Zg4HZp1/2RTjWxpoEhGEEIQTsIvhicc9VkAahdCXSW5aXLtqQYVEh8tpU9XRB/9V
+	 UQOUnBzr7DXgdFggY0g8nt63l4YhoMA4/wz0p/b+8FR/KKCLJj6ZVHHkG/4jeMSwU7XQT
+	 opBXBdOzauLc8cvqI/FdaICjtBG/Dye+g8kbw2/+ul88wy2iO11Ys/ryL0xwPC1Up2F+e
+	 Xxk8/6l0vUkR/eEc2ZucwPJ3c1MVn1nwWswdW+yUT7hfnFhZ06+ATxaPVNwkKoD1euw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YP/bDSIj";
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R82d3rHn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9291606A31A
-	for <linux-scsi@vger.kernel.org>; Fri, 25 Dec 2026 07:46:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9291606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CF0606A31A
+	for <linux-scsi@vger.kernel.org>; Fri, 25 Dec 2026 07:52:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YP/bDSIj
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f717c964faso29278135ad.2
-        for <linux-scsi@vger.kernel.org>; Thu, 24 Dec 2026 23:46:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798184790; x=1798789590; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lut0mhyS+z4ruakWdquu4IQyGkV4s984cOmOkTK+vpg=;
-        b=YP/bDSIj8u+r1Oeu2xDIPibu8SekOgC3u3mszc9AsZEc5ou0jWzQWoGVSPS+oNF5Vk
-         xdNeKOTjrjU3ET02Ih2Hn/QOipbNXDtT6VkRqFe4NQJ6cRjpheZKxd+tebTISCbGgUJO
-         kLC19WMNoRW2p+6zY1xLwO1WTiRjmkZVGbJ6Cx7brKvuiCMLRRAmT2QJn3KOFnQhUb2D
-         394pBjM5W6ntqly1IFO1YkLHpyMR9tLKubmXF5KuV3FKtfmJRBgO5BlDwEf9EFS3CieX
-         51ka2aLQGpr/r/VRXEvtncoBb23B9Kr6aerP0WNagewbgrrHwa2xBDW0/YhE6g47eLwv
-         xHDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798184790; x=1798789590;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Lut0mhyS+z4ruakWdquu4IQyGkV4s984cOmOkTK+vpg=;
-        b=TcRhBxDRdBN20VDSDVImNLWJevj72KP8E1JpjxrKVEV3RbtuBEWTRsY+mbInO/QpHO
-         OmD2Jwtkl4RfB+k7b8vQ/oN33isFDCtNNhEbR7KnpCM7ks1VggIoVBSKZ84dLkR4kbzB
-         9NUEb30qOzO7x8OkYPuGtW3lGkNE0RarB3n+cjoUx+kAEwV4ri13uZ6o3N44Uexq8e4K
-         FQmf+00u4KDn2oFUr1QT3EHdL6NM3ENhh6LiFkB/4kCFdI7LWiDPejHw1vmn+lJvBDfA
-         1I/oqJBkuChSpkzxvD9io+zgFjWZ628/FXSjOk4MFTV+Ysn9qAq0VmWGQc2BiBYkCfWZ
-         dmkw==
-X-Gm-Message-State: AB4q+uHaWA/wzvTQ+4DXSVxvFgg87xZBRKRcwvl6zIi98QHuUH+w+0ye
-	niUmtO6n+EXjEg8DttqavNI5kHpVM6IIcKmUDSrlE06bFVZSMiQySIdR
-X-Gm-Gg: AZFdTZcH+SseGT0eiJ398kHfVQp5dxHuVWmq2ceujPuRnKXjh8e/pdvgB8zsVLU+P9b
-	9flg1zZl41MfrCmk4yJfxpS1+3o3FHgFs4betU3uIHQI+XKRXy7bXLeV5LNOsiuWN6nPqryGLvd
-	4JRtYydYla/nc7sIUbDa6jXEVx6qxQCb3YVLHhHys6GQc5qI65pV6dBNEqr/PwiliItosga0WJU
-	qNjZsWcnMMXHPhPBxHEbCZhSAdJpbs6Yk+EYUTBvZi6zg2GnAMsxwQfg7FWOEm3qhySs4T5DSR/
-	XaAyCDibHIrRSVDM0FZp4+b9ihLDJZNzOf+Bkaq0yaOOtbGa1hfNULPs4kN3tOzFWWtUvixHYMj
-	giAy9dPH4pGTna6ASxxpK3gnmGRBOPawmhWFHSnQQVwRKW7mMFzfyfuBdgF7quBFhBBGkZiQOGb
-	I1LIpvlhtF3Mu06uXfANe3pB/qkWDpscbEh1dZdobnfzx9yIsooatDHQVY6M3ozzJTsHiblS5sJ
-	j0XknQ2rp7qccfgj8Q1acz58e+45ws+BLcUtXOdvQbKcZuqwGBOpktARlCp4naGDt87BZchXZx4
-	pSMAQp0r6DuX7pXkNuuBxZI88KXg7r4dbqRRFa63i+u8Koxolp1Gh97R7Us+szrFF7yD48KVAfU
-	fyWmpGxs=
-X-Received: by 2002:a17:902:fc8e:b0:2f0:6cc3:74ec with SMTP id d9443c01a7336-2f7722f82eamr106022445ad.12.1798184789905;
-        Thu, 24 Dec 2026 23:46:29 -0800 (PST)
-Received: from localhost.localdomain ([175.159.215.10])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7bfsm126725075ad.37.2026.12.24.23.46.27
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 23:46:29 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R82d3rHn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C0E21F000D9;
+	Fri, 25 Dec 2026 07:52:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798185172;
+	bh=yCIbNAPR+5OBpWOCsjWIt0X6v1KXeiE2rV7xQw7R8Ug=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R82d3rHnUD03RN8P2Sz1mW+0GMkGPFjZZEqH6q2OWf5AJFUmjbzuCu/Tp5f6vtoJn
+	 3rTp+BzV83ohXYzTxpRw4vuU0yr+snq5fr+tTXNZG3BUJv9UC/5RYzDG4QwuDH4lq5
+	 BBgSwTvFZ3hHCwGKFz8cGBQO4HnSjYRfMIcBjj8WjfcmrsS/MMhk1htOlbw7pU0yOW
+	 uW8mzawPCoh/TN7tmXJftJT/oIRvXxioibLWVIlsw8BIcomC1Y3VpCq6X+nUNb7c8s
+	 GzKgO+/LLp7u/pUG6xB6FFnFlLIIupy+cPOXN1J8irGuP/EF1tmKTIQ0pUO4VAm19X
+	 pT0kWa1Q7odpA==
+Message-ID: <sashiko-outbox-288014@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: ips: Disable interrupts in ips_eh_abort()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ginger Li" <ginger.jzllee@gmail.com>
 Cc: linux-scsi@vger.kernel.org
-Subject: [PATCH] scsi: ips: Disable interrupts in ips_eh_abort()
-Date: Fri, 25 Dec 2026 15:46:27 +0800
-Message-ID: <20261225074627.35258-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.46.0
+In-Reply-To: <20261225074627.35258-1-ginger.jzllee@gmail.com>
+References: <20261225074627.35258-1-ginger.jzllee@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -94,54 +59,48 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 07:52:51 +0000
 
-do_ipsintr() takes host_lock in hard-IRQ context, while ips_eh_abort(),
-which runs in the SCSI error-handler thread in process context, takes it
-with interrupts enabled. If the adapter interrupts the CPU running the
-abort, do_ipsintr() spins on host_lock forever.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] scsi: ips: inaccurate Fixes tag cites e83b47309f73 instead of
+  8fa728a26886
+--
 
-Take host_lock with spin_lock_irqsave() and release it with
-spin_unlock_irqrestore() in ips_eh_abort().
+commit f6d18655b14461cc7da937c05897557aba7bedf7
+Author: Ginger Li <ginger.jzllee@gmail.com>
 
-This potential bug was found by an experimental static analyzer 
-for concurrency bugs.
+> scsi: ips: Disable interrupts in ips_eh_abort()
+>
+> do_ipsintr() takes host_lock in hard-IRQ context, while ips_eh_abort(),
+> which runs in the SCSI error-handler thread in process context, takes it
+> with interrupts enabled. If the adapter interrupts the CPU running the
+> abort, do_ipsintr() spins on host_lock forever.
+>
+> Take host_lock with spin_lock_irqsave() and release it with
+> spin_unlock_irqrestore() in ips_eh_abort().
+>
+> This potential bug was found by an experimental static analyzer
+> for concurrency bugs.
+>
+> Fixes: e83b47309f73 ("scsi: core: Drop Scsi_Host.default_lock")
+> Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
 
-Fixes: e83b47309f73 ("scsi: core: Drop Scsi_Host.default_lock")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
----
- drivers/scsi/ips.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+[Severity: Low]
+Should the Fixes tag point to 8fa728a26886 ("[SCSI] allow sleeping in
+->eh_abort_handler()") instead of e83b47309f73 ("scsi: core: Drop
+Scsi_Host.default_lock")?
 
-diff --git a/drivers/scsi/ips.c b/drivers/scsi/ips.c
---- a/drivers/scsi/ips.c
-+++ b/drivers/scsi/ips.c
-@@ -779,6 +779,7 @@
- 	ips_copp_wait_item_t *item;
- 	int ret;
- 	struct Scsi_Host *host;
-+	unsigned long flags;
- 
- 	METHOD_TRACE("ips_eh_abort", 1);
- 
-@@ -794,7 +795,7 @@
- 	if (!ha->active)
- 		return (FAILED);
- 
--	spin_lock(&host->host_lock);
-+	spin_lock_irqsave(&host->host_lock, flags);
- 
- 	/* See if the command is on the copp queue */
- 	item = ha->copp_waitlist.head;
-@@ -815,7 +816,7 @@
- 		ret = (FAILED);
- 	}
- 
--	spin_unlock(&host->host_lock);
-+	spin_unlock_irqrestore(&host->host_lock, flags);
- 	return ret;
- }
- 
--- 
-2.46.0
+Commit e83b47309f73 ("scsi: core: Drop Scsi_Host.default_lock") only
+converted host_lock from a pointer to an embedded spinlock_t.  Commit
+8fa728a26886 ("[SCSI] allow sleeping in ->eh_abort_handler()") removed
+spin_lock_irqsave() from the midlayer and added spin_lock() here.
 
+Citing the later refactoring prevents automated stable-tree backports to
+older kernels.  Consider updating the trailer to:
+
+  Fixes: 8fa728a26886 ("[SCSI] allow sleeping in ->eh_abort_handler()")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225074627.3525=
+8-1-ginger.jzllee@gmail.com?part=3D1
