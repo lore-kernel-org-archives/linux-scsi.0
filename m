@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273153;
-	b=0Yp1P2ejfiG+j/ioJ3/kMQJLJ2QQrMb28K4vTCQkKO36aC9Gta9ZipOEinMVTetSZAaZ
-	 ECEMGCKuCNCA0InhdZSe/THgp15Gx7nO22X4o6rGJUILPVU8o827bpkk3jDI9UkbN+0EE
-	 SEP5vEBrBBucZGr8nHjTbHDyoEYjHxSRL3htY185vdlOAQybRsxmovnD+1bG3ue25ky6m
-	 kOuPPGsh3LhFd3UWDiv2+t9wxPG/1oY0kD5CviejYJsIbwEwg/emNNjIqNJhisFaiPFAT
-	 Q9z/ZmTToxe1p2Hnqq4Rm7aOtK4yXSMlOri0cmYmeN3Xd5d4WL9oinjOgxURBOgBm1Q==
+	t=1798273155;
+	b=o/fYWX/Z8J9jWAMeDxiHeyeh8yWlHduaNR5W+WXWqxrPqMoxUOgIYjDVK6N8UFabdsYZ
+	 1H/f8H3rQUDPA4tbgzadm5jFoMfqVAAJYrbsjoh/ckI0aB5YYPQcZpPaTkRdehT2rYhx1
+	 Vq/8+b7YJrsF5DmanZU19F+Rr06H+Y1LpD/XGz+Iwh+juB7/0WTMCrvJSPTG/vFvMfBie
+	 bZIteeFKcOckuayIpFaCe/aZxduI1+aTeLDzjp1W2X6oQoWllsg1mEfngpcGRIy9WKEea
+	 P2buNpnjaPy2TV50LmJxVIq3d8XBAMJbYomYC+tR1GiQMEw5OlGvssw5RcER9pqkcVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273155;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=4Pd+Dmz7ba87nmjDjMJ5WwRgYQHr5vL8P51/A8r7UCg=;
-	b=KHIvyJQmHqaaOw5KLSm9QBdjMzke1o5QigOGTx5lfURdCUHdtgLLgYL6Gk8RB/P3u4Js
-	 9IUjJpL6V9F4V0CvUwG/R1m8/ScTIA+Y3nzav6JsvQxhZ9bnFvTiTc8eENpqiH9aNaeNA
-	 fEGHxEgd3WJ6WdmSpBFNSb4xoWgtL+8TcvMlWD+7/RfenaGa9oDuerU+axtevFpa0qW0w
-	 /rFfCoS/LKHnItmwEcXgB9pTCkssbpD2TbwIFRZHuB7w6Fz94TAhIir/Fx2/PYQGPch2C
-	 YdtCaMr7ygRCHHrXYQv0r1eHdPpjD9fBof/+dLPYioblf56wS0gLdI99DzysaVklw8g==
+	bh=0ao1hV35XDY8CAoQalBFzVBMe6l1ugh3C/On1gs+oFc=;
+	b=mKP4btJB5B2+R9wOZsCOq7rXuRDyhj1ZXokZ8bEB9ot04iyKQW7ZL96dSGY57lHLYC2b
+	 upO8KGfIaoShZGcmaH5nTolOSHi5PpOTkNMPrhlxML69GMoGHL9qXR6eQSd9mhyinvJtC
+	 AI6BQBMt/lN3KT57p6S2zqPsOvcYPmrq6VURk/IiK9V8mwUi1j2Wog8VI5ofEVyW0+WHn
+	 1hV8ixCfsY04Xdg8GuY2/ud98l8nzWVM3F3fYD3Xl7+55GLXnj2kSjIfMGp14RMog+5uT
+	 QxuIjewNFLl/mEQGwGHlug6x9GbZ48xuKH4q+0nH6V3C23dTEurHIAAvMYlJeCz6hXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qWKidNk8;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pQKjFLa9;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD698606A33E
-	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 08:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD698606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DC2606A333
+	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 08:19:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DC2606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qWKidNk8
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so5101856a12.1
-        for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 00:19:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pQKjFLa9
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c9883dbd62so4559482a12.0
+        for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 00:19:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273151; x=1798877951; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798273153; x=1798877953; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4Pd+Dmz7ba87nmjDjMJ5WwRgYQHr5vL8P51/A8r7UCg=;
-        b=qWKidNk85yqPBj2m8CNv+UiA7wkg+sFGME3VOdEsVeBza+IfSr9cpuo4bFfYfPTBR/
-         lm7/t/PNSKLDuYIX4u+rqnYXB1DbQNNi0szK5QO5xBHKUfxR7mZxCSP6eFKVYw3ysgd6
-         NVk+QPGL2WIhKM1jWWqb27Iou5cIOaY5Ew0PS5YxGTpCZ7enDRQuAZ6nPNHomEuN0p9w
-         4vk8iAu5fFPcUGXPKtfY9gc41YBvTHydPQidrAayKpzyVa6NPQ4/Mtb73YZvqJOmcsiW
-         WHR49p8ahn/8oIck+sSNCzUw6v67hVMbHIJEwtnpdxWLShdhM9pxpOy7Op63pKmjeyvf
-         Usog==
+        bh=0ao1hV35XDY8CAoQalBFzVBMe6l1ugh3C/On1gs+oFc=;
+        b=pQKjFLa9/HHS3qe+LFEzNPSqdrhqV4LZnziOC679wu8qpmeQ0QfEseyFjyUWqPMxIW
+         kjgs/keHOaTfT5T1rRFDnBJmINbOuNod3RYHDTMpKBknX0q8T87HapW7DnkBY1Tq//Dg
+         ax2GPkIGsN9u1aFwiErCxCpH1QPaj3T1/7q4LUV1sStPoflkSm5sxFM8tCHg8unPl5d6
+         z6UrSv9F4sKH4zIJpuaf5WqtG4MSpdICYg13qvHZoL0VCZSB0AsxHD6WpPPRk6WJV3f/
+         bK7ktzKftsNZHrWOvQfQlfbdR4b5M7k50thCVkttLT5NcSVEba7j+nzymEP2R+of9EMB
+         KZ6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273151; x=1798877951;
+        d=1e100.net; s=20260707; t=1798273153; x=1798877953;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4Pd+Dmz7ba87nmjDjMJ5WwRgYQHr5vL8P51/A8r7UCg=;
-        b=1vN9S1LUGhnRmPfq7bCi1yA4NObxvwgFaOVo+jNGEk2SeABbM5aDR96DfSwt0B/6Bj
-         RupEGbQDeD8oso7ygzSuWQ2yl4p9xsH6MOENv/VCB9YDLIACT7GCIcwS1d4+CY5jevLF
-         WcKmmHg0GpWMjyFqqQOlUdk0l2f2PoKvsR24F/yF3smlMvwIWAplKV1jTRdT6Hybtw39
-         N6Hbw91QTB5v7W/a53jwoEB24BsBCOmi4NY/6mbd5kUNbJQ9VaiWaOSAyGzZtWr6GWwj
-         iFMgHeEK+E3Qom6VcbTp3r2zXfFggRLXryEykba7v7KvUDifhV9Kym1Q2BY44EFEOE41
-         WqHg==
-X-Forwarded-Encrypted: i=1; AL+hErFYkUMuZlGV6f4E8M+u0WZFYihNxZTTO9hIAtTIzR/QaaReHEiCrZ468eZ4sJ2rsvWKECAub9EciMA9@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMCf9DDUG+XUn97EthnkrAAcqBbuYQYVxiR4XRzGNwBf8yvXP5
-	ZvnY0WOGU8ozIQ7nDFABAaQzvTR3N4qDuhZ7ullqZQUF4j5uuTEEpTEKroF8QOHd9TE=
-X-Gm-Gg: AZFdTZeJ0MpoIQiCG22npnr5TKQuF/5Z2Ay6IEFuBSJHtYFpuUpk38z+dz8zPKAUFGT
-	XztXt4I0LqcVGDVEKSOgNHhf10SLdbDD6CqVE9VYhNDhS4zIG7VTALDvJwygaQkN8wgsItEo6lZ
-	k4rKJNTgFbBKgoJLw/k7yTo9RLZG+KI4e4umNOqLMAOQkrfBtdHF/nkGT2+avt7CCkhFQ/htNFU
-	KuC4SvOCZjRrXvrQ4NqJtEzgngXXIqGhwqto7tB2PUk39kAJlkgpBaect4UQM8HLM4rWi19rS8O
-	aXCgrfB70u2wzEOwV+v6USzeZkW+bzKoF+zwrcVBY/zLKemQf4KGfR9yFxSXQi/SLNDw5i1BTDm
-	x8zcKPbT9Y8mumI3gySJkhClqQVtBFyo8bUy+Py+WNKUB9Xw9quBMN9pznObuT521urqRj7H6bp
-	eZTCA2xepSRSK6Mv/AbTJFf+DABrvZmQEGbQq/yZrvURgeDjYy61EQQkhzhK43QmTgOSoH9Saag
-	fde/dThVF6SpfRriZeYuuF1i2BuJLGAmeQi7zHpcpwYlBDdQgEoVuc2oelE9eRDr2e7cLc3+kLO
-	oYCoPoItI8BFkqmTZXsN8o6ciwZNLmwah8wbdDZ3QWrGFHrxdA9XzF4E7wrolOwOvZBBrtqFwuH
-	WOmeW2J31xyYMCNqBXD8+9sHI3HHldWZYGb9aOxM=
-X-Received: by 2002:a05:6402:4056:10b0:6bd:73e8:e040 with SMTP id 4fb4d7f45d1cf-6d268092417mr6184997a12.20.1798273151034;
-        Sat, 26 Dec 2026 00:19:11 -0800 (PST)
+        bh=0ao1hV35XDY8CAoQalBFzVBMe6l1ugh3C/On1gs+oFc=;
+        b=SwZUTiOxwjk4suzlkqs+rcTUkob33HNLwfiXRmS9Buq9TcQnTfSvnLZUh7+Y/TkJB5
+         cMTRovSEY0wieu3xPEnBe09cvuRbbU2t5W4l7dBbpjjyGB3HIJ0kj2j/ljwpr8a3FlXA
+         +xK8jkXvt2oElWJ6akBf8swkZupk+hn97mh00uKZHdrhCE1lrMr/krsPl+x3KqCR+Vkk
+         UHarmT0sTRFXfqa77zkPfeKJzMJiqbQw6p+EKOTH7IOUHDCT2Gw7GFEaWlcBTePJWoF+
+         q0W4vaR06Q8FaqqBrw8hrJFuF8xnJsMUkc7hrsBoGc/aBPYsj9HF3Yi5UZJOPesrRevT
+         wyGw==
+X-Forwarded-Encrypted: i=1; AL+hErEP5ipWhcwcvw1jBW4AeqZbKK5VODvR1hevJ2mMCfQxqA+fhyuLC3mhKZl7Mf+Abc0jLdVQ/5+1dgwf@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNgOzu6EsxGrDEEKJfTXjehz1UbMw0Ep+iTCzQfcuoKEeEC5Fj
+	4vUW5QKEr+Ka48dURN8ePGkWoR0kAD/9sAONevDbVNbhsDWiSD+FoTBZgjq3KgZXnUvEy68igf3
+	Uy8AOFgM=
+X-Gm-Gg: AZFdTZc7YaddDfTB1H4vyznsDSOsiBm8osB4xEezs5HfaksmZSUuHtZvnMWt+GKeMQQ
+	+QZoIxoNeN0ArdiyxLxQjWcwnQkSrLuvOSGHh3ws4iNVBQEpsaUFT20KsBgzL2oaz9rG25hmwbo
+	/sjIjzkm9hyk5VyxuYsuQ07tD5R8Lc4oq92zLVq3C91zmMtvLyEQVI56bssbGwWMmqbWnPeI1FV
+	FFrRLOw0bQ0KqkUhM9RzpllqbXyHH7V3R9uDo/AjSSp0MBehJ5ZlYtsWsABXxY1i7DPd6Ffqv5n
+	j7tsIXUmQaF6mH+cTvgncjonxgznc70h2CXzPdEyKyK/lC92q3CwbfUQPABb0ROsrxPGYp/Dlem
+	xpDdDEzH4c151j78swZ131UzzTBJH2Vmo0KNVtnBPoNe/TV0VnWnv8nSSyUWyBaqfacFTPZN7b5
+	ufMVDfh2ATYe2DKPd/cKJq3DBKjSf2RKYfWY1dgYVKxaF27gutsb8mWV1RrfJjFUDsGfzpX70y3
+	h3UuEhatiG7GBIpMu9huXouNYZpWBTkdZlHY5uL1TyLCwVwpgIv/FSN8WIEGZBDIvqawGwDbIfq
+	fgdbnwEMUmAsZ119yvG/qwT6hCwCZ3QAlVJlgBxYDy5wrk0o96nBYycRT/RcWdnXA3W1wx1lKwF
+	+TGbfsYtgKZNDIpqNW650gsEC5DWCFHlS1inUceg=
+X-Received: by 2002:a05:6402:11ce:b0:6d3:e9b:f3a5 with SMTP id 4fb4d7f45d1cf-6d30e9bfc30mr6266460a12.39.1798273153135;
+        Sat, 26 Dec 2026 00:19:13 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.09
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:10 -0800 (PST)
+        Sat, 26 Dec 2026 00:19:12 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:18:59 +0000
-Subject: [PATCH 01/15] scsi: ufs: dt-bindings: allow multiple interrupts
+Date: Sat, 26 Dec 2026 08:19:00 +0000
+Subject: [PATCH 02/15] scsi: ufs: dt-bindings: add google,lga-ufs
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-blazer-ufs-v1-1-b40144510d55@linaro.org>
+Message-Id: <20261226-blazer-ufs-v1-2-b40144510d55@linaro.org>
 References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 In-Reply-To: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -111,221 +112,233 @@ To: Alim Akhtar <alim.akhtar@samsung.com>,
 Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
  google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
- Ajay Neeli <ajay.neeli@amd.com>, Heiko Stuebner <heiko@sntech.de>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, Jan Kotas <jank@cadence.com>, 
- Li Wei <liwei213@huawei.com>, Peter Wang <peter.wang@mediatek.com>, 
- Chaotian Jing <chaotian.jing@mediatek.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, Zhe Wang <zhe.wang1@unisoc.com>, 
- Avri Altman <avri.altman@sandisk.com>, linux-rockchip@lists.infradead.org, 
- Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-ufs-common.yaml caps interrupts at maxItems: 1, which rejects UFS 4.0
-controllers that wire dedicated per-queue MCQ completion interrupt lines
-in addition to the main UFSHCI interrupt.
+Add the devicetree binding schema for the Google Tensor G5 (Laguna)
+Universal Flash Storage (UFS) host controller, a Synopsys DesignWare
+UFS 4.0 host controller integrated behind a Google wrapper.
 
-Relax interrupts in ufs-common.yaml to minItems: 1 and maxItems: 33
-(one main UFSHCI interrupt plus up to 32 MCQ interrupt aggregation group
-lines, matching the 5-bit CQxCFG.IAG field). Add explicit interrupts:
-maxItems: 1 constraints to the existing UFS bindings that relied on
-ufs-common.yaml so their validation remains unchanged.
+As in the amd,versal2-ufs and starfive,jhb100-ufs bindings for other SoC
+integrations of the DesignWare UFS IP, no generic Synopsys fallback
+compatible is added.
 
-Cc: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-Cc: Ajay Neeli <ajay.neeli@amd.com>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Orson Zhai <orsonzhai@gmail.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Chunyan Zhang <zhang.lyra@gmail.com>
-Cc: Jan Kotas <jank@cadence.com>
-Cc: Li Wei <liwei213@huawei.com>
-Cc: Peter Wang <peter.wang@mediatek.com>
-Cc: Chaotian Jing <chaotian.jing@mediatek.com>
-Cc: Bjorn Andersson <andersson@kernel.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: Zhe Wang <zhe.wang1@unisoc.com>
-Cc: Avri Altman <avri.altman@sandisk.com>
-Cc: linux-rockchip@lists.infradead.org
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
+The controller does not implement MSI-based ESI. Instead, it routes 16
+dedicated interrupt lines directly from MCQ interrupt aggregation groups
+0 through 15 to the GIC in addition to the main UFSHCI interrupt.
+
+The Synopsys DesignWare M-PHY has no register block of its own: its
+control bits live in the wrapper, its firmware SRAM is a separate
+region, and its internal registers are only reachable through the host
+controller's UniPro DME interface. Describe its reset, firmware SRAM,
+and supplies directly in the host controller node rather than in a
+separate PHY node.
+
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml       | 3 +++
- Documentation/devicetree/bindings/ufs/cdns,ufshc.yaml            | 3 +++
- Documentation/devicetree/bindings/ufs/hisilicon,ufs.yaml         | 3 +++
- Documentation/devicetree/bindings/ufs/mediatek,ufs.yaml          | 3 +++
- Documentation/devicetree/bindings/ufs/qcom,ufs-common.yaml       | 3 +++
- Documentation/devicetree/bindings/ufs/renesas,ufs.yaml           | 3 +++
- Documentation/devicetree/bindings/ufs/rockchip,rk3576-ufshc.yaml | 3 +++
- Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml    | 3 +++
- Documentation/devicetree/bindings/ufs/snps,tc-dwc-g210.yaml      | 3 +++
- Documentation/devicetree/bindings/ufs/sprd,ums9620-ufs.yaml      | 3 +++
- Documentation/devicetree/bindings/ufs/ufs-common.yaml            | 6 +++++-
- 11 files changed, 35 insertions(+), 1 deletion(-)
+ .../devicetree/bindings/ufs/google,lga-ufs.yaml    | 181 +++++++++++++++++++++
+ MAINTAINERS                                        |   1 +
+ 2 files changed, 182 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml b/Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml
-index 655cd7fa287a..194cc47d7e7b 100644
---- a/Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml
-+++ b/Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml
-@@ -31,6 +31,9 @@ properties:
-       - const: core
-       - const: ref
- 
+diff --git a/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml b/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
+new file mode 100644
+index 000000000000..6cabc2f94c03
+--- /dev/null
++++ b/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
+@@ -0,0 +1,181 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/ufs/google,lga-ufs.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Google Tensor G5 (Laguna) Universal Flash Storage (UFS) Controller
++
++maintainers:
++  - André Draszik <andre.draszik@linaro.org>
++
++description:
++  The Google Tensor G5 (Laguna) UFS host controller is a Synopsys DesignWare
++  UFS 4.0 host controller integrated behind a Google wrapper whose control
++  registers are in the "top" register region. The integrated Synopsys
++  DesignWare M-PHY has its control bits in the "top" region, its firmware SRAM
++  in the "phy-sram" region, and its internal registers accessible only through
++  the host controller's UniPro DME interface.
++
++allOf:
++  - $ref: ufs-common.yaml
++
++properties:
++  compatible:
++    const: google,lga-ufs
++
++  reg:
++    items:
++      - description: UFSHCI registers including MCQ and inline crypto registers.
++      - description: Top wrapper control registers, including M-PHY control.
++      - description: M-PHY firmware SRAM.
++
++  reg-names:
++    items:
++      - const: hci
++      - const: top
++      - const: phy-sram
++
++  clocks:
++    items:
++      - description:
++          Reference clock output to the external UFS device, distinct from
++          the internal M-PHY reference clock.
++      - description: HSIO_S auxiliary clock.
++
++  clock-names:
++    items:
++      - const: ref
++      - const: aux
++
 +  interrupts:
++    items:
++      - description: Main UFSHCI interrupt line.
++      - description: MCQ interrupt aggregation group 0 interrupt.
++      - description: MCQ interrupt aggregation group 1 interrupt.
++      - description: MCQ interrupt aggregation group 2 interrupt.
++      - description: MCQ interrupt aggregation group 3 interrupt.
++      - description: MCQ interrupt aggregation group 4 interrupt.
++      - description: MCQ interrupt aggregation group 5 interrupt.
++      - description: MCQ interrupt aggregation group 6 interrupt.
++      - description: MCQ interrupt aggregation group 7 interrupt.
++      - description: MCQ interrupt aggregation group 8 interrupt.
++      - description: MCQ interrupt aggregation group 9 interrupt.
++      - description: MCQ interrupt aggregation group 10 interrupt.
++      - description: MCQ interrupt aggregation group 11 interrupt.
++      - description: MCQ interrupt aggregation group 12 interrupt.
++      - description: MCQ interrupt aggregation group 13 interrupt.
++      - description: MCQ interrupt aggregation group 14 interrupt.
++      - description: MCQ interrupt aggregation group 15 interrupt.
++
++  interrupt-names:
++    items:
++      - const: hci
++      - const: mcq-iag0
++      - const: mcq-iag1
++      - const: mcq-iag2
++      - const: mcq-iag3
++      - const: mcq-iag4
++      - const: mcq-iag5
++      - const: mcq-iag6
++      - const: mcq-iag7
++      - const: mcq-iag8
++      - const: mcq-iag9
++      - const: mcq-iag10
++      - const: mcq-iag11
++      - const: mcq-iag12
++      - const: mcq-iag13
++      - const: mcq-iag14
++      - const: mcq-iag15
++
++  power-domains:
 +    maxItems: 1
 +
-   power-domains:
-     maxItems: 1
- 
-diff --git a/Documentation/devicetree/bindings/ufs/cdns,ufshc.yaml b/Documentation/devicetree/bindings/ufs/cdns,ufshc.yaml
-index 835e17269d2d..df46b109c87a 100644
---- a/Documentation/devicetree/bindings/ufs/cdns,ufshc.yaml
-+++ b/Documentation/devicetree/bindings/ufs/cdns,ufshc.yaml
-@@ -43,6 +43,9 @@ properties:
-       - const: phy_clk
-       - const: ref_clk
- 
-+  interrupts:
++  reset-gpios:
++    description: Device reset GPIO (active low).
 +    maxItems: 1
 +
-   power-domains:
-     maxItems: 1
- 
-diff --git a/Documentation/devicetree/bindings/ufs/hisilicon,ufs.yaml b/Documentation/devicetree/bindings/ufs/hisilicon,ufs.yaml
-index 4432bfa0cbc7..77d710354bb9 100644
---- a/Documentation/devicetree/bindings/ufs/hisilicon,ufs.yaml
-+++ b/Documentation/devicetree/bindings/ufs/hisilicon,ufs.yaml
-@@ -48,6 +48,9 @@ properties:
-       - description: UFS register address space
-       - description: UFS SYS CTRL register address space
- 
-+  interrupts:
-+    maxItems: 1
++  resets:
++    items:
++      - description: M-PHY reset.
 +
-   resets:
-     maxItems: 1
- 
-diff --git a/Documentation/devicetree/bindings/ufs/mediatek,ufs.yaml b/Documentation/devicetree/bindings/ufs/mediatek,ufs.yaml
-index 15c347f5e660..5c7d89bbdb05 100644
---- a/Documentation/devicetree/bindings/ufs/mediatek,ufs.yaml
-+++ b/Documentation/devicetree/bindings/ufs/mediatek,ufs.yaml
-@@ -31,6 +31,9 @@ properties:
-   reg:
-     maxItems: 1
- 
-+  interrupts:
-+    maxItems: 1
++  reset-names:
++    items:
++      - const: phy
 +
-   vcc-supply: true
- 
-   mediatek,ufs-disable-mcq:
-diff --git a/Documentation/devicetree/bindings/ufs/qcom,ufs-common.yaml b/Documentation/devicetree/bindings/ufs/qcom,ufs-common.yaml
-index 962dffcd28b4..18bc6867b9f7 100644
---- a/Documentation/devicetree/bindings/ufs/qcom,ufs-common.yaml
-+++ b/Documentation/devicetree/bindings/ufs/qcom,ufs-common.yaml
-@@ -29,6 +29,9 @@ properties:
-       - const: ufs-ddr
-       - const: cpu-ufs
- 
-+  interrupts:
-+    maxItems: 1
++  vdd-mphy-supply:
++    description: M-PHY 0.75 V supply.
 +
-   iommus:
-     minItems: 1
-     maxItems: 2
-diff --git a/Documentation/devicetree/bindings/ufs/renesas,ufs.yaml b/Documentation/devicetree/bindings/ufs/renesas,ufs.yaml
-index ac11ac7d1d12..e46e5d08ec1a 100644
---- a/Documentation/devicetree/bindings/ufs/renesas,ufs.yaml
-+++ b/Documentation/devicetree/bindings/ufs/renesas,ufs.yaml
-@@ -27,6 +27,9 @@ properties:
-       - const: fck
-       - const: ref_clk
- 
-+  interrupts:
-+    maxItems: 1
++  vddh-mphy-supply:
++    description: M-PHY 1.2 V supply.
 +
-   power-domains:
-     maxItems: 1
- 
-diff --git a/Documentation/devicetree/bindings/ufs/rockchip,rk3576-ufshc.yaml b/Documentation/devicetree/bindings/ufs/rockchip,rk3576-ufshc.yaml
-index e738153a309c..469781b5e29b 100644
---- a/Documentation/devicetree/bindings/ufs/rockchip,rk3576-ufshc.yaml
-+++ b/Documentation/devicetree/bindings/ufs/rockchip,rk3576-ufshc.yaml
-@@ -37,6 +37,9 @@ properties:
-       - const: pclk_mphy
-       - const: ref_out
- 
-+  interrupts:
-+    maxItems: 1
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - clock-names
++  - interrupts
++  - interrupt-names
++  - power-domains
++  - reset-gpios
++  - resets
++  - reset-names
++  - vdd-mphy-supply
++  - vddh-mphy-supply
 +
-   power-domains:
-     maxItems: 1
- 
-diff --git a/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml b/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-index 710ce493f3b6..38af8b34c676 100644
---- a/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-+++ b/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-@@ -56,6 +56,9 @@ properties:
-       - const: pclk
-       - const: sysreg
- 
-+  interrupts:
-+    maxItems: 1
++unevaluatedProperties: false
 +
-   phys:
-     maxItems: 1
- 
-diff --git a/Documentation/devicetree/bindings/ufs/snps,tc-dwc-g210.yaml b/Documentation/devicetree/bindings/ufs/snps,tc-dwc-g210.yaml
-index 671a70d95138..56191543a26f 100644
---- a/Documentation/devicetree/bindings/ufs/snps,tc-dwc-g210.yaml
-+++ b/Documentation/devicetree/bindings/ufs/snps,tc-dwc-g210.yaml
-@@ -34,6 +34,9 @@ properties:
-   reg:
-     maxItems: 1
- 
-+  interrupts:
-+    maxItems: 1
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
 +
- required:
-   - compatible
-   - reg
-diff --git a/Documentation/devicetree/bindings/ufs/sprd,ums9620-ufs.yaml b/Documentation/devicetree/bindings/ufs/sprd,ums9620-ufs.yaml
-index 36a8ae77949f..7c8fe763c65f 100644
---- a/Documentation/devicetree/bindings/ufs/sprd,ums9620-ufs.yaml
-+++ b/Documentation/devicetree/bindings/ufs/sprd,ums9620-ufs.yaml
-@@ -28,6 +28,9 @@ properties:
-       - const: cfg_eb
-       - const: core
- 
-+  interrupts:
-+    maxItems: 1
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
 +
-   resets:
-     maxItems: 2
- 
-diff --git a/Documentation/devicetree/bindings/ufs/ufs-common.yaml b/Documentation/devicetree/bindings/ufs/ufs-common.yaml
-index cc32e1189d50..c8713640e86e 100644
---- a/Documentation/devicetree/bindings/ufs/ufs-common.yaml
-+++ b/Documentation/devicetree/bindings/ufs/ufs-common.yaml
-@@ -41,7 +41,11 @@ properties:
-     type: object
- 
-   interrupts:
--    maxItems: 1
-+    description:
-+      Main UFSHCI interrupt line, optionally followed by per-queue MCQ
-+      completion interrupts.
-+    minItems: 1
-+    maxItems: 33
- 
-   lanes-per-direction:
-     $ref: /schemas/types.yaml#/definitions/uint32
++        ufs@3c400000 {
++            compatible = "google,lga-ufs";
++            reg = <0x0 0x3c400000 0x0 0x10000>,
++                  <0x0 0x3c410000 0x0 0x10000>,
++                  <0x0 0x3c700000 0x0 0xa000>;
++            reg-names = "hci", "top", "phy-sram";
++            clocks = <&hsios_ufs_ref_clk>,
++                     <&hsios_ufs_aux_clk>;
++            clock-names = "ref", "aux";
++            interrupts-extended = <&hsios_multicast_aggr_6_intr 17>,
++                                  <&gic GIC_SPI 542 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 543 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 544 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 545 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 546 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 547 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 548 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 549 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 550 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 551 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 552 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 553 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 554 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 555 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 556 IRQ_TYPE_LEVEL_HIGH 0>,
++                                  <&gic GIC_SPI 557 IRQ_TYPE_LEVEL_HIGH 0>;
++            interrupt-names = "hci",
++                              "mcq-iag0", "mcq-iag1", "mcq-iag2",
++                              "mcq-iag3", "mcq-iag4", "mcq-iag5",
++                              "mcq-iag6", "mcq-iag7", "mcq-iag8",
++                              "mcq-iag9", "mcq-iag10", "mcq-iag11",
++                              "mcq-iag12", "mcq-iag13", "mcq-iag14",
++                              "mcq-iag15";
++            pinctrl-0 = <&hsios_stby_ufs_refclk>;
++            pinctrl-names = "default";
++            power-domains = <&hsios_ufs_pd>;
++            reset-gpios = <&hsios_pinctrl 0 GPIO_ACTIVE_LOW>;
++            resets = <&hsios_ufs_phy_rst>;
++            reset-names = "phy";
++            vdd-mphy-supply = <&ldo_1s_reg>;
++            vddh-mphy-supply = <&ldo_24s_reg>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 89e33ec33fda..9bc4a17418f7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -11615,6 +11615,7 @@ F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
+ F:	Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
+ F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
+ F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
++F:	Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
+ F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
+ F:	arch/arm64/boot/dts/exynos/google/
+ F:	arch/arm64/boot/dts/google/
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
