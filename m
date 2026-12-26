@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798274052;
-	b=Mj+U284AeUfVPtHn9MLsncvwp/75vwvLUU1ik8OphrWc4x4YNuPlgkzoXt3sKBhaAHhj
-	 xbXUGd8e3mmPUq4cyHgnbbGhwweCprBFjlTSuPeKDh6G0AF+m+pCSNhzoImLDPoQ/rOLU
-	 bUoY3uj1h97ySDjJjOOdxGlHV7r4R2wUYf9/itsqRQj8XMtjUFZXcB0eAbFNe0bJ52Vs+
-	 2R16M+Sa4PRAbJgpexV4OvqdkFKV+qq4UPsXHZdhFSMwKHedrJR1RTsp16sivqkCcwuxS
-	 OiymIuxB8EdaX1V9RWVS6MG3RI1o1Ty6VA32pw1DcoX/uQkWvC4j4m4GXmJvp+DPQ6A==
+	t=1798274202;
+	b=wnDE08rAZqZVZ57883cVyXOYMuU0Nj/LmDcKeLqDye17b708QPoAwFFEK5hhaI/KGbPv
+	 4F8SJkFjWdTPLTEWGxKAWyw1zrh9h1VZxZ0FDvrXUi9N86Uf15hBeGGRm/sldEk6ihkZd
+	 mnZ4nzEuWwC05ciKuLJCGCCNNwe/CLQT4SJ5kBg0VF5xVMgLvtJ2s/GOfWH6nJVeypArR
+	 knXhSGK9xXlTT4D0jy+hcO87QH6ZhpjsiHboEzZI/y3cDUHjLcCwE6oI5egaZh6E9xNAg
+	 nxkaCqvbOIMUTVR8k+9QFEaOp5++iYcOVN0pxR649edurljSr5f+FGZvAAS612b7bcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798274052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798274202;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZiBrwjwmz8jnG4NJjfhdpiO5M0NM6YB38OK1Y4v7Sm0=;
-	b=Vln2mqE7HA6fxvJa7/pjRoCzvedBnfg6IYiNFrqFKKJpdjTZje3mimyCqIbXUkilt8rD
-	 van0UQ4hY7HNnkTX1hM7/l/8NzeTe7tvBva0E3u/LhMkkqyR3vpiCtUSoOV6PCeoqbxH2
-	 hFbHdSuxAn9aqZHrZjPBIzgfcvrkuVGHWhOPERpQiGkzaCBOS1LMR1gCvLwqBMbIGhSnc
-	 a3vRl6XduIQxnl7qzISVHIlJ/i6tlQavKalJvKTpXux8oJtTjzl3lgFwiqIFDt4TWIhcD
-	 pgQnu6Yx0hwPURKidna4b0WjNMLuFL46IZIB72PJD1msmkyaQw5cbujfk1THiD6GhiA==
+	bh=x7ntNP68hqcRyYWwxGbivShMv6YMpjdkznFocmAKdM0=;
+	b=ZC9FEZPA80Hgt26nTJNctRQdJuMsVnfDPK+RqZqYzfwPNGMTeOINAUttp5t6ueZo1WK2
+	 06r4io4A13r5gpDj52c+06R2RJzmB3PF7+lPql3Wa1nUla96pNAufqyQhIgwuDb0i9FDt
+	 mFfUtRNBLgUcw8DKrhj314nqTeiWCRil/Wi/5MlG1YdC+2aLeADDeL2puKscKCHijEzl7
+	 p8c6SZtSzJRK/q0OaRLYMElapnzJ0WWBowO33WlnApQmQvwZDCI5mUd2v5Prwk3g96ppg
+	 +PKYY9TPi5xa1rBpEHs4s32q45TKHi1aqXhLvL9trzZnDUFEg3i9shp+uft8KKS2rNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGA+dHKU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUULDUd1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 008DE606A31A;
-	Sat, 26 Dec 2026 08:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3E7606A31A;
+	Sat, 26 Dec 2026 08:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGA+dHKU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 580EB1F000D9;
-	Sat, 26 Dec 2026 08:34:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUULDUd1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E33F1F000D9;
+	Sat, 26 Dec 2026 08:36:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798274051;
-	bh=ZiBrwjwmz8jnG4NJjfhdpiO5M0NM6YB38OK1Y4v7Sm0=;
+	s=k20260515; t=1798274202;
+	bh=x7ntNP68hqcRyYWwxGbivShMv6YMpjdkznFocmAKdM0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hGA+dHKUvno39OmtyPMg+qVTbFVv5YMeV3b+j1qNV3DuvLC2Z9ofCojkyiWXz5igl
-	 O8ITe5YRrsBevBNIWl8SYDGfc48rz8VJ2z7on/KQTEVeeFs0KUEHAqg8aRFm5FL3xd
-	 0x/bnQZSa07dlpefJiC5Fj1UxTS00a7nou8jD0iVuSKBqLBCDv2FgPdr6zYLjkqjPu
-	 Cfch6GAEORLtVXFkr8OeTHAxWCOeZjrr66/a66a761zVGxJWDqmLwMnzNoouNlQOlE
-	 xa3dnT+qKxkPXCVO980XoxPS0VGteONXYEpdPb0XEXwTzPBY7rI4GCzcSsd5bolEXt
-	 CYR9PBR1D8nmA==
-Message-ID: <sashiko-outbox-288753@kernel.org>
+	b=WUULDUd1aYyQ6plGijWjJPsRpCRfGW0oQnSP00sfANToVEgtmt36fXwdS/3ibiTvH
+	 U9kqarVKY8EuturFV/NAVMtMNxSQAdPVumBo4vGMI6XyJ7qB23z+Dks1KWXqbcBzGk
+	 laLHS2+dRQBTAytjVCw6fpihdVIEyRkSMSz6CA9ql5OrKh+ShOggcJll2MndcnO5jp
+	 i7jLXD9yy4GLGHrL3WaYL4E4P/ePlJS2Ftd7SBM9lUBr6qoSYz/fp8SdKs99s8N8oT
+	 mNKzyscejp1QUT+bxkiXbpnIJt9nha2ngz3BcC4g9wBocQjUkTcU+VCHcznAFGbH/S
+	 sjvx8AMkc5STQ==
+Message-ID: <sashiko-outbox-288759@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/15] scsi: ufs: core: add
- UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT
+Subject: Re: [PATCH 14/15] scsi: ufs: dwc-google: enable per-queue MCQ IRQs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
 Cc: google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226-blazer-ufs-v1-8-b40144510d55@linaro.org>
+In-Reply-To: <20261226-blazer-ufs-v1-14-b40144510d55@linaro.org>
 References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
- <20261226-blazer-ufs-v1-8-b40144510d55@linaro.org>
+ <20261226-blazer-ufs-v1-14-b40144510d55@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -61,95 +60,91 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 08:34:10 +0000
+Date: Sat, 26 Dec 2026 08:36:42 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] scsi: ufs: stale ahit_skip_restore across reset arms AH8
-  early
+- [Medium] scsi: ufs: dwc-google: CQ IRQ affinity lost after suspend or
+  CPU hotplug
 --
 
-commit 633565462efaecd5c8c05a2de27b487d3c1b3ee6
+commit 2ffff4b01914a0680d11f881347d87f6b4f38232
 Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-scsi: ufs: core: add UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT
+scsi: ufs: dwc-google: enable per-queue MCQ IRQs
 
-This commit adds UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT to disable Auto-Hibern8
-and wake the link with a DME read while a submission queue is stopped
-during MCQ abort handling, serializing AHIT updates with hba->ahit_mutex
-and tracking hba->ahit_skip_restore.
+This commit adds per-queue MCQ completion interrupt support for Tensor G5,
+mapping each non-poll completion queue to its own interrupt aggregation
+group and steering each IRQ to the CPUs mapped by blk-mq.
 
-> diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
-> index 9cc8664baf429..c5269e4a27720 100644
-> --- a/drivers/ufs/core/ufs-mcq.c
-> +++ b/drivers/ufs/core/ufs-mcq.c
+> diff --git a/drivers/ufs/host/ufs-dwc-google.c b/drivers/ufs/host/ufs-dwc=
+-google.c
+> index f43fb779b6c08..f706427fa373c 100644
+> --- a/drivers/ufs/host/ufs-dwc-google.c
+> +++ b/drivers/ufs/host/ufs-dwc-google.c
 
 [ ... ]
 
-> @@ -567,6 +571,64 @@ static enum utp_ocs ufshcd_mcq_poll_ocs(struct ufs_h=
-ba *hba,
->  	return lrbp->utr_descriptor_ptr->header.ocs;
->  }
-> =20
-> +static void ufshcd_mcq_ah8_enable(struct ufs_hba *hba)
+> @@ -485,6 +685,90 @@ static int ufs_dwc_google_op_runtime_config(struct u=
+fs_hba *hba)
+
+[ ... ]
+
+> +static void ufs_dwc_google_set_cq_irq_affinity(struct ufs_hba *hba)
 > +{
-> +	if (!(hba->quirks & UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT) ||
-> +	    !ufshcd_is_auto_hibern8_supported(hba))
-> +		return;
+
+[ ... ]
+
+> +		cpumask_and(mask, mask, cpu_online_mask);
+> +		if (cpumask_empty(mask))
+> +			continue;
 > +
-> +	guard(mutex)(&hba->ahit_mutex);
-> +	if (!--hba->ahit_disable_depth) {
-> +		bool skip =3D hba->ahit_skip_restore;
-> +
-> +		hba->ahit_skip_restore =3D false;
-> +		if (!skip && ufshcd_is_link_active(hba))
-> +			ufshcd_writel(hba, READ_ONCE(hba->ahit),
-> +				      REG_AUTO_HIBERNATE_IDLE_TIMER);
+> +		ret =3D irq_set_affinity(host->cq_irqs[i].irq, mask);
+> +		if (ret)
+> +			dev_warn(hba->dev, "failed to set CQ%u IRQ affinity (%d)\n",
+> +				 i, ret);
 > +	}
+> +
+> +	free_cpumask_var(mask);
 > +}
+> +
+> +static int ufs_dwc_google_config_esi(struct ufs_hba *hba)
+> +{
+
+[ ... ]
+
+> +	/* The blk-mq queue map is known now. This also runs after host reset. =
+*/
+> +	if (!host->cq_irqs_affinity_set) {
+> +		ufs_dwc_google_set_cq_irq_affinity(hba);
+> +		host->cq_irqs_affinity_set =3D true;
+> +	}
 
 [Severity: Medium]
-Can a pre-reset MCQ abort racing with a host reset leave
-hba->ahit_skip_restore stale and arm Auto-Hibern8 early during device
-reinitialization?
+Can per-queue CQ IRQ affinity be permanently lost after system suspend or C=
+PU
+hotplug?
 
-SCSI async abort handling reaches ufshcd_mcq_sq_cleanup() without
-holding hba->host_sem, and blk_mq_quiesce_tagset() does not drain
-in-flight abort_work.  ufshcd_hba_stop() resets
-REG_AUTO_HIBERNATE_IDLE_TIMER to 0 without setting ahit_skip_restore:
+Because ufs_dwc_google_request_cq_irqs() requests unmanaged IRQs and
+disable_irq() leaves them started, offlining secondary CPUs during system
+suspend (pm_sleep_disable_secondary_cpus()) causes migrate_one_irq() to
+break their affinity to cpu_online_mask and route them to CPU 0.
 
-CPU0 (abort_work)                   CPU1 (eh_work)
-ufshcd_mcq_ah8_disable()
-  ahit_disable_depth =3D 1
-  ahit_skip_restore =3D false
-  writel(0, AHIT)
-  ...
-                                    ufshcd_host_reset_and_restore()
-                                      ufshcd_hba_stop()
-                                      ufshcd_hba_enable()
-                                      ufshcd_device_init()
-                                        ufshcd_set_link_active()
-ufshcd_mcq_ah8_enable()
-  !--ahit_disable_depth
-  writel(hba->ahit, AHIT)  <-- arms AH8 early
-                                      ...
-                                      ufshcd_probe_hba()
-                                        ufshcd_configure_auto_hibern8()
+When secondary CPUs return online, irq_restore_affinity_of_irq() skips
+unmanaged IRQs, and host->cq_irqs_affinity_set prevents
+ufs_dwc_google_config_esi() from reapplying affinity.  All completion IRQs
+then stay on CPU 0, serializing completions and causing remote IPIs.
 
-Because ufshcd_device_init() marks the link active before gear switching
-and device reinitialization finish, the pre-reset
-ufshcd_mcq_ah8_enable() sees ahit_skip_restore =3D=3D false and arms
-Auto-Hibern8 early, risking power-mode or reinitialization failures.
+Queues mapped to CPUs that are offline during probe are also skipped
+permanently.  Reading cpu_online_mask without cpus_read_lock() can also race
+with concurrent CPU offlining, causing irq_set_affinity() to fail with -EIN=
+VAL
+while cq_irqs_affinity_set is still latched.
 
-There is also a window between ufshcd_hba_stop() and
-ufshcd_set_link_off() in ufshcd_hba_execute_hce() where
-ufshcd_is_link_active(hba) is still true, letting
-ufshcd_mcq_ah8_enable() touch the timer while the controller is stopped.
-
-Setting hba->ahit_skip_restore =3D true under hba->ahit_mutex and marking
-the link off before disabling the controller in ufshcd_hba_stop() would
-prevent both races.
+Configuring managed affinity via irq_update_affinity_desc() before enabling
+the IRQs, or restoring affinity on CPU online under cpus_read_lock(), would
+preserve the per-CPU steering.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-blazer-ufs=
--v1-0-b40144510d55@linaro.org?part=3D8
+-v1-0-b40144510d55@linaro.org?part=3D14
