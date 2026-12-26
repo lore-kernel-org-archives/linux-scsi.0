@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798272258;
-	b=dTZxo5Vg+dabLM60QULFAQ2oWihAsXUwLuhZj024teAdsoPLnKwFQonzlFRYKN9Ug6Hg
-	 iDEhQUrSx2fnRMzOaYuTIPLVhHgYRzkkueYwYxONprSAc0doYeguOz/Bljn4ca9xrHF57
-	 zQ+PzLEJ0MJyvC67rN6/2mQ85G/p/PKl0vxM1/CYZ9R0PYBkvWxNGPG/Cx2fiEFQkZF/e
-	 Cc6R+cOMlrdnPDxnyce7AlRurg68NCrSORYFJb3K4zjzMfuQ3hJgDzWo4D5/kGj9jnGwQ
-	 kLZ9e/NZO89tnyIx7GifUH3rGxdi8rx9yWO5Di/KiMjxD16v8CtJ6EDeKgiCtFpqjUw==
+	t=1798272260;
+	b=CyBwA6wuI0QMhZUajoOjsNoOW4hN61Giiochhk9rS341DaeHCTfNy4024kx7dkUbB8Vu
+	 WcP7QsvCC6Npl6GM0SQtQiNXg5/i6d9seqN8PlXyCNcvjXfAAZNFeSfa+T4rKLihESKXf
+	 D53l4dthNeHvhaJV4PwBlGarX3V0x0xk+i0d/z1/2UDNQHikbkMdW4plMGqn1z92R7CSD
+	 ZtFhacn0kRA6PNw0gXzqN/xbc4+yhwTVpkl2quEMyW20vouwQcKxGxDiu9kJeniqVHhwT
+	 0krch0/5z0pviQ6eiZxUt8o4VsdOgOGpjG1wmjBP/X8Uj26P+A5FpgZBT+vjY6hmqQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798272258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=/axj+Z+qtSI2hevwpRONuOlhu3GtayeLRo0dDoOrsWU=;
-	b=XgKuivg/WS8mJ7D/6gzG8UH/1GtP6pvnXdLgQLrXz18FjcuxT5FkS7NpTAWjFVfpTfVz
-	 Spw+vmK0PG0clS44PFc/C60tuqqcSx2DAldi7LKelhFJfcYB1aVDU2Uj4/bPOn9mKXw5f
-	 KJdEMS7bliwDJZPtYobDNzgWkTaY+ylsLY7+WtnxY4hrdcLXK7X6Ok0/fhglYcvVEjFOH
-	 zztJMBDUwAPSznH93qQu+c6/rl+5o4cJWAPLV7ThTtFZGxCNTS6jsefuhpyvhpTVTXbF2
-	 sdY2N/XMDR4La54+Oxek0ExewsgPdrE2Pov7f0s+ws2zFy9Z5brSCIK7ksrwHALrehg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=PqTkwIuCn3HNZSf6xi5F8jvN6lxlu8XRbQvmflmplqI=;
+	b=3fugf6wf9QuenaRxfELyvuy0noGwG71mZqFXp2cQaTSOpKOVU0DrpuKs0gk4rbsLeTyV
+	 cSAQuMALfhpfwIi1lY9GbXdTjsqC2FmAUsaM2PBVViciE7Z9CvIReKG+oYRBVnO24uY3m
+	 ZCC8lduk/WXEDwuhdT/AsN4s5jbfQR/hLecbhXDZsu0PKVsA4vp67o8O8gcATfMl/0YgT
+	 N50gPPMkEQw1tjWHamIGJYiJFW+7Ag78efmvcQkWGA9rdTuq5i/uG2oW7Su/Pi17IfbJW
+	 vYrteTJvbPyFabpOjov4wDBXpn3isNxAiUuJCnlAEO+wfxzlOpeamDNNOgoz7kpC64A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kmXCTVMv;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dlMRTE4x;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1C0606A31A
-	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 08:04:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE1C0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8585606A31A
+	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 08:04:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8585606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kmXCTVMv
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcc8so5376958a12.2
-        for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 00:04:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dlMRTE4x
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcb0so4346723a12.1
+        for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 00:04:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798272256; x=1798877056; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/axj+Z+qtSI2hevwpRONuOlhu3GtayeLRo0dDoOrsWU=;
-        b=kmXCTVMvcnQq6jxej7r0tkQan1A1a9Ily6g3Kf7t5CWJdJbwZgUsonRVYGwP0c3Atv
-         rUBeQlL0USBSI5OG6+ekXADOq15CNqV2ng9E4HJ//oYj7pNU8v45vwm3iwS/nYUjb4cQ
-         HzrtEe8LKAt47RmIWXLNRmCBvL01HxDYWM26SgmUWamU+T/T1EKuvHtu8BR6TDrfzCrU
-         4Mo1rvegY1Ofj2C7FELiqIOJg5TOAqRDRJ+uB7tfxw7LbepCLVDwB0Jfk6QwLKXGxd2D
-         nM51Q+heIyEZztD7YB67xb+6pm10UnLJ8AInMM0hk4uJNsRPDovlF91VOo0gn+Q1LzJc
-         F+aA==
+        d=linaro.org; s=google; t=1798272258; x=1798877058; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PqTkwIuCn3HNZSf6xi5F8jvN6lxlu8XRbQvmflmplqI=;
+        b=dlMRTE4xLAtsqa2ArSYL2lE9mpNI/97Eyw9e4jHcv/lA1n3NAj9U7yLhlQk/bDe5Ki
+         herxkocYNWeo9VUzcKGUX3L7kiuZm8VMtO5m/J9rwjsAAMPURsd9wi7q3MNtoP9f1ANM
+         +/C1lkrs5ojBrc273iKpvXDmZqKsKfonkgfLAS3Zoat8qtXDuk3VfvMwyKpPhBbqH5F9
+         rv22CRAOJpMKHqCmV/qlU8bh+nPa6XU57ZtHqI9J0JNO5hAMOLp5XH4fcW3ne+g23dtl
+         E5kfrDfgBsLEQtBjcYpTnlHegM1ZSUGKcwVs/9rle6fB2kBfmnhjSaRsDtDAgK1yZpCP
+         ohyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798272256; x=1798877056;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/axj+Z+qtSI2hevwpRONuOlhu3GtayeLRo0dDoOrsWU=;
-        b=2IjIt0l2LyMKJdzDQgsKewD968ypvziCuk8sNPGHIY0Ooa2Zph+vfgB2VrnJudrNsR
-         u+/Ap3RwdRQU9YoO535PDnCev2WYBN+xRrN2HT5tywkRIsRJg42M7Bb8tZohmECXsrDI
-         mdng3ib1kYJPcWIxnWVWjnH5P/fP6tX/DwBuz/g55Yju7H3A30G6y5oJv106hck6FqiH
-         x25D85G0TTpzPTR9mSeWVLcj1F4BR4Zv6sglQz6jo3ze9OfnJgLq7MgnWcIXzh8c+s+l
-         eSkqyeE029X+m2hiX9SlpMqSSGAGId66rqILBUcBudssg74/m17OLOV6ZGJ0gaWGLbGR
-         cttg==
-X-Gm-Message-State: AB4q+uGKJnE/aBoFsclL164MZ2BgRXeqgrELP+EL/EGE/O7CF2N6ixIs
-	5C08qJouag5bdjfcnj6WgAJo5gBGGM/+aXXT+TLDxEZD8P+/GhU+5a3ASvmndP/uaPj5n90HHAW
-	Bowgz
-X-Gm-Gg: AZFdTZcyrhVeSPklC1mbT6qQlKVIKJVvPW5+81u8ch0Gc8kf0BMbx1ERtNETgbE46E2
-	DoQxPVujvUo06X933IlW7mEEFpJCWXlbfizNvrpJXfyp53K5nkWbrhKIfsdlUh6svJXn5lSAwSv
-	bK1Nq8ZBSfWV6lCMh3t4BUgwwHXdlPSV9w/ZJ8Ine6dB12a62SztIBEWo1U8lb6zM/8TQvda0pZ
-	JVGSXdNpD8Xst6CBHX2HyLJgeK0NqVDRsj0Cfbx9YUEnn7RuWIx4mmC88oDzLujuhEUMfEyoR42
-	yuihW4m/8zibvAoQqnDjidl50+ZCh2VPyNN69lNAwSYKTos30LjYf9AHS2K8Rygrg7cXvGBPzCn
-	A2AunfFZozzo7BEIZGH3GANL4oRNwYf6yhfKz+f2oQMn2JmrDnwD85svTQQLM/nxaG5C2qcS6ik
-	uQ0kwl3m4Bf8niCVqfVfBxqmav1VNXLVU7sgZb2JQl8XysGcUABY0DOKNakQjIIHlF0OT3o2lPz
-	TYva4z37xMCK8IwGrPolXlSJ+8RP7GGveu1VGtSB6fKVnTxI66uluY3FB/sNfyw3pzl6Q8NMAul
-	78n9e9IiiKtQ1YIYA+gjYUnAH+b9gFFci+t1CgucJTORM+VV/lg3NazI8dxzQagcVuAq2mUNgjN
-	WTcNBhzLqyPrrLwqFYO6zavVd1vlT6CCAY80LobI=
-X-Received: by 2002:a05:6402:50cf:b0:6d4:4299:abc9 with SMTP id 4fb4d7f45d1cf-6d44299adadmr6111797a12.42.1798272256271;
-        Sat, 26 Dec 2026 00:04:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798272258; x=1798877058;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PqTkwIuCn3HNZSf6xi5F8jvN6lxlu8XRbQvmflmplqI=;
+        b=V7PhxF3G7Jw1ryyum1VxTQQgZ3teYfuiQJAoHJas0HZi+lrjY3cnzOTH0DY9JeaEjA
+         AjeUVe5aIvzVgIa23q30JDPscFQv5vh4i0EDGO6XjEAr7gUuNAG1IQbNWHoGaQivzA8f
+         li0wrE86oXKX/IsoWlqZLwoBLs5m3GFZjoVvYv8giS7B8zEnFy6owooIMFQ2yRpxliWv
+         kDSzZ/Q0bx0OyeFR9pTveLXtfz+C0HW2AmyQRffXKWSAsOfpoP1zvZQ3+E3dgUfAgC+G
+         YV7bAO0MD5xQxUyikMPYqNC89VWCZRGxhq+PU9PSuI8vDswVxP9Vt/Kw7R0lOkou3sMM
+         JmXQ==
+X-Gm-Message-State: AB4q+uE1VfXBvvuta9CzdlHc6Z8Chr3/wBY7jk+Fz6at4geBtrsOHIZ7
+	pm5Cur9gR77hSHi+7HqQIXlZVskz1ECUVFazCI+3uqgvKYj6q8G/PEhXF81CMsNgIxs=
+X-Gm-Gg: AZFdTZdm4OIEZYaC+HX05pewMmnAJ1h20yCj9qy2TPW9pA2MNusX3OJTrw82JTgiGFB
+	AA0vA6MgMPagkpEgTHumZz70KqPHr8VlJM6oFkI2gpVxadPc5s+0542Nc2aAMlqQAVyxB1WyBpP
+	LRZ7QUJQ8WMsRQUJcG/X1xSkAn0s/5c1pnYcs9gLtwpF3tYOCUm5PXkavCxhwxtMaNEDW5pctcI
+	9RqqgsqLMeNU6XTjJ6EnHe3gq4a0W+ssOq0N9H6gp427qrkcAKLxpAvGPlNN/uKerAeb/UFtvHX
+	16Qc2JwhOoA06T1sQqUAfXyq08rNSg2EgdLRrj0DyIRbsCNlE5knDUrz8XBQWjQ9gx5wPWLQXkN
+	iUqlIn4NSCPoe9HJ6IXiaRko7p8C2HRN3cGQjecVxZUcW8OM0BMDcQZkUgK/qjsspqV5YM0g58n
+	pdIxQEBGfPZkdPRhBLmfD0MJZJE5OKVRAyzarlKjhDauGzNos/nbeHMwR4Pu5+BQhhsAuqmYobc
+	BdmKaZ05HF/YTHIUUyqy4eUR/eiZHYKM6XqAUu2BMRQOEckNwXKXOMZB11SxAEHZUeSLJYxm+w9
+	Uguvsd6ZLllxHt1xGkmtE5p+qoVlmhJL6ZMMkO15xgeRJwUfnXBlqO/Z5MuYCzWAwCYYw2fFQes
+	Ct+Cg3+dlhXUJg6UiUbJbeeiQRlFHURBnKw80NKo=
+X-Received: by 2002:a05:6402:510e:b0:6d2:bbaa:a773 with SMTP id 4fb4d7f45d1cf-6d2ff20bd8emr7060977a12.7.1798272258318;
+        Sat, 26 Dec 2026 00:04:18 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2bf3afd00sm4175178a12.4.2026.12.26.00.04.14
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2bf3afd00sm4175178a12.4.2026.12.26.00.04.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:04:15 -0800 (PST)
+        Sat, 26 Dec 2026 00:04:17 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Subject: [PATCH 0/4] scsi: ufs: core: fix four concurrency, clock, and MCQ
- abort bugs
-Date: Sat, 26 Dec 2026 08:04:10 +0000
-Message-Id: <20261226-b4-ufs-core-fixes-v1-0-489c59519a1e@linaro.org>
+Date: Sat, 26 Dec 2026 08:04:11 +0000
+Subject: [PATCH 1/4] scsi: ufs: core: hold host_lock for active_uic_cmd
+ write
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -95,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAPt0L2sC/yXMwQqDMBCE4VeRPbuQxKC0ryIeapzY7UElW6Ugv
- ruxHj+Gf3ZSJIHSs9gpYROVecqwZUHh/ZpGsAzZ5IyrrXMV957XqBzmBI7yg/LDR2/QDNbEhnK
- 3JPyHnLXdbV37D8L3OqLjOAF71G5wdQAAAA==
-X-Change-ID: 20261223-b4-ufs-core-fixes-94f40e7d10f7
+Message-Id: <20261226-b4-ufs-core-fixes-v1-1-489c59519a1e@linaro.org>
+References: <20261226-b4-ufs-core-fixes-v1-0-489c59519a1e@linaro.org>
+In-Reply-To: <20261226-b4-ufs-core-fixes-v1-0-489c59519a1e@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
  Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
  Stanley Jhu <stanleyjhu@google.com>, 
@@ -115,47 +113,59 @@ Cc: linux-scsi@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
  stable@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-This series fixes four independent bugs in the UFS core and MCQ abort
-paths found by code review:
+Concurrent interrupt and clock-gating readers race with the unlocked
+store to hba->active_uic_cmd and can observe the pointer before writes
+to uic_cmd are visible.
 
-- Protect hba->active_uic_cmd assignment with host_lock to eliminate a
-  data race with interrupt and clock-gating readers.
-- Hold clocks across ufshcd_eh_device_reset_handler() to prevent
-  unclocked MMIO when clearing pending commands on clock-gating hosts.
-- Handle ufshcd_mcq_sq_stop() timeouts in ufshcd_mcq_sqe_search() and
-  ufshcd_mcq_sq_cleanup() by restarting the queue to clear SQ_STOP and
-  propagating the error to ufshcd_mcq_abort().
-- Include the submitted UPIU initiator ID in REG_SQCTI so MCQ cleanup
-  matches raw BSG and Advanced RPMB requests with a non-zero IID.
+Commit 2d3f59cf868b ("scsi: ufs: core: Move __ufshcd_send_uic_cmd()
+outside host_lock") dropped host_lock around __ufshcd_send_uic_cmd()
+assuming uic_cmd_mutex suffices.
 
-Prerequisites:
-- None (based on next-20261221). The Tensor G5 (Laguna) UFS series is
-  stacked on this series to avoid merge conflicts in
-  ufshcd_dispatch_uic_cmd() and ufshcd_mcq_sqe_search() and to reuse
-  lrbp->iid for UFSHCD_QUIRK_SET_IID_TO_ONE.
+However, interrupt handlers (ufshcd_uic_cmd_compl() and
+ufshcd_update_uic_error()) and clock-gating readers (ufshcd_gate_work()
+and __ufshcd_release()) hold host_lock without uic_cmd_mutex, while the
+clearing paths (ufshcd_wait_for_uic_cmd() and ufshcd_uic_pwr_ctrl())
+hold both uic_cmd_mutex and host_lock.
 
-Testing:
-- Compile-tested with W=1, sparse-checked with C=2, verified with
-  checkpatch.pl --strict, and boot-tested as the base of the Tensor G5
-  UFS series on Pixel 10 (Frankel) and Pixel 10 Pro (Blazer).
+Take hba->host->host_lock around the WARN_ON() check and assignment of
+hba->active_uic_cmd in ufshcd_dispatch_uic_cmd() before writing the UIC
+command registers.
 
+Fixes: 2d3f59cf868b ("scsi: ufs: core: Move __ufshcd_send_uic_cmd() outside host_lock")
+Cc: stable@vger.kernel.org
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-André Draszik (4):
-      scsi: ufs: core: hold host_lock for active_uic_cmd write
-      scsi: ufs: core: hold clocks in device reset handler
-      scsi: ufs: mcq: handle ufshcd_mcq_sq_stop() failure
-      scsi: ufs: mcq: include submitted UPIU IID in REG_SQCTI
+ drivers/ufs/core/ufshcd.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
- drivers/ufs/core/ufs-mcq.c | 35 +++++++++++++++++++++--------------
- drivers/ufs/core/ufshcd.c  | 14 ++++++++++++--
- include/ufs/ufshcd.h       |  2 ++
- 3 files changed, 35 insertions(+), 16 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261223-b4-ufs-core-fixes-94f40e7d10f7
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index ff3a2bc49d86..fa7f0fcd327c 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -16,6 +16,7 @@
+ #include <linux/bitfield.h>
+ #include <linux/blk-pm.h>
+ #include <linux/blkdev.h>
++#include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/hex.h>
+@@ -2604,10 +2605,12 @@ ufshcd_dispatch_uic_cmd(struct ufs_hba *hba, struct uic_command *uic_cmd)
+ {
+ 	lockdep_assert_held(&hba->uic_cmd_mutex);
+ 
+-	WARN_ON(hba->active_uic_cmd);
+ 	WARN_ON_ONCE(uic_cmd->argument2 & MASK_UIC_COMMAND_RESULT);
+ 
+-	hba->active_uic_cmd = uic_cmd;
++	scoped_guard(spinlock_irqsave, &hba->host->host_lock) {
++		WARN_ON(hba->active_uic_cmd);
++		hba->active_uic_cmd = uic_cmd;
++	}
+ 
+ 	/* Write Args */
+ 	ufshcd_writel(hba, uic_cmd->argument1, REG_UIC_COMMAND_ARG_1);
 
-Best regards,
---  
-André Draszik <andre.draszik@linaro.org>
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
