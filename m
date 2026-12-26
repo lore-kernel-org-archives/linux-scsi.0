@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286364;
-	b=4puC3wg6iJz133C0NWre2hFZYXhhf9MX79dmjdNN1EIXyY+khA4LW+EruDjy0ITCUzFi
-	 iKyEQuI1KX+eK4MKidex8wyNjKv89iMcF43BrTo63Ar0D7Ld4RmNBgT+hE+C7jkexKZws
-	 8AXBDJk4heGFUUGngXHEJjMehlLZOygWcm6luoAkGtf4aQfCDyeAGh5n+IF0BUqqVtt16
-	 5Sehp09uRkYGhgqSP25kJ5U+0I238qxpBwxp8NE68VzcVMdAbze2YKW7rK4w+SPJW5+01
-	 UUKWeuRMgGS2OJAS4Tg3JgSggrfXSoX7XufGTpO1fzQIwe4yeSHlGYdJcycO2Z51mKQ==
+	t=1798298079;
+	b=wetkPuTzldfr0N0HHvAwbOen/jKA4/LunCiXLYgG1lf6aHoVuyF6yUPQvFYVq+WfJFdy
+	 wr6S3Nl91SdKSqoRwZ/Qg+LgNkbymIXIvrUqTpNpRQv0eA251pz4IT8ZAvCfCmNU/lIyI
+	 25cFBTqmZKM4U3dQIIMkLePmMEIFVZTC7F3XjG/AlgAhgYWZGvC6kz42UL9yoZ1+48cVD
+	 Js0BrldHPSlempBvXgo1qjR4MM1iwIUnyewRXSkNYoRLWC6RHAL4oU0z+2EFZjire9Kq9
+	 SgsIPRfpMMzF0IptG37IR86oNEWGTh8ioGal1fenlciX6Ib/1isQlfbu4XeDDzE0etg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286364;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8JuB58Ee1vXgo16ZDhMMePMaBTo/jcjhZnON5RaO7Ak=;
-	b=piO5LbmTvlYi3CrXloFQj7PcalVfgq70NTOVGgo4H6Ab9fC2Gv4XOGaworvEECQ1Lps0
-	 sa7eUFah2hKsrRlLSOCF0PMC8ayV1RRjr/pT62/9P91vynSobs2E6b9um6mJ2pPhLKmBY
-	 ev5mNBva+Ul9gaqnItXbehCldDHIkQI6++uF1o7LtJmwZH1EN97JwiYP6yjsg1KfT7Gwn
-	 FOyG4X8FF1E5/cEEo4nDT0GHlLW125TrcExQIcPwtpO55aZAlQJsnIwf/M8DxHaCJ+LjF
-	 6dCG1gMv9G4z4LWpbW12CT8WPgFCcx6y/FzkZVA4sLcdjiGn+UCL/uH5Kt3yNQIzdFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798298079;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yD4/5Buc7wNkH3wiMArf97DprJu8IAd6MD/Z2jkIeOw=;
+	b=1QLxHdOpbH7cU+yq1ogosRAhmWTgyyWATadocNOhA+vsBO7nQ4UXB5kc2CZVvdB2SlO3
+	 /J6jfhPdLyE4qQtUm50hYrYp6I3tBOCEMZ5kVn8x+NZ2bk5/FNXqgVWXy3SRyKnkHWtTp
+	 nMbUQmXhJb0zh1zkcoo2rkRDH6ZNnrTr8xm2QmSuJBAIP16pUvoEpw7qEAMaYAGG/0vuC
+	 faRBGiy8FTt24C0pR3LMYYVeWTEfgkm++ReU8LtrEFjCUPfE/13j4wPKmqp6bBGBvRZs2
+	 Ihae/a99opHSJXw2EiX6f1z5kCIbznqHH+FJKuXEWlfd8xKFh635ro3lgoi7ruTewmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/RwCFgI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=fCUWBOhz;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674EF606A31A;
-	Sat, 26 Dec 2026 11:59:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3349606A31A;
+	Sat, 26 Dec 2026 15:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3349606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/RwCFgI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C77211F000DA;
-	Sat, 26 Dec 2026 11:59:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798286364;
-	bh=8JuB58Ee1vXgo16ZDhMMePMaBTo/jcjhZnON5RaO7Ak=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B/RwCFgIT9PbQwMgdJS6c8GHFi3Z6B9aVvUQyuwZMRu8wXTq6QWm6VfEeAvXgKMy/
-	 eeUQD8eX0MFf0RiQebi6zK7xg7YRP9GztQx4PkK9e411hAAzhFp6ka9EWvz9i5wlRd
-	 aQb3bdwltsJ7HL8H72h8FMjI1bMV8PQTaFg2E5kFnop8C+GlRg475voYPSuVzBA/20
-	 /u7I3xQY3tOuaoQqk0KqE9tWfFdS55Cgz0TL9WNQN1JHLKrwQkZ/nLUVqpoVh5OGto
-	 bkk+vGAg5+ROqPXFsQHlz7fB0jhoHVbn3yYRoazPo1vK4eWuaHhvF25kk2stGWNAia
-	 uqqBrQLrAaMfQ==
-Message-ID: <sashiko-outbox-288885@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: ufs: samsung,exynos-ufs: Add
- samsung,exynos7420-ufs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226-scsi-ufs-exynos7420-v1-1-558d7df577f3@gmail.com>
-References: <20261226-scsi-ufs-exynos7420-v1-0-558d7df577f3@gmail.com>
- <20261226-scsi-ufs-exynos7420-v1-1-558d7df577f3@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=fCUWBOhz
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jxR3L1Rqfz1XM30r;
+	Sat, 26 Dec 2026 15:14:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1798298076; x=1800890077; bh=yD4/5Buc7wNkH3wiMArf97Dp
+	rJu8IAd6MD/Z2jkIeOw=; b=fCUWBOhz+YY2GIgcE9RUtGLsJ3paUz/zRhyv1pqJ
+	QdI6wp3oYOT79BpM2lzIJpLp+mxVI0o6T7orKAsbWETS4IOVP7QSPJmhkWWyGtwi
+	Pls50UjHJV60+ocMDDxpTHd91XSjlrVL5YZqyB0ab1JhJcLrx+a4ZjU0eYl5I8qE
+	voKCLyMhfgcRAuo0ZBNIaHFFmi7nsWYKtGpC7Wmw9oescXzx07sfCxBAB8F9FzKI
+	2RtBpDsNGmNch2nywtDln/ArSgttRrNJRX9WwKDP1e9KCqfNvNFakhwgCMCk91p/
+	5XsOk5YTBJoXraQI75eRnsu64dJJg7pVjp21vCnfGud89w==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id OTIo_43MEYLf; Sat, 26 Dec 2026 15:14:36 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jxR3J0BkCz1XM30n;
+	Sat, 26 Dec 2026 15:14:35 +0000 (UTC)
+Message-ID: <858e4594-8135-4f42-9074-47d1aae08a1c@acm.org>
+Date: Sat, 26 Dec 2026 07:14:35 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,55 +70,33 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 11:59:23 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: core: Include scsi_proto.h in scsi_dbg.h
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+ "Martin K . Petersen" <mkp@kernel.org>
+Cc: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Nayeon Kim <nayeoni.kim@samsung.com>, Bean Huo <beanhuo@micron.com>,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261226060940.1490945-1-shengchao.guo@oss.qualcomm.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261226060940.1490945-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: ufs: samsung,exynos7420-ufs duplicates
-  samsung,exynos7-ufs
---
+On 12/25/26 10:09 PM, Shawn Guo wrote:
+> diff --git a/include/scsi/scsi_dbg.h b/include/scsi/scsi_dbg.h
+> index f21a5e3caca9..8ff47b636820 100644
+> --- a/include/scsi/scsi_dbg.h
+> +++ b/include/scsi/scsi_dbg.h
+> @@ -2,6 +2,8 @@
+>   #ifndef _SCSI_SCSI_DBG_H
+>   #define _SCSI_SCSI_DBG_H
+>   
+> +#include <scsi/scsi_proto.h>
+> +
+>   struct scsi_cmnd;
+>   struct scsi_device;
+>   struct scsi_sense_hdr;
 
-commit 6473766aa92e0017aacaa4673fcca6a446123470
-Author: Jiang Tianyou <jiangtianyou189@gmail.com>
-
-dt-bindings: ufs: samsung,exynos-ufs: Add samsung,exynos7420-ufs
-
-This commit adds the standalone samsung,exynos7420-ufs compatible string to
-the Samsung Exynos UFS host controller DT binding.
-
-> diff --git a/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yam=
-l b/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-> index 710ce493f3b67..e6994ba1b8981 100644
-> --- a/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-> +++ b/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-> @@ -17,6 +17,7 @@ properties:
->      enum:
->        - google,gs101-ufs
->        - samsung,exynos7-ufs
-> +      - samsung,exynos7420-ufs
->        - samsung,exynosautov9-ufs
->        - samsung,exynosautov9-ufs-vh
->        - samsung,exynosautov920-ufs
-
-[Severity: Medium]
-Does samsung,exynos7420-ufs duplicate samsung,exynos7-ufs for the same
-Exynos 7420 silicon?
-
-Mainline bindings and arch/arm64/boot/dts/exynos/exynos7.dtsi already use
-samsung,exynos7 for Exynos 7420, including ufs@15570000 with
-samsung,exynos7-ufs.  Listing samsung,exynos7420-ufs next to it with no
-schema description presents them as two SoCs instead of two firmware setups.
-
-Without guidance in the binding, DT authors cannot tell which compatible
-applies to an Exynos 7420 board: picking samsung,exynos7-ufs on
-firmware-locked devices faults on direct UFSP MMIO, while picking
-samsung,exynos7420-ufs on firmware without the SIP SMC handlers fails probe.
-
-If a separate standalone compatible is needed so older kernels do not
-access UFSP directly, naming it for the firmware-managed UFSP (like
-samsung,exynosautov9-ufs-vh or samsung,exynos7-dw-mshc-smu) and documenting
-the distinction in the schema would avoid an ambiguous permanent ABI.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-scsi-ufs-e=
-xynos7420-v1-0-558d7df577f3@gmail.com?part=3D1
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
