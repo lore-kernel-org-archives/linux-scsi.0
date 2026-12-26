@@ -1,92 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798265198;
-	b=dLtRCNIIhRW8H4dudBGCe2ttVSp5XCamIkMffPbuvo8VQFHxjsBRUbsHjsKO45rt455w
-	 rvM1xFrEwqKDfJ1xAoJbaQkOJaxhSiLT/URr3OahkR+5mcGpyHqC25X0N0MXX4OhYHo8q
-	 Zc1nQxSMGzjzm9sRNQim09+Tp9oXEu3aC1U6pYLEuj3Rx6w28Ipq54gnz5lqzs/zRrWJ1
-	 dRUCWo1GhYvP2/GK5HLc/i9dhPqxfnNaptNRhO1+T9B7YP70T4ZEzaF/VMw7Jq+z9nCF7
-	 ZMrrPDA8SzH8lUsikheETWKBtEgLnLGtcaDmt7vbjY1FeKIg7GWrof8+FZ8yPtLd71Q==
+	t=1798265394;
+	b=Zyl6gQ+aKfRa+HI4i4OM5T9LuxSXO6aDq6nhzNUuxxEEtyF02IbNoa99MzWUR+C8Me7P
+	 hlKH3qordQ8RAkHvavGBPGe8FtbskTi0/sq6aiwVXz4bt/bAF51ZM3WVicTUpUYTG8hHZ
+	 mo5i3IzDQPYodDIg+3d0IxhiVfIXY/NJV7BVJ7U7FhkgKl1sGf91xlehOAMpzXrDNPNBd
+	 AJ1HD4tce+RbHTqlwnp18uSf6HhCzRDG/aORfF0oU4IOC2MoNhdhOVOG1UNnSyTD/NXqR
+	 SATvHdUJFzMPZU9xZCa6L+4qlECg5auFTyGG2mz8KHyTSu81xUq3r2GtdHkb7st+HEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798265198;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z7SoKa896VV6cGWrLy8aoDPc35zA3+xsYJgvO1DsbvA=;
-	b=5pw3Cvu006Kf7QdcRF+KLoI2TPkOaM/9dW1hYMoOKF0pMCun6yFYS/wAvrFLE9aB6nbM
-	 ljqAztaYrDvoW+uQXLMsKR9mv15hbNZxRoLk4ZfeEIvfuw3cX3UqjKB3hIMRRL81mbmbD
-	 LKEJqfg7V2E+7yvcwsr9sHvce4BX5QVMnLvte2b4ZoLj9H93vOVqFyiyFBx8RFMXjt02h
-	 dcGsRrMXlSDCYwt5hE/ezKnuNycPjDr8HFCWLEAcfrSlGLh/m00y2ZymEWEQNGmfpJmFq
-	 PdnA6/GHot5ryUHMMCEc5BiZuCzse+IengJ/5OOoleVd0aW9TbuzpmqFb1Pf8qupS1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798265394;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=d0ebNYI1S+I58V2Ll1HWpdGZM+5fOW8Lu1PBCGntosM=;
+	b=PTmR7uNw6agSzyRIbb/HQ4CowflsLwOFOZpnq3elMFfa6NLGovAOF/aXy6JR8RtZWl7y
+	 d+4IOYswjwpUq+W8P9F/JUBQ7o7Ed+mjjfhuckQimMg0B8D1w/o0cmo1LdYnJmYLBFYqK
+	 ZpF/aYHXckLfjQ7nB8QbxEi8JHfyNMRM4Gp5t+D7RGGO4IauFrull9k9u2WinGpg9U9nG
+	 zWboePFICOsphuVAcK0UP6klWtk0R0RsHMSqgN/2qHtteJ+N11ODCVmUmmz4l0BVviVdb
+	 YHviaXnp1ghmPx/5D+snzBlRhYo0YwGC3CrH05h7W6Z0OZhhdzBid2HA2Wo37a4yCHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xcsPaba1;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TIN1+OpU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjMRBPko;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60B8606A31A
-	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 06:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86311606A31F
+	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 06:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86311606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xcsPaba1
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f596345d15so20191955ad.1
-        for <linux-scsi@vger.kernel.org>; Fri, 25 Dec 2026 22:06:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TIN1+OpU;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjMRBPko
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ3c2Yc1372281
+	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 06:09:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=d0ebNYI1S+I58V2Ll1HWpdGZM+5fOW8Lu1P
+	BCGntosM=; b=TIN1+OpU0mifo32F2oulIfNL5Uip6/1LTG4tQr3o08Kp3JOt9US
+	lpwnZ5SN1RKEwSQ9JuLCxs2mXYFO78MJno2KrcANCtIXpLnB0icuKTZqogl85VaS
+	cXp98xVRAqPS7lkjvLoUGr+Dp1AObOX/xhoJKQjCPnUv/tCgr9J1V/lBKZgOBgSn
+	s5X2QaCTJPMpG/o8v8Xlwnap1WvVrOLShn5p0LSyWLwWIilGHFhi4HlhWZhfiV7m
+	zEYhcqwokayi6qUDkXQj4TXScl1FgpbD+6vSH6pNZo/qyGAWfangtUNaiT/t4Myh
+	830UmXztHAB3ChixuCIBV48QEAxqkGaFFiw==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4wh0829-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 06:09:52 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b933ce3f96so3417456a91.0
+        for <linux-scsi@vger.kernel.org>; Fri, 25 Dec 2026 22:09:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798265197; x=1798869997; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798265391; x=1798870191; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z7SoKa896VV6cGWrLy8aoDPc35zA3+xsYJgvO1DsbvA=;
-        b=xcsPaba1Jhnl6o3N4WdjHFBi1ocfPFpcqNWUIrl5t+empE9PRH+nWaKXHhKATNMwq0
-         /R4XTSi41avmKzIZa2mvAhsUO9wgS+MO2jcdi7caXX/yeFxMZBPi+bpEtl+zNbgXFz3s
-         3q0kkgYxTaohLkq/lCsypNI82JpKI+pYaeRfZkmurrcTZj41YDor6RKj35u+V2ptIdOW
-         HqSBMO7UNI3RxmoFwrvtMwSaXSOrkTqXSfCYy8IxOiSBr+2M7FUIjRXq042eJ5dYJppI
-         ifubKNkAN5rZOiIPdrByUsL52lPiQyEXBsa95el8G3a15/ZInOv6rj8/bi/X7zjImP6A
-         53HQ==
+        bh=d0ebNYI1S+I58V2Ll1HWpdGZM+5fOW8Lu1PBCGntosM=;
+        b=cjMRBPkoLCud2CNKPaSkQk2LTlmNlXWslarI0hU/AWk+d9Kowr3p9hDkVG8G1s448F
+         ui6sOn1JzWd4524QyC3zTm2Hdum6foAPdp+TfWTN+Vqpu6bqxM2jP3Uhaup4UUXJDfLJ
+         NxtOgVStDus8XGqf67J8fVmujW4ESfbrXGxoX13ae6pLbLP4GOp7srgMF3ul9DCNMU//
+         22WBOEYIYQTCcheazSXECGXTxGxo1gXWk8lCqs0jT4as4QOn3913xZT691j9ykMsGH4a
+         Tz0r3zS4eRgQQDzkNu8NeNya47wjQ3UEZkOXMV7LsS7PuvkMCjOEgpe/9P2wNs+7VaBc
+         O4Ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798265197; x=1798869997;
+        d=1e100.net; s=20260707; t=1798265391; x=1798870191;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=z7SoKa896VV6cGWrLy8aoDPc35zA3+xsYJgvO1DsbvA=;
-        b=CujpV1D1E00yuFyGAOY9Ak+BYNFgYQGx39IoQkr+TY3m3pa+XvpfggMck2eluN8jZ3
-         QGOYDRWQ/Vvv0b1s8Up3Hs+jXrGEMcCOc62CcNtxUwJrZJ2BKS4FF1x8tU8vxRVq+FoQ
-         Ol3joUjPNSxCgBdPq4z8BhhoGqhX4h1UhtxACPQJb8yBLQ3aKBWXVK50zgXg55WBgxAB
-         J1/CpeYdc9FmFW5FhvL9amYqUhmZGB9uPaHYGcbUcjtR7K0IZhRqkkgubzn8qetmTj/l
-         Xd/qrXQpCVRkd98yW1/KdO1U/v/jJXj+tZkXA6aY6cdvK/bEdOCpC5wXLdhGpMvejcW4
-         30+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEsk7GAsXAfyodNMHrEUort9mUjePw5WlqF+5QnwdmqGmSDVWQUd+kpcSY2qn4sedQC8LilHhuq1XkH@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIYQwaZ1cGuf4oYnnPLGgrn1jPgbgsY9K5PzYiZ9pd3PVbyYlc
-	CGqWUyieHkeXnTePw3yoZ6qly3SeOj2riNS++MeY+ZcbROHg0uhctTO90LAtFzVgdMg=
-X-Gm-Gg: AZFdTZdjNvPzDmoIiGFlVMTB3c2BFAP781QHj6fcFuwDH/bwzPDLbALqdzEHoVK1GHG
-	N8iuAQZNY2xmz2gs53UKUWz5dzIepWKjN1hZ7BpGtm72RMG/CSwTje5zc2i04epeMYfL8xzukjv
-	Y9fRE8SUJcroJ+GvOQJIce6T161hdduEWQY6hU2Sl6BsbVi+YUpP2A4UID3lXsMXkPcFulrfk8N
-	KslXf9LhTx/GSiwL7c4GZoXzqjtx91j3xPzQpCeroS4MsaNu3j7nUIw+eM0k+ha0/FiGrUgbcXy
-	9eDj/fCFWBCjz7nF4V/CBL8XxGQFzXUePfhQ8gljOAhsxSzw4IYTuqhIuQJFMF7o//SZNqYA3Om
-	5CE4FNKEPWZyhEWonSoATOJeliF1IuHinpeb2Qur2S4qU8JK/Lfp4y9JEBTvBrJtkozbkkmiV/m
-	WiPxjf7sx6eRLsNdushTY71AIiPgzidQ1UaS7WpUs7MkhVYmymMirtBBUWEjTAWK5G22uyeDG62
-	j4XXACtnj7360oaYCx631qpKnzqBxtRjMprmTx5el5unaidUkoq1uYYRrtrGLbBKSzBcB14BNLx
-	gzT4bjV6nLNRmJlSHKrbyw+RjeuMjUZVbrfOIPlCFHaFLy1kkUXX7WUtxwemF+fGpkvpx4o0pFS
-	yrL3CvhA=
-X-Received: by 2002:a17:902:ccca:b0:2e9:787c:8e68 with SMTP id d9443c01a7336-2f771b058c6mr107299585ad.0.1798265196963;
-        Fri, 25 Dec 2026 22:06:36 -0800 (PST)
-Received: from gmail.com ([117.129.60.29])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7c58b880fsm26978235ad.15.2026.12.25.22.06.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 22:06:36 -0800 (PST)
-From: Yue Sun <samsun1006219@gmail.com>
-To: Doug Gilbert <dgilbert@interlog.com>,
-	linux-scsi@vger.kernel.org
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Subject: [RFC PATCH] scsi: sg: Check opener credentials for proc writes
-Date: Sat, 26 Dec 2026 14:06:23 +0800
-Message-ID: <20261226060623.92423-1-samsun1006219@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        bh=d0ebNYI1S+I58V2Ll1HWpdGZM+5fOW8Lu1PBCGntosM=;
+        b=V2fx8HsPrTRJDNyKV5yUZvL0OW9wTsFthzOQSLTKTrsj0wTqgrERfJNgYkUG/2/enH
+         z9hPFVJtzt/Ulbqfnnv+tE0yVz38cA2Hjz9fr91vghX81zC///z6o3pn8m9dn8mBbO3O
+         9dLTEloU5vbAo5zo2FX5fonbfFr98FcMUkmwL+jvxlolO2Ln7AwEmYn09vWsFokaANFK
+         66uHmqUs+0XhbtEanFbBjFfTwAeRNsrpnddGC+jYCr1CRHVLNz4SwQUvzq4o7kmiOFCn
+         AC4JSC5+epBkW1lMKJnf6jp55aeP4eFI5NC0rxfhve0/tUlJCLn1awMyESzRBuaLqm1R
+         gJWg==
+X-Forwarded-Encrypted: i=1; AL+hErEks8fLJa/DdG/rGxPDtQ3T8FilsIGLubpKIGUVIhwEumDPQTg3ZO0VKivmFPBucDFhNBBXIDtXyTX+@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxfSlCxcuSp/26nKb3DwvEbS7IED8eQzzqz94X87g5TmsAc9Hx
+	NEBU3fhLP56i4X3iDYYEvBtat65c2gFsmFFc6nQQXqGsHuM0h6qGD4mOlb7YnuNTvgVSIHrvn7U
+	UOp6E9ShPxNj4Tb3JYnZO0VpX7PLZUEy94Iek5sl+ikjkKFbXePIrTFGDLv0ZicqT
+X-Gm-Gg: AZFdTZdYsru2Z0f0ELj+fVKXZr1MQZ+SzcaO2fj+0qsfz7CS/TsHtKb8WVZ2dUsMrs/
+	OeLLHre06UXsEj2KMDyFGyGMyX12I98FzoKHzrERuGxRwedOAKzH72nCS8wmw2a+NYlZZ0y9+tx
+	MLYlsL79XBGC/ir1rU4V3aCbxLps9BVxwOs0jvyxzaX1n4UR4hd2I3yJhlv+aC7twA4UHynTRl/
+	r3OZZyghP92lEgdOrfylLCwiHNYgzvYaE1NsGo1vRuxPoDNs5DZ/2cjB88DXrYm27ujDMC/8xB5
+	rR1XqeKxe0ouRzIAtL2wAj0rNLOEGIz46JBqimVXp/ke+L3p9fRAvUJPx8HiKsUhhK91HINLZCV
+	VsshrEUFBOZ1Ry2fMnHviBFMzmSFeArucT2jeO/u+2bMXEfCSQ0Fu5RPp26weOFlUlYoauSTwim
+	eGdNl99D4JT6Oh1Xa2CAuE2XRrcdQ3ppoi49S/Zn8IHNs=
+X-Received: by 2002:a17:90b:2812:b0:3b9:b78b:d10b with SMTP id 98e67ed59e1d1-3bbbadf383fmr11138330a91.0.1798265391392;
+        Fri, 25 Dec 2026 22:09:51 -0800 (PST)
+X-Received: by 2002:a17:90b:2812:b0:3b9:b78b:d10b with SMTP id 98e67ed59e1d1-3bbbadf383fmr11138317a91.0.1798265390749;
+        Fri, 25 Dec 2026 22:09:50 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm12927693a91.2.2026.12.25.22.09.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 22:09:49 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: "Martin K . Petersen" <mkp@kernel.org>
+Cc: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+        Nayeon Kim <nayeoni.kim@samsung.com>, Bean Huo <beanhuo@micron.com>,
+        linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH] scsi: core: Include scsi_proto.h in scsi_dbg.h
+Date: Sat, 26 Dec 2026 14:09:40 +0800
+Message-ID: <20261226060940.1490945-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -97,97 +120,64 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAyNCBTYWx0ZWRfX3wU7KlYQ5ech
+ 9MHKyOsXPsm3vvrwvbOm+FP7urkoo3mfqoJRG1DdKQBtsHtwr+h2m5yotMrNOMo2msr9HX7noj5
+ obCQM8oApi9hpcQjEzFeG1B/TYS/MC7Vev4BhXt1UlsHhfHcarxWEze6Sk8T3U+vXwKkzMP/1Bn
+ zjDw/8gwfJHJXQmUX70BMOMjt3SlIn0vxZF1gZeVp+AQyqy6cbgDUD/04u1HMDcu3n3FX8XnuWt
+ C0/4oFIW9m6ld+oNIdv9Tmh5kz2xdUX1ym77RqhLn5PIe9Vrx/X3gTtYlmtnPmFLjx94MH9BPCS
+ 7vqR2xpnanTocZwyoRZ+en710ruAwigNpsn+lqcomy0TT39n3aL6GVmhPRZvHxqyxsBnxtQuJPF
+ ClFceTDr3K7NKe0djXcpbk5h7KBpZ2w+jeRDtr7HZbiFAplEtrBViOLP19BCBcMQ8c94wsSNHbb
+ u0BWwCPYkBa0tUIVoog==
+X-Proofpoint-ORIG-GUID: BRMXLtT8D6o4CYHreN7Xya81ro15D1E0
+X-Authority-Analysis: v=2.4 cv=dJkzC+Zb c=1 sm=1 tr=0 ts=6b2f5a30 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=zJU7c2DFRYlowFXkvxkA:9 a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAyNCBTYWx0ZWRfX2n8bkHGN1wHr
+ arvPCMFNLyZkww+1saRtLliGfeg8jenmFPiFCTf9mg/3KZlxEROc/YHp5g+Tv9Oc7SaJoOsJBg1
+ r7vyB6P1suhKrEbnJO5GIxsS3kHiLmo=
+X-Proofpoint-GUID: BRMXLtT8D6o4CYHreN7Xya81ro15D1E0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-26_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 lowpriorityscore=0 clxscore=1011 spamscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260024
 
-The allow_dio and def_reserved_size files under /proc/scsi/sg
-control driver-wide settings. Both have mode 0644. Permission to
-open either file for writing does not imply that the opener has
-CAP_SYS_ADMIN and CAP_SYS_RAWIO in the initial user namespace.
+When CONFIG_SCSI_CONSTANTS is disabled, scsi_dbg.h provides an inline
+scsi_opcode_sa_name() that uses opcodes such as VARIABLE_LENGTH_CMD and
+MAINTENANCE_IN, but the header does not include <scsi/scsi_proto.h>,
+which defines them. Its users have so far included that header first.
 
-The write handlers check only the writer's capabilities. As a result,
-a file opened without one of the required capabilities can still be
-used to change these settings if the writer has both.
+drivers/ufs/core/ufs-rpmb.c now includes scsi_dbg.h before any other
+SCSI header, so the build fails with CONFIG_SCSI_CONSTANTS=n:
 
-Check both capabilities against the credentials saved in the file.
-Keep the existing writer checks so that a task that drops either
-capability after opening the file still gets -EACCES on write.
-Share the check between the two handlers and leave open unchanged.
+  ./include/scsi/scsi_dbg.h:34:14: error: 'VARIABLE_LENGTH_CMD' undeclared (first use in this function)
 
-A static analysis report prompted this review. AI tools assisted
-with the patch, changelog and regression tests.
+Include <scsi/scsi_proto.h> in scsi_dbg.h.
 
-Signed-off-by: Yue Sun <samsun1006219@gmail.com>
+Fixes: 8bcfd8f64734 ("scsi: ufs: rpmb: Return -EIO instead of SCSI result on failure")
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
-Should sg require both the opener and the writer to hold these
-capabilities, or should a privileged writer be able to use any
-descriptor opened for writing?
+ include/scsi/scsi_dbg.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Documentation/security/credentials.rst recommends using the saved
-file credentials. Checking the opener alone would relax the rule
-for a writer that drops privileges. Keeping both checks restricts
-descriptor passing when the opener lacks either capability.
-
-Based on mainline a79543c10b20, which includes the conversion of
-sg to proc_write_buf. Built sg.o with Clang 18 and W=1 with
-CONFIG_SCSI_PROC_FS both enabled and disabled, and with sg built
-as a module.
-
-In x86-64 QEMU, both kernels passed readback, restore, invalid
-input and range checks. On both the base and patched kernels,
-dropping either capability after open gave EACCES for both files
-and left their values unchanged.
-
-A separate test of the helper with mocked capability results
-covered all 16 combinations. The new restriction on a privileged
-writer using a file opened with fewer capabilities was not tested
-end to end.
-
- drivers/scsi/sg.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/scsi/sg.c b/drivers/scsi/sg.c
-index df955896e65f..e3c13fdf5edd 100644
---- a/drivers/scsi/sg.c
-+++ b/drivers/scsi/sg.c
-@@ -22,6 +22,8 @@ static int sg_version_num = 30536;	/* 2 digits for each component */
-  *
-  */
- #include <linux/module.h>
-+#include <linux/capability.h>
-+#include <linux/user_namespace.h>
+diff --git a/include/scsi/scsi_dbg.h b/include/scsi/scsi_dbg.h
+index f21a5e3caca9..8ff47b636820 100644
+--- a/include/scsi/scsi_dbg.h
++++ b/include/scsi/scsi_dbg.h
+@@ -2,6 +2,8 @@
+ #ifndef _SCSI_SCSI_DBG_H
+ #define _SCSI_SCSI_DBG_H
  
- #include <linux/fs.h>
- #include <linux/kernel.h>
-@@ -2353,6 +2355,13 @@ sg_proc_init(void)
- }
- 
- 
-+static bool sg_proc_write_allowed(const struct file *file)
-+{
-+	return file_ns_capable(file, &init_user_ns, CAP_SYS_ADMIN) &&
-+	       file_ns_capable(file, &init_user_ns, CAP_SYS_RAWIO) &&
-+	       capable(CAP_SYS_ADMIN) && capable(CAP_SYS_RAWIO);
-+}
++#include <scsi/scsi_proto.h>
 +
- static int sg_proc_seq_show_int(struct seq_file *s, void *v)
- {
- 	seq_printf(s, "%d\n", *((int *)s->private));
-@@ -2366,7 +2375,7 @@ sg_proc_write_adio(struct file *filp, char *buffer,
- 	int err;
- 	unsigned long num;
- 
--	if (!capable(CAP_SYS_ADMIN) || !capable(CAP_SYS_RAWIO))
-+	if (!sg_proc_write_allowed(filp))
- 		return -EACCES;
- 	err = kstrtoul(buffer, 0, &num);
- 	if (err)
-@@ -2382,7 +2391,7 @@ sg_proc_write_dressz(struct file *filp, char *buffer,
- 	int err;
- 	unsigned long k = ULONG_MAX;
- 
--	if (!capable(CAP_SYS_ADMIN) || !capable(CAP_SYS_RAWIO))
-+	if (!sg_proc_write_allowed(filp))
- 		return -EACCES;
- 
- 	err = kstrtoul(buffer, 0, &k);
+ struct scsi_cmnd;
+ struct scsi_device;
+ struct scsi_sense_hdr;
+-- 
+2.47.3
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
