@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798272261;
-	b=1yO3gV3MWg0DAPiTSg9ZzFcMw7NoRb1sl8OVTLpqjSB7zO9TWmC4O+oLya03/CTacetq
-	 E2oXuYAf0F5wTJK7srpQzXBuAiFfbA42AbB0q+wsYwj9GE9hGhpWm96sAvw79tiM3iD7c
-	 rMb7u3MIx2GGCbEeROo3+DtdU3oyDmmLEai2CbvMSbO7t3rvkCueaxZGmHwdtOo5tgvg3
-	 AdIZW6m1QH509wKeKvhuP6Km+vFmDjGc/wVXj9Iuoi9yQaIpm7UNGI6kaxqaqd1f931vb
-	 yXLCnI/ZeUB65begGPQ6AFQhO8wKhjICoy7YSq2BtC7lRJrdXxUnfvppxEad2zDyJ8A==
+	t=1798272263;
+	b=LPv9t3usaY40PK/3NP0LKnJI4ZJTL2sFAoeEvJOz+T4Q3zQXGtndeIrX+o1GsP0GH+bn
+	 AvfMFln23+Uiwy6INK/BHkCZXZdUwCETnAE7/O5HKswLCDTKGx+xJSAKE7ehj7C3NzhFP
+	 vFtSXN+23RAGZVgK7UFEue4++AFuJXlkABdAO5QAAkdjIbaqCoylvNXNiM/MclwkGmnqp
+	 qBGtmqAJXMJF8Paow+Bd9F+D8Mxn+UOE03nC6NNvc9nMLdNC+hadQbNl/VayTxzI8oCam
+	 UaMaoesr3ajGF0DXaKTDSbAywNa71X4XFBit/kuTtkzWuCRyPSJZnxn/lpPdYjEydlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798272261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272263;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=LwFHxPs95D3WebhzgKh2Vv1+wXN0/CcKwXZbMEelhWU=;
-	b=ElTNzbplAaPpJEWCEykscSrKo7rY5DUcFeNfZlXkQuG4Cv5emg7/L123CaUoSsudUe3F
-	 40jllcjuqBRTPXdqj8/BhSsYqBt8r+LjUHck8xXvUTw9nUpqiZZJVjG3HFZ62xZRSvcOH
-	 rRWvcPN2aDibDS22esjvfxPb0mArGo9XyT93yDUv+cJMq0XQ6e7Sf4YPkdZS9AYoLy282
-	 C892h32h4rRdCCTh22TZN021dnu6RPEN7JaZfmiWnHTEsmVsOvqB8Xwjph0pXs5lGlnIE
-	 SDcLOk0YgAnebd/j9SpYzd+Ei4gMkYSHWe0MKlSD14aof9FSOhTuK5hgJEdXKAhDJXQ==
+	bh=Y2If1R+BQI+sfhpkhixwgXdtGbM7xIn16BMYQWBDSk4=;
+	b=1+uU9FK12q9izH44s9bIiO+vhit6lXIhLH9M0jstfXzS/tW0ekS/e89wG9IYPRZe8lWr
+	 hkzAi+JLFqeeifnUqQfa5SZY8QUVhtzU5tWwuwfYPUXkKKwdhabedA/61ICFy1mzKmbAV
+	 A4CtpErhxpPF15JQoEEeMTnPfi4YrUouzdaXEYTD8Uha7DKdEYmOfdYjB8U25bGkP7dT9
+	 j/n4VxWhlFEh8F+Wfj99KHdfVnfwoZowqNey3tFlj9IEZCMZSpukS7nBpuRvpc+2WU5ns
+	 +OB/JQTebIOZktAhYqCq0EeTGJEOaTtA9jGD1cRGlFDlazDvO75FbehDe9zwTacMGWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vM1aY3c7;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cILD5Kj2;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D72B606A32C
-	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 08:04:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D72B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2FF606A320
+	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 08:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A2FF606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vM1aY3c7
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6ceed510723so4185386a12.0
-        for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 00:04:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cILD5Kj2
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c598f0c533fso549055766b.0
+        for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 00:04:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798272260; x=1798877060; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798272261; x=1798877061; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LwFHxPs95D3WebhzgKh2Vv1+wXN0/CcKwXZbMEelhWU=;
-        b=vM1aY3c7vz0XnaPUfYsSQ48EFricbP6vng6QKCNwLelrWPWTcmbPtGW8IZBkEddkuE
-         Mvv0dkwPew+g4dCcNLctS37ihkhQPgW1MjlK94zshiPvaeMyT3JSRcLme54OYWvjqxVF
-         zZ/o75Foysxb5yKjBQqlGQKp126Ui36MgmsgwxT2aSS2LShA1+K7dEHVIPLLL31PnLTp
-         dTOpu61ApGo+fTJUVMGmRQJTgIJ67lnKL5bh6LuiMvKYpzsjOsfsQQfekG3aN6Vrlfqf
-         p/HZc8F5yuVHkfiGuy2XKa7nfzZ0NEk6QzsddhHDZCkVZ9ojUpPqq/z51Cr9trs0rz55
-         vU8w==
+        bh=Y2If1R+BQI+sfhpkhixwgXdtGbM7xIn16BMYQWBDSk4=;
+        b=cILD5Kj2vF6h0AeBKLUAhmCdlA1TEUBJ1mCqeOQxYdV2TwrWFPpE7FKDY/ldLL6+oy
+         H8FA0mapW0rC7emR2k5AaHahHQ7d6ft94qhwbsWqZc5WDuSy4vKLnflrKtR8halJwN0K
+         ik8N4pjnQiWD3MOdeiaipn3HgHleBep6jCjAlZ8Ez2cnZ8LW7ng7Sfkoeinqzx9QP1Bg
+         y60M7cGHmOy6zWhib3ZlAIOnHjJZvaNOMlnDwusXCNAJBLzJcJWIsVsilNBmNZSKoZeU
+         3M0ssQpOmM237N3nZsRNLXmn+lxt+/sVMkMZuQhtaTwPbu9LVuEBnTsOr7yrtH5QL5Wq
+         i+sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798272260; x=1798877060;
+        d=1e100.net; s=20260707; t=1798272261; x=1798877061;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LwFHxPs95D3WebhzgKh2Vv1+wXN0/CcKwXZbMEelhWU=;
-        b=y983m5dhnrzdRM/oNNKylf4kVKmcBXe5GlGT54KR5MSM0m7HTvn0f9vW2ZQol2DDMC
-         WCdd1k3HyBgWGdY/nIE+FfD/KSH/ZwECkmrG15WPJMfYPvenwt+DxhQY92/+OfwYUEhH
-         gZiowQyEtjbX9uvmI0IGq1aE/vD+xSQMBPujANjt0HCHDHGj6f7JMd2eU5EgEXKBwjlA
-         fc4GtXfqBAHlDjq3KD7eHwpyjt+/uaHgjhDhEI5UujOx4SjUqSdGuW/88x64l8vwRBir
-         aXpiHl/8ldY8yJ3zoHG/1Z5otoYh/YvvWQELeEbWl8k8M5GROl16veJ81YFGiEW5CqEm
-         1kzw==
-X-Gm-Message-State: AB4q+uGE/9bfY0Vqs7dGQKOlfJgqCgq+UIkZ9ad3RjX46l0mDOTkq0P3
-	E2jIWPp9tp+XasEpXAEQBrpsGGBnDwqaOc7IsSQniObXEBdkUtVDUcFIbgwLBB+DPpk=
-X-Gm-Gg: AZFdTZfEQvzFHsbOss8pqQ7qAyGinuwwIpQxuddaSptzelpkvHk3h1vOLKWM0dcXBn1
-	0qA4tOT6VqFwzvxQhxB5IWYWsUiSj9wBl3JVRIQ0hrGpAOToP8SY+PRksd+AJcNMWz1pZ+Y04zo
-	cMlMQOgvgLKASkS7WhBV3Vlgzk55CFj1d3dHSHh5Ja558n/+7QKBA124uCN2lX7VLmJV8kj4TzT
-	nBnNKpvZvHQpzE4yewqbnSP7lZqVaoSsRobqb5/YOK/vgIBiILOXJUK6obz5Q9M6zkRLds4pCKH
-	Bg/fq2ZSUk27CuXxlBpnPZ1kJO/my4y1wjTi6/70LrqE6YaX0iZw3r/ih+crYFek7ugXqJLUyod
-	g1KBrwPdMtWW5PsYH3bmdglz1P6NHiLW+Cq2j8nyZxTx4m+E1EiaOts+z7yhpY270NiPV/ji+Cl
-	/7VOqLiIa6zgsVu6lZuQ0L1OwnZ6KKR561ZJ4XQShRWl9Fuabfv0davqpfQ0846QDtINndTUbi+
-	0QybjaFhxBi5EviqK5OC7Wkankh/mWP3xSQ2bTPm8roWbnr+dVNfXv0p5JyXy73Wzmh/gOodf5I
-	by7bYRVQyY48U1IJdTEuVK3MHEodCgG+BbYJaXGtNQuh5b90CAzBQAEjB9yuGIJ2XZAkudN9tof
-	MCSFQi4ztFYOi+pKamY7yldK8LJYts5nIceoKFdI=
-X-Received: by 2002:a05:6402:5c9:b0:6d0:2a4c:e56a with SMTP id 4fb4d7f45d1cf-6d2ffabbd2amr7371610a12.26.1798272259675;
-        Sat, 26 Dec 2026 00:04:19 -0800 (PST)
+        bh=Y2If1R+BQI+sfhpkhixwgXdtGbM7xIn16BMYQWBDSk4=;
+        b=ffkLWW3TVHsr8axEz1Y39ZKX1QJToXbOQ9CNUVMAU/QEgonmj77Gx2ae/CEA3XPbEX
+         NSZ1xkn6vDed1mE2lpvjanHaxIvWPMLndWKd0sax0qbMAn5VgkdQbU9wEFURVXGPMWq6
+         1idIwYFDirNCu7OG5L7cnSiB5LO7uzOQGEnuMU21Yv3GDDYHE6xx4Nbe+C4/kzRrPgai
+         VNfHBQ7PoFX20XW2bWlt3sfY/ipOjk4SegaznzstwNxT9BkCm9IWzTzvRlItnPNeAf/0
+         Ae/Md++uHdPfAIS+cHb/O//O0a9TorbnINQYWZ7do3I3xZVZkwf/BwbrLueI+Uj1iD3y
+         KCvg==
+X-Gm-Message-State: AB4q+uED4neTuyUMbkvSas0/VDDZg/vi/+3GMj04fStO6fQaoQf59PLc
+	9mYRj/7uJyQWvZjeps0g7wAEVk+6Dt622FwmzQNWPEGtfPWkz2i9Yeuk2LX2XIz4th0=
+X-Gm-Gg: AZFdTZdCpnv26BjTsl1un1SpIHeOxehwj4oVNss3VvgFlHw2tB39JCJFWRQgmAYUEG4
+	UTn6vNc1tTPZuUrsXN+IVX6mxri1hoDTsFXy9a+Eim1Q4GT9Z5+XpCxPc+ScHJ0fYsM9s9jWhr5
+	b1bCn5MLzPbmh/HWMdNdYQlsikKi+avTkRaTgC+GuRbhE9kJA0D6cYJ5CbCXWzQMZBqAkeopxy4
+	CnCjLEvIxyFYj9kyE+SfiNybWQd+JX6GnfuZZb1w7mDW4yXgzSHRy8mMyAoOtznGoZ3pf/pkuDq
+	Kiq1W/vF83bYumbULp7ZltsnSujKw3o5rIxF7daCZpjaYVfiGR79KHmFhAZ4kROhqX3x2s6sOrC
+	dAOmHc5CDYoF0O5rTN3ju6c2+97fo11hl+biwllCu9s20EAM9kCPg534kyouKarINDasE3rb5Sx
+	Zr+hNZLOsZV1E+WdLc5aDsReXOULzpv8HA3+E6C/qfJbDmN1oHe1+usQNVR8ax9bUiT1e0juvbb
+	raz+N6fHHK41k9Bdq2NkLJI9iYcuPrHb7+V/Cm9UBz1gvtDwbcJD/xvDI2svR+VMnl+cLWKo4d2
+	ySpBOfMe4ghZKb8tXjAE8npATMx0kM9l7qaI/3BUbJM457ldXv+gt7+Wdp8VN5hwMyqu6YkOJFL
+	Sc6SkW/f5hqnY/HZTGDt300ce+h3S0tf/WV77vK7P24Ce6Kv4+v0/0WMST92/
+X-Received: by 2002:a05:6402:2750:b0:6d4:8a7d:ab6f with SMTP id 4fb4d7f45d1cf-6d48a7dad02mr4909364a12.26.1798272261041;
+        Sat, 26 Dec 2026 00:04:21 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2bf3afd00sm4175178a12.4.2026.12.26.00.04.18
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2bf3afd00sm4175178a12.4.2026.12.26.00.04.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sat, 26 Dec 2026 00:04:19 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:04:12 +0000
-Subject: [PATCH 2/4] scsi: ufs: core: hold clocks in device reset handler
+Date: Sat, 26 Dec 2026 08:04:13 +0000
+Subject: [PATCH 3/4] scsi: ufs: mcq: handle ufshcd_mcq_sq_stop() failure
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-b4-ufs-core-fixes-v1-2-489c59519a1e@linaro.org>
+Message-Id: <20261226-b4-ufs-core-fixes-v1-3-489c59519a1e@linaro.org>
 References: <20261226-b4-ufs-core-fixes-v1-0-489c59519a1e@linaro.org>
 In-Reply-To: <20261226-b4-ufs-core-fixes-v1-0-489c59519a1e@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -112,55 +112,126 @@ Cc: linux-scsi@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
  stable@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-On hosts with UFSHCD_CAP_CLK_GATING, clocks can gate off while
-ufshcd_eh_device_reset_handler() clears commands via
-SG_SCSI_RESET_DEVICE, causing unclocked controller MMIO in
-ufshcd_clear_cmd() or ufshcd_mcq_poll_cqe_lock().
+When stopping an MCQ submission queue times out, ufshcd_mcq_sqe_search()
+still reads SQHP, walks the ring, and nullifies an SQE while the
+controller can fetch from the live queue, and ufshcd_mcq_sq_cleanup()
+returns without clearing the latched SQ_STOP bit in REG_SQRTC.
 
-ufshcd_issue_tm_cmd() holds and releases clocks internally, leaving
-blk_mq_tagset_busy_iter() and ufshcd_clear_lu_cmds() without a
-clock-gating reference of their own.
+This happens because ufshcd_mcq_sqe_search() ignores the return value of
+ufshcd_mcq_sq_stop(), and ufshcd_mcq_sq_cleanup() returns early before
+calling ufshcd_mcq_sq_start().
 
-Active SCSI commands normally hold ufshcd_hold() and keep
-scsi_host_busy() non-zero, but if the last in-flight command completes
-on its own after blk_mq_tagset_busy_iter() enters
-ufshcd_clear_lu_cmds(), ufshcd_gate_work() can run and gate clocks
-before ufshcd_clear_cmd() or ufshcd_mcq_poll_cqe_lock() finishes its
-register accesses.
+Change ufshcd_mcq_sqe_search() to return int (1 if found or if
+UFSHCD_QUIRK_MCQ_BROKEN_RTC is set, 0 if not found, or negative errno on
+failure). Check ufshcd_mcq_sq_stop() in both ufshcd_mcq_sqe_search() and
+ufshcd_mcq_sq_cleanup(), and on failure jump to out so
+ufshcd_mcq_sq_start() clears the latched SQ_STOP bit before releasing
+hwq->sq_mutex.
 
-Call ufshcd_hold() before ufshcd_issue_tm_cmd() and ufshcd_release()
-after blk_mq_tagset_busy_iter() in ufshcd_eh_device_reset_handler(),
-matching ufshcd_abort().
+Update ufshcd_mcq_abort() to return FAILED on any non-zero result while
+logging "cmd found in sq" only when the command was actually found or
+UFSHCD_QUIRK_MCQ_BROKEN_RTC is set.
 
-Fixes: 1ab27c9cf8b6 ("ufs: Add support for clock gating")
+Fixes: 8d7290348992 ("scsi: ufs: mcq: Add supporting functions for MCQ abort")
 Cc: stable@vger.kernel.org
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/ufs/core/ufshcd.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/ufs/core/ufs-mcq.c | 33 ++++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index fa7f0fcd327c..152d0ca3e9cb 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -8035,6 +8035,8 @@ static int ufshcd_eh_device_reset_handler(struct scsi_cmnd *cmd)
- 	host = cmd->device->host;
- 	hba = shost_priv(host);
+diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
+index 0e304f15e593..863e7b97d911 100644
+--- a/drivers/ufs/core/ufs-mcq.c
++++ b/drivers/ufs/core/ufs-mcq.c
+@@ -600,7 +600,7 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag)
+ 	/* stop the SQ fetching before working on it */
+ 	err = ufshcd_mcq_sq_stop(hba, hwq);
+ 	if (err)
+-		return err;
++		goto out;
  
-+	ufshcd_hold(hba);
-+
- 	lun = ufshcd_scsi_to_upiu_lun(cmd->device->lun);
- 	err = ufshcd_issue_tm_cmd(hba, lun, 0, UFS_LOGICAL_RESET, &resp);
- 	if (err) {
-@@ -8047,6 +8049,8 @@ static int ufshcd_eh_device_reset_handler(struct scsi_cmnd *cmd)
- 					&cmd->device->lun);
+ 	/* SQCTI = EXT_IID, IID, LUN, Task Tag */
+ 	nexus = lrbp->lun << 8 | task_tag;
+@@ -641,6 +641,7 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag)
+ 				__func__, id, task_tag, err);
  	}
  
-+	ufshcd_release(hba);
++out:
+ 	if (ufshcd_mcq_sq_start(hba, hwq))
+ 		err = -ETIMEDOUT;
+ 
+@@ -668,31 +669,35 @@ static void ufshcd_mcq_nullify_sqe(struct utp_transfer_req_desc *utrd)
+  * @hwq: Hardware Queue to be searched.
+  * @task_tag: The command's task tag.
+  *
+- * Return: true if the SQE containing the command is present in the SQ
+- * (not fetched by the controller); returns false if the SQE is not in the SQ.
++ * Return: 1 if the SQE containing the command is present in the SQ (not
++ * fetched by the controller) or UFSHCD_QUIRK_MCQ_BROKEN_RTC is set, 0 if
++ * the SQE is not in the SQ, or a negative errno on failure.
+  */
+-static bool ufshcd_mcq_sqe_search(struct ufs_hba *hba,
+-				  struct ufs_hw_queue *hwq, int task_tag)
++static int ufshcd_mcq_sqe_search(struct ufs_hba *hba,
++				 struct ufs_hw_queue *hwq, int task_tag)
+ {
+ 	struct scsi_cmnd *cmd = ufshcd_tag_to_cmd(hba, task_tag);
+ 	struct ufshcd_lrb *lrbp;
+ 	struct utp_transfer_req_desc *utrd;
+ 	__le64  cmd_desc_base_addr;
+-	bool ret = false;
+ 	u64 addr, match;
+ 	u32 sq_head_slot;
++	int ret;
+ 
+ 	if (hba->quirks & UFSHCD_QUIRK_MCQ_BROKEN_RTC)
+-		return true;
++		return 1;
+ 
+ 	if (!cmd)
+-		return false;
++		return 0;
+ 
+ 	lrbp = scsi_cmd_priv(cmd);
+ 
+ 	mutex_lock(&hwq->sq_mutex);
+ 
+-	ufshcd_mcq_sq_stop(hba, hwq);
++	ret = ufshcd_mcq_sq_stop(hba, hwq);
++	if (ret)
++		goto out;
 +
- 	hba->req_abort_count = 0;
- 	ufshcd_update_evt_hist(hba, UFS_EVT_DEV_RESET, (u32)err);
- 	if (!err) {
+ 	sq_head_slot = ufshcd_mcq_get_sq_head_slot(hwq);
+ 	if (sq_head_slot == hwq->sq_tail_slot)
+ 		goto out;
+@@ -705,7 +710,7 @@ static bool ufshcd_mcq_sqe_search(struct ufs_hba *hba,
+ 		match = le64_to_cpu(utrd->command_desc_base_addr) & CQE_UCD_BA;
+ 		if (addr == match) {
+ 			ufshcd_mcq_nullify_sqe(utrd);
+-			ret = true;
++			ret = 1;
+ 			goto out;
+ 		}
+ 
+@@ -749,13 +754,15 @@ int ufshcd_mcq_abort(struct scsi_cmnd *cmd)
+ 		return FAILED;
+ 	}
+ 
+-	if (ufshcd_mcq_sqe_search(hba, hwq, tag)) {
++	err = ufshcd_mcq_sqe_search(hba, hwq, tag);
++	if (err) {
+ 		/*
+ 		 * Failure. The command should not be "stuck" in SQ for
+ 		 * a long time which resulted in command being aborted.
+ 		 */
+-		dev_err(hba->dev, "%s: cmd found in sq. hwq=%d, tag=%d\n",
+-			__func__, hwq->id, tag);
++		if (err > 0)
++			dev_err(hba->dev, "%s: cmd found in sq. hwq=%d, tag=%d\n",
++				__func__, hwq->id, tag);
+ 		return FAILED;
+ 	}
+ 
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
