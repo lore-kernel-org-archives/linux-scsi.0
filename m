@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285672;
-	b=PpJsl+JcjXUnUghOCVU7J7+XFssC7qee/0GBi+rZFyu+vEE3qDH2Enka4cxvN6xw2iRT
-	 /9vucGHRmd9ltBhNecyhwg9guM8435skZ7M26VqzgBtWcl/HK7eCoDtyDmtKYqUAflhOP
-	 jVW/G/rrMs/T+LfsXLLoipb5zepKrhIt5VL2HFyOahQ9wghYziYtxSU4dgLF7Qu04CoeI
-	 cOTP3rryFrLE4/0aHwExzg9Y5qdN09O55TGZ5au0o1VthET8XdcQhncJvwvS0uiVGzaSo
-	 SrMKahBwGds47Ee2YXPBLDDE+0bv+PPQJ/mADEmn0IjS/xySRMbYQ0Gfq78pMly177A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285672;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8w0b6BnxWAEN/60JO7c4xU7Tg9GFz9bzD+dZmAPFoJk=;
-	b=Wd+N9Q+igWK5vxEHLU3j31h2wZAwo+V7LjLkO5lZwbGyiAmNxMgTyLuuk2Rtm98FQ94Z
-	 51pPC+Pnv9a7sHV4f5rlB4hzMTsu50HZV362EUrgmYcIZqOBreWPUCMjeBKjDpRNTPWg+
-	 vBGo86+a3b0ntjRiYU9D1dsQlHKRVyNfbP/GWKr4eA2XAQzrHqfAirpF223CaxvbOWTFw
-	 Mch+W/p02zsnX3gCafpLdxNEKYi7Uh/B8JLgSsO5NJZcE+2vgZk1857W6wbU8MupOgiTz
-	 D45CcraFyBAn50jqi/6Z/iVZijTlSnZdxx1H8rNdCvFRnIVZyqaCl3OsUUM/1df4InA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGQTUquY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798286271;
+	b=PsbqeyUjDGtaqvHzwVkeUFV6BWCf5wE0EHsUWCL3e/FK5+F9/WnVUzjN7qESKIXDZBE3
+	 g7eLmJg+8/+V8dCd8QVAQ8Do0fBmhyWDNcmuhGnPq9/YgDjZyBm01CEoVI4FuYvcAZ49O
+	 rYcxcDzpqs0GamSs8SfNO1XisAJh08dzdmBq4ikET4LyQWhuTT5PVgexMJ++lIQB75dzH
+	 qccWNMtNQBbHlqYFMtzrBXk3RvZkvVRxtkgGSTvn4vivbdpU+r0SaPPAvaoZCk60VhsSj
+	 DQarWelktpYYlNk+QgVGv0UrwGY29Sdnmq9d/sUb/aCUw/dteubQBfQbo4hIbNsW4Hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286271;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rmqGIdfeYIqsHDD8w60tbNz8Av81sv1DhnnHU1ctpW4=;
+	b=m6+H2C+U+Z0ubPDpsa7cThejmC/unANJZWU0Al5Mr87KLoYt+i48pMAAfuav4623KaXP
+	 QGsNfBXmGf/ecKxVNqZXAMYKRINs+20H6ZycdE3rLbi+R8hhAdMHJezOcGp3s0KM7ryiu
+	 1sYyQ/lBuJNKcalDvw7IChjsaN3baAZeuehSgPCBWh9IdzJ5tG9TvyipZtkmN36rY18J2
+	 nfNr3QQZUNTmPb5zzKenhbN7Sz8B9VSPLkM0v2wQkEuNHIfQza9+AP97PdohMjbpM6lc5
+	 28sC1lXgP24WR2i2ReRjIqC2PncbaArLi9j5JGBdRbCbnVui2Kb9F1/YsW0OIAJaHDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4KW7sd4;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B308606A31F;
-	Sat, 26 Dec 2026 11:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B94606A31A
+	for <linux-scsi@vger.kernel.org>; Sat, 26 Dec 2026 11:57:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGQTUquY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285672;
-	b=1EKmu4buIRBAxUso8ZeBgbW3JHmwx6zB+OQjdDMB6jZFuymFPk8AQ+nOuZnCSnCsfdfb
-	 E0RKlVfmXdeVA50LeDqBRWWWP4+R4qDdK3BYpKCZqnxd8QVy3cwx/CXfa6WwKDoyw76oq
-	 71Fl+DVAdxxejSS4fIwpzv0JHyD3hlw2Ieb0V8gjLQtYZMVm9bfwy8C0s8m5yVBEhEZ9N
-	 u9XTADNNiYopKKOFCg3hMtpPnigl10rNstaX//tr61QPZXFoesoWhoMZhRH1zOBoLcFCb
-	 dMg5dNDOOU37uoKI2gGnSseM61cO+Ev43rS3KP9tDds/ydMPso4jwT4qmAeJXuzuAew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285672;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8w0b6BnxWAEN/60JO7c4xU7Tg9GFz9bzD+dZmAPFoJk=;
-	b=kxq69Bl4dVs881d2R6Z4iFtXB0HafFQKMR9aO18cmRZCW2IV3e4B3DwB9YF2/V7rz4CE
-	 Rw7KrUZjQd/e8jwYWprdZbc4SZGWwSNVZINqQzXkjso2ffgtFsVT9WuIQl2Cx78dYKgWM
-	 P3IQmaWfcz0UotEdvGAlutGHPK6KCwbiZtBUzgf2Y6TmEeerBXQjf9r3GpymeP9NfDYhz
-	 kakVl5wF/ZvZpVkrJdnQFFRUdphUjeIv3NnICFHmzZaf+II3iG1XV9WRB/XRjbzvKUo1w
-	 9x1v80I3eHYk6yR+WiysZEm4bZeF9tHRr2ECjBVVDpcxDESIlfqxa9YCUYXyYyxrd6A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F1E7A1F000DD;
-	Sat, 26 Dec 2026 11:47:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4KW7sd4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCC181F000D9;
+	Sat, 26 Dec 2026 11:57:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285672;
-	bh=8w0b6BnxWAEN/60JO7c4xU7Tg9GFz9bzD+dZmAPFoJk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dGQTUquYhPHmsAIhDnhgfyGrRI/7cvHSUHA5bSRuu/jbaGXaCG3mkSEAdOXiKGI/P
-	 3IgwnjuElRmwje0HU5IgR7xuYfyClpPoePSDWugYFDvB21oS0lBt9/0SEFb1w2fhG4
-	 3N9/S7vHye75iGoL1MVEeezi6N3rX/Wy+1VQ5ijtbux3/+W3a5WZSiZC1loNzu44re
-	 mpplgHACEJhdawyN1Ec5yjSrMr/XDAk8LC+zYA8XKaA1OXfswS1eR+8sicrSixwbWB
-	 1ReX2bzKcg9khjyILTLeutclfgzHoBsCJjW9W8BDNmwiC1NXbbHaVLICB54EI+Tfg7
-	 t1aVeJRxOJw7Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7ED1057C11;
-	Sat, 26 Dec 2026 11:47:51 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:47:51 +0000
-Subject: [PATCH 1/2] dt-bindings: ufs: samsung,exynos-ufs: Add
- samsung,exynos7420-ufs
+	s=k20260515; t=1798286271;
+	bh=rmqGIdfeYIqsHDD8w60tbNz8Av81sv1DhnnHU1ctpW4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=D4KW7sd4iCtY1de4cw29nK5p1d1FoW9A7ADEwLHg2z/y986ytPoG/7qnAjYN6EV3n
+	 fFUJAcLIQsUGrId606N3fMr4lTCnjbkZSBGZA57/ph8oLMSFtMf4u0sZBULjpU5odg
+	 KBqcydgGyyugvINxnNVjYo6m08jhjORdd4NUID09bFus1nTtV1f0ldB5PkVdCGfcXt
+	 SZRHRElnqs3PAV45hl1d+JX0gm233xqCTjPgWMXSMNmq4frr6PBY3kVEaSpmWvH5Jl
+	 mLz7ba8z+kccyoLNiTLjH0W3uIddcHSE+okiKPXNmX50otmd7YTiMN0hua5yv4RGah
+	 NjGTaE1va6qZw==
+Message-ID: <sashiko-outbox-288879@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: ufs: exynos: Access HCI registers only while
+ core_clk is enabled
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <20261226-scsi-ufs-exynos-clk-order-v1-1-9bb8213f1551@gmail.com>
+References: <20261226-scsi-ufs-exynos-clk-order-v1-1-9bb8213f1551@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -83,62 +60,51 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-scsi-ufs-exynos7420-v1-1-558d7df577f3@gmail.com>
-References: <20261226-scsi-ufs-exynos7420-v1-0-558d7df577f3@gmail.com>
-In-Reply-To: <20261226-scsi-ufs-exynos7420-v1-0-558d7df577f3@gmail.com>
-To: krzk+dt@kernel.org, robh@kernel.org, 
- James.Bottomley@HansenPartnership.com, mkp@kernel.org, conor+dt@kernel.org, 
- peter.griffin@linaro.org, alim.akhtar@samsung.com
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, beanhuo@micron.com, 
- stanleyjhu@google.com, devicetree@vger.kernel.org, bvanassche@acm.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285670; l=1267;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=TLiRI9HxipgWVs4s5qBpK5HahosN4ZMzxYq/qbBbs/I=;
- b=7VgokHGpUyZoCBnUtBw2U1iI/JwEIPWAQ7rPFfRF9y4yQt+qu++pbKSSiXHidEUHD9bSUeKo+
- E4iONfEPM5kAXL+9q1NvYPw9TFlqzPL1S5tBE3rL9yBU5CkLYgEwY2t
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Sat, 26 Dec 2026 11:57:50 +0000
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] scsi: ufs: exynos: Fixes trailer cites wrong commit instead of
+  91c49e7e82d7
+--
 
-Add compatible string for the Samsung Exynos7420 UFS host controller.
+commit b217d2e44fdf5e5ef42b975475ef1da4e8c29845
+Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-On Exynos7420, the UFS protector (UFSP) register block is owned by
-firmware and must be configured via Exynos SIP SMC calls rather than
-direct non-secure MMIO accesses. Therefore, samsung,exynos7420-ufs is
-added as a standalone compatible without a samsung,exynos7-ufs fallback
-to prevent older kernels from accessing UFSP directly.
+> scsi: ufs: exynos: Access HCI registers only while core_clk is enabled
+>
+> ufshcd_setup_clocks() invokes ufshcd_vops_setup_clocks(..., PRE_CHANGE)
+> before enabling clocks on power-up and POST_CHANGE after disabling
+> clocks on power-down. exynos_ufs_setup_clocks() currently touches
+> vs_hci MMIO registers (HCI_CLKSTOP_CTRL 0xb0 and HCI_MISC 0xb4) during
+> on/PRE_CHANGE and !on/POST_CHANGE, i.e., while core_clk is gated off.
+>
+> On platforms such as gs101 where the UFS clocks are marked
+> CLK_IS_CRITICAL, the unclocked accesses are masked. On Exynos7,
+> ACLK_UFS20_LINK and SCLK_UFSUNIPRO20_USER are real hardware gates, so
+> unclocked HCI MMIO can hang or fault. Peer drivers (ufs-mediatek and
+> ufs-qcom) and Samsung's universal7420 vendor driver all run HCI
+> register updates while the core clock is enabled.
+>
+> Switch exynos_ufs_setup_clocks() to on/POST_CHANGE and !on/PRE_CHANGE,
+> update the direct call in exynos_ufs_pre_link() to POST_CHANGE, and
+> guard the callback with exynos_ufs_core_clk_enabled() so remove/error
+> cleanup after a failed resume from runtime suspend does not touch
+> unclocked HCI registers.
+>
+> Fixes: 55f4b1f73631 ("scsi: ufs: ufs-exynos: Add UFS host support for Exy=
+nos SoCs")
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-The existing clock (2 items: core_clk, sclk_unipro_main), reg-names,
-and phy constraints already match Exynos7420.
+[Severity: Low]
+Does the Fixes tag point to the wrong commit?  Commit 55f4b1f73631 ("scsi:
+ufs: ufs-exynos: Add UFS host support for Exynos SoCs") did not define
+exynos_ufs_setup_clocks().  That callback and its PRE_CHANGE/POST_CHANGE
+logic were introduced in 91c49e7e82d7 ("scsi: ufs: ufs-exynos: Add
+setup_clocks callback"), so this should be:
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml | 1 +
- 1 file changed, 1 insertion(+)
+  Fixes: 91c49e7e82d7 ("scsi: ufs: ufs-exynos: Add setup_clocks callback")
 
-diff --git a/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml b/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-index 710ce49..e6994ba 100644
---- a/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-+++ b/Documentation/devicetree/bindings/ufs/samsung,exynos-ufs.yaml
-@@ -17,6 +17,7 @@ properties:
-     enum:
-       - google,gs101-ufs
-       - samsung,exynos7-ufs
-+      - samsung,exynos7420-ufs
-       - samsung,exynosautov9-ufs
-       - samsung,exynosautov9-ufs-vh
-       - samsung,exynosautov920-ufs
-
--- 
-2.98.0
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-scsi-ufs-e=
+xynos-clk-order-v1-1-9bb8213f1551@gmail.com?part=3D1
