@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798410486;
-	b=ORN16d8P7fZ7tVU2bPm4Nt+5IuKNGgeetqgCK/00MzcIcXYdtn6ufidXbrbSuMR05dZ3
-	 4pn9WgNI/RdiNM+MkTidqyT4ELd/s22kcII6zEbs5DwXn/aJwtZ0fNqvb6KVqheeVq1Cw
-	 lUpsYTMoeA/SaR5Uof51A9O8kNLonfHy+FQrMM32JxpMA7f3dHOV2cIvq1DTC3lZmYAp1
-	 WBfeGR/YUdoEsV6f9ceQovSl1zvSy2bgMym2+84glohQEt/IOi2AwJdYJ3wVAQckHYLv+
-	 EG7w4Nh4k8kP5+zK8FR6nWFVrsgoj1qhEy3pigfBFsF3jB+n+splwth41UF7q4A+0Pg==
+	t=1798410703;
+	b=awwSpC4QKQeXM7bOhSSUF5MNi7F9Lo8CNkKjpKHpn/E00vuFZxfVY9b1c5wCJs21EDac
+	 74BiUZ6WK6cUd7aIn6JA5Ob/pUwh8GP5SNvI79LCUmTASxzjDFy+EGpo6VAZZ/Qa88XFd
+	 x3WsSLlGk/hf7WU0uMPOZbHvhum318GyCg67hSZJ1jC0ymKQTBOgVEnTVNm5Jtrzk9wZ1
+	 w3zfTUE1d5E7VQ5NKEbU/i6eLwLADhrOExmWkYAx+K853nGzAAPSCy1SRLvdRAS1STRFr
+	 6eXM463Zy8swxCDKiStptf6HjvwGhl/bTwchCv3qjAsifyMlFTpb2eQ6fYKyZAXyYGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798410486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798410703;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=jxqMXAqXrOponCC/cWT5B6FXJtMji5Bak6QvHOO2vD4=;
-	b=W98N55dDUHzN9W9aBfP0ZPcpmDPkAawEUYHLxLxXCq2brvTo0exXciZUxd9mlqi2temp
-	 MdMRYBIZhXXhgC3gpxqVPL8DWsbJpJTBWNuw/LVO/rRNMOjwevfhsikb7/m6+EV7Uo2Se
-	 s4BGJvKa5yC2sef8nKGZBX2qR3g3xdZUp8sQiPHlvpo8cHhR9vFB4KlFo76IUebc93uXG
-	 uo+B1mPqw/wSYSh57KYEFUm5DYVDOfTDfwh2N0zHMJysVyRvhqjNQbyGw32SiexxRLi+/
-	 Av3C4pz0K+blaQe7JwKEUGVBAf/Rua0qH+N0pJnC9aaIR5bts/eBm1QECJQkfI1PmFg==
+	bh=s5f69RMcpshUW67zdhmGu/OI6Qn3hy9qV05SAHqc9oQ=;
+	b=bRAJLFmvIO8ZFlS/qbYQ8ReRF9hhCZnjC1L6Pm4Jz8CbUrC9mtwyR3PAbAiyO3A2F12u
+	 Jv5RmEgGD6v3vJWMBFkrWL3CGXxG4oJpsPnrjvC4zDOuvg1mRjCpUpJP9+w4HwhyhS0u0
+	 1ULzW7OfyH2ubtUE2RzxFQ9zFjMJSIytMymjQdLqFJ2mDSNTmay7+PGSffIN7usoyznGk
+	 wtofmHvg53+qopQy0jsEDD25LF+oRs1NGLoHfCDDrRmwcsyI/td9uT9jQlUDQDKawVq3I
+	 WOj0eMzTFT+hG9/j5pPKhIHUo/U4AAl6/5f2pYlKn/ZhSEAxUduZvGovbLBGCJ+9Fmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFExxA0I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8SZtwQT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30371606A31F;
-	Sun, 27 Dec 2026 22:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8730606A31F;
+	Sun, 27 Dec 2026 22:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFExxA0I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E6C1F000D9;
-	Sun, 27 Dec 2026 22:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8SZtwQT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7F91F000DA;
+	Sun, 27 Dec 2026 22:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798410485;
-	bh=jxqMXAqXrOponCC/cWT5B6FXJtMji5Bak6QvHOO2vD4=;
+	s=k20260515; t=1798410703;
+	bh=s5f69RMcpshUW67zdhmGu/OI6Qn3hy9qV05SAHqc9oQ=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=IFExxA0IsDWATGD7iZ8gvcI9QRo1GSLznhMiCOaOqs6dVGpK9fk7Y6KIcOrEyPuP2
-	 mLW5QcpaZCRymLq1onTzmuQvRcV/c0soF19B0tOwWv8/5gf0XzpkZBaviGIbKsCaeV
-	 aucbZ9ogbRtmBErg0LLozkonu3q/Rlp4oFzln66TrwGvheYQzTHv3Puevf/71t80jf
-	 vnpJkOTPOO3wLWvD0IYuxXlyXQeY1zAs5qEGf/JKlfqmvQWvK07d+6bsxkbuXDC50I
-	 YfLL5DzpjjGKJqdYvI/JJnUTjKBhZjzuhpVePWmMwtN6Ltobk7bMep8dT/2sljj0KB
-	 rWZfOWeLVLT5g==
-To: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
-Cc: Dongdong Hao <doubled@leap-io-kernel.com>,  "James E . J . Bottomley"
- <James.Bottomley@HansenPartnership.com>,  "Martin K . Petersen"
- <mkp@kernel.org>,  Damien Le Moal <dlemoal@kernel.org>,  Hannes Reinecke
- <hare@kernel.org>,  linux-scsi@vger.kernel.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] scsi: leapraid: don't warn on a task management request
- from user space
+	b=a8SZtwQT844yNJS/jJm7XlmlDjcep1DjXbvg7K5eymQSArNqHC15dZLFva3WvNbwx
+	 DAwusxskCxoPJrgL2RvKSav2YCJcPkRwXD25v3hAJFM0CUspkjuFDfa2WMIu8pdYkF
+	 cBOoaDlLnB0antQ+9eqhD6KEAsbVirWyeR/XGx7euZ8gMxgw+aZ1k6pgp3gW1jm/aM
+	 X3v6CZXAKsuJu9ZQJ4yOo0fXZ2mROC12HXAwZGFg9WQyqLz+xckM9MtDAxHdjDo39l
+	 W+sJ0ILoMMxFFmVEJ48Iq4+MYNXkQCMmCG4mT/VB9NekDEZZl2oUYPZ0vlo6tyG2TM
+	 VttqQavnhXUEw==
+To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin
+ K. Petersen" <mkp@kernel.org>,  John Garry <john.garry@linux.dev>,  Jason
+ Yan <yanaijie@huawei.com>,  linux-scsi@vger.kernel.org,
+  stable@vger.kernel.org,  linux-kernel@vger.kernel.org,  Bin Yu
+ <byu@xidian.edu.cn>,  Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: Re: [PATCH v4] scsi: libsas: Bound the host name copy in
+ manufacturer information
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261224152947.580581-1-hmjm081106@gmail.com>
-Message-ID: <yq1ld5as6jd.fsf@mail.kernel.org>
-References: <20261224152947.580581-1-hmjm081106@gmail.com>
-Date: Sun, 27 Dec 2026 17:28:04 -0500
+In-Reply-To: <20261225023840.179926-1-26031212453@stu.xidian.edu.cn>
+Message-ID: <yq1fqvis6d3.fsf@mail.kernel.org>
+References: <20261225023840.179926-1-26031212453@stu.xidian.edu.cn>
+Date: Sun, 27 Dec 2026 17:31:42 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -64,12 +64,12 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-Hezekiah,
+Xincheng,
 
-> The func field of the request is copied from user space by the ioctl
-> handler, so WARN_ON() here can be triggered by any caller that is able
-> to open the device. A WARN_ON() is meant for kernel bugs, not for bad
-> input, and it panics the machine when panic_on_warn is set.
+> The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
+> from the SCSI host template name. If the name is shorter than the
+> vendor ID field, memcpy() can read past the end of the string, as
+> reported by KASAN.
 
 Applied to 7.5/scsi-staging, thanks!
 
