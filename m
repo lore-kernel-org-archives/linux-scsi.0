@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798409065;
-	b=swTOsYg8FHxIx+Nk7DdNB44dKtaXDZd2cbHiCTXcdnA6Z9rI2IJGG6N8oNT9Vp/BGSjx
-	 VjVuHh0R2zzVhxIdr/zITy5PEEygFbVlo5CZ/+W3r3kXH86BTojxlUV6NNr5eK6G/thAB
-	 XBSWm+hNVuWK9+1S8chDra4Ua10NThlNbN/EWyL2Afjar7SJpur7ea8GfY0vx3bEjxy6s
-	 X+tDr+G/7LVEvdH9LLscaSO4/1MLGenmExHSvSHgggyWhdxBEqWOFVv+SqrlL1dU284e1
-	 cjnaZgDM1F4r02GVguj1ZyoeWH1J/NxYmwN9uocipKyJuUMSsUabJm2FkbPcvw94mDQ==
+	t=1798409270;
+	b=4DUSGUFZ6T8ZE7uDMeusnF81kaqEByY2h2D8LO+fXjqPgXrcl+qeBjyPQQX9iNnlsO5o
+	 oZj4Pkf742TzNAW8yc/4k2IoQJORfOXnWrwLGp1EWrB/6kwhXO7a6/TXHCxPu17w2ysXx
+	 IEbhCGJE9uLTnLDivj9nBMFb2G6UHezxRJNQP4T9uySUWtgvUDFnVsMqPbKd2u+DVCicL
+	 5MvkB7w3TFzDF06UUBh2Cu0U+Ht4/t9MHgA0BB1E7NWJcbymE2uvpAQC/nVo/ADFY2+sL
+	 ii7mmBoIRtUG2lv77sQknb2oQExgu0g0ALphpSn/KM4Q+ElN7DPzvlHZBpb1yQLhRSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798409065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798409270;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=q/CF+ysW1XNhcj88mdxZ4G4EMKM0mROep60/fwX3bd4=;
-	b=q1HSYjXH4YpMkGn9vvwrVjxKusbo/rk1XmQosDltg5dfSvuUlG4/vn2Rwl8wXe3FJUa4
-	 7Rs3yTBwqoO2W1fJja5F2ArX3y7Z4uF8Ud8yYPEyIR+qyUoIhJuDJHLyW61kv0cGOEG7H
-	 DjtKQuvrwNcrWbkkgnUKqehcINyFJlBAYjL3nxfN1CleT/9knRBVEHhuu73FHSwouqZcP
-	 KM+Q/xjZvvl9gtDnryLh6rpBfEwcqvzP/YK/Rk4fJg8B9/IynE+oY85xd/Hwg4qWj11Ku
-	 SlLYTrS/Uzo+Xm6rfdh9fyH8Z0s3xSRtqd/4trExhBhb1tz6Zo+EQrOTlW5WnfXtxwQ==
+	bh=ahBwOvtNR8vE7bq55YZtpyYB2jI7DEtoeCl5P7SBlMw=;
+	b=C31ECc8xxP7a+mmD1L5UCh+aycB380E15ColPxORnz1pb4MbRdDKXFPwZd4CLZgf6P5J
+	 +COcnFJkvI7l6OfHt4S956kfnIt99rzaef3QQ9hc1kDpBj3m6sjZPeYBx2qMZT4Y5Nb4p
+	 Yr2+qcOHnAL/xyZ+zIailAQT8t9tnXzzyiWiBH293LbljkF0qMi4Jh0laBcXk3A+9iWud
+	 5u+JfFL7BfC8Gc46rjPnzJ4Fs+AitItthOF/CV6hWTd0+9ZaC9L9u6oTlTe+4lc+mhyOH
+	 oSmOTiLMGZL3r6qNGY6PsSSlS+ntUm6k18QgZ4hqcZ6cZ2eDDxMuXN0vHEbVZceE4cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZwqchkZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPMh8UaM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B55D606A31F;
-	Sun, 27 Dec 2026 22:04:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20853606A31F;
+	Sun, 27 Dec 2026 22:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZwqchkZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2239F1F000D9;
-	Sun, 27 Dec 2026 22:04:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPMh8UaM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A578B1F000D9;
+	Sun, 27 Dec 2026 22:07:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798409065;
-	bh=q/CF+ysW1XNhcj88mdxZ4G4EMKM0mROep60/fwX3bd4=;
+	s=k20260515; t=1798409269;
+	bh=ahBwOvtNR8vE7bq55YZtpyYB2jI7DEtoeCl5P7SBlMw=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=SZwqchkZamunBU+7X6ARhoEJv8vCsRYpNQrU8bYeyGNBz75uXZaAfwteQkQjTaW4+
-	 GJv/w5xbu74Y4RaiUkPngXgwVNsH/i1teezy16z/nYQSwuNDW44MfetrlVUvhKiMsp
-	 GWPRKJqsVB3BwDrF4C6NVrWwFir1ch02S5qRkg95xofvARKanUPGXu1ffcZ52fDlZa
-	 FkACAfDQIYqqrEmYh6CS/NuDxoT5MIMigvB5HHTPS4fHNi8RdqbMZGYjvqX84tmKDe
-	 1ld3/kIKtUZspnY0+AOpCmxdbDilcjR40xfISn6hFwaKKPEz99HxOqeNLgzpjJ4eL0
-	 zgzGfcY/dwm3w==
-To: Andrew Stellman <bugs@stellman-greene.com>
-Cc: "Martin K . Petersen" <mkp@kernel.org>,  target-devel@vger.kernel.org,
+	b=XPMh8UaMvrsttddm6ugywiddhe8zGjeJQbirstTDFtFQKA4ydgZzgyUWM8HUIdGBy
+	 /g8ChGqFgotu0bGxaQ8WGzmYYKvYoiaJngeAp576Y2i4/LVTvqiImUMT/5N+OEp0Zd
+	 8pP+MNGxf+rwSRtc/cex8ln0e6/jaARp2YKUoGB2byac75v9GzN7imxyiL+OVyQpLH
+	 sP0hnFrXAcJ/y8MUq3xxL2h8C8s9G/lXmsECT3Fj/fC0yYzw9Igsy/b3aUs2S9ndIC
+	 Xffif9hv/8dRJ+buzyl49j5/p7rXDpbjwxoYOZTICJOWJfVCPFKPeGdnSFFGdlNgj2
+	 cIcKmYLu34+gg==
+To: Ian Rogers <irogers@google.com>
+Cc: Hannes Reinecke <hare@suse.de>,  "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>,  "Martin K. Petersen"
+ <mkp@kernel.org>,  "Gustavo A. R. Silva" <gustavoars@kernel.org>,
   linux-scsi@vger.kernel.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 7.5/scsi-staging] scsi: target: core: Fix the MODE SENSE
- long block descriptor length
+Subject: Re: [PATCH 0/2] scsi: libfc: Fix FDMI RHBA/RPA payload length
+ calculations
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261213023413.86839-1-bugs@stellman-greene.com>
-Message-ID: <yq1h5fytm7h.fsf@mail.kernel.org>
-References: <20261213023413.86839-1-bugs@stellman-greene.com>
-Date: Sun, 27 Dec 2026 17:04:24 -0500
+In-Reply-To: <20261214181323.531178-1-irogers@google.com>
+Message-ID: <yq1bj66tm1f.fsf@mail.kernel.org>
+References: <20261214181323.531178-1-irogers@google.com>
+Date: Sun, 27 Dec 2026 17:07:48 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,13 +63,10 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-Andrew,
+Ian,
 
-> spc_modesense_long_blockdesc() writes a 20-byte header and block
-> descriptor but returns 17. When LLBAA is set on a LUN with 2^32 or
-> more blocks, MODE SENSE(10) overwrites the last three bytes of BLOCK
-> LENGTH with the first mode page and reports a MODE DATA LENGTH that's
-> three bytes too short. Return 20 instead of 17.
+> This 2-patch series fixes two payload length calculation bugs in libfc's
+> FDMI RHBA and RPA request encoding:
 
 Applied to 7.5/scsi-staging, thanks!
 
