@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798409769;
-	b=FlhF5mh4QAgbAy2Za3PPRzC18V0AUVjt4evr/aDIBUG4miof51oezlXAmDABtF3Bmpok
-	 lMm68n6LAsM/zkVpB849QyQaiVSwWC9/ImyOF8+yS1S1sMIsS52muAvLM3Jp8cHT9Pddz
-	 bZx8PE2uqWjHQ+M8Bi+hLr128cpokT4Wba/dLz8GRmezuADNycT42vBevTQyArJ47vzFw
-	 hqZ2TpZkkjn2eNcaZxl2wJlpwC0+b/dUXdDSmp6TStQPCllg3ZJTGGbRSNW8Qk1eaQshu
-	 xMubdtgRhQjAwq1B2KxYGGSPiw+tftWch6rvF4JOWONmXzUt8dqkGiTRPLdaQVoa1lA==
+	t=1798410295;
+	b=qhk4y4bPIooWm0jgknp09x2g+dMvFLdSFAZUJYXSVTjrmN3SxcOfKvNoiYVdUdHTWKpU
+	 WIEGftu4e8KuJRts8mr18c2S6Mv+ANXuOlAaYf+QkL/dztjB/NuV8Ldfa6opghriGc+BX
+	 dzemuJ7Y9NQHJUaY1lEt1CVtnSXCN2Nk0BMrq9DVPavjeVXyCTJoxO/Bde3BK9gu4Vo8Z
+	 42HIp3o5fm36EhEHufc8UlG7qhtL/jifkCGXHqhTBP2ndoA9lmTJ+ta5HLQm4DFO+5hfs
+	 nT0jjV5UZp1auShl0F6LDUBV4urxl6UoO8HZJbr542dJimzXG35KOsPFuALqe0LOTTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798409769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798410295;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=TXRs2+0DvF/+5S/Wu8Gc6trQxOkHhPp126Nw5oJraWs=;
-	b=AE8FX3cGoPsC8JyKIXdD57Tf8mnvKPEB6o6Gjm5I65fT834hduNUN1sAgzLQYc2EGctM
-	 klNM8YEvPOqJ5kzBGzsLYqqRRTqFjxGFYmP+ogpmzATUBNYekT69tkSJqREjTPKgs7LFM
-	 SMm3oKxyimzxo36DbfugCj7B/yRFXwiRfUDChEcxlCPzvY74W+Ioj/5oHVJcJQEmhEcBq
-	 qFBbUKESZTwNyIBxMD2uNNiO22ov6WxfhoFrbOrXRvZK29U5IR7rj8bL5BHoDzE62hqbi
-	 t0VUbcqdkuokaDfugPZXEqEtdSbHlaD+EjFmn7Dvz45LlgBEc5DtMmdH0VqTesXRnAA==
+	bh=cUBK2an8vfGlfxhu19KF2AagqqIiJwEb/Fd85Kh7Qr8=;
+	b=rdPR22+3ZVKbY7ForUHdzW3hJ02KvV2kBWwNFvRwLso1bzOhVKb1FCGz/8C/Bxtx/1X6
+	 HpzNd8BO9RBdYN4AK0YRms6Lddz7fnCNGqz9UgD0VFjCfptFKxJA09bJwPUHcTLswAFTP
+	 T+gx6wbNjnosBmLHop8BWp6r9fbCyeRb0Xs6I7LKrsVDcqvER6zGhuWIFYZWd0G5aDbF1
+	 aEXjASgOnZ7qfiW54JjsHpcn9SZeyvjaZup3+6KJ9Cvs9zxnifYdsD+Bd8gPjCxLpMwct
+	 X1FBmxuKpzDlbyd0BRpae5cAwQjec4dUu7eEKyN6VL1jnqYQnDS4v94uRxW9QdmHm5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNGL5OiP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoQV1YOP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB51606A31F;
-	Sun, 27 Dec 2026 22:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA02606A31F
+	for <linux-scsi@vger.kernel.org>; Sun, 27 Dec 2026 22:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNGL5OiP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8B8C1F000D9;
-	Sun, 27 Dec 2026 22:16:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoQV1YOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B901F000DA;
+	Sun, 27 Dec 2026 22:24:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798409769;
-	bh=TXRs2+0DvF/+5S/Wu8Gc6trQxOkHhPp126Nw5oJraWs=;
+	s=k20260515; t=1798410295;
+	bh=cUBK2an8vfGlfxhu19KF2AagqqIiJwEb/Fd85Kh7Qr8=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=BNGL5OiPrw55UMssMDP64uTNXls+lkAIoGWAXyGzOg17TZSE5Mv2FU4JLbfW0A/sK
-	 lUGLUOz4oZeVqHoqiXxg0sAfvDl+P0HfUhL+w3ryJk7eErEzhcnVyGuD4uM30tOW2f
-	 FGHOOIVfS/TqZGwnz6iWcyZhSxBIdhYw3RcvhPBgxRnf8nuj+dYTGyWZE2F//TdHbm
-	 ppiW632VsfUhxPvWsJgnxp8HhhzRFsHmOzcUz8pn1cyWbY1bIbM3AoXxiR4uY9PCGs
-	 ObPM/xomDZpwYSMAMSovym6N+/7yFUoKhgBdFtBB7WdzbjvbsCQh53R0lB9OxDQJcj
-	 Lac9yAR12OIQA==
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: "Martin K. Petersen" <mkp@kernel.org>,  Mike Christie
- <michael.christie@oracle.com>,  linux-scsi@vger.kernel.org,
-  target-devel@vger.kernel.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] scsi: target: alua: Skip grace periods on LUN add
- and remove
+	b=UoQV1YOPScWfzZftm3dz42ObTf+HvfmsbpbzUG9zKxS1wQ6VRpIzgkopBqX36HvYV
+	 79UJh+ULSKTF46Y9+AaNi83Xw9HQReF/EWabIo/ULLRfV/CosGdYAblRfb7IB45VIW
+	 Q2Y6Ef0eZ/wvKuO1JZc9h+v9X4u2DxwbFNouqJvYhvvteMkyREFT+s22xybczbMFz4
+	 AP8YfPdYmWe4qDcZDatWWptt8JiKRvTZGoNuEQeeYtYDDw9Qg0O6NixTAbE2cdivlm
+	 aXJfCXNMD59VDDTHkjPG65CTdyUK5KtSMykfVs8te9vDmPOwM2HANbZWYBVRLk/2Mo
+	 dzS3HUB2ElM7Q==
+To: Sasha Levin <sashal@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>,  Anil
+ Gurumurthy <anil.gurumurthy@qlogic.com>,  Sudarsana Kalluru
+ <sudarsana.kalluru@qlogic.com>,  "Martin K. Petersen" <mkp@kernel.org>,
+  linux-scsi@vger.kernel.org
+Subject: Re: [PATCH] scsi: bfa: Don't run bfad_im_queuecommand() under the
+ host lock
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261221140324.66573-1-qiliang.yuan@linux.dev>
-Message-ID: <yq15wwetlnp.fsf@mail.kernel.org>
-References: <20261110-bug-target-alua-lun-gp-v1-0-127a46efdae9@linux.dev>
-	<20261221140324.66573-1-qiliang.yuan@linux.dev>
-Date: Sun, 27 Dec 2026 17:16:07 -0500
+In-Reply-To: <20261219154012.3896074-1-sashal@kernel.org>
+Message-ID: <yq1qzf2s6qf.fsf@mail.kernel.org>
+References: <20261218164810.3544404-1-sashal@kernel.org>
+	<25cf03cfcd4b89d59e301157253a95134894b318.camel@HansenPartnership.com>
+	<20261219113622.1532093-1-sashal@kernel.org>
+	<5a9c6ae6b1a39df301aa508e4fe5a0e063be86c2.camel@HansenPartnership.com>
+	<20261219154012.3896074-1-sashal@kernel.org>
+Date: Sun, 27 Dec 2026 17:24:54 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -63,13 +67,21 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-Qiliang,
+Sasha,
 
->> Creating or removing a LUN through configfs attaches it to, or
->> detaches it from, its ALUA target port group, and both helpers wait
->> for an RCU grace period afterwards.
+> On Sat, Dec 19, 2026 at 10:36:09AM -0500, James Bottomley wrote:
+>> Of course, the other possibility is no-one cares because no-one's
+>> really running this card (which was last produced in 2013), so perhaps
+>> the better course would be to remove it.
+>
+> Fair enough, that's not a risk worth taking for a card nobody seems to
+> run.
+>
+> How about making SCSI_BFA_FC depend on BROKEN first? If anyone still
+> uses it they'll notice and speak up, and if nobody does it can be
+> removed a release or two later.
 
-Applied to 7.5/scsi-staging, thanks!
+I am all for retiring this. BROKEN is a good first step.
 
 -- 
 Martin K. Petersen
