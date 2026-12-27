@@ -1,87 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798365600;
-	b=p6sk+t+YTkgb6gZRi9tQz6HIvEJJ7+Vizg3U1xT0Smu7heSiyVfsQFyqpknFW/9SeSxA
-	 ceJge74TkWkZencvHoPj3BVX6Fpjsd+zBBtcebv4PTpI/jTDOBHpGlPBX6uNfvziBnRtY
-	 QWo5dE1jAlSrNG6CIYNPQcEvnUG7tijbSaH6Gl9oj1842zwzLznwZe+Cb0P6pLWjGwYyW
-	 1/RiwUJpBBh/UUvJzP4qS6nqHKj7VHuwlevLxS8FoksDQQBbApWm33b/h7tOFeF4QevIy
-	 aVryd+bAvwLoFbccTSw1QTLAPnjCAru0puO6W7VscQK5MZUqu0MUqkpMl4CUT0I20gA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365600;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798395495;
+	b=Dnie8tEbgCafcTHDEoI3Vab4Fa2kWzHIINOPaHXSG21ES2RRWJ0ANbYEAaMhc8zgGFg5
+	 AnxaLkl2tfXvgvBiUwkCrSFXnZSJKsLfSyLJqX8e8ARGq1iBLxY0GAdH36KKO02Gk7g49
+	 Riem6GI7/QZ9Dmo0hOAzUB2YTMJCpmoZcOmhJfuic1NaxydMK/urUwWv/Wa+/N6qZYpcO
+	 j+6VcASKqKoHF+cRZycDJ++5LL1343X1qKoLrC9oWiCLya4AXvt5+kihFaDkijVGbxvXc
+	 lHzG29JP7XhLBsrXbLsojBhGaqeSUSJfRdWvnVcpK6+9m+jvMLHf7Ziz7/egzjcI4jA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798395495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eRIvvjEkOnnCwwclBnGHZXlqx9KZe7OWUvuGXYb4E+s=;
-	b=ePSA1dXnZrIeS21Dld1x059oU6khpXHFJIcDUO2a0SmAmls0KeZSq9VVRfyTsL59g8D2
-	 bSuGFGHAZZYWQPRPUTKHBs18s63OHI+UQTO37Uy3BKjV/QtZPWxpUlsSk/rvHzv2iEn5c
-	 qTqLKd0UeFB4aimdrynOKxmy8WIX/iL+TwRtvtpHJhp0KrG+zTKmxqv5algGEpkzVdVeF
-	 Ep4NeuxQ/GmiykVAoZ6UHeQzE6UfCIR0M3Fk+tuBDMYUwltkQ85tWvOnsXZTDLV3L6KwS
-	 dLkLNM+BGsYqsV4Iu+mJaaawMwWVIfsoWrVmqrRZr6kiWBydrz7D+lmuPbat/AGFq3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZlwXPvA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2593F606A31A;
-	Sun, 27 Dec 2026 09:59:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZlwXPvA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798365599;
-	b=l8hTKx/unAV6sJ7CPAYcmaZDB4Xf6R13g5G4CIFmJgVLzKK1J41JageyVWWwVPkdPODz
-	 LJy+yrSyo9jzb7/t1xA1gPaUFq3vAba2nHiwYhnJbWBkMPaRN0y6xqL93t1lLV+RYt88H
-	 CmtHemGY1Vr8GxafyhdSAz5NvRXPqn7/Bje024PsLidMsGkoYf5KHPmwchc/if7cXQzzd
-	 RGSJ45w6DrxG3WXCEnE4mefRVJ1W/xSELzjrA2pLtRZmUPinXSGVkpLVowNf/Pe5GXva/
-	 B3KBYy1G/2pDKaODqLUdrav+axVecqRE9slQ/xon6uwuvT1cyOVjvtZUM8mjnNFN/Ug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798365599;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=eRIvvjEkOnnCwwclBnGHZXlqx9KZe7OWUvuGXYb4E+s=;
-	b=xJD+EncUFZgB1j9t2MEZ5Cc2XlIVpBxzp3YZ9Do3X11PoqIO6L2Z6aYdJM7wykH1eJdO
-	 Mc20Oj9e38BoAQm9D8xpb0AOszex3pyK84Enctde54K0UxueGMOBsJPoxmSu52ABWlCvT
-	 RAZoJi83rUB8rhMXrAIZeY6/g2/N1XHjNhCsROsKRvsERuCmMa5iqgbmgjt80ID7oywns
-	 wZXyZw7q86jUsht7ezgXpkjSZ1Fnz+veFsUzkIXJ/tgThYDKMHhwoWmXOL8YilwogQjk4
-	 lfb/yyuSGMrtACfae+PThoDlB2yTJCGXJnSa9FZzhq5NIdJgtkthfKORAf0vQRJAqMg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=7SNn6iKpwCwQtLzK3r8LWN+mNkfvrgPtB+8l3TEIuB4=;
+	b=vkAnV7zADa4kSXQPGm2cUY5dTNtrex31hS25Np+y5dcA3KJ5lw3xf/UsadwTVQmpGkVK
+	 Z5zDyG+uMl32ILvhzXAAQB1ZdSfY+IMG/axZFfbRLgJ5ibKSB24L5dgROoRru2GvpuJJm
+	 DUTY4/gM/wonAPODF1zBN+UYJPKZEsvPjv7ZcjbotAVFD2OMcFIhbouiRxc3VZiOBBI8g
+	 3zl3tfqnfYjbI+36bsRUbMhZtfy9ycaRF7RgNJPlCEErWeVCkmyK3tzE9LlCSwnS6Orv8
+	 40pM/YdegPoiYxbDnD4waJx4YyQS2nWk3qOYJ2H7UdnuYITiVybwWoN+QzzZwKZ2NGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zrthb34b;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 50A651F000D9;
-	Sun, 27 Dec 2026 09:59:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798365599;
-	bh=eRIvvjEkOnnCwwclBnGHZXlqx9KZe7OWUvuGXYb4E+s=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TZlwXPvAobwPj80wJ0flHYrIzTaLT6xKtmRzSnMoImhMzuUBX95ozm9UToPfgXmN+
-	 HLLjncZRykb/Z3rnbZaTfi8lqCueH3OC2afh/mMQBPUwSZA3hyKNgYeOtJYdWxaRXa
-	 3J2DHJmDjVm6qExQRhNGfsZvIOTkn7xVOS8wg2gG5SPr7eXqxtM/KBdgxIvsOQSoCZ
-	 cLthAAlvVI0MyfMelwDLLzbcLgGVL7qPp0LW6jy5L3+abf8k8K7IVeico0Mlwz7yaB
-	 HYm/gPU7bIvTXGRuvno5blu134ong6k6eiwDgpXJnUO78Jwop5t6hOgJIGpAL3ifqd
-	 FAb0WHsj61/Vw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A6E9758030;
-	Sun, 27 Dec 2026 09:59:58 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 17:55:26 +0800
-Subject: [PATCH] scsi: iscsi_tcp: queue xmit under sk_callback_lock in
- iscsi_sw_tcp_write_space()
-To: Lee Duncan <lduncan@suse.com>, Chris Leech <cleech@redhat.com>, 
- Mike Christie <michael.christie@oracle.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: open-iscsi@googlegroups.com, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-ID: <179836559395.358.4098647682471268884.iscsi-tcp-write-space-uaf-v1@b4>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB8F1606A31F
+	for <linux-scsi@vger.kernel.org>; Sun, 27 Dec 2026 18:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB8F1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zrthb34b
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-86628f432easo2161278a34.0
+        for <linux-scsi@vger.kernel.org>; Sun, 27 Dec 2026 10:18:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798395493; x=1799000293; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7SNn6iKpwCwQtLzK3r8LWN+mNkfvrgPtB+8l3TEIuB4=;
+        b=Zrthb34bqyMroo3iV2r6Im0hqZbImRK5H1eT3NmFCKl+9W1gAgPrXqDZSklFZPvuV2
+         1QbXTEx/f2w1TzqzmSC1Ydk09nbYvAcyd3ogEgCPZWpwZUudOyEl/sF4/NxoFr1b9dLX
+         8NLPFKBeGDrq2XD6ZUzeEEVd5CDfN444T9gb8qqUAU6daqKuIRa7hqq1xqdM74Sc69xU
+         DHreRhr+3aSJwNB/GYx/7jHD8vhKbudDV0GiBKIciNdTqTojoxRbZmyMOjgBjyqLMTzX
+         JLZD7n05dAoRRnNCOmIeEU+iLJNW3xZ9N/crbfvuknvDMzqCTVa29dJhc6U4z/fNLdc7
+         p8Pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798395493; x=1799000293;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7SNn6iKpwCwQtLzK3r8LWN+mNkfvrgPtB+8l3TEIuB4=;
+        b=J9Jbr7+Y3ox7VzSR7KfXA5kpXNOZfm1DOS2mUIy7u6kJnkWjJCT7Z/KXhspWsSrEWU
+         +pUeYVnelFVLK1IsBdWgWqJGiUe10TIHYlJaFIzvAydAABKA2lahromugk7cP5E/IE/c
+         Ipzdd6viYoMRCB33+QYHJtOhGgbhImBEUbYVE8w/4dAXzCsSs0K/pg2tolb9aC106wzU
+         im9sBg24XpEz8O9sJscdybcXdqNn8hLNQH8YtYm0XpvSjxznnSOBxoJ72a91bUH9Clox
+         Gqm2LiphWRW0d+Z7HeDDr2pFPoUMxthe7ogh3r8cLleMrT43ViBfnCeHPB7KAzE73NQe
+         P+eQ==
+X-Forwarded-Encrypted: i=1; AL+hErGsKyzM+QpgS3K9Kp4WTrsYWk41YiLd9E2akNVzPdWxa7sjlZHObDc+AqIdeZJcQQoCOpy4Vo9bopww@vger.kernel.org
+X-Gm-Message-State: AB4q+uHx6bCzP7D0zFdKrtXy3YqTtgGpzWJY7wozM2xBETNGXbYnGUvw
+	RGPyZzgeT/nPXL6FMrfdvY1Z01hlaTrPdL8beByiYL6Pn4CarhHaUZfi2IRuzWRPLpYWfQ==
+X-Gm-Gg: AZFdTZfWlUHdDbqaw5huS3W3vUm6zt9xKf1xlldKOPTerZF/QgCky/Fv8Hr9yaDhRRQ
+	9C6n1SwPXhK0ep7C3/f0KZXamJZWDi1E6Gd4Koodo5dL287P7czcVM7fqUyXLymkNKZxsT+KnvX
+	HN9u1Ik5+yoDVZ4p0AKW23M2/VFtAGovZ+g26j4RrpmQQ2znk4YOGy0K0ZoIozqkYb4VpRXahlH
+	X0GcckCPHs78oSS9Td6Wrd26LjrFk3Z9GfJ9KM29mYgp6zH455T/3bIkrMzSd3Quq5EVphzrmsp
+	IpqXCpZf/GmToxVB3L/v/iUpTYq+vFWzmECx4OehVI0jdE1jIn5UN8Rxw6E/A6SP8GQ1xycGyAa
+	1O22IuSRp0GMJ0dP21B2Y3yvcgiOn40xm/hGISw4qxl+ig3vf9G6qbZXp2kJMCkELFCB4khzYoA
+	lsFQHKTwG0Qf4WnkHa/Hb8ihiVqE5MzgQScQBCsmagD45xukOH7dipgbRAnwNL6aEEqusnn2BZ4
+	OgEKMfCzSNtrmAzEs0Ob0nONgsAkOe0kvQcV6BjNmIB6JG00+1oT+JDjxgQ3rWtvn8mmY/WPWdw
+	LfA2B/YrjJE0K2GtBl6GhMU9TBkIQZ8zSftQ8HgPXV53jeM+S4lNYD7+lCtWhUUdtSoi8IkoMTt
+	4d9u/JDxNoVpYwujJD1CIYTKZJqaN
+X-Received: by 2002:a05:6830:264b:b0:866:7a1a:fd72 with SMTP id 46e09a7af769-86684003509mr16087506a34.11.1798395493455;
+        Sun, 27 Dec 2026 10:18:13 -0800 (PST)
+Received: from fedora (c-76-142-242-58.hsd1.tx.comcast.net. [76.142.242.58])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866540e8e91sm24624133a34.23.2026.12.27.10.18.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 10:18:12 -0800 (PST)
+From: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
+To: Dongdong Hao <doubled@leap-io-kernel.com>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: Hannes Reinecke <hare@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
+Subject: [PATCH v2] scsi: leapraid: return -ENOMEM when the PHY array allocation fails
+Date: Sun, 27 Dec 2026 12:18:03 -0600
+Message-ID: <20261227181803.125725-1-hmjm081106@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -91,68 +100,33 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798365593; l=1807;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=B98UQQOOAPcTTuXe5dpIPQWHziKKVYCw8ILd7gwG7fw=;
- b=63kAP7Rf50Sghwv+Ywb7Pn0eBRDXi6DR0S8JhewEMixacUMRgVA4MSirgcP/JqJjMFKuy3GG7
- +S8nW4Jmt3OCFr49HZXmtvHa8TiSwjeeIcivlXDh20ZRaU6I1WETsVh
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+leapraid_internal_exp_add() returns -EPERM when allocating the
+expander PHY array fails. Return -ENOMEM instead, which is the error
+for a failed allocation.
 
-iscsi_sw_tcp_write_space() drops sk_callback_lock before calling
-old_write_space(), and then dereferences conn in ISCSI_SW_TCP_DBG()
-and iscsi_conn_queue_xmit() without holding sk_callback_lock or a
-reference on conn.
-
-Because iscsi_sw_tcp_release_conn() relies on
-iscsi_sw_tcp_conn_restore_callbacks() taking
-write_lock_bh(&sk->sk_callback_lock) to synchronize against socket
-callbacks before iscsi_conn_teardown() flushes conn->xmitwork and
-frees conn, a concurrent teardown (for example when
-setsockopt(SO_SNDBUF) invokes sk_write_space() after
-kernel_sock_shutdown() has released lock_sock()) can free conn while
-iscsi_sw_tcp_write_space() still accesses it and re-queues
-conn->xmitwork.
-
-Move ISCSI_SW_TCP_DBG() and iscsi_conn_queue_xmit() under
-sk_callback_lock, matching iscsi_sw_tcp_data_ready() and
-iscsi_sw_tcp_state_change(), and call old_write_space() after
-unlocking.
-
-Fixes: 03adb5f91280 ("[SCSI] iscsi_tcp: fix locking around iscsi sk user data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
+Signed-off-by: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
 ---
- drivers/scsi/iscsi_tcp.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+v2: add the Fixes: tag (Sashiko)
 
-diff --git a/drivers/scsi/iscsi_tcp.c b/drivers/scsi/iscsi_tcp.c
-index 9260b1c..27f5a45 100644
---- a/drivers/scsi/iscsi_tcp.c
-+++ b/drivers/scsi/iscsi_tcp.c
-@@ -234,12 +234,12 @@ static void iscsi_sw_tcp_write_space(struct sock *sk)
- 	tcp_conn = conn->dd_data;
- 	tcp_sw_conn = tcp_conn->dd_data;
- 	old_write_space = tcp_sw_conn->old_write_space;
--	read_unlock_bh(&sk->sk_callback_lock);
--
--	old_write_space(sk);
- 
- 	ISCSI_SW_TCP_DBG(conn, "iscsi_write_space\n");
- 	iscsi_conn_queue_xmit(conn);
-+	read_unlock_bh(&sk->sk_callback_lock);
-+
-+	old_write_space(sk);
- }
- 
- static void iscsi_sw_tcp_conn_set_callbacks(struct iscsi_conn *conn)
+ drivers/scsi/leapraid/leapraid_func.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
+index 573bccf1a4ce..fa82320b2fed 100644
+--- a/drivers/scsi/leapraid/leapraid_func.c
++++ b/drivers/scsi/leapraid/leapraid_func.c
+@@ -3766,7 +3766,7 @@ static int leapraid_internal_exp_add(struct leapraid_adapter *adapter,
+ 		dev_err(&adapter->pdev->dev,
+ 			"%s: Failed to alloc expander phy array, count=%u\n",
+ 			__func__, topo_node_exp->phys_num);
+-		rc = -EPERM;
++		rc = -ENOMEM;
+ 		goto out_fail;
+ 	}
+ 
+-- 
+2.56.1
 
