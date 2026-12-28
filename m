@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492019;
-	b=WHgpa62Dm6hQTADV1IDN33pIQSs0Pu7idPE7liLMw3RhiDjHluwzKnFdnjMapZfJvjZh
-	 sFW8qd6wUbCayHcKcq2pLHWA74Uqk3rR5TNGRyIpxcuqs/uE5pzbKN+269xr95p8Iodfj
-	 46YARM8tzJqO59TNJmpj7craEGWhYG2j1LOaam5BSBYAqE0DbM8MViAqcFs589iCBYm0j
-	 pxxVDqF3R3sfqcTRAOr6mBImnH67pNVylsVPGkzJz9nHoBEQVM82ftqmqz8ZfuQNxHQY7
-	 cb59iK8IPMwdHedzb56W0PPG3i25xmkmmVkMBfp89yhWI0gAoXyWSnJo/V2lUeCv6Hg==
+	t=1798495302;
+	b=g2JVEIlhe/Dljbjw9D74p1wUK+Cfw3/zlU6sltH85OOVVER/36whuFXSicWpqvBZqp2U
+	 7DT7YIVWfWnMTq8SfR8OxCQ3Y5D/rM8/6+rKKllnQWqZNMUPpAaWwj9WeFloPRWje0MNp
+	 2Ti1Oo4ngEKj7uJglXtmezt5sLHmLU2Bg1R5sgZQdmL6F199LGI/c5Ofh4rQcCW0sn87n
+	 BV4mmTnNtbqbiHt6NTkTEsvHpP7QC9nYikbDm+NwsAUd6ZuVP/ukUe8XrPSWvhg1XigCU
+	 c8sdVRvP8A90aUzkDsPRVzTFAVOoonSICBPUHN3Hp/7HlgpgU7MNU9fIlCI4NKa9qOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492019;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SZwV4TiG5Da8RWAFLFWJNAOBfoYV84NZGX3NLlzZX70=;
-	b=Kgi6uTLCzoXlwDfNgyH+MErC2O9OEnv8wtS4oRI52Syy0qNjqgjpTMO8whz2hB7muyge
-	 SdMtmQ3LN3vqou0sh4P8BsuAJLIywpDuwp6uniVOZn0E5TwaCj7vIRV6LBbRJqWN1a5nt
-	 QUKQLZg8ZiYU2lojgsiJEgsSRyKjTaF4OayUNOgpe6K6ypG2TFHtcRqwp8wbcpzFMV+hp
-	 BgnWFaXyn6nV6QYRhm6cBdY25W0ZUmCpztY/CLLdht6BQqt7zpdVE+uyiB6qlisIgUMB3
-	 IYlNgQwPC8YY9usVsWj3EGOOA9ClwtJJI9MXJgoCTGsN8F9/iIN+xr6kj0z2RMEKohg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495302;
+	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
+	 References:Date:MIME-Version:Content-Type;
+	bh=CUkyhLQY3QiClodA3XAkCFVPOfsyW0WSediBvKpj2Bs=;
+	b=rueWrJm1Rpua8sbhhlz35xFa1hoFSDAQaPpP8gDWGsRfltGXIvjl3H/+Efh1iNQvrnri
+	 zivpPqrkYYFniDYZ1z/R6N+n0MCZ4NKX5n51ZwIK4O6Q8ocGTh/nQs5AMp94VFY98+MkW
+	 Z1hBzqybNOlc7EgN4FcBOECrhqtzeNtgPb1McIEhY5EBEVrlwFEUFOHgSaG7lqXrj1kZO
+	 Gn7R2lr36OUpa99ahjSrhYLnIF6fgGCSla3DI5c2J49NR3PbXMfnLUyVQZYowVXwuH6+j
+	 oYxXJtwDqTYY6jSomDW90WWVxIGrk3uZDLd1UPj3ll53tKyPKSkp7nhA/C6q9eXW6Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IF83bzyq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvhVFo8A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2F5606A31F
-	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 21:06:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B07606A31F;
+	Mon, 28 Dec 2026 22:01:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IF83bzyq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161581F000D9;
-	Mon, 28 Dec 2026 21:06:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvhVFo8A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C523A1F000DA;
+	Mon, 28 Dec 2026 22:01:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798492019;
-	bh=SZwV4TiG5Da8RWAFLFWJNAOBfoYV84NZGX3NLlzZX70=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IF83bzyqxtxTYWuMf8bLXlC9WZ2RQFIYh7AHwG6ouDRVOMz86ntOjQC70HWa8i8cF
-	 sYhbnEDh5Nt51E/hM9MGGSnQtw4Wl2srK1BVlJBYu8nSZzseuDC7ZujoyxTfsSq9fj
-	 Q9/E8jxKs0dCSHAFpbV+ysWBTg3Uhtf5e5oPjnLQmqq6yTr9ZdQmFeSZlJhuCtroJ1
-	 TpgjgWyJ+smsJhbZEnkgUMIRUhXmy41VOc3eburhTzHHdf/LW7p2x8P+9k97h1DelB
-	 j7oN5qz2oxPtVUxQyWDSl7aNtT2FN9gUWtxOXYCspObkkhfWFTdxzL3/6ynea2cJx0
-	 cKP7rWYb26GWg==
-Message-ID: <sashiko-outbox-290876@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: fnic: Avoid waiting for the FDMI timer under
- fnic_lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pei Wang" <wang-p23@mails.tsinghua.edu.cn>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261228205218.69602-1-wang-p23@mails.tsinghua.edu.cn>
-References: <20261228205218.69602-1-wang-p23@mails.tsinghua.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798495302;
+	bh=CUkyhLQY3QiClodA3XAkCFVPOfsyW0WSediBvKpj2Bs=;
+	h=To:Cc:Subject:From:In-Reply-To:References:Date;
+	b=PvhVFo8Ar6AgESkA+jYxaFAK2abOPWQmGLJib/igNHC6ElNLrsZHX+xgLGGEgJEBd
+	 vtfza967PH1nD2Y2GePn8NcegE3sp63TY1gNlOsNbPOIGqArH5EFAewc6WMSt+lMxm
+	 UZFlNKD96i31p6Oj8UCbhT/5HdEDOCou2idMVpbEK7N5hrJRZrMmqhAWAg1U1NGeGP
+	 vDGtlbyw/aeYp2M++G4gp81JysL+FR7WVPsujScc1BDVOdXunW/UqRiKiw5Gi/QweJ
+	 jm3ayY6yV05MAwK5ARZfC2eJN7gzUQeZxuPBFvh4NZw2u+OLzWBv7pKszsysspIrKv
+	 RSL3i/M/rvNQA==
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: James Bottomley <James.Bottomley@hansenpartnership.com>,  Andrew Morton
+ <akpm@linux-foundation.org>,  linux-scsi <linux-scsi@vger.kernel.org>,
+  linux-kernel <linux-kernel@vger.kernel.org>
+Subject: Re: [GIT PULL] SCSI updates for the 7.4+ merge window
+From: "Martin K. Petersen" <mkp@kernel.org>
+In-Reply-To: <CAHk-=wg7_XYxWz6au104XOffJ77exZHzSaEsMNVcgWXYW2VOwA@mail.gmail.com>
+Message-ID: <yq1pkulqdk6.fsf@mail.kernel.org>
+References: <4752c5e1559c67dd17e574a69055b11af39b6c6e.camel@HansenPartnership.com>
+	<CAHk-=wg7_XYxWz6au104XOffJ77exZHzSaEsMNVcgWXYW2VOwA@mail.gmail.com>
+Date: Mon, 28 Dec 2026 17:01:40 -0500
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,87 +59,27 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 21:06:58 +0000
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: fnic: fdls_process_fdmi_abts_rsp() breaks
-  timer_pending() guard
---
 
-commit 9c763226fe307466c3fdbc091be6bdcfdedd2478
-Author: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+Hi Linus!
 
-scsi: fnic: Avoid waiting for the FDMI timer under fnic_lock
+> So I've merged this, but lib/Kconfig seems broken:
+>
+> +config LIBMULTIPATH
+> +       bool "MULTIPATH BLOCK DRIVER LIBRARY"
+> +       depends on BLOCK
+> +       help
+> +         If you say yes here then you get a multipath lib for block drivers
+>
+> why is it screaming? Why does it have a question or a help text at all?
+>
+> This should be purely something that any multipath users would ask for
+> with "select", no?
 
-This commit replaces timer_delete_sync() with timer_delete() at the
-fnic_lock-protected FDMI call sites, adds a timer_pending() check to
-fdls_fdmi_timer_callback(), moves fdmi_timer initialization to
-fnic_fdls_disc_init(), and deletes the timer unconditionally in
-fnic_remove().
+Yup, already fixed:
 
-> diff --git a/drivers/scsi/fnic/fdls_disc.c b/drivers/scsi/fnic/fdls_disc.c
-> index b04bb9a5dfa85..c11518469e612 100644
-> --- a/drivers/scsi/fnic/fdls_disc.c
-> +++ b/drivers/scsi/fnic/fdls_disc.c
-> @@ -2450,8 +2450,8 @@ void fdls_fdmi_timer_callback(struct timer_list *t)
->  	FNIC_FCS_DBG(KERN_INFO, fnic,
->  		"iport->fabric.fdmi_pending: 0x%x\n", iport->fabric.fdmi_pending);
-> =20
-> -	if (!iport->fabric.fdmi_pending) {
-> -		/* timer expired after fdmi responses received. */
-> +	if (!iport->fabric.fdmi_pending || timer_pending(t)) {
-> +		/* timer expired after fdmi responses received or rearmed. */
->  		spin_unlock_irqrestore(&fnic->fnic_lock, flags);
->  		return;
->  	}
+  https://git.kernel.org/mkp/scsi/c/f9fa2918348b
 
-[ ... ]
-
-> @@ -4029,7 +4027,7 @@ static void fdls_process_fdmi_abts_rsp(struct fnic_=
-iport_s *iport,
->  	 * Otherwise, let the timer pop and take the appropriate action.
->  	 */
->  	if (!(iport->fabric.fdmi_pending & FDLS_FDMI_ABORT_PENDING)) {
-> -		timer_delete_sync(&iport->fabric.fdmi_timer);
-> +		timer_delete(&iport->fabric.fdmi_timer);
->  		if (!iport->fabric.fdmi_pending)
->  			fdls_fdmi_retry_plogi(iport);
->  	}
-
-[Severity: Medium]
-Can calling timer_delete() here while other fdmi_pending bits remain set
-defeat the new timer_pending(t) guard in fdls_fdmi_timer_callback()?
-
-Because the condition only checks !(fdmi_pending & FDLS_FDMI_ABORT_PENDING),
-an unexpected BLS ABTS response (with FNIC_FRAME_TYPE_FDMI_PLOGI) arriving
-right after PLOGI ELS_LS_ACC deletes the newly armed RHBA/RPA timer while
-fdmi_pending is still non-zero:
-
-CPU0                                CPU1
-                                    spin_lock_irqsave(&fnic_lock)
-fdls_fdmi_timer_callback()
-  spin_lock_irqsave(&fnic_lock)
-  (spins on fnic_lock)
-                                    fdls_process_fdmi_plogi_rsp()
-                                      fdls_fdmi_register_hba() / _pa()
-                                      mod_timer(&fdmi_timer, ...)
-                                    fdls_process_fdmi_abts_rsp()
-                                      timer_delete(&fdmi_timer)
-                                    spin_unlock_irqrestore(&fnic_lock)
-  !fdmi_pending -> false
-  timer_pending(t) -> false
-  fdls_send_fdmi_abts()  <-- aborts new RHBA/RPA
-
-Once CPU1 releases fnic_lock, the stale PLOGI callback sees both
-fdmi_pending !=3D 0 and timer_pending(t) =3D=3D false, bypasses the guard, =
-and
-immediately sends ABTS for the newly issued RHBA/RPA registrations.  Even
-without a racing callback, the active registrations are left without a
-timeout timer.
-
-Should timer_delete() only be called when !iport->fabric.fdmi_pending?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228205218.6960=
-2-1-wang-p23@mails.tsinghua.edu.cn?part=3D1
+-- 
+Martin K. Petersen
