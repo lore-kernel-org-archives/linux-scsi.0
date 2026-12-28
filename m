@@ -1,75 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798426619;
-	b=nHv6OvSZO+3Lv6thJCfGhmEML4+arpoB6t4x4tZHly+jl7jAp9yzQf97qycUUoyWtvo+
-	 VHFL0/K18aHR/U3Hy6UPHepOoaTrQVOoL1sX+u+P/YqTdGeUodZQnUAkjTpIJri8Ar1z0
-	 7FpNPVFjO9DRjqmRG/nuP5Xa8YvH0d2FH2nyp8fT3tT/Zi9vbHneNXDnMgZsJAt/C98Im
-	 qKcQyXXk0fgKLnuKQ2FCBvdyolWh2LCFz6fMEA3s+bcFJmPfmQ5ZLgrkREVXrv8CWp4s5
-	 hDS/21rvooSG041ZU5m9JfF8sQ67ORFEOFcXjcPgJ25UDF2WU/fREC3lRBlngnHzyrg==
+	b=evCVVl7hgA/w3fzoCDdpLWT3VzeFDew05N6lgU03JQ9P/0zDbqgNm6eX6eus+Jx0KUkp
+	 kN4/gz6nsxMRjfXxSTPhSOZLj6wu7xyIfgvD+2mYApBNi5GrY+6fJeO526ZZ/fdMLaj5a
+	 GfunLmTHufcAKCsTWUo/+/Sb8Qu1URjwMxRivdMvsvAVmHDoTRcUnMsbFEdGW9ce6faYN
+	 gdAY8qn/ndbxM6Vy10hUKqOtLXTMu280Lkoa9NPKdRvvYDnp90nWOuymb6ByHARKYaiLi
+	 4XlpRnCsK7YA0REHcPcNukndb08wjyU+/ZfY0NsFnESBcZRJk17UUree7/FHV2wmwKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798426619;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MkCLzgOrs1vLHi/l4wwc38x5UPgzE4db9pXFWBZ0w28=;
-	b=bkecdfJ4cwinhfT2gmyEhqd8U5a1OhrlQYB2EbN28c5tRlVyt7Jnz0vcKd7ijvKaHkIA
-	 QBR/Qw+kcVFFillXd/zQJIZSy5o8n0XY5rqLE0f6eUve7yUbpG6hVdQaJbjAP4/krMiwG
-	 p9XRKpvNUwvyt6hPy40mxVkm0yRY2gbLA4gQkDNJ8C5237PpNJg+hfJQ/NruNxW5hvhoJ
-	 TASZar360X/wPsmMUs9AZs6ODw2u7txMCnfuXrgdOlb52yxTvyBfvwiCY3oMbpbc/LBdP
-	 ecwXRUDB40OBmOZezc2V8nvczWwBvLTVEs17m6/xsQyy4+CssTtRC+PKxErbdLJ1/+A==
+	bh=PsDcEDc/WL7mr00awIRKhcXyDpqwQnmfzGZjXX9qp/o=;
+	b=E5dEgJxYkIFExmJR9qD3g/Z6iJgnnHrCuJeAtbRsSr8v+uQuLOhbZ+551p0Qe4mXFG27
+	 7lxlb4jfb9qmTN5IUfwHfpEeE+Ibqcpr7y8eaM9Xje7HaiXbNg2mYfRP69cr/9xQseDsF
+	 imCPjuApBGfumqHZJ2dxgqu0qU5JOvM4JO+49aIPwXJcQu3IO4Z1Q/4/GQ0dBTtI2bckL
+	 RFbPO1naEE4yDSgJNihGX+0GVyPw01XVEp+zIFo4TqTl5bYxsXmh462JSHyvg+sV3HTq/
+	 8buRIQ+X9xoyIJESW3IpIkrYdHnK+k2RbEJBTzBoYTahGCd8TQjW/aZy8Yww1o2jOMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWz0odqC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ck76ksqI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33DB606A685;
-	Mon, 28 Dec 2026 02:56:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4536606A685;
+	Mon, 28 Dec 2026 02:56:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWz0odqC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E3D1F000DB;
-	Mon, 28 Dec 2026 02:56:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ck76ksqI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE9A1F000DA;
+	Mon, 28 Dec 2026 02:56:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798426618;
-	bh=MkCLzgOrs1vLHi/l4wwc38x5UPgzE4db9pXFWBZ0w28=;
+	s=k20260515; t=1798426619;
+	bh=PsDcEDc/WL7mr00awIRKhcXyDpqwQnmfzGZjXX9qp/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KWz0odqCtVAOgZJITPMP5MpeDvuo4Wm60v1r/OBDJ9mPpUdnCKtPXIzlqveg/wpuS
-	 q5zmGNS5U8iYS1hGF2919kVMGKlaNwn7FFpIGh3B46eN10wAk8XTx/O5t1zVapbInd
-	 B/dhDB3DJkVoLqe6qnCVuXMzIrGeWRQC6NZOTojdHfW+jaGUijcNusrOoz16Eojnwb
-	 QXNAmZ3lwQsLSwNdgjo8p0rZeXIc4AvqeWgkIfIHxDU7jWv/qUrZAtkVD+v5nTp3/f
-	 DBnr7KsrXMyA9+7myLDqvf5XJK8ihXG5R1CQDYh+jd1YuTkthvkWRklTCG0OatTnUD
-	 qlAJQfXbDyMVg==
+	b=Ck76ksqILSvhA9qxFk0Uy5Yz0V7AsQlW1/hYZ85OtX/9bw1PLzOp3hTuUSi/NNmWB
+	 bsz8Q668sZj0co48o0dQb9QWoGvRHpa5nj+aTUA14Z52k86bWt2+kwjSTGX2Qkh3Yj
+	 1O7A6qJDrfbxMCw250y7kjRJp/+JCN30zbBJlDcRlvW5yYHFH77+Bh7/yFLQkFSnMT
+	 Lq8qez/iFJ6/CZsfxwHTCMUasxpe4PDBpP3uKrNef/0nujkvgGvU9qOYXeVOPzwm/B
+	 GZ8/5lb0LZiVvC4lrdJXSW9mnrc7ROiSCqwRB2W+dus2id3y6q/A6SkQ0HTx370ApM
+	 7kEaSaOjJ8/QQ==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: James.Bottomley@HansenPartnership.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Ajay Neeli <ajay.neeli@amd.com>
+To: Hannes Reinecke <hare@suse.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Alex Guo <alexguo1023@gmail.com>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	alim.akhtar@samsung.com,
-	bvanassche@acm.org,
-	beanhuo@micron.com,
-	stanleyjhu@google.com,
-	peter.wang@mediatek.com,
-	can.guo@oss.qualcomm.com,
-	sai.krishna.potthuri@amd.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
 	linux-scsi@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	git@amd.com,
-	michal.simek@amd.com,
-	srinivas.goud@amd.com,
-	radhey.shyam.pandey@amd.com
-Subject: Re: [PATCH v5 0/2] UFS: Add reference clock support for AMD Versal2
-Date: Sun, 27 Dec 2026 21:56:35 -0500
-Message-ID: <179788642742.1776527.7129895600976005381.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] scsi: aic79xx: Free critical_sections in ahd_free()
+Date: Sun, 27 Dec 2026 21:56:36 -0500
+Message-ID: <179788642749.1776527.14541707150396230312.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211072223.657495-1-ajay.neeli@amd.com>
-References: <20261211072223.657495-1-ajay.neeli@amd.com>
+In-Reply-To: <179665825342.1185873.10052911793548071294@gmail.com>
+References: <179665825342.1185873.10052911793548071294@gmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -82,25 +65,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 12:52:21 +0530, Ajay Neeli wrote:
+On Mon, 07 Dec 2026 15:44:13 +0000, Alex Guo wrote:
 
-> This series adds reference clock support for AMD Versal2 UFS.
-> 
-> The first patch updates the common UFS code to recognize "ref" as the
-> reference clock name while retaining support for "ref_clk" for existing
-> devicetree users.
-> 
-> The second patch adds the optional reference clock to the AMD Versal2
-> UFS devicetree binding.
+> ahd_loadseq() duplicates the critical section table into
+> ahd->critical_sections with kmemdup() whenever the sequencer program has
+> critical sections. ahd_free(), the teardown routine, frees the name, the
+> SEEPROM config, the saved stack and the softc itself, but never
+> ahd->critical_sections. The only pointer to the buffer is lost with the
+> softc.
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/2] scsi: ufs: core: Support "ref" clock name
-      https://git.kernel.org/mkp/scsi/c/53e3e640c39f
-[2/2] dt-bindings: ufs: amd,versal2-ufs: Add reference clock
-      https://git.kernel.org/mkp/scsi/c/7d95652428a6
+[1/1] scsi: aic79xx: Free critical_sections in ahd_free()
+      https://git.kernel.org/mkp/scsi/c/13d264bebec3
 
 -- 
 Martin K. Petersen
