@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798465953;
-	b=Vb/4uiQCRDVpoF/I8B42zniDNtxsUL7i5RNcBPDdHwvFlGp7VvXm0JJFHMY1MTFPqL7l
-	 POOVbpfCqO7RK+9zzyI3MJAoaOYqRt+lhT9Ljnr6dNGbp4DPOnE/Iv3UcwLQnLf2X/wDZ
-	 qldWWsc1usWsgcNN5RrMsgSXhsj+4NNtOSPpsZ8wwaV7PpoDJVZFBwLwa8Epa6fFImB72
-	 znlBCivBe8pJqzWq9s3MkblWXyQbVLxlAfR5JF2tDcKRvQickaU/usYb6LRGxQ4DGelOj
-	 GPb1rsm5OheXSMNyXRHxXTD+2t4ymBmK0JZBb34IfMKN+R7yHMbCB37f8UU2vZFPTMw==
+	t=1798465984;
+	b=ZbOyV+oSnSmEnhbbNSFEsuSZpoQRj53N9M4w3IatTRbqUu43SnVJnIu9rybC8xIqImWs
+	 mFOKPpBlZkYexmgFd68IhrtZgMukcBugMAH0qnCnCSiCD711jfi3L8acXJTre8mUrWdih
+	 duhzluf1oAQeUxvC8jVz2C5O1J/InjRNKPQa4hDNNQvNR05qmmxxOnC4zRnMutC/kuoE6
+	 9Ws1B1rjZM0tjxPDIGbeiFMZO9p4hB2XNARmDymN6a3rom8icz1KNFe0aV7wOBunG/xFL
+	 qMUtgcZTd/hT+BQi9/JZPfj+xTAyIqGlif4Rq6ePqzr0rHf3bVhOdarzSTDah9BA88Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798465953;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dcFirKuXgxd29zh+CmOblrQISdBCOKltra51meJohJM=;
-	b=g5GTaDuTPzuwZwrdmz6HLJhgKKQ1/Ki5gtI7phjBQn1TCLFDtAoDBFNqdGSJK/dFku1o
-	 6CqwhOfIj+zfmfGS7+Mld8WzGZ4wRSTdu55rPZSA1Etta1zkYC9rrOznNb7KUyhZH7ZF2
-	 Jf6eh5uL0BqpYKtacO2umrVAwYDG2KbWlTXfnbwPLTjS34gcKusnwTciP7AonfhdrsUsM
-	 EiiTFD8nADvRFqFQB2JlPa8avbgPtArZC0yekzR7gy/Gl0kTrvWHIvrJiONC6lzdcCpJr
-	 gWlIPd1F3pDl9V5ZU6mVpc22AAzFb1ZHmONxC+RNnLjEd+/+DieuN6h1AbiG+iXa+bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465984;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=LdNQ2mgpoZ3shJzwO9r0JiYSpjC+SnT75mEUaJe2O+E=;
+	b=T9uWRtA0izXueWoxN6pedmccRvXHNUjFaoGqIFHCbhk2/MYM7IyDqrhRmVrcF/JTKYd4
+	 RRVRHzzFyYPH84syDw/VZztOMxOAl8rNMN1gueel9A1uJUIjzxLPPWoZCjeRs/uoEjnH0
+	 tdAu3Al2EgMAS2SMpDYaKERiecUs0tWcALtLUJAVhM+nOHV0+b4qbWeC1HcG9jkI2nVGA
+	 dgFynRIiTa5n08EBNAGIz9BXw2T3iTwJQpWa80WdFDtZO4kz0R+b5O/3Ef3trcbgJVA+/
+	 rmkKKFwi19uL6u5l4v7MLSis/hWomBNAhPFl4i0/fixUHltu8SYHou6mLUMRy8hjvFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Q4gA6o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=40Wn3eF3;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F35606A31F
-	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 13:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E312606A31F;
+	Mon, 28 Dec 2026 13:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E312606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Q4gA6o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2981F000D9;
-	Mon, 28 Dec 2026 13:52:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798465953;
-	bh=dcFirKuXgxd29zh+CmOblrQISdBCOKltra51meJohJM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E5Q4gA6ohU1GgOk7bw+PgD8jfczVKDi1EdjzqaIeOfeRUWimT3qsLU7P0CMuJOBiu
-	 Tur1nyb1kIH33whmJ4qlJgyyFfiYXJTkFubNmHyKc3t1LeXak2BvfefdY5NJABhNVI
-	 PSKgGCvvBYylwWk88Y13bBXjKkTy7woynpnEXGPGJzsRkFHBXkICkAgki65x+6f3dZ
-	 FWcpN57Q8+RIJZ1jAJaVcxv8rWSEIMu0V1N31QrSDioqc4TZLFyul1XcewVWFnbRYu
-	 yeqRXPkEG0x2NFoE6u8BDdOiHxY+3IZHtRq3+Udz5l3bhjTNEr8yYpxpTDn4dWMM6C
-	 IJNz33NZbOGHQ==
-Message-ID: <sashiko-outbox-290499@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: mpt3sas: Skip commands and resets on absent HBA
- teardown
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia Zhu" <zhujia.zj@bytedance.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261228133658.33904-1-zhujia.zj@bytedance.com>
-References: <20261228133658.33904-1-zhujia.zj@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=40Wn3eF3
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jyd8F42yvz4yjjM;
+	Mon, 28 Dec 2026 21:53:01 +0800 (CST)
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jyd865KDZz5B7RB;
+	Mon, 28 Dec 2026 21:52:54 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798465974;
+	bh=1Kt+CGQuXqrvymzI8NeON8XTW3SFhbLlHF/ZpbWkSzM=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=40Wn3eF33UAVzEXR4PssiqFf6c2C/nRoMSYiQVZv4akRCJWgFKfobOR8A5tpk8HZd
+	 LBywCaKNHAbqAevX5sKfE0kRm+5n9toxOY9y8lzaV1In7pggWfcaHIbq0QX/D15mck
+	 Klmrr2ZMi1aBaKMGjIk/ZyN27lXIujquF/bjK/VaPJWFx/FkHm9pVqbQ7c+PC2ooR2
+	 vL8F8jIIofUXhhtYOBoo5RuEEF5fPpwS8XjiZtNVuJlB3SOyp886io7vAHSVHQVBda
+	 ZlpAdPhpszrrtQY85zzfTorJ370rJABJ+7DDJzrySvovCXsXgFqN1b52Z687ILD8Du
+	 bMlUPjSFbMDvQ==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6BSDqk6c028915;
+	Mon, 28 Dec 2026 21:52:46 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 28 Dec 2026 21:52:48 +0800 (CST)
+X-Zmail-TransId: 2af96b3269b007a-20af5
+X-Mailer: Zmail v1.0
+Message-ID: <202612282152484897Gb6hr-e8h7jbdxPZw0xW@zte.com.cn>
+In-Reply-To: <sashiko-outbox-290456@kernel.org>
+References: 20261228210945920wcnXS_d-BUw357PA33c9l@zte.com.cn,sashiko-outbox-290456@kernel.org
+Date: Mon, 28 Dec 2026 21:52:48 +0800 (CST)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,88 +78,24 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 13:52:32 +0000
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <sashiko-bot@kernel.org>
+Cc: <linux-scsi@vger.kernel.org>, <target-devel@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gc2NzaTogdGFyZ2V0OiBjb3JlOiByZXBvcnQgdW5pdCBhdHRlbnRpb24gaW4gbm9uLWNsZWFyIG1vZGU=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BSDqk6c028915
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 192.168.251.13 unknown Mon, 28 Dec 2026 21:53:01 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B3269BD.001/4jyd8F42yvz4yjjM
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: mpt3sas: mpt3sas_base_make_ioc_ready() misses non-0xF
-  absent MMIO
-- [Low] scsi: mpt3sas: unmarked concurrent accesses to pci_device_absent
---
+Agreed.  The initial import returned void and never checked head;
+325c1e8b248e introduced the return value and BUSY behavior.  I'll update
+the Fixes tag to 325c1e8b248e in v2; no code changes.
 
-commit f5c67c5b2911a3688c580ebd20f806ed67d2095e
-Author: Jia Zhu <zhujia.zj@bytedance.com>
-
-scsi: mpt3sas: Skip commands and resets on absent HBA teardown
-
-This commit adds a pci_device_absent flag set when scsih_remove() or
-scsih_shutdown() sees !pci_device_is_present(pdev), and uses it to
-reject teardown SCSI commands and skip firmware requests, IOC waits,
-and controller resets.
-
-> diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/m=
-pt3sas_base.c
-> index b33a3e49608dd..3ce85343d1923 100644
-> --- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-> +++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-
-[ ... ]
-
-> @@ -8126,6 +8129,9 @@ mpt3sas_base_make_ioc_ready(struct MPT3SAS_ADAPTER =
-*ioc, enum reset_type type)
->  		return 0;
-> =20
->  	ioc_state =3D mpt3sas_base_get_iocstate(ioc, 0);
-> +	if (ioc->pci_device_absent &&
-> +	    (ioc_state & MPI2_IOC_STATE_MASK) =3D=3D MPI2_IOC_STATE_MASK)
-> +		return -EFAULT;
->  	dhsprintk(ioc,
->  		  ioc_info(ioc, "%s: ioc_state(0x%08x)\n",
->  			   __func__, ioc_state));
-
-[Severity: Medium]
-Can mpt3sas_base_make_ioc_ready() still stall or issue a reset when the
-absent device does not return 0xFxxxxxxx from Doorbell MMIO?
-
-pci_device_is_present() returns false when pci_dev_is_disconnected() is
-set or an empty slot reads 0x00000000 or 0x0000ffff.  Such a Doorbell
-read bypasses this check and matches MPI2_IOC_STATE_RESET, stalling for
-10 seconds while holding pci_rescan_remove_lock and pci_access_mutex.
-
-Returning -EFAULT on ioc->pci_device_absent before calling
-mpt3sas_base_get_iocstate(), as mpt3sas_wait_for_ioc() does, avoids
-both the MMIO read on an absent device and the stall or reset
-fallthrough.
-
-[ ... ]
-
-> diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/=
-mpt3sas_scsih.c
-> index 04255286a2a69..2e47f50c8dd88 100644
-> --- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-> +++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-
-[ ... ]
-
-> @@ -12561,6 +12563,7 @@ static void scsih_remove(struct pci_dev *pdev)
->  	ioc->remove_host =3D 1;
-> =20
->  	if (!pci_device_is_present(pdev)) {
-> +		ioc->pci_device_absent =3D 1;
->  		mpt3sas_base_pause_mq_polling(ioc);
->  		_scsih_flush_running_cmds(ioc);
->  	}
-
-[Severity: Low]
-Can this plain write to ioc->pci_device_absent (and the matching write
-in scsih_shutdown()) cause a KCSAN data race with concurrent readers?
-
-_scsih_allow_scmd_to_device() on the scsih_qcmd() path,
-mpt3sas_wait_for_ioc(), and mpt3sas_base_make_ioc_ready() all read
-ioc->pci_device_absent without a lock shared with scsih_remove() or
-scsih_shutdown().  Using WRITE_ONCE() and READ_ONCE() avoids the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228133658.3390=
-4-1-zhujia.zj@bytedance.com?part=3D1
+Thanks,
+Shao
