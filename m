@@ -1,60 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798411736;
-	b=Dcr/FGaHDWGbqBYkZZeu5lEEVKm4g9bztP2rFop9gFxn0ZNYysn47z5eMcmUFy1h3NAl
-	 A5LISWRdThJ5o5q70aRdrdnBckrpUk5OXK2sW67w6HtzyAElj5T9EJSmTYghWSpche0LD
-	 MkT1WChT7x4N/8t9457a3lSrH271+kcZK/PCjMkyLhPewBWMFzNhlUA8ewFAV/OLXwKDK
-	 reo6GJlrv/4d6oT2IQLFtdkZuc4MK3YOuyKszpkdqexOXnFyP9XnJhseF/EdY/b0uCIFK
-	 tqe1RMYhItEDUnIfg+8Slf46m8quppH0KWbCW60bSE3i5sJDMAFeeTZHDEAIYy0wfLQ==
+	t=1798426619;
+	b=nHv6OvSZO+3Lv6thJCfGhmEML4+arpoB6t4x4tZHly+jl7jAp9yzQf97qycUUoyWtvo+
+	 VHFL0/K18aHR/U3Hy6UPHepOoaTrQVOoL1sX+u+P/YqTdGeUodZQnUAkjTpIJri8Ar1z0
+	 7FpNPVFjO9DRjqmRG/nuP5Xa8YvH0d2FH2nyp8fT3tT/Zi9vbHneNXDnMgZsJAt/C98Im
+	 qKcQyXXk0fgKLnuKQ2FCBvdyolWh2LCFz6fMEA3s+bcFJmPfmQ5ZLgrkREVXrv8CWp4s5
+	 hDS/21rvooSG041ZU5m9JfF8sQ67ORFEOFcXjcPgJ25UDF2WU/fREC3lRBlngnHzyrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798411736;
-	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
-	 References:Date:MIME-Version:Content-Type;
-	bh=15xrFtBmKkgL40YKtu4b5l88VteRxoQ5o9g6YNR6k70=;
-	b=ZwGdF0stfNvOzmYgeZ3MxvOGfex0BiPm2Ios6aONUOui/hI6mG9ERcCmIz4QmCGR9gm/
-	 IS45uIrnG0CvTBOkh+s+SNv+VzCyPmPhxKthEikaeCjTSdCVkF6BT+bu1XEdmXjNFYdj9
-	 i1hJPCRZwpb9JA3mPlYo615CD2z/7uL5r+78taJfEnVcjGNewHo3W9NcIU6hsl74NsZKA
-	 zl5D3NrvAZyQQ0qlHXRBoWmDce2yTjXCoiXTAF/ejV0uUtPH7alr3JWjX4f9WdmpaMqLH
-	 N5uZRwGRsrhO6XMHlpNZ74XsoPEenEwx3LXbXaVFhQRFI6u9+V2bvUTEsSGaoEcj9rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426619;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MkCLzgOrs1vLHi/l4wwc38x5UPgzE4db9pXFWBZ0w28=;
+	b=bkecdfJ4cwinhfT2gmyEhqd8U5a1OhrlQYB2EbN28c5tRlVyt7Jnz0vcKd7ijvKaHkIA
+	 QBR/Qw+kcVFFillXd/zQJIZSy5o8n0XY5rqLE0f6eUve7yUbpG6hVdQaJbjAP4/krMiwG
+	 p9XRKpvNUwvyt6hPy40mxVkm0yRY2gbLA4gQkDNJ8C5237PpNJg+hfJQ/NruNxW5hvhoJ
+	 TASZar360X/wPsmMUs9AZs6ODw2u7txMCnfuXrgdOlb52yxTvyBfvwiCY3oMbpbc/LBdP
+	 ecwXRUDB40OBmOZezc2V8nvczWwBvLTVEs17m6/xsQyy4+CssTtRC+PKxErbdLJ1/+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFEefR7o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWz0odqC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CFC606A31F;
-	Sun, 27 Dec 2026 22:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33DB606A685;
+	Mon, 28 Dec 2026 02:56:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFEefR7o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AEC21F000D9;
-	Sun, 27 Dec 2026 22:48:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWz0odqC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E3D1F000DB;
+	Mon, 28 Dec 2026 02:56:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798411735;
-	bh=15xrFtBmKkgL40YKtu4b5l88VteRxoQ5o9g6YNR6k70=;
-	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=RFEefR7oV48XxGH5lBkoSFILdxHDKZJySqv0JvHMh+LRxVRcDNnlXmhyPHHzGHlPB
-	 etrYaYZFDfzTZ9t5m84zbKW8bkO/3z4UvMX4a7fS2mVy9trVZaO8kC4g6hVmPdeXpN
-	 CxpIO+0dkndybXWhnsaqtQK1J9hkPBxCdYO3kjy/5HOkIRBQaEv+sZva/mVyA0xUGt
-	 9kIWWSJha481LlBG4nPu3/MdE0jCI/U9aK4D+07Kwr0FftrpYd8SsJNF7dRNg75l71
-	 cX7Az7G5P/6Iis/W68GAUjKRYzQHTH5BlzKFQfnq0kOl5gUTQT3w4OcTrW8hDmLgXw
-	 kEbZCkaFjYPqQ==
-To: "Jia Zhu" <zhujia.zj@bytedance.com>
-Cc: "Sathya Prakash" <sathya.prakash@broadcom.com>,  "Sreekanth Reddy"
- <sreekanth.reddy@broadcom.com>,  "Suganath Prabu Subramani"
- <suganath-prabu.subramani@broadcom.com>,  "Ranjan Kumar"
- <ranjan.kumar@broadcom.com>,  "James E . J . Bottomley"
- <James.Bottomley@HansenPartnership.com>,  "Martin K . Petersen"
- <mkp@kernel.org>,  "Laurence Oberman" <loberman@redhat.com>,
-  <MPT-FusionLinux.pdl@broadcom.com>,  <linux-scsi@vger.kernel.org>,
-  <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] scsi: mpt3sas: Fix use-after-free when dead IOC
- removal races with hotplug
-From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261222050014.12237-1-zhujia.zj@bytedance.com>
-Message-ID: <yq1v74eqr01.fsf@mail.kernel.org>
-References: <20261222050014.12237-1-zhujia.zj@bytedance.com>
-Date: Sun, 27 Dec 2026 17:48:54 -0500
+	s=k20260515; t=1798426618;
+	bh=MkCLzgOrs1vLHi/l4wwc38x5UPgzE4db9pXFWBZ0w28=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KWz0odqCtVAOgZJITPMP5MpeDvuo4Wm60v1r/OBDJ9mPpUdnCKtPXIzlqveg/wpuS
+	 q5zmGNS5U8iYS1hGF2919kVMGKlaNwn7FFpIGh3B46eN10wAk8XTx/O5t1zVapbInd
+	 B/dhDB3DJkVoLqe6qnCVuXMzIrGeWRQC6NZOTojdHfW+jaGUijcNusrOoz16Eojnwb
+	 QXNAmZ3lwQsLSwNdgjo8p0rZeXIc4AvqeWgkIfIHxDU7jWv/qUrZAtkVD+v5nTp3/f
+	 DBnr7KsrXMyA9+7myLDqvf5XJK8ihXG5R1CQDYh+jd1YuTkthvkWRklTCG0OatTnUD
+	 qlAJQfXbDyMVg==
+From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+To: James.Bottomley@HansenPartnership.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Ajay Neeli <ajay.neeli@amd.com>
+Cc: "Martin K . Petersen" <mkp@kernel.org>,
+	alim.akhtar@samsung.com,
+	bvanassche@acm.org,
+	beanhuo@micron.com,
+	stanleyjhu@google.com,
+	peter.wang@mediatek.com,
+	can.guo@oss.qualcomm.com,
+	sai.krishna.potthuri@amd.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-scsi@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	git@amd.com,
+	michal.simek@amd.com,
+	srinivas.goud@amd.com,
+	radhey.shyam.pandey@amd.com
+Subject: Re: [PATCH v5 0/2] UFS: Add reference clock support for AMD Versal2
+Date: Sun, 27 Dec 2026 21:56:35 -0500
+Message-ID: <179788642742.1776527.7129895600976005381.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211072223.657495-1-ajay.neeli@amd.com>
+References: <20261211072223.657495-1-ajay.neeli@amd.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -64,18 +79,28 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
+On Fri, 11 Dec 2026 12:52:21 +0530, Ajay Neeli wrote:
 
-Jia,
+> This series adds reference clock support for AMD Versal2 UFS.
+> 
+> The first patch updates the common UFS code to recognize "ref" as the
+> reference clock name while retaining support for "ref_clk" for existing
+> devicetree users.
+> 
+> The second patch adds the optional reference clock to the AMD Versal2
+> UFS devicetree binding.
+> 
+> [...]
 
-> The fault watchdog starts a kthread to remove a dead IOC. If PCIe
-> hotplug removes the device first, scsih_remove() can free the SCSI host
-> and its embedded IOC before the kthread uses them. The PCI device can
-> also be freed. Module unload can free the driver's text while the
-> kthread is still running.
+Applied to 7.5/scsi-queue, thanks!
 
-Applied to 7.5/scsi-staging, thanks!
+[1/2] scsi: ufs: core: Support "ref" clock name
+      https://git.kernel.org/mkp/scsi/c/53e3e640c39f
+[2/2] dt-bindings: ufs: amd,versal2-ufs: Add reference clock
+      https://git.kernel.org/mkp/scsi/c/7d95652428a6
 
 -- 
 Martin K. Petersen
