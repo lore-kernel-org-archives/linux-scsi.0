@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436442;
-	b=EDwXCTLvoZ1EVPd0mbNxu1Hce32Ym7NBfJq11mMiZ851BOLTw2No3FIhcaGWZl7HrjvZ
-	 EaTL/OjoH88YPxmNaLAVBFgDwHbOuZhtvZ4+DW0nnfZpd0XRfdRmA6MxW+rEj+TkSntIS
-	 rvwglXoxnw8iXZnSKHusVzwO//gCkjWJXd45C2ftPgDy9KciI0zawOLy9zB3rdwoWgOeb
-	 3MUtimalPiwWzFCaUyUMZ1PSYDAGocD5dfu6K1zUDwKHyTpIEh9+/dzhlCtKKDDrXLkf6
-	 dYCO+462i25a5pkofHxK+/KlphfMj/ZLAsrzpn4J/g5YUGW9kjBuqAsgQf2pbucIAlQ==
+	t=1798437438;
+	b=gS5TR1siDEEV97AAQc9IglphgLDiS4iATPc9x49r/vnH16mOQrEqZeNr3Gi9kMQ5djwm
+	 xhZvWZjPp8cJQqerHHUxf2+Bp6QorVSZLsB4IXpqG5wuWSWl2TdPRUFJ2vovm2k30nkMu
+	 jRU+eIJOdQ+QMiwNpE62P4xPdr5yHOwaihu/OQjRWk292iC+8ljNEbOgNAw5p6makI00n
+	 qqt4/MaWOI59s2BzzcfbCTmqN53y+blO9SyDR2pGvAqU2kJvrslfFPfBjqB+W3dGjlC+T
+	 r00FbGnT3l7jSirsrNR4OHPIzRR/JRr3/nEmb8ZA/7zb+abBKWm2cpSTsdCr3E0FtRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436442;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=DdYKbjbBG7qMRm0xfzUAHRsz3yXKGiBMTOednpH0NRM=;
-	b=NsDFDOkYgSfkZuykkfv/2tzWLHFOKF+bwx7Iuus49jmeAiOdgHmXW/Zc0ukmyqRH1hFD
-	 +qbL5dfD5fSnFtMhJG8XIKtHNPtbu0hrtIQfzTSe9meDTSmQevTpz/tSZCGzFi08Sk0g1
-	 vfQtWyqlPSvmb6f6/qGqzla1d+PnBkyrVr76TI/nmQXwcXsc/qdznaaB6WWduHuC+d9rJ
-	 5SqXjBu1rEOFH8nQxpRHHyfhO7pv6Bn9nI3wMPxIBrEkQqekTZ4d6mVEMa3EBrK+KMMui
-	 w/q/4WeALx7VGZ+lYQklFTg9EK3oK/Pw6egYI1CzRlQ5A77YRvp05WfgSjtRtlwWJKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437438;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=G74oYAGU+zpb/NHIe2ZIaJtpI3VMjbmJxm9A8985XgI=;
+	b=y0/pGx3cbK3p7VssPCn49exOc41xcDYHEOPEgEFse/VArZZ+mnHx+yfhIU+m3OGauvns
+	 7LGrHXndq+Iwsr2qXJxSLieeMHNJKUnX2xIK58TORNiaNj3mKOn/4WZDY0N69i8LzBh2s
+	 YPrFiEcmM6S4lFYLT6b4KjkwtxA1F3tMoGLTta+rY5A4MjnrIc0VSiRzDojj+6a1gRpzw
+	 IjV50f+F4FA5ouOd0uPlC8Ry6eyJnt2XURU8XGWfa3m6fJy1p6x1bY/9bdSdeqMvSHJQo
+	 2RlbUDn3PboIIPQnn/26bnqhNTWwRPy6Ydi5V52mie44rcfwe68ILTqT+2kT4ywTm4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=S1eMZhZV;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D60E5606A682;
-	Mon, 28 Dec 2026 05:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D60E5606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOINw9QH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BE6606A31F
+	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 05:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=S1eMZhZV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=DdYKbjbBG7qMRm0xfzUAH
-	Rsz3yXKGiBMTOednpH0NRM=; b=S1eMZhZV3+IFmVV2gvFRn47D+qqCmtjPM4NfY
-	PxccHoqHibBSxcNQStOrKv6IHMlmXMMzLEANe+PN1M6ibNb5R5rUgrd3twYNJCly
-	GHdQnHkDbQJyGKiyH2PRsCoG7VEDdDbeqtrf3S+gNokbhxIJePwk499SfHBiz5KE
-	B3btjk=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgBH9RxX9jFr_PbGAA--.28445S2;
-	Mon, 28 Dec 2026 13:40:39 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.61.8])
-	by mtasvr (Coremail) with SMTP id _____wAXDl1N9jFrGcUnAQ--.44637S3;
-	Mon, 28 Dec 2026 13:40:38 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Dongdong Hao <doubled@leap-io-kernel.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Martin K. Petersen <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] scsi: leapraid: deadlock between adapter_reset_mutex and
- leapraid_clean_active_fw_evt()
-Date: Mon, 28 Dec 2026 13:40:24 +0800
-Message-ID: <179843642454.7781.14163544034958233596@whu.edu.cn>
-In-Reply-To: <ebb64b2b-cd69-4b07-8a03-a706ea356fb1@leap-io-kernel.com>
-References: <179791928684.243262.12331260322423663305@whu.edu.cn>
- <ebb64b2b-cd69-4b07-8a03-a706ea356fb1@leap-io-kernel.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOINw9QH
+Received: by smtp.kernel.org (Postfix) with ESMTPS id E92D51F008B3
+	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 05:57:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798437437;
+	bh=G74oYAGU+zpb/NHIe2ZIaJtpI3VMjbmJxm9A8985XgI=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=QOINw9QHmv36YCDcgD5ZtSDkCUpSMGg/Og10+X94QHg2JJVZ7AoM1fAiWRIOE8fx+
+	 V7FgP69ROli2emkmav9hnnP8vFbr38m/CtAOjSxvcRkCqR7pGgCDoFx/0XS3fyT995
+	 b0Rpa3bb1nEui9K25ks+i2qklCe6socBNE01GOEbD/SJaYc9SoylKgSRoD0SS9cfgL
+	 DVzroU/MiTzbIQF1DtgTLOrUS5BH3Xwckg/sGNuoNL+2e+oOao0+ndPtfBC2jOqnxg
+	 X3dx7QSkCOXyvQdlOKnxA0gchhw4cWtsTme2ZAowN7WmRX+64XJlTW3Tbbw3r6Wzvk
+	 dU8IWUkuw9Q1w==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id E3AB624006A1; Mon, 28 Dec 2026 05:57:17 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-scsi@vger.kernel.org
+Subject: [Bug 222477] Virtio SCSI disk names swap on warm reboot and cause a
+ root-mount panic on Nutanix AHV
+Date: Mon, 28 Dec 2026 05:57:17 +0000
+X-Bugzilla-Reason: AssignedTo
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: None
+X-Bugzilla-Product: IO/Storage
+X-Bugzilla-Component: SCSI
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: high
+X-Bugzilla-Who: vivekanand.devworks@gmail.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: linux-scsi@vger.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: 
+Message-ID: <bug-222477-11613-EC4j4FZA8h@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222477-11613@https.bugzilla.kernel.org/>
+References: <bug-222477-11613@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -68,52 +83,49 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgBH9RxX9jFr_PbGAA--.28445S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWrtryxZw1UXFWxAry5Kr18uFg_yoW8JrW8pr
-	Z5Xr13J3yUGFn0vrZ0va1I9r18Z3Z5GFW8Awn5Gr4UKFs8CrnrKrWSya12vF10grWxXryj
-	krWjg3yrCFsFkFDanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU8eHqDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUPCGsxMDUWzwAAsG
 
-Hi Dongdong,
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222477
 
-Using mutex_trylock() in leapraid_hard_reset_handler() when called from
-the firmware event worker (keeping mutex_lock() for all other callers)
-looks clean and minimal.  Since an ongoing hard reset already holds
-adapter_reset_mutex and will run leapraid_clean_active_cmds() and
-rebuild topology, yielding from the firmware event worker directly
-breaks the cycle without weakening serialization for other reset
-callers.
+--- Comment #2 from Vivek Anand (vivekanand.devworks@gmail.com) ---
+Hi Bart,
 
-Two small details that might be worth double-checking when implementing
-it:
-1. Checking adapter->fw_evt_s.cur_evt_task == current (matching
-   leapraid_clean_active_fw_evt()) cleanly detects firmware-event-worker
-   context, since cur_evt_task is set at the start of leapraid_fw_work()
-   before any event handler can invoke leapraid_hard_reset_handler().
-2. Both leapraid_req_cfg_func() and leapraid_send_enc_cmd() unwind
-   immediately after leapraid_hard_reset_handler() returns (and
-   leapraid_send_enc_cmd() holds enc_cmd.mutex across the call), so
-   returning early on trylock failure also lets enc_cmd.mutex drop
-   promptly and unblocks cancel_work_sync() in
-   leapraid_clean_active_fw_evt().
+Thanks for the detailed explanation. Both 7.2.10 based and 7.3.6 based buil=
+ds
+have CONFIG_SCSI_SCAN_ASYNC disabled. I have verified the effective setting=
+ on
+a running 7.3.6 Nutanix AHV guest:
 
-Thanks for looking into this!
+$ uname -r
+7.3.6
+$ zcat /proc/config.gz | grep CONFIG_SCSI_SCAN_ASYNC
+# CONFIG_SCSI_SCAN_ASYNC is not set
+$ cat /sys/module/scsi_mod/parameters/scan
+sync
 
-Best regards,
-Keqin Zhang
+There is no scsi_mod.scan override on the kernel command line.
+The boot log shows:
 
+[    0.385841] scsi host0: Virtio SCSI HBA
+[    0.425290] sd 0:0:2:0: [sdc] Attached SCSI disk
+[    0.425527] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.427473] sd 0:0:1:0: [sdb] Attached SCSI disk
+
+In a separate instrumented AHV boot, both disks were already discovered whe=
+n sd
+registered. The system disk reached the hook just before async submission
+first, but the data disk entered __driver_attach_async_helper first and cla=
+imed
+sda.
+
+Does your explanation still apply when host scanning is synchronous and sd
+attaches asynchronously to already-discovered disks? Since
+CONFIG_SCSI_SCAN_ASYNC is disabled in both builds, are there changes between
+7.2.10 and 7.3.6 that could explain why we observed swaps more often on 7.3=
+.6
+in our AHV tests?
+
+Thanks.
+
+--=20
+You are receiving this mail because:
+You are the assignee for the bug.=
