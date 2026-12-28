@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463609;
-	b=llww+boqT4jfAZrvLUf37gMdw7fMlH8FEMPxD0I3yx1iVEWkiwHzsLEMOr3T+XUf4BCU
-	 ZKP9Py9YNB1+vZrJ+mjcDORxs7+n7yEhYhIkjtUzHdtOkvF+SmXQFSRfMppIja/53k2Kx
-	 LyZoYo67ZY9NM2OmbcvE6HY3GtBN0vVS4TKQPiSpVysaKxlnOktC6h0xrJYHjJPiLZ3QG
-	 QmAx+6ZHwVrWCH7FY/BHwtR35Dyrpjl7xFlLSBdwY6a/f+NY+VQzj3LDBkLE7A3ws0EhO
-	 WB7RElVsmTWFbUTSnjQTKLKwKanOdPFYsE/Rw8wymFzFQCEgQzioqBkQc/QkOWoImDg==
+	t=1798463637;
+	b=jxAJhcpYjQ1eD5uZK75bB4beU0jGXZcUzEPa0npBMncry+bqBHByRCfJpidqEu3Wi12m
+	 nVE1xuVSCSmrieO6LvrOgYfnaZHwgUJK0oj1Lcd3Vb3FamBki4udC1dZ9y6u9qvBgn03K
+	 gJDwlb2FRZj6zsR8F8zbKKmNgm8BSSJBkz3m0ZTI/fRxG9tEvlESKBlgK3C2r7qGziTOH
+	 jmk/fXeU4YKuP3sg5HxAmB7O1FxQkTc27KF1iIlWMNdD6UNTC3MP8r3Pgw8o7KZXp9H2j
+	 CViQ3K3rMCRbjEBH6LLQsnGMyyNbWB714Fxi9QrXC/j0sj6wkurQZMmjPUbO9Itx3DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463609;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=dBERKJGTWntXktt86LPMAV7s0dr9FjQ5+/wGLYALImk=;
-	b=r7dX8562xPB8mfkjko4W/crdQUPxzGjx8+fuqP0WPv7/mLd/lG+PbFafZXSMDRkRLITw
-	 1BM6hTZqg4oHpPsff1GocKq9nyv8FpcjEnpgavRJP4Z/q1/zwJpVK4fbPEiRIm3t6NO74
-	 DIPq82L+hVNAQmyDGNy9p+toq64q08sL4CA9ADOphFsuIM2mtrsS3ZinHGPhMc6FI975S
-	 6BfiSct9dVgQvm3b5KysZgZnQbTsTFYUcGrKLiofEMju/BRgrCRxN6nAE7cn+p5S8AoaX
-	 EQBFcwb1MjQsByxpt5fI41VTk/soNW86jFGFf8OT2OLSoMPQf9OdSgfAd9rWKIvhldw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463637;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=B/gIkP0ySU2aUivWnsEEvSzBxkwdXkAi/C+UbfRWJHE=;
+	b=NpCP/hK0hPnfuK6ft+YmyHYI/vdztlJJJLzCfuPW/n7+xcOm564E3+eoU9Org/+uiDpM
+	 h+ILovgNQ+kAljaqKZFX161PdVoz1jR8SG2BygQn0SsZq342UgojLLNeBekFA0DFQYMwj
+	 QhLirYiYseO6syegkXTXTRi+dW0iTspP4d9cq2m5pvlx3J+Y5e5bRGbZ3+Zng90OFaI8w
+	 gnUBeB2/1gGiF4i7Fse8GjAzFVJEZzkvPLnkZVo6xEkh1kaFjOksBoWrBkH/EsYFT1Zix
+	 vib+6Sw+LYNvFWLmuOnNVOuTdsKDbNrJamV79TugrKqQiM1joT5nRuOQLyQANFl9lYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=KU4WaxRV;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfuuLU7L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C36606A686;
-	Mon, 28 Dec 2026 13:13:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C36606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FAB606A31F;
+	Mon, 28 Dec 2026 13:13:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=KU4WaxRV
-Received: from mxct.zte.com.cn (unknown [192.168.251.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jycGS0vw3z8Xrr9;
-	Mon, 28 Dec 2026 21:13:20 +0800 (CST)
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jycGJ5tDhz5B1KQ;
-	Mon, 28 Dec 2026 21:13:12 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798463592;
-	bh=eOxe0X4s4/OtExptNlns3VHX9h+jl47LqBjs25p6syI=;
-	h=Date:From:To:Cc:Subject;
-	b=KU4WaxRVVoK7Sjq84oszBmBC6oSyS8fdJE2o5QtTq4zzvDLgCpfcct6+U032BlzDd
-	 kmStL4Kcac6wSmEwpKx155XAL8dCzcOCEAf+vTiTHirmZ26osYyeCx9UwHcOmAcuCj
-	 LUl4sCxXyvuM3dtla81ksmnn8I1pv6wl/JrFNYOLuMRbGGnqaT0nNlSzBSabQI5/kW
-	 ht80G0/vyLS+u78sT8Gm64hwgYtRH6zwstcsQ1KNjDhyePhT9xdhtOwXWsUQn7owqg
-	 FPtC4/i/RJkfu7T0/8HWX3wbtI99j9jg+ogkxlfLyb6EWoR6Q82qAqyT9V6utpQHNJ
-	 c2surEecpqKTg==
-Received: from xaxapp05.zte.com.cn ([10.99.98.109])
-	by mse-fl2.zte.com.cn with SMTP id 6BSDD7TP001583;
-	Mon, 28 Dec 2026 21:13:08 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Mon, 28 Dec 2026 21:13:10 +0800 (CST)
-X-Zmail-TransId: 2afb6b326066922-c83f5
-X-Mailer: Zmail v1.0
-Message-ID: <20261228211310904VC-i7DADc3z0e8OIKI8PL@zte.com.cn>
-Date: Mon, 28 Dec 2026 21:13:10 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfuuLU7L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6361F000D9;
+	Mon, 28 Dec 2026 13:13:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798463636;
+	bh=B/gIkP0ySU2aUivWnsEEvSzBxkwdXkAi/C+UbfRWJHE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=ZfuuLU7LhLa3LArJWAvNK5ovQqWESwq208WUShmHMcfX1eRbx+rCzrPYsVwYH+4F4
+	 gy4i3itqqnzWXK/IDtBMNdXdOAWEndGy51SylgcWVI9DoOrMYao8W57jb7XGYDf1xR
+	 PypouBRxJZPF4sLwG4VwkRwUPhf5CZpmy3awgGbdYB39b/lxWGYy6ITZOERtGqeRAs
+	 ypztzvHmNqP0YSe5IRQMmNg4ICMSOJvytIstJBocuO5mRtqw5SWeuIdsOzduqWhVVX
+	 R4tbm676JxbrcM/v7L7VYHU4azYPY7WK3Ec1DEJfqMlgkChpdOmsKlfm795A1OWBVd
+	 2PDGE6IOAv1DQ==
+Message-ID: <sashiko-outbox-290433@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] scsi: target: core: release the RTPI when enabling a
+ TPG fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: shao.mingyin@zte.com.cn, linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
+In-Reply-To: <20261228210508155wR8pSrRUGnlgnJDFVmerO@zte.com.cn>
+References: <20261228210508155wR8pSrRUGnlgnJDFVmerO@zte.com.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -75,89 +58,83 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <mkp@kernel.org>, <linux-scsi@vger.kernel.org>,
-        <target-devel@vger.kernel.org>
-Cc: <James.Bottomley@HansenPartnership.com>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIXSBzY3NpOiB0YXJnZXQ6IGNvcmU6IHN0b3JlIHRoZSBtb3ZlZCByZXNlcnZhdGlvbiBzY29wZSBvbiB0aGUgbmV3IGhvbGRlcg==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BSDD7TP001583
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 192.168.251.13 unknown Mon, 28 Dec 2026 21:13:20 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B326070.000/4jycGS0vw3z8Xrr9
+MIME-Version: 1.0
+Date: Mon, 28 Dec 2026 13:13:56 +0000
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: target: target_tpg_enable() leaves stale auto-allocated
+  tpg_rtpi
+- [Medium] scsi: target: racy xa_erase() in target_tpg_enable() can
+  erase another TPG
+--
 
-core_scsi3_emulate_pro_register_and_move() keeps the scope and type of
-the existing reservation in the destination registration, as SPC
-requires when the SCOPE and TYPE fields of the received command are
-ignored.  It reads the scope from pr_res_holder->pr_res_type instead of
-pr_res_holder->pr_res_scope, and stores it in pr_reg, the registration
-of the I_T nexus that issued the command, instead of dest_pr_reg, the
-registration that becomes the new reservation holder.
+commit 158f7bc7d59746cdacb2f2c6ccfdfa881f8e7996
+Author: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-After a move, the released registration is left with the reservation
-type value in its pr_res_scope field while dest_pr_reg is not assigned
-the old scope.  If that released registration is still registered and
-later becomes the destination of another REGISTER AND MOVE, it becomes
-the reservation holder with that bogus scope, and a subsequent RESERVE
-or RELEASE with the matching type and LU scope is completed with
-RESERVATION CONFLICT instead of succeeding.
+scsi: target: core: release the RTPI when enabling a TPG fails
 
-Read pr_res_scope for the scope and store it in dest_pr_reg.
+This commit changes target_tpg_enable() to call xa_erase() directly when
+fabric_enable_tpg() fails, instead of calling target_tpg_deregister_rtpi()
+which skips the erase while se_tpg->enabled is still false.
 
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Tested on 7.4.0-next-20261221 (742bc5bf1c12, QEMU/TCG x86_64 guest) with
-a test-only kernel hook that creates a loopback TPG through configfs,
-fabricates the sessions, ACLs, device entries and two existing PR
-registrations, and calls core_scsi3_emulate_pro_register_and_move() from
-A to B and back to A before issuing a normal RELEASE from A.  The
-unpatched kernel leaves the moved-back holder with scope 1 (the WRITE
-EXCLUSIVE type value) and RELEASE fails with RESERVATION CONFLICT; the
-patched kernel succeeds and clears the reservation:
+> diff --git a/drivers/target/target_core_tpg.c b/drivers/target/target_cor=
+e_tpg.c
+> index e615e5e304273..99b19a9a63d33 100644
+> --- a/drivers/target/target_core_tpg.c
+> +++ b/drivers/target/target_core_tpg.c
+> @@ -488,7 +488,11 @@ int target_tpg_enable(struct se_portal_group *se_tpg)
+> =20
+>  	ret =3D se_tpg->se_tpg_tfo->fabric_enable_tpg(se_tpg, true);
+>  	if (ret) {
+> -		target_tpg_deregister_rtpi(se_tpg);
+> +		/*
+> +		 * se_tpg->enabled is still false here, so the guard in
+> +		 * target_tpg_deregister_rtpi() would skip the erase.
+> +		 */
+> +		xa_erase(&tpg_xa, se_tpg->tpg_rtpi);
+>  		return ret;
+>  	}
 
-                            unpatched              patched
-  RELEASE sense reason      RESERVATION CONFLICT   success
-  holder after RELEASE      present (scope 1)      absent
+[Severity: Medium]
+Should this error path also clear se_tpg->tpg_rtpi when !se_tpg->rtpi_manua=
+l?
 
-The command, session, ACL and registration objects were fabricated by
-the hook; the real configfs TPG only supplies the dependency item, and no
-real fabric or initiator commands were exercised.
+For an auto-allocated RTPI, target_tpg_register_rtpi() stores the newly
+allocated value in se_tpg->tpg_rtpi.  Erasing the slot from tpg_xa without
+resetting se_tpg->tpg_rtpi allows another TPG to allocate the same RTPI
+while this disabled TPG still holds it.
 
- drivers/target/target_core_pr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If both TPGs share a se_device, target_emulate_set_target_port_groups() and
+core_scsi3_emulate_pro_register_and_move() match lun->lun_tpg->tpg_rtpi
+without checking se_tpg->enabled and stop at the first match, so the
+disabled TPG can intercept ALUA or PR operations meant for the active TPG.
 
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 7b0a32876610..04c755b075ef 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -3473,7 +3473,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
- 	 * b) Ignore the contents of the (received) SCOPE and TYPE fields;
- 	 */
- 	type = pr_res_holder->pr_res_type;
--	scope = pr_res_holder->pr_res_type;
-+	scope = pr_res_holder->pr_res_scope;
- 	/*
- 	 * c) Associate the reservation key specified in the SERVICE ACTION
- 	 *    RESERVATION KEY field with the I_T nexus specified as the
-@@ -3529,7 +3529,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
- 	dev->dev_pr_res_holder = dest_pr_reg;
- 	dest_pr_reg->pr_res_holder = 1;
- 	dest_pr_reg->pr_res_type = type;
--	pr_reg->pr_res_scope = scope;
-+	dest_pr_reg->pr_res_scope = scope;
- 	core_pr_dump_initiator_port(pr_reg, i_buf, PR_REG_ISID_ID_LEN);
- 	/*
- 	 * Increment PRGeneration for existing registrations..
+[Severity: Medium]
+Can this xa_erase() remove an unrelated TPG's entry from tpg_xa?
 
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.34.1
+Configfs attribute stores on the same TPG can run concurrently without a
+per-TPG lock.  Because se_tpg->enabled is still false while
+fabric_enable_tpg() runs, a concurrent write to the rtpi attribute can
+overwrite se_tpg->tpg_rtpi with a value owned by another enabled TPG:
+
+CPU0                                   CPU1
+target_tpg_enable(se_tpg)
+  target_tpg_register_rtpi(se_tpg)
+    se_tpg->tpg_rtpi =3D 1
+  fabric_enable_tpg(se_tpg, true)
+                                       target_fabric_tpg_base_rtpi_store()
+                                         if (se_tpg->enabled) // false
+                                         se_tpg->tpg_rtpi =3D 5
+  /* returns error */
+  xa_erase(&tpg_xa, se_tpg->tpg_rtpi)  <-- erases RTPI 5, leaks RTPI 1
+
+When fabric_enable_tpg() fails, xa_erase() deletes the other TPG's live
+entry from tpg_xa while leaving the originally registered slot leaked.
+Serializing enable/disable and rtpi_store with a per-TPG lock, or saving
+the registered RTPI locally and erasing it with xa_cmpxchg() to verify
+ownership, would prevent cross-TPG erasure.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228210508155wR=
+8pSrRUGnlgnJDFVmerO@zte.com.cn?part=3D1
