@@ -1,61 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426629;
-	b=4eGvl0QyMgJoGsYuhh82z4ya87M/k/qpOAawPskYOOYrVoG2/FW35mH16OeZf1ccAIPZ
-	 3GMVvkO/HkYzVDEBfFPgKG0lXpcXRMKFeegtMKHbcCMIIDY8LXXo4obZoQE4YYUH3Cw5v
-	 uKpjJ3wA2c/UV4Db2uDP9HCC0ue/uUTY6bg/OJ13gZwgfhbNjico/2lLuMXButPYtDRdX
-	 JvvjTWnGGU+zRl9u6rkj5VEGjGU7CuvM5EG6xmKBp6rjIW3uk14lF5sbLnpF5hvJDDXMc
-	 XpqMCKybv1N1J7xGFC93oc11qAOw3a3F2k757UGqujM2z0q8WEFGSonT0PD/BhrWGkQ==
+	t=1798426626;
+	b=hcMEe+icRs+8i/S7B19HUnH60mH3Gd1iWpl83L3NiS4F7eNN1t/SrWMNPkysID4rWcX9
+	 i1uN6Y0OC7mrthSPHXADIOVNo+NkBT/jKdHqhhwH/OB6hw0k+yf7dPazNqeJYiGPSjaYA
+	 eiuFIl5Xo32KYxFektsmUUahJAEc9VPHRFd5M5WTapSdMLwFqKsbJgb6PY9W99RYnmdRP
+	 LYQb7pfQmLAEV9a3CXkqK3JorvZReB5fDGPpdyqNrR2bxIZFsPs6cXCWa50KwkOQUfI+T
+	 N1iYU4rhEUxjVQxzIkW1Hws9lwKhTiWtCEY1c3/iTRCcVxv4DkIUw105TfkjmxrP7uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426626;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tH9j8NexVDr+KFBRAJTmFpSiDRD0EQCiZ72H6tNkKjM=;
-	b=r26va6HpXNxbXHqTuO9hM8ENsS9mwfDybIU4JnJK3QmZUCfKmnonSCmzDlK61sUgBsxx
-	 wnSN0+UkteVgTTzWp2ajPKEkdP4jvo3iRWNLInWyxRwE5r97ezxCx+zPTfFp55nJ0PnCQ
-	 LNlBfJIHrzGD34jxN9ZXCfBr8xRASIUVDF5EMD9cf4ziZBpZ+0dbloOYKMtL0JPg1AVbo
-	 SjYfcB2YSxhJYGtDmcXNk9IDFlrBrEy7CdSM67ISugwVFDpkr1YehU7LPO3BA0a53t+xo
-	 YksrFw2HZ5zE6E4t0BoNTqCvgbBr6TYiBPrXPz/O7odvWEVWGCCPOQF1oXYGbQv5Kug==
+	bh=3XJ8i405bRQJvKmOYkHyxUzF7V/E9uz1U+Sm0lwktsk=;
+	b=YoOz6Cfy57eZsU9N8THD6S1q9OIlFlBlN4JJinAkrtysW1A5kgR8qheq2mugP/gyJHad
+	 7Y1BDMtzSFtzWjskcztaxUY0eODAG0X84amT1jEKhZvV/M9jtr4VfZR4Y3zkthBXbx3OH
+	 i338dIcMVqNVANFxWhkmKcgqcUaMCH5TBqR+uygWpK+p2LSWcTqmYfKXT+RG8ngDuAfqz
+	 Z2qTkaEhDWfAb8qHiGNcQsL6WBwEn8WNGJ7Q0vDeU3llT3olMYKNx4pm/cozTpReiSXsA
+	 zNOsZv1yRm8gPQnafmRoWmiXBPeJND/8EX0qEiv2+0B8W61+Kv6LdeymXbcIhv0qEJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfiO5r1F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjQlLmjf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F89660A2621;
-	Mon, 28 Dec 2026 02:57:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF72960A2603;
+	Mon, 28 Dec 2026 02:57:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfiO5r1F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7FF1F000DC;
-	Mon, 28 Dec 2026 02:57:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjQlLmjf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700CD1F000E4;
+	Mon, 28 Dec 2026 02:57:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798426628;
-	bh=tH9j8NexVDr+KFBRAJTmFpSiDRD0EQCiZ72H6tNkKjM=;
+	s=k20260515; t=1798426626;
+	bh=3XJ8i405bRQJvKmOYkHyxUzF7V/E9uz1U+Sm0lwktsk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OfiO5r1FZDnnLJacBs/fObLq2MX9XEbN31ZDSnAFxQI/lTKEW/9a20+bjdW8pPmy+
-	 /OAdonNDmbTkmyY9BIjZRuJ/GbkalA07YGe4H8MdfuQYj/75UuIsHady+6S+gKbfos
-	 PBdejDsG1S/flYPPt4rbmtwZncIHZuUfH5gJ3MgodS2c7TRdZ55085nfWXHn9x0OC3
-	 +XzXpb6jcsQ3+3qyy6ngTxKPgUptgz3epyjYw1K9LZwXgc+FhUbiixkOFyVDi+xNGX
-	 8fxvT2wRYhKP0t8carmuKtLD6WBQaOAWFVbRQdC6RfOOPOYDmzYKBAjopl/FqeA3h6
-	 cc2/lUfoQ4rTw==
+	b=kjQlLmjfc2tppavNYauONkDN5M7O28a16vbi/t4Z2QgUCnRd1+SviKsA/TAsjozUv
+	 VQnAJlKZN6bysFUEJIFKOwNgplEhLAcFKGW4p9Zxkep57Efn+r1J9aYOofzIcLdoNi
+	 74nqLJdhWJ/9DitgtJjGlK/ZoRGxHpt4EYofx/FfW2esJ7rgCaBFficec4EHhcQ0XQ
+	 MWxcBRizx0KlpzaqRSNaXyxOyxEKRQwG3Tl7yvK/eriWNyOfgtpLbqceeVGIZ8vTXX
+	 nzaWvcBgKqTHQ0NzFWRGWWBHxKVLHSbQztUDnREjmgHUPR5WNscs+Eoz0b7+mjaqnv
+	 y78EwnJ3jI72Q==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	linux-scsi@vger.kernel.org,
-	Nick Spooner <nicholas.spooner@seagate.com>
+To: Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
+	Kashyap Desai <kashyap.desai@broadcom.com>,
+	Sumit Saxena <sumit.saxena@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Ian Rogers <irogers@google.com>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Hannes Reinecke <hare@suse.de>,
-	linux-ide@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] scsi: core: Fix cdl_enable sysfs write reporting success on failure
-Date: Sun, 27 Dec 2026 21:56:44 -0500
-Message-ID: <179788642736.1776527.3969271084866476866.b4-ty@b4>
+	Laurence Oberman <loberman@redhat.com>,
+	mpi3mr-linuxdrv.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	Elkin Cruz <elkin@google.com>
+Subject: Re: [PATCH v2 0/3] scsi: mpi3mr: Fix error return, start_time, and timeout check in mpi3mr_bring_ioc_ready()
+Date: Sun, 27 Dec 2026 21:56:42 -0500
+Message-ID: <179788642761.1776527.12810482349897145502.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209181739.10532-1-nicholas.spooner@seagate.com>
-References: <20261209181739.10532-1-nicholas.spooner@seagate.com>
+In-Reply-To: <20261120190031.1587531-1-irogers@google.com>
+References: <20261120190031.1587531-1-irogers@google.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -68,22 +72,33 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 11:17:39 -0700, Nick Spooner wrote:
+On Fri, 20 Nov 2026 11:00:28 -0800, Ian Rogers wrote:
 
-> When the MODE SELECT command issued by scsi_cdl_enable() fails with a SCSI
-> error, scsi_mode_select() still returns a positive SCSI result value and
-> scsi_cdl_enable() passes it back to the caller unchanged. The positive SCSI
-> result ends up being reported to user space as the number of bytes written
-> since sdev_store_cdl_enable() returns any non-zero value it gets from
-> scsi_cdl_enable(). Therefore, the write appears to succeed even though the
-> CDL state of the device was not changed.
+> Split the mpi3mr_bring_ioc_ready() error-handling and retry fixes into
+> three independent patches with individual Fixes: tags as requested by
+> Laurence Oberman:
+> 
+> 1. Return -1 instead of 0 on failure exits in mpi3mr_bring_ioc_ready()
+>    when retval is 0 (such as unrecoverable controller faults, hot-unplug
+>    during reset/diag-save waits, or ready-state faults and timeouts
+>    after mpi3mr_setup_admin_qpair() sets retval = 0).
+> 2. Initialize start_time = jiffies on entry and guard the post-enable
+>    timestamp reset with a boolean flag so pre-enable failures and
+>    subsequent retries never read an uninitialized start_time.
+> 3. Rewrite 'elapsed_time_sec < (mrioc->ready_timeout - 60)' as
+>    'elapsed_time_sec + 60 < mrioc->ready_timeout' to avoid 32-bit
+>    unsigned underflow if a controller reports ready_timeout < 60.
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/1] scsi: core: Fix cdl_enable sysfs write reporting success on failure
-      https://git.kernel.org/mkp/scsi/c/d4e1f3990cec
+[1/3] scsi: mpi3mr: Return error on all failure exits in mpi3mr_bring_ioc_ready()
+      https://git.kernel.org/mkp/scsi/c/d0a062885c2b
+[2/3] scsi: mpi3mr: Initialize start_time on all paths in mpi3mr_bring_ioc_ready()
+      https://git.kernel.org/mkp/scsi/c/d4e537a6a22c
+[3/3] scsi: mpi3mr: Avoid ready_timeout underflow in mpi3mr_bring_ioc_ready()
+      https://git.kernel.org/mkp/scsi/c/393856ff49b6
 
 -- 
 Martin K. Petersen
