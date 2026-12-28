@@ -1,66 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463394;
-	b=EwcRH6ogTlTI8doGNivCMPE96aB5/fIEzUtQNeTaKwT7x8gLM5XiwpeyZnt+GLZsJGDX
-	 EcJQ+bu1Yo67OxoPua9tD2HuDMNvT0/qY6m2E6aDrdxxAc2t5ul100ei26l6zyZtNv8/r
-	 d7LpwrQePf8UqPcL+PNThXLzqv2+w1skyO1HJcEFAAwbFxRrgUhVXJL1tt9nVMiX65Uua
-	 FNGerMkV6VCJxiolBEHURZ4W4mkUr/FuDR6+pSktQuhXMF52WWKG7LUWPPsNTtkELwPe0
-	 nhRayF8cRiL9fB4ASRyNU8KwfNfHwB3sq3TU/d61K2I4VlJaoYz6UY84+C9q/+iFQNA==
+	t=1798463609;
+	b=llww+boqT4jfAZrvLUf37gMdw7fMlH8FEMPxD0I3yx1iVEWkiwHzsLEMOr3T+XUf4BCU
+	 ZKP9Py9YNB1+vZrJ+mjcDORxs7+n7yEhYhIkjtUzHdtOkvF+SmXQFSRfMppIja/53k2Kx
+	 LyZoYo67ZY9NM2OmbcvE6HY3GtBN0vVS4TKQPiSpVysaKxlnOktC6h0xrJYHjJPiLZ3QG
+	 QmAx+6ZHwVrWCH7FY/BHwtR35Dyrpjl7xFlLSBdwY6a/f+NY+VQzj3LDBkLE7A3ws0EhO
+	 WB7RElVsmTWFbUTSnjQTKLKwKanOdPFYsE/Rw8wymFzFQCEgQzioqBkQc/QkOWoImDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463394;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463609;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
 	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
 	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
 	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=LdOSLodph5xHy7JoQomGndO7rSpfhPeU367tb3aOfIc=;
-	b=w6mWrswrD3naJZHoYYQFJuEF3lcLTPv84+n21U7A6s7KGilg9PLT1BX5qQTnKymWTt/N
-	 Fva9tVNWbgu6Q5MA+cx9EqK4/+iHzEQvpEzbwA3TJiz7wKn03KphlW1LdUrJRN5AYK9L2
-	 ZHfcRP6rcE8HJ4jXnXOHqjxfG897MadonCW4hZZE9tAZkmaT8igtfwli66cMAi767wtwh
-	 0ODQ0/9p7eprtsNrSVV5iHSWq7RZS7wq3clfn+rR6Cu/vkKxKCpDioECX/8A9Xp8CygI9
-	 o9VRbx8ONmXPGDTAS3CJGY0urkhfcMxWoKjUr8NcX4f1wbym0JZrTuQq+yHaJWCy7ew==
+	bh=dBERKJGTWntXktt86LPMAV7s0dr9FjQ5+/wGLYALImk=;
+	b=r7dX8562xPB8mfkjko4W/crdQUPxzGjx8+fuqP0WPv7/mLd/lG+PbFafZXSMDRkRLITw
+	 1BM6hTZqg4oHpPsff1GocKq9nyv8FpcjEnpgavRJP4Z/q1/zwJpVK4fbPEiRIm3t6NO74
+	 DIPq82L+hVNAQmyDGNy9p+toq64q08sL4CA9ADOphFsuIM2mtrsS3ZinHGPhMc6FI975S
+	 6BfiSct9dVgQvm3b5KysZgZnQbTsTFYUcGrKLiofEMju/BRgrCRxN6nAE7cn+p5S8AoaX
+	 EQBFcwb1MjQsByxpt5fI41VTk/soNW86jFGFf8OT2OLSoMPQf9OdSgfAd9rWKIvhldw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=U5JEoDXB;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=KU4WaxRV;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF1C606A31F;
-	Mon, 28 Dec 2026 13:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF1C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C36606A686;
+	Mon, 28 Dec 2026 13:13:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C36606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=U5JEoDXB
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=KU4WaxRV
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jycBR0rFyz5BNS0;
-	Mon, 28 Dec 2026 21:09:51 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jycGS0vw3z8Xrr9;
+	Mon, 28 Dec 2026 21:13:20 +0800 (CST)
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jycGJ5tDhz5B1KQ;
+	Mon, 28 Dec 2026 21:13:12 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798463391;
-	bh=AgJCuetMMBGWzIzH5MUpDdJIr81yL/cl3QVFumzkezQ=;
+	s=z202610; t=1798463592;
+	bh=eOxe0X4s4/OtExptNlns3VHX9h+jl47LqBjs25p6syI=;
 	h=Date:From:To:Cc:Subject;
-	b=U5JEoDXBfqjAUxzmo/9XVm0KK+SCbfN5+y5nuNEn3W2D7npJGLpQGmplXRGOFq7lz
-	 P6am7ZwxlgavraxPl+SrQqtX8uRAa6+dHWMecSEBkjoJ7deR2ivAzSAK3QojGKueHd
-	 4Ain2vDbnNDbLs5tjmbUFa69qwILY5KJSgXa6iZMjndDMZPxg4vwQJlBTW0TrxbFIS
-	 S46Zer1KuT7rvGZVdSNAgLEMIfBweKI7VK1cbrMg2WH9CeJNJLmlJYxu7lLR/A5Bsb
-	 7JhiWEz2XQ0NwLgQ0r/FonJGn0RiBREsI5PI7KyRSzZHtmdg0ip7NPx6Ncone2A1C6
-	 tnCiUBdrj4SpA==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6BSD9gR5006930;
-	Mon, 28 Dec 2026 21:09:42 +0800 (+08)
+	b=KU4WaxRVVoK7Sjq84oszBmBC6oSyS8fdJE2o5QtTq4zzvDLgCpfcct6+U032BlzDd
+	 kmStL4Kcac6wSmEwpKx155XAL8dCzcOCEAf+vTiTHirmZ26osYyeCx9UwHcOmAcuCj
+	 LUl4sCxXyvuM3dtla81ksmnn8I1pv6wl/JrFNYOLuMRbGGnqaT0nNlSzBSabQI5/kW
+	 ht80G0/vyLS+u78sT8Gm64hwgYtRH6zwstcsQ1KNjDhyePhT9xdhtOwXWsUQn7owqg
+	 FPtC4/i/RJkfu7T0/8HWX3wbtI99j9jg+ogkxlfLyb6EWoR6Q82qAqyT9V6utpQHNJ
+	 c2surEecpqKTg==
+Received: from xaxapp05.zte.com.cn ([10.99.98.109])
+	by mse-fl2.zte.com.cn with SMTP id 6BSDD7TP001583;
+	Mon, 28 Dec 2026 21:13:08 +0800 (+08)
 	(envelope-from shao.mingyin@zte.com.cn)
 Received: from mapi (xaxapp04[null])
 	by mapi (Zmail) with MAPI id mid32;
-	Mon, 28 Dec 2026 21:09:45 +0800 (CST)
-X-Zmail-TransId: 2afb6b325f991f5-c2ccd
+	Mon, 28 Dec 2026 21:13:10 +0800 (CST)
+X-Zmail-TransId: 2afb6b326066922-c83f5
 X-Mailer: Zmail v1.0
-Message-ID: <20261228210945920wcnXS_d-BUw357PA33c9l@zte.com.cn>
-Date: Mon, 28 Dec 2026 21:09:45 +0800 (CST)
+Message-ID: <20261228211310904VC-i7DADc3z0e8OIKI8PL@zte.com.cn>
+Date: Mon, 28 Dec 2026 21:13:10 +0800 (CST)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -74,73 +80,84 @@ From: <shao.mingyin@zte.com.cn>
 To: <mkp@kernel.org>, <linux-scsi@vger.kernel.org>,
         <target-devel@vger.kernel.org>
 Cc: <James.Bottomley@HansenPartnership.com>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIXSBzY3NpOiB0YXJnZXQ6IGNvcmU6IHJlcG9ydCB1bml0IGF0dGVudGlvbiBpbiBub24tY2xlYXIgbW9kZQ==?=
+Subject: =?UTF-8?B?W1BBVENIXSBzY3NpOiB0YXJnZXQ6IGNvcmU6IHN0b3JlIHRoZSBtb3ZlZCByZXNlcnZhdGlvbiBzY29wZSBvbiB0aGUgbmV3IGhvbGRlcg==?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BSD9gR5006930
+X-MAIL:mse-fl2.zte.com.cn 6BSDD7TP001583
 X-TLS: YES
 X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Mon, 28 Dec 2026 21:09:51 +0800
+X-SOURCE-IP: 192.168.251.13 unknown Mon, 28 Dec 2026 21:13:20 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B325F9F.000/4jycBR0rFyz5BNS0
+X-Fangmail-MID-QID: 6B326070.000/4jycGS0vw3z8Xrr9
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-core_scsi3_ua_for_check_condition() uses the head flag to indicate that
-it reported a unit attention.  When emulate_ua_intlck_ctrl is not
-TARGET_UA_INTLCK_CTRL_CLEAR, it records the highest priority unit
-attention and leaves it on the list, as SPC requires, but breaks out of
-the loop without clearing head.  The function therefore returns false
-and translate_sense_reason() completes the command with SAM_STAT_BUSY
-instead of a CHECK CONDITION carrying the unit attention.
+core_scsi3_emulate_pro_register_and_move() keeps the scope and type of
+the existing reservation in the destination registration, as SPC
+requires when the SCOPE and TYPE fields of the received command are
+ignored.  It reads the scope from pr_res_holder->pr_res_type instead of
+pr_res_holder->pr_res_scope, and stores it in pr_reg, the registration
+of the I_T nexus that issued the command, instead of dest_pr_reg, the
+registration that becomes the new reservation holder.
 
-A Linux initiator requeues commands completed with BUSY, so a retry hits
-the same uncleared unit attention and gets BUSY again.  The condition is
-not reported as CHECK CONDITION, and commands that hit it keep failing
-until another path clears the unit attention.
+After a move, the released registration is left with the reservation
+type value in its pr_res_scope field while dest_pr_reg is not assigned
+the old scope.  If that released registration is still registered and
+later becomes the destination of another REGISTER AND MOVE, it becomes
+the reservation holder with that bogus scope, and a subsequent RESERVE
+or RELEASE with the matching type and LU scope is completed with
+RESERVATION CONFLICT instead of succeeding.
 
-Clear head in the branch that reports the unit attention without
-clearing it.
+Read pr_res_scope for the scope and store it in dest_pr_reg.
 
 Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Cc: stable@vger.kernel.org
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
 Tested on 7.4.0-next-20261221 (742bc5bf1c12, QEMU/TCG x86_64 guest) with
-a test-only kernel hook that fills a device entry with a POWER ON unit
-attention and calls core_scsi3_ua_for_check_condition() with
-emulate_ua_intlck_ctrl set to both NO_CLEAR and ESTABLISH_UA.  The
-unpatched kernel returns false with the unit attention still queued, so
-translate_sense_reason() completes the command with BUSY; the patched
-kernel returns true with the same sense code while leaving the unit
-attention queued, so it completes with CHECK CONDITION:
+a test-only kernel hook that creates a loopback TPG through configfs,
+fabricates the sessions, ACLs, device entries and two existing PR
+registrations, and calls core_scsi3_emulate_pro_register_and_move() from
+A to B and back to A before issuing a normal RELEASE from A.  The
+unpatched kernel leaves the moved-back holder with scope 1 (the WRITE
+EXCLUSIVE type value) and RELEASE fails with RESERVATION CONFLICT; the
+patched kernel succeeds and clears the reservation:
 
                             unpatched              patched
-  return value              false                  true
-  key / ASC / ASCQ          0x6 / 0x29 / 0x00      0x6 / 0x29 / 0x00
-  unit attention queued     yes                    yes
+  RELEASE sense reason      RESERVATION CONFLICT   success
+  holder after RELEASE      present (scope 1)      absent
 
-Both modes showed the same result.  The command, device, session and ACL
-objects were fabricated by the hook; no real fabric or initiator was
-exercised.
+The command, session, ACL and registration objects were fabricated by
+the hook; the real configfs TPG only supplies the dependency item, and no
+real fabric or initiator commands were exercised.
 
- drivers/target/target_core_ua.c | 1 +
- 1 file changed, 1 insertion(+), 0 deletions(-)
+ drivers/target/target_core_pr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/target/target_core_ua.c b/drivers/target/target_core_ua.c
-index ea97b05d47ab..787e929a1eff 100644
---- a/drivers/target/target_core_ua.c
-+++ b/drivers/target/target_core_ua.c
-@@ -231,6 +231,7 @@ bool core_scsi3_ua_for_check_condition(struct se_cmd *cmd, u8 *key, u16 *code)
- 		 */
- 		if (!dev_ua_intlck_clear) {
- 			*code = scsi_sense_code(ua->ua_asc, ua->ua_ascq);
-+			head = 0;
- 			break;
- 		}
- 		/*
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 7b0a32876610..04c755b075ef 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -3473,7 +3473,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	 * b) Ignore the contents of the (received) SCOPE and TYPE fields;
+ 	 */
+ 	type = pr_res_holder->pr_res_type;
+-	scope = pr_res_holder->pr_res_type;
++	scope = pr_res_holder->pr_res_scope;
+ 	/*
+ 	 * c) Associate the reservation key specified in the SERVICE ACTION
+ 	 *    RESERVATION KEY field with the I_T nexus specified as the
+@@ -3529,7 +3529,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	dev->dev_pr_res_holder = dest_pr_reg;
+ 	dest_pr_reg->pr_res_holder = 1;
+ 	dest_pr_reg->pr_res_type = type;
+-	pr_reg->pr_res_scope = scope;
++	dest_pr_reg->pr_res_scope = scope;
+ 	core_pr_dump_initiator_port(pr_reg, i_buf, PR_REG_ISID_ID_LEN);
+ 	/*
+ 	 * Increment PRGeneration for existing registrations..
 
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-2.43.0
+2.34.1
