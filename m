@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798465984;
-	b=SD3D5YKqfALLOaNJSuBbOiqZRW8yBA+SAG6Sc2vyAupfI9WfYm/NFtOB6lMl/z28ftdQ
-	 /jqC09uE5wV4M4XNZnSgTWGZ/gd2Enly5dW9wVL4UyODjKL0BWng6S+IG0keI7SSLLY9e
-	 ePC6o4Ur8J5OFtChyTweuPEzqmobNuyuuYqA4o8NwxEq0MN577tv636Px6HapCTUWWTMl
-	 44Is7DNRB9xxXCtCV3UJn8WLeA+kcPC0ipLMs5sED7AOi/OqsyW7rBTwnv3G6c/ZlnrOw
-	 OOpcYnHTmWYZ3aADxyOcwXjynDeLXo7dD+ABvQwlrd4nasqY0MyCR5ooETyXRV2kpzA==
+	t=1798466766;
+	b=cj5fBA0Y+EtkKPuqPYkx/pb++HytPdhHTuTiMcfihHaFm0b42Mvn/rMPw6FG7Z4mK2UI
+	 okWV+JNvcfQULJSjzW0GQYcXeM7tWPtfdeJ4v0msBIFgF6+bzL0Em9/dvOFEAAnCRJxOZ
+	 2KK+9bVBsl8vU5ArOf4Ea3AOVQEzSxl3MkB1GAYjxgiStCt+IN1GAbzgPgB2pohhfCai8
+	 dYF8LdP5bokHflb0HgqyT1XSal68HNuvzUqql+wvn77I7SViMkUx0ofgq1SzXYMvkwu8T
+	 4vsH5wsimtXRe+MLI7RWJL2pGG9mxpqiEvuDPU9tOQ2w+2It3NQm7EaQTQC0edz2FWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798465984;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=KQLzWUwy2cDXkJH8TBQOIKiShJwwUPmDvtNlXHppeY0=;
-	b=U6VipgvTvF6iIGn++GQ4KLIciWItprc2yAlGuLw1jJDxYKI2DTqzN6e0h6RM/RGDlewK
-	 nM21DGCiYTSPItj/DQMxfHTm/uLHmBVV3U81TrMevv5s32ze+w+3m3kCb6gJ4z3ZcInzM
-	 s/oBC3IPo0agxpDg9bk9TyfbySxq5D37unlJfM8q8RVjEPZVF1cDtRiubXFQpUHIbqgOV
-	 v8TcQyLRKx2rnFg6SsIWmZoR6X8QS4bOEl7g/1ma8N/3yzlzzmLde+ib2PNE09ile85g2
-	 Zyhb16A5aKYglk7wxs3crtmv+TcKBnJV3ldKSXXQWpylY/1lbuiwjOYMYgRdvYSBClg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466766;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=p0yVgAwTOCcYp3uRwOf/s1B1eRM2ZIGpgHD6+s2EMpI=;
+	b=IjgY9gCR+gufNTUNwHRKUs3jDIOopKhULZJefW1MKEjwfm3gWrz1Sl36QmVEDCkqrELp
+	 Y55dRXSJDdVlXYxP1SYHV9N0d7BcS33pa7O2sPFMpYJgccvIP88HcLe0JYLgVnPveuguF
+	 QEqF3K9q+reTJCpQVumDlNNexMAFa2vwV8u7nuoPuSOAgDMI29d8tHkKQ6kixoQqQzRen
+	 CcJCUYbOWbE2u9WUaQ8amvMifrZwG3BcpgCyW3gl+Ua8akdeecQ2rSmhH34TOiplgt24+
+	 m3XeaWIihs4+RAzBytJGWzxD71VEUeOY+5hkwzFqdbZAx9kVeezrFZCq1gV2CSt+h6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="Evv/5uMW";
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBqgyVRj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801D5606A682;
-	Mon, 28 Dec 2026 13:53:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 801D5606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECE4606A31F
+	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 14:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=Evv/5uMW
-Received: from mxct.zte.com.cn (unknown [192.168.251.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jyd8G10v0z8XrrZ;
-	Mon, 28 Dec 2026 21:53:02 +0800 (CST)
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jyd874nZGz5B7RN;
-	Mon, 28 Dec 2026 21:52:55 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798465975;
-	bh=dlrBWN5Rg42nszAa12GoEb+OZJYOuFSdNJucZZTb2dE=;
-	h=Date:From:To:Cc:Subject;
-	b=Evv/5uMWO96NRgN3oX+Sdv9ijHtteEO/7J/8m7JUEbzjcA88XXEW+YNOvSBBVy5J3
-	 6VNNDLNeY2niUGW0eUGQyvXmcRe7+tCdxCagjlVbH6CdPNpDMuHa1IwfF9EgKdHysG
-	 OZsAL9q1KSAJdWcZcUPFd51TLkJU/FnkRdca4wL09iE5PgMWgc41UycQp0OkqymSAj
-	 AJI4kfaEtItvVAyY4W5AJlNVMYnbqStfOC7zxnt/Br7KTpHxIgW+7Ziy0HJKE/RCDV
-	 3KxTPQMabelWiu7epEDq+Ts+1EFyLTpCg85pNiQ5AzT8PfIUv6jpo7+w0nu+kbkHPY
-	 PYGjPb+DFmkqg==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl1.zte.com.cn with SMTP id 6BSDqoxf029012;
-	Mon, 28 Dec 2026 21:52:50 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Mon, 28 Dec 2026 21:52:53 +0800 (CST)
-X-Zmail-TransId: 2afb6b3269b5fcf-fba6f
-X-Mailer: Zmail v1.0
-Message-ID: <20261228215253432BuzjLVId7ebmFuW8n9wn9@zte.com.cn>
-Date: Mon, 28 Dec 2026 21:52:53 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBqgyVRj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D3121F000DA;
+	Mon, 28 Dec 2026 14:06:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798466765;
+	bh=p0yVgAwTOCcYp3uRwOf/s1B1eRM2ZIGpgHD6+s2EMpI=;
+	h=From:To:Cc:Subject:Date;
+	b=RBqgyVRjCxZHBTbGCeIRwtNtbcAEcsFlWNe/HGaCY+hMJ8XDOOLZAhy20vFc5x6Li
+	 0jNLW+GtQWM9rFmGYn//yePTZlx95SseXSgosvNDdOoglxlSzLZ6XRcbzNeLoszmvQ
+	 1KGFB1mzAmR9knS+TRwI/lfzFi3NKVXa2JV3orFLZN53adFKT7EHBqunSjOyfrBrgg
+	 +Qt0f3pnu5KNiygLOZeBlSju35JYsTvCkoDHaAnRHu17gu8cAUx/kDNQsWgQIhgujJ
+	 radvW54xLRDQbmS8xhDmiYn1w6IQ72isHhGZl/pmhhPvy06x+5zmb1vSeRP7LW9N3a
+	 T5P3s6OF0BdiA==
+From: Sasha Levin <sashal@kernel.org>
+To: James Bottomley <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: Anil Gurumurthy <anil.gurumurthy@qlogic.com>,
+	Sudarsana Kalluru <sudarsana.kalluru@qlogic.com>,
+	linux-scsi@vger.kernel.org
+Subject: [PATCH] scsi: bfa: Mark driver as BROKEN
+Date: Mon, 28 Dec 2026 09:06:04 -0500
+Message-ID: <20261228140604.330126-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -75,83 +57,42 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <mkp@kernel.org>, <linux-scsi@vger.kernel.org>,
-        <target-devel@vger.kernel.org>
-Cc: <James.Bottomley@HansenPartnership.com>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyXSBzY3NpOiB0YXJnZXQ6IGNvcmU6IHJlcG9ydCB1bml0IGF0dGVudGlvbiBpbiBub24tY2xlYXIgbW9kZQ==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BSDqoxf029012
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 192.168.251.13 unknown Mon, 28 Dec 2026 21:53:02 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B3269BE.000/4jyd8G10v0z8XrrZ
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+bfad_im_queuecommand() is built with DEF_SCSI_QCMD(), so it takes
+bfad_lock while holding the SCSI host_lock. bfad_iocmd_lunmask() holds
+bfad_lock while bfad_reset_sdev_bflags() takes host_lock, so a LUN mask
+enable or disable from the bsg vendor interface that races with I/O can
+deadlock.
 
-core_scsi3_ua_for_check_condition() uses the head flag to indicate that
-it reported a unit attention.  When emulate_ua_intlck_ctrl is not
-TARGET_UA_INTLCK_CTRL_CLEAR, it records the highest priority unit
-attention and leaves it on the list, as SPC requires, but breaks out of
-the loop without clearing head.  The function therefore returns false
-and translate_sense_reason() completes the command with SAM_STAT_BUSY
-instead of a CHECK CONDITION carrying the unit attention.
+Fixing this means changing the locking of the I/O path, and that needs
+testing on an adapter. The card was last produced in 2013 and nobody
+seems to run it anymore.
 
-A Linux initiator requeues commands completed with BUSY, so a retry hits
-the same uncleared unit attention and gets BUSY again.  The condition is
-not reported as CHECK CONDITION, and commands that hit it keep failing
-until another path clears the unit attention.
+Make the driver depend on BROKEN as a first step towards removing it. If
+anyone still uses it, they'll notice and can speak up. If nobody does, it
+can be removed in a release or two.
 
-Clear head in the branch that reports the unit attention without
-clearing it.
+Found with slockdep, a static lock-order checker.
 
-Fixes: 325c1e8b248e ("scsi: target: Fix handling of removed LUNs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Changes in v2:
-- Fix the Fixes tag: the BUSY regression was introduced by
-  325c1e8b248e ("scsi: target: Fix handling of removed LUNs"), not by
-  the initial LIO target import.  No code changes.
-
-v1: https://lore.kernel.org/all/20261228210945920wcnXS_d-BUw357PA33c9l@zte.com.cn/
-
-Tested on 7.4.0-next-20261221 (742bc5bf1c12, QEMU/TCG x86_64 guest) with
-a test-only kernel hook that fills a device entry with a POWER ON unit
-attention and calls core_scsi3_ua_for_check_condition() with
-emulate_ua_intlck_ctrl set to both NO_CLEAR and ESTABLISH_UA.  The
-unpatched kernel returns false with the unit attention still queued, so
-translate_sense_reason() completes the command with BUSY; the patched
-kernel returns true with the same sense code while leaving the unit
-attention queued, so it completes with CHECK CONDITION:
-
-                            unpatched              patched
-  return value              false                  true
-  key / ASC / ASCQ          0x6 / 0x29 / 0x00      0x6 / 0x29 / 0x00
-  unit attention queued     yes                    yes
-
-Both modes showed the same result.  The command, device, session and ACL
-objects were fabricated by the hook; no real fabric or initiator was
-exercised.
-
- drivers/target/target_core_ua.c | 1 +
+ drivers/scsi/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/target/target_core_ua.c b/drivers/target/target_core_ua.c
-index ea97b05d47ab..787e929a1eff 100644
---- a/drivers/target/target_core_ua.c
-+++ b/drivers/target/target_core_ua.c
-@@ -231,6 +231,7 @@ bool core_scsi3_ua_for_check_condition(struct se_cmd *cmd, u8 *key, u16 *code)
- 		 */
- 		if (!dev_ua_intlck_clear) {
- 			*code = scsi_sense_code(ua->ua_asc, ua->ua_ascq);
-+			head = 0;
- 			break;
- 		}
- 		/*
+diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
+index ba5d85be85267..ca444a26d3b43 100644
+--- a/drivers/scsi/Kconfig
++++ b/drivers/scsi/Kconfig
+@@ -1524,6 +1524,7 @@ config SCSI_BFA_FC
+ 	tristate "Brocade BFA Fibre Channel Support"
+ 	depends on PCI && SCSI
+ 	depends on SCSI_FC_ATTRS
++	depends on BROKEN
+ 	help
+ 	  This bfa driver supports all Brocade PCIe FC/FCOE host adapters.
+ 
 -- 
-2.27.0
+2.53.0
+
