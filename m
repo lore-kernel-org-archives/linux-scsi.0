@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490995;
-	b=QgByrsk0mMzv1kOaO2wA0Faqts1eF9xRWp1FEYOpwPc19btb6WCgtDZc2qaVcxg+65zd
-	 +hu/P17/DXLfDe+5XOGAHRhafbvA45aNTL+OXpfDz7Va3U0Ja87eciC9xNfUMw9/vcoCN
-	 2oLk3Q3EonFTlBvDpQOXtf5dkADtcv1DxjiOOzqYcL7R1fBLLZFrJaxR7d5soUi1V87ER
-	 DJlwIIZmIRQTrEikvnhj+hbdZe9TaRIYp2QMqa3nouTH95DKoh/9XmeQ/V/ZP5M2RZjNi
-	 PMkQUUL5G1D+BLPSRTcJtpvdO75bn9bdoy6MoLILmWJiOgYgvV8n0pXBtVvwniNlA3w==
+	t=1798491023;
+	b=AU7sfi9jLcPckRvQpyUsVuMj0eq74tO2aJKr1xP/gevJMnHXvrq8Rn/BYZLVcU6vPLU/
+	 2QiCtwd57rOw/yUwW9tETHRuyRHHTm8smvaE8NOys9YYISuOn191yyzcqGG4EZE6KporF
+	 xCqf4yI30ZFFi6HrZJ0YQ1c1mxb13qv34EmbHjHZKRn7vrFGDHScV9I9XPUoSv9sjB7Hu
+	 tY9CoJfvEGa07rfYe3OskIbCXbUo/VA47aZiJeqUhd/933d8wsSWjrrtuKEc6SBuC8KeE
+	 bmdEROGF/4C1rkOWag1/z2X9TsluBkP9za91rkVzvPlFSEUC6cmscvHFHUqdo5oSQlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490995;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zno1Aj/RuTKg6GNpQhylw8TuDxeqC9KX8K3GHedKrTE=;
-	b=CEp95DmLMWUGqYZildW4gs36vD4PIKYlpg+F3ztzOJSLlmj8/wXIBjeYWTwjRNWvJnmj
-	 KIQxbXSKrbSo2gipHOVh7bRVOn/6t4ziMXE0ewQH+bDI8Oo2GCSem+NUifg2PoYgyM4jz
-	 EXh7GlFLfFVt8FaOYK+JA+nehYtp6njBPSO/7B8T7zbBkcsJIjuVL8o+k8PfeH2DKhQ1H
-	 6G83wwBsKDK/z1ZCKARBEwOI+AgOhX5VgyNtUdIPqQKrPt8bkMNAS+64RuwCG9frpTgd5
-	 fbpLj2tA9FgoavXtfA20kJxnATMzqqbijDabXIbAzXOhEP+TiRLkttWRdm0gL9i0WPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491023;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=DdR+ynoTUCADhPWH90sXD37+h4GI6Awkkq4Bv3c26gs=;
+	b=E+mrHkOTjJnlygPGqqzFBEDU1G4OLz5oWvkgWNMFkI5DYcwjwJBP30nMZAPHFSSmI0WU
+	 e4IxU0rZW5p8h+ttjk6Fvbf5CI+QYJGu496qTch+pG9MWXxJAjHRF/PwEfxg9uhBqbjEH
+	 +8fX5u592A8d5ewVDjlcrEt42slepgnU9C+LmQImaOKCnCkSEgpDarWiY9sM30kavAcL7
+	 Qb3ko+SMgXQkLBwldAbQvtj1WCxn/FNRrKBf4bYnZ7L1BqShK1ZxlId1Ic7HKny45eTWS
+	 CjZZIqgqhVnPiFBoE3uGa9tcIECXlNgTcKT8lrlndEU/6G1DiSuBvhCv8sVZX0ZBvvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=HOVJJcbw;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E369A606A335
-	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 20:49:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E369A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=BeoN8Xew;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 738AA606A31F;
+	Mon, 28 Dec 2026 20:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 738AA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=HOVJJcbw
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55ca0025c1so881464866b.0
-        for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 12:49:53 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=BeoN8Xew
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1798490992; x=1799095792; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zno1Aj/RuTKg6GNpQhylw8TuDxeqC9KX8K3GHedKrTE=;
-        b=HOVJJcbwlBigacc9cYIk4n76Ee2mqY/05CdRcWUsUTvQy+Rx6M6qPpTJevtaHoWtRC
-         JKCVgh/gUbrDPhbC96JTngh0dbSdpK6vurS8geEt9ex7Fg1efkl5Mr38Co/RGhYrYwjK
-         YFSVRtnvkiehdMaL3vbRQWaDyGmVjM87tHo8s=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798490992; x=1799095792;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zno1Aj/RuTKg6GNpQhylw8TuDxeqC9KX8K3GHedKrTE=;
-        b=cZrD3nfrmXfu7EViy1MTbht4udCFajul7cdDDDbTtXRMu1oR4hOsgni1J+F6fY8KGW
-         qaKU+fOEK5y39w25kb37SYyk8nGMG95l2Ctniyjrvl/C2/363ZoqbjHG0Il0wR+pxL0w
-         3+Eo0MMG3UGbwnxM2mSoR5HHnJYD2tomlSn/nFapIMQ9DPxUBHhniXnVF7NwVaHvB+sY
-         802MjeX9YGwKCLXjJwvKqlLPckZ8dlkuRXOXl8eEQmfDpFLRRDMZr795VtrhS2Jzk06+
-         Z/8mhxQGW+G61ewj6YFN+3GpggU6fyY7Xl6PrDgEHd0Mjgv+hhw/cdp9TE5gVtwPtuH6
-         H1lQ==
-X-Forwarded-Encrypted: i=1; AL+hErH67lOoNVKpMDC0lI/+qKIIXFRz+IyRiMg0L3Dq+1x9ozxdq3cYBOplFhciRIDI4N6ksxwamiBBZ6Oa@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVEDyZLLfZRAzkFIqjKcJGs3gD4uqGqDcLSQF3y9+hcN80LMgM
-	aCQEdsS9QC+tf0WUDnyaIPzjBMEkrczzEvQu8LVxw1U71+sDTbdi6LTAEN7B3UbYtTd4Bm9uW+4
-	s5UMU+IA=
-X-Gm-Gg: AZFdTZcGj139VwaLVdudRqbfdstfLyCKOhtCwiywyQifWvA44fJeYhgZYFj6CKgUSo9
-	8PDZL21DWyP5p0fL9RvA7lYEhYrcHFhg/H0G1ygUKfl327rft852DUk/XsdaypywNpkR7vxF7hT
-	Rj+RyGtk4asy0c7Qci2Q4X6ozrXNw+oL7rdgSTDla5STNR7eeL1+5Bt9s+q6F3f2LncwcrimNX7
-	AXGbPxZZ+icEhr2eAgsuUnZ3W3H0t9laAxPh1NKGubF21SbCox0U8ljrW8mhWz3aiBgdGWGnXrl
-	2flkIXGp6gzDk8w86fmuDv9hrfJfx5fXmWON/99XwexHydbju6Z1LmCR/cWv0NaDJwAPZZX1t7j
-	mf5spEaNBR34UT3p2J0aFANFmsgDi2+/WsiLFJd7a0b61ThRaxtG3gNMlYsbkNm5e74gcS8EoZN
-	6IZB9jgAOeCXqvfrBMQKOaVogdnKILbvy5WnK6uMvhqcB4WU2eABSPfgbHuDT2Qszps44tjZwHI
-	86r/IwpDLVOuWtWvEafeSskuy8Xxejq31TxeK7g0eontCW8rnw4jzyyQbrxJxJgJXf+8/B0O4Jc
-	wWkiABRy4ChXbskxvckcKEPeq6N4TCiCF2/eVfxIzPY1dl3xI4/+nUcWWY0XEvrbNF/iGS2PIYx
-	PIPSO3zjZhLQcanRGUnHP3YSo
-X-Received: by 2002:a17:907:3e99:b0:c3f:c878:7c1d with SMTP id a640c23a62f3a-c59ea7d3b51mr1300613966b.9.1798490992269;
-        Mon, 28 Dec 2026 12:49:52 -0800 (PST)
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com. [209.85.218.45])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca67esm818297566b.26.2026.12.28.12.49.51
-        for <linux-scsi@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 12:49:52 -0800 (PST)
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c59a3761303so862304266b.3
-        for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 12:49:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHRoirGXuG/N2xzCnccjfkQWp+Vu7ZJUNu/3TK2FIqB+f+D8Jhh7uVeyc4THI9q1jRSpsaiOMwtSlyv@vger.kernel.org
-X-Received: by 2002:a17:907:9408:b0:c56:397a:cbdd with SMTP id
- a640c23a62f3a-c59ea805172mr1391872366b.23.1798490991832; Mon, 28 Dec 2026
- 12:49:51 -0800 (PST)
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=DdR+y
+	noTUCADhPWH90sXD37+h4GI6Awkkq4Bv3c26gs=; b=BeoN8XewQV+a+KPCBmncZ
+	lDBBIdsWLueZzuG76hItAH9er2hk+Vz4JGvZt0B/Y2wTVDVvbcCBz7AhYpIMiZE7
+	PHq+a+3S+2gkP+MFcoDAMUfdS51858mDTmQe/J50L/CZSJUHAKO7umTKgMslCHDU
+	i8rgzwrRVbqbMfzLbMUiQY=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQDHILaGyzJr78gqAA--.20199S2;
+	Tue, 29 Dec 2026 04:50:14 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Nihar Panda <niharp@linux.ibm.com>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: zfcp: Take erp_lock before port_list_lock on incoming events
+Date: Tue, 29 Dec 2026 04:50:07 +0800
+Message-ID: <20261228205007.69372-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -94,38 +65,168 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <4752c5e1559c67dd17e574a69055b11af39b6c6e.camel@HansenPartnership.com>
-In-Reply-To: <4752c5e1559c67dd17e574a69055b11af39b6c6e.camel@HansenPartnership.com>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 28 Dec 2026 12:49:34 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wg7_XYxWz6au104XOffJ77exZHzSaEsMNVcgWXYW2VOwA@mail.gmail.com>
-X-Gm-Features: Aa3M54rRcj563cxATNrXSdFUfhoT3HC7m96--hjKDDoYfJ7tiSYQIDAvzoQQGHo
-Message-ID: <CAHk-=wg7_XYxWz6au104XOffJ77exZHzSaEsMNVcgWXYW2VOwA@mail.gmail.com>
-Subject: Re: [GIT PULL] SCSI updates for the 7.4+ merge window
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-scsi <linux-scsi@vger.kernel.org>, 
-	linux-kernel <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQDHILaGyzJr78gqAA--.20199S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3Ww4xCw1fKr47XFykCrW5GFg_yoW7uF1UpF
+	s3tFyay3yjvay09r43AFWDCr4Fgw4F93y0yayjkw1S9FyUJF1avr9rJasa9F90yr1DW3sr
+	AFZ0q3WDAFnrJrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6r
+	W5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6F
+	1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
+	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
+	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
+	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUVqg4UUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-On Sat, 26 Dec 2026 at 08:51, James Bottomley
-<James.Bottomley@hansenpartnership.com> wrote:
->
-> John Garry (29):
->       libmultipath: Add initial framework
+The RSCN, WWPN and port-closed handlers can request port recovery
+while holding port_list_lock for reading. The recovery helpers take
+erp_lock for writing, reversing the order used by adapter recovery.
 
-So I've merged this, but lib/Kconfig seems broken:
+For example, commit 242ec1455151 ("scsi: zfcp: fix scsi_eh host reset
+with port_forced ERP for non-NPIV FCP devices") added a path where
+the SCSI error handler holds erp_lock and tries to read the port
+list. On s390 this process-context reader can queue behind a writer
+such as zfcp_sysfs_port_remove_store(). The writer waits for the
+incoming event handler, which in turn waits for erp_lock.
 
-+config LIBMULTIPATH
-+       bool "MULTIPATH BLOCK DRIVER LIBRARY"
-+       depends on BLOCK
-+       help
-+         If you say yes here then you get a multipath lib for block drivers
+For an RSCN, take erp_lock before walking the list and use the
+internal port reopen helper. For individual ports, hold a device
+reference across the recovery request and release port_list_lock
+before taking erp_lock.
 
-why is it screaming? Why does it have a question or a help text at all?
+Fixes: ecf0c7721b10 ("[SCSI] zfcp: Replace global config_lock with local list locks")
+Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+---
+ drivers/s390/scsi/zfcp_erp.c | 17 +++++++++++++++++
+ drivers/s390/scsi/zfcp_ext.h |  2 ++
+ drivers/s390/scsi/zfcp_fc.c  | 28 ++++++++--------------------
+ drivers/s390/scsi/zfcp_fsf.c | 10 ++++++++--
+ 4 files changed, 35 insertions(+), 22 deletions(-)
 
-This should be purely something that any multipath users would ask for
-with "select", no?
+diff --git a/drivers/s390/scsi/zfcp_erp.c b/drivers/s390/scsi/zfcp_erp.c
+index adfe15f5cb42..9b646d51646b 100644
+--- a/drivers/s390/scsi/zfcp_erp.c
++++ b/drivers/s390/scsi/zfcp_erp.c
+@@ -654,6 +654,23 @@ void zfcp_erp_port_forced_reopen_all(struct zfcp_adapter *adapter,
+ 	write_unlock_irqrestore(&adapter->erp_lock, flags);
+ }
+ 
++void zfcp_erp_port_reopen_disconnected(struct zfcp_adapter *adapter,
++				       int clear, char *dbftag)
++{
++	unsigned long flags;
++	struct zfcp_port *port;
++
++	write_lock_irqsave(&adapter->erp_lock, flags);
++	read_lock(&adapter->port_list_lock);
++	list_for_each_entry(port, &adapter->port_list, list) {
++		if (port->d_id)
++			continue;
++		_zfcp_erp_port_reopen(port, clear, dbftag);
++	}
++	read_unlock(&adapter->port_list_lock);
++	write_unlock_irqrestore(&adapter->erp_lock, flags);
++}
++
+ static void _zfcp_erp_port_reopen_all(struct zfcp_adapter *adapter,
+ 				      int clear, char *dbftag)
+ {
+diff --git a/drivers/s390/scsi/zfcp_ext.h b/drivers/s390/scsi/zfcp_ext.h
+index cafdeaf29195..627caab2c003 100644
+--- a/drivers/s390/scsi/zfcp_ext.h
++++ b/drivers/s390/scsi/zfcp_ext.h
+@@ -78,6 +78,8 @@ extern void zfcp_erp_port_shutdown(struct zfcp_port *, int, char *);
+ extern void zfcp_erp_port_forced_reopen(struct zfcp_port *, int, char *);
+ extern void zfcp_erp_port_forced_reopen_all(struct zfcp_adapter *adapter,
+ 					    int clear, char *dbftag);
++void zfcp_erp_port_reopen_disconnected(struct zfcp_adapter *adapter,
++				       int clear, char *dbftag);
+ extern void zfcp_erp_set_lun_status(struct scsi_device *, u32);
+ extern void zfcp_erp_clear_lun_status(struct scsi_device *, u32);
+ extern void zfcp_erp_lun_reopen(struct scsi_device *, int, char *);
+diff --git a/drivers/s390/scsi/zfcp_fc.c b/drivers/s390/scsi/zfcp_fc.c
+index 05d081297879..12ec54fa9ebd 100644
+--- a/drivers/s390/scsi/zfcp_fc.c
++++ b/drivers/s390/scsi/zfcp_fc.c
+@@ -272,18 +272,9 @@ static void zfcp_fc_incoming_rscn(struct zfcp_fsf_req *fsf_req)
+ 
+ 	if (no_entries > 1) {
+ 		/* handle failed ports */
+-		unsigned long flags;
+-		struct zfcp_port *port;
+-
+-		read_lock_irqsave(&adapter->port_list_lock, flags);
+-		list_for_each_entry(port, &adapter->port_list, list) {
+-			if (port->d_id)
+-				continue;
+-			zfcp_erp_port_reopen(port,
+-					     ZFCP_STATUS_COMMON_ERP_FAILED,
+-					     "fcrscn1");
+-		}
+-		read_unlock_irqrestore(&adapter->port_list_lock, flags);
++		zfcp_erp_port_reopen_disconnected(adapter,
++						  ZFCP_STATUS_COMMON_ERP_FAILED,
++						  "fcrscn1");
+ 	}
+ 
+ 	for (i = 1; i < no_entries; i++) {
+@@ -300,17 +291,14 @@ static void zfcp_fc_incoming_rscn(struct zfcp_fsf_req *fsf_req)
+ 
+ static void zfcp_fc_incoming_wwpn(struct zfcp_fsf_req *req, u64 wwpn)
+ {
+-	unsigned long flags;
+ 	struct zfcp_adapter *adapter = req->adapter;
+ 	struct zfcp_port *port;
+ 
+-	read_lock_irqsave(&adapter->port_list_lock, flags);
+-	list_for_each_entry(port, &adapter->port_list, list)
+-		if (port->wwpn == wwpn) {
+-			zfcp_erp_port_forced_reopen(port, 0, "fciwwp1");
+-			break;
+-		}
+-	read_unlock_irqrestore(&adapter->port_list_lock, flags);
++	port = zfcp_get_port_by_wwpn(adapter, wwpn);
++	if (port) {
++		zfcp_erp_port_forced_reopen(port, 0, "fciwwp1");
++		put_device(&port->dev); /* undo zfcp_get_port_by_wwpn() */
++	}
+ }
+ 
+ static void zfcp_fc_incoming_plogi(struct zfcp_fsf_req *req)
+diff --git a/drivers/s390/scsi/zfcp_fsf.c b/drivers/s390/scsi/zfcp_fsf.c
+index 1ea6ab720fc0..2b52224edd79 100644
+--- a/drivers/s390/scsi/zfcp_fsf.c
++++ b/drivers/s390/scsi/zfcp_fsf.c
+@@ -107,16 +107,22 @@ static void zfcp_fsf_status_read_port_closed(struct zfcp_fsf_req *req)
+ 	unsigned long flags;
+ 	struct fsf_status_read_buffer *sr_buf = req->data;
+ 	struct zfcp_adapter *adapter = req->adapter;
+-	struct zfcp_port *port;
++	struct zfcp_port *port, *found = NULL;
+ 	int d_id = ntoh24(sr_buf->d_id);
+ 
+ 	read_lock_irqsave(&adapter->port_list_lock, flags);
+ 	list_for_each_entry(port, &adapter->port_list, list)
+ 		if (port->d_id == d_id) {
+-			zfcp_erp_port_reopen(port, 0, "fssrpc1");
++			if (get_device(&port->dev))
++				found = port;
+ 			break;
+ 		}
+ 	read_unlock_irqrestore(&adapter->port_list_lock, flags);
++
++	if (found) {
++		zfcp_erp_port_reopen(found, 0, "fssrpc1");
++		put_device(&found->dev);
++	}
+ }
+ 
+ void zfcp_fsf_fc_host_link_down(struct zfcp_adapter *adapter)
 
-Anyway, I merged it as-is, but I would expect this to be fixed.
-
-                Linus
