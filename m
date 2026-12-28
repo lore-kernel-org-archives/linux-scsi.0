@@ -1,58 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426619;
-	b=evCVVl7hgA/w3fzoCDdpLWT3VzeFDew05N6lgU03JQ9P/0zDbqgNm6eX6eus+Jx0KUkp
-	 kN4/gz6nsxMRjfXxSTPhSOZLj6wu7xyIfgvD+2mYApBNi5GrY+6fJeO526ZZ/fdMLaj5a
-	 GfunLmTHufcAKCsTWUo/+/Sb8Qu1URjwMxRivdMvsvAVmHDoTRcUnMsbFEdGW9ce6faYN
-	 gdAY8qn/ndbxM6Vy10hUKqOtLXTMu280Lkoa9NPKdRvvYDnp90nWOuymb6ByHARKYaiLi
-	 4XlpRnCsK7YA0REHcPcNukndb08wjyU+/ZfY0NsFnESBcZRJk17UUree7/FHV2wmwKg==
+	t=1798426621;
+	b=h3Ti9zVoSIj+f9XaoS3PInzB8RbG4rTdNRqYSJ5xN00JylEZ5lELoeybHF1+uYEmMWDP
+	 9ukZgtdbYtaaYbwti/erogxo+ybDH9zcuiSe8RkWutHCLjN7KdSC2vXbLg2pKhLVPpXq9
+	 W69O+7Z/lyEfaMFx536wh+THq18+Y4jtcDtjwhi0Edj+I2x203CFLPCniu3+IFXAs4+Mi
+	 EGYmbKiWhS6dV5zlIPgxL64YIDa7/UQDLyzl1/3BlcwoGGrfmJDa4Sktl4xw5bXj9EFbO
+	 mkBfZVGmRIP6VJUfAB879aMuaMveWV+mlLaQGilzP2pK3WwVL5UCli5HfBX51OADfgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426621;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PsDcEDc/WL7mr00awIRKhcXyDpqwQnmfzGZjXX9qp/o=;
-	b=E5dEgJxYkIFExmJR9qD3g/Z6iJgnnHrCuJeAtbRsSr8v+uQuLOhbZ+551p0Qe4mXFG27
-	 7lxlb4jfb9qmTN5IUfwHfpEeE+Ibqcpr7y8eaM9Xje7HaiXbNg2mYfRP69cr/9xQseDsF
-	 imCPjuApBGfumqHZJ2dxgqu0qU5JOvM4JO+49aIPwXJcQu3IO4Z1Q/4/GQ0dBTtI2bckL
-	 RFbPO1naEE4yDSgJNihGX+0GVyPw01XVEp+zIFo4TqTl5bYxsXmh462JSHyvg+sV3HTq/
-	 8buRIQ+X9xoyIJESW3IpIkrYdHnK+k2RbEJBTzBoYTahGCd8TQjW/aZy8Yww1o2jOMw==
+	bh=2o3e4X8wK6eDwF0QNVax34RrXhSDQ5cwNj45a90SYY0=;
+	b=Oc0fECACV86lNsOEX/LTkTGB24+AQoPgNR3Gn9LSMjgau0xhiTmnPEZgfQ7NPcyNkhbv
+	 clcid7rjHDbzJ08rrRbg4xqd9qwRAGjG9MlFzEggtirTBNcZNfvsq0G+hkmjdyAw8e0x0
+	 I66vxh0slzJRlHTqZfuYhOAzNuSKD9H9mxH8Ll/r25/SFVd8lTijSeh/Wv2tYEtlQH5MN
+	 tXRgeZ+ElvoRuNYrNZVve+Eim7+ktPO45CWupR0jOzSQ6B9VNSgfWR8dD5hRmw04Pg8/K
+	 18ls+iQ6gWQT+w/+YTSBdwKVPFJMHUc22GlSiychv49neuQML2ieDtt18tw4VCl+Ycw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ck76ksqI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miOn4vY9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4536606A685;
-	Mon, 28 Dec 2026 02:56:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2DE606A68F;
+	Mon, 28 Dec 2026 02:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ck76ksqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE9A1F000DA;
-	Mon, 28 Dec 2026 02:56:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miOn4vY9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AC791F000DD;
+	Mon, 28 Dec 2026 02:56:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798426619;
-	bh=PsDcEDc/WL7mr00awIRKhcXyDpqwQnmfzGZjXX9qp/o=;
+	s=k20260515; t=1798426620;
+	bh=2o3e4X8wK6eDwF0QNVax34RrXhSDQ5cwNj45a90SYY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ck76ksqILSvhA9qxFk0Uy5Yz0V7AsQlW1/hYZ85OtX/9bw1PLzOp3hTuUSi/NNmWB
-	 bsz8Q668sZj0co48o0dQb9QWoGvRHpa5nj+aTUA14Z52k86bWt2+kwjSTGX2Qkh3Yj
-	 1O7A6qJDrfbxMCw250y7kjRJp/+JCN30zbBJlDcRlvW5yYHFH77+Bh7/yFLQkFSnMT
-	 Lq8qez/iFJ6/CZsfxwHTCMUasxpe4PDBpP3uKrNef/0nujkvgGvU9qOYXeVOPzwm/B
-	 GZ8/5lb0LZiVvC4lrdJXSW9mnrc7ROiSCqwRB2W+dus2id3y6q/A6SkQ0HTx370ApM
-	 7kEaSaOjJ8/QQ==
+	b=miOn4vY9PBn1knhBkIKTQ9XIlneOpJqtb8YKPQxhtri2O9Oxn0ySJ9VKVMKfzR/gn
+	 ZmOyzOuycYlvxPDhunynO5pvI8q+rviYpYU4Qq2DunDuveFqAY4wtxwVOEpjJgLgJS
+	 1K+pvz+nVC33xkSGK/rKWwiysOBYNIH+WSb7kES4gWCaTpjPqjCBuJNZBaHynPxAa7
+	 bQdcPb4/5yhy4oeDZ1WDAoFcaHN131UvyOwIeI7p+T3RBcwcbZDJX26fRsqH3B0Z7U
+	 bhAf71jdn9JRH/QZkJMQfgLk0BtL8WN5bp6smJhW3BNbOhDJVgth/VrfCb28JGB2wn
+	 HGtkij5PXV5uw==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: Hannes Reinecke <hare@suse.com>,
+To: Pedro Sousa <pedrom.sousa@synopsys.com>,
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Alex Guo <alexguo1023@gmail.com>
+	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+	Ajay Neeli <ajay.neeli@amd.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Minda Chen <minda.chen@starfivetech.com>,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
 	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] scsi: aic79xx: Free critical_sections in ahd_free()
-Date: Sun, 27 Dec 2026 21:56:36 -0500
-Message-ID: <179788642749.1776527.14541707150396230312.b4-ty@b4>
+	linux-samsung-soc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] scsi: ufs: Constify struct ufs_hba_variant_ops
+Date: Sun, 27 Dec 2026 21:56:37 -0500
+Message-ID: <179788642748.1776527.2871103635344619056.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179665825342.1185873.10052911793548071294@gmail.com>
-References: <179665825342.1185873.10052911793548071294@gmail.com>
+In-Reply-To: <490c9f6e5b3838237265d476dbdfe65bf4fdf0d3.1797004524.git.christophe.jaillet@wanadoo.fr>
+References: <490c9f6e5b3838237265d476dbdfe65bf4fdf0d3.1797004524.git.christophe.jaillet@wanadoo.fr>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -65,21 +74,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Mon, 07 Dec 2026 15:44:13 +0000, Alex Guo wrote:
+On Fri, 11 Dec 2026 16:55:55 +0100, Christophe JAILLET wrote:
 
-> ahd_loadseq() duplicates the critical section table into
-> ahd->critical_sections with kmemdup() whenever the sequencer program has
-> critical sections. ahd_free(), the teardown routine, frees the name, the
-> SEEPROM config, the saved stack and the softc itself, but never
-> ahd->critical_sections. The only pointer to the buffer is lost with the
-> softc.
+> 'struct ufs_hba_variant_ops' is not modified in these drivers.
+> 
+> Constifying these structures moves some data to a read-only section, so
+> increases overall security, especially when the structure holds some
+> function pointers.
+> 
+> On a x86_64, with allmodconfig, as an example:
+> Before:
+> ======
+>    text	   data	    bss	    dec	    hex	filename
+>   19751	   6896	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/1] scsi: aic79xx: Free critical_sections in ahd_free()
-      https://git.kernel.org/mkp/scsi/c/13d264bebec3
+[1/1] scsi: ufs: Constify struct ufs_hba_variant_ops
+      https://git.kernel.org/mkp/scsi/c/814e5a8192fa
 
 -- 
 Martin K. Petersen
