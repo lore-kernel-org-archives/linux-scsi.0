@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798440459;
-	b=4L0zOfGxLGJ+0DOjJmvFWcE/FeergD3dSzjPSlg1MJ+VglUZCHTDRFI65W077r6xmhm9
-	 OBVOqmQu8tfCWC/YklKF2rYHJ7KKOxMqoAUJ5SI2xzTLL/kaV4e2fGpZrJvpFdLxW4DjN
-	 27IRqGGnHSHEKhbRS+SZcRk7Ge2MCqH9J+pu5Hjiq5sHr6MI7o5F8JyX2Uv0wB+6okWcU
-	 n5ZzpaBRAzvK2MPbsWE2Pw6jBjZHHH4Tl5rQizPccAL8LYgYFYJqsmAaW0Zs0elNgMGcg
-	 hRkLG1iyJY/btZeS4lE0NZd8NZ5uMUusvBB7GW4Piz82bXMHUtQKtUB48e5Resjmkog==
+	t=1798440904;
+	b=usY7JbQknS5sJ0/B/Cw2oZkIGGO/LBJS8jVZwEqIgyMNttTGctOU33dD9QdyHPp8Nb8O
+	 azTXCwl9tq2bFbIed7TBT4Ql/BhZsaavA219Fkhx+5lrExdVJhZNECfpLLJnHY/3bL5dC
+	 CF2aDXWfTJ+LipHODRJPSxIQuoNfIo+/UsmAbceKp+Urlld4bCV+vL+Sq6Zy/XKWZfMcD
+	 RIzBpvkQIzURTjlfQ52GfWrRxp/B/+5a1xUpV2sZJNpzAn1mVkWhS/vcqYcXL4mZaU3DQ
+	 K3+QYlCem1wmxLz+lU9RTTjvl3U3Kcr64IHMQO8T2fSY/wM6t8/3PNrEB1gHZmywIag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798440459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440904;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cChP6HGRrxr4JxZlWRE+x/PlW9PdQBTW9+Shhep0fvY=;
-	b=wa2EaraF1mWPnkflLtL628rTZCSoowCPnLH5fDxYA6cRTZ++BvhkLwC8icJekkHRSrEH
-	 yHGofpAbDupExFW2x2/ZVi99Q7lt45TqFuWtJh138c/8fk3+yRyycklYMYy5yAky05hDQ
-	 KoAqHEueehrFY9VwQy65XGOVKsLc3EqXtp8/zRt6UzfLF2X6fXxhafZcKGR0ykI8yIG5c
-	 MuNe2H4DpJ/JoMOhTm9zmynSAGcFGY4MH0/C+c/Af+L/280BaYJGRcYs9/Rmil14JEEIN
-	 EYOO9Cv8Eym/frUdhG9z9qVneAjZ+XwshtNIsnBtxs7StqwrgXjggQ2pztU74TXPRPg==
+	bh=S+/CbcHtPx/QnoPxgumb9IqprlFYCJ/p7lszybdLKy0=;
+	b=aSgidd8RBna3sZjJuKhDs2MctodN7rXMy8+F6QX99RnyFq2rKjTZOmOADP6f93rfpD2K
+	 66HSC8OvLzCHDpVwpkRQqlvVvYVCjgr16qoQCClbhYVNzljNoqVA7Boc2cp9j/jX9d6Wf
+	 CXIIfC83JTP4enXTm0smVnCvSiJKFgEAJc+VCWy+YGgzAg9sjaepY6k3bgwd3dGnpk+HE
+	 Cf8OJV96maQ0IEF3d4XUy8dka80qreyjoVjrqYQi3XTTHqtZWeWFWIgHV1yCeaoEe1lkp
+	 M6ePd4BFU7w9EIXmnz00p/LTlyzf7bXuhjIPlKwJUatg/g2NNz9ol5sv9MyIWuDGlsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DZTw/fpN";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRhrKPGr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F258606A31F
-	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 06:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067F8606A31F
+	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 06:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZTw/fpN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013461F000D9;
-	Mon, 28 Dec 2026 06:47:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRhrKPGr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C0DE1F000D9;
+	Mon, 28 Dec 2026 06:55:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798440459;
-	bh=cChP6HGRrxr4JxZlWRE+x/PlW9PdQBTW9+Shhep0fvY=;
+	s=k20260515; t=1798440903;
+	bh=S+/CbcHtPx/QnoPxgumb9IqprlFYCJ/p7lszybdLKy0=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=DZTw/fpNq9Ee3qfbeTiimJGAs9Y32F7LsZQgHFW+bl9UulUQ+gblKOanLbefdxYdA
-	 iHvwddKBcviN6vp0BZB4e4sRCVOUE7qtgHIcUC4LrwsOpThlNNu+ETKEOVkKSqIP1u
-	 ngnkWkkREUgCRs21YlkGBSvUZ6ozDtjJ3kT1BtvF9q8sbI9QajSkXkp4Zgb1OlC8/3
-	 yG7/9P338i7TNDQZbTLxwLONriZTSbAcDuXIXa+aVv+W62LPwX2vnM2KOXJvBww+yk
-	 2LwOK7uphGeIhd/nOF1nQVS+1K0Sze9daTaP/txzC0we8p2j/ZtfRBvfwdNirYprfO
-	 mf2CFhw+mUzGA==
-Message-ID: <sashiko-outbox-290071@kernel.org>
+	b=aRhrKPGrTp9oypLEG49O5i/TBUaTQHXwVjd1honk0Yi9pEgQk4H/tw1+NE7SlEqFC
+	 EH2vAnCGWMgz7IdH1XqeKEumHszp5ty4xi6uvr1sgS/Ug7MqdhQvZH0V8Mv+x1bJ+3
+	 FczC/iUd5s5s5JUlT3kqyxiwdhM+Q8jmqN9KoRa95a2dsXKvOrGtvmFHVsG8n+l77L
+	 CB0XLfvvAdHoS+N8zJVIAFMaS78k9ZXdpaeqz1wYwXnt1LNRXyBvUPP9JW/xza2hn6
+	 h7ngTukTdlhQcLNWfVFmSatfrIAPiVp/PHJYbhKhHzl5ZxDXexKsCAcNwovGooEafM
+	 zvTMkxnXikHlA==
+Message-ID: <sashiko-outbox-290080@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] scsi: sd_zbc: always revalidate zones if depop
- support changes
+Subject: Re: [PATCH 2/2] scsi: sd_zbc: ignore depop feature if modify zones
+ is not supported
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Damien Le Moal" <dlemoal@kernel.org>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261228063608.168096-2-dlemoal@kernel.org>
+In-Reply-To: <20261228063608.168096-3-dlemoal@kernel.org>
 References: <20261228063608.168096-1-dlemoal@kernel.org>
- <20261228063608.168096-2-dlemoal@kernel.org>
+ <20261228063608.168096-3-dlemoal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,134 +60,121 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:47:38 +0000
+Date: Mon, 28 Dec 2026 06:55:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: sd_zbc: blk_revalidate_disk_zones() never updates
-  nr_storage_elements
-- [Medium] scsi: sd_zbc: unsynchronized zone_info access races with
-  rescan and se_ops
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: sd_zbc: race on early_zone_info/zone_info during
+  sd_revalidate_disk()
 --
 
-commit 7828ed76e9de4b2d74e7d460dac14d4e8e119cba
+commit 15bf6d3292f0c7f6794198a3f913317f02a0146f
 Author: Damien Le Moal <dlemoal@kernel.org>
 
-scsi: sd_zbc: always revalidate zones if depop support changes
+scsi: sd_zbc: ignore depop feature if modify zones is not supported
 
-This commit moves the depop support flags into struct zoned_disk_info and
-updates sd_zbc_revalidate_zones() to also trigger blk_revalidate_disk_zones=
-()
-when storage element management support changes.
+This commit changes sd_zbc_check_depop_supported() to require support for
+both reporting storage elements and removing elements with modify zones,
+clearing all depop flags when either command is unsupported.
 
 > diff --git a/drivers/scsi/sd_zbc.c b/drivers/scsi/sd_zbc.c
-> index 42897cf4ffdbb..a06b8708aceb4 100644
+> index a06b8708aceb4..2576dca1a04ee 100644
 > --- a/drivers/scsi/sd_zbc.c
 > +++ b/drivers/scsi/sd_zbc.c
-
-[ ... ]
-
-> @@ -1039,6 +1038,47 @@ const struct blk_se_ops sd_zbc_se_ops =3D {
->  	.restore_elements	=3D sd_zbc_restore_storage_elements,
->  };
-> =20
-> +static bool sd_zbc_need_revalidate_zones(struct scsi_disk *sdkp,
-> +					 bool *geometry_change)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * If there was a change in the depop feature support, revalidate so
-> +	 * that the block layer can adjust the support exposure.
-> +	 */
-> +	if (sdkp->zone_info.depop_report_supported !=3D
-> +	    sdkp->early_zone_info.depop_report_supported ||
-> +	    sdkp->zone_info.depop_modify_zones_supported !=3D
-> +	    sdkp->early_zone_info.depop_modify_zones_supported ||
-> +	    sdkp->zone_info.depop_restore_supported !=3D
-> +	    sdkp->early_zone_info.depop_restore_supported)
-> +		return true;
-
-[Severity: Medium]
-Does blk_revalidate_disk_zones() actually update disk->nr_storage_elements?
-
-blk_revalidate_disk_zones() -> disk_revalidate_zones() only revalidates
-capacity, zone write plug resources, and zone states; it never calls
-disk_init_storage_element_mgmt() or touches disk->nr_storage_elements, which
-is only initialized once during __add_disk().
-
-Because blk_ioctl_zone_storage_elements() and the bdev_*_storage_element*()
-helpers gate exposure on disk->nr_storage_elements, a disk that gains depop
-support at runtime still fails with -ENOTTY or -EOPNOTSUPP.  Conversely, a
-disk that loses support keeps reporting a stale element count on count-only
-queries and runs flush, freeze, and zone revalidation before failing
-remove/restore ioctls.
-
-[ ... ]
-
-> @@ -1047,38 +1087,22 @@ const struct blk_se_ops sd_zbc_se_ops =3D {
->  int sd_zbc_revalidate_zones(struct scsi_disk *sdkp)
+> @@ -531,25 +531,46 @@ static int sd_zbc_check_capacity(struct scsi_disk *=
+sdkp, unsigned char *buf,
+>  static void sd_zbc_check_depop_supported(struct scsi_disk *sdkp,
+>  					 unsigned char *buf)
 >  {
-
-[ ... ]
-
-> -	if (sdkp->zone_info.zone_blocks =3D=3D zone_blocks &&
-> -	    sdkp->zone_info.nr_zones =3D=3D nr_zones &&
-> -	    disk->nr_zones =3D=3D nr_zones &&
-> -	    !sdkp->depop_modify_zones_supported)
-> +	if (!sd_zbc_need_revalidate_zones(sdkp, &print_zones))
->  		return 0;
+> +	/*
+> +	 * Reporting storage elements without the ability to remove any element
+> +	 * is not useful. So mandate support for both reporting and removing
+> +	 * storage elements. A user can still access a disk storage elements
+> +	 * health using a passthrough command if remove and modify zones is not
+> +	 * supported.
+> +	 */
+>  	sdkp->early_zone_info.depop_report_supported =3D
+>  		scsi_report_opcode(sdkp->device, buf, SD_BUF_SIZE,
+>  				   SERVICE_ACTION_IN_16,
+>  				   SAI_GET_PHYSICAL_ELEMENT_STATUS) =3D=3D 1;
+> -	if (!sdkp->early_zone_info.depop_report_supported) {
+> -		sdkp->early_zone_info.depop_modify_zones_supported =3D false;
+> -		sdkp->early_zone_info.depop_restore_supported =3D false;
+> -		return;
+> -	}
+> +	if (!sdkp->early_zone_info.depop_report_supported)
+> +		goto not_supported;
 > =20
-> -	print_zones =3D
-> -		sdkp->zone_info.zone_blocks !=3D zone_blocks ||
-> -		sdkp->zone_info.nr_zones !=3D nr_zones ||
-> -		disk->nr_zones !=3D nr_zones;
-> -
-> -	sdkp->zone_info.zone_blocks =3D zone_blocks;
-> -	sdkp->zone_info.nr_zones =3D nr_zones;
-> +	memcpy(&sdkp->zone_info, &sdkp->early_zone_info,
-> +	       sizeof(sdkp->zone_info));
+>  	sdkp->early_zone_info.depop_modify_zones_supported =3D
+>  		scsi_report_opcode(sdkp->device, buf, SD_BUF_SIZE,
+>  				   SERVICE_ACTION_IN_16,
+>  				   SAI_REMOVE_ELEMENT_AND_MODIFY_ZONES) =3D=3D 1;
+> +	if (!sdkp->early_zone_info.depop_modify_zones_supported)
+> +		goto not_supported;
 > =20
->  	flags =3D memalloc_noio_save();
->  	ret =3D blk_revalidate_disk_zones(disk);
+>  	sdkp->early_zone_info.depop_restore_supported =3D
+>  		scsi_report_opcode(sdkp->device, buf, SD_BUF_SIZE,
+>  				   SERVICE_ACTION_IN_16,
+>  				   SAI_RESTORE_ELEMENTS_AND_REBUILD) =3D=3D 1;
+> +	return;
+> +
+> +not_supported:
+> +	if ((sdkp->first_scan || sdkp->zone_info.depop_report_supported) &&
+> +	    sdkp->early_zone_info.depop_report_supported &&
+> +	    !sdkp->early_zone_info.depop_modify_zones_supported) {
+> +		sd_printk(KERN_NOTICE, sdkp,
+> +			  "Remove and modify zones not supported\n");
+> +		sd_printk(KERN_NOTICE, sdkp,
+> +			  "Ignoring storage element management feature\n");
+> +	}
+> +
+> +	sdkp->early_zone_info.depop_report_supported =3D false;
+> +	sdkp->early_zone_info.depop_modify_zones_supported =3D false;
+> +	sdkp->early_zone_info.depop_restore_supported =3D false;
+>  }
 
 [Severity: Medium]
-Can concurrent sd_revalidate_disk() calls or storage element ioctls race on
-sdkp->early_zone_info and sdkp->zone_info here?
+Can concurrent sd_revalidate_disk() calls publish an invalid depop state
+from sdkp->early_zone_info into sdkp->zone_info?
 
-Callers of sd_revalidate_disk() such as cache_type_store(), sd_open(), and
-sd_rescan() share no common outer lock, and sd_revalidate_disk() drops
-q->limits_lock in queue_limits_commit_update_frozen() before calling
-sd_zbc_revalidate_zones().  Meanwhile, sd_zbc_check_depop_supported() updat=
-es
-early_zone_info.depop_* incrementally across sleeping scsi_report_opcode()
-calls:
+sd_revalidate_disk() has callers without a shared outer lock, such as
+sd_probe_async() and cache_type_store().  It releases q->limits_lock in
+queue_limits_commit_update_frozen() before calling sd_zbc_revalidate_zones(=
+),
+which copies sdkp->early_zone_info to sdkp->zone_info unlocked.
 
-CPU0                            CPU1
-sd_revalidate_disk()            sd_revalidate_disk()
-  queue_limits_commit_update_frozen()
-  sd_zbc_revalidate_zones()       sd_zbc_check_depop_supported()
-                                    early_zone_info.depop_... =3D ...
-                                    scsi_report_opcode() /* sleeps */
-    memcpy(&sdkp->zone_info,
-           &sdkp->early_zone_info,
-           ...)  <-- torn snapshot
+Because sd_zbc_check_depop_supported() sets
+sdkp->early_zone_info.depop_report_supported to true before sleeping in
+scsi_report_opcode() for SAI_REMOVE_ELEMENT_AND_MODIFY_ZONES, a concurrent
+revalidation can observe that transient state:
 
-When two sd_zbc_revalidate_zones() calls overlap, the unlocked memcpy() lets
-the second caller skip blk_revalidate_disk_zones() before the first finishe=
-s,
-and if the first fails its unlocked reset of sdkp->zone_info can wipe out a
-valid zone_info from a concurrent successful revalidation.
+CPU0                                 CPU1
+sd_probe_async()                     cache_type_store()
+  sd_revalidate_disk()                 sd_revalidate_disk()
+    queue_limits_commit_update_frozen()
+    ...                                  queue_limits_start_update()
+                                         sd_zbc_check_depop_supported()
+                                           early_zone_info
+                                             .depop_report_supported =3D tr=
+ue
+                                           scsi_report_opcode(...) [sleeps]
+    sd_zbc_revalidate_zones()
+      memcpy(&zone_info,
+             &early_zone_info, ...)  <-- publishes invalid depop state
 
-There is also a data race with sd_zbc_se_ops callbacks:
-sd_zbc_report_storage_elements() reads sdkp->zone_info.depop_report_support=
-ed
-without any lock, and sd_zbc_remove_storage_element() and
-sd_zbc_restore_storage_elements() read their flags under
-disk->zone_revalidate_mutex, while sd_zbc_revalidate_zones() modifies
-sdkp->zone_info outside that mutex.
+On a disk that supports reporting elements but not modifying zones, CPU0
+runs an unnecessary blk_revalidate_disk_zones() and sees
+depop_report_supported as true; during probe before device_add_disk(),
+this can leave disk->nr_storage_elements non-zero for the disk's lifetime.
+
+The read of sdkp->zone_info.depop_report_supported under not_supported
+also races with sd_zbc_revalidate_zones() updating sdkp->zone_info without
+q->limits_lock.
+
+Computing the depop flags in local variables before updating
+sdkp->early_zone_info and synchronizing early_zone_info/zone_info access
+would avoid both races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228063608.1680=
-96-1-dlemoal@kernel.org?part=3D1
+96-1-dlemoal@kernel.org?part=3D2
