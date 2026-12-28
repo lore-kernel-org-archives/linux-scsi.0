@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478183;
-	b=SluJ0eAftYKYeNce2b2CS1sw6fNbnm0E8+mPcjvAufPBKfaLV0vozN0eBqTaEx1M3sQA
-	 SQEA9RmSU4zgplyTktIFY4Pssrzxvk8O/39SIfCs96B/wv416Z1E+Dy3ugX0tN05THeSc
-	 +AigPkFdFFjExu1nYpDYlecwj74o77ewqyfClIbgN5K+H08C0M8fQxjmtHliqwXfbTWbH
-	 3gj9JTpTyUcNlSwKIBfUoM/L16yvDJoZybpiVkJ2Y4/JubTRdkRhhaGGjXtkdweaTXLdK
-	 aLyWD9KVBxoTvChFMYee9sWia4xZsK2XQWQoq0zPi8cisqhstqO1aODA0SyTGuktJeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478183;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To;
-	bh=cmG1pB1eesuBpYSbFjPsBfc4b06LU1KH082hHD/mxAk=;
-	b=VdBoSfw3Es8tsxHprvdGV6R8bKef5ZBDU01DayCjBWZ7ysm5ujnjemCWx0v3PP5UOTwK
-	 e/IBZXwVK1HPmsEC44uEBCF7CpfI+StEnwePYgYIad7ZEfBEdGOFWZkWJBf1FEgBep18e
-	 q7mTkTXV2pISJ5+cb3zi3h3l3g5G1Zx9pP2K5dHnzcjX7IcZlQaPEK6y4z/9FcQOQ6dIA
-	 Q/+YoHJye4b6k8f746g/mPipCXLP1yWq7b9hHK6VOuQ3pvE9r2drxs3pcn9apSD6JgBpm
-	 ZdlCDf92XCGAaahNqHnL3+B3pV98gHoeN+k5faegPBmXpeyl6Hkj//umplRgIv/lfCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OrUcCgMg;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798484298;
+	b=RflFRTKdv4PjieotKlm9xy0boZc9wIBfW0QSmg2VOTKZPBdPcG0qiXfomO6RzRP4UH5S
+	 XdYAP6BWuMeCqZBSMTRo8gIoicpSAR/jgjsAMp+ndhQTBTPJu+oRijmNxL+HEYAtmowfp
+	 BCm4/E6tX2ylAdeXmbp13Vm0bt4dgtOtfn/7YVBNarNTG8LqHtDFh/IfewYzztXV0Z8hK
+	 RD34GhA7xn0VG54BSgA1jsQ4SNDiOt22Qr/6kKc97wfsE64mYJAJTxBOxyHrrHLSp5Lps
+	 N0meMeVih43ww+KFuD43AecJg9njkBwuBN7/q/+eAnXyFbqHLBpCQlBC/n1Qpq4HiWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798484298;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ddt0F2JUqFSjyNsWlcfV4z1ThNuXjUGUh5F9UXqmduA=;
+	b=uKtEGakM7z/9N7ayTLZOvTafAyO1XqyggQnVbEE87RoRWZLpPCLXH4WNrf0gnkGkAbsf
+	 1Ir6mDjl5ybWTh4dCnkaidaGdIv6BETw1cKZ0DUwcw10V2nrOLsVuKQQYNXHeEu7i3uf7
+	 GYhL9plb6mpnG8WZXH7Ee+GQJp6qAlJrDNCeIOTapGi8bB5lC2p0qjFbOeYYeRK7w85RX
+	 LiX8jAepN2B//E59SxHSKHMjHCCyEfRyd8gt+sf++aTM5teCMVgFtiMf1ZcKjI3SwSQIZ
+	 /3Q+f2eC32jxXV0SjoffAF7OOn4LXGUAXPxaAK2HjSJMtQCtkS5ngtZPOuHcquCA7+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpylYGk+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06218606A31F;
+	Mon, 28 Dec 2026 18:58:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpylYGk+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798484297;
+	b=wExb+swnkdZDWYzsQGZeGhSX9C0GR6ruFfkOd59l19kh/A3GbPC0mRmQSkrohL80P6S3
+	 PC0WOA1B94yqcp1rVdQjO70tOLccsq05v2EOAjxFiemPrdt33gLhn/ZrSVkCNngRgLCGk
+	 rk/IP5y9HyYz7rZ1fl70OAzO5Js1GkJyGDAGp6euzISSrQkW391ttlhqaEJ56SpH5wwif
+	 9TvI/VVMcriKl/nlT+PL6U7Y5D4hPuLnUhw0TJWcjsiez/pWbq8lYGlGLaptwtlt3X4jy
+	 IBQTJFIwNAVULwOED+CpOP3Av/Uz2eAPukMjlIiM195bGNJeWXJmVUGhdrq6+NGJekA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798484297;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ddt0F2JUqFSjyNsWlcfV4z1ThNuXjUGUh5F9UXqmduA=;
+	b=np49FsIstHNBzZWcXaJKxjNXds0HeGlrDkbk7kuq3CI+aT+AgZ4rPT0lKa/ahHy0dByf
+	 bmEWG/4+p24penCv3Zjm7twzl98G4xHGqMaMlJqXmKCyhzzg+ibNLsFibNn6ZjkTZBznA
+	 ymjC6mzeMUocWBlyYeFyOJiqAOMw0kPa0J9qA7171JO5s28FtCI+AcTeUjMlKIJKRAk7d
+	 omPB/lsMDeXzvUxA32GMdMEhnZhUTsRTbmoy1ZGkR9jNs147MyMnIOzn6fUkCk01CV3L5
+	 +iX8xHU9YHRwn0W/GkE80oLhYC6wbyEDHoEOrfTTXNSePnd4LsJ3F2hnmn4DLlGhbuQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030A7606A68B
-	for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 17:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 030A7606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OrUcCgMg
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ef23c94113so3487013f8f.1
-        for <linux-scsi@vger.kernel.org>; Mon, 28 Dec 2026 09:16:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798478181; x=1799082981; darn=vger.kernel.org;
-        h=in-reply-to:from:content-language:references:cc:to:subject
-         :user-agent:mime-version:date:message-id:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cmG1pB1eesuBpYSbFjPsBfc4b06LU1KH082hHD/mxAk=;
-        b=OrUcCgMgJbo2q7yyF3I/Y/MUzzKtejJ7BbWXmDIHjBvmMSqgerz+F0gZIfdF5o/yj3
-         hrCRM+b5mjLg/UHfouvbr0zMChyOMv592VNjknKtOqM7FnpnybdTsN1F5P60MjkuOUfF
-         /9pjmNeIVxX3Am0tsUmmC5BHp7Ens+JA8ee6vu5tt44ObGTQMtxJWF+Zh/8SVu75zIxR
-         8lqdT4Z7MRMpA+2Jj13CUWAE3mv9fM7SSiAdTIg+/DlotgfxWmOJ8IBj1eRtZ2Jd6LTo
-         umPfblv4rowZCrtdHEjBPEVIb1jOvO4Z+S7jX/cqD2Z7Z8Q6iA42YEEjFfZMYlt7Y3y8
-         7fxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798478181; x=1799082981;
-        h=in-reply-to:from:content-language:references:cc:to:subject
-         :user-agent:mime-version:date:message-id:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cmG1pB1eesuBpYSbFjPsBfc4b06LU1KH082hHD/mxAk=;
-        b=sS81Mxk6jTf+gUNXfhx5E9bHOjo1pIN5phIGXpaofdP66IeNI9+2MpsKD5/10hMncz
-         3CG2+w21Jxd+BDJm7bjORDnU4ZzDh1MmpZmXZ4e/xcoq62HPbO0xqb6hxOpOC8S7dA5J
-         AL/5rQVTHEAhlf3nnFEj6ZdowWyJodkLohpyKqO7OUolX+2ijvI9PPOjs9oM2FvAAGg+
-         zcnwPQ6KThUbyqPzjvsuNceGspD6j0TdOq6HQSmkvS82iZOzuAwkfNFhbotZD986HSgM
-         NcKVnFcbtFPcc9qFDTYKw3Ya4gYzzZ0Xj2k5cQmqpSkMVQwKuS4ZpmCjWoIO7LHgF3xg
-         enYw==
-X-Forwarded-Encrypted: i=1; AL+hErGTYzitYU9kUA2v0LBm0rNOslbPBd4d0hFNRr+yQMXU0y4z5na/+MjNk5G50oGb+YpukYRknY0X/ZMC@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAi5iH3it4pn02cxy12PUGp3RJmAjxLWsXbQE3ZXzS7XaKneGv
-	QFgSm4uw1YySq92WYmsEZ2KKs0Sy7W9JZZhBmKZRVF3fyAJPr44gb3JbQaDTJkKZFa8=
-X-Gm-Gg: AZFdTZf381wSzRjWAc4/rP3ZVAs29IeLYDuq6NZZwMQ8GEbgJ6Dt+YvJfK+r7AVEV1/
-	YDfRGWFOliWewWTXxl5h+QRTcRkNS8ybbESy1HKfGZ0dB7n3BQIeKHGumAR0hn8kHoUHF3UqOLO
-	Q05YgBmKTbLZjz8otlrfGdJM2eCc9sgw/tFMRuAsfj1oO1SdIrGBLigbVRbd3hFr79fA4KyMHhH
-	h3s2O1XD8kqyXlFZVEHEXKFA3Hzu+ZyEMXnfIVNXtMeedLF09wbiyw46beu/TirpBovIGGt6WIc
-	i3Je12VErimUTq+G2+Ea0sRWTR27kU3BbW6H9udz3wBK414nk0SjRt+j5K7Bx1W74siw9RkzPKa
-	DWZDtIvG1Ba4tHB9zSJRa8UHsXzrbkY0GlXjQaZjxxMl62r7pzAQRpOteXe0l+Ymcl9OSADU0nK
-	Q9An2SBeec5EXANrkYyYmm6/gJR43s5Eqv86tQwUasMklyiIve5mv1UERcLOctkejINAU4tyo8Q
-	Yj/zje4zrGuI0avpsMGtATfkOHA6J+LUbG00K5rJb7D8BNq8cMwInrKBSu9wXZ/mJ1DghBxXjPf
-	wGjZyb4+XarRGg/nwI1KKqUu5CAkPX4cxxdfwH/6G2eijzB2uRoLfPfITeIFfZisygO5PpzyVDW
-	AFFe7Siwlhv2vbJ4=
-X-Received: by 2002:a05:6000:18a7:b0:4e3:212b:2031 with SMTP id ffacd0b85a97d-4eff7a226demr39353097f8f.10.1798478181440;
-        Mon, 28 Dec 2026 09:16:21 -0800 (PST)
-Received: from ?IPV6:2001:a61:13b3:ff01:4cf6:46e:604a:bac2? ([2001:a61:13b3:ff01:4cf6:46e:604a:bac2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm53627183f8f.24.2026.12.28.09.16.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 09:16:21 -0800 (PST)
-Content-Type: multipart/mixed; boundary="------------q1Y61FxqApycnQ4walRYMD5H"
-Message-ID: <5b2059b7-1ddd-413a-a436-034640f25bf2@suse.com>
-Date: Mon, 28 Dec 2026 18:16:19 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 177BF1F000DA;
+	Mon, 28 Dec 2026 18:58:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798484297;
+	bh=ddt0F2JUqFSjyNsWlcfV4z1ThNuXjUGUh5F9UXqmduA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RpylYGk+wRvaHOS35PCTSPR5oJ7Ws2qV/r+UlZ5gnp355qa1qjISqsTPzcYabGki1
+	 /3L+tDh9nY6VQJfqU1sKhD2q/mbK4FloP5RHwOt2wlBHZuQFt1fm3VseIrbs2CtlFl
+	 ZRKBTRO41yGU48CMbB4MEwTNUCDf2KJOyHJ+TRgtNoDrRoF2S0F9XNVQsdR5TdRxhY
+	 GG/4+DOAXp77SfH9Hi4kF71pMpo2uD+JYCJadTkGnJcUvWm1mGXO5TZfLBtB3b95aD
+	 9whgvaDoC6aFLG53tmIe11ctuYjFH04Hv5LUZWcBFaY1Ubi1jLHwSifuS0tl75OlLc
+	 z1gdoBz51xe5A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 678EE58456;
+	Mon, 28 Dec 2026 18:58:16 +0000 (UTC)
+From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
+Date: Mon, 28 Dec 2026 10:58:10 -0800
+Subject: [PATCH v2] scsi: ufs: exynos: Access HCI regs only while core_clk
+ is enabled
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -92,86 +83,113 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [usb-storage] [PATCH] usb: storage: Ignore UAS driver for SanDisk
- 3.2Gen1 storage device
-To: Tom Hu <huxiaoying@kylinos.cn>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Alan Stern <stern@rowland.harvard.edu>
-Cc: linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net,
- Oliver Neukum <oneukum@suse.com>, linux-scsi@vger.kernel.org,
- Hans de Goede <hdegoede@redhat.com>
-References: <20261223032408.919843-1-huxiaoying@kylinos.cn>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261223032408.919843-1-huxiaoying@kylinos.cn>
-
-This is a multi-part message in MIME format.
---------------q1Y61FxqApycnQ4walRYMD5H
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-ufs_exynos_hci_order-v2-1-74ff7dc024d4@tesla.com>
+X-B4-Tracking: v=1; b=H4sIAEGxMmsC/4WNWw6CMBBFt0Lm25qWt365D0NIKVMZo63pAIEQ9
+ i7gAvw8ybnnLsAYCBmu0QIBR2LyboP4FIHptHugoHZjiGWcK6WkGCzXOM3Oc90Zqn1oMQiJ+tK
+ UMslsWsA2/QS0NB3Ze/VjHponmn5v7UZH3PswH7+j2r0/F6MSShhMjM1LXaRtduuRX/ps/Buqd
+ V2/DfWxocoAAAA=
+X-Change-ID: 20261110-ufs_exynos_hci_order-0ea9b8035f47
+To: Alim Akhtar <alim.akhtar@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Chanho Park <chanho61.park@samsung.com>
+Cc: linux-samsung-soc@vger.kernel.org, linux-scsi@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Charlie Jenkins <charjenkins@tesla.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798484296; l=2768;
+ i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
+ bh=aZDJAKb3nkDttU5LxxT0e/PnfkdfG3wz3erACL8eWI0=;
+ b=qNa4tE52M6/h6A9vSwATsqPniIOf3r7wP+I2pVwKjRdHNVxEUiHx15L4z5SU9PFVmXGxZJCrP
+ 3kXm8NGKaeqCPA9HOYOaiJYc14zTF4FGJ1CR9nB6b+7waNo3bpDMr2E
+X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
+ pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
+X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
+ auth_id=1484
+X-Original-From: Charlie Jenkins <charjenkins@tesla.com>
+Reply-To: charjenkins@tesla.com
 Content-Transfer-Encoding: 7bit
 
-On 23.12.26 04:24, Tom Hu wrote:
-> The SanDisk 3.2Gen1 flash drive (0781:55a3) intermittently fails to
-> enumerate after a warm reboot when bound to the uas driver. When this
-> happens, the device behind the VL817 USB 3.0 hub (2-1.2) times out on
-> the xHCI Address Device command and is eventually left unenumerated:
-Hi,
+From: Charlie Jenkins <charjenkins@tesla.com>
 
-thank you for your effort. I am afraid at the time you made
-the patch nothing better was available. But in this case the patch
-seems to overkill.
+The current clock setup attempts to program the HCI clock-stop registers
+after the core clock has already been brought down. With this ordering
+on a reboot, the HCI bus clock is stopped before the clock-stop
+accesses, triggering an SError on the power-down path.
 
-Could you test the attached patch?
+SError Interrupt on CPU5, code 0x00000000bf000002 -- SError
+pc : readl+0x4/0x18
+lr : hci_readl.isra.0+0x14/0x20
+Kernel panic - not syncing: Asynchronous SError Interrupt
+Call trace:
+ readl+0x4/0x18
+ exynos_ufs_ctrl_clkstop+0x30/0xac
+ exynos_ufs_setup_clocks+0x8c/0xa4
+ ufshcd_setup_clocks+0x1c8/0x2a0
+ ufshcd_suspend+0x4c/0xa8
+ ufshcd_wl_shutdown+0x88/0xd4
+ device_shutdown+0x158/0x1d8
+ kernel_restart_prepare+0x40/0x4c
+ kernel_restart+0x20/0x88
+ __do_sys_reboot+0x198/0x218
 
-	Regards
-		Oliver
+This is visible on FSD, where the CMU gates are in manual mode so
+disabling core_clk really stops the clock.
 
---------------q1Y61FxqApycnQ4walRYMD5H
-Content-Type: text/x-patch; charset=UTF-8;
- name="0001-usb-storage-uas-introduce-US_FL_NORETURN.patch"
-Content-Disposition: attachment;
- filename="0001-usb-storage-uas-introduce-US_FL_NORETURN.patch"
-Content-Transfer-Encoding: base64
+Ungate in POST_CHANGE when turning clocks on and gate in PRE_CHANGE
+when turning them off, so the HCI registers are only accessed while
+core_clk is running.
 
-RnJvbSBhMTFhOWQ3ZjM4YWQyYmM2NzE3Y2RlODdhNjYwODdkYzliMDA5ZmJhIE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBPbGl2ZXIgTmV1a3VtIDxvbmV1a3VtQHN1c2UuY29t
-PgpEYXRlOiBNb24sIDI4IERlYyAyMDI2IDE4OjEwOjI3ICswMTAwClN1YmplY3Q6IFtQQVRD
-SF0gdXNiOiBzdG9yYWdlOiB1YXM6IGludHJvZHVjZSBVU19GTF9OT1JFVFVSTgoKU29tZSBk
-ZXZpY2VzIGRvIG5vdCBwZXJmb3JtIGNvcnJlY3RseSBhZnRlciBiZWluZyByZXR1cm5lZAp0
-byB0aGUgcGxhaW4gdXNiLXN0b3JhZ2Ugc2V0dGluZy4KRGlzYmxpbmcgVUFTIGZvciB0aGlz
-IHJlYXNvbiBpcyBvdmVya2lsbC4KV2UganVzdCBkb24ndCBnbyBiYWNrIHRvIHN0b3JhZ2Uu
-CgpTaWduZWQtb2YtYnk6IE9saXZlciBOZXVrdW0gPG9uZXVrdW1Ac3VzZS5jb20+Ci0tLQog
-ZHJpdmVycy91c2Ivc3RvcmFnZS91YXMuYyAgICAgICAgIHwgNCArKysrCiBkcml2ZXJzL3Vz
-Yi9zdG9yYWdlL3VudXN1YWxfdWFzLmggfCAyICstCiBpbmNsdWRlL2xpbnV4L3VzYl91c3Vh
-bC5oICAgICAgICAgfCAyICsrCiAzIGZpbGVzIGNoYW5nZWQsIDcgaW5zZXJ0aW9ucygrKSwg
-MSBkZWxldGlvbigtKQoKZGlmZiAtLWdpdCBhL2RyaXZlcnMvdXNiL3N0b3JhZ2UvdWFzLmMg
-Yi9kcml2ZXJzL3VzYi9zdG9yYWdlL3Vhcy5jCmluZGV4IDBkMzQ5YjJjNGRjMC4uNWU5N2Yz
-NzBhM2ZiIDEwMDY0NAotLS0gYS9kcml2ZXJzL3VzYi9zdG9yYWdlL3Vhcy5jCisrKyBiL2Ry
-aXZlcnMvdXNiL3N0b3JhZ2UvdWFzLmMKQEAgLTEyNTQsOSArMTI1NCwxMyBAQCBzdGF0aWMg
-dm9pZCB1YXNfc2h1dGRvd24oc3RydWN0IHVzYl9pbnRlcmZhY2UgKmludGYpCiAJaWYgKHN5
-c3RlbV9zdGF0ZSAhPSBTWVNURU1fUkVTVEFSVCkKIAkJcmV0dXJuOwogCisJaWYgKGRldmlu
-Zm8tPmZsYWdzICYgVVNfRkxfTk9SRVRVUk4pCisJCWdvdG8gc2tpcDsKKwogCWRldmluZm8t
-PnNodXRkb3duID0gMTsKIAl1YXNfZnJlZV9zdHJlYW1zKGRldmluZm8pOwogCXVzYl9zZXRf
-aW50ZXJmYWNlKHVkZXYsIGludGYtPmFsdHNldHRpbmdbMF0uZGVzYy5iSW50ZXJmYWNlTnVt
-YmVyLCAwKTsKK3NraXA6CiAJdXNiX3Jlc2V0X2RldmljZSh1ZGV2KTsKIH0KIApkaWZmIC0t
-Z2l0IGEvZHJpdmVycy91c2Ivc3RvcmFnZS91bnVzdWFsX3Vhcy5oIGIvZHJpdmVycy91c2Iv
-c3RvcmFnZS91bnVzdWFsX3Vhcy5oCmluZGV4IGQ2Zjg2ZDVkYjNiZi4uYmQ5NDE0Zjc4YzE1
-IDEwMDY0NAotLS0gYS9kcml2ZXJzL3VzYi9zdG9yYWdlL3VudXN1YWxfdWFzLmgKKysrIGIv
-ZHJpdmVycy91c2Ivc3RvcmFnZS91bnVzdWFsX3Vhcy5oCkBAIC01Nyw3ICs1Nyw3IEBAIFVO
-VVNVQUxfREVWKDB4MDc4MSwgMHg1NWU4LCAweDAwMDAsIDB4OTk5OSwKIAkJIlNhbkRpc2si
-LAogCQkiIiwKIAkJVVNCX1NDX0RFVklDRSwgVVNCX1BSX0RFVklDRSwgTlVMTCwKLQkJVVNf
-RkxfSUdOT1JFX1VBUyksCisJCVVTX0ZMX05PUkVUVVJOKSwKIAogLyogUmVwb3J0ZWQtYnk6
-IEhvbmdsaW5nIFplbmcgPHplbmdob25nbGluZ0BreWxpbm9zLmNuPiAqLwogVU5VU1VBTF9E
-RVYoMHgwOTBjLCAweDIwMDAsIDB4MDAwMCwgMHg5OTk5LApkaWZmIC0tZ2l0IGEvaW5jbHVk
-ZS9saW51eC91c2JfdXN1YWwuaCBiL2luY2x1ZGUvbGludXgvdXNiX3VzdWFsLmgKaW5kZXgg
-MzgyMWIxN2JkOWU0Li5iMWM1OTExMjJlOTAgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvbGludXgv
-dXNiX3VzdWFsLmgKKysrIGIvaW5jbHVkZS9saW51eC91c2JfdXN1YWwuaApAQCAtOTAsNiAr
-OTAsOCBAQAogCQkvKiBEbyBSRVFVRVNUX1NFTlNFIGFmdGVyIFNZTkNIUk9OSVpFX0NBQ0hF
-ICovCVwKIAlVU19GTEFHKFFERVBUSF8zLCAweDEwMDAwMDAwMFVMTCkJCQlcCiAJCS8qIExp
-bWl0IHFkZXB0aCB0byBhdCBtb3N0IDMgKi8JCQlcCisJVVNfRkxBRyhOT1JFVFVSTiwgMHgy
-MDAwMDAwMDBVTEwpCQkJXAorCQkvKiBDYW5ub3QgcmV0dXJuIHRvIHBsYWluIHN0b3JhZ2Ug
-Ki8JCVwKIAogI2RlZmluZSBVU19GTEFHKG5hbWUsIHZhbHVlKQlVU19GTF8jI25hbWUgPSB2
-YWx1ZSAsCiBlbnVtIHsgVVNfRE9fQUxMX0ZMQUdTIH07Ci0tIAoyLjU2LjEKCg==
+Fixes: 91c49e7e82d7 ("scsi: ufs: ufs-exynos: Add setup_clocks callback")
+Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
+---
+Found on a Tesla FSD board.
+---
+Changes in v2:
+- Use exynos_ufs_setup_clocks() instead of recreating the POST_CHANGE
+  branch inline.
+- Link to v1: https://patch.msgid.link/20261110-ufs_exynos_hci_order-v1-1-ce3cf68a74d5@tesla.com
+---
+ drivers/ufs/host/ufs-exynos.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---------------q1Y61FxqApycnQ4walRYMD5H--
+diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+index 3bcbc9ebbb283..6e50805b256b1 100644
+--- a/drivers/ufs/host/ufs-exynos.c
++++ b/drivers/ufs/host/ufs-exynos.c
+@@ -1116,11 +1116,11 @@ static int exynos_ufs_setup_clocks(struct ufs_hba *hba, bool on,
+ 	if (!ufs)
+ 		return 0;
+ 
+-	if (on && status == PRE_CHANGE) {
++	if (on && status == POST_CHANGE) {
+ 		if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
+ 			exynos_ufs_disable_auto_ctrl_hcc(ufs);
+ 		exynos_ufs_ungate_clks(ufs);
+-	} else if (!on && status == POST_CHANGE) {
++	} else if (!on && status == PRE_CHANGE) {
+ 		exynos_ufs_gate_clks(ufs);
+ 		if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
+ 			exynos_ufs_enable_auto_ctrl_hcc(ufs);
+@@ -1139,7 +1139,7 @@ static int exynos_ufs_pre_link(struct ufs_hba *hba)
+ 	exynos_ufs_config_intr(ufs, DFES_DEF_L4_ERRS, UNIPRO_L4);
+ 	exynos_ufs_set_unipro_pclk_div(ufs);
+ 
+-	exynos_ufs_setup_clocks(hba, true, PRE_CHANGE);
++	exynos_ufs_setup_clocks(hba, true, POST_CHANGE);
+ 
+ 	/* unipro */
+ 	exynos_ufs_config_unipro(ufs);
+
+---
+base-commit: e550f2b2b4aab4c5f12db89d04d8978ce4ed7b4e
+change-id: 20261110-ufs_exynos_hci_order-0ea9b8035f47
+
+Best regards,
+--  
+Charlie Jenkins <charjenkins@tesla.com>
+
+
