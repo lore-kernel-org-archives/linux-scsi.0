@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798521426;
-	b=tUjofpmrKbA8VxJ405BG6jmaF17Sj8fWgxEY25R/pVXXDlv+terNZv1ucwMoNZS6kERE
-	 tF/DfKLmO8eAV92+cQL2xOgqMqDIrI7rscYMTnckHnl6WKWxpAdjLOEnT/8ttTZvvNpTm
-	 llnIx9+p0FE4RG0e6eq/2GjPbbgscWfEpIXZZsjJ9yPby/kcAsc6eEikHnGGhyiHEgS12
-	 piAfMsKzn2F6s2FNgt5TtRo8Mp+o9Tg47jrVjwOvTPd/QJD+wiSNRnr0n2CBcO0YWgQgy
-	 NG3gNPEeJEyYLr0eEtPxtuF86PjK1OnS5RdP83xuXl+QMnmEeT7GfonAVb7yCZ1aEag==
+	b=QTjOSakRP/KO7F4nZO1zWLSV3D+qWHwpzKexNRL21mpEuYOQdlQzGCLpv6ZxncpPKHTm
+	 7mT9mSBt8pJ9TYxS8VhOCb0kYuPiW6LbpZS8RZmrVSRtCHWuhlRScV2AET0oukF5rufOe
+	 X183caXdHGst7AH6NptA8nyCpHhIRw8oh8dFJ6ABhFvDedPfOCfI/uJaWWZT8Ypl924Y/
+	 wcWBKRjbJZ0P6u1Wyy4cRuIwYYglp0ISwGAW+jgGxLxMMMTMxfn4+9Ca3HXhlRqnGWd79
+	 puj6Q7l9AwBXxV4IUNOL0peWrGlOHhDq126eX7nbHrKtAITBODQ2JzvzszxOmIBNiww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798521426;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mQq9frEUVYb/hdOVttmuBdjvqxcms+aLQ17Hhj7VLI8=;
-	b=r+4V9FL2aYy8ftC745FsxRmCGqbhR6/R0POAafXm/QTQcJfHxk3fyW/rbSmfoYEh+zkx
-	 oeciQ2kNz7RgL8mq9EwbAtSMonQvO9z6TcZxalLeMPU4m7Yh7pmIGy0MjXrwhKoPYLhqB
-	 m9ljLJM9AwnsOoOVJHO3F2GtwJQPzWoYNQEdDoUodThr5CbYo1byhmiGotHu28uCSaqUP
-	 UeCr1XKA8HJ0es9ILMn0WzZeX0yp5WX07o3gjHyxEGEGqJ1QFgYukZHyiuMqEMXttmw0J
-	 Wr7nflq3954+c5z+IciOVQVSKYED0Ad6yJZiNgE0Bb9JSpVO/DFLEyFSBlJqoLWOWcQ==
+	bh=wOm3NszUwB1pbSeTW5sgjEx4YBghhBCU6l6ml/X4ivc=;
+	b=xeAbAa+kw7b42QHvC3Pij3NGitkl6BaLiZrVWURJmnZbp9vVEwVDmig+9+s/Yc7Kaw0E
+	 CVCqdzcKU/e3TeffbFywCvI3KxlrHLpaXI3JarvbnEv2VwhNR2V5K1JJHfYw3PVse59qN
+	 sS6a3cn0O3WRme/YeoKtVet8HbkP9lh4rokYir3k+IwbT5mrQ/QtEm1H9K0WjrBpPk2Av
+	 SpL6hgF8iAi/dIvVdwtL4/RVkKlxVXCIbJlcZLZf5QkeFxWEPklWOIiQRLbwAzOj+UYze
+	 HgCzk3N7FNPfBeoN/bp4ptUC3a3WL8aX5fDw6hhhx4Brlu0qy4nf6cIH6A/vklUT9sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmzawOEq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdf0gwPR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EFE606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA46D606A68A
 	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 05:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmzawOEq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C89121F000DA;
-	Tue, 29 Dec 2026 05:17:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdf0gwPR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6915B1F000DB;
+	Tue, 29 Dec 2026 05:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798521426;
-	bh=mQq9frEUVYb/hdOVttmuBdjvqxcms+aLQ17Hhj7VLI8=;
+	bh=wOm3NszUwB1pbSeTW5sgjEx4YBghhBCU6l6ml/X4ivc=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=AmzawOEqUIHBOiuT6AKnnTDjurvOVYX7CRlYNhuItBx0BdrbSSFhRfMykTLZ9okSA
-	 DBhynNg03ZfdluiCRnIy8P0TX05rSVNpV6kWPZDXn7bc66O/lJtP+TZM5tAryqzz6E
-	 CzGAwyqYVANb3LHHGWzp0mMO+KTI3g05UuPmx56epobjGSf72yHSz4uMyeo4CceprR
-	 etup9Hv2JPsRlyj2+kbmsU1kH4tqO7TLWISgpmwm+mpTrfqw5xfSbPsKaSkwOQ/7r3
-	 1rt/Fs174dBnVQ+PchEnCTHuqWMXQnJyBQycxQVBBa8fzYoaPxaarGlyUAUQpuy+oO
-	 i5NVTdH3/0iXQ==
+	b=Pdf0gwPR3Mj1bumYl2zAteF/vJpJzRn2yuin74MR0arm95aqymZZs9te3Qv0Yovp8
+	 EdgAezs5Ffot1ZFN8J0Qx63cxewozNWhvOd0+SNzhKdhD/VJYqP0FiZEUC78K3OV6A
+	 5ZMu7/86HNIhH6oKcibsaPsADRlxrf4/Dhm++1Vy7Do/ibnWCfm8OvYCjpBUa1peEH
+	 /vHvgSdyPNO8pfyxOIGb6fS3y3Wh9p4LEWZXaPOH7xpxoyQiVGcXtkG0WWE1LckDd1
+	 8F+JwkO8ujLlwW/SGeFVX8/YvSlBKn1QG6+w45VW5xAr0pTQ24qUJoOP4Yb2r9y0hz
+	 kEjsMm3HY2JJg==
 From: Damien Le Moal <dlemoal@kernel.org>
 To: "Martin K . Petersen" <martin.petersen@oracle.com>,
 	linux-scsi@vger.kernel.org
-Subject: [PATCH v2 2/5] scsi: sd: fix race between max_write_same_blocks_store() and sd_revalidate_disk()
-Date: Tue, 29 Dec 2026 14:16:59 +0900
-Message-ID: <20261229051702.297405-3-dlemoal@kernel.org>
+Subject: [PATCH v2 3/5] scsi: sd: serialize sd_revalidate_disk()
+Date: Tue, 29 Dec 2026 14:17:00 +0900
+Message-ID: <20261229051702.297405-4-dlemoal@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229051702.297405-1-dlemoal@kernel.org>
 References: <20261229051702.297405-1-dlemoal@kernel.org>
@@ -59,43 +59,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Setting of a SCSI disk write same support (no_write_same and max_ws_blocks
-fields of struct scsi_disk) may be done from max_write_same_blocks_store()
-or from sd_config_write_same() in the context of sd_revalidate_disk(). In
-the latter case, sd_config_write_same() is called with the disk queue
-limits locked after calling queue_limits_start_update(). Move the changes
-to no_write_same and max_ws_blocks in max_write_same_blocks_store() under
-the same limit lock to avoid races.
+Most of the work done by sd_revalidate_disk() is done after calling
+queue_limits_start_update(), which serialize this work as the disk queue
+limits lock is being held. However, sd_read_cpr() and
+sd_zbc_revalidate_zones() are called outside of this lock, which leads to
+races for the configurations of these features with the other contexts
+that call sd_revalidate_disk() (e.g. sd_open(), cache_type_store(), and
+user initiated rescan with sd_rescan().
 
-Fixes: 804e498e0496 ("sd: convert to the atomic queue limits API")
-Cc: stable@vger.kernel.org
+Solidify sd_revalidate_disk() and avoid any potential race updating the
+SCSI disk structure by introducing the revalidate_lock mutex to prevent
+the concurrent execution of sd_revalidate_disk().
+
 Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
 ---
- drivers/scsi/sd.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/scsi/sd.c | 11 ++++++++---
+ drivers/scsi/sd.h |  3 +++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index 2c1e74896778..83a0e091c043 100644
+index 83a0e091c043..061c094a43ae 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
-@@ -743,14 +743,13 @@ max_write_same_blocks_store(struct device *dev, struct device_attribute *attr,
- 	if (err)
- 		return err;
+@@ -837,6 +837,7 @@ static void scsi_disk_release(struct device *dev)
+ 		ida_free(&sd_index_ida, sdkp->index);
+ 	put_device(&sdkp->device->sdev_gendev);
+ 	free_opal_dev(sdkp->opal_dev);
++	mutex_destroy(&sdkp->revalidate_lock);
  
--	if (max == 0)
-+	lim = queue_limits_start_update(sdkp->disk->queue);
-+	if (max == 0) {
- 		sdp->no_write_same = 1;
--	else if (max <= SD_MAX_WS16_BLOCKS) {
-+	} else if (max <= SD_MAX_WS16_BLOCKS) {
- 		sdp->no_write_same = 0;
- 		sdkp->max_ws_blocks = max;
- 	}
+ 	kfree(sdkp);
+ }
+@@ -3850,6 +3851,8 @@ static void sd_revalidate_disk(struct gendisk *disk)
+ 	unsigned int dev_max;
+ 	int err;
+ 
++	mutex_lock(&sdkp->revalidate_lock);
++
+ 	SCSI_LOG_HLQUEUE(3, sd_printk(KERN_INFO, sdkp,
+ 				      "sd_revalidate_disk\n"));
+ 
+@@ -3858,11 +3861,11 @@ static void sd_revalidate_disk(struct gendisk *disk)
+ 	 * of the other niceties.
+ 	 */
+ 	if (!scsi_device_online(sdp))
+-		return;
++		goto out;
+ 
+ 	lim = kmalloc_obj(*lim);
+ 	if (!lim)
+-		return;
++		goto out;
+ 
+ 	buffer = kmalloc(SD_BUF_SIZE, GFP_KERNEL);
+ 	if (!buffer)
+@@ -3969,9 +3972,9 @@ static void sd_revalidate_disk(struct gendisk *disk)
+ 		set_capacity_and_notify(disk, 0);
+ 
+  out:
++	mutex_unlock(&sdkp->revalidate_lock);
+ 	kfree(buffer);
+ 	kfree(lim);
 -
--	lim = queue_limits_start_update(sdkp->disk->queue);
- 	sd_config_write_same(sdkp, &lim);
- 	err = queue_limits_commit_update_frozen(sdkp->disk->queue, &lim);
- 	if (err)
+ }
+ 
+ /**
+@@ -4579,6 +4582,8 @@ static int sd_probe(struct scsi_device *sdp)
+ 	if (!sdkp)
+ 		goto out;
+ 
++	mutex_init(&sdkp->revalidate_lock);
++
+ 	gd = blk_mq_alloc_disk_for_queue(sdp->request_queue,
+ 					 &sd_bio_compl_lkclass);
+ 	if (!gd)
+diff --git a/drivers/scsi/sd.h b/drivers/scsi/sd.h
+index 1b323a0e36b4..132a2a961fa1 100644
+--- a/drivers/scsi/sd.h
++++ b/drivers/scsi/sd.h
+@@ -94,6 +94,9 @@ struct scsi_disk {
+ 	struct device	disk_dev;
+ 	struct gendisk	*disk;
+ 	struct opal_dev *opal_dev;
++
++	struct mutex	revalidate_lock;
++
+ #ifdef CONFIG_BLK_DEV_ZONED
+ 	/* Updated during revalidation before the gendisk capacity is known. */
+ 	struct zoned_disk_info	early_zone_info;
 -- 
 2.98.0
 
