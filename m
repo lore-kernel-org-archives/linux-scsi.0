@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798531366;
-	b=IJIgoSg3DfO7kRWrdlcy1q/mjd2OxBzCdl9Y+pJLCCN6DdJNOQoNi4aVLgpXjqJ4KTry
-	 Dp1ubw8B6VjegHCy1mcc53mvwyTap/D+lJQetJleL2X6pBbwh6TvC8CSqtQAkDkEK22ya
-	 fcl5u+rBUlyM3N+3N5FiG1bmrBa77eglCSLaey1/KppWLU8A4xdg1U1sm74rb5lgbEMIL
-	 wDH7FAphLfOi32sl+Ks7U6M8OZOsbFkjbN5kqmH4O9yCAw1SDpg3hC1YA53akTxQtBtKp
-	 UtBc1OK2l/dZvKb8Ev9//V9QaK+n8Mbmey1xnUkJZnwdQIdcqfRmo8oBrxQOjh2yo5Q==
+	t=1798534092;
+	b=Ld3izoWANZr+pWzJT6qQHG0pP/GI8Yy5bofvor0YZWy+BaMnxLxc/uXJlYt2awpwyWdE
+	 JYdQx6Js1tO9tv1QwXF/aZgwdxuMIptRFXLTDdoAkZnxqJDyZmhYCdrE7NxTgXbf6mE+C
+	 GBd9ksNQaP8+74FMfZm5XDvGa69tChfC/+MamHjLffBd/MJAJRBfaFzUI/vTWSzMM9Ev/
+	 WbnQxsRWhGILf/t2ALwE8deifPSpQ2Bx1ahA1OyAiemkjryRz3ft3fanx/Tx/uc1jmcT3
+	 YTgJGHxe3B/9OpAPb/Wvkll/ACQWs78ZfFbS0OcaixSgSkjf9TDOc7IbaRa+GXQZsDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531366;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sw/o80lUhB1939NTipJTOQTCXigfL+KfwqSKFfqVOkc=;
-	b=oSNNBzsIMC61UP4PeUDELGC4ktDUPd/khFL0PkX7CsUZnpKp+AuRgjiU5lq0lBMy4KN1
-	 jIGN8z/zs2DNqnFD5KJ6ULxmNrIh8fnSUekUDsZuJl4vs7xY/cuSf+EevYO8K9m1WrXFc
-	 M06VYC56jCbbVux0lXEzw+fNmry21p1Q9EP5XFb8v3rmtwC97HkJCFXMkyX10VRwbGn/x
-	 X2OzqTkXziFJt2oQKS085miW+sRI0bHnN+yKxkTigA2JPYfseOyM183WhgCXDEHakhJiJ
-	 N6AHbrOyj+bsKcs8imEX8XlIB03jD0eSLVe2kQal+Y32QL63qTTZFNBQgcoaUQPApMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534092;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
+	 X-Content-Kind-Code:X-CPGS-Detection:X-Drm-Type:X-Msg-Generator:
+	 X-Msg-Type:X-Reply-Demand:Message-ID:Date:X-CMS-MailID:
+	 Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:CMS-TYPE:
+	 X-CPGSPASS:X-CPGSPASS:X-Hop-Count:X-CMS-RootMailID:References;
+	bh=c01MYWPcs2bUype4YTFzDNDRreVRbSqtTHS8qyT75iA=;
+	b=Aa666S47mbLrD7i44nLf8Gc5xFuCd2ZS2aGKpBiaTQa0+WircDymKTy7tcYNNOfTK4+z
+	 kTdVfJOt9lFLQQ+0bm4e/xmZA56W2OKHxCm7RwC0eQ0t3Yu/QtgNkZHBe/ZUhdepqWgps
+	 xOzEwhehYbfYOo1Uqtgu5WPLwBtS5x/YZf4t9q7BS0pUzq13I7EIQeuu/1DATrKiz7quT
+	 A1B5h4CD5KK4M7vL8UpIRJb+dAxR6Df7T5H6/VHPZoeb7LnsJedXLe5s/F15wjeISYJTL
+	 Mt8RixJPB5dPOP0lrRkPy/mh7b2jBM3otrFn4au38uDY7xGEJ0FrYuEbX1PVy8Qy6/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQZa49It;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=EWb0wjsH;
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A96606A31F;
-	Tue, 29 Dec 2026 08:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3246606A31F
+	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 08:48:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3246606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQZa49It
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00C11F000D9;
-	Tue, 29 Dec 2026 08:02:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798531365;
-	bh=sw/o80lUhB1939NTipJTOQTCXigfL+KfwqSKFfqVOkc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aQZa49ItYEYyKoYgkIUIKTU0NR50LHIQL1OXzb9YyMyh7g/wV/TTxvP7KOGlPpZhj
-	 qpA23W6KTgIubEjoPeXBgHzuAK19+UHj6QJKuXttYNcucf6DYLa4fBquFsf8LqvrKM
-	 yvjWOi3HPrgRmXprtaqitJVMwKkRVXVuwScbRmaMs7oCMSfJDgoASWHHp7VmeATTnc
-	 OD1U+aG4FR2knacanTIAENYCCDZxxwuVv2BgweXn2QFr5qHd9ogbUqZ6TBFK2VbGUA
-	 077B5vGzEbPO/+B6g1eVsNdeaikzv1pq6mJG4xJYCoScr3lhzGx8AfFOJpF799UjmL
-	 weZIH2i+3sTsA==
-Message-ID: <sashiko-outbox-291270@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: virtio_scsi: don't use freed virtqueues after a
- failed resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wahid Khan" <wahidzk0091@gmail.com>
-Cc: virtualization@lists.linux.dev, linux-scsi@vger.kernel.org, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229074208.2849560-1-wahidzk0091@gmail.com>
-References: <20261229074208.2849560-1-wahidzk0091@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=EWb0wjsH
+Received: from epcas2p1.samsung.com (unknown [182.195.41.53])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261229084803epoutp04fb3b630d133f1a6cb40c8634121e0ea4~1rTg946k60940109401epoutp04K
+	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 08:48:03 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261229084803epoutp04fb3b630d133f1a6cb40c8634121e0ea4~1rTg946k60940109401epoutp04K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798534083;
+	bh=c01MYWPcs2bUype4YTFzDNDRreVRbSqtTHS8qyT75iA=;
+	h=Subject:Reply-To:From:To:CC:Date:References:From;
+	b=EWb0wjsHzZbTZcvylDN3NqImEZG90sksEgqmLzqy/ScBOvfnJoL1otyJaOOHSEVv3
+	 +R+BrKWw/ujyXpPrX5Wv25aoJMnvzuD85s5ggEHdwap0dPtXVXVhjnC0nSOTJaJoOz
+	 aLw4URClcUfmWll7C6qbGvo+Ie357OT5NMzh5GiY=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas2p3.samsung.com (KnoxPortal) with ESMTPS id
+	20261229084802epcas2p33dfd9d559776993b785f541606b53983~1rTgc4BZQ1525715257epcas2p3b;
+	Tue, 29 Dec 2026 08:48:02 +0000 (GMT)
+Received: from epcpadp2new (unknown [182.195.40.142]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jz6Kt4rZPz2SSKb; Tue, 29 Dec
+	2026 08:48:02 +0000 (GMT)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,89 +61,87 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 08:02:45 +0000
+Mime-Version: 1.0
+Subject: [PATCH] scsi: ufs: core: Use div64_ul() for request latency average
+Reply-To: keosung.park@samsung.com
+Sender: Keoseong Park <keosung.park@samsung.com>
+From: Keoseong Park <keosung.park@samsung.com>
+To: Alim Akhtar <alim.akhtar@samsung.com>, "bvanassche@acm.org"
+	<bvanassche@acm.org>, "beanhuo@micron.com" <beanhuo@micron.com>,
+	"stanleyjhu@google.com" <stanleyjhu@google.com>,
+	"James.Bottomley@HansenPartnership.com"
+	<James.Bottomley@HansenPartnership.com>, "mkp@kernel.org" <mkp@kernel.org>,
+	"peter.wang@mediatek.com" <peter.wang@mediatek.com>,
+	"can.guo@oss.qualcomm.com" <can.guo@oss.qualcomm.com>, "hare@kernel.org"
+	<hare@kernel.org>, "john.garry@linux.dev" <john.garry@linux.dev>, Keoseong
+	Park <keosung.park@samsung.com>, "himanshubatra@google.com"
+	<himanshubatra@google.com>, Daejun Park <daejun7.park@samsung.com>
+CC: "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+X-Priority: 3
+X-Content-Kind-Code: NORMAL
+X-CPGS-Detection: blocking_info_exchange
+X-Drm-Type: N,general
+X-Msg-Generator: Mail
+X-Msg-Type: PERSONAL
+X-Reply-Demand: N
+Message-ID: <1860250540.01798534082663.JavaMail.EPCPADP2NEW$@epcpadp2new>
+Date: Tue, 29 Dec 2026 17:10:06 +0900
+X-CMS-MailID: 20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: AUTO_CONFIDENTIAL
+CMS-TYPE: 102P
+X-CPGSPASS: Y
+X-CPGSPASS: Y
+X-Hop-Count: 3
+X-CMS-RootMailID: 20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0
+References: <CGME20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0@epcms2p5>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: virtio_scsi: unlocked del_vqs() and post-unlock
-  virtqueue_notify()
---
+read_req_latency_avg_show() and write_req_latency_avg_show() divide the
+latency sum by hba->monitor.nr_req[], an unsigned long, using div_u64(),
+which takes a u32 divisor. On 64-bit systems the request count is
+truncated to 32 bits, so the reported average is wrong once the count
+reaches 2^32, and a division by zero occurs whenever its lower 32 bits
+are zero (e.g. nr_req == 2^32). The existing zero check tests the full
+64-bit value and does not catch this.
 
-commit e62a8b2daa8df3e9c43a754eb2cddc29f535034e
-Author: Wahid Khan <wahidzk0091@gmail.com>
+Use div64_ul(), which takes an unsigned long divisor and is the same as
+div_u64() on 32-bit systems.
 
-scsi: virtio_scsi: don't use freed virtqueues after a failed resume
+Fixes: 1d8613a23f3c ("scsi: ufs: core: Introduce HBA performance monitor sysfs nodes")
+Signed-off-by: Keoseong Park <keosung.park@samsung.com>
+---
+ drivers/ufs/core/ufs-sysfs.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-This commit clears the virtqueue pointers in virtscsi_remove_vqs() after
-deleting them and adds NULL checks in virtqueue accessors so commands and
-events fail with -EIO if a resume fails.  It also skips del_vqs() when
-ctrl_vq.vq is already NULL.
+diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
+index cf49ad0..e4b2bd8 100644
+--- a/drivers/ufs/core/ufs-sysfs.c
++++ b/drivers/ufs/core/ufs-sysfs.c
+@@ -864,8 +864,8 @@ static ssize_t read_req_latency_avg_show(struct device *dev,
+ 	if (!m->nr_req[READ])
+ 		return sysfs_emit(buf, "0\n");
+ 
+-	return sysfs_emit(buf, "%llu\n", div_u64(ktime_to_us(m->lat_sum[READ]),
+-						 m->nr_req[READ]));
++	return sysfs_emit(buf, "%llu\n", div64_ul(ktime_to_us(m->lat_sum[READ]),
++						  m->nr_req[READ]));
+ }
+ 
+ static ssize_t read_req_latency_max_show(struct device *dev,
+@@ -934,8 +934,8 @@ static ssize_t write_req_latency_avg_show(struct device *dev,
+ 	if (!m->nr_req[WRITE])
+ 		return sysfs_emit(buf, "0\n");
+ 
+-	return sysfs_emit(buf, "%llu\n", div_u64(ktime_to_us(m->lat_sum[WRITE]),
+-						 m->nr_req[WRITE]));
++	return sysfs_emit(buf, "%llu\n", div64_ul(ktime_to_us(m->lat_sum[WRITE]),
++						  m->nr_req[WRITE]));
+ }
+ 
+ static ssize_t write_req_latency_max_show(struct device *dev,
+-- 
+2.25.1
 
-> diff --git a/drivers/scsi/virtio_scsi.c b/drivers/scsi/virtio_scsi.c
-> index 35731b18c519e..cdbdaa916bc51 100644
-> --- a/drivers/scsi/virtio_scsi.c
-> +++ b/drivers/scsi/virtio_scsi.c
 
-[ ... ]
-
-> @@ -834,9 +842,23 @@ static void virtscsi_init_vq(struct virtio_scsi_vq *=
-virtscsi_vq,
-> =20
->  static void virtscsi_remove_vqs(struct virtio_device *vdev)
->  {
-> +	struct Scsi_Host *shost =3D virtio_scsi_host(vdev);
-> +	struct virtio_scsi *vscsi =3D shost_priv(shost);
-> +	int i;
-> +
->  	/* Stop all the virtqueues. */
->  	virtio_reset_device(vdev);
-> +
-> +	/* None are left if this follows a failed resume. */
-> +	if (!vscsi->ctrl_vq.vq)
-> +		return;
-> +
->  	vdev->config->del_vqs(vdev);
-> +
-> +	vscsi->ctrl_vq.vq =3D NULL;
-> +	vscsi->event_vq.vq =3D NULL;
-> +	for (i =3D 0; i < vscsi->num_queues; i++)
-> +		vscsi->req_vqs[i].vq =3D NULL;
->  }
-> =20
->  static int virtscsi_init(struct virtio_device *vdev,
-
-[Severity: Medium]
-Can del_vqs() race with concurrent virtqueue users because the vq pointers
-are cleared after del_vqs() and without taking each queue's vq_lock?
-
-On kernels built with CONFIG_SUSPEND_FREEZER=3Dn (selectable on PowerPC with
-CONFIG_ADB_PMU), pm_suspend() does not freeze userspace or
-system_freezable_wq, and virtscsi_freeze() does not cancel event work.  An
-in-flight virtscsi_handle_event() item can run concurrently with teardown:
-
-CPU0                                CPU1 (kworker)
-virtscsi_freeze()
-  virtscsi_remove_vqs()
-    virtio_reset_device()
-    del_vqs()                       virtscsi_handle_event()
-                                      virtscsi_kick_event()
-                                        spin_lock(&event_vq.vq_lock)
-                                        if (!event_vq.vq) // non-NULL
-                                        virtqueue_add_inbuf_cache_clean(...)
-                                          <-- use-after-free
-    event_vq.vq =3D NULL
-
-In addition, virtscsi_kick_vq() and virtscsi_add_cmd() drop vq->vq_lock
-before calling virtqueue_notify(vq->vq), which dereferences its argument
-unconditionally.  Reloading vq->vq after unlocking can therefore pass NULL
-or a freed virtqueue to virtqueue_notify() even if the pointers were cleared
-under vq_lock before del_vqs().
-
-Clearing each vq pointer under its vq_lock before del_vqs() and keeping
-vq_lock held across virtqueue_notify() would prevent both the use-after-free
-and the NULL pointer dereference.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229074208.2849=
-560-1-wahidzk0091@gmail.com?part=3D1
