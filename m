@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798521940;
-	b=H5j0Pdl5wG++m2vySmTDIvPzyvdK/hgrSwmO1mjtMZminmYtJH+6asP3zVRdjbEFYtvJ
-	 7eplGR5V5JhqixeHM2XTEH6E5ucmGw1yXF1FyL/1V4s3ksmdvqOTflZlZsfKi1ePCkrkj
-	 OqDg2CRqD4OoAm2AlZo8a2ofjFDwaKEPL/wzyZ67qrsB0tjoZ+OmrGB7UHXl3gkmoOsBi
-	 5Uvhln+q3j3n2m96zFFH32TSp5YP5se1WI1sP2o758XsebJ/kwT6+fTd6UDxEjnCrxENj
-	 cbsUuRWzQsbB8cQsx5SPanYhVMwzcmgb2TARtU8ZrqVgyn721oTZdt8NaqOEAgAynxA==
+	t=1798521996;
+	b=WOBTlYzeVmVCAcVbH0oA74M4PwyfHDSfv4grZN6Tv0jPAbRH/RG1HyuG8ceb4Ezubt3N
+	 BW/x98ujf2Yz4w1hxypotR0Nd56G2b6YC/9kHhlLiD8q2HZXgtBp8UTepTihTUyhVaTEj
+	 QQwanBEmoI7w9Yviuq4JYhOovh07z5i80wLNRIj9Ud3eBOID8bg4XbCVZMQfrSKbmltCj
+	 hown3EHBJtag6FtH+GJkroOyyfFKTC63tLO2hss9+mnqGq1pMb+dF7h6ySyAZk3Ev/Y33
+	 1eDPDPWHNXB1u0YOoFj3HaHWcjFNclkNz/cyQu/5RC/EjzSx3zrY3kgzKOPflqUMNWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798521940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798521996;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lYciJ0iA/N8072dyJ5MdAmupHHHXnFL3oZBUZ4wtRhc=;
-	b=qfVCGrwXWmissvPazYzVfKXxTePpangNCoGdL0sJrCbFIjrjAM3dmqwNef3smqeiVPhg
-	 F4/XL4TFoe8VQORaruueHIzmIlK1UrXJ+hftOANxbCHZIDXz8jdRVAYTI6dYGqXsLDWlt
-	 hJPeBzgVfb2NKEGIfrepM/ES959vm38Q8WeTE0GEO6piG85Ysvk0rDTojvareQtqskANZ
-	 Iz73FKuzAowb0jONskk+7Ge3Q7lYL/edia92Hl9hqrBBlTG+5vgMn0Wt9pU65jSUcS4aZ
-	 PeJVNo6nMhPDn/8QX7hbri22ze5Te7W1UQ4bCbx+ayRyTCs676l/sZc04lBMfWFz8rQ==
+	bh=LrPF3CfOmEcVWL8Q6NfJGQ4ZnFvYV9kY0+s17W5Fyfw=;
+	b=jWapyUMImtuS1VOubck07sDsAwQ5gC0Fr7FKmZg3ChaNuGVyOxFMph+L1dUQ6RnM0Pth
+	 Y8hSGQnQC+UAsU4esmm2CVM6ehiNc5+KdUbCELrfGONTlJFmmyZUK9UQGZ1iAnCxiMM4l
+	 rC5b/TBGCK1cxPcaASO8BjXhfYvRcV3BW8zaEZqtugzX4uD99HPtuFBuBUEC4LhnpmKXO
+	 Vp3mkw8MCjq8WKA9tmpyNtn+/6k95HoVAcalhIM+HukVQDzO2V9tseChUYWhbcaMvQ9a9
+	 l5qElBYXIPzB9sgrbWiTmtrR3C8v9LTHGADrVV1UEsikUZIrRQkn/9nSDYjeSnzVfIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AddAa5oR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYW+qkCJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78894606A31F
-	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 05:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCFA606A31F
+	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 05:26:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AddAa5oR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4128C1F000D9;
-	Tue, 29 Dec 2026 05:25:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYW+qkCJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCC281F000D9;
+	Tue, 29 Dec 2026 05:26:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798521940;
-	bh=lYciJ0iA/N8072dyJ5MdAmupHHHXnFL3oZBUZ4wtRhc=;
+	s=k20260515; t=1798521996;
+	bh=LrPF3CfOmEcVWL8Q6NfJGQ4ZnFvYV9kY0+s17W5Fyfw=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=AddAa5oR459AVM7isHg13yVN569GFpNEaLhK7hfVOIaq1WN6YnNbUYsogXbNJSW8z
-	 Llp9mNXPurCONGi5O9Tm8bU0Y9k0qK8MkWT2HKLb3RBnADtpLRbdaaYkfnynvFtqO/
-	 SASfZ/lt5eYOTF0y+W4r41h5MjDHUdsHov8ja+cvdVcun6hXEwt5InYt0bLbC20edZ
-	 FlSkRfgwNsMw0Yc96L4bBESqIlNuVRA/9wwCXS3aAHT2rFRz/z710ZYybZdi02fg+D
-	 i02aUCgOsWQfPplOkPen3RWVS+AcQnZfW81sGmq3VvmdVA5huSIVHJFwZV/1IhKDH2
-	 lWDQXCkPbdREA==
-Message-ID: <sashiko-outbox-291175@kernel.org>
+	b=mYW+qkCJNmtpVVBW/roaiGRpMKntFVaOk1Xqx+JEOxipLMBwOrOJNbouZYdlIpRwy
+	 PDjFa3rtK3sQY9JfyHhleFYomnB+Cv3Xrkm2cw7iF5XxvDEYHJxXNBI9rNuyaESZ06
+	 kv1VkcMrirA7n9GL3ALSjkmjmX5pWwzFXzkF+v3MNy68Pr6OZHVELRCLk/L9Shsc2R
+	 dAJXeBQnK5sRjq3mQ9tverf478NCMX0gIqRVDTN/FZPCqvcUIJ5aS3bxI8037WFw+N
+	 LtUqbdLLJGj6JmzMJtjG8ddjeJ4URQB19KU8DTjmlJT4ZHBd66kxbGTIdUmivroWFe
+	 1pDCDMTYuTIUA==
+Message-ID: <sashiko-outbox-291176@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/5] scsi: sd_zbc: ignore depop feature if modify
- zones is not supported
+Subject: Re: [PATCH v2 1/5] scsi: sd: fix cache_type_store() race with
+ sd_read_cache_type()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Damien Le Moal" <dlemoal@kernel.org>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261229051702.297405-6-dlemoal@kernel.org>
+In-Reply-To: <20261229051702.297405-2-dlemoal@kernel.org>
 References: <20261229051702.297405-1-dlemoal@kernel.org>
- <20261229051702.297405-6-dlemoal@kernel.org>
+ <20261229051702.297405-2-dlemoal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -60,67 +60,90 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 05:25:39 +0000
+Date: Tue, 29 Dec 2026 05:26:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: sd_zbc: runtime depop disable leaves
-  disk->nr_storage_elements stale
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: sd: cache_type_store() still mutates cache_override
+  outside limits_lock
+- [Low] scsi: sd: inaccurate Fixes trailer in commit message
 --
 
-commit 523889cf40f54f043e2ba4d10282eb55dfa6a835
+commit c772e6951b011bea2d4f84826f190b67bb33323d
 Author: Damien Le Moal <dlemoal@kernel.org>
 
-scsi: sd_zbc: ignore depop feature if modify zones is not supported
+> scsi: sd: fix cache_type_store() race with sd_read_cache_type()
+>
+> cache_type_store() and sd_read_cache_type() may both set a SCSI disk WCE
+> and RCD flags without any mutual exclusion. Since sd_read_cache_type() is
+> called with the disk queue limits locked (after a call to
+> queue_limits_start_update()), move setting WCE and RCD in
+> cache_type_store() under the same queue limits lock, after calling
+> queue_limits_start_update().
+>
+> Fixes: 1122c0c1cc71 ("block: move cache control settings out of queue->fl=
+ags")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
 
-This commit updates sd_zbc_check_depop_supported() to require support for
-SAI_REMOVE_ELEMENT_AND_MODIFY_ZONES in addition to
-SAI_GET_PHYSICAL_ELEMENT_STATUS, clearing all depop flags if either is
-unsupported.
+[Severity: Low]
+Is 1122c0c1cc71 ("block: move cache control settings out of queue->flags")
+the right Fixes target?  That commit moved cache control into queue_limits,
+but the unlocked sdkp->WCE and sdkp->RCD updates in cache_type_store() were
+already present from 39c60a0948cc ("[SCSI] sd: fix array cache flushing bug
+causing performance problems").  Should this be:
 
-> diff --git a/drivers/scsi/sd_zbc.c b/drivers/scsi/sd_zbc.c
-> index a06b8708aceb4..2576dca1a04ee 100644
-> --- a/drivers/scsi/sd_zbc.c
-> +++ b/drivers/scsi/sd_zbc.c
-> @@ -531,25 +531,46 @@ static int sd_zbc_check_capacity(struct scsi_disk *=
-sdkp, unsigned char *buf,
+  Fixes: 39c60a0948cc ("[SCSI] sd: fix array cache flushing bug causing per=
+formance problems")
 
-[ ... ]
-
-> +not_supported:
-> +	if ((sdkp->first_scan || sdkp->zone_info.depop_report_supported) &&
-> +	    sdkp->early_zone_info.depop_report_supported &&
-> +	    !sdkp->early_zone_info.depop_modify_zones_supported) {
-> +		sd_printk(KERN_NOTICE, sdkp,
-> +			  "Remove and modify zones not supported\n");
-> +		sd_printk(KERN_NOTICE, sdkp,
-> +			  "Ignoring storage element management feature\n");
-> +	}
-> +
-> +	sdkp->early_zone_info.depop_report_supported =3D false;
-> +	sdkp->early_zone_info.depop_modify_zones_supported =3D false;
-> +	sdkp->early_zone_info.depop_restore_supported =3D false;
->  }
+> diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
+> index 92e20b2d72c18..2c1e748967785 100644
+> --- a/drivers/scsi/sd.c
+> +++ b/drivers/scsi/sd.c
+> @@ -305,10 +305,9 @@ cache_type_store(struct device *dev, struct device_a=
+ttribute *attr,
+>  	if (sdkp->cache_override) {
+>  		struct queue_limits lim;
+> =20
+> +		lim =3D queue_limits_start_update(sdkp->disk->queue);
+>  		sdkp->WCE =3D wce;
+>  		sdkp->RCD =3D rcd;
+> -
+> -		lim =3D queue_limits_start_update(sdkp->disk->queue);
+>  		sd_set_flush_flag(sdkp, &lim);
+>  		ret =3D queue_limits_commit_update_frozen(sdkp->disk->queue,
+>  				&lim);
 
 [Severity: Medium]
-Does clearing the depop flags here on a rescan leave
-disk->nr_storage_elements stale?
+Does moving only sdkp->WCE and sdkp->RCD under q->limits_lock fully fix the
+race with sd_read_cache_type()?
 
-sd_zbc_need_revalidate_zones() triggers blk_revalidate_disk_zones() when
-the depop flags change, but disk_init_storage_element_mgmt() is only
-called once during __add_disk().  Neither blk_revalidate_disk_zones() nor
-disk_revalidate_zones() updates disk->nr_storage_elements.
+Earlier in cache_type_store(), sdkp->cache_override is still written outside
+q->limits_lock.  Because cache_override shares the same unsigned bitfield
+word in struct scsi_disk with WCE, RCD, and DPOFUA, an unlocked write
+performs a non-atomic read-modify-write that can clobber concurrent updates:
 
-If a disk loses SAI_REMOVE_ELEMENT_AND_MODIFY_ZONES on rescan,
-disk->nr_storage_elements stays non-zero.  Zero-element BLKREPORTSTORELEMS
-ioctls then return the stale count, and BLKREMOVESTORELEM still flushes
-and freezes the queue before failing with -EOPNOTSUPP instead of -ENOTTY.
+CPU0                              CPU1
+cache_type_store()                sd_revalidate_disk()
+                                    queue_limits_start_update()
+                                    sd_read_cache_type()
+                                      if (sdkp->cache_override)  // 0
+  sdkp->cache_override =3D 1            sdkp->DPOFUA =3D ...
+    (unlocked bitfield write)           <-- bitfield update clobbered
+  queue_limits_start_update()
 
-Conversely, if depop becomes supported after probe,
-disk->nr_storage_elements stays 0 and the feature stays unreachable.
-Refreshing disk->nr_storage_elements in disk_revalidate_zones() with
-synchronization for blkdev_ioctl_report_storage_elements() would fix this.
+Testing sdkp->cache_override outside q->limits_lock also lets concurrent
+cache_type_store() calls race on which branch they take or overwrite a
+completed scsi_mode_select() with stale temporary settings.  In addition,
+mutating sdkp->cache_override before sysfs_match_string(), scsi_mode_sense(=
+),
+and scsi_mode_select() leaves cache_override modified when any of them fails
+with -EINVAL.
+
+Storing the temporary prefix in a local variable until buf is validated, and
+updating sdkp->cache_override under q->limits_lock alongside WCE and RCD (or
+after scsi_mode_select() succeeds), would close these windows.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229051702.2974=
-05-2-dlemoal@kernel.org?part=3D5
+05-2-dlemoal@kernel.org?part=3D1
