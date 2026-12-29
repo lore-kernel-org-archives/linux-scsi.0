@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798569976;
-	b=5baxI+muq81BYkR3I+sAMwOqiAKe6lpI/SgbCGNdSFQVWxkc0PbrWRlWn5qm68oVLJIL
-	 A8PslV+buw0EPEZJoblIQGnxMY4qNWvji5QvBUED5xMiM285aTVVRtdAmnpRjfHTWn/xi
-	 kNil109qhtAoCa6op6LqKYfDFJ96I2/HXMX1UqqEPjKjwSrAHTx73ika9VF/e4/W1CiuA
-	 45tVSNubh51xAQjVgSLeZnxdtvM0hoVdUFpEJGcGcOrFdcdfXeQRlnIppnJj8k0RYoLfr
-	 W+D0b/iQkQZYSA+ukNXCgMkWUkTYgPx4syDOb9kMkrOInYzEyiGIDFbyWkV/+R46o6Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569976;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798581254;
+	b=tyiG6d4LYOA6zzsIJAASUSxXBs4ABywr5eLtIGW3Ci6dP2MMflQWczJTCcGSRuEGpU/I
+	 dJJI/Y5LPiER/+TCFp/S+GGl1h+OOHXkowKr5J2ec98b2cHijZYXiaPhmo4k97QsMZBBG
+	 6upkklFOkvnysnSBOzp8nrRkzde0VRbtlGyPVVyxVFN2Kr1m454xnUUXBwJfpY0M+XZDW
+	 Gg2liXtyQ+XEXxbDGFXuDt0tlGe2ZBtn5NltvNC9evwoRf/Osu7c2NXOxtc/f2bxIaI/0
+	 /qQH2Ry4iVcvhGTHiVFZ4WvdilPkzqJol/MDKvOVrEZXMMKH7O+jO6g0VvLhD9wEz/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798581254;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=H67vAE0oamXe2N7dHG6/vHxVFcJfNwDKglFc4dnhqbQ=;
-	b=qbANEdePu5zLZ/JYyMuRUKQXrmnZCqVi6MU9uSfgScm8YiPcJa9fX5h/Yb8sKjOvVboZ
-	 pW7P9IW9GR3Nme4V8Wl3slWOB9B64eJhpyByq8mKU93H2ApniS3i8ennzNoXUlOc5OV8o
-	 d0AJD8L373LF15W+TeVeEpCahC+DOYf8Scu4Gr5KEUpqAXC5KhXpO8njryq6W7rDYcGsB
-	 sGkRSx1Ib7UzSk9cRrSi9zikM6clxG8BVMPmGv+3CQfeCCUa2WoObM/ZS4c1SKCKaRK8d
-	 TwNdsllOTvtT/JzLDRuuYQSmHdJ5wdzPfWWNs3lC0spHBHz6FoILDV/+ID5b1cQla2Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XYp1VF7oMCe2u4QmzdLW8hM2wBOaW6i3805oBV8htvE=;
+	b=KqFOJqj25Zb3McuUbLhvFzE5AdH7syzPkjURBtrzHRDNJ4KvVr8RGA0h3mNCLqCPhQJm
+	 kfr0On6aNslYazpVaNeMGqFOWeXuuXMXONIsOIq6igftjz3vbqiCbCVI+OgkGme1RkerB
+	 uffXL3bz9ILC/ijXwd2ahb3iyCy0sPGBOTUHB0qRV/ig7gZ99SGcclqXWiILkH0cZ8dK8
+	 Rg52+oTYt2tUXtp6Ju4t55TqfR2ydNMFQOOVr/+lj5HUHoSyQRrCwAp+XcCfJKwxTnZTU
+	 V2PjxUYCuvpbKkmrnuDucm2GDHCOffhRGgScSfyfTJpPk83KoovHeoD/L1RUiZJXteg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iz2SfHDU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0J3J9jO;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADB7606A682
-	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 18:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ADB7606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795DF606A335
+	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 21:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 795DF606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iz2SfHDU
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38af265f23cso14321133eec.1
-        for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 10:46:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798569975; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h4rA8E8OB5D21lnG4WeY9kADtDsHrPGFJUrGG9m1ZyGWY7fLokXfArhLhDo7DsnKGI
-         Ret5bZjBAv3EG34psEscVIZPhs2not4oHiScTy01IgvVZVWBj3USeAp0M23zhYI+IIcr
-         Sz/NqtxT6kV/dNRkdjhgpD6V7009k6J/J81iXz6WdjHidPAoYCJKFutDaRm3Ys5wq79d
-         1snyI0+rJjpdmMhH1OCS0fAyk6bgLCYoU//fyZ1f5zfNrDBnse2d2++W1RG1eDlbLatj
-         U4WzKHnVWqVqs0l1JWDJ9qPZfXxc33VMTGAsMvHpmWYj1Q39Iu0oco2JyZ/ytBvLdXq5
-         kqCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=H67vAE0oamXe2N7dHG6/vHxVFcJfNwDKglFc4dnhqbQ=;
-        fh=EWLsrWGPYZrfdrdNw2aysFOR9Sy+e4N/wF1qrnVdagk=;
-        b=rEfrd7V1mnfQp6WeGJLN3WGeWoHFtzVwouhLB9Uy3+cAy2qpSoqR8thfSFL34tsqPc
-         /9ZidY/3mTu7HhkQE7OiDRtgpolSnzAgDkLCjZMLoHJZdo2O9+qd0rEBlVbCejwrtayL
-         kA5F+9YafW4D9Tw5LoZlESaD0ius2owhbxJYeGQlzu+R6OTIFzakBjv+aY9Yhm3u524D
-         5rJHah0y3DgO4fHPmZ7NROSn6r5yRGyxxOBOAqOwVRVcYHAAsAyr+k/muwjF8HqwqIRa
-         2Z7/+HLKW9xYY6yqeTjcVmPHb0Bse8qMvq9jfIn1zux5Kevkg7l7qvZQFASdh2D/Bm3X
-         XjcA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0J3J9jO
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-86667bee4d4so3723296a34.2
+        for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 13:54:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798569975; x=1799174775; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H67vAE0oamXe2N7dHG6/vHxVFcJfNwDKglFc4dnhqbQ=;
-        b=iz2SfHDUd6XIZHPAqkS3FCIwja5WhcC5J4DpRmcZrUB6Hhr8wG0ox+7eL0MNL5hjTq
-         /PspGJxVusui12pvMRX6u7LpCihc58UXbzXkkyQLI321TeG4hU1K0utQT44S5WrTLTBw
-         eNZb0biR8gmiFIEYJaSJtmFGzhecFwyjogQVrkUa+KDTJIvAfdDDNCoC+UhITV5Ei2xy
-         PUkdV9czgQGLYFkwT6N5Iub83A9bDNeXis0Y4RW/zVw/+imMva+ZVuzcx8pXFQ+cre4H
-         WbOaaqefNx3MhQjeIM4UgEbCcP5pZzU84aWDkLvL28/Kqo7fx/Ho0VFTMx5oSNVrE9WL
-         6ZSg==
+        d=gmail.com; s=20260707; t=1798581252; x=1799186052; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XYp1VF7oMCe2u4QmzdLW8hM2wBOaW6i3805oBV8htvE=;
+        b=E0J3J9jOFfpEukQCgrMDhPHRzhYi+ZqVFyQnMCi8SKTuJgDdMnueDQNDC1xTjtfyur
+         i9VD78cklSHJThd+9RsV3vz2BZNqIQLII6LAg96oV00VGv6THjHT0y9gfcc15Byid5do
+         D/sPjeDDOsK4bnmetUaWIq2gpdexsWL+h/eX9NZBlFUFk2kcBaqei1PmPULt7n+yUppE
+         e6zhhQH+4dmtoLaWWhLY7rH23N3Qj2IHU441oXDg7p2yKtX9BZXMtpSWZx0trjtd50gH
+         BpmrhZn5tkCAOwDvJymxggHgQ1Nc5mChZqwPNSttUQXSiAplEMyxOY/H/4piXG9cHGGm
+         HyyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798569975; x=1799174775;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=H67vAE0oamXe2N7dHG6/vHxVFcJfNwDKglFc4dnhqbQ=;
-        b=KZuOLt2OmH9QdtOadaI4EPG5nb7POHrN54p+d+tA7vgO46mlp62YZuS7IbBBIgODFz
-         7htGMOKldIgQ854UNFdAaqmSKBG9X2LjKxmJE2ra8idIaIs/wOKZaLjHtTgcY7J+ZFZw
-         2Epc9hty0B1DlZO6k57zbKo1VWPK+3iuuR0n+Qhdv+bTPv9obzDah4dqYZzydnGdT93C
-         9ajsPePXcWSKDNpqEM+YKmrxNbR9GYXA0gFeGXs+zwl1uFyijF2zOBLkynBIPCtw1TYQ
-         QeBsi7jv8IEbiSw0LJTwa6yURHXlLY0hoIdMjeSko3hmi1Sh7MM1yUsb7+DT1oAqaRog
-         gi+g==
-X-Forwarded-Encrypted: i=1; AL+hErFHw1E/7h4w363zMSoETmG53Cg5f7Vr1WBjiPagVtiFAIfFJ3CeuYJB7+vGFktiz4MDstjXrS6969lY@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyt8DIwfEKbPIdViFwWVOFNy683pQGzD8IDf83XGQTTcsngplN
-	PRcfzOXCfXLc624PQT95uQgMswcrhfcJa/Kd0IOXgWsJteekkbs8CwyK2fyY6Oow1QBTnbOildr
-	pavaL8apzCPF7szHNRrNUX7eZ2WUok2w=
-X-Gm-Gg: AZFdTZcXRnKdzdY7F+y/jvFQAmDOc9kubcngUSooB5Ql9/Uo6d6sb2vJ6eycehb+svv
-	uaL69l3a1jllCrOLXt97ALkX2Ci34EZykvQQ9Zh5BnV5P8hpJ8JJkBkZPJqWhg9DPWxdsS1IeK/
-	+6GwD1Q3AbSjxLWkEi9mM2g/znRKnyMw7AV4Gp+8VkNrO3xCzFnipFrGMTrxGNRik7W1TzL/3Si
-	mrupcvpS1Cn+d6t1376ogaoSI6/l9NOq9K9fZzLYMiv9fdZ311HVRnnvGoCVrxBbaNX9maPapPT
-	pm4mNPcp9fVBVfcDyQEnx7BaYDNImaSatRecW7DQDdZIAQzYj7BvxfXlXtD57GKJlpI4/g5ztKH
-	6/Z0tiqmro6/iFzgRzXsRoJ59fFeKziO3VmPcvbvtqWm1qJ6Lb56yp/HNO22sTf3nC71VweUIkd
-	Yn/Ik=
-X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id
- 5a478bee46e88-38b1487aeb9mr35407823eec.1.1798569975128; Tue, 29 Dec 2026
- 10:46:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798581252; x=1799186052;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XYp1VF7oMCe2u4QmzdLW8hM2wBOaW6i3805oBV8htvE=;
+        b=E+KiJE/KjTKkW+G3YGBzzDXXptQZ8qTuAw2P4L8eTJskdXhU6FSNngaQ338yPaTiY3
+         62LO/rNfr9+0axB27pe/NPZTnalxRg27o8OjVDqLSaYd7DcFF6eq2KgzCYkz8h+f7FJm
+         HLOndh+flKS7vo/OpPyGo7YVjrw6Nt/pTM+VkWijAtwwTTUjxFUNPKDy/Xf6rBOi/Tyg
+         1N9pI/nSOuHXTvMeo3QU29JME09dhTADZgt1GYBgj+y6I4XZoidX28DtmjnOnbOHpR+F
+         Hq2lBpTJ3q3JlZSVGcoCeRlo/9SIbxSGdE/PN+ziHBHns908H1tu1ipC8l4arCUyS7Pk
+         Urqw==
+X-Forwarded-Encrypted: i=1; AL+hErHBVGb0JyRPFeBgKLYW5U0nVwFfWfEulEMNSK0j+iOKUoP/sRvwGLdpxlSO9Wb6Yxk7C+0QCTxJcaQC@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUxSCbJK4oxBVhIVc37YPsGfpd/EVAfHmxNmmzSRhlgcQuVVq7
+	HDF5XWrdvmDqeUjmnydbyskq6ck9Q1N4RSz/CXNvqbsnaU//X72i+nWZ
+X-Gm-Gg: AZFdTZcK415u56zUjJi+oQktDCNLkGbFCZiK+B1SwnwBsrZbzhKGvqEzR6pkZvNb2ZG
+	Ak2CumKrHZigurkkJPbwHSvDJ4Hifo1eLiZfC5ulYmIa3mXiXlG2idkx391bakhjwAHoPT0Ynyh
+	6DJqaStxVqJjHC8xgZzyCmWF0tm7fRak3vfKKC1dX6WYNM/7XQw8syP+XxQdH9DiYYNy+406ltD
+	r3aIB0q7iV8/Kp5b1XZmLQlRtML2s9hIL4d1/7DVllelwkTMaNeuSVLuuo7GWKaQ0Xmku+9nu+5
+	+hEQdUIefR/xF7rbHuZ++d+MV/woZkup/Q+bU4xzPWb015GllQ0yE9aL3QWLOufZfHGg0aSSNfq
+	guryw8T7G6A4Zms48Z674anlBCOy202FZHyj4PhLiG6daVQKdvGX5PeOeX8J/gUgAK8ZlAXzI8m
+	ZIv45lMxmOAjlH1UQXU1bRoH0J4bxZ04GQhMNkByQ+a9B0hl5v6QEIJ+9CJ+wV58R6ygVqSoXWa
+	xYiEqFgZ3Nzb/tefLoWSw6HrW3FJ0SugoUr0Ylq1Mbt/zeV7KNGxSc8ZCc38038IGZG1Fpdkynu
+	3qTQw9V784Ac9P+P738gLmvgKkvqJIVNIOAoCg/X627xfHoenx8/xMw8JuLRCT/e4Z/gmJzmygg
+	IfdwxDJwKrQnA4ioTRV1w1PZfHIyenoDKMNzZNqhqyF7QtfUzsV5lAugBESMkPvVlaR8rowhoUd
+	ekcL/degiG5KCN8w==
+X-Received: by 2002:a05:6830:254c:b0:868:7443:f837 with SMTP id 46e09a7af769-8687443fcf3mr3000697a34.6.1798581252357;
+        Tue, 29 Dec 2026 13:54:12 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1bfebcsm31045149a34.12.2026.12.29.13.54.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 13:54:12 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] scsi: virtio_scsi: Set up the queue locks before finding the virtqueues
+Date: Tue, 29 Dec 2026 21:53:58 +0000
+Message-ID: <20261229215406.334549-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -104,27 +104,121 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222040714.1229230-2-oss.patchbox@gmail.com> <edf0dff8-0f61-4109-9e3f-a30fc44a045c@linux.microsoft.com>
-In-Reply-To: <edf0dff8-0f61-4109-9e3f-a30fc44a045c@linux.microsoft.com>
-From: Yuho Choi <oss.patchbox@gmail.com>
-Date: Tue, 29 Dec 2026 13:46:03 -0500
-X-Gm-Features: Aa3M54q5l4b5gbRGKDbv3MEEV3Bi3bVOs8HLalEYtLy5dx1sph04_Gj4Y_EW_RM
-Message-ID: <CAGG=RgB1+n6yE_To2Y_5ttWqAxwJPkAMgnr4dFQ3349tOxpJew@mail.gmail.com>
-Subject: Re: [PATCH] scsi: storvsc: Destroy the error workqueue after closing
- the channel
-To: Naman Jain <namjain@linux.microsoft.com>
-Cc: "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
-	Dexuan Cui <decui@microsoft.com>, Michael Kelley <mhklinux@outlook.com>, linux-scsi@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue, 29 Dec 2026 at 01:30, Naman Jain <namjain@linux.microsoft.com> wrote:
->
-> Similar logic exists in probe as well, please check and extend support
-> in this patch.
+virtscsi_init() initializes each queue's lock and records its virtqueue
+only after virtio_find_vqs() returns, but the virtqueues are live inside
+it. A device that sends a used notification that early (the spec forbids
+it before DRIVER_OK) makes virtscsi_vq_done() take an uninitialized lock
+and use a NULL virtqueue pointer. On restore, the pointer still names
+the virtqueue that virtscsi_freeze() freed.
 
-Thank you for the review. I will check it and apply the change in v2.
+Initialize the locks once in virtscsi_probe(), before the virtqueues
+exist, and let the callbacks use the virtqueue they are given.
 
-Thanks,
-Yuho
+Fixes: 139fe45abc22 ("[SCSI] virtio-scsi: split locking per vq")
+Fixes: 10f34f64d3a5 ("virtio-scsi: push vq lock/unlock into virtscsi_vq_done")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+An LLM helped write and run this reproduction test.
+
+This only hardens the driver against a device that breaks the spec. It is
+the same kind of change as commit e4e0c57b3ba9 ("virtio_blk: set up the
+queue locks before finding the virtqueues").
+
+Tested on 9e74372f2d5d (x86_64, KASAN, KVM) with a QEMU changed for the
+test: it writes one used entry the driver never asked for and raises the
+interrupt as soon as each queue is enabled.
+
+- Entry sent at probe. Without the patch, 3/3 boots panic:
+    KASAN: null-ptr-deref in range [0x0000000000000048-0x000000000000004f]
+    RIP: 0010:virtqueue_disable_cb+0x1d/0x250
+- Entry sent only on resume (pm_test=devices). Without the patch, 3/3:
+    BUG: KASAN: slab-use-after-free in virtqueue_disable_cb+0x1fd/0x250
+- With the patch, 0/3 and 0/3. The core reports "id 0 is not a head!",
+  the queues stay broken, and the guest keeps running.
+- Normal device with the patch: disk reads work before and after resume.
+
+ drivers/scsi/virtio_scsi.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/scsi/virtio_scsi.c b/drivers/scsi/virtio_scsi.c
+index 35731b18c519..dc0b79d8d99a 100644
+--- a/drivers/scsi/virtio_scsi.c
++++ b/drivers/scsi/virtio_scsi.c
+@@ -178,12 +178,12 @@ static void virtscsi_complete_cmd(struct virtio_scsi *vscsi, void *buf)
+ 
+ static void virtscsi_vq_done(struct virtio_scsi *vscsi,
+ 			     struct virtio_scsi_vq *virtscsi_vq,
++			     struct virtqueue *vq,
+ 			     void (*fn)(struct virtio_scsi *vscsi, void *buf))
+ {
+ 	void *buf;
+ 	unsigned int len;
+ 	unsigned long flags;
+-	struct virtqueue *vq = virtscsi_vq->vq;
+ 
+ 	spin_lock_irqsave(&virtscsi_vq->vq_lock, flags);
+ 	do {
+@@ -202,7 +202,7 @@ static void virtscsi_req_done(struct virtqueue *vq)
+ 	int index = vq->index - VIRTIO_SCSI_VQ_BASE;
+ 	struct virtio_scsi_vq *req_vq = &vscsi->req_vqs[index];
+ 
+-	virtscsi_vq_done(vscsi, req_vq, virtscsi_complete_cmd);
++	virtscsi_vq_done(vscsi, req_vq, vq, virtscsi_complete_cmd);
+ };
+ 
+ static void virtscsi_poll_requests(struct virtio_scsi *vscsi)
+@@ -212,7 +212,7 @@ static void virtscsi_poll_requests(struct virtio_scsi *vscsi)
+ 	num_vqs = vscsi->num_queues;
+ 	for (i = 0; i < num_vqs; i++)
+ 		virtscsi_vq_done(vscsi, &vscsi->req_vqs[i],
+-				 virtscsi_complete_cmd);
++				 vscsi->req_vqs[i].vq, virtscsi_complete_cmd);
+ }
+ 
+ static void virtscsi_complete_free(struct virtio_scsi *vscsi, void *buf)
+@@ -228,7 +228,7 @@ static void virtscsi_ctrl_done(struct virtqueue *vq)
+ 	struct Scsi_Host *sh = virtio_scsi_host(vq->vdev);
+ 	struct virtio_scsi *vscsi = shost_priv(sh);
+ 
+-	virtscsi_vq_done(vscsi, &vscsi->ctrl_vq, virtscsi_complete_free);
++	virtscsi_vq_done(vscsi, &vscsi->ctrl_vq, vq, virtscsi_complete_free);
+ };
+ 
+ 
+@@ -427,7 +427,7 @@ static void virtscsi_event_done(struct virtqueue *vq)
+ 	struct Scsi_Host *sh = virtio_scsi_host(vq->vdev);
+ 	struct virtio_scsi *vscsi = shost_priv(sh);
+ 
+-	virtscsi_vq_done(vscsi, &vscsi->event_vq, virtscsi_complete_event);
++	virtscsi_vq_done(vscsi, &vscsi->event_vq, vq, virtscsi_complete_event);
+ };
+ 
+ static int __virtscsi_add_cmd(struct virtqueue *vq,
+@@ -828,7 +828,6 @@ static const struct scsi_host_template virtscsi_host_template = {
+ static void virtscsi_init_vq(struct virtio_scsi_vq *virtscsi_vq,
+ 			     struct virtqueue *vq)
+ {
+-	spin_lock_init(&virtscsi_vq->vq_lock);
+ 	virtscsi_vq->vq = vq;
+ }
+ 
+@@ -941,6 +940,12 @@ static int virtscsi_probe(struct virtio_device *vdev)
+ 	vscsi->num_queues = num_queues;
+ 	vdev->priv = shost;
+ 
++	/* The callbacks can run as soon as virtscsi_init() enables the vqs. */
++	spin_lock_init(&vscsi->ctrl_vq.vq_lock);
++	spin_lock_init(&vscsi->event_vq.vq_lock);
++	for (int i = 0; i < num_queues; i++)
++		spin_lock_init(&vscsi->req_vqs[i].vq_lock);
++
+ 	err = virtscsi_init(vdev, vscsi);
+ 	if (err)
+ 		goto virtscsi_init_failed;
+
+base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
+-- 
+2.56.1
+
