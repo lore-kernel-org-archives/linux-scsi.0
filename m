@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524306;
-	b=qQFXxGaHk+qWRCb0FOnn4TV7D+22D/pycJkBEmA1r8ehEXkVNnjDOUmoGEMgB9RHyyPY
-	 0SpEUrqmrSQzWUSvRpmq7ST7m80NigxfbdMf6ddV5KlqTwi6PmEJOQgH09P43N3NpBaTd
-	 gnaKCSRWTO7BbD5L87q23QlOpAB+ruTtxAcWyaaHV7+OlYkKuAc3yLDmUjH//pi0RcH5Y
-	 9ekgC0cD27h3efZpg7RuM0gdr4sgIbmhC+006YteyrUWbSzusiAc5MT5YsIEco9M5w3lu
-	 Z1xR1SdAwvk45330sAU4Kvo9DmwMcAoeVUCIZeQmmE08rkb5C01k5EHzk76EiGv+Kyg==
+	t=1798524853;
+	b=hej6nWFCUaIzKxfPQB9qRHyJJx2JCaMdyb5kH0mGiBVSLG7wUhcFhkgoxYpH3USqrUxq
+	 yqxgsmHwTRcJL91GOqUHQbRh6VuEQhUDGG6LXcqW5gzWAHwVrSLreJbwFpnLawkpPEL14
+	 5M+gKLNIiiXL19Z1xFCPY5uuuIBPLZ1nPDsKw2Wgtgeq6tLXD2vS7HG0rbe52HjAOEnlj
+	 0Kytrnw4HSFHyvn6mVQ00PcsNovKE5wXJuuIZj5thlC5QYlDMo2v8xFL3WOtw5bR28b+9
+	 eHWdxwcqhUDLjZJaj1gVxHJzekVKIPh1e9/uSNQROgB3ibM59Kw798CnHCQrE3pbPBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524306;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CTvSmoLuH4UYP2GX7725kA5/CYmxzEuuiB0/qctTVdc=;
-	b=pUl9PWZkLs5D5YEIrCu+l7mIwsjl1btJ1s2IZFx9Oy583jTMpoxzzT4W/oWoLmNk4EPR
-	 XAuIDFqp7bdiegzciu5KJtRlO29jsbWUOpY29Y+0Ss5pRj+vVwsK8i6LvHm8IdQsprrBi
-	 E5G2QR7diEm7MKVU7mkl8VHBTbsYo8olRoOAe7/gm+CsjHCqMuznAxSLOCwzpOiTKpKX2
-	 VUxuVaCEgVows20dOeIkBr34s1dvSx2G/9UB3Hy/EqP9SyFtlNVeOiIuSdldlGFxZFqcj
-	 xoIpm4tzQvkVoEEbQNGakGcfR14KsDUILaZp1SH0npnoUtqZU3Zc1DW/+T3BxshKBFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524853;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9Qmn4Vax0qiR4bCU8ui1SWy7rzSJ5sT11VnO8G93vis=;
+	b=u1BUQjPaAw8LE7O7OzR1JTlD5DgeP7F7RaMtcvkrCNS3mTsjhBDjhclO20fb4ILB/imj
+	 NHeHcB2/6kDto/xomR553mMzDpityCHkxfNHDluChflE3OfZr9WzKabhAGkSpf6J7eMYw
+	 xLHSq01lWAfESim5nT04KEMElfM2CkrhtJVtJT7zgnLc8JlnK2G1j3c2rw9Tn/gqjhfsX
+	 /A/P1ppG93GKAzRz7GD0T15KkGS2PBUZHANItKQG5Dbhnics0rzadsSqP/MWQU51QGXEz
+	 59J1LkjPXvp2tEnWPrB5RU4mfULDg60JyHl2EwLivOfPsL/jOIFtPmabm+MfKfnE5ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NSoDhKOX;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE32B606A330;
-	Tue, 29 Dec 2026 06:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE32B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/ik/W3H";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7B2606A31F;
+	Tue, 29 Dec 2026 06:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NSoDhKOX
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 4936220B7166; Mon, 28 Dec 2026 22:05:01 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 4936220B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798524301;
-	bh=CTvSmoLuH4UYP2GX7725kA5/CYmxzEuuiB0/qctTVdc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=NSoDhKOXYu4MIwP2q+3IEPmiB/m5kjqkw2zwMWPseloCaeCn8n5ygzRHtZwYs9GTE
-	 oTQLRV2kLppAXzPn+WBmgltui6WEBIxeN90MFo5BnG8fI0IdHS9Nuw7uWkfJWAnhOk
-	 uJnCnTIGfJ53+GPR8vWtcZbv3x4IJw3FBtHdVFwE=
-Date: Mon, 28 Dec 2026 22:05:01 -0800
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: Naman Jain <namjain@linux.microsoft.com>
-Cc: Allen Pais <apais@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Shradha Gupta <shradhagupta@microsoft.com>,
-	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: Re: [PATCH v2 2/2] Drivers: hv: vmbus: Reject oversized packets and
- cap storvsc transfers
-Message-ID: <azNNjaxoOSLLkcIz@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261228050307.1016431-1-shradhagupta@linux.microsoft.com>
- <20261228050340.1018278-1-shradhagupta@linux.microsoft.com>
- <328a47a2-c966-46ed-a7af-940ae24ff735@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/ik/W3H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6AD71F000DA;
+	Tue, 29 Dec 2026 06:14:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798524853;
+	bh=9Qmn4Vax0qiR4bCU8ui1SWy7rzSJ5sT11VnO8G93vis=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=c/ik/W3HWqAeZydcp6B0Dwok3J+NNz2pAp0OPuZ3z3FbII7J2XrVsgfCcZuv9+oqM
+	 kXWwbbfV44WURkkapuf4TRbMad+YzUfodnUPQfPO3jLpyKRLxg8LVCvIQ1KfJux9zo
+	 utgwkzWOy1JmnmwEEjTs7IwKa59uXH3JMxJue498sMzKhRRUtXbj/3+1zXnOK9xvlG
+	 Uu5Bdw4RaHXNOrNyDbumqwZ9s8xHdJlKdLHl5MraCahAKwTFGaZgKNQvOiGIzrwsqZ
+	 57wwYMNSLGWrghtZM0A5y4VM62/9qYY1iiyR/6Ljcybpo71Mc51TTYLirN2zaM2+ha
+	 VFmEF0xiVItFw==
+Message-ID: <1d1943ff-0117-45b0-b45e-6064c90e016e@kernel.org>
+Date: Tue, 29 Dec 2026 15:14:09 +0900
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -70,70 +51,75 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <328a47a2-c966-46ed-a7af-940ae24ff735@linux.microsoft.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/5] scsi: sd_zbc: ignore depop feature if modify zones
+ is not supported
+To: sashiko-reviews@lists.linux.dev, linux-scsi@vger.kernel.org
+References: <20261229051702.297405-1-dlemoal@kernel.org>
+ <20261229051702.297405-6-dlemoal@kernel.org>
+ <sashiko-outbox-291175@kernel.org>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <sashiko-outbox-291175@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 28, 2026 at 02:41:30PM +0530, Naman Jain wrote:
+On 12/29/26 14:25, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] scsi: sd_zbc: runtime depop disable leaves
+>   disk->nr_storage_elements stale
+> --
 > 
+> commit 523889cf40f54f043e2ba4d10282eb55dfa6a835
+> Author: Damien Le Moal <dlemoal@kernel.org>
 > 
-> On 12/28/2026 10:33 AM, Shradha Gupta wrote:
-> > The VMBus descriptor encodes packet length in a 16-bit field in units
-> > of eight bytes. Check the header and data length sum before rounding
-> > and encoding it, so neither arithmetic overflow nor truncation can
-> > produce a descriptor with the wrong length.
-> > 
-> > Each storvsc data request carries one PFN per Hyper-V page. Cap the
-> > transfer size reported to SCSI so the packet length fits in the
-> > 16-bit field, allowing an extra PFN for an unaligned buffer. The usual
-> > 4 MiB block-layer limit is well below this bound, but max_sectors_kb
-> > can be raised up to the hardware limit. Checking the default at build
-> > time would not bound that runtime limit.
-> > 
-> > This is preventive hardening; no oversized request has been observed
-> > under normal queue settings.
-> > 
-> > At probe, reject a host maximum below PAGE_SIZE before requesting
-> > subchannels. The block layer requires a queue to support at least one
-> > guest page. Rounding a limit smaller than one Hyper-V page down to
-> > zero would cause SCSI to treat it as unspecified. Keep rounding in
-> > Hyper-V page units.
-> > 
-> > Apply this check only at probe, where storvsc sets the queue limits.
-> > Resume queries the host again but retains the existing queue limits.
-> > Leave reconnect behavior unchanged.
-> > 
-> > If VMBus rejects the packet length with -EINVAL before sending, no
-> > completion will arrive from the host. Unmap the command, free any
-> > allocated descriptor and complete the command locally with an error
-> > and a full residual. Keep the existing requeue behavior for -EAGAIN.
-> > 
-> > Co-developed-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-> > Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-> > Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
-> > ---
-> >   drivers/hv/channel.c       | 28 +++++++++++++++++---
-> >   drivers/scsi/storvsc_drv.c | 52 ++++++++++++++++++++++++++++----------
-> >   include/linux/hyperv.h     |  6 +++++
-> >   3 files changed, 68 insertions(+), 18 deletions(-)
-> > 
+> scsi: sd_zbc: ignore depop feature if modify zones is not supported
 > 
+> This commit updates sd_zbc_check_depop_supported() to require support for
+> SAI_REMOVE_ELEMENT_AND_MODIFY_ZONES in addition to
+> SAI_GET_PHYSICAL_ELEMENT_STATUS, clearing all depop flags if either is
+> unsupported.
 > 
-> LGTM. However, please see if there is a scope of breaking this into 2
-> patches, since we seem to be solving multiple problems here.
->
+>> diff --git a/drivers/scsi/sd_zbc.c b/drivers/scsi/sd_zbc.c
+>> index a06b8708aceb4..2576dca1a04ee 100644
+>> --- a/drivers/scsi/sd_zbc.c
+>> +++ b/drivers/scsi/sd_zbc.c
+>> @@ -531,25 +531,46 @@ static int sd_zbc_check_capacity(struct scsi_disk *sdkp, unsigned char *buf,
+> 
+> [ ... ]
+> 
+>> +not_supported:
+>> +	if ((sdkp->first_scan || sdkp->zone_info.depop_report_supported) &&
+>> +	    sdkp->early_zone_info.depop_report_supported &&
+>> +	    !sdkp->early_zone_info.depop_modify_zones_supported) {
+>> +		sd_printk(KERN_NOTICE, sdkp,
+>> +			  "Remove and modify zones not supported\n");
+>> +		sd_printk(KERN_NOTICE, sdkp,
+>> +			  "Ignoring storage element management feature\n");
+>> +	}
+>> +
+>> +	sdkp->early_zone_info.depop_report_supported = false;
+>> +	sdkp->early_zone_info.depop_modify_zones_supported = false;
+>> +	sdkp->early_zone_info.depop_restore_supported = false;
+>>  }
+> 
+> [Severity: Medium]
+> Does clearing the depop flags here on a rescan leave
+> disk->nr_storage_elements stale?
+> 
+> sd_zbc_need_revalidate_zones() triggers blk_revalidate_disk_zones() when
+> the depop flags change, but disk_init_storage_element_mgmt() is only
+> called once during __add_disk().  Neither blk_revalidate_disk_zones() nor
+> disk_revalidate_zones() updates disk->nr_storage_elements.
 
-Thank you Naman!
-Initially I did consider seperating the two changes but that added some
-additional complexities, to handle cases if the two patches were not
-applied together. Considering that, it seems simpler and safer to just
-combine those.
- 
-> Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
-> 
-> Also, it would be good to wait for a couple more days for Michael's
-> review before picking this in Hyper-V tree, since he may have follow-up
-> comments since his review on v1.
-> 
-> Regards,
-> Naman
+I already mentioned that a block layer patches was submitted to linux-block to
+call disk_init_storage_element_mgmt() (renamed to
+disk_check_storage_element_mgmt()) from disk_revalidate_zones(). So this is a
+non-issue.
+
+
+-- 
+Damien Le Moal
+Western Digital Research
