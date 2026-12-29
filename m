@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.76
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798557163;
-	b=1NVGidQ84jpkt5ObOGUl//bHKkbgfQ4s6wycKEI3PZKVl3JTVVQu9Nf84x426TWuHa/p
-	 Q7Lt3nKIEDhhqBA1QSlDjdqh2QUEMcKL05letljz9dZvbEuI6SvVGHJ16xjABfhwhOVEx
-	 vZZT6Eqvk6ml7cKofT7+6fIxRQd20Lvlv8p6M1Irvcr9SArsnN82AQU/EuSpTpPQnf8t0
-	 pDW0bTK7kQ2yOm/hMbvM8wshi47fSv5o1pnh+AbbiC9Soa0zPnmuH9BgAE4jv/60QqV9H
-	 eQqk8fTa+7ldTMAWGF25chXOMDDUOcsLzKix9ay/qjLHFRxxoH/I63pgH9TXr9XhpDw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798557163;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=tWU94TfTP+J4MILSmb/VP9w2y8g1pspqEvpHO3l8b7I=;
-	b=iJ2nB77TCZDRq+diXT/XbFt/I/pQJP1ZNDrMZOBp8yQ7feeYMCaMRlk9SCLUJyoqaJnD
-	 XpePCZtFYHHQCETVBFm0ktfqjvIE5YeokseklOns48DiPv3HQWXDmP32nt6shF+O2SpMt
-	 CdYMX2R5AZVD5Hb0xtsgKFnr6Vml9iMLuUDOLf5vXWIxoWxGrBHtS7Fct4IG5QXTLNvtH
-	 03ckUmZHT8/td/RO290e1IEcY2GLnqgOtnY+BKef3w+u4c56anhZn/PgjpeXXTDk1m1nW
-	 abxRVXDj63rspExqlcjDpF3m0jxmsN5cwNrXVWqqxXCr/1XKR34/X9CnfxVQjTWjtsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leap-io-kernel.com;
-	spf=pass smtp.mailfrom=leap-io-kernel.com;
-	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=k5bJTUs+;
-	arc=none smtp.remote-ip=160.236.52.76
-Received: from mail-m1602365276.xmail.ntesmail.com (mail-m1602365276.xmail.ntesmail.com [160.236.52.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798569976;
+	b=5baxI+muq81BYkR3I+sAMwOqiAKe6lpI/SgbCGNdSFQVWxkc0PbrWRlWn5qm68oVLJIL
+	 A8PslV+buw0EPEZJoblIQGnxMY4qNWvji5QvBUED5xMiM285aTVVRtdAmnpRjfHTWn/xi
+	 kNil109qhtAoCa6op6LqKYfDFJ96I2/HXMX1UqqEPjKjwSrAHTx73ika9VF/e4/W1CiuA
+	 45tVSNubh51xAQjVgSLeZnxdtvM0hoVdUFpEJGcGcOrFdcdfXeQRlnIppnJj8k0RYoLfr
+	 W+D0b/iQkQZYSA+ukNXCgMkWUkTYgPx4syDOb9kMkrOInYzEyiGIDFbyWkV/+R46o6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=H67vAE0oamXe2N7dHG6/vHxVFcJfNwDKglFc4dnhqbQ=;
+	b=qbANEdePu5zLZ/JYyMuRUKQXrmnZCqVi6MU9uSfgScm8YiPcJa9fX5h/Yb8sKjOvVboZ
+	 pW7P9IW9GR3Nme4V8Wl3slWOB9B64eJhpyByq8mKU93H2ApniS3i8ennzNoXUlOc5OV8o
+	 d0AJD8L373LF15W+TeVeEpCahC+DOYf8Scu4Gr5KEUpqAXC5KhXpO8njryq6W7rDYcGsB
+	 sGkRSx1Ib7UzSk9cRrSi9zikM6clxG8BVMPmGv+3CQfeCCUa2WoObM/ZS4c1SKCKaRK8d
+	 TwNdsllOTvtT/JzLDRuuYQSmHdJ5wdzPfWWNs3lC0spHBHz6FoILDV/+ID5b1cQla2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iz2SfHDU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DEF606A31F;
-	Tue, 29 Dec 2026 15:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DEF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADB7606A682
+	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 18:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ADB7606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=k5bJTUs+
-Received: from localhost.localdomain (unknown [222.130.22.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72a0c316b;
-	Tue, 29 Dec 2026 23:12:27 +0800 (GMT+08:00)
-From: Dongdong Hao <doubled@leap-io-kernel.com>
-To: James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
-Cc: dlemoal@kernel.org,
-	hare@kernel.org,
-	julia.lawall@inria.fr,
-	lkp@intel.com,
-	doubled@leap-io-kernel.com,
-	yjzhang@leap-io-kernel.com,
-	kezijie@leap-io-kernel.com,
-	baikefan@leap-io-kernel.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] scsi: leapraid: Add __must_hold() annotations
-Date: Tue, 29 Dec 2026 23:12:27 +0800
-Message-Id: <20261229151227.381038-1-doubled@leap-io-kernel.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iz2SfHDU
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38af265f23cso14321133eec.1
+        for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 10:46:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798569975; cv=none;
+        d=google.com; s=arc-20260327;
+        b=h4rA8E8OB5D21lnG4WeY9kADtDsHrPGFJUrGG9m1ZyGWY7fLokXfArhLhDo7DsnKGI
+         Ret5bZjBAv3EG34psEscVIZPhs2not4oHiScTy01IgvVZVWBj3USeAp0M23zhYI+IIcr
+         Sz/NqtxT6kV/dNRkdjhgpD6V7009k6J/J81iXz6WdjHidPAoYCJKFutDaRm3Ys5wq79d
+         1snyI0+rJjpdmMhH1OCS0fAyk6bgLCYoU//fyZ1f5zfNrDBnse2d2++W1RG1eDlbLatj
+         U4WzKHnVWqVqs0l1JWDJ9qPZfXxc33VMTGAsMvHpmWYj1Q39Iu0oco2JyZ/ytBvLdXq5
+         kqCw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=H67vAE0oamXe2N7dHG6/vHxVFcJfNwDKglFc4dnhqbQ=;
+        fh=EWLsrWGPYZrfdrdNw2aysFOR9Sy+e4N/wF1qrnVdagk=;
+        b=rEfrd7V1mnfQp6WeGJLN3WGeWoHFtzVwouhLB9Uy3+cAy2qpSoqR8thfSFL34tsqPc
+         /9ZidY/3mTu7HhkQE7OiDRtgpolSnzAgDkLCjZMLoHJZdo2O9+qd0rEBlVbCejwrtayL
+         kA5F+9YafW4D9Tw5LoZlESaD0ius2owhbxJYeGQlzu+R6OTIFzakBjv+aY9Yhm3u524D
+         5rJHah0y3DgO4fHPmZ7NROSn6r5yRGyxxOBOAqOwVRVcYHAAsAyr+k/muwjF8HqwqIRa
+         2Z7/+HLKW9xYY6yqeTjcVmPHb0Bse8qMvq9jfIn1zux5Kevkg7l7qvZQFASdh2D/Bm3X
+         XjcA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798569975; x=1799174775; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H67vAE0oamXe2N7dHG6/vHxVFcJfNwDKglFc4dnhqbQ=;
+        b=iz2SfHDUd6XIZHPAqkS3FCIwja5WhcC5J4DpRmcZrUB6Hhr8wG0ox+7eL0MNL5hjTq
+         /PspGJxVusui12pvMRX6u7LpCihc58UXbzXkkyQLI321TeG4hU1K0utQT44S5WrTLTBw
+         eNZb0biR8gmiFIEYJaSJtmFGzhecFwyjogQVrkUa+KDTJIvAfdDDNCoC+UhITV5Ei2xy
+         PUkdV9czgQGLYFkwT6N5Iub83A9bDNeXis0Y4RW/zVw/+imMva+ZVuzcx8pXFQ+cre4H
+         WbOaaqefNx3MhQjeIM4UgEbCcP5pZzU84aWDkLvL28/Kqo7fx/Ho0VFTMx5oSNVrE9WL
+         6ZSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798569975; x=1799174775;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=H67vAE0oamXe2N7dHG6/vHxVFcJfNwDKglFc4dnhqbQ=;
+        b=KZuOLt2OmH9QdtOadaI4EPG5nb7POHrN54p+d+tA7vgO46mlp62YZuS7IbBBIgODFz
+         7htGMOKldIgQ854UNFdAaqmSKBG9X2LjKxmJE2ra8idIaIs/wOKZaLjHtTgcY7J+ZFZw
+         2Epc9hty0B1DlZO6k57zbKo1VWPK+3iuuR0n+Qhdv+bTPv9obzDah4dqYZzydnGdT93C
+         9ajsPePXcWSKDNpqEM+YKmrxNbR9GYXA0gFeGXs+zwl1uFyijF2zOBLkynBIPCtw1TYQ
+         QeBsi7jv8IEbiSw0LJTwa6yURHXlLY0hoIdMjeSko3hmi1Sh7MM1yUsb7+DT1oAqaRog
+         gi+g==
+X-Forwarded-Encrypted: i=1; AL+hErFHw1E/7h4w363zMSoETmG53Cg5f7Vr1WBjiPagVtiFAIfFJ3CeuYJB7+vGFktiz4MDstjXrS6969lY@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyt8DIwfEKbPIdViFwWVOFNy683pQGzD8IDf83XGQTTcsngplN
+	PRcfzOXCfXLc624PQT95uQgMswcrhfcJa/Kd0IOXgWsJteekkbs8CwyK2fyY6Oow1QBTnbOildr
+	pavaL8apzCPF7szHNRrNUX7eZ2WUok2w=
+X-Gm-Gg: AZFdTZcXRnKdzdY7F+y/jvFQAmDOc9kubcngUSooB5Ql9/Uo6d6sb2vJ6eycehb+svv
+	uaL69l3a1jllCrOLXt97ALkX2Ci34EZykvQQ9Zh5BnV5P8hpJ8JJkBkZPJqWhg9DPWxdsS1IeK/
+	+6GwD1Q3AbSjxLWkEi9mM2g/znRKnyMw7AV4Gp+8VkNrO3xCzFnipFrGMTrxGNRik7W1TzL/3Si
+	mrupcvpS1Cn+d6t1376ogaoSI6/l9NOq9K9fZzLYMiv9fdZ311HVRnnvGoCVrxBbaNX9maPapPT
+	pm4mNPcp9fVBVfcDyQEnx7BaYDNImaSatRecW7DQDdZIAQzYj7BvxfXlXtD57GKJlpI4/g5ztKH
+	6/Z0tiqmro6/iFzgRzXsRoJ59fFeKziO3VmPcvbvtqWm1qJ6Lb56yp/HNO22sTf3nC71VweUIkd
+	Yn/Ik=
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id
+ 5a478bee46e88-38b1487aeb9mr35407823eec.1.1798569975128; Tue, 29 Dec 2026
+ 10:46:15 -0800 (PST)
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -62,151 +104,27 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c25c212c03aekunm17ed8b5915f1b
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRgfVk5MGExLH09CQxhLT1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
-	tISkpCTVVKS0tVSkJZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=k5bJTUs+m2PJAp48+T30EryY8sPYEhZCZEqfocsq1egO37CDUniCqhW9Py5OaePNjmRHrfHMBTEa9WVr4Kil7DZ9vs/JN8GK115rCWCgODhGbPS820HlxBDUztm+6HtaZ2CNebKWzR2Dowt9/HKlnDRSvwvmyM+otlpBWVVpk1LnqBwcKMXWDEN7Q9t+G4u4kvA3bvuYgp0K1R1iCXUfA24KT4x67x+pNk8yM9r55xb4v6U3mfTedgY7Tdca7bauy5/DREyQpBUbCNxQzC9duD8cR/BznoKbpEc3OYbRvv+nPo2ws4dLusAE3aNtQaqtamZCildwLuFV/34DNdefDA==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
-	bh=tWU94TfTP+J4MILSmb/VP9w2y8g1pspqEvpHO3l8b7I=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261222040714.1229230-2-oss.patchbox@gmail.com> <edf0dff8-0f61-4109-9e3f-a30fc44a045c@linux.microsoft.com>
+In-Reply-To: <edf0dff8-0f61-4109-9e3f-a30fc44a045c@linux.microsoft.com>
+From: Yuho Choi <oss.patchbox@gmail.com>
+Date: Tue, 29 Dec 2026 13:46:03 -0500
+X-Gm-Features: Aa3M54q5l4b5gbRGKDbv3MEEV3Bi3bVOs8HLalEYtLy5dx1sph04_Gj4Y_EW_RM
+Message-ID: <CAGG=RgB1+n6yE_To2Y_5ttWqAxwJPkAMgnr4dFQ3349tOxpJew@mail.gmail.com>
+Subject: Re: [PATCH] scsi: storvsc: Destroy the error workqueue after closing
+ the channel
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+	Dexuan Cui <decui@microsoft.com>, Michael Kelley <mhklinux@outlook.com>, linux-scsi@vger.kernel.org, 
+	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-These functions already assert that the caller holds the required
-lock. Add __must_hold() annotations to their declarations so that
-Clang can also check callers at compile time.
+On Tue, 29 Dec 2026 at 01:30, Naman Jain <namjain@linux.microsoft.com> wrote:
+>
+> Similar logic exists in probe as well, please check and extend support
+> in this patch.
 
-Verified with Clang 23.1.9 and CONFIG_WARN_CONTEXT_ANALYSIS=y
-that the driver builds without warnings and that removing the
-required locking triggers the expected diagnostics.
+Thank you for the review. I will check it and apply the change in v2.
 
-Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/r/20261228075211.y6nyHgxo-lkp@intel.com/
-Closes: https://lore.kernel.org/r/20261228115505.Ap0ylG3X-lkp@intel.com/
-Reported-by: Julia Lawall <julia.lawall@inria.fr>
-Link: https://lore.kernel.org/r/cfb0c1ee-bbb8-222b-d8b9-e691f8540e14@inria.fr/
-Link: https://lore.kernel.org/r/ffed0ee8-d11c-c315-24d6-2d0087f12512@inria.fr/
-Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
----
-Changes in v2:
- - Enable lock context analysis in the LeapRAID Makefile.
- - Add __must_hold() annotations to the function definitions.
-
-v1: https://lore.kernel.org/r/20261229123006.340282-1-doubled@leap-io-kernel.com/
-
- drivers/scsi/leapraid/Makefile        |  2 ++
- drivers/scsi/leapraid/leapraid_func.c |  4 ++++
- drivers/scsi/leapraid/leapraid_func.h | 15 ++++++++++-----
- drivers/scsi/leapraid/leapraid_os.c   |  1 +
- 4 files changed, 17 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/scsi/leapraid/Makefile b/drivers/scsi/leapraid/Makefile
-index bdafc036cd00..605eb8417ed4 100644
---- a/drivers/scsi/leapraid/Makefile
-+++ b/drivers/scsi/leapraid/Makefile
-@@ -3,6 +3,8 @@
- # Makefile for the LEAPRAID drivers.
- #
- 
-+CONTEXT_ANALYSIS := y
-+
- obj-$(CONFIG_SCSI_LEAPRAID) += leapraid.o
- leapraid-objs += leapraid_func.o \
- 		leapraid_os.o \
-diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
-index 66b43c1c72e1..7e38acd9724e 100644
---- a/drivers/scsi/leapraid/leapraid_func.c
-+++ b/drivers/scsi/leapraid/leapraid_func.c
-@@ -972,6 +972,7 @@ void leapraid_build_ieee_sg(struct leapraid_adapter *adapter, void *sge,
- struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_from_tgt(
- 		struct leapraid_adapter *adapter,
- 		struct leapraid_starget_priv *tgt_priv)
-+	__must_hold(&adapter->dev_topo.sas_dev_lock)
- {
- 	assert_spin_locked(&adapter->dev_topo.sas_dev_lock);
- 	if (tgt_priv->sas_dev)
-@@ -1053,6 +1054,7 @@ struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr_and_rphy(
- 		struct leapraid_adapter *adapter,
- 		u64 sas_address,
- 		struct sas_rphy *rphy)
-+	__must_hold(&adapter->dev_topo.sas_dev_lock)
- {
- 	struct leapraid_sas_dev *sas_dev;
- 
-@@ -1078,6 +1080,7 @@ struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr_and_rphy(
- struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr(
- 		struct leapraid_adapter *adapter,
- 		u64 sas_address, struct leapraid_card_port *port)
-+	__must_hold(&adapter->dev_topo.sas_dev_lock)
- {
- 	struct leapraid_sas_dev *sas_dev;
- 
-@@ -1126,6 +1129,7 @@ struct leapraid_sas_dev *leapraid_get_sas_dev_by_addr(
- 
- struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_hdl(
- 		struct leapraid_adapter *adapter, u16 hdl)
-+	__must_hold(&adapter->dev_topo.sas_dev_lock)
- {
- 	struct leapraid_sas_dev *sas_dev;
- 
-diff --git a/drivers/scsi/leapraid/leapraid_func.h b/drivers/scsi/leapraid/leapraid_func.h
-index a16390a71662..413588f33b5c 100644
---- a/drivers/scsi/leapraid/leapraid_func.h
-+++ b/drivers/scsi/leapraid/leapraid_func.h
-@@ -1351,7 +1351,8 @@ int leapraid_issue_locked_tm(struct leapraid_adapter *adapter, u16 handle,
- 			     u16 taskid_task, u8 tr_method);
- int leapraid_issue_tm(struct leapraid_adapter *adapter, u16 handle,
- 		      uint channel, uint id, uint lun, u8 type,
--		      u16 taskid_task, u8 tr_method);
-+		      u16 taskid_task, u8 tr_method)
-+	__must_hold(&adapter->driver_cmds.tm_cmd.mutex);
- bool leapraid_scsiio_done(struct leapraid_adapter *adapter, u16 taskid,
- 			  u8 msix_index, u32 rep);
- int leapraid_get_volume_cap(struct leapraid_adapter *adapter,
-@@ -1378,7 +1379,8 @@ struct leapraid_topo_node *leapraid_exp_find_by_sas_address(
- 		struct leapraid_card_port *port);
- struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr_and_rphy(
- 		struct leapraid_adapter *adapter,
--		u64 sas_address, struct sas_rphy *rphy);
-+		u64 sas_address, struct sas_rphy *rphy)
-+	__must_hold(&adapter->dev_topo.sas_dev_lock);
- struct leapraid_sas_dev *leapraid_get_sas_dev_by_addr(
- 		struct leapraid_adapter *adapter, u64 sas_address,
- 		struct leapraid_card_port *port);
-@@ -1389,12 +1391,15 @@ struct leapraid_sas_dev *leapraid_get_sas_dev_from_tgt(
- 		struct leapraid_starget_priv *tgt_priv);
- struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_from_tgt(
- 		struct leapraid_adapter *adapter,
--		 struct leapraid_starget_priv *tgt_priv);
-+		struct leapraid_starget_priv *tgt_priv)
-+	__must_hold(&adapter->dev_topo.sas_dev_lock);
- struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_hdl(
--		struct leapraid_adapter *adapter, u16 handle);
-+		struct leapraid_adapter *adapter, u16 handle)
-+	__must_hold(&adapter->dev_topo.sas_dev_lock);
- struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr(
- 		struct leapraid_adapter *adapter, u64 sas_address,
--		struct leapraid_card_port *port);
-+		struct leapraid_card_port *port)
-+	__must_hold(&adapter->dev_topo.sas_dev_lock);
- struct leapraid_sas_dev *leapraid_get_next_sas_dev_from_init_list(
- 		struct leapraid_adapter *adapter);
- void leapraid_sas_dev_remove_by_sas_address(
-diff --git a/drivers/scsi/leapraid/leapraid_os.c b/drivers/scsi/leapraid/leapraid_os.c
-index 749e50366dbc..cb7ed6231a38 100644
---- a/drivers/scsi/leapraid/leapraid_os.c
-+++ b/drivers/scsi/leapraid/leapraid_os.c
-@@ -172,6 +172,7 @@ static void leapraid_build_tm_req(struct leapraid_scsi_tm_req *scsi_tm_req,
- int leapraid_issue_tm(struct leapraid_adapter *adapter, u16 hdl, uint channel,
- 		      uint id, uint lun, u8 type,
- 		      u16 target_taskid, u8 tr_method)
-+	__must_hold(&adapter->driver_cmds.tm_cmd.mutex)
- {
- 	struct leapraid_scsi_tm_req *scsi_tm_req;
- 	struct leapraid_scsiio_req *scsiio_req;
--- 
-2.25.1
-
+Thanks,
+Yuho
