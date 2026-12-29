@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798523796;
-	b=MT9Op9heZvVKVZY8X7J3RucKA6/s6bx7regM+vOb7mb4BwCJKE2KkfEOji4W3r4HFoOi
-	 tY4MpKzPNNWtZEnqUeJkd25Pm3u2T/ukRdajUpxZwAH/2wBAlov6w64aHBuQpVn76WZxE
-	 VvN5o8G+uL88yvAB8I+ppzCM0+muXfconwsGSdjRCZEbOQt7k1UjAM4qT6zDYvwXXeqk7
-	 LBJCFzQC2suTo8GNpUdQBDEjvl3sK/tcWL1NcqI5d+smX5UHqBfqTmXxwOH5XJPqdhPZT
-	 WotnQ8XqAQq3NfAw8n4MmAeDmLw7ejBHzy84RJmgIX9tqVAXc5b1fuL6vXAVbVfjXcQ==
+	t=1798524306;
+	b=qQFXxGaHk+qWRCb0FOnn4TV7D+22D/pycJkBEmA1r8ehEXkVNnjDOUmoGEMgB9RHyyPY
+	 0SpEUrqmrSQzWUSvRpmq7ST7m80NigxfbdMf6ddV5KlqTwi6PmEJOQgH09P43N3NpBaTd
+	 gnaKCSRWTO7BbD5L87q23QlOpAB+ruTtxAcWyaaHV7+OlYkKuAc3yLDmUjH//pi0RcH5Y
+	 9ekgC0cD27h3efZpg7RuM0gdr4sgIbmhC+006YteyrUWbSzusiAc5MT5YsIEco9M5w3lu
+	 Z1xR1SdAwvk45330sAU4Kvo9DmwMcAoeVUCIZeQmmE08rkb5C01k5EHzk76EiGv+Kyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798523796;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AzV782ZJa1SvTP+CqzqEJas97MsDoUUYMOfilXOBjOA=;
-	b=wTAHbQ6/U41SEN3IKS2EHB2Va8dXLBQ/NdsmMMToVIslFmD5RJEDMDX1QNCi6ZPFTUxN
-	 D/PraDVwybMjq7mn9AzabOGiAb4O6HwtHix3IMsi0QGkilFL2ZtrFFnwOjooHz8a1iriS
-	 uEKd7z4yIN7uUpU9OIZB2RLVRU/Mpv6j3Dlwhd5gyBd10r+l4F2MvxOfcilsCRjpkQqwP
-	 CoHqbOXVdudJMDAnROQpR99BWnZxPBICSbRSayKeiL76lMM00PRgMhPu4WQ8r6wvjPT7+
-	 1bO1eTgJBgzm5tk2i6IlFFi9lR2MJmElC8WbKo3YoTfUra/strix5sq1mS+ptl1Ik8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524306;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CTvSmoLuH4UYP2GX7725kA5/CYmxzEuuiB0/qctTVdc=;
+	b=pUl9PWZkLs5D5YEIrCu+l7mIwsjl1btJ1s2IZFx9Oy583jTMpoxzzT4W/oWoLmNk4EPR
+	 XAuIDFqp7bdiegzciu5KJtRlO29jsbWUOpY29Y+0Ss5pRj+vVwsK8i6LvHm8IdQsprrBi
+	 E5G2QR7diEm7MKVU7mkl8VHBTbsYo8olRoOAe7/gm+CsjHCqMuznAxSLOCwzpOiTKpKX2
+	 VUxuVaCEgVows20dOeIkBr34s1dvSx2G/9UB3Hy/EqP9SyFtlNVeOiIuSdldlGFxZFqcj
+	 xoIpm4tzQvkVoEEbQNGakGcfR14KsDUILaZp1SH0npnoUtqZU3Zc1DW/+T3BxshKBFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcKTQZlq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F49606A31F;
-	Tue, 29 Dec 2026 05:56:35 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NSoDhKOX;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE32B606A330;
+	Tue, 29 Dec 2026 06:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE32B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcKTQZlq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CC4E1F000DA;
-	Tue, 29 Dec 2026 05:56:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798523795;
-	bh=AzV782ZJa1SvTP+CqzqEJas97MsDoUUYMOfilXOBjOA=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=EcKTQZlqUFpD7uZHvLSOSsRT+F2kceHppCt+BmavNw9el9kWQZB7KYs6Smwaz8reb
-	 Wb0pr3TI3pVgIaXfsBImDF1sSb9rYvLliof2xLOZtA66inWFYaG2AYKKD87eZLyYUQ
-	 eo6AKCq9Gafn0nUZUUq6kahWgaU3Fa/YkgCOKGGq/uzvJOBtpwNTnCqhsb64IxDate
-	 ZNp5BNLgdLxVrdqu64KhpWOkoh+6vuuzNNUPxqD5SfRAWbw4yQP8DzNiNTObtrvtkE
-	 cXXiFr2p9orwbc9OiRXyUzz4CYMmcnNSPVJ8ejg/zCXOLb7p4G7pwIo4s4tP6sAJg9
-	 iCxVrhUpAq3wg==
-Message-ID: <a980f6ea-4dad-4f19-8a4e-0b3a43ab9ac0@kernel.org>
-Date: Tue, 29 Dec 2026 14:56:33 +0900
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NSoDhKOX
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id 4936220B7166; Mon, 28 Dec 2026 22:05:01 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 4936220B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798524301;
+	bh=CTvSmoLuH4UYP2GX7725kA5/CYmxzEuuiB0/qctTVdc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NSoDhKOXYu4MIwP2q+3IEPmiB/m5kjqkw2zwMWPseloCaeCn8n5ygzRHtZwYs9GTE
+	 oTQLRV2kLppAXzPn+WBmgltui6WEBIxeN90MFo5BnG8fI0IdHS9Nuw7uWkfJWAnhOk
+	 uJnCnTIGfJ53+GPR8vWtcZbv3x4IJw3FBtHdVFwE=
+Date: Mon, 28 Dec 2026 22:05:01 -0800
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: Allen Pais <apais@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Shradha Gupta <shradhagupta@microsoft.com>,
+	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Subject: Re: [PATCH v2 2/2] Drivers: hv: vmbus: Reject oversized packets and
+ cap storvsc transfers
+Message-ID: <azNNjaxoOSLLkcIz@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261228050307.1016431-1-shradhagupta@linux.microsoft.com>
+ <20261228050340.1018278-1-shradhagupta@linux.microsoft.com>
+ <328a47a2-c966-46ed-a7af-940ae24ff735@linux.microsoft.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -51,58 +70,70 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/5] scsi: sd: fix cache_type_store() race with
- sd_read_cache_type()
-To: sashiko-reviews@lists.linux.dev, linux-scsi@vger.kernel.org
-References: <20261229051702.297405-1-dlemoal@kernel.org>
- <20261229051702.297405-2-dlemoal@kernel.org>
- <sashiko-outbox-291176@kernel.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <sashiko-outbox-291176@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <328a47a2-c966-46ed-a7af-940ae24ff735@linux.microsoft.com>
 
-On 12/29/26 14:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] scsi: sd: cache_type_store() still mutates cache_override
->   outside limits_lock
-> - [Low] scsi: sd: inaccurate Fixes trailer in commit message
-> --
+On Mon, Dec 28, 2026 at 02:41:30PM +0530, Naman Jain wrote:
 > 
-> commit c772e6951b011bea2d4f84826f190b67bb33323d
-> Author: Damien Le Moal <dlemoal@kernel.org>
 > 
->> scsi: sd: fix cache_type_store() race with sd_read_cache_type()
->>
->> cache_type_store() and sd_read_cache_type() may both set a SCSI disk WCE
->> and RCD flags without any mutual exclusion. Since sd_read_cache_type() is
->> called with the disk queue limits locked (after a call to
->> queue_limits_start_update()), move setting WCE and RCD in
->> cache_type_store() under the same queue limits lock, after calling
->> queue_limits_start_update().
->>
->> Fixes: 1122c0c1cc71 ("block: move cache control settings out of queue->flags")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
+> On 12/28/2026 10:33 AM, Shradha Gupta wrote:
+> > The VMBus descriptor encodes packet length in a 16-bit field in units
+> > of eight bytes. Check the header and data length sum before rounding
+> > and encoding it, so neither arithmetic overflow nor truncation can
+> > produce a descriptor with the wrong length.
+> > 
+> > Each storvsc data request carries one PFN per Hyper-V page. Cap the
+> > transfer size reported to SCSI so the packet length fits in the
+> > 16-bit field, allowing an extra PFN for an unaligned buffer. The usual
+> > 4 MiB block-layer limit is well below this bound, but max_sectors_kb
+> > can be raised up to the hardware limit. Checking the default at build
+> > time would not bound that runtime limit.
+> > 
+> > This is preventive hardening; no oversized request has been observed
+> > under normal queue settings.
+> > 
+> > At probe, reject a host maximum below PAGE_SIZE before requesting
+> > subchannels. The block layer requires a queue to support at least one
+> > guest page. Rounding a limit smaller than one Hyper-V page down to
+> > zero would cause SCSI to treat it as unspecified. Keep rounding in
+> > Hyper-V page units.
+> > 
+> > Apply this check only at probe, where storvsc sets the queue limits.
+> > Resume queries the host again but retains the existing queue limits.
+> > Leave reconnect behavior unchanged.
+> > 
+> > If VMBus rejects the packet length with -EINVAL before sending, no
+> > completion will arrive from the host. Unmap the command, free any
+> > allocated descriptor and complete the command locally with an error
+> > and a full residual. Keep the existing requeue behavior for -EAGAIN.
+> > 
+> > Co-developed-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+> > Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+> > Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+> > ---
+> >   drivers/hv/channel.c       | 28 +++++++++++++++++---
+> >   drivers/scsi/storvsc_drv.c | 52 ++++++++++++++++++++++++++++----------
+> >   include/linux/hyperv.h     |  6 +++++
+> >   3 files changed, 68 insertions(+), 18 deletions(-)
+> > 
 > 
-> [Severity: Low]
-> Is 1122c0c1cc71 ("block: move cache control settings out of queue->flags")
-> the right Fixes target?  That commit moved cache control into queue_limits,
-> but the unlocked sdkp->WCE and sdkp->RCD updates in cache_type_store() were
-> already present from 39c60a0948cc ("[SCSI] sd: fix array cache flushing bug
-> causing performance problems").  Should this be:
 > 
->   Fixes: 39c60a0948cc ("[SCSI] sd: fix array cache flushing bug causing performance problems")
+> LGTM. However, please see if there is a scope of breaking this into 2
+> patches, since we seem to be solving multiple problems here.
+>
 
-The queue limits locking was introduced well after this commit in 6.11. So yes,
-1122c0c1cc71 is the right fixes tag as all kernels before that have no mechanism
-to prevent concurrent runtime updates of a disk queue limits.
-
-
--- 
-Damien Le Moal
-Western Digital Research
+Thank you Naman!
+Initially I did consider seperating the two changes but that added some
+additional complexities, to handle cases if the two patches were not
+applied together. Considering that, it seems simpler and safer to just
+combine those.
+ 
+> Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
+> 
+> Also, it would be good to wait for a couple more days for Michael's
+> review before picking this in Hyper-V tree, since he may have follow-up
+> comments since his review on v1.
+> 
+> Regards,
+> Naman
