@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798521425;
-	b=Vby1/WzpuXuNIZjyN6hG3bgbZl2YdWaPGOEPLc3fY8aVm//v5f1JiAhxOkbwm6shXs0M
-	 p3zP5ib6GvRAOteiOeas5SIveUozfwAzkYx5WXB0iRmGc+AlU6G3iLKllfB4s0/XX1WK7
-	 YkL6w51XcmxIBYFQebDaQGUoNA9o39raI5IN2FNyQFs1zTxrbBz4LUPa4yjFOXl/29XTv
-	 BJGb1DXPFGOZhkRN+g738HJ7hL2yC0ZUI4Q5gwqYT3UWAtV6cA8qRJRYktF/mDojYBmv5
-	 kQqwkNsUroNKedYWQjE1MjC6gDCC3Mg3KJgGZfPVRIJ46fJ8zhIJ+rj/Gc6aFwvvcIw==
+	b=Q15E/Pm4/p2+HrFHa4qZ5OpqqE94ujUoX2DTm89ZgDQlTD1u4TEzXGiM8UJJutH7uHTm
+	 DW7UjgB7fslh3tD7juJ/LAFLluPROQhraNDBj90SgWNC1mbBIAcnz2X2aJF+Qt0wpksIm
+	 Iz+/LLdnGQ2t9WkXFIoFv4rHzEDUmfqzOr3Me8dFYWLa30cnIr5YegsNw+tnrEwIuxeMY
+	 bRyyF5D6/I5C+loUoo7xKh+oQa/Wwq+BgPQtZIStVpH1Nw8UMpUmtwABLkqQOgm3UMBVI
+	 gLQ5JeAS8AnKq+08gkRz3CzfH+RpCLiYh/nOZPpKsut6lZ+fxHM+78rHvx+tO+WyYlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798521425;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZVa0UFEe4frDfCecG+IybBOCKrYwYugcptN+2NTKSg4=;
-	b=KrPGJJzmHWdl/EtHCAx8WHetyRMIBzvxMQGH78DzAE0Lul9u67D0On1Iao6QECviYu5+
-	 Zj1o8EN+r0VJP+zxVpspK+ZREban2ctVBati975Dq2luqAj8xfEozCoF20m7rFBMTWYlp
-	 Y9eOvWr7SJOFuEkOg2qzuqUtRqEiv1cYKmuy+ZJ4PviW6A8lysPlTErtTsc1CMnskvuFF
-	 DbxO/v4FavZh32r+PL07iysqGOMl5F+0yFQ6pYvWq3vW2QUahIevVv+BBqRFRZH9DBVS7
-	 UJacdkP21nWSTId7IulWS54iDMJ/+/bRk6WFuqFQ4eXVs7H8DWAjFsHZuvbFyJ+mQxg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=f0aNmE8VFEqQ+U931407bAc/tHJLuRVnCOYRdoqFSdQ=;
+	b=yHfsZ1nMpy4eoboxoIco/3CMm7O3SRcehxUg35LLeCUDv4eVgVzALHvpDrv2MqRFnapI
+	 hH0KsWFgkkkkBAuak7Yx/wrptAZQpNVqR6j0QgFDLrQ3jnJzO5rrEdrmoUd7DDa2u27Y5
+	 wvs6cOLrnjYso+WkYJgobKfcD6zPmAKGFO+TqrCj1pPPnCQUVmfD7K+0kWmoIaBYZhWKv
+	 BCHu6035CE886sxWCmda+FaRDRUVS9TonzggQfHnZiynSBHylNZLE+i4nwIasLqAxA8EV
+	 RgPD21xTZhlp5Lt9MirbRg3fMPRHTddjWeyd/ARfj8F0zY6fna6zsAGyA10My1Io8Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdL5+z2p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M+3v//4P";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6B0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE6F606A335
 	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 05:17:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdL5+z2p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 902001F000D9;
-	Tue, 29 Dec 2026 05:17:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+3v//4P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3166C1F000DA;
+	Tue, 29 Dec 2026 05:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798521424;
-	bh=ZVa0UFEe4frDfCecG+IybBOCKrYwYugcptN+2NTKSg4=;
-	h=From:To:Subject:Date;
-	b=UdL5+z2pK8J0wRmQchDnQAmIZe082D9IBFScQKEDp5AnCZAndT6Q27v/A+159O9SJ
-	 t0goBd39jMn3QjmBhtKxDE9zUXjJOvjoojADCaZGzjCQDn+AQAL0nOk1gCuODyu79r
-	 W5rXPMbjvbQdM8HAQ2L9mJ01nW4KmdHZyZJM9vMwHJv/evt7ifCa9Q6xkpXNT/1Y3z
-	 9aQC7r1bsr0jcs3b9hvJVUjTNgpoqMa5GdJ7yIpiTxsf8j5A9VrJor0JB6nAW+9wOV
-	 lmZgI+wjVNFYrB86vyjU5yeqBT7gjKJDeuNU6WLQe/ef5t84mKHjT5vsjn3jZTvcXq
-	 mN+LRvr/suUKA==
+	s=k20260515; t=1798521425;
+	bh=f0aNmE8VFEqQ+U931407bAc/tHJLuRVnCOYRdoqFSdQ=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=M+3v//4P+7gNaBIv2Y4sdeoPmjUxcG0lR1abtXn7Mr2v32JgqdbMgV9EGl2lsCSck
+	 H+EZydluDDJRm6wiQcBsy8r2evMxe4RRIttLL6V6mruSYFK3ovCxSqRT85eAT1T/lP
+	 65pqZ6OybdLiOq+IXTR/8yiXRADdBLweFocpT+lGqSU+aC/Wx+QCFabgJY2+dR1zt5
+	 0wonGA1vuDeh+Pt4p8DxvdDFrPhlc4DYWkpAL3qvu/TKu0fkgRlIRXzMqQeWhAEwoA
+	 AehTaINGzgN80ldsYL6OAA3zVlx5M+lnckhIEQZAwCqGjzT/3ZrRCGQLyUEiu/gwO8
+	 AS5RV5ePCyvsQ==
 From: Damien Le Moal <dlemoal@kernel.org>
 To: "Martin K . Petersen" <martin.petersen@oracle.com>,
 	linux-scsi@vger.kernel.org
-Subject: [PATCH 0/2] Revalidate and depop support fixes
-Date: Tue, 29 Dec 2026 14:16:57 +0900
-Message-ID: <20261229051702.297405-1-dlemoal@kernel.org>
+Subject: [PATCH v2 1/5] scsi: sd: fix cache_type_store() race with sd_read_cache_type()
+Date: Tue, 29 Dec 2026 14:16:58 +0900
+Message-ID: <20261229051702.297405-2-dlemoal@kernel.org>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229051702.297405-1-dlemoal@kernel.org>
+References: <20261229051702.297405-1-dlemoal@kernel.org>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -57,34 +59,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Martin,
+cache_type_store() and sd_read_cache_type() may both set a SCSI disk WCE
+and RCD flags without any mutual exclusion. Since sd_read_cache_type() is
+called with the disk queue limits locked (after a call to
+queue_limits_start_update()), move setting WCE and RCD in
+cache_type_store() under the same queue limits lock, after calling
+queue_limits_start_update().
 
-This is v2 for the depop support fixes which addresses Sashiko comments,
-as well as fixing a couple of issues found while auditing the code a
-little more for introducing patch 3.
+Fixes: 1122c0c1cc71 ("block: move cache control settings out of queue->flags")
+Cc: stable@vger.kernel.org
+Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
+---
+ drivers/scsi/sd.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-These are not really dangerous bug fixes, but rather improve the solidity
-of disk revalidation against runtime user changes, hrough sysfs or
-passthrough commands+rescan.
-
-Changes from v1:
- - Added patch 1 and 2 to fix races between a scsi disk revalidation and
-   sysfs changes.
- - Added patch 3 to address Sashiko comment on patch 4.
-
-Damien Le Moal (5):
-  scsi: sd: fix cache_type_store() race with sd_read_cache_type()
-  scsi: sd: fix race between max_write_same_blocks_store() and
-    sd_revalidate_disk()
-  scsi: sd: serialize sd_revalidate_disk()
-  scsi: sd_zbc: always revalidate zones if depop support changes
-  scsi: sd_zbc: ignore depop feature if modify zones is not supported
-
- drivers/scsi/sd.c     |  21 ++++----
- drivers/scsi/sd.h     |  13 +++--
- drivers/scsi/sd_zbc.c | 115 +++++++++++++++++++++++++++++-------------
- 3 files changed, 102 insertions(+), 47 deletions(-)
-
+diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
+index 92e20b2d72c1..2c1e74896778 100644
+--- a/drivers/scsi/sd.c
++++ b/drivers/scsi/sd.c
+@@ -305,10 +305,9 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
+ 	if (sdkp->cache_override) {
+ 		struct queue_limits lim;
+ 
++		lim = queue_limits_start_update(sdkp->disk->queue);
+ 		sdkp->WCE = wce;
+ 		sdkp->RCD = rcd;
+-
+-		lim = queue_limits_start_update(sdkp->disk->queue);
+ 		sd_set_flush_flag(sdkp, &lim);
+ 		ret = queue_limits_commit_update_frozen(sdkp->disk->queue,
+ 				&lim);
 -- 
 2.98.0
 
