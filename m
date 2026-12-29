@@ -1,52 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547218;
-	b=gQ/DmwOfdkFIWkbiJsU9QsiXV4W6b/SjxyrqJOJgmqIbN0kEg5y4AGzCNQdslSKNaHx2
-	 +83h5uoQmDpkrgXsTj2K2TxUog/AsSKloWGk9Q9WijOKwxK89EAfPiAfAsAVjRAaaSoK+
-	 iM5sqHqU+OE9s2aQarUmbisxt35l1P3b+6d5+B/9j5zcNB0sDNoUOQgzbc8jkRjdkcdCL
-	 tdGJlJr3DGgDjn3ghK+AKRjyJy51PMOe9t/Xzga5GxYr4ZVcPDIFVyqI++xdAuoqpuHUy
-	 b4Z1wV6j5iYYBzxpse+G8PERh6j6JMgwr8lWj3juA9QPy6arvk2WOSaCzbng49d5kSQ==
+	t=1798547420;
+	b=hHy8ESlSJtNHeqSV+greO3ykEljk9Qy6Txf985CfR5beIFCU30q21cOWAFPb63YJ/ElI
+	 OQdVXSD3nnhHpjqQcc2JOjlR7mvrRWsJx4AOT7dunVSGNk8834CZnJolID5ZJv+4FESRf
+	 io9z1lxlZk9YmWRmseluibp/i5e5jGfp4rbuutDgBfapCiqM3lk+dimHTZxOgtASff3TG
+	 2J8F8utVeKtszaJdC7m/1VKwXIE001tTb7CI+CUbviqSa+uSFH6EBFhllQ41D9DzASZ1X
+	 HYN3HNCuUamLYAHg1q5aW6sV5tS4eGlAS7htKgFWcvTrIQDVmnGvff15VVTDRZAGTKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547218;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Info-Out:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=hJ7cn7bohY4oBqxtHpekqULYg9S9KlH5NqZ05y5PapI=;
-	b=mP0t4pK1UotgEFSojvccGlgEj91ExVrNr/8AE2HLUoOzmib+FF5Ql4MIoedO637JDE0Q
-	 j+SpuCF3Fx1fylRh98AgCCEpedtLVgQ8dl0+fBLT3yEzRwU36lgWg4O0eTBA26kMd7MJy
-	 mgNaMWJ5lX2qLKS8IENgOeWeJP6lfeiJ3F4cLxaO7RwQDbbe/7cSkuBdGgpzj9CS3sLUv
-	 5mLZv4oUFVuvxW/6ETVGdCwV4yaBTkWrBrcZ3FALAKkbhA+FIjZWBiS1MF1c84tvYiMEU
-	 jeUegzDlyIDqaT4/T0zKv/zt+LB9gb5mqRYGtFx04KLJxeW8QjsEZ31Tgl9Aacr75AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547420;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=TmME9p+mykbgPdWok+BrJ0jBhNOBtfZ3vfHusaPheYU=;
+	b=4IDU3UnxC9yf5iZnARh6BKQ4rHC8SjzINNl84FbkjN9G3wGsKQ+x8htFSK3DYZUVcm51
+	 MFrjQ6wMlMzqu99tTDpDdI5wu7zUwri2Y4xynjp8OsioqXENdlUuFGWCCSALV5GmPhPb4
+	 kfA4L8tX6AJWAhBLdq+OeJ8djOdLf3EiQrRN7pWPmm8yMHXXufPcpB8rWzRxV1xArFGM6
+	 Rnve/1D8S7Rqh55y4bJxZNgREnV13Gu+wpaQztvBLXEMTAsdt9y6a8Y2NtytbuCanMcJb
+	 aV4roCUKRuoOm6hvfm+Zs7ykRTo58AqIuFZmXnNZyTA1JyRvH5k3hXpbOe3A5GAmMTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dxdmail.cc;
-	spf=pass smtp.mailfrom=dxdmail.cc;
-	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=R6P3bCQ9;
-	arc=none smtp.remote-ip=57.103.66.178
-Received: from outbound.pv.icloud.com (pv-2005a-snip4-7.eps.apple.com [57.103.66.178])
+	dmarc=pass header.from=leap-io-kernel.com;
+	spf=pass smtp.mailfrom=leap-io-kernel.com;
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=hl0HmQ56;
+	arc=none smtp.remote-ip=103.209.128.192
+Received: from mail-m128192.netease.com (mail-m128192.netease.com [103.209.128.192])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFD6606A683
-	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 12:26:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAFD6606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06DA606A335;
+	Tue, 29 Dec 2026 12:30:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B06DA606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=R6P3bCQ9
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPS id AA0F6180012F;
-	Tue, 29 Dec 2026 12:26:53 +0000 (UTC)
-X-ICL-RepId: 01a2c1c4-8c98-7487-9abb-aaffbee78167
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798547217; x=1830083217; bh=hJ7cn7bohY4oBqxtHpekqULYg9S9KlH5NqZ05y5PapI=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=R6P3bCQ9Lbqvxfhax0WIHa+7s0Y18zwObVqPMzeNdXH0kz0EZx3gXWDNmH+CEZeD75lEd2I70n/rgajPNcScmxzEQGFiEioUo9wlcgQFV1FMSafpBhSUKVkplYJFzxfKkjloWzLMTNNJIGJjEosRMlx3zxVnzqWBQ/V1ru2DygGsILJz+ODmOvwNODcv8oPJ/+ExD1FqDEFDiyogZL17mgEtRaM0ww9ape4LblvAMakBfsG3/yE8juUcb4xA00GJrcsXI+FBENHi5n6sp0GoCCUNoNyMYOKiiRTDLh/53F5369iF7oLfz1tPMww6vOp02jB2I39bGn9F88danIkg3w==
-mail-alias-created-date: 1790174225171
-Received: from [192.168.178.181] (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPSA id 278F118001CC;
-	Tue, 29 Dec 2026 12:26:49 +0000 (UTC)
-Message-ID: <239f0120-249f-4d7d-ba19-42368cde57bb@dxdmail.cc>
-Date: Tue, 29 Dec 2026 13:26:46 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=hl0HmQ56
+Received: from localhost.localdomain (unknown [222.130.22.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 729e051c9;
+	Tue, 29 Dec 2026 20:30:06 +0800 (GMT+08:00)
+From: Dongdong Hao <doubled@leap-io-kernel.com>
+To: James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: dlemoal@kernel.org,
+	hare@kernel.org,
+	julia.lawall@inria.fr,
+	lkp@intel.com,
+	doubled@leap-io-kernel.com,
+	yjzhang@leap-io-kernel.com,
+	kezijie@leap-io-kernel.com,
+	baikefan@leap-io-kernel.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: leapraid: Add __must_hold() annotations
+Date: Tue, 29 Dec 2026 20:30:06 +0800
+Message-Id: <20261229123006.340282-1-doubled@leap-io-kernel.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -56,81 +62,81 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 2/6] ufs: host: Add ICE clock scaling during UFS clock
- changes
-To: Abhinaba Rakshit <abhinaba.rakshit@oss.qualcomm.com>,
- Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
- Harshal Dev <harshal.dev@oss.qualcomm.com>,
- Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-scsi@vger.kernel.org,
- linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
- Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261113-enable-ice-clock-scaling-v13-0-258dc817bd63@oss.qualcomm.com>
- <20261113-enable-ice-clock-scaling-v13-2-258dc817bd63@oss.qualcomm.com>
-Content-Language: en-US
-From: Nizat Mikayilli <nacht@dxdmail.cc>
-In-Reply-To: <20261113-enable-ice-clock-scaling-v13-2-258dc817bd63@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Info-Out: v=2.4 cv=Fc2iV5+6 c=1 sm=1 tr=0 ts=6b33a710
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=FseGFa0Ubrda8wqeEFuV:22 a=0NB-3GSlFr1h2OzbEROb:22 a=LUqkXZ1-qN3Q8gImyZwA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 7XCUECM8B-XDNaHnswLOD6_ALwj6Wejl
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX1MON91P6Q42M
- LjdlokpX70TaNsEewWGOVzf7bpgZp5beuDcBMpNWcuCWxbu/P4iw15KnUvsg9AuuU8pZlXmoUmK
- /3PBVumL2H4ex1lGizePPAYij32G9AM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4BKG8BanumVa
- ULSkcYJHI/6+oG8DOasUNReQGTHumfZtXPFLTEovEtOx5uuFiZjqfD+ixx1v28g3HXK4QuFecyb
- LcDPOU1wrnIbUEgj2pb6F7pl3KOsY4bS3NpUBvidqrvhTnBRl2mupKUX6CiQ9AEwIY1TG8p1yFf
- 9L3VNK4zniLHqsQs5zZA5QADDpOnrAalJygDLDj2KE27X/kG4tqeDjUOOAajTRXZhPd268Ddxb3
- 6b2rSF8UCkJqwHOWdM1YAqHkzG3zRVhIRdnTFnbE6dSYr3Jb6tE7B6XpJrNG30XK4ZoKk1WSwS3
- WYasZpeWA2wFCYfZo8KLV2uTzyzdjHpBw0JZj0EYCYleFyvR7gar/IqH6IwU80=
-X-Proofpoint-ORIG-GUID: 7XCUECM8B-XDNaHnswLOD6_ALwj6Wejl
-X-JNJ: AAAAAAABwvBR7rT/zvVDoPuFg72C4w8vhOZuy+Lo7rDiaCyjKW/tpVi7SMaay1QzZKtl0s
- XV/vOXbi48KjWrlU9wYGmkSqcYtgcX1ChHRZvUWFt1v7ez8ruzalREeYMYHCnWsb0wF1bu
- WLpZiF6d4/0GVWTcQ4RF7DiDvbMPdBbazdwBVCherXaSgJHLWRrDv22btovOQp1wHy05nF
- vDZ2xRc7N2/0Bdadyjx8fsS5yUWNP6r7UJWPLa78PoiQaIa8JdJbf8w+pBSRcAunUmAEe0
- 2VbOKyzX11hK+r1mOEwRacG14LWQuoUiUDT+ciruSIJI10BV4WnhNZPLW0khwGnfsc70x4
- 1W56s3IDLuBm9QB08Ff0T7eJ0+EV/Jf+gBSi/A/EuA1fAywhtFb4oVQJb69ab2mYHsrzJo
- FBkwOnVdAymqJ0vj5av8T3C+NE9h19JQspHYHHXYJ8PjOIh8oxOo/GfpV6wjqQ9BKCkdgW
- UiMOuWZ7ojKfnO6JZjkgOhT8H+o3FxhYTmo++15K8szkoLOySN8Slf1Us4FAyb56RoF7Zo
- hEiSeee9rz1Cc91gFN9ipTZVoS4MG84rsVDW9slJf1md5grTp3SxsAvTwHfayxSfix1P/a
- CEFJAkffNE34SZxSVl3Nyh7Vdyce/RAFh4cf9GUOAb7jRd2mxzlfe/MyoB4T4bjLjUdAXE
- 5ddxFLM8xptXHC0ulQtAY2m6YdAI9HxlZ0ie7DxcX4gmH6lvYi3F+YJtjv8GB1iVjrKq4A
- aBWkNB4SfCzhfonIEBap3BuXS3zsDwfs0jvAUrDy+rMeObxYYDie0w3v8iGZW0BnYz9VxD
- rmYvIvyaL6q16HmVQTrg4UmRLSSJVKTKILjMId4RQU3WvQ7De8Kn2/8Ucp947TjXrR9bmK
- lDbw3An+2Gcd4VH3zSusQn5fa4x/S7u8FkVBx1R7AcTNvnVoXtkBVSDoHGd1zmFfVzy21P
- HjqEhI6RRCZ+jt7GPCgZHd37E+NtImLg8cRRs7gFrZi1jzGh92QjAyZZoMCayPquDJK6QI
- jzje3C4eZUtrIVrJGmAwFyNqo8af9/AJwbiunVsb0xwi2r4it6+fHrNd+OA1y6PCG/2m19
- KxCe18ZYBYQS43Col1w1f8e21WTHHj+rsJ8s3Jlf7p9DosOEhaK0tzCNJRrekUPXqrIEqL
- n5G+1fsCXnuBE4FPDH1qqCFLpFz80zzcI+zuY4RSghguI0gerkIV1lvQ0nYkRu2If8euhy
- Z0wVhCp1yKPMg+Jd8EbCIeWOufr2bM0FEZjf7RJDU/rEogkP7L0aP3gM8RmXB/qdv0ubTR
- EUwxaFklqTzoaEZjegLzzI7BkcuypHugYuRpY8OsH/GymPcDwdH+ktLzv0VwQ5bhN/kK46
- by2HAZKfVW/kajCt52bbY61kUahlMLVr8g3WUKUh6mvl3NmrCR+6SA2DItRb9eQ3kMDs5X
- KHaXE9w/nhN3M2+RzxHP2Str0PHIdfBMmhgCbs328+9Vw3pLSaC8Zt35o=
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2c1c77f6c03aekunmcbf2ef6f32af
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0hCVhpNSUsaH0lLGUseSlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
+	tISkpCTVVKS0tVSkJZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=hl0HmQ56+VGmdXC3Obv+Gzd3Yrm2j+jAfK7hZu7Gkc0kjI0L7al+0aC+2n5LpxwoMvYO0bfvmLZ4YeoqGD4w1DdGkq31usMdhPJhJRZaQmHZDncQyGGLyiHI3M4bWW1lbVVx+UCi5IbehgBIWXEIM40eXoEREb0Ve6291sM64Uhh6pkzc9fpTBVh7xSQjTBjSfyE/61rFP/K9kBCrmJ1U7rz5bhlzKTHP+mdVPiHllc6WDXn74CWYpQSooaHIfhYlu16LlOm0DDrDyCUldskWrKVZqdV1KywidEd44XqhdpTAqC0Dr+oZ9zVGbcgRiJXebH7mIU8w2TkG3SGxMqsWA==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=TmME9p+mykbgPdWok+BrJ0jBhNOBtfZ3vfHusaPheYU=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Abhinaba,
+These functions already assert that the caller holds the required
+lock. Add __must_hold() annotations to their declarations so that
+Clang can also check callers at compile time.
 
-I tested this together with patch 1 on the Samsung Galaxy Tab S9 (SM8550), with
-an OPP table for its ICE. The ICE clock was at 19.2 MHz before. Reading from
-the UFS went from 300 MB/s to 1.5 GB/s.
+Verified with Clang 23.1.9 and CONFIG_WARN_CONTEXT_ANALYSIS=y
+that the driver builds without warnings and that removing the
+required locking triggers the expected diagnostics.
 
-Tested-by: Nizat Mikayilli <nacht@dxdmail.cc> # Samsung Galaxy Tab S9
+Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/r/20261228075211.y6nyHgxo-lkp@intel.com/
+Closes: https://lore.kernel.org/r/20261228115505.Ap0ylG3X-lkp@intel.com/
+Reported-by: Julia Lawall <julia.lawall@inria.fr>
+Link: https://lore.kernel.org/r/cfb0c1ee-bbb8-222b-d8b9-e691f8540e14@inria.fr/
+Link: https://lore.kernel.org/r/ffed0ee8-d11c-c315-24d6-2d0087f12512@inria.fr/
+Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
+---
+ drivers/scsi/leapraid/leapraid_func.h | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-I'll send the table for the SM8550 when the series is merged.
+diff --git a/drivers/scsi/leapraid/leapraid_func.h b/drivers/scsi/leapraid/leapraid_func.h
+index a16390a71662..413588f33b5c 100644
+--- a/drivers/scsi/leapraid/leapraid_func.h
++++ b/drivers/scsi/leapraid/leapraid_func.h
+@@ -1351,7 +1351,8 @@ int leapraid_issue_locked_tm(struct leapraid_adapter *adapter, u16 handle,
+ 			     u16 taskid_task, u8 tr_method);
+ int leapraid_issue_tm(struct leapraid_adapter *adapter, u16 handle,
+ 		      uint channel, uint id, uint lun, u8 type,
+-		      u16 taskid_task, u8 tr_method);
++		      u16 taskid_task, u8 tr_method)
++	__must_hold(&adapter->driver_cmds.tm_cmd.mutex);
+ bool leapraid_scsiio_done(struct leapraid_adapter *adapter, u16 taskid,
+ 			  u8 msix_index, u32 rep);
+ int leapraid_get_volume_cap(struct leapraid_adapter *adapter,
+@@ -1378,7 +1379,8 @@ struct leapraid_topo_node *leapraid_exp_find_by_sas_address(
+ 		struct leapraid_card_port *port);
+ struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr_and_rphy(
+ 		struct leapraid_adapter *adapter,
+-		u64 sas_address, struct sas_rphy *rphy);
++		u64 sas_address, struct sas_rphy *rphy)
++	__must_hold(&adapter->dev_topo.sas_dev_lock);
+ struct leapraid_sas_dev *leapraid_get_sas_dev_by_addr(
+ 		struct leapraid_adapter *adapter, u64 sas_address,
+ 		struct leapraid_card_port *port);
+@@ -1389,12 +1391,15 @@ struct leapraid_sas_dev *leapraid_get_sas_dev_from_tgt(
+ 		struct leapraid_starget_priv *tgt_priv);
+ struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_from_tgt(
+ 		struct leapraid_adapter *adapter,
+-		 struct leapraid_starget_priv *tgt_priv);
++		struct leapraid_starget_priv *tgt_priv)
++	__must_hold(&adapter->dev_topo.sas_dev_lock);
+ struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_hdl(
+-		struct leapraid_adapter *adapter, u16 handle);
++		struct leapraid_adapter *adapter, u16 handle)
++	__must_hold(&adapter->dev_topo.sas_dev_lock);
+ struct leapraid_sas_dev *leapraid_hold_lock_get_sas_dev_by_addr(
+ 		struct leapraid_adapter *adapter, u64 sas_address,
+-		struct leapraid_card_port *port);
++		struct leapraid_card_port *port)
++	__must_hold(&adapter->dev_topo.sas_dev_lock);
+ struct leapraid_sas_dev *leapraid_get_next_sas_dev_from_init_list(
+ 		struct leapraid_adapter *adapter);
+ void leapraid_sas_dev_remove_by_sas_address(
+-- 
+2.25.1
 
-Best regards,
-Nizat
