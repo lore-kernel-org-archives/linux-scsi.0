@@ -1,58 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534092;
-	b=Ld3izoWANZr+pWzJT6qQHG0pP/GI8Yy5bofvor0YZWy+BaMnxLxc/uXJlYt2awpwyWdE
-	 JYdQx6Js1tO9tv1QwXF/aZgwdxuMIptRFXLTDdoAkZnxqJDyZmhYCdrE7NxTgXbf6mE+C
-	 GBd9ksNQaP8+74FMfZm5XDvGa69tChfC/+MamHjLffBd/MJAJRBfaFzUI/vTWSzMM9Ev/
-	 WbnQxsRWhGILf/t2ALwE8deifPSpQ2Bx1ahA1OyAiemkjryRz3ft3fanx/Tx/uc1jmcT3
-	 YTgJGHxe3B/9OpAPb/Wvkll/ACQWs78ZfFbS0OcaixSgSkjf9TDOc7IbaRa+GXQZsDQ==
+	t=1798547218;
+	b=gQ/DmwOfdkFIWkbiJsU9QsiXV4W6b/SjxyrqJOJgmqIbN0kEg5y4AGzCNQdslSKNaHx2
+	 +83h5uoQmDpkrgXsTj2K2TxUog/AsSKloWGk9Q9WijOKwxK89EAfPiAfAsAVjRAaaSoK+
+	 iM5sqHqU+OE9s2aQarUmbisxt35l1P3b+6d5+B/9j5zcNB0sDNoUOQgzbc8jkRjdkcdCL
+	 tdGJlJr3DGgDjn3ghK+AKRjyJy51PMOe9t/Xzga5GxYr4ZVcPDIFVyqI++xdAuoqpuHUy
+	 b4Z1wV6j5iYYBzxpse+G8PERh6j6JMgwr8lWj3juA9QPy6arvk2WOSaCzbng49d5kSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534092;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
-	 X-Content-Kind-Code:X-CPGS-Detection:X-Drm-Type:X-Msg-Generator:
-	 X-Msg-Type:X-Reply-Demand:Message-ID:Date:X-CMS-MailID:
-	 Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:CMS-TYPE:
-	 X-CPGSPASS:X-CPGSPASS:X-Hop-Count:X-CMS-RootMailID:References;
-	bh=c01MYWPcs2bUype4YTFzDNDRreVRbSqtTHS8qyT75iA=;
-	b=Aa666S47mbLrD7i44nLf8Gc5xFuCd2ZS2aGKpBiaTQa0+WircDymKTy7tcYNNOfTK4+z
-	 kTdVfJOt9lFLQQ+0bm4e/xmZA56W2OKHxCm7RwC0eQ0t3Yu/QtgNkZHBe/ZUhdepqWgps
-	 xOzEwhehYbfYOo1Uqtgu5WPLwBtS5x/YZf4t9q7BS0pUzq13I7EIQeuu/1DATrKiz7quT
-	 A1B5h4CD5KK4M7vL8UpIRJb+dAxR6Df7T5H6/VHPZoeb7LnsJedXLe5s/F15wjeISYJTL
-	 Mt8RixJPB5dPOP0lrRkPy/mh7b2jBM3otrFn4au38uDY7xGEJ0FrYuEbX1PVy8Qy6/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547218;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=hJ7cn7bohY4oBqxtHpekqULYg9S9KlH5NqZ05y5PapI=;
+	b=mP0t4pK1UotgEFSojvccGlgEj91ExVrNr/8AE2HLUoOzmib+FF5Ql4MIoedO637JDE0Q
+	 j+SpuCF3Fx1fylRh98AgCCEpedtLVgQ8dl0+fBLT3yEzRwU36lgWg4O0eTBA26kMd7MJy
+	 mgNaMWJ5lX2qLKS8IENgOeWeJP6lfeiJ3F4cLxaO7RwQDbbe/7cSkuBdGgpzj9CS3sLUv
+	 5mLZv4oUFVuvxW/6ETVGdCwV4yaBTkWrBrcZ3FALAKkbhA+FIjZWBiS1MF1c84tvYiMEU
+	 jeUegzDlyIDqaT4/T0zKv/zt+LB9gb5mqRYGtFx04KLJxeW8QjsEZ31Tgl9Aacr75AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=EWb0wjsH;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=R6P3bCQ9;
+	arc=none smtp.remote-ip=57.103.66.178
+Received: from outbound.pv.icloud.com (pv-2005a-snip4-7.eps.apple.com [57.103.66.178])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3246606A31F
-	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 08:48:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3246606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFD6606A683
+	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 12:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAFD6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=EWb0wjsH
-Received: from epcas2p1.samsung.com (unknown [182.195.41.53])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261229084803epoutp04fb3b630d133f1a6cb40c8634121e0ea4~1rTg946k60940109401epoutp04K
-	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 08:48:03 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261229084803epoutp04fb3b630d133f1a6cb40c8634121e0ea4~1rTg946k60940109401epoutp04K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798534083;
-	bh=c01MYWPcs2bUype4YTFzDNDRreVRbSqtTHS8qyT75iA=;
-	h=Subject:Reply-To:From:To:CC:Date:References:From;
-	b=EWb0wjsHzZbTZcvylDN3NqImEZG90sksEgqmLzqy/ScBOvfnJoL1otyJaOOHSEVv3
-	 +R+BrKWw/ujyXpPrX5Wv25aoJMnvzuD85s5ggEHdwap0dPtXVXVhjnC0nSOTJaJoOz
-	 aLw4URClcUfmWll7C6qbGvo+Ie357OT5NMzh5GiY=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas2p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261229084802epcas2p33dfd9d559776993b785f541606b53983~1rTgc4BZQ1525715257epcas2p3b;
-	Tue, 29 Dec 2026 08:48:02 +0000 (GMT)
-Received: from epcpadp2new (unknown [182.195.40.142]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jz6Kt4rZPz2SSKb; Tue, 29 Dec
-	2026 08:48:02 +0000 (GMT)
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=R6P3bCQ9
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPS id AA0F6180012F;
+	Tue, 29 Dec 2026 12:26:53 +0000 (UTC)
+X-ICL-RepId: 01a2c1c4-8c98-7487-9abb-aaffbee78167
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798547217; x=1830083217; bh=hJ7cn7bohY4oBqxtHpekqULYg9S9KlH5NqZ05y5PapI=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=R6P3bCQ9Lbqvxfhax0WIHa+7s0Y18zwObVqPMzeNdXH0kz0EZx3gXWDNmH+CEZeD75lEd2I70n/rgajPNcScmxzEQGFiEioUo9wlcgQFV1FMSafpBhSUKVkplYJFzxfKkjloWzLMTNNJIGJjEosRMlx3zxVnzqWBQ/V1ru2DygGsILJz+ODmOvwNODcv8oPJ/+ExD1FqDEFDiyogZL17mgEtRaM0ww9ape4LblvAMakBfsG3/yE8juUcb4xA00GJrcsXI+FBENHi5n6sp0GoCCUNoNyMYOKiiRTDLh/53F5369iF7oLfz1tPMww6vOp02jB2I39bGn9F88danIkg3w==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPSA id 278F118001CC;
+	Tue, 29 Dec 2026 12:26:49 +0000 (UTC)
+Message-ID: <239f0120-249f-4d7d-ba19-42368cde57bb@dxdmail.cc>
+Date: Tue, 29 Dec 2026 13:26:46 +0100
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,87 +55,82 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Subject: [PATCH] scsi: ufs: core: Use div64_ul() for request latency average
-Reply-To: keosung.park@samsung.com
-Sender: Keoseong Park <keosung.park@samsung.com>
-From: Keoseong Park <keosung.park@samsung.com>
-To: Alim Akhtar <alim.akhtar@samsung.com>, "bvanassche@acm.org"
-	<bvanassche@acm.org>, "beanhuo@micron.com" <beanhuo@micron.com>,
-	"stanleyjhu@google.com" <stanleyjhu@google.com>,
-	"James.Bottomley@HansenPartnership.com"
-	<James.Bottomley@HansenPartnership.com>, "mkp@kernel.org" <mkp@kernel.org>,
-	"peter.wang@mediatek.com" <peter.wang@mediatek.com>,
-	"can.guo@oss.qualcomm.com" <can.guo@oss.qualcomm.com>, "hare@kernel.org"
-	<hare@kernel.org>, "john.garry@linux.dev" <john.garry@linux.dev>, Keoseong
-	Park <keosung.park@samsung.com>, "himanshubatra@google.com"
-	<himanshubatra@google.com>, Daejun Park <daejun7.park@samsung.com>
-CC: "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-X-Priority: 3
-X-Content-Kind-Code: NORMAL
-X-CPGS-Detection: blocking_info_exchange
-X-Drm-Type: N,general
-X-Msg-Generator: Mail
-X-Msg-Type: PERSONAL
-X-Reply-Demand: N
-Message-ID: <1860250540.01798534082663.JavaMail.EPCPADP2NEW$@epcpadp2new>
-Date: Tue, 29 Dec 2026 17:10:06 +0900
-X-CMS-MailID: 20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v13 2/6] ufs: host: Add ICE clock scaling during UFS clock
+ changes
+To: Abhinaba Rakshit <abhinaba.rakshit@oss.qualcomm.com>,
+ Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
+ Harshal Dev <harshal.dev@oss.qualcomm.com>,
+ Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-scsi@vger.kernel.org,
+ linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261113-enable-ice-clock-scaling-v13-0-258dc817bd63@oss.qualcomm.com>
+ <20261113-enable-ice-clock-scaling-v13-2-258dc817bd63@oss.qualcomm.com>
+Content-Language: en-US
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+In-Reply-To: <20261113-enable-ice-clock-scaling-v13-2-258dc817bd63@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 102P
-X-CPGSPASS: Y
-X-CPGSPASS: Y
-X-Hop-Count: 3
-X-CMS-RootMailID: 20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0
-References: <CGME20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0@epcms2p5>
+X-Authority-Info-Out: v=2.4 cv=Fc2iV5+6 c=1 sm=1 tr=0 ts=6b33a710
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=FseGFa0Ubrda8wqeEFuV:22 a=0NB-3GSlFr1h2OzbEROb:22 a=LUqkXZ1-qN3Q8gImyZwA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 7XCUECM8B-XDNaHnswLOD6_ALwj6Wejl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX1MON91P6Q42M
+ LjdlokpX70TaNsEewWGOVzf7bpgZp5beuDcBMpNWcuCWxbu/P4iw15KnUvsg9AuuU8pZlXmoUmK
+ /3PBVumL2H4ex1lGizePPAYij32G9AM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4BKG8BanumVa
+ ULSkcYJHI/6+oG8DOasUNReQGTHumfZtXPFLTEovEtOx5uuFiZjqfD+ixx1v28g3HXK4QuFecyb
+ LcDPOU1wrnIbUEgj2pb6F7pl3KOsY4bS3NpUBvidqrvhTnBRl2mupKUX6CiQ9AEwIY1TG8p1yFf
+ 9L3VNK4zniLHqsQs5zZA5QADDpOnrAalJygDLDj2KE27X/kG4tqeDjUOOAajTRXZhPd268Ddxb3
+ 6b2rSF8UCkJqwHOWdM1YAqHkzG3zRVhIRdnTFnbE6dSYr3Jb6tE7B6XpJrNG30XK4ZoKk1WSwS3
+ WYasZpeWA2wFCYfZo8KLV2uTzyzdjHpBw0JZj0EYCYleFyvR7gar/IqH6IwU80=
+X-Proofpoint-ORIG-GUID: 7XCUECM8B-XDNaHnswLOD6_ALwj6Wejl
+X-JNJ: AAAAAAABwvBR7rT/zvVDoPuFg72C4w8vhOZuy+Lo7rDiaCyjKW/tpVi7SMaay1QzZKtl0s
+ XV/vOXbi48KjWrlU9wYGmkSqcYtgcX1ChHRZvUWFt1v7ez8ruzalREeYMYHCnWsb0wF1bu
+ WLpZiF6d4/0GVWTcQ4RF7DiDvbMPdBbazdwBVCherXaSgJHLWRrDv22btovOQp1wHy05nF
+ vDZ2xRc7N2/0Bdadyjx8fsS5yUWNP6r7UJWPLa78PoiQaIa8JdJbf8w+pBSRcAunUmAEe0
+ 2VbOKyzX11hK+r1mOEwRacG14LWQuoUiUDT+ciruSIJI10BV4WnhNZPLW0khwGnfsc70x4
+ 1W56s3IDLuBm9QB08Ff0T7eJ0+EV/Jf+gBSi/A/EuA1fAywhtFb4oVQJb69ab2mYHsrzJo
+ FBkwOnVdAymqJ0vj5av8T3C+NE9h19JQspHYHHXYJ8PjOIh8oxOo/GfpV6wjqQ9BKCkdgW
+ UiMOuWZ7ojKfnO6JZjkgOhT8H+o3FxhYTmo++15K8szkoLOySN8Slf1Us4FAyb56RoF7Zo
+ hEiSeee9rz1Cc91gFN9ipTZVoS4MG84rsVDW9slJf1md5grTp3SxsAvTwHfayxSfix1P/a
+ CEFJAkffNE34SZxSVl3Nyh7Vdyce/RAFh4cf9GUOAb7jRd2mxzlfe/MyoB4T4bjLjUdAXE
+ 5ddxFLM8xptXHC0ulQtAY2m6YdAI9HxlZ0ie7DxcX4gmH6lvYi3F+YJtjv8GB1iVjrKq4A
+ aBWkNB4SfCzhfonIEBap3BuXS3zsDwfs0jvAUrDy+rMeObxYYDie0w3v8iGZW0BnYz9VxD
+ rmYvIvyaL6q16HmVQTrg4UmRLSSJVKTKILjMId4RQU3WvQ7De8Kn2/8Ucp947TjXrR9bmK
+ lDbw3An+2Gcd4VH3zSusQn5fa4x/S7u8FkVBx1R7AcTNvnVoXtkBVSDoHGd1zmFfVzy21P
+ HjqEhI6RRCZ+jt7GPCgZHd37E+NtImLg8cRRs7gFrZi1jzGh92QjAyZZoMCayPquDJK6QI
+ jzje3C4eZUtrIVrJGmAwFyNqo8af9/AJwbiunVsb0xwi2r4it6+fHrNd+OA1y6PCG/2m19
+ KxCe18ZYBYQS43Col1w1f8e21WTHHj+rsJ8s3Jlf7p9DosOEhaK0tzCNJRrekUPXqrIEqL
+ n5G+1fsCXnuBE4FPDH1qqCFLpFz80zzcI+zuY4RSghguI0gerkIV1lvQ0nYkRu2If8euhy
+ Z0wVhCp1yKPMg+Jd8EbCIeWOufr2bM0FEZjf7RJDU/rEogkP7L0aP3gM8RmXB/qdv0ubTR
+ EUwxaFklqTzoaEZjegLzzI7BkcuypHugYuRpY8OsH/GymPcDwdH+ktLzv0VwQ5bhN/kK46
+ by2HAZKfVW/kajCt52bbY61kUahlMLVr8g3WUKUh6mvl3NmrCR+6SA2DItRb9eQ3kMDs5X
+ KHaXE9w/nhN3M2+RzxHP2Str0PHIdfBMmhgCbs328+9Vw3pLSaC8Zt35o=
 
-read_req_latency_avg_show() and write_req_latency_avg_show() divide the
-latency sum by hba->monitor.nr_req[], an unsigned long, using div_u64(),
-which takes a u32 divisor. On 64-bit systems the request count is
-truncated to 32 bits, so the reported average is wrong once the count
-reaches 2^32, and a division by zero occurs whenever its lower 32 bits
-are zero (e.g. nr_req == 2^32). The existing zero check tests the full
-64-bit value and does not catch this.
+Hi Abhinaba,
 
-Use div64_ul(), which takes an unsigned long divisor and is the same as
-div_u64() on 32-bit systems.
+I tested this together with patch 1 on the Samsung Galaxy Tab S9 (SM8550), with
+an OPP table for its ICE. The ICE clock was at 19.2 MHz before. Reading from
+the UFS went from 300 MB/s to 1.5 GB/s.
 
-Fixes: 1d8613a23f3c ("scsi: ufs: core: Introduce HBA performance monitor sysfs nodes")
-Signed-off-by: Keoseong Park <keosung.park@samsung.com>
----
- drivers/ufs/core/ufs-sysfs.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Tested-by: Nizat Mikayilli <nacht@dxdmail.cc> # Samsung Galaxy Tab S9
 
-diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
-index cf49ad0..e4b2bd8 100644
---- a/drivers/ufs/core/ufs-sysfs.c
-+++ b/drivers/ufs/core/ufs-sysfs.c
-@@ -864,8 +864,8 @@ static ssize_t read_req_latency_avg_show(struct device *dev,
- 	if (!m->nr_req[READ])
- 		return sysfs_emit(buf, "0\n");
- 
--	return sysfs_emit(buf, "%llu\n", div_u64(ktime_to_us(m->lat_sum[READ]),
--						 m->nr_req[READ]));
-+	return sysfs_emit(buf, "%llu\n", div64_ul(ktime_to_us(m->lat_sum[READ]),
-+						  m->nr_req[READ]));
- }
- 
- static ssize_t read_req_latency_max_show(struct device *dev,
-@@ -934,8 +934,8 @@ static ssize_t write_req_latency_avg_show(struct device *dev,
- 	if (!m->nr_req[WRITE])
- 		return sysfs_emit(buf, "0\n");
- 
--	return sysfs_emit(buf, "%llu\n", div_u64(ktime_to_us(m->lat_sum[WRITE]),
--						 m->nr_req[WRITE]));
-+	return sysfs_emit(buf, "%llu\n", div64_ul(ktime_to_us(m->lat_sum[WRITE]),
-+						  m->nr_req[WRITE]));
- }
- 
- static ssize_t write_req_latency_max_show(struct device *dev,
--- 
-2.25.1
+I'll send the table for the SM8550 when the series is merged.
 
-
+Best regards,
+Nizat
