@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798522143;
-	b=yKN5JFC/oZ1uiX2n/qcLxWFjr+70WrDxU9djhRTfM9l37Zwj8FoD5HS+K/hs+3Kfj0cw
-	 VXu0Orrnkyoca4cCsVS3G+9EeT3tzH7oU9U2K+FfmVpJgk/4kuHH0j2ReSGl41JyEIBcl
-	 fraBXeD4h67T8bkglsg40ySerA+9PuYB8ygiXTuV+fTmPGjkF9K5TUkYX1DVGrdVot1Lg
-	 JahlL+3eyPZY6I9wQDr0b5e3JfKXXtxt9NtE2qh+bh+yhKhZZn3WjrAWs9W1RJvkSxr26
-	 QFjXUG0Cu/SPitucLuKn+oajhtKpOwPDKtYgmMdc8i5QqwdPDpfGLFD+gPoyTHGCQPw==
+	t=1798523796;
+	b=MT9Op9heZvVKVZY8X7J3RucKA6/s6bx7regM+vOb7mb4BwCJKE2KkfEOji4W3r4HFoOi
+	 tY4MpKzPNNWtZEnqUeJkd25Pm3u2T/ukRdajUpxZwAH/2wBAlov6w64aHBuQpVn76WZxE
+	 VvN5o8G+uL88yvAB8I+ppzCM0+muXfconwsGSdjRCZEbOQt7k1UjAM4qT6zDYvwXXeqk7
+	 LBJCFzQC2suTo8GNpUdQBDEjvl3sK/tcWL1NcqI5d+smX5UHqBfqTmXxwOH5XJPqdhPZT
+	 WotnQ8XqAQq3NfAw8n4MmAeDmLw7ejBHzy84RJmgIX9tqVAXc5b1fuL6vXAVbVfjXcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798522143;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZUC8BW4FlxuIFXVb73eIn6Gv4vWlbSRG5nHzx1Itnf0=;
-	b=xkJHsQAD5Hx7ioTqFWVdK4Smnql5eQ//wwg13zL08Dvb+xrSRvgVMF+q/+nAXYY3wFZx
-	 A0xg8miMdbpWrBcEKax3DrE5AGrdbVkm2XG7oJj3gkKvR8D0jZC9SnMM/XdYQrWk5qv3s
-	 2ngaRmEm7Dn5J/WjdZWt6b8Rlt8SXz27kspF35kYSBAVMl8DkzRsgv+xwp2hBEUwKq6Ts
-	 Ea1S864JjZPjW/9LZ226T82WN95e7F2BBFfaEPJyZSdTj9l3ekodVJjSuiQBzUJ7qLDmw
-	 QfDO4zgoeOnC3FC8K0L8b53G9Pig4Im0KkeXRtjdByvHrmgHCLIwF0yqafT+1vrKq4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798523796;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AzV782ZJa1SvTP+CqzqEJas97MsDoUUYMOfilXOBjOA=;
+	b=wTAHbQ6/U41SEN3IKS2EHB2Va8dXLBQ/NdsmMMToVIslFmD5RJEDMDX1QNCi6ZPFTUxN
+	 D/PraDVwybMjq7mn9AzabOGiAb4O6HwtHix3IMsi0QGkilFL2ZtrFFnwOjooHz8a1iriS
+	 uEKd7z4yIN7uUpU9OIZB2RLVRU/Mpv6j3Dlwhd5gyBd10r+l4F2MvxOfcilsCRjpkQqwP
+	 CoHqbOXVdudJMDAnROQpR99BWnZxPBICSbRSayKeiL76lMM00PRgMhPu4WQ8r6wvjPT7+
+	 1bO1eTgJBgzm5tk2i6IlFFi9lR2MJmElC8WbKo3YoTfUra/strix5sq1mS+ptl1Ik8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsDY9pAf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcKTQZlq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AF0606A31F
-	for <linux-scsi@vger.kernel.org>; Tue, 29 Dec 2026 05:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F49606A31F;
+	Tue, 29 Dec 2026 05:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsDY9pAf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EBF31F000D9;
-	Tue, 29 Dec 2026 05:29:03 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcKTQZlq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CC4E1F000DA;
+	Tue, 29 Dec 2026 05:56:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798522143;
-	bh=ZUC8BW4FlxuIFXVb73eIn6Gv4vWlbSRG5nHzx1Itnf0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=EsDY9pAfjHEQ94YNPGAZyLFjERSNzq3gjpicNQqU2R4g8t6L7hYv+aSi/4kgX0dbI
-	 pA4ot3NlgBUTZvxTmKhm9g+KqK1uhJWFf81pjnmcVNOjuSxTmh4ne4Co5qWuQI8kCA
-	 KBETpw/YCSK0wEfiVWz40IIqyEXWmJbdk4KRNhRIMtcuzHZDC7AghgzCcjeUxtDi8N
-	 NHYzsFcM2YTGhdwjWAHRTkVMu9TPTKJh6c+u6RNzMtJ3rPEQ+tj9KXdojcBLmyfqDM
-	 cC9/4tnFOyvhQXwO3nc7miTukyjk0Mgn0Z5Ek7fnE2pRYNStfDSnA0b45rKCDwkzjx
-	 fFfjxKVDPiMnQ==
-Message-ID: <sashiko-outbox-291180@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/5] scsi: sd: serialize sd_revalidate_disk()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damien Le Moal" <dlemoal@kernel.org>, linux-scsi@vger.kernel.org
-In-Reply-To: <20261229051702.297405-4-dlemoal@kernel.org>
-References: <20261229051702.297405-1-dlemoal@kernel.org>
- <20261229051702.297405-4-dlemoal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798523795;
+	bh=AzV782ZJa1SvTP+CqzqEJas97MsDoUUYMOfilXOBjOA=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=EcKTQZlqUFpD7uZHvLSOSsRT+F2kceHppCt+BmavNw9el9kWQZB7KYs6Smwaz8reb
+	 Wb0pr3TI3pVgIaXfsBImDF1sSb9rYvLliof2xLOZtA66inWFYaG2AYKKD87eZLyYUQ
+	 eo6AKCq9Gafn0nUZUUq6kahWgaU3Fa/YkgCOKGGq/uzvJOBtpwNTnCqhsb64IxDate
+	 ZNp5BNLgdLxVrdqu64KhpWOkoh+6vuuzNNUPxqD5SfRAWbw4yQP8DzNiNTObtrvtkE
+	 cXXiFr2p9orwbc9OiRXyUzz4CYMmcnNSPVJ8ejg/zCXOLb7p4G7pwIo4s4tP6sAJg9
+	 iCxVrhUpAq3wg==
+Message-ID: <a980f6ea-4dad-4f19-8a4e-0b3a43ab9ac0@kernel.org>
+Date: Tue, 29 Dec 2026 14:56:33 +0900
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,73 +51,58 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 05:29:03 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/5] scsi: sd: fix cache_type_store() race with
+ sd_read_cache_type()
+To: sashiko-reviews@lists.linux.dev, linux-scsi@vger.kernel.org
+References: <20261229051702.297405-1-dlemoal@kernel.org>
+ <20261229051702.297405-2-dlemoal@kernel.org>
+ <sashiko-outbox-291176@kernel.org>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <sashiko-outbox-291176@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] scsi: sd: unlocked read of sdkp->capacity before revalidate_lock
-- [Low] scsi: sd: missing mutex_destroy() on sd_probe() early error
-  paths
---
+On 12/29/26 14:26, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] scsi: sd: cache_type_store() still mutates cache_override
+>   outside limits_lock
+> - [Low] scsi: sd: inaccurate Fixes trailer in commit message
+> --
+> 
+> commit c772e6951b011bea2d4f84826f190b67bb33323d
+> Author: Damien Le Moal <dlemoal@kernel.org>
+> 
+>> scsi: sd: fix cache_type_store() race with sd_read_cache_type()
+>>
+>> cache_type_store() and sd_read_cache_type() may both set a SCSI disk WCE
+>> and RCD flags without any mutual exclusion. Since sd_read_cache_type() is
+>> called with the disk queue limits locked (after a call to
+>> queue_limits_start_update()), move setting WCE and RCD in
+>> cache_type_store() under the same queue limits lock, after calling
+>> queue_limits_start_update().
+>>
+>> Fixes: 1122c0c1cc71 ("block: move cache control settings out of queue->flags")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
+> 
+> [Severity: Low]
+> Is 1122c0c1cc71 ("block: move cache control settings out of queue->flags")
+> the right Fixes target?  That commit moved cache control into queue_limits,
+> but the unlocked sdkp->WCE and sdkp->RCD updates in cache_type_store() were
+> already present from 39c60a0948cc ("[SCSI] sd: fix array cache flushing bug
+> causing performance problems").  Should this be:
+> 
+>   Fixes: 39c60a0948cc ("[SCSI] sd: fix array cache flushing bug causing performance problems")
 
-commit 88cfb53cd1fccf20cf998f2a95dcfecabee827d9
-Author: Damien Le Moal <dlemoal@kernel.org>
+The queue limits locking was introduced well after this commit in 6.11. So yes,
+1122c0c1cc71 is the right fixes tag as all kernels before that have no mechanism
+to prevent concurrent runtime updates of a disk queue limits.
 
-scsi: sd: serialize sd_revalidate_disk()
 
-This commit adds a revalidate_lock mutex to struct scsi_disk and acquires it
-in sd_revalidate_disk() to serialize concurrent disk revalidations.
-
-> diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-> index 83a0e091c043b..061c094a43ae0 100644
-> --- a/drivers/scsi/sd.c
-> +++ b/drivers/scsi/sd.c
-
-[ ... ]
-
-> @@ -3850,6 +3851,8 @@ static void sd_revalidate_disk(struct gendisk *disk)
->  	unsigned int dev_max;
->  	int err;
-> =20
-> +	mutex_lock(&sdkp->revalidate_lock);
-> +
->  	SCSI_LOG_HLQUEUE(3, sd_printk(KERN_INFO, sdkp,
->  				      "sd_revalidate_disk\n"));
-
-[Severity: Low]
-Should old_capacity be read from sdkp->capacity after acquiring
-sdkp->revalidate_lock?
-
-old_capacity is initialized from sdkp->capacity in the declarations above
-mutex_lock(&sdkp->revalidate_lock).  If another caller updates
-sdkp->capacity under the lock, a concurrent caller races on sdkp->capacity
-and passes a stale value to sd_print_capacity().
-
-Besides the unlocked 64-bit read, that stale snapshot can cause duplicate or
-suppressed capacity change log messages.
-
-[ ... ]
-
-> @@ -4579,6 +4582,8 @@ static int sd_probe(struct scsi_device *sdp)
->  	if (!sdkp)
->  		goto out;
-> =20
-> +	mutex_init(&sdkp->revalidate_lock);
-> +
->  	gd =3D blk_mq_alloc_disk_for_queue(sdp->request_queue,
->  					 &sd_bio_compl_lkclass);
->  	if (!gd)
-
-[Severity: Low]
-Does the early error path in sd_probe() miss mutex_destroy() on
-sdkp->revalidate_lock?
-
-If blk_mq_alloc_disk_for_queue() fails before device_initialize(), sd_probe=
-()
-jumps to out_free and frees sdkp directly without running
-scsi_disk_release().  Adding mutex_destroy(&sdkp->revalidate_lock) at
-out_free keeps the mutex lifecycle symmetric under CONFIG_DEBUG_MUTEXES.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229051702.2974=
-05-2-dlemoal@kernel.org?part=3D3
+-- 
+Damien Le Moal
+Western Digital Research
