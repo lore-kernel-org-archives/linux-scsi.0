@@ -1,87 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657937;
-	b=nkvvP6OANkzfy7EtpBdXfoZnYJZCnSRD7GVyh81FUPnc+jib4OWm6BlCPokpIDXbHXIa
-	 LYpvMPD14wPetYWLiv6fImSud1wPmKpjx1LrTgcnRUIxXa3KT5ZD92QBKL0gAooBL9oL2
-	 XvhZwSHM+t8rG9QJckDJ9iIsvkTgEGxV0FE2pyF4I9W8nW8Klv0iO8rhhX4kS25qpXTEl
-	 geZgC8AMIYvDZ1mt7U5C6RLT6bCzxGjx1CVs6wjy+tdMi8+xOSA/o5yfyUYvU9NjaA5tJ
-	 I3lyS/XzVwgOFWFcEsaNspoiAwYPSVY1EIJPZO4NHUm4RNxcPwW1Ug+eMqyASxeufqA==
+	t=1798659906;
+	b=jZ7Tond0gsUFwkX9A++FUvI49hEYJFFS4S84/7d68gkcMhRf6/CPxF5A56FGlDYY6q0I
+	 dT24YY7GJr8KxoOwRG3kgwwwTsdtHQgeuqAZh0NuXddJuojsgkdi2b3aJxKNllXAq73J3
+	 +4lsa+Hit7cYgca+H6mZlqodgWhpG2Qtoz0Ia/q2fVwiF1HJ994rIyyuqleYR+D9g5AA0
+	 qE9UZXrZHf3GEK4T0nR9c0LOCAqiNXHu9lXS+ZpOi0elnlSwVBku/Q8yR72+Cu1WvKtu3
+	 diMbdZDfsKEI1G/EaQ6R92WmuHtF2ew/H5JrSpogc0zLWOdzUBxAXKwWfLUYw03OFFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
-	b=w7fV615EMoBgQNxZ5HRTQc/L4QqxhS9p6lkHccmeaihAoQxU9L3yzz1AVR7cjL8hXQos
-	 V6wNfoCKCJnWIqSi6Itcn5mlhSL/CI/QfT/i0WU5tizecr6jNSJBPjHvzfbFopZZ5cuY/
-	 oGGfR+3q/168rnXdnN+5pyvTRt+JNT7CMxk/Dxutctq9cjuYEiYn4AGDlUfzUV3sIjjY/
-	 rCM3GBoYXFvyAVK5q1mkp6u8royyCCS0X2o559qkKHcFm/C0R6B+G97vl8sAMbtrA2HH+
-	 Kzau9b4f+ITASWkPlCvoE8/tGEa4BU7k8HO7DakIvBnzSuIf4V3/zl8OlIvt9YapytA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Patchwork-Bot:Content-Transfer-Encoding;
+	bh=vI78h+8gkq+sQ4hGsgYX+044R0w+VP6wE2PKqvaJpVc=;
+	b=z+jHGZXTXgy1ijMhcC9SQxCrcAchDeYAtKEhTqPdG0RT8SYzSJfph0Z9iBZuMZFrgpSV
+	 ndWpGPwwBqwwtremEDfEHhkq6dZVgflt6A358toXX07M32NCyuWGArFIZEGCCVq72eQ1X
+	 UYoKTg3l8Sh8MRlfo7Ljdp4fnTUfOtE0/rVi8PR7k2vHFIWmj7/bOXd3qI5JjByCWuS7+
+	 Bxhhk4U9/TuDv4Hby+mkYvytLgL5aJDUDuxLxUPACu5sMJeoRkQ9qoUEckG6TE/SZ1sJq
+	 NYJkuIuCJJkpDPi5+epgSMisjLQp010R6AzC4qD1aX7QdEnP8YEskrmWJOcWHlaLCew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IH60zhtE;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNR6by8L;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B80606A685
-	for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 19:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B80606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41EA606A683
+	for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 19:45:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D41EA606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IH60zhtE
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso5411003f8f.3
-        for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 11:12:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNR6by8L
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bf39370c4cso2760255e9.2
+        for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 11:45:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798657935; x=1799262735; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
-        b=IH60zhtE+vJywn/Wh82KUowNGWGyi3VkHeLiJW2TQ9cC2pO9OaULhZHi7eqVy7cwcH
-         JGEuTCU6lNaM9g9EbkpEkeL3hPb/wgPsVOA/MmCw6xn8SXpKL/BU9V9X3x5Q7Rb30A2j
-         Vb/lJ/ghhtpgKEvdoIaO4rdfEdypokIP8hB/nAUZdKDd22dMFxkokkyWjYBE6EFzZIx9
-         v+RGfEmO7dj7xUPOMyBFB5Bzat06/FyummqrwZwFAe+SSWhDbAhxmv6GPgaPZGvnbMqd
-         wnPhp/99NfBj9b1DPBTW7wPss4QI50w3z0/8rQrrREsR6W2xpCBzrJRfkOsZtChA70if
-         saWw==
+        d=gmail.com; s=20260707; t=1798659904; x=1799264704; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vI78h+8gkq+sQ4hGsgYX+044R0w+VP6wE2PKqvaJpVc=;
+        b=BNR6by8Lm8wglKoBny4Dc1RcgOhP/Smm3P1Ls1GPiRRu64eU4Sa2lfG6nMXPma1KIS
+         AQ/57NGn4CHIig3SsmTfuT99blreifloIM+tHJqg7pIHZNF2V2grt0E1XZqD3xrRnuCJ
+         NAkB/FCovoMVE3Ovg16+8f9TAD1skoKEgvAZb+hNHXpTHwVBbtMR+vwRCsprvFDTCMVN
+         +mibV9HUBU9Ms67PftpRhgJiink0O3KCutX19/SlsSnAuMAzZd38bJ4ZbOp0Sk4aMl8s
+         anjhinNY+Z7CAzSUImV156ISBNDMIQd3kz7zC/FtqH4+6wdZukX0+a8Ks5DGP+gVbMZC
+         SVRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798657935; x=1799262735;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798659904; x=1799264704;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
-        b=enEQA4n9MnadjXywKa9Lv/A/QStBfCCBN/qkaNQIHucFW4WBnjREkL/ep5Xy1catFO
-         tbXKOZYsmMb198RrC5Ob4E/JkLcn9qwUWZI0c3g64Ip7RY4XeLGrAym672c+wGTkUjhm
-         1F56WAn5T0Bd+rLJSV/XRSm8OBRFgW8ao7dEbcJG1pPgfR7HpBvoqiNmDUjjO26KOSnv
-         28eQjdqqNs9+1qpiZ4fw6nCfEDnTJBmcZuGA9NlW7WH67Kupt4Sk4C8cUYGbRsIsJoia
-         GcMZjs0qVB9yn6fPQM2SErpVdMTXdnP/sSPxWhdN1Uv7MmscIWs7+Y+J55EuDd887yUI
-         ki3g==
-X-Gm-Message-State: AB4q+uHnxQ8fX62LJP8FEqF7FT71q6BsWtqODxDF99gW6kCUCU8ZM/ig
-	Sv/UzQ0Lhg4mKi6GtSExn3MEU6k7m4NB42K9DQNr0rnsMdUaXgUg6JUK
-X-Gm-Gg: AZFdTZf0Z3MgZCqPdS/OSTwhsSB0FwE9G3x0f75wWsNnyyMmQLXgPOKT3WLqQ22P2ST
-	4PDADhbUXvLoDm+gsmd7vt8fMQ2N5IpcWRmB3SbDe5TEVCSe8cgYY9rSYHiG5/gXdnYw5VYQ6F4
-	aiwcBKraJfefngiDPhKcTE4jAinIGmyiw7kIGNmOsN+cprhjw2ZryATa/qJ7+hxMuXy+imshmuM
-	h/A1zDku7LWJrohciEw6BBgiygOcYX+sSkUCPvtX7VEQfW4/sDPWr6y/n4FFzHsDSm+HUPcYW7K
-	eKRmoDqW9VFsbkOW61ZRLuFDz75gv0G3SrmZC11X2WVNNKDCTgww5Ehs3f5vJ+6A5tl9oSw393C
-	ZuPxGwFY2e1njo/D5e9FnMCgSQvxlYE0G45YDT/OO74xrJMrloDc2haNWkS78jhzPw3oZcZgx7D
-	Qx832a9VZiPls7PDShbu4sBuFZXcEAZ6GBO8z3gh8VPh9X3DxWCjEb+c7mkJJQmCXtysFBEfRNB
-	Y2lYGpoeevUJrNAogkF/iPbNaBgFcxeQyK9XaENcN7V2Ov5FXq9z+cTxL3jmD/87wOoPJnQZ5mg
-	ysAg3rtA+jLp7sOo7981IQwPNVFxwhKqKklUJ2q8eO5oNWZckw0Tht7cxsfIYX4vTmGk0VRbqSb
-	rYZlRLlUhupeaYq89na6+udToJi5XSHXkwiBHtY6qxq89e/U=
-X-Received: by 2002:a05:600c:3507:b0:4bd:93a4:5101 with SMTP id 5b1f17b1804b1-4bdcf8b9125mr436621395e9.28.1798657934847;
-        Wed, 30 Dec 2026 11:12:14 -0800 (PST)
-Received: from ?IPV6:2a02:810d:7e08:8800:e4c4:7fd4:ae00:4773? ([2a02:810d:7e08:8800:e4c4:7fd4:ae00:4773])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1074220795e9.2.2026.12.30.11.12.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 11:12:14 -0800 (PST)
-Message-ID: <440ea5b1-c68f-4361-9ea9-90623da8f703@gmail.com>
-Date: Wed, 30 Dec 2026 20:12:12 +0100
+        bh=vI78h+8gkq+sQ4hGsgYX+044R0w+VP6wE2PKqvaJpVc=;
+        b=LYyqOhuQCqwmNV88W/rYgx/v7q7U1W0NXl4dmUKe/x9q6l4nWfnfARruqLK2SZDFTc
+         xfPQEfHp1dNp0zSuKu+Vi1b0XKVcIU9WP+PpZKhil4o1DJ9YsSTroknEbAJFBSVyu0ib
+         bGcm0PskLSSEfl5Q9w6lFU+87GRM1wJ4YbIteKZVnGfe3aefJ274V7MIPVvvzlT38b9T
+         ZIV3HVfmoiKGnfCkaOYVVaAh6YxWG6gbBwjMP9J1HwC1AEnIvfZh3vveAu1cHRuEfeGP
+         YD9ZLdkWwOxrTKExbFGhoLBzzf2zc5nLkCOsQzorNul3+1/DM2mz0ilWd+tGvitRcIFA
+         9IVQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYdMoF+KDs7B/XLCNUCALclrkq026du4cObTsl1BpVXmPxEWjX4gRzyE4tvSjFDn8WuqVBZhZObFEj@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrsnI+LijquSn0vL0n59n+dtPj1JulS/kY9E4pmYuMWH9Y2lWf
+	qcesXjAtk/T0OEkzv/epUqt9hyLN5B2I0OooKNGr2i01Eb1I4/C0br+J2lu44FmOOA==
+X-Gm-Gg: AZFdTZfO2euq6d8Uqfmbd/7bs9MucwNZKAd/6U6g7nXqKx4mRlRWoHGFaVa8353BtaC
+	0VCB+D4ZtxMW9r6YmsqCt6b16g1+zqOu9EqdH2gUQq9U4FFoWRuVLYrkVEWhV7xAll7MAtUjkVn
+	M+79ImyypqKU5pEDfmv4CzRj8TjSO7jj269C76xq9slVts9Ikz/41WblbkwY29EDOSds93wtCgD
+	4NHfpkJSOKyRNFqutx/TXVfBmiot6lefwzJyrYdSHkePU9/vOPWgngAk95edtr2SOeGGUnVzTgi
+	tsJpqYrZnC/tXdijcu3lEQjK1vA2oaPLm3J68nglmuew0yClMmdtOkkrCj7lXERwAmslvaWUSCk
+	5iAU0w3C9mWWfhV4tc+SuntJkQODaxyHB6f8OmNCvXS3TWbGyZZ7l/QnbUz2s1gN6ZrqYCrw1QS
+	xKBSnbtfmPNQYg51Dx4zTnln+dXWj6AM2k/V7uCKk2loybUvaBKoLgtHimF+8YHFei7DlSnKo74
+	+cOCdqvXv5vy7wNlsKxP7/fEp+/OmxBrhdCKUgRhdyP7yoSA/VcIIRyucEPXKLaTezDl0nFUHaX
+	p72GTtpiJ030/xXU9mOwVT6hhe9tdXp8NGwp4yr2+RTFfz1WatYewOvwfmheIGeZ9mfwYOIag7M
+	Nueq2+m1hO5tWzgQ=
+X-Received: by 2002:a05:6000:4509:b0:4f1:7111:14f9 with SMTP id ffacd0b85a97d-4f1711115bfmr8279101f8f.2.1798659904138;
+        Wed, 30 Dec 2026 11:45:04 -0800 (PST)
+Received: from localhost (28.red-83-37-247.dynamicip.rima-tde.net. [83.37.247.28])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm76696823f8f.40.2026.12.30.11.45.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 11:45:03 -0800 (PST)
+From: Xose Vazquez Perez <xose.vazquez@gmail.com>
+To: 
+Cc: Xose Vazquez Perez <xose.vazquez@gmail.com>,
+	John Garry <john.garry@linux.dev>,
+	Guixin Liu <kanie@linux.alibaba.com>,
+	Daniel Wagner <wagi@monom.org>,
+	Hannes Reinecke <hare@suse.de>,
+	Martin Wilck <mwilck@suse.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Laurence Oberman <loberman@redhat.com>,
+	Christophe Varoqui <christophe.varoqui@opensvc.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	SCSI-ML <linux-scsi@vger.kernel.org>,
+	DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Subject: [PATCH] scsi: multipath: default I/O policy to queue-depth
+Date: Wed, 30 Dec 2026 20:45:01 +0100
+Message-ID: <20261230194502.365389-1-xose.vazquez@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -91,172 +106,58 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: target: tcmu: defer ring free on configure
- failure
-To: luob87709@gmail.com, "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224040801.486-1-luob87709@gmail.com>
-Content-Language: en-US, de-DE
-From: =?UTF-8?B?Qm9kbyBTdHLDtsOfZXI=?= <bostroesser@gmail.com>
-In-Reply-To: <20261224040801.486-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Patchwork-Bot: notify
+Content-Transfer-Encoding: 8bit
 
-Hi Bin Luo,
+In SCSI SAN environments, NUMA affinity can be missing or uninformative
+(NUMA_NO_NODE or virtualized HBAs) and keeps I/O anchored to a single
+selected path per NUMA node rather than distributing load across multiple
+paths on the same node, while fabric congestion and controller asymmetry
+are also invisible to it.
+While multipath-tools defaults to service-time, an equivalent in-tree
+selector is still pending:
+https://lore.kernel.org/linux-nvme/20261026111019.3724465-1-kanie@linux.alibaba.com/T/,
+making queue-depth the closest practical default.
 
-thank you for finding this issue.
+Cc: John Garry <john.garry@linux.dev>
+Cc: Guixin Liu <kanie@linux.alibaba.com>
+Cc: Daniel Wagner <wagi@monom.org>
+Cc: Hannes Reinecke <hare@suse.de>
+Cc: Martin Wilck <mwilck@suse.com>
+Cc: Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Laurence Oberman <loberman@redhat.com>
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
+Cc: James E.J. Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: Martin K. Petersen <mkp@kernel.org>
+Cc: SCSI-ML <linux-scsi@vger.kernel.org>
+Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
+---
+ drivers/scsi/scsi_multipath.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-While your patch AFAICS fixes the bug in tcmu, we still can end up with 
-a userspace process holding fd and mapping to an already unregistered 
-uio device, blocking further attempts to configure tcmu again.
+diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
+index 58b0be88a952..dd84a8429ae0 100644
+--- a/drivers/scsi/scsi_multipath.c
++++ b/drivers/scsi/scsi_multipath.c
+@@ -61,7 +61,7 @@ static const struct kernel_param_ops multipath_param_ops = {
+ module_param_cb(multipath, &multipath_param_ops, &scsi_multipath, 0444);
+ MODULE_PARM_DESC(multipath, "turn on native multipath support, options: on, off, always");
+ 
+-static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_NUMA;
++static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_QD;
+ 
+ static int scsi_mpath_set_iopolicy_param(const char *val, const struct kernel_param *kp)
+ {
+@@ -76,7 +76,7 @@ static int scsi_mpath_get_iopolicy_param(char *buf, const struct kernel_param *k
+ module_param_call(multipath_iopolicy, scsi_mpath_set_iopolicy_param,
+ 		scsi_mpath_get_iopolicy_param, &iopolicy, 0644);
+ MODULE_PARM_DESC(multipath_iopolicy,
+-	"Default multipath I/O policy; 'numa' (default), 'round-robin' or 'queue-depth'");
++	"Default multipath I/O policy; 'numa', 'round-robin' or 'queue-depth' (default)");
+ 
+ static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
+ {
+-- 
+2.98.0
 
-I'm wondering whether we better should wait in tcmu_open while 
-tcmu_configure_device has not succeeded yet and then check in tcmu_open, 
-whether configure was successful?
-Therefore in tcmu_configure_device we could acquire udev->cmdr_lock 
-before calling uio_register_device and release it after having checked 
-the result of tcmu_send_dev_add_event, resetting e.g. mb_addr in case of 
-error.
-In tcmu_open while holding udev->cmdr_lock we can check for successful 
-configuration (e.g. mb_addr is set). If the check fails, return -ENODEV 
-and thus refuse the open.
-
-Best regards,
-Bodo Stroesser
-
-
-On 24/12/2026 05:08, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
->
-> In tcmu_configure_device(), uio_register_device() exposes the UIO device
-> before tcmu_send_dev_add_event() waits for userspace to handle
-> TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
-> this window, taking a reference on udev->kref via tcmu_vma_mapped().
->
-> If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
-> the UIO device and immediately calls vfree(udev->mb_addr) even though an
-> active VMA still holds udev->kref. Unregistering UIO does not revoke
-> existing VMAs, so a subsequent page fault in tcmu_vma_fault() calls
-> vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
-> get_page(NULL). Skipping tcmu_release() after UIO unregistration also
-> leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
->
-> Unregister the UIO device before dropping the configure reference, clear
-> udev->inode and TCMU_DEV_BIT_OPEN, and skip vfree(udev->mb_addr) when
-> kref_read(&udev->kref) > 1 so active VMAs remain valid until unmapped
-> (freed via tcmu_dev_kref_release() or on a subsequent configure). Keep
-> freeing udev->data_bitmap (under udev->cmdr_lock) and info->name on
-> err_netlink so configfs parameter updates continue to work once configure
-> fails. Serialize tcmu_configure_device() with a TCMU_DEV_BIT_CONFIGURED
-> flag to prevent concurrent enable writes from racing on udev->mb_addr
-> cleanup or double-configuring the device, and return -EBUSY while an old
-> VMA still holds a reference.
->
-> Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
-> Changes in v2:
-> - Only defer vfree(udev->mb_addr) when kref_read(&udev->kref) > 1; still
->    free udev->data_bitmap and info->name on err_netlink so configfs
->    parameter updates (max_data_area_mb, data_pages_per_blk,
->    cmd_ring_size_mb) remain allowed after a failed configure.
-> - Serialize tcmu_configure_device() with TCMU_DEV_BIT_CONFIGURED
->    (test_and_set_bit_lock / clear_bit_unlock) so concurrent enable writes
->    cannot race on kref checks or vfree(udev->mb_addr).
-> - Update Fixes tag to 7c9e7a6fe11c ("target: Add a user-passthrough backstore").
-> - Fix Signed-off-by capitalization to Bin Luo.
->
->   drivers/target/target_core_user.c | 44 +++++++++++++++++++++++++++++--
->   1 file changed, 42 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-> index 481b16f..4c5af81 100644
-> --- a/drivers/target/target_core_user.c
-> +++ b/drivers/target/target_core_user.c
-> @@ -123,6 +123,7 @@ struct tcmu_dev {
->   #define TCMU_DEV_BIT_BLOCKED 2
->   #define TCMU_DEV_BIT_TMR_NOTIFY 3
->   #define TCMU_DEV_BIT_PLUGGED 4
-> +#define TCMU_DEV_BIT_CONFIGURED 5
->   	unsigned long flags;
->   
->   	struct uio_info uio_info;
-> @@ -2214,9 +2215,30 @@ static int tcmu_configure_device(struct se_device *dev)
->   	size_t data_size;
->   	int ret = 0;
->   
-> +	if (test_and_set_bit_lock(TCMU_DEV_BIT_CONFIGURED, &udev->flags))
-> +		return -EBUSY;
-> +
-> +	/*
-> +	 * If a previous configure attempt failed while userspace still held a
-> +	 * mapping, defer re-enabling until all VMAs have been released.
-> +	 */
-> +	if (kref_read(&udev->kref) > 1) {
-> +		ret = -EBUSY;
-> +		goto err_configured;
-> +	}
-> +
-> +	/*
-> +	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
-> +	 * before freeing the ring buffer kept alive from a prior failed
-> +	 * configure.
-> +	 */
-> +	smp_acquire__after_ctrl_dep();
-> +	vfree(udev->mb_addr);
-> +	udev->mb_addr = NULL;
-> +
->   	ret = tcmu_update_uio_info(udev);
->   	if (ret)
-> -		return ret;
-> +		goto err_configured;
->   
->   	info = &udev->uio_info;
->   
-> @@ -2306,17 +2328,34 @@ static int tcmu_configure_device(struct se_device *dev)
->   	return 0;
->   
->   err_netlink:
-> -	kref_put(&udev->kref, tcmu_dev_kref_release);
->   	uio_unregister_device(&udev->uio_info);
-> +	mutex_lock(&udev->cmdr_lock);
-> +	udev->inode = NULL;
-> +	mutex_unlock(&udev->cmdr_lock);
-> +	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
-> +	kref_put(&udev->kref, tcmu_dev_kref_release);
-> +	/*
-> +	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
-> +	 * Keep the ring buffer alive until the last VMA closes (freed via
-> +	 * tcmu_dev_kref_release() or on a subsequent configure), while still
-> +	 * freeing data_bitmap and info->name so configfs updates keep working.
-> +	 */
-> +	if (kref_read(&udev->kref) > 1)
-> +		goto err_vzalloc;
-> +	smp_acquire__after_ctrl_dep();
->   err_register:
->   	vfree(udev->mb_addr);
->   	udev->mb_addr = NULL;
->   err_vzalloc:
-> +	mutex_lock(&udev->cmdr_lock);
->   	bitmap_free(udev->data_bitmap);
->   	udev->data_bitmap = NULL;
-> +	mutex_unlock(&udev->cmdr_lock);
->   err_bitmap_alloc:
->   	kfree(info->name);
->   	info->name = NULL;
-> +err_configured:
-> +	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
->   
->   	return ret;
->   }
-> @@ -2346,6 +2385,7 @@ static void tcmu_destroy_device(struct se_device *dev)
->   
->   	/* release ref from configure */
->   	kref_put(&udev->kref, tcmu_dev_kref_release);
-> +	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
->   }
->   
->   static void tcmu_unblock_dev(struct tcmu_dev *udev)
