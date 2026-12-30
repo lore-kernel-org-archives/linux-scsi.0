@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619699;
-	b=a3Hx1tGhTmnbY7Q0V0/6C5LYIGOXDB9GNo5uBOR10YGOgk857oKn4nTq08NDqGYuNcSw
-	 CabvD1EbOVNhPJnzg/M8kuuw/A/KfLrGOFweF3PddaKqlDuNHXUIb/lvpZgRJfpCGUc8m
-	 7waAKU4XcUOE0nPvyNnUFDgS1TA8DPqBNldOrAYAkCLmnDc0puqC9w12ptZjYwDnmE2JX
-	 dWt1FBbDZ3wLj1+umrzFWAS4PE9hH7939Ia79gEj6jTokb2HIkYs2GgGolrkPwHusy3y1
-	 XHH6LQ/clvjXWDjNeEOsU+aT3wNd2B9LDKIgrl9FR9ji/d6r3JnEZmmKFbDpChbQcEw==
+	t=1798619697;
+	b=iFJaid8HH7Ub0Y90GTRDmSV5/8U7L7QdkLD9J/AXcQs2vHqR5zbkQAM6yHuzoa+hQ9aO
+	 5ldJmOb/dEgDoRjNDknBXyH1DhXgrKxov22mobGw+hr1zMQ0Oe5FyG8EE4KETVWcXweEO
+	 yQkT9qjrMsxe3XdEZWHd14VSUZmmv+cJGK93veDYbRrwG1IaGZdODbC6E7GfiLGx08HdH
+	 mOwD1lw81s4HGiEDABl8eJvBPWcSBMgMvF8PaTs4Cl84tZ09Bux3rb+AV9pLordKpCUkg
+	 IKZtgwtD5D45cIQz05Qnfhv7uYu5LI5Osq4l2kSFVNY9PYDE5ypD/DIui/o6Q5u+Mrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619697;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=vNlbk/Y142h9CbC16PCbMWcB+cTla2Fk6jtc8UfK01w=;
-	b=xa8WT7nqkmwBIOrcznvWl9sSJZt31zBJw7Xp+NjZ3O8iIK/ENnz22XERtG9povfzSeAp
-	 kBqFLyetyPqdWfLRoSHmVDQwSr0W+uaRhVjf2gHArhMRpzcr7PD0zlIadWO9DRCB3LpOo
-	 50FVRIkDQIMdt7vxYW0H9kyKfJzlBggcXVSQ8QclqVMLfWNYb5PUU2ndw1V3xveHuv7R7
-	 qsWaEr3qw7tVG6avHXrrdvOBSZyskHj6FQbdLh/vxgCoT03InCzsSEjc/+5oH0g+8UZ2R
-	 nOsMLPu3SiYSuicsweisiRhMDyTWo24FAPeK86Y+ClTcWtd6Y5MLnMnvG5tBZ6jbD9w==
+	bh=+c5nFxrEVW1fRNuq3GeZktnjjnYLNN2GlPBQ8+DtgLI=;
+	b=ZrHOJjkP+gp226bm7LAHIfFEFTw2pNkzLEITQfldqpaFR8qR/aMVCBSJgc8Zu2Fk5Na/
+	 tMAk7AiX25BhZfD9W/sDBlA3MfthJloX5Kwl24MQluV9wE+NyiqGJrMYD7TSlV3OOEvvz
+	 Z3HODnkNmNt6WLe70eNwi/XDAnse6kCIyEm/ShwEz/yE+zjxFsLC6DWKDUbLDh805+Uoc
+	 gRuRsfrDbF0xUqm2I9m8k/03Jz7X/TQSua7ilCxTf0DKEH9Zg0s0PeAiHTunGCCQhHALh
+	 L5pCLA2PkcLnmbd/xyqDAr7eVjuZ48XTilGGf6oiOHDwAt+itS+EEEG15JGf5sxMchA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leap-io-kernel.com;
 	spf=pass smtp.mailfrom=leap-io-kernel.com;
-	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=OwNxh2zS;
-	arc=none smtp.remote-ip=103.209.128.150
-Received: from mail-m128150.netease.com (mail-m128150.netease.com [103.209.128.150])
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b="lSK/VGtx";
+	arc=none smtp.remote-ip=160.236.53.119
+Received: from mail-m16023653119.xmail.ntesmail.com (mail-m16023653119.xmail.ntesmail.com [160.236.53.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749B2606A692;
-	Wed, 30 Dec 2026 08:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 749B2606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291C4606A685;
+	Wed, 30 Dec 2026 08:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291C4606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=OwNxh2zS
+	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=lSK/VGtx
 Received: from localhost.localdomain (unknown [222.130.22.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72b8ebfdf;
-	Wed, 30 Dec 2026 16:34:46 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72b8ed681;
+	Wed, 30 Dec 2026 16:34:44 +0800 (GMT+08:00)
 From: Dongdong Hao <doubled@leap-io-kernel.com>
 To: James.Bottomley@HansenPartnership.com,
 	mkp@kernel.org
@@ -47,9 +47,9 @@ Cc: dlemoal@kernel.org,
 	baikefan@leap-io-kernel.com,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/5] scsi: leapraid: Fix structure member comments
-Date: Wed, 30 Dec 2026 16:34:42 +0800
-Message-Id: <20261230083443.464248-5-doubled@leap-io-kernel.com>
+Subject: [PATCH 1/5] scsi: leapraid: Reject negative poll queue counts
+Date: Wed, 30 Dec 2026 16:34:39 +0800
+Message-Id: <20261230083443.464248-2-doubled@leap-io-kernel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230083443.464248-1-doubled@leap-io-kernel.com>
 References: <20261230083443.464248-1-doubled@leap-io-kernel.com>
@@ -63,145 +63,88 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c61666e403aekunm37e18f50a678c
+X-HM-Tid: 0aa2c6165d9903aekunm37e18f50a6773
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCShgYVkNKTE0dQkNLTxpPGFYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ05IVkhITk4YQ0lNTU5PTFYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
 	tISkpCTVVKS0tVSkJZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=OwNxh2zSXi2V4ogJ+y44/k6nivZNr5tPB5zuaUT2VxDaFeDuR1+UbDGUFGuE/qz9fQnPitENB1JX+uLOSr5zYienoWkaHEcUMkVMv+lnxe9rgZUIYNMuZIu6mYPj0fWzycj0jElssNbx5nTjcv/vMqPRKIIR/CAZ4bfJLzwHDJptgYhOufoeOIvS05mJbB/DpWNqLwVf9ZxFwWH7Og+f1TvOdEC9ObmNv5eKtVARkuYuxOZQahb7t3ORE0I4oFwEEqSdAf07amzjTtCq8nL0ZqP0v+IftHcQTaOOJfUsLOFYOhTKu8Befhbf70WHn2EDb8CQlMF0aTm14WzwEjkxsA==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
-	bh=vNlbk/Y142h9CbC16PCbMWcB+cTla2Fk6jtc8UfK01w=;
+	b=lSK/VGtx1tyeAj5WlYEN4WRU4e+RemkvH0Px8lchul3u0C5kxZ7OPOW8b4xPMS8AkrjzIKpEE2lSx99Q4Hu5GuLr99zjpQB12bWUe5bzmoIOQtTjWu1g1er4xnJOvDSwsKbCkNiFejGWzlJV+Vaec8ZqhB06v5n2BWxjpaD8Q74AqXCfutGNSRc4DFpSHvWw7nsziKQP8wt4Pmz2WOgVW7PxC0VtGJZ9ONyLCPAwQS8YL4RW20qYdnYZfw2/KT0WsqlrwjmODCpFH1gBvmRRAwEeRE0XlDnTOY1tFmmNXj4QENRT30o0Hl456b2zXTXx5Hmxr2dn1+l6UJp2g3kLVw==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=+c5nFxrEVW1fRNuq3GeZktnjjnYLNN2GlPBQ8+DtgLI=;
 	h=date:mime-version:subject:message-id:from;
 
-Correct inaccurate structure member descriptions and document
-missing members. Align the order of the member descriptions with
-their corresponding structure definitions.
+The poll_queues module parameter accepts negative values, which
+can bypass the existing upper bound check and result in an
+invalid allocation size.
 
-These changes were prepared with the assistance of an LLM and
-manually reviewed for accuracy.
+Use an unsigned integer for poll_queues and the corresponding
+local variables in both the MSI and MSI-X setup paths. Use
+min_t() to keep the queue count comparisons type-consistent.
 
+Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
 Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
 ---
- drivers/scsi/leapraid/leapraid.h      | 18 ++++++++++--------
- drivers/scsi/leapraid/leapraid_func.h |  9 ++++++++-
- 2 files changed, 18 insertions(+), 9 deletions(-)
+ drivers/scsi/leapraid/leapraid_func.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/scsi/leapraid/leapraid.h b/drivers/scsi/leapraid/leapraid.h
-index c2d28359be5b..14b3fbab2083 100644
---- a/drivers/scsi/leapraid/leapraid.h
-+++ b/drivers/scsi/leapraid/leapraid.h
-@@ -418,7 +418,7 @@ struct leapraid_atomic_req_desc {
-  * @dflt_rep.rep_flg: Reply flag indicating reply type or status.
-  * @dflt_rep.msix_idx: MSI-X index for interrupt routing.
-  * @dflt_rep.taskid: Task identifier matching the submitted request.
-- * @r1: Reserved.
-+ * @dflt_rep.r1: Reserved.
-  *
-  * @addr_rep: Address reply descriptor used when firmware returns a
-  *            memory address associated with the reply.
-@@ -1432,12 +1432,13 @@ struct leapraid_sep_req {
-  * @func: Function code.
-  * @act: Action performed.
-  * @flg: Flags.
-- * @msg_flag: Message flags.
-  * @r1: Reserved.
-- * @adapter_status: Adapter status.
-+ * @msg_flag: Message flags.
-  * @r2: Reserved.
-- * @slot_status: Slot status.
-+ * @adapter_status: Adapter status.
-  * @r3: Reserved.
-+ * @slot_status: Slot status.
-+ * @r4: Reserved.
-  * @slot: Slot number.
-  * @enc_hdl: Enclosure handle.
-  */
-@@ -1467,7 +1468,7 @@ struct leapraid_sep_rep {
-  * @func: Function code.
-  * @r2: Reserved.
-  * @msg_flg: Message flags.
-- * @r3: Reserved.
-+ * @driver_ver: Driver version.
-  * @msg_ver: Message version.
-  * @header_ver: Header version.
-  * @host_buf_addr: Host buffer address (non adapter-ref).
-@@ -1554,9 +1555,9 @@ struct leapraid_adapter_init_rep {
-  * @type: Log type.
-  * @chain_offset: Offset for chained SGE.
-  * @func: Function code.
-- * r1: Reserved.
-+ * @r1: Reserved.
-  * @msg_flag: Message flags.
-- * r2: Reserved.
-+ * @r2: Reserved.
-  * @mbox: Mailbox for command-specific parameters.
-  * @sge: Scatter-gather entry for data buffer.
-  */
-@@ -1630,11 +1631,12 @@ struct leapraid_adapter_features_req {
-  * @r2: Reserved.
-  * @adapter_status: Adapter status.
-  * @r3: Reserved.
-+ * @sata_max_qdepth: Max SATA queue depth.
-  * @who_init: Who initialized the adapter.
-  * @r4: Reserved.
-  * @max_msix_vectors: Max MSI-X vectors supported.
-  * @req_slot: Number of request slots.
-- * @r5: Reserved.
-+ * @product_id: Adapter product ID.
-  * @adapter_caps: Adapter capabilities.
-  * @fw_version: Firmware version.
-  * @sas_wide_max_qdepth: Max wide SAS queue depth.
-diff --git a/drivers/scsi/leapraid/leapraid_func.h b/drivers/scsi/leapraid/leapraid_func.h
-index a16390a71662..4a89ca2b2280 100644
---- a/drivers/scsi/leapraid/leapraid_func.h
-+++ b/drivers/scsi/leapraid/leapraid_func.h
-@@ -66,7 +66,7 @@
+diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
+index 66b43c1c72e1..1c5ba04b79ad 100644
+--- a/drivers/scsi/leapraid/leapraid_func.c
++++ b/drivers/scsi/leapraid/leapraid_func.c
+@@ -8,8 +8,8 @@
  
- #define LEAPRAID_PCI_VENDOR_ID_MASK     0xFFFF
+ #include "leapraid_func.h"
  
-- /* RAID virtual channel ID. */
-+/* RAID virtual channel ID. */
- #define RAID_CHANNEL    1
+-static int poll_queues;
+-module_param(poll_queues, int, 0444);
++static unsigned int poll_queues;
++module_param(poll_queues, uint, 0444);
+ MODULE_PARM_DESC(poll_queues,
+ 		 "specifies the number of queues for io_uring poll mode.");
  
- /* Scatter-gather (SG) segment limits. */
-@@ -242,8 +242,12 @@
-  * @hp_slot: Number of high-priority slots supported by the adapter.
-  * @adapter_caps: Adapter capabilities.
-  * @fw_version: Firmware version of the adapter.
-+ * @max_msix_vectors: Maximum number of MSI-X vectors.
-+ * @max_volumes: Maximum number of RAID volumes.
-  * @max_dev_handle: Maximum device handle supported by the adapter.
-  * @min_dev_handle: Minimum device handle supported by the adapter.
-+ * @msg_ver: Firmware message version.
-+ * @product_id: Adapter product ID.
-  */
- struct leapraid_adapter_features {
- 	u16 req_slot;
-@@ -684,6 +688,7 @@ struct leapraid_reset_desc {
-  *
-  * @wait_scan_dev_done: Flag indicating if scan device operation is done.
-  * @driver_loading: Flag indicating if driver is loading.
-+ * @wait_driver_loading: Wait queue for driver loading to complete.
-  * @first_scan_dev_fired: Flag indicating if first scan device operation fired.
-  * @scan_dev_failed: Flag indicating if scan device operation failed.
-  * @scan_start: Flag indicating if scan operation started.
-@@ -704,6 +709,7 @@ struct leapraid_scan_dev_desc {
-  *
-  * @pci_access_lock: Mutex for PCI access control.
-  * @shost_recovering: Flag indicating if host is recovering.
-+ * @recovery_waitq: Wait queue for host recovery to complete.
-  * @shost_recover_async: Flag indicating if host is recovering
-  *                       and the 0xFFFF event.
-  * @shost_recover_wq: Wait queue for threads waiting on shost_recover_async.
-@@ -844,6 +850,7 @@ struct leapraid_topo_node {
-  * @sas_dev_init_list: List of SAS devices being initialized.
-  * @raid_volume_list: List of RAID volumes.
-  * @card_port_list: List of card ports.
-+ * @pd_hdls_sz: Size of the physical disk handle bitmap in bytes.
-  * @pd_hdls: Array of physical disk handles.
-  * @blocking_hdls: Array of blocking handles.
-  */
+@@ -7229,7 +7229,7 @@ static int leapraid_set_legacy_int(struct leapraid_adapter *adapter)
+ 
+ static int leapraid_set_msix(struct leapraid_adapter *adapter)
+ {
+-	int iopoll_qcnt = 0;
++	unsigned int iopoll_qcnt = 0;
+ 	unsigned int i;
+ 	int rc, msix_cnt;
+ 
+@@ -7268,8 +7268,9 @@ static int leapraid_set_msix(struct leapraid_adapter *adapter)
+ 		if (!adapter->notification_desc.blk_mq_poll_rqs)
+ 			return -ENOMEM;
+ 		adapter->adapter_attr.rq_cnt =
+-			min(adapter->adapter_attr.rq_cnt + iopoll_qcnt,
+-			    msix_cnt);
++			min_t(unsigned int,
++			      adapter->adapter_attr.rq_cnt + iopoll_qcnt,
++			      msix_cnt);
+ 	}
+ 
+ 	adapter->notification_desc.iopoll_qdex =
+@@ -7324,7 +7325,7 @@ static int leapraid_set_msix(struct leapraid_adapter *adapter)
+ 
+ static int leapraid_set_msi(struct leapraid_adapter *adapter)
+ {
+-	int iopoll_qcnt = 0;
++	unsigned int iopoll_qcnt = 0;
+ 	unsigned int i;
+ 	int rc, msi_cnt;
+ 
+@@ -7365,8 +7366,9 @@ static int leapraid_set_msi(struct leapraid_adapter *adapter)
+ 			return -ENOMEM;
+ 
+ 		adapter->adapter_attr.rq_cnt =
+-			 min(adapter->adapter_attr.rq_cnt + iopoll_qcnt,
+-			     msi_cnt);
++			min_t(unsigned int,
++			      adapter->adapter_attr.rq_cnt + iopoll_qcnt,
++			      msi_cnt);
+ 	}
+ 
+ 	adapter->notification_desc.iopoll_qdex =
 -- 
 2.25.1
 
