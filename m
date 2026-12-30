@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635255;
-	b=2sDZInEQXztmAh/rEBo1E/19uGrrRZqUipTBxYjIvHh/3hU3+guWeG18JpdwVPFvlfYT
-	 ttp+lVzoJUIvNFo7ivBUG26ADTp7ZFFuUsocz1OOrhV4+BeX2WmmJ/I/fXR8LTvFxeMO7
-	 KixExje7NKhWWVPImy6j8sT+aqf0Ysg/Ww3HSVhSnBr/NnB7mde320YBSnh64la2VJD6k
-	 4TXFCpuF/TbZwsMNAhp9u5twZCFP+ABDxntUSkuYIOtk0ipXcbhPlnSr9h5vukLnmYVEy
-	 tvN4FRbUCFoDQWN77ZQvMB1tLSg5vA9kAgz4MsogIA7A0QqeEgTnDZDSqB0g5T1BKRw==
+	t=1798635276;
+	b=xO7Xug3zKeMF97NlHkb78gIuPKu+r0NW1XpDc4BNkmv4HSSkgiD/y30aC51mqsddBn0U
+	 HENBbMADXORb+lW9vnK8/HvAP0TuHHc0rJSYBKJHNTgqcTBx60bHmDmNe4Pw+zikp6HTH
+	 o2Mt/V0/0nOo2eLFaTP3okuFf1cTTc8r61wlpuAiiTzCVrvN9Gure2a4nBA89yahZv2jQ
+	 R4bdIDrnjU9krvYOfSZzuSxHp0R6rDMp7VFjewOOL2maavPtlj2uSg3robAfXcLG3mjM4
+	 Fu/YhJh4hi0jnuhMkc7mav2aIa2bTSA8vzYhJMDkyLEbB6HyYYc6ufSYWTKAoF8xpMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635276;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4fxr9ZHmg1ZptAa00UoGQWJDhO3zA/yEzUPzXMYNVaA=;
-	b=mbYsfSV+F0t+mnVlDDijjYRI69+Zx1B+1v/fYyD0MlOiE9UYj8FZCo2ObKAYveKkqFi9
-	 lrBfgvzp+Cva4zlmLqDLA6HybdpuemHwIPLM5Kue1t0HNBrWLw/CcV7MyxKeXdpQlW1hn
-	 uxEXUE5u6b6AZBeHZKYK4NdaTRqaajedVkGIvJBHHfyw7IwjnJgnKWNKX7c58SKj3TWsx
-	 IaW1oNTzvDLjxHMtMDUh1q5Oxs1Pt+3JuZyjMg5uYuqcnu5DLULQFc6G0DCds8vnBKHAF
-	 zNAB9rlX2DIjxzYwSVhXbtUOebQiKTk76s+A9/NzcYHXmhsOT8t77f3nfSvmRfP1tZQ==
+	bh=8uOvlpX6izd9XCIs87Z0bS50WIh9CRmMFV9gYvOLsyc=;
+	b=kQq9bGSh/sY7VLiJEUeUu813amygfv9nFWFB8iz22HDyPK8ce4l2QW7uLfR/H+mWXVB+
+	 4J37UjUXZ/HrKtJwMbcYPtge0uAM8RmBHJg4BumbF1PD0jsoTtTIjkO6hUAgNSkgh5XHC
+	 4wLMXq+fdJvlEO3AuTAMwANdHQrgrkCtUKa4ZvPc/wBVuWZI3xkiD5mnDOx6EFPxFRize
+	 F7VwCidRSD6ehhoDYw7Q21VCHeqrqWbt/dbUzJzv4NBHtg04vijn4gEA5IEDqczUMjAA3
+	 /Dlp56hnY/SWChMohhIKAihwiMmVfBChTlDwwcX4gfQ1PjOP3HMn6N/OxZE1X3Um5gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKCDUofF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSz29Kmm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A701F606A31F;
-	Wed, 30 Dec 2026 12:54:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04E1606A335;
+	Wed, 30 Dec 2026 12:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKCDUofF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64CC51F000D9;
-	Wed, 30 Dec 2026 12:54:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSz29Kmm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FE01F000D9;
+	Wed, 30 Dec 2026 12:54:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798635255;
-	bh=4fxr9ZHmg1ZptAa00UoGQWJDhO3zA/yEzUPzXMYNVaA=;
+	s=k20260515; t=1798635276;
+	bh=8uOvlpX6izd9XCIs87Z0bS50WIh9CRmMFV9gYvOLsyc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jKCDUofFj5YCeL7f807niu6Nd35fTGd2mMXQ2z1vNCE0hB6oNmroPCDhyfSQ7Z0sR
-	 EblDbTK7Z6QHDPiMgdZRZq2Msmu7sVlZJHFwGq0ETHjaqggWHQVHnY14oSCx9hyoA4
-	 jZFXeEKoFC0wAkJNgItJnG/NnqcheiRNDQYxdrEt8ynRbSDDlm5MICqUsvR/L1yxSz
-	 eP813cK8+j4ABaMGvTGwrWBkmkLI6VFIoAwklrrAK0bScfRFUAndqa2gWRrgk9nRe8
-	 LJA45w+T/KpPZ3txPYppO5obO4yTAft/kDzvH2+CsnIS4OyN7IVNC47OV9lhkip7Q8
-	 wA4jE2Xt6Ue9w==
-Message-ID: <sashiko-outbox-292820@kernel.org>
+	b=eSz29KmmDVvqhzthxuc3j3eeZG/MR7AFzr7IhX2Z7333Nj2AQ2VQlycmmK6IKTbmF
+	 Fjt2XWbcwpolUY5Rr8Vghzf1mXIx1SjGa1GBdrgG9hbbWylVAmlsWrjp+PsTVMKsn4
+	 rfTx1GKAREQQe87f59KgqB3jmZgFwOeBdJUzoAjdb518tlZVwFp0LoRmWpmbDNSfQZ
+	 RzXcgLKZRNjYri7DZMs6xbVKnpMI80ZBZLTCpcPI8COVWtefNyBnO+2zn9xKHW7ejk
+	 20j2BElqRgY8K2uac0/IZtUbuf+d5gvEdSWS6nEB7XVcsJAEUOEl82f8kKKZxCS6jY
+	 0FG9hy/Hf+g0g==
+Message-ID: <sashiko-outbox-292822@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] scsi: ufs: propagate HCE, ICE, and Hibern8 enable
- errors
+Subject: Re: [PATCH 1/3] scsi: ufs: core: serialize MCQ abort and completion
+ handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sirius Crimson" <crimson1984@foxmail.com>
 Cc: linux-scsi@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-2-dd133bd72a8e@foxmail.com>
+In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-1-dd133bd72a8e@foxmail.com>
 References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
- <20261230-ufs-mcq-qcom-fixes-v1-2-dd133bd72a8e@foxmail.com>
+ <20261230-ufs-mcq-qcom-fixes-v1-1-dd133bd72a8e@foxmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
@@ -61,40 +61,63 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 12:54:15 +0000
+Date: Wed, 30 Dec 2026 12:54:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] scsi: ufs: positive UIC errors from ufshcd_hba_enable() break
-  runtime PM
-- [Low] scsi: ufs: missing Fixes trailers for bug-fix commit
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] scsi: ufs: host: off-by-one tick error in check_hibern8()
-  polling logic [1]
+- [High] scsi: ufs: mcq: unconditional 500ms poll stalls and fails LU
+  reset on SQEs
+- [Medium] scsi: ufs: data race on lrbp->mcq_pending during
+  ufshcd_link_recovery()
+- [Medium] scsi: ufs: unnecessary hardirq disable on hwq->sq_lock in MCQ
+  submission
+- [Low] scsi: ufs: mcq: ufshcd_eh_timed_out() skips lrbp->mcq_pending
+  ownership check
+- [Low] scsi: ufs: mcq: missing Fixes trailers for pre-existing MCQ bug
+  fixes
 --
 
-commit 59b600376a5121f951fd3f3f94be245c5730e4cb
+commit 6c1419ee81a4b035eaad585525a49e8195e7e9b4
 Author: Sirius Crimson <crimson1984@foxmail.com>
 
-> scsi: ufs: propagate HCE, ICE, and Hibern8 enable errors
+> scsi: ufs: core: serialize MCQ abort and completion handling
 >
-> Host-controller enable and inline crypto engine (ICE) setup paths drop
-> failures and leave the controller or ICE in an inconsistent state:
+> In MCQ mode, neither blk_mq_rq_state() nor SCMD_STATE_COMPLETE reliably
+> distinguishes a timed-out request that is still owned by the MCQ
+> completion path from one that has already finished scsi_done():
 >
-> - ufshcd_hba_execute_hce() and ufshcd_hba_enable() discard errors from
->   ufshcd_vops_hce_enable_notify() on both PRE_CHANGE and POST_CHANGE.
-> - ufs_qcom_ice_enable() drops qcom_ice_enable() return values, and
->   ufs_qcom_hce_enable_notify() and
->   ufs_qcom_fw_managed_hce_enable_notify() ignore the ICE enable and
->   Hibern8 check results.
-> - ufs_qcom_check_hibern8() returns the raw positive TX_FSM_STATE value
->   instead of a negative errno when the link fails to reach Hibern8.
+> - ufshcd_mcq_sq_cleanup() previously polled OCS only for device
+>   management commands, even though CUS can become visible before the
+>   matching CQE for SCSI commands as well.
+> - ufshcd_mcq_force_compl_one() checked only SCMD_STATE_COMPLETE, which
+>   scsi_timeout() can set before any CQE arrives.
+> - ufshcd_mcq_sqe_search() stopped the controller SQ without holding
+>   hwq->sq_lock against concurrent submissions and ignored stop/start
+>   errors.
+> - ufshcd_clear_lu_cmds() ignored ufshcd_clear_cmd() failures during LU
+>   reset.
 >
-> Propagate these errors end to end and return -ETIMEDOUT from
-> ufs_qcom_check_hibern8() when TX_FSM_STATE is not TX_FSM_HIBERN8.
+> Track active MCQ ownership explicitly and serialize recovery against
+> submission and completion:
 >
-> Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with ICE enabled).
+> - Add bool mcq_pending to struct ufshcd_lrb, set it under hwq->sq_lock
+>   in ufshcd_send_command(), clear it before scsi_done() in
+>   ufshcd_compl_one_cqe(), and initialize it in ufshcd_init_cmd_priv().
+> - Add ufshcd_mcq_poll_pending() to reap the CQ and read mcq_pending
+>   under hwq->cq_lock, and use it in ufshcd_mcq_sq_cleanup(),
+>   ufshcd_mcq_abort(), and ufshcd_cmd_inflight().
+> - Guard ufshcd_mcq_sqe_search() with hwq->sq_lock using
+>   spin_lock_irqsave() (matching ufshcd_send_command(), which can run in
+>   softirq context), return a signed status (1 found, 0 absent, negative
+>   on error), and return -EOPNOTSUPP early when
+>   UFSHCD_QUIRK_MCQ_BROKEN_RTC is set so broken-RTC controllers fail
+>   abort cleanly without touching sq_mutex or stopping the SQ.
+> - Propagate ufshcd_clear_cmd() failures from ufshcd_clear_lu_cmds() via
+>   struct ufshcd_lu_reset.
+> - Move lrbp->req_abort_skip initialization into __ufshcd_setup_cmd() so
+>   all commands start with a clean flag.
+>
+> Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with 9 MCQ queues).
 >
 > Codex was used to assist with drafting the patch and commit message;
 > the changes were reviewed and verified by the author.
@@ -102,121 +125,218 @@ Author: Sirius Crimson <crimson1984@foxmail.com>
 > Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
 
 [Severity: Low]
-This fixes several pre-existing error-handling bugs in HCE, Hibern8, and ICE
-setup.  Should this include the corresponding Fixes tags?
+This fixes several pre-existing MCQ abort and error-handling bugs.  Should
+it include:
 
-  Fixes: 5c0c28a84af9 ("ufs: Allow vendor specific initialization")
-  Fixes: 81c0fc51b7a7 ("ufs-qcom: add support for Qualcomm Technologies Inc=
- platforms")
-  Fixes: 39bf2d83b54e ("scsi: ufs: Add quirk to enable host controller with=
-out hce")
-  Fixes: 56541c7c4468 ("scsi: ufs: ufs-qcom: Switch to the new ICE API")
-  Fixes: ad44cf1b2845 ("scsi: ufs: ufs-qcom: Add support for firmware-manag=
-ed resource abstraction")
+  Fixes: 8d7290348992 ("scsi: ufs: mcq: Add supporting functions for MCQ ab=
+ort")
+  Fixes: ab248643d3d6 ("scsi: ufs: core: Add error handling for MCQ mode")
+  Fixes: f18fac1e2b72 ("scsi: ufs: core: Rework ufshcd_eh_device_reset_hand=
+ler()")
 
-> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-> index 08cbba9aac97a..105a8bddbb3de 100644
-> --- a/drivers/ufs/core/ufshcd.c
-> +++ b/drivers/ufs/core/ufshcd.c
+> diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
+> index 005a704624730..16ccbe3248b9b 100644
+> --- a/drivers/ufs/core/ufs-mcq.c
+> +++ b/drivers/ufs/core/ufs-mcq.c
 
 [ ... ]
 
-> @@ -5259,9 +5261,7 @@ static int ufshcd_hba_execute_hce(struct ufs_hba *h=
-ba)
->  	/* enable UIC related interrupts */
->  	ufshcd_enable_intr(hba, UFSHCD_UIC_MASK);
+> @@ -630,20 +626,15 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int =
+task_tag)
+>  			 __func__, id,
+>  			 FIELD_GET(SQ_ICU_ERR_CODE_MASK, readl(reg)));
 > =20
-> -	ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
-> -
-> -	return 0;
-> +	return ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
->  }
-
-[Severity: Medium]
-Can positive UIC status codes returned here break runtime PM?
-
-hce_enable_notify callbacks such as ufs_qcom_check_hibern8() (when
-ufshcd_dme_get() fails) can return positive UIC command result codes
-(1..0xFF from ufshcd_wait_for_uic_cmd()).  On runtime resume from
-UIC_LINK_OFF_STATE, ufshcd_wl_runtime_resume() -> __ufshcd_wl_resume() ->
-ufshcd_reset_and_restore() -> ufshcd_host_reset_and_restore() ->
-ufshcd_hba_enable() propagates that positive value straight to rpm_resume().
-
-rpm_resume() reverts ufs_device_wlun to RPM_SUSPENDED on any non-zero retur=
-n,
-but still runs rpm_idle() and returns the positive value to callers.
-rpm_get_suppliers() and pm_runtime_resume_and_get() only treat negative
-values as errors, so consumer SCSI LUNs can become RPM_ACTIVE while their
-supplier ufs_device_wlun stays suspended and hba->ufshcd_state is
-UFSHCD_STATE_ERROR.
-
-Normalizing ret > 0 to -EIO in ufs_qcom_check_hibern8() and at the
-ufshcd_hba_enable() or __ufshcd_wl_resume() boundary would prevent positive
-hardware status codes from reaching the runtime PM core.
-
-[ ... ]
-
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 47fc785612ada..82db9cc4f35b2 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-
-[ ... ]
-
-> @@ -445,9 +448,9 @@ static int ufs_qcom_check_hibern8(struct ufs_hba *hba)
->  		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
->  				__func__, err);
->  	} else if (tx_fsm_val !=3D TX_FSM_HIBERN8) {
-> -		err =3D tx_fsm_val;
-> -		dev_err(hba->dev, "%s: invalid TX_FSM_STATE =3D %d\n",
-> -				__func__, err);
-> +		err =3D -ETIMEDOUT;
-> +		dev_err(hba->dev, "%s: invalid TX_FSM_STATE =3D %u\n",
-> +			__func__, tx_fsm_val);
+> -	/*
+> -	 * For device management commands, there is no order guaranteed between
+> -	 * OCS update and CUS update, which is why we need to wait here. SCSI
+> -	 * commands are excluded because the OCS in their UTRD is not updated
+> -	 * from the CQE.
+> -	 */
+> -	if (!err && blk_mq_is_reserved_rq(rq)) {
+> -		enum utp_ocs ocs;
+> +	/* CUS may become visible before the corresponding CQE. */
+> +	if (!err) {
+> +		bool pending;
+> =20
+> -		err =3D read_poll_timeout(ufshcd_mcq_poll_ocs, ocs,
+> -					ocs !=3D OCS_INVALID_COMMAND_STATUS, 20,
+> -					MCQ_POLL_US, false, hba, hwq, lrbp);
+> +		err =3D read_poll_timeout(ufshcd_mcq_poll_pending, pending,
+> +					!pending, 20, MCQ_POLL_US, false,
+> +					hba, hwq, lrbp);
+>  		if (err)
+> -			dev_err(hba->dev, "%s: OCS not updated. hwq=3D%d, tag=3D%d err=3D%d\n=
+",
+> +			dev_err(hba->dev, "%s: missing completion. hwq=3D%d, tag=3D%d err=3D%=
+d\n",
+>  				__func__, id, task_tag, err);
 >  	}
-> =20
->  	return err;
 
 [Severity: High]
-This problem wasn't introduced by this patch, but the polling loop earlier
-in ufs_qcom_check_hibern8() [1] can overwrite a successful read or
-skip the final check on the timeout boundary:
+Can this unconditional poll stall the shared SQ and cause LU reset to fail
+on nullified or unfetched SQEs?
 
-drivers/ufs/host/ufs-qcom.c:ufs_qcom_check_hibern8() {
-    ...
-		if (err || tx_fsm_val =3D=3D TX_FSM_HIBERN8)
-			break;
+When ufshcd_mcq_abort() finds a timed-out command still in the SQ,
+ufshcd_mcq_sqe_search() nullifies the SQE (so hardware never posts a CQE
+and lrbp->mcq_pending stays true) and returns FAILED.  SCSI EH then runs
+ufshcd_eh_device_reset_handler() -> ufshcd_clear_lu_cmds() ->
+ufshcd_clear_cmd() -> ufshcd_mcq_sq_cleanup() on every busy request on
+that LUN.
 
-		/* sleep for max. 200us */
-		usleep_range(100, 200);
-	} while (time_before(jiffies, timeout));
+Per UFSHCI 4.0, SQ_ICU posts an aborted CQE only when SQRTSy.RTC is 0.
+Because ufshcd_mcq_sq_cleanup() logs RTC without checking it, a nullified
+or unfetched SQE hits the full 500 ms MCQ_POLL_US timeout while
+hwq->sq_mutex is held and the shared SQ stays stopped.  Since
+ufshcd_clear_lu_cmds() now propagates that -ETIMEDOUT into reset->err and
+continues iterating, LU reset fails (escalating to a full host reset) and
+stalls healthy LUNs on the same hwq for 500 ms per affected request.
 
-	/*
-	 * we might have scheduled out for long during polling so
-	 * check the state again.
-	 */
-	if (time_after(jiffies, timeout))
-		err =3D ufshcd_dme_get(hba,
-				UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
-					UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)),
-				&tx_fsm_val);
-    ...
+Polling ufshcd_mcq_poll_pending() only when SQRTSy.RTC is 0 (and handling
+non-zero RTC or nullified SQEs without waiting for a CQE) would avoid both
+the stall and the spurious reset failure.
+
+[ ... ]
+
+> @@ -674,35 +665,37 @@ static void ufshcd_mcq_nullify_sqe(struct utp_trans=
+fer_req_desc *utrd)
+>  	mutex_lock(&hwq->sq_mutex);
+> +	ret =3D ufshcd_mcq_sq_stop(hba, hwq);
+> +	if (ret)
+> +		goto unlock;
+> =20
+> -	ufshcd_mcq_sq_stop(hba, hwq);
+> +	/* SQ stop only stops the controller, not concurrent submissions. */
+> +	spin_lock_irqsave(&hwq->sq_lock, flags);
+>  	sq_head_slot =3D ufshcd_mcq_get_sq_head_slot(hwq);
+> -	if (sq_head_slot =3D=3D hwq->sq_tail_slot)
+> -		goto out;
+> -
+>  	cmd_desc_base_addr =3D lrbp->utr_descriptor_ptr->command_desc_base_addr;
+>  	addr =3D le64_to_cpu(cmd_desc_base_addr) & CQE_UCD_BA;
+> =20
+> @@ -711,17 +704,20 @@ static bool ufshcd_mcq_sqe_search(struct ufs_hba *h=
+ba,
+>  		sq_head_slot++;
+>  		if (sq_head_slot =3D=3D hwq->max_entries)
+>  			sq_head_slot =3D 0;
+>  	}
+> +	spin_unlock_irqrestore(&hwq->sq_lock, flags);
+
+[Severity: Medium]
+Does hwq->sq_lock need spin_lock_irqsave() here and in
+ufshcd_send_command(), or is spin_lock_bh() sufficient?
+
+hwq->sq_lock is only taken in ufshcd_send_command() (process or
+BLOCK_SOFTIRQ context) and ufshcd_mcq_sqe_search() (process context under
+hwq->sq_mutex), never in hardirq context.  Upgrading ufshcd_send_command()
+from spin_lock() to spin_lock_irqsave() masks hardirqs on every MCQ
+submission across the UTRD memcpy() and MMIO SQ tail writel(), and masks
+hardirqs across the MMIO readl() and SQ scan here.
+
+> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+> index dfe7a25ab88e2..08cbba9aac97a 100644
+> --- a/drivers/ufs/core/ufshcd.c
+> +++ b/drivers/ufs/core/ufshcd.c
+> @@ -2446,11 +2446,12 @@ static inline void ufshcd_send_command(struct ufs=
+_hba *hba,
+>  		struct utp_transfer_req_desc *src =3D lrbp->utr_descriptor_ptr;
+>  		struct utp_transfer_req_desc *dest;
+> =20
+> -		spin_lock(&hwq->sq_lock);
+> +		spin_lock_irqsave(&hwq->sq_lock, flags);
+>  		dest =3D hwq->sqe_base_addr + hwq->sq_tail_slot;
+> +		lrbp->mcq_pending =3D true;
+>  		memcpy(dest, src, utrd_size);
+>  		ufshcd_inc_sq_tail(hwq);
+> -		spin_unlock(&hwq->sq_lock);
+> +		spin_unlock_irqrestore(&hwq->sq_lock, flags);
+>  	} else {
+
+[Severity: Medium]
+Can lrbp->mcq_pending race between ufshcd_send_command() and
+ufshcd_mcq_force_compl_one() when ufshcd_link_recovery() runs without
+quiescing the tagset?
+
+ufshcd_send_command() sets lrbp->mcq_pending under hwq->sq_lock, whereas
+ufshcd_mcq_force_compl_one() reads and clears it under hwq->cq_lock.  When
+hba->pm_op_in_progress is true, ufshcd_err_handler() bypasses
+ufshcd_err_handling_prepare() (and blk_mq_quiesce_tagset()) and calls
+ufshcd_link_recovery() directly, which can overlap with
+ufshcd_set_dev_pwr_mode() submitting START_STOP or another in-progress
+ufshcd_queuecommand():
+
+CPU0 (submission)                 CPU1 (ufshcd_err_handler)
+ufshcd_queuecommand()             if (hba->pm_op_in_progress)
+  ufshcd_send_command()             ufshcd_link_recovery()
+    spin_lock_irqsave(&sq_lock)       ufshcd_host_reset_and_restore()
+    lrbp->mcq_pending =3D true            ...
+                                        ufshcd_mcq_force_compl_one()
+                                          spin_lock_irqsave(&cq_lock)
+                                          if (lrbp->mcq_pending)
+                                            lrbp->mcq_pending =3D false
+                                            ufshcd_release_scsi_cmd()
+                                            scsi_done(cmd)  <-- DMA unmap
+    memcpy(dest, src, utrd_size)
+    ufshcd_inc_sq_tail(hwq)         <-- submits after unmap/completion
+    spin_unlock_irqrestore(&sq_lock)
+
+In the reverse order, ufshcd_mcq_force_compl_one() can observe
+lrbp->mcq_pending =3D=3D false just before ufshcd_send_command() sets it,
+leaving the request submitted to a resetting controller until it times
+out.
+
+[ ... ]
+
+> @@ -6146,10 +6152,14 @@ static bool ufshcd_mcq_force_compl_one(struct req=
+uest *rq, void *priv)
+>  	 * them explicitly.
+>  	 */
+>  	scoped_guard(spinlock_irqsave, &hwq->cq_lock) {
+> -		if (!test_bit(SCMD_STATE_COMPLETE, &cmd->state)) {
+> -			set_host_byte(cmd, DID_REQUEUE);
+> +		/* scsi_timeout() can set SCMD_STATE_COMPLETE before any CQE. */
+> +		if (lrbp->mcq_pending) {
+> +			lrbp->mcq_pending =3D false;
+>  			ufshcd_release_scsi_cmd(hba, cmd);
+> -			scsi_done(cmd);
+> +			if (!test_bit(SCMD_STATE_COMPLETE, &cmd->state)) {
+> +				set_host_byte(cmd, DID_REQUEUE);
+> +				scsi_done(cmd);
+> +			}
+>  		}
+>  	}
+
+[Severity: Low]
+Should ufshcd_eh_timed_out() also check and clear lrbp->mcq_pending under
+hwq->cq_lock when completing a command in MCQ mode?
+
+When a reserved device-management command times out while
+hba->pm_op_in_progress is true, ufshcd_link_recovery() runs
+ufshcd_mcq_force_compl_one(), which skips reserved requests.
+ufshcd_eh_timed_out() then completes the command via scsi_done() without
+clearing lrbp->mcq_pending, leaving the retired tag with stale
+mcq_pending =3D=3D true.
+
+For regular SCSI commands in MCQ mode, ufshcd_eh_timed_out() also lacks an
+ownership check parallel to ufshcd_clear_outstanding_reqs() in SDB mode:
+
+drivers/ufs/core/ufshcd.c:ufshcd_eh_timed_out() {
+	...
+	if (!test_bit(SCMD_STATE_COMPLETE, &scmd->state)) {
+		if (!hba->mcq_enabled) {
+			struct request *rq =3D scsi_cmd_to_rq(scmd);
+
+			if (!ufshcd_clear_outstanding_reqs(hba, BIT(rq->tag)))
+				return SCSI_EH_DONE;
+		}
+	...
 }
 
-If the loop observes TX_FSM_HIBERN8 and breaks out, but the thread is
-preempted past timeout before the time_after() check, the fallback read runs
-anyway and can overwrite the successful state.  Conversely, if the loop
-exits when jiffies =3D=3D timeout, neither time_before() nor time_after() h=
-olds
-and the fallback read is skipped.
-
-Now that ufs_qcom_hce_enable_notify() propagates errors from
-ufs_qcom_check_hibern8(), this can abort UFS link startup and leave the
-storage device inaccessible.  (ufs_hisi_check_hibern8() has the same
-pattern.)
-
-[1] https://sashiko.dev/#/bug/linux-b34c59d4-8a18-41cf-89cc-812c070be72a
+If blk_should_fake_timeout() causes scsi_done() to return without setting
+SCMD_STATE_COMPLETE after ufshcd_compl_one_cqe() or
+ufshcd_mcq_force_compl_one() already released the command,
+ufshcd_eh_timed_out() calls ufshcd_release_scsi_cmd() a second time.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-ufs-mcq-qc=
-om-fixes-v1-0-dd133bd72a8e@foxmail.com?part=3D2
+om-fixes-v1-0-dd133bd72a8e@foxmail.com?part=3D1
