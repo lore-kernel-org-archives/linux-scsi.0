@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798625268;
-	b=QhKrarTCzpaa/l2gK5syneVQLLUNX4s3wEoKowVCpdvKau65VvqSR7KcoihNroSKzxj3
-	 BUI6V9ObZyG4Bxt8SWq62tPlHE9uiizSfPODNOdObRFgZFPUmT7HcjmRF7mO2pZ5JtuBj
-	 XptIwYsKCCe3ysJY3r3A05wZnqZ+mgBX74PNCCilpRpN48eJ8WTa3TtJVVLlMDUF7KQcX
-	 yQQQ0mFrAuNNYFoGYjAXxR4oGen7mCkFoL2q1WG7eOZk9H9TL5BcrmF5HrSRW9nD5+f7h
-	 gaHj+ZvRwSeHz9/8b65KmWXQ0NibXmlN3yMEPk89yEODoqs+sjPkcktD6nm8q4aAbmg==
+	t=1798625294;
+	b=DeOtUG6DUnNIq6jYVJyPfBR1aTJcXXgtQxbxdE61ULg8DCCLo+QsjarMrwr3AZ5Rr9K2
+	 E8IuyJuEnZclQ2C+WMB7agWWbbuXCNhE35ilHoZNVXbpt/9IKtzxGpidpLjj1x/7IQk9D
+	 BjSnbHPEON9lVgkg+IIfuDuZR52rwGjDpLPLVyZ+YB9nYR1DhSRwVzsVpE2Tp4i/p5CsA
+	 J55bDNr8XUVo+z5d9gWSp0MGwZIi4lQyESzBvElOOY8vwMXQhcwkAWUUF2dbqC5hG6v+C
+	 INXAT3yXZ2P8jndNgpexKs2Km7eF2KQAlWVRMo66Eux6d56SAaa8e8BbQyaReW4QR1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798625268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798625294;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9+qDS13eEDZtEVNgJ1OzAN60FetC6Nt5IdkuRqaZuWQ=;
-	b=0nIFnIH1XuXw9eA++jymTd2ftblXaX6qAQsrUPGsLda9N9f7zXvy4l82SDVjF6PgmV9Y
-	 9PsKEZgvKPOwkI6Tt2Ed7UBtPmjoAaoqsgZiyc0zzohtpwrJdtUEofTsWid4WGypIUsb8
-	 zAvhb8puhrXM+XR7TFZYlZ68m5NGENHI/dXlu5lgTWzGRLuA1xgfW6WQ9AP3gr8I9i5dA
-	 BmpFFUndT4x+kqWA6HICewLgAbkNM4Scnff51pzVYY1Y5a5ers2TCIApGdLRa9MmfmqmZ
-	 A59OLXMRHDeDXzFMgKuMNzfjwVGl9o0SJ3Pu1kLXfOzemxf1P2zLmh4GfDg2XmxTV9A==
+	bh=ApufZXUtYKqqE4HKn2jZVlmzzJD0wj/+o83CJdfiAjk=;
+	b=2SIEyrk1m2JfcM6Wm/4g2YDV+72Pxsihkfz2i19KSEIAW+nPXY+FxCOBqMiv6/gRLd+7
+	 WH39adS0W0FEErFt/ZhexF9fCyG4gC+hmjAEDouGT4lcWnMuilAoF5DLrAO+ZlRhD4bMu
+	 C2ZR0SUo/c6tcrfs3XJnkyp+W4NnbBr6gPdJDib++2GRwhyB7j1Gx6fG0C1U3029Bw83u
+	 IKev4hQbOOlO7tVHb0zKy8igHW1nHdD5NNzhJLyz2FsNaLBq0ICB6+7vjWUZj4ttyhfRk
+	 C1UCWete4wTaiZeFdNBRXp2lrTW6BevbAip1CWIlpEZdlffhPanbADnFX2nbbwwL6Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVQ1ACaZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYNPji1b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7FA606A31F;
-	Wed, 30 Dec 2026 10:07:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2404B606A31F;
+	Wed, 30 Dec 2026 10:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVQ1ACaZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9102A1F000DA;
-	Wed, 30 Dec 2026 10:07:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYNPji1b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A459B1F000DB;
+	Wed, 30 Dec 2026 10:08:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798625268;
-	bh=9+qDS13eEDZtEVNgJ1OzAN60FetC6Nt5IdkuRqaZuWQ=;
+	s=k20260515; t=1798625294;
+	bh=ApufZXUtYKqqE4HKn2jZVlmzzJD0wj/+o83CJdfiAjk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YVQ1ACaZ0ILaLVw0qM3MBBdDm8Dl9EoHyYWfIEMrqzkAHfbNQda35owSr2FtBQWvr
-	 tvTk2YOAcR+g0IcLjz7iScIiUG8t9kIe69BXcu6uwdHCo2BW7NhYWQOlPLly6BdHHs
-	 T1rhcrBJ9ANG1Ec3VFOmPHYoqagOHs7groT4+7h/NQ/X2u9bmbG6s7rUjHj0qYB4C5
-	 1jSu2FYKPP2VSdEBtfXI4Q8SzLVud37RFMfbEoNiLYw2pQSQN+feTpUJcZ7Kze2izV
-	 3o2Cn/P0Ht7k+4f8V3x3bujJw+3mUpsS0eYcNA5bVfJVzLX3bKeUL5KCxIWo38LMmn
-	 udI+bnb/lyryg==
-Message-ID: <e40f2683-9946-4562-af99-ce253ba2327f@kernel.org>
-Date: Wed, 30 Dec 2026 19:07:45 +0900
+	b=RYNPji1bsUoXVG5tEaefTtU/6NNI+8ZZfQbwCwamHj86/dXjZ8oyBIHwTq/xskej1
+	 dj+/DBBmdC/L4y7QbvDjjHuYb0NT+2otMjLNEU/v/Hp23zkgRC+peqZKE9AVnG/foG
+	 eE32WOcD3q6LuBK6SpNt6eT5vF3W8QmaFEl/pYkEFzbQzzLzrrS/hDgRQD8bM0Q1Bl
+	 1jcEWVUxl0LulbwX57fSzW9wGtxR9bVUP8StLAASGeKZfoxKv5DQrWQxe++4eXkhYr
+	 qhi4PY/Tb7rRl0S3n6IOelhJthcX+hF68GbS7YquvFVVw+RmB18N1HfDQ1MJP5SH8S
+	 SxaXiXFJrScng==
+Message-ID: <259ab166-1907-4137-9865-a015b131b4d1@kernel.org>
+Date: Wed, 30 Dec 2026 19:08:11 +0900
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -52,32 +52,31 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/5] scsi: leapraid: Fix structure member comments
+Subject: Re: [PATCH 1/5] scsi: leapraid: Reject negative poll queue counts
 To: Dongdong Hao <doubled@leap-io-kernel.com>,
  James.Bottomley@HansenPartnership.com, mkp@kernel.org
 Cc: hare@kernel.org, yjzhang@leap-io-kernel.com, kezijie@leap-io-kernel.com,
  baikefan@leap-io-kernel.com, linux-scsi@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20261230083443.464248-1-doubled@leap-io-kernel.com>
- <20261230083443.464248-5-doubled@leap-io-kernel.com>
+ <20261230083443.464248-2-doubled@leap-io-kernel.com>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <20261230083443.464248-5-doubled@leap-io-kernel.com>
+In-Reply-To: <20261230083443.464248-2-doubled@leap-io-kernel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/30/26 17:34, Dongdong Hao wrote:
-> Correct inaccurate structure member descriptions and document
-> missing members. Align the order of the member descriptions with
-> their corresponding structure definitions.
+> The poll_queues module parameter accepts negative values, which
+> can bypass the existing upper bound check and result in an
+> invalid allocation size.
 > 
-> These changes were prepared with the assistance of an LLM and
-> manually reviewed for accuracy.
-
-This comment is not needed. You own the patch and are responsible for it.
-
+> Use an unsigned integer for poll_queues and the corresponding
+> local variables in both the MSI and MSI-X setup paths. Use
+> min_t() to keep the queue count comparisons type-consistent.
 > 
+> Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
 > Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
 
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
