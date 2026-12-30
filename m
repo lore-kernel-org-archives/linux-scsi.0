@@ -1,47 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798603298;
-	b=CFIPzuOvoTdTWMt0SpWP2iJhEw9VvbU3xf+TXGAG4t6COb15JuRE8Yn76zgEBbXVAL1k
-	 0EwFKisbIi5IH938bfOeHeqGQMECANA/zwOTBj0qLqfDi+0d0cnme1TxCfATy0T/eVvqQ
-	 zWPT9h+eYiZWZ5++e8AVihBcmBpNFUM9xN2LPBsIVralJAtz5UsrVpNqDUgLZcygTsfSp
-	 luAyg43ou8PUIptiuNTqKf8hktclJav+DyRwzJFnLX8DRe+ULkLOVwXRClv/0R7SvqFQW
-	 hr6YtkR9E+We0k4iJRBYwzaYToBDUP42F2Sq4HoMz5/DcMr/EtS03JYk6Q7jSbi8h3g==
+	t=1798618236;
+	b=JwMN/Z39cIdGAIuxlQTG92g07cTxGkDnypDL+qMQYQnZ5DKzF0KM1sfmng+D+OqZBQwr
+	 sy0es59ZX/faAuWkC8qdN/TX8E1phGwtLBJyhhaGtqYUJhc+20Ukn8B102fgTiTpsPE5U
+	 hismuZ4OkqMzuEl5TlgJtXWvyH1yWFIBCqN9JLzx8zT/DtwueZjtI7eAqb7LxSZseJBIm
+	 IvXULu7FLMmsXgEKePGRQzmj+QbC4ORWU51X42f4gzlYvzXZ1g0H5vgXA+Er6VIrYqWxt
+	 iDSrW/gH1jgaqu4+L5N9oURWgCbtr6l+umI7ZjLvNrORdY9dIl9MYDeykY36YsYCA9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798603298;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WBAru/AU8ix0iACYGUsFa9TEVr2geVmZa7w0e6FSaTk=;
-	b=RTaHjy8bxffaxmhevl3CSEVpK9MdtVHzgULkylwl/sKS4tF/phGtVawpYUw1Feq8EouF
-	 R162iLjCvYMV3bBBXsHUSxO3gDl3+TsjiZ59chlt9SQmGmaN1tt1W0P7D+2KyMt2yM3qa
-	 LmiokhE9kretEJ2ZR43tXTmlgcCQ7gAGEZJWK5pLfalEic28TP8439hCDNxY37cHfFjK+
-	 LODQcNnuCf3/rEyfWh5eLuoWNp94pmPAO6iCCo0scqYXT4bLwunzXSkCd78pdBlJe79h2
-	 d9HtWi7wWB9orKuVrAyW+JFgGAUPJgk2xHtUPmZtGUWFlQQf1HKuqP+swhJUOrStdaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618236;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:Message-Id:
+	 X-Coremail-Antispam:X-Originating-IP:Date:X-CM-SenderInfo;
+	bh=RjQfqzttqHCwqKz1DKzArIyfh8dMVyUxj81EphHWhFI=;
+	b=KCWWNJg9DQk7rgWtcWlE+i+juP4X/+zYbf37LSNwByjbaf7sk04MOIXKQmY0CM/tzOg/
+	 IEJdoFuOFXwkEi/23DMGMTGKuT75H+JYqbUObPnQeZk/sjUaMxMV2jTbnJxiB2Ps6gg2G
+	 Y1k28hvGcNaU6dlTKpCBuR0tNWt58Va0EUClQdi0DegNPzFjFztH/QcEG3Ep623dAQEOk
+	 l3YOeUiYwM6vMkhgjzDTORLwbafvJ0Jx96UvKbFE1X96uGEH2tQTHhiNYwN4dwYTyN7uV
+	 kfQn0gRJNif6hoM7zuh8E4NXk7BlayJSsoqprdc6xsExkw4bdHiqxFN7gDkscINftXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NbSzuwl/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="V8/VKGdJ";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E415606A31F;
-	Wed, 30 Dec 2026 04:01:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0267C606A31F
+	for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 08:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0267C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbSzuwl/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8C511F000DA;
-	Wed, 30 Dec 2026 04:01:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798603298;
-	bh=WBAru/AU8ix0iACYGUsFa9TEVr2geVmZa7w0e6FSaTk=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=NbSzuwl/qG9PMbsF3ZVS5H54f2O/Zq4MI8n7/3zCTKJKrUnXTUx2/qmhzGZ0CUzKc
-	 OJJyLn8pY5KDqXPqAscQjeDAtkMZ0iHYprJR8CygXaT/229Zxmi3fhm3tYX06eN4rJ
-	 ZiGUN9ZkT8mZ2S0HTvwfdoH6cX+hSY5Yw+MyX1wtYDohTAQ+ZXyvv2JETk3LzZVVm8
-	 xhIWGgW4kHHo2bpRcru9EEotHWN7a3AVZMUbUoRkAVjb8J3je7trbSaWM+kIYA1VXu
-	 ExJ7xz+xIP/2Jol+ER8xjj+jC84At6Qoj+G9plIOC6/43/oRHfaCG5h6F/+0ZveHVS
-	 o1iJTWuym7tpw==
-Message-ID: <518da215-f979-4bf7-8e98-dad265fb3fd6@kernel.org>
-Date: Wed, 30 Dec 2026 13:01:36 +0900
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V8/VKGdJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Content-Type:MIME-Version:
+	Message-Id:Date; bh=RjQfqzttqHCwqKz1DKzArIyfh8dMVyUxj81EphHWhFI=;
+	b=V8/VKGdJeaL256GpbPqkPf2cRkkt0ADxWW9p7/cb0Dm7XHKb0N2BRiHHlNIe3k
+	AM+xiPpZtBuExBPJsR0XtRt0PEZnEPjrN653m1xCKDHidoJMw591qHwSmOkg7fXw
+	r8UlrGeL14eHy+9BkJ4OtjsgNP8dP65iqh8oze8EUCdA4=
+From: Yao Zhang <zhangyaohao@163.com>
+To: linux-scsi@vger.kernel.org
+Cc: Saurav Kashyap <skashyap@marvell.com>, Javed Hasan <jhasan@marvell.com>,
+ GR-QLogic-Storage-Upstream@marvell.com, Mike Christie <michaelc@cs.wisc.edu>
+Subject: [RFC PATCH] scsi: bnx2fc: clear ISSUE_RRQ before dropping the
+ retire-queue reference
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -51,141 +56,74 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/5] scsi: sd_zbc: always revalidate zones if depop
- support changes
-To: sashiko-reviews@lists.linux.dev, linux-scsi@vger.kernel.org
-References: <20261230021359.617093-1-dlemoal@kernel.org>
- <20261230021359.617093-5-dlemoal@kernel.org>
- <sashiko-outbox-292254@kernel.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <sashiko-outbox-292254@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wCnA2xbvDRrWi56Sg--.64025S5
+Message-Id:<6B34BC68.4E712C.00008@m16.mail.163.com>
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4kJF4kuF13AFWDKr4kZwb_yoW5Jr1rpa
+	nYqFyYkr1kAr4Ykr4UtF1Uuw1rZ3Z3ArZ5CFyrAayFkw1UAr45KF18KFy0qF1DCrs5Zw42
+	qFWFvwn8uFWj9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jG9a9UUUUU=
+Date: Wed, 30 Dec 2026 16:10:17 +0800 (CST)
+X-CM-SenderInfo: x2kd0wx1drxtrr6rljoofrz/xtbC7ggxHGs0vGjGgwAA3F
 
-On 12/30/26 11:23, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] scsi: sd_zbc: blk_revalidate_disk_zones() does not update
->   nr_storage_elements
-> - [Medium] scsi: sd_zbc: unsynchronized memcpy() of sdkp->zone_info
->   races with readers
-> --
-> 
-> commit 6264d04bed3f31ca2bab8a28dd669823abffa080
-> Author: Damien Le Moal <dlemoal@kernel.org>
-> 
-> scsi: sd_zbc: always revalidate zones if depop support changes
-> 
-> This commit moves the depop support flags from struct scsi_disk into
-> struct zoned_disk_info and refactors sd_zbc_revalidate_zones() to trigger
-> blk_revalidate_disk_zones() whenever storage element management support
-> changes.
-> 
->> diff --git a/drivers/scsi/sd_zbc.c b/drivers/scsi/sd_zbc.c
->> index 42897cf4ffdbb..3ee4bf8ab1543 100644
->> --- a/drivers/scsi/sd_zbc.c
->> +++ b/drivers/scsi/sd_zbc.c
-> 
-> [ ... ]
-> 
->> +static bool sd_zbc_need_revalidate_zones(struct scsi_disk *sdkp,
->> +					 bool *geometry_change)
->> +{
-> [ ... ]
->> +	/*
->> +	 * If there was a change in the depop feature support, revalidate so
->> +	 * that the block layer can adjust the support exposure.
->> +	 */
->> +	if (sdkp->zone_info.depop_report_supported !=
->> +	    sdkp->early_zone_info.depop_report_supported ||
->> +	    sdkp->zone_info.depop_modify_zones_supported !=
->> +	    sdkp->early_zone_info.depop_modify_zones_supported ||
->> +	    sdkp->zone_info.depop_restore_supported !=
->> +	    sdkp->early_zone_info.depop_restore_supported)
->> +		return true;
-> 
-> [Severity: Medium]
-> Does blk_revalidate_disk_zones() actually update the block layer's storage
-> element support exposure?
-> 
-> disk_revalidate_zones() never calls disk_init_storage_element_mgmt() or
-> updates disk->nr_storage_elements; disk_init_storage_element_mgmt() is
-> only invoked once during initial disk registration in __add_disk().
-> 
-> If depop support is enabled at runtime (for example after a firmware
-> update), disk->nr_storage_elements remains 0 and
-> blk_ioctl_zone_storage_elements() continues returning -ENOTTY.  If support
-> is disabled at runtime, disk->nr_storage_elements stays stale and
-> non-zero, so report queries with elements == NULL return the stale count
-> and remove/restore ioctls still flush, truncate cached data, and drop zone
-> write plugs before failing in se_ops with -EOPNOTSUPP.
-> 
-> [ ... ]
-> 
->>  int sd_zbc_revalidate_zones(struct scsi_disk *sdkp)
->>  {
-> [ ... ]
->> +	if (!sd_zbc_need_revalidate_zones(sdkp, &print_zones))
->>  		return 0;
->>  
->> -	print_zones =
->> -		sdkp->zone_info.zone_blocks != zone_blocks ||
->> -		sdkp->zone_info.nr_zones != nr_zones ||
->> -		disk->nr_zones != nr_zones;
->> -
->> -	sdkp->zone_info.zone_blocks = zone_blocks;
->> -	sdkp->zone_info.nr_zones = nr_zones;
->> +	memcpy(&sdkp->zone_info, &sdkp->early_zone_info,
->> +	       sizeof(sdkp->zone_info));
->>  
->>  	flags = memalloc_noio_save();
->>  	ret = blk_revalidate_disk_zones(disk);
-> 
-> [Severity: Medium]
-> Can this memcpy() into sdkp->zone_info race with concurrent readers?
-> 
-> sd_zbc_revalidate_zones() holds only sdkp->revalidate_lock with the queue
-> unfrozen, and overwrites sdkp->zone_info before
-> blk_revalidate_disk_zones() acquires disk->zone_revalidate_mutex:
-> 
-> CPU0                              CPU1
-> bdev_remove_storage_element()
->   lock(zone_revalidate_mutex)
->   sd_zbc_remove_storage_element()
->     ...
->                                   sd_revalidate_disk()
->                                     lock(revalidate_lock)
->                                     sd_zbc_read_zones() fails
->                                       memset(&early_zone_info, 0, ...)
->                                     sd_zbc_revalidate_zones()
->                                       memcpy(&zone_info,
->                                              &early_zone_info, ...)
->     sd_zbc_parse_storage_element()
->       sd_zbc_zone_sectors()       <-- data race, sees zone_blocks == 0
->                                       blk_revalidate_disk_zones()
->                                         lock(zone_revalidate_mutex)
-> 
-> With the new memset() of early_zone_info on error in sd_zbc_read_zones(),
-> a failing revalidation during an in-progress removal or restoration
-> immediately zeroes sdkp->zone_info before blocking on
-> disk->zone_revalidate_mutex.  Concurrent sd_zbc_parse_storage_element()
-> calls then see zone_sectors == 0 and report element->nr_zones = 0, while
-> lockless readers in sd_zbc_cmnd_checks() fail zone management commands
-> with BLK_STS_IOERR.
-> 
-> Even on non-error revalidations, the unsynchronized memcpy() races with
-> lockless readers in sd_zbc_report_storage_elements() and
-> sd_zbc_cmnd_checks(), and exposes unvalidated depop flags if
-> blk_revalidate_disk_zones() subsequently fails.
+bnx2fc_flush_active_ios() walks the retire queue and, for every request
+whose timeout work was still armed, drops the timer's reference with
+kref_put(&io_req->refcount, bnx2fc_cmd_release). Only afterwards does it
+execute
 
-A revalidation failure is "game over": disk capacity is dropped to 0 and nothing
-will work anyway. So exposing unvalidated fields is not a big issue. Everything
-can be corrected with a subsequent rescan/revalidation (assuming that does not
-fail again).
+    clear_bit(BNX2FC_FLAG_ISSUE_RRQ, &io_req->req_flags);
 
--- 
-Damien Le Moal
-Western Digital Research
+The timer hold can be the last reference. bnx2fc_cmd_release() then
+takes io_req off the retire queue and puts it back on its per-CPU free
+list (cmd_mgr->free_list[index]) under free_list_lock. The flush holds
+tgt->tgt_lock, but bnx2fc_alloc_cmd() takes from that free list under
+free_list_lock only, and it resets req_flags, so the request can be
+handed out again before the clear_bit() runs on it.
+
+The window needs the timeout work to be armed at flush time (an ABTS/RRQ
+sequence pending) and no other holder of the request, e.g. a session
+reset or target removal racing with the error-handler timeout.
+
+Found by inspection; I have no bnx2fc hardware and have not reproduced it.
+
+Clear the flag before the put. The flag is otherwise handled by the
+timeout work, which takes tgt_lock first and so cannot run between the
+two statements; the only change is the order relative to the put.
+
+Fixes: 853e2bd2103a ("[SCSI] bnx2fc: Broadcom FCoE offload driver")
+
+Signed-off-by: Yao Zhang <zhangyaohao@163.com>
+---
+ drivers/scsi/bnx2fc/bnx2fc_tgt.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/scsi/bnx2fc/bnx2fc_tgt.c b/drivers/scsi/bnx2fc/bnx2fc_tg=
+t.c
+index e6942cb6cae6..06c5328b2594 100644
+--- a/drivers/scsi/bnx2fc/bnx2fc_tgt.c
++++ b/drivers/scsi/bnx2fc/bnx2fc_tgt.c
+@@ -243,6 +243,13 @@ void bnx2fc_flush_active_ios(struct bnx2fc_rport *tgt)
+=20
+ 		BNX2FC_IO_DBG(io_req, "retire_queue flush\n");
+=20
++		/*
++		 * The timer hold dropped below may be the last reference,
++		 * and bnx2fc_cmd_release() then hands io_req back to the
++		 * free list, so touch its flags before the put.
++		 */
++		clear_bit(BNX2FC_FLAG_ISSUE_RRQ, &io_req->req_flags);
++
+ 		if (cancel_delayed_work(&io_req->timeout_work)) {
+ 			if (test_and_clear_bit(BNX2FC_FLAG_EH_ABORT,
+ 						&io_req->req_flags)) {
+@@ -254,8 +261,6 @@ void bnx2fc_flush_active_ios(struct bnx2fc_rport *tgt)
+ 			}
+ 			kref_put(&io_req->refcount, bnx2fc_cmd_release);
+ 		}
+-
+-		clear_bit(BNX2FC_FLAG_ISSUE_RRQ, &io_req->req_flags);
+ 	}
+=20
+ 	BNX2FC_TGT_DBG(tgt, "IOs flushed =3D %d\n", i);
+--=20
+2.47.3
+
