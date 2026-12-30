@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798634207;
-	b=JeHItyX0D24lZ3sN87jGf64aowTCSeGI5+B1Z9RKFE/UoAuvnza7b3WxuHA2kJSVU9g/
-	 i2/JWifAbde+DzT/YU1ogGV/7mix9ikxXIwCTWKxF3DNZPv1GovUP5i02crsrCMngijc1
-	 BFt5DBxh+kDqsMYiWms2hpkDjtoW2/4IrlVr51LEYRviqGMWYukcBepR1BvjkCYzuplqS
-	 tMBtZB1k9T7uRyyx0HKhmVACqymHpGQzjAzq8hb2OOK62djvyR088p4R9POd4+xU9hZ1N
-	 gaQf/s1OGcz40euVBQ+L7YvzHN+PlpAb+R1i3yfyiX+QBCG93nn547Z7MBnSNa/mhKw==
+	t=1798634206;
+	b=ik9hGsvbmSfYLechgugOkXCMhMdX9HSdfpZV3MbQA3JNX1vGqjj+vQrEQkeJJWa/nAD+
+	 EZG4j5doJDf43VPou24k3S3gWY1OKvOEMsA7uUC9zuxTfZnAPN/LiVfhWvRjtb3de0Plz
+	 qFPNAnjdHWBC6uz+h5RiyTTPZtnx9JBK5PepiZ2lI11LV0OrTUjpyQ9yDYLMhBv3NMgQx
+	 aIiL6ygLyyUwzDPqdrJ9QYtkIW57ARatNAjcrEDeS8+TFqWBUGzu2A145Dvq3Oi0cOH8Q
+	 y0i2hWThyVAF/NU8wn1edQY9lNgX4LkBG0Hc3ybT+ZVPUQg7Ld2xUlmZmPdW+YaLNHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634207;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2NW2Oc87WLUagdL8sF0StIraw7+02EfhIpDoaxyOnKE=;
-	b=NwY/MH9djDDp05x2MsYYJIxiXdGv9iUuI8Bx/2hxNAbEFwv2sUFgHxr7KhNjnYkYwCp0
-	 BXYA2zFEw57XqJ8wiUlthwqd1wr6EDls5mNQOMLL2DdSthjdKPRd0WvrUl4a2ASwWrug5
-	 leulgZQS9d+AkZpsFK4MW7aGAruQ/wPjEcqhy65SaSIqRo+sFuiR8fML0hfYzk+x29ihj
-	 qman/AIlh6GqMT9Jk521xpveGykXUpwbSzAGULFI42nPoU/IRcBVsHkRw+Mz6wW+9DpP2
-	 67/+O5zXiHsJ3BHXVUECJ9BJs03FD8sAmeCROyFKcgW3fj5rzpVY7pBTdNIgMGuyzBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634206;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=eBpDK6AHHKRO8haRbwS8nZismeInviEeeqzzhji2ffo=;
+	b=Q3mozD8V3744RvxaPjZS+N6gOaFojcH+Z+NSkfnMkbPQn4y7f2VnrA8FLAkTYjcGER6A
+	 w9lby46PURVcUVRwl5z5+9maH6WgOd8lWRmkn2Hih3hBIT0j3lkWPLmYSmNnzvRaxwaVH
+	 xObDe8QfWUUgQrngWJxBDdqdsD9BWM5z9VMHWGLuZrRdTS9yXYkxFAVY+TGr9os8zPkV1
+	 VFHwQH+rc+Z+QoPAXOTESnjC31jgAjYQYXSCDNRDm2UghkyLk5hVlh5SCqjSWIE4fOcO9
+	 JT+97lcfM/RkRltNKRHEKUGsbpBznO2+oL20ys5g1VFD5BYBfKA8qhCJOcoTr3ZjflQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkhRNG2a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRcOfQpK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC185606A685;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A6E606A31F;
 	Wed, 30 Dec 2026 12:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkhRNG2a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRcOfQpK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798634206;
-	b=rCb8kZkeEgWfrHRrPYytU3fpkB3ZTaexl3USz9GI212Jfx5Wdo+4bIv5ih92ttNfAK2D
-	 SEQ5LB3/nfAAMtG2X7Y/SjfXk/PLvEbGoyz8g8WVdAjTDCuoRm5iz5FkjnmvWmtRr3Fpx
-	 glnbJFyRMAeyjLkPH8gAc9HnRLDk7N83UIKDTsZhRdLbwI5Op2wQooHyhXdlcsyGzpbVa
-	 trJkPQxpKtKvnCyKU8MTzIh1rR2erQmQ1V1ondtzi3Ue2hUuJP6x/ToF0tmrV05jY0DKJ
-	 B0NdpxE8HZezQCmE25H2WrVPopFxPFpq552fghyRR8pF+QIh4UQ025SGO3ujor5ta/Q==
+	b=l1MZgbWTQw628PCqEVbLQSmDUy+s4cHeVsO5KnTgtMtXXZ4wgcLFdtRAXf529XAPSqhX
+	 SYlyXt6Z3DUg4RO4pbkwkMC6e9l0WhFqjJvu9VPvlBxjKkkhSFwdi76etDLSfzXkmkmf8
+	 rwVHXsTWgDOZkhlKojDe/NsaWOVjGFMIkKNWYheD/UkZ/3Kno3qQsXoduQD1sq3YgCo/M
+	 aKnQXFKaNCaj94CNN4byXLKQbvdD3kjmJrKpA897ZOMQ34ptYUfZRNbVvHBdSAI/oyhMn
+	 pT+YxOkNW2rzyVFk4TyCA8exoxLDwziY1PxCLR3W3kH/RD+loSDdREMc2DY52rCjW/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798634206;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2NW2Oc87WLUagdL8sF0StIraw7+02EfhIpDoaxyOnKE=;
-	b=BFxX/bRKyk/FFudiUYPGp5/1cxT0oTnQSBQ1Sqsh0dMP9HdnOqkwjTAVWnVIt7rrN/Oy
-	 6itS/7ou5pjEOY0wd4nnBHxTEj1bcpgJPqc/xaa6Vk9JZfK5nrts3tDFgf3jEgS2sMrUh
-	 4V5q3wX++jTuFFTOTYCB1XJ33dxsBjkks/gcziqbHBnIWgFjIgxTsYaXK2E5IgsodSizd
-	 uGb1JVEw3v9LRai+6jZXllGmi99NnZJUcJFgwtmNXo8PRejtRakPAiZVBaNMkbhriBz+z
-	 kEHSVkEAVRNTaxt8c52tW/d47vv6gMn9UkX8pGoQRxDwumVhNREDFJb5EIiGM8O5T4A==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=eBpDK6AHHKRO8haRbwS8nZismeInviEeeqzzhji2ffo=;
+	b=qH5o31nDuj3exAoHeYY86Y4qTOHa22jIs8FUoYMwxEkC42P0QVVJ8BiP6n5xsQuyOG05
+	 /c44DC9Cju7NBpXH93GAwpNR79IjzVJ7/LCYQeG0JrYuIntsewvipDBOESd4dt9xFQAwp
+	 gkkqzIpKTHOAMS5x/ZbIt93SYyk7/xzAcUgDcvH3eeGajrNsS7Tua5kIhGRcrcbKVGuUm
+	 /22B8xMb2cF0OtmNd4lJqhV0z1HJzwRJWtQlQ+zZivy1/PCPWzdGbfj6sO9ODycb630pV
+	 fDQAY2em77v7iSzFvBDPXpyGLbf9qxGgcfgY35QfUfgjfTOlAOBxpsg94QKBWWszy8w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D2A921F000DD;
+	by smtp.kernel.org (Postfix) with ESMTPS id 25C181F000DA;
 	Wed, 30 Dec 2026 12:36:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798634206;
-	bh=2NW2Oc87WLUagdL8sF0StIraw7+02EfhIpDoaxyOnKE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NkhRNG2a/8C50Z6DDRPyeme3nnjH0qyA4B/uGAClB7XUBapHV091TLmZXFFiv2JBq
-	 QDXQ/mA+5xF+hj+LwaZ2TtOKHhvArj5MTuWBbRxUBLncGYL/rl5aicU6M25a1nre8K
-	 Aj9pQjiQJJNdmSe5WwsW2h0mkO1bEt6PlZo/Qq0kmrV18IzbfdSonnd4iNbJmWj5dr
-	 8ASfdWDMhCbCTZiwYKHLMFv7/epPPMCy6o/16Sv/J8j1CYvnVdHMCIwYmTFIXkxaV6
-	 Rv5W2AWUWoMkdyic3pUeeh19TpuKJWziDpcssxyfLWqssBvl/hue/sWsJNR6CEnMU3
-	 nUaMwapM2ttqg==
+	bh=eBpDK6AHHKRO8haRbwS8nZismeInviEeeqzzhji2ffo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cRcOfQpKBqQ0K0JsBMYRVuS1OwnFN5kyJ+Ol/t/ngnviVD5AgCBSByM8VXE/C/OgQ
+	 XeTupxEnKdhSc7WMJauXudGm//37iPTWA0A9xAvqclhDu+u6N7KU9J2RiOMIhjbX1a
+	 NpjmtoZX8YMJXvF0raTT06ZmblHHs2jC7CmhTRVp2n2vTwpcqhYkFZzmzTP7ZrOFW5
+	 vk25CUwvwUTJnNpdSei0Cu93wvy12wFaHiRM6uYAWfazfaW4GzTcqoQS4IeZt53PhQ
+	 rUpA52vT/v1eP3pfnr4iXKUh+zI3yH1bLCFHyKIZhbgc6hY/ZN/v/cv3X3GYN4d27K
+	 ewliGM7YwQ+rQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5E41458B37;
-	Wed, 30 Dec 2026 12:36:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 79D9158B2F;
+	Wed, 30 Dec 2026 12:36:44 +0000 (UTC)
 From: Sirius Crimson via B4 Relay <devnull+crimson1984.foxmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 20:36:39 +0800
-Subject: [PATCH 3/3] scsi: ufs: propagate OPP and clock scaling errors
+Subject: [PATCH 0/3] scsi: ufs: serialize MCQ recovery and propagate
+ scaling errors
+Date: Wed, 30 Dec 2026 20:36:36 +0800
+Message-Id: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -83,9 +85,11 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-ufs-mcq-qcom-fixes-v1-3-dd133bd72a8e@foxmail.com>
-References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
-In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANT6NGsC/x3LQQ5AMBBA0as0szaJllCuIhbUYBZFOyEScXeN5
+ cvPf0AoMgm06oFIFwvvW4LOFLh12BZCnpLB5KbSpsjxnAW9Cxjc7nHmmwTN5Eqtx8bWtYU0HpH
+ +kL6uf98PT6+wSWQAAAA=
+X-Change-ID: 20261230-ufs-mcq-qcom-fixes-2dc411b98778
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
  Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
  Stanley Jhu <stanleyjhu@google.com>, 
@@ -95,282 +99,59 @@ To: Alim Akhtar <alim.akhtar@samsung.com>,
 Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, Sirius Crimson <crimson1984@foxmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798634198; l=9956;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798634198; l=1857;
  i=crimson1984@foxmail.com; s=20261230; h=from:subject:message-id;
- bh=pOvoCPOrO4yfTEdyjOcVEy1Vey90X4TwX++H+wu5ctE=;
- b=ssLeQTJfqFalnYsMqT059LpbXqAu005/ZpYlSx/5skqj2Uy27pP0wEGokjz2D4ATFq6wWtD4s
- GdV4E59n7fpChLHNgdgNvagGrtf0uALCpJqQdF9/C/5KVcc0RhgZ3wG
+ bh=TMiBs+af0buCuS1bHdwOPC4Fu6NYwmvjEkvzbrnWuAU=;
+ b=5oAH1IRDXq1ckyeWtesn8e9TAfZI6uXhSWwkvDOHrxHkIB5qCWzowZfNm7EvL7fIe4/wK8nRL
+ LisWE5D0FvyBqI5kWoTWEZuSR1lQK89MDwAmbvsLX7Syx7SK2kOizKk
 X-Developer-Key: i=crimson1984@foxmail.com; a=ed25519;
  pk=Vh5nVWrfRy/LcI5rN1cHSVP6EOgYk0snlrCyp5JKRIo=
 X-Endpoint-Received: by B4 Relay for crimson1984@foxmail.com/20261230 with
  auth_id=2052
 X-Original-From: Sirius Crimson <crimson1984@foxmail.com>
 Reply-To: crimson1984@foxmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Sirius Crimson <crimson1984@foxmail.com>
+This three-patch series addresses MCQ abort/completion races and
+ignored error paths encountered during UFS 4.0 (SM8650) validation on
+the Xiaomi MIX Flip:
 
-Clock-scaling error paths across ufshcd and ufs-qcom drop failures and
-can leave the link stuck in Hibern8 with inconsistent timers:
+1. scsi: ufs: core: serialize MCQ abort and completion handling
+   Tracks per-command MCQ ownership with lrbp->mcq_pending under
+   irq-safe hwq->sq_lock/cq_lock, keeps the early
+   UFSHCD_QUIRK_MCQ_BROKEN_RTC guard in ufshcd_mcq_sqe_search(), and
+   propagates LU-reset clear failures.
+2. scsi: ufs: propagate HCE, ICE, and Hibern8 enable errors
+   Propagates HCE notify, ufs_qcom_ice_enable(), and Hibern8 check
+   errors across ufshcd and ufs-qcom.
+3. scsi: ufs: propagate OPP and clock scaling errors
+   Propagates OPP lookup, freq_to_gear_speed(), rate-change,
+   POST_CHANGE, and Hibern8 exit errors, forcing error recovery when
+   scaling or POST_CHANGE leaves an active link inconsistent.
 
-- ufs_qcom_opp_freq_to_clk_freq() returns 0 on lookup errors instead of
-  a negative errno, preventing callers from aborting scaling.
-- ufshcd_scale_clks() continues without forcing error recovery after a
-  partial rate change or after a POST_CHANGE failure (such as a failed
-  Hibern8 exit), and assumes hba->devfreq is non-NULL when rolling back
-  OPP rates.
-- ufshcd_devfreq_scale() ignores signed errors from
-  freq_to_gear_speed() and attempts gear rollback even when the host is
-  no longer operational.
-- ufshcd_host_reset_and_restore() ignores ufshcd_scale_clks() failures,
-  and ufs_qcom_clk_scale_notify() drops ufshcd_uic_hibern8_exit()
-  errors.
+Each patch builds cleanly on its own with W=1 KCFLAGS=-Werror.
 
-Propagate these errors end to end:
-
-- Return signed long errnos from ufs_qcom_opp_freq_to_clk_freq() and
-  handle them in ufs_qcom_cfg_timers(), ufs_qcom_set_core_clk_ctrl(),
-  and ufs_qcom_freq_to_gear_speed().
-- Change ufs_hba_variant_ops->freq_to_gear_speed() and its sole in-tree
-  implementation (ufs-qcom) together to return int for bisectability.
-- Force error recovery in ufshcd_scale_clks() when the host is active
-  and either rate change or POST_CHANGE fails, and guard hba->devfreq
-  during OPP rollback.
-- Check UFSHCD_STATE_OPERATIONAL before rolling back gear on failed
-  scale-down in ufshcd_devfreq_scale().
-- Propagate ufshcd_scale_clks() errors in
-  ufshcd_host_reset_and_restore() and ufshcd_uic_hibern8_exit() errors
-  in ufs_qcom_clk_scale_notify().
-
-Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with ICE enabled).
-
-Codex was used to assist with drafting the patch and commit message;
-the changes were reviewed and verified by the author.
+Codex was used to assist with drafting and formatting this series; all
+changes were reviewed and verified by the author.
 
 Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
 ---
- drivers/ufs/core/ufshcd-priv.h |  2 +-
- drivers/ufs/core/ufshcd.c      | 33 ++++++++++++++++++++++++++-------
- drivers/ufs/host/ufs-qcom.c    | 28 +++++++++++++++++-----------
- include/ufs/ufshcd.h           |  2 +-
- 4 files changed, 45 insertions(+), 20 deletions(-)
+Sirius Crimson (3):
+      scsi: ufs: core: serialize MCQ abort and completion handling
+      scsi: ufs: propagate HCE, ICE, and Hibern8 enable errors
+      scsi: ufs: propagate OPP and clock scaling errors
 
-diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
-index c1f7c5222ea558e5abad122dd73e62106fa8d7dd..dc30d9b915fc7f41dbaa7e1d825b5fbad52d28a6 100644
---- a/drivers/ufs/core/ufshcd-priv.h
-+++ b/drivers/ufs/core/ufshcd-priv.h
-@@ -308,7 +308,7 @@ static inline int ufshcd_mcq_vops_config_esi(struct ufs_hba *hba)
- 	return -EOPNOTSUPP;
- }
- 
--static inline u32 ufshcd_vops_freq_to_gear_speed(struct ufs_hba *hba, unsigned long freq)
-+static inline int ufshcd_vops_freq_to_gear_speed(struct ufs_hba *hba, unsigned long freq)
- {
- 	if (hba->vops && hba->vops->freq_to_gear_speed)
- 		return hba->vops->freq_to_gear_speed(hba, freq);
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 105a8bddbb3de56be38335f1e5f51a9df4659b15..3c25df0e81dbada2fcf22f94b45af43ec7a02798 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -1201,16 +1201,29 @@ int ufshcd_scale_clks(struct ufs_hba *hba, unsigned long freq, bool scale_up)
- 		ret = ufshcd_opp_set_rate(hba, freq);
- 	else
- 		ret = ufshcd_set_clk_freq(hba, scale_up);
--	if (ret)
-+	if (ret) {
-+		/*
-+		 * A partial rate change can leave the link in Hibern8 with
-+		 * inconsistent timers. Block dispatch before unquiescing.
-+		 */
-+		if (ufshcd_is_hba_active(hba))
-+			ufshcd_force_error_recovery(hba);
- 		goto out;
-+	}
- 
- 	ret = ufshcd_vops_clk_scale_notify(hba, scale_up, freq, POST_CHANGE);
- 	if (ret) {
--		if (hba->use_pm_opp)
-+		if (hba->use_pm_opp && hba->devfreq)
- 			ufshcd_opp_set_rate(hba,
- 					    hba->devfreq->previous_freq);
--		else
-+		else if (!hba->use_pm_opp)
- 			ufshcd_set_clk_freq(hba, !scale_up);
-+		/*
-+		 * POST_CHANGE may fail in ufshcd_uic_hibern8_exit(), leaving
-+		 * the link stuck in Hibern8 while operational.
-+		 */
-+		if (ufshcd_is_hba_active(hba))
-+			ufshcd_force_error_recovery(hba);
- 		goto out;
- 	}
- 
-@@ -1512,10 +1525,12 @@ static int ufshcd_devfreq_scale(struct ufs_hba *hba, unsigned long freq,
- 				bool scale_up)
- {
- 	u32 old_gear = hba->pwr_info.gear_rx;
--	u32 new_gear = 0;
-+	int new_gear;
- 	int ret = 0;
- 
- 	new_gear = ufshcd_vops_freq_to_gear_speed(hba, freq);
-+	if (new_gear < 0)
-+		return new_gear;
- 
- 	ret = ufshcd_clock_scaling_prepare(hba, 1 * USEC_PER_SEC);
- 	if (ret)
-@@ -1530,7 +1545,7 @@ static int ufshcd_devfreq_scale(struct ufs_hba *hba, unsigned long freq,
- 
- 	ret = ufshcd_scale_clks(hba, freq, scale_up);
- 	if (ret) {
--		if (!scale_up)
-+		if (!scale_up && hba->ufshcd_state == UFSHCD_STATE_OPERATIONAL)
- 			ufshcd_scale_gear(hba, old_gear, true);
- 		goto out_unprepare;
- 	}
-@@ -8319,8 +8334,11 @@ static int ufshcd_host_reset_and_restore(struct ufs_hba *hba)
- 	hba->silence_err_logs = false;
- 
- 	/* scale up clocks to max frequency before full reinitialization */
--	if (ufshcd_is_clkscaling_supported(hba))
--		ufshcd_scale_clks(hba, ULONG_MAX, true);
-+	if (ufshcd_is_clkscaling_supported(hba)) {
-+		err = ufshcd_scale_clks(hba, ULONG_MAX, true);
-+		if (err)
-+			goto out;
-+	}
- 
- 	err = ufshcd_hba_enable(hba);
- 
-@@ -8334,6 +8352,7 @@ static int ufshcd_host_reset_and_restore(struct ufs_hba *hba)
- 		ufshcd_process_probe_result(hba, probe_start, err);
- 	}
- 
-+out:
- 	if (err)
- 		dev_err(hba->dev, "%s: Host init failed %d\n", __func__, err);
- 	ufshcd_update_evt_hist(hba, UFS_EVT_HOST_RESET, (u32)err);
-diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-index 82db9cc4f35b29f049607dbe7cdeb5a7c9f16e6b..8d02cbf76ab02df63eeced501170930a70e66ffb 100644
---- a/drivers/ufs/host/ufs-qcom.c
-+++ b/drivers/ufs/host/ufs-qcom.c
-@@ -126,8 +126,8 @@ static const struct {
- };
- 
- static void ufs_qcom_get_default_testbus_cfg(struct ufs_qcom_host *host);
--static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
--						   unsigned long freq, char *name);
-+static long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
-+					  unsigned long freq, char *name);
- static int ufs_qcom_set_core_clk_ctrl(struct ufs_hba *hba, bool is_scale_up, unsigned long freq);
- 
- static struct ufs_qcom_host *rcdev_to_ufs_host(struct reset_controller_dev *rcd)
-@@ -690,7 +690,7 @@ static int ufs_qcom_cfg_timers(struct ufs_hba *hba, bool is_pre_scale_up, unsign
- {
- 	struct ufs_qcom_host *host = ufshcd_get_variant(hba);
- 	struct ufs_clk_info *clki;
--	unsigned long clk_freq = 0;
-+	long clk_freq = 0;
- 	u32 core_clk_cycles_per_us;
- 
- 	/*
-@@ -704,6 +704,8 @@ static int ufs_qcom_cfg_timers(struct ufs_hba *hba, bool is_pre_scale_up, unsign
- 
- 	if (hba->use_pm_opp && freq != ULONG_MAX) {
- 		clk_freq = ufs_qcom_opp_freq_to_clk_freq(hba, freq, "core_clk");
-+		if (clk_freq < 0)
-+			return clk_freq;
- 		if (clk_freq)
- 			goto cfg_timers;
- 	}
-@@ -1839,11 +1841,13 @@ static int ufs_qcom_set_core_clk_ctrl(struct ufs_hba *hba, bool is_scale_up, uns
- 	struct ufs_clk_info *clki;
- 	u32 cycles_in_1us = 0;
- 	u32 core_clk_ctrl_reg;
--	unsigned long clk_freq;
-+	long clk_freq;
- 	int err;
- 
- 	if (hba->use_pm_opp && freq != ULONG_MAX) {
- 		clk_freq = ufs_qcom_opp_freq_to_clk_freq(hba, freq, "core_clk_unipro");
-+		if (clk_freq < 0)
-+			return clk_freq;
- 		if (clk_freq) {
- 			cycles_in_1us = ceil(clk_freq, HZ_PER_MHZ);
- 			goto set_core_clk_ctrl;
-@@ -1993,7 +1997,7 @@ static int ufs_qcom_clk_scale_notify(struct ufs_hba *hba, bool scale_up,
- 		}
- 
- 		ufs_qcom_icc_update_bw(host);
--		ufshcd_uic_hibern8_exit(hba);
-+		return ufshcd_uic_hibern8_exit(hba);
- 	}
- 
- 	return 0;
-@@ -2501,8 +2505,8 @@ static int ufs_qcom_config_esi(struct ufs_hba *hba)
- 	return 0;
- }
- 
--static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
--						   unsigned long freq, char *name)
-+static long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
-+					  unsigned long freq, char *name)
- {
- 	struct ufs_clk_info *clki;
- 	struct dev_pm_opp *opp;
-@@ -2513,7 +2517,7 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
- 	opp = dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
- 	if (IS_ERR(opp)) {
- 		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq);
--		return 0;
-+		return PTR_ERR(opp);
- 	}
- 
- 	list_for_each_entry(clki, &hba->clk_list_head, list) {
-@@ -2528,7 +2532,7 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
- 	if (!found) {
- 		dev_err(hba->dev, "Failed to find clock '%s' in clk list\n", name);
- 		dev_pm_opp_put(opp);
--		return 0;
-+		return -ENOENT;
- 	}
- 
- 	clk_freq = dev_pm_opp_get_freq_indexed(opp, idx);
-@@ -2538,15 +2542,17 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
- 	return clk_freq;
- }
- 
--static u32 ufs_qcom_freq_to_gear_speed(struct ufs_hba *hba, unsigned long freq)
-+static int ufs_qcom_freq_to_gear_speed(struct ufs_hba *hba, unsigned long freq)
- {
- 	u32 gear = UFS_HS_DONT_CHANGE;
--	unsigned long unipro_freq;
-+	long unipro_freq;
- 
- 	if (!hba->use_pm_opp)
- 		return gear;
- 
- 	unipro_freq = ufs_qcom_opp_freq_to_clk_freq(hba, freq, "core_clk_unipro");
-+	if (unipro_freq < 0)
-+		return unipro_freq;
- 	switch (unipro_freq) {
- 	case 403000000:
- 		gear = UFS_HS_G5;
-diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index 95b6a82601e7bf57ce93c93a7d22d6f242b063eb..6e5fe25c4601d7ec78acf041944e49b7b7d03349 100644
---- a/include/ufs/ufshcd.h
-+++ b/include/ufs/ufshcd.h
-@@ -471,7 +471,7 @@ struct ufs_hba_variant_ops {
- 				       unsigned long *ocqs);
- 	int	(*config_esi)(struct ufs_hba *hba);
- 	void	(*config_scsi_dev)(struct scsi_device *sdev);
--	u32	(*freq_to_gear_speed)(struct ufs_hba *hba, unsigned long freq);
-+	int	(*freq_to_gear_speed)(struct ufs_hba *hba, unsigned long freq);
- 	int	(*get_rx_fom)(struct ufs_hba *hba,
- 			      struct ufs_pa_layer_attr *pwr_mode,
- 			      struct tx_eqtr_iter *h_iter,
+ drivers/ufs/core/ufs-mcq.c     |  79 ++++++++++++++------------
+ drivers/ufs/core/ufshcd-priv.h |   5 +-
+ drivers/ufs/core/ufshcd.c      | 125 ++++++++++++++++++++++++++---------------
+ drivers/ufs/host/ufs-qcom.c    |  52 ++++++++++-------
+ include/ufs/ufshcd.h           |   4 +-
+ 5 files changed, 159 insertions(+), 106 deletions(-)
+---
+base-commit: aa4c3f7f1c683cbe2da332774e439376d651faa0
+change-id: 20261230-ufs-mcq-qcom-fixes-2dc411b98778
 
+Best regards,
 -- 
-2.47.3
+Sirius Crimson <crimson1984@foxmail.com>
 
 
