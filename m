@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.251.158.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798619697;
-	b=YhoDNLS8oCTdlhCSbu5C698kO9dvS5iGL+2iPl63FC/nISBfgSQgRybqZ+01KhXdkGzG
-	 3FMa7tdeGDWgWkXHM28u4s/GydEf9ddQ/m6+twF+2hoBsaq3VR1BkY5UFI5zrGH2Zci5e
-	 8b5Z8nQ3VZuekXlzu3Yek/6AkkZMsq7kSqOgugHR2uKlSDtbW9dwMZgo05pndOkMxF0cy
-	 nljwGwqh2uPtUuCYbI/4dUBVA4yhRpqGY2HqY2+mNMCqoNGsnFh07gL4Po6gzEttWcUZx
-	 iWsvkqzCEesJm9b3eNMsGt/91zJr1SBIw7X7U/WPMozELBraQX7VlSv2EJaR2wbSk1A==
+	b=z04zcdzIUy9kji4685E47j1hrnzS7aEvG5INUYsOCGVYfvmZlECIxuFw9oa5YGbUeTj6
+	 aCJXKTJirZBdl3mRTDucytndDELHAoX941h88V27jQkzCqSyi+A9NkdJmhWYDi+TiO8nN
+	 ASaMqpjwGrUKD3Y19Q18961E5RP5KdVN+LUfnDqovokcQZIXd5BRbLB/DT14tlq/iQuKt
+	 WiPFCPTzqvEDbNngaSBo18px1PTq/PzVtkdCkpr90xJ4UiqYChL0N+TCAOB59AawOJGDs
+	 G4t6Uu1QOhlrpKoXht/wVbypJNGgV8Z7ggkbpudPn8ESlE1hZg9pyqWDtIPzAvt1DUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798619697;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=2ZFaAvvKtencqfZj62URTFZFddlkw9Gddto3H71tMiw=;
-	b=jt0c0lDkUJhAtyluScyOljTjBkH82E0NWphZV+BiuJ6VMAfzxfj2dKwgsKycaHFpmAy+
-	 c0Xo3uD9luhB6Xu/HvTG/scp0KvAAP1HQMXUDSp4TML9IfpbtTLvGCjU3sII1prY1EYSs
-	 GSSdH//Z26miCdnw+UW6iMcmBROxI+qVKlVWthJCrxS9gTGNaK7zqCyR7v2VV+Hxh/YuD
-	 KOZdtwjNiktrpDUEKZ3zyQKlMwgQRalyDIwgNUV01yaQ5rzjESVpWQTpbNv93bufbdLYG
-	 72kbOp8vdnWAYjDbIanl+2AvEtfhpYz1yabrMswS0oeqXL3w+ObopwUez5OR7uRyMvg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=m7HMZbbsrQPWZRFHkF9Rk/Xtf5TDoHxeqCzh67PKCBQ=;
+	b=b6cZHtCRKZrSLTPWARcGe6Z9+c8rDIvWOWbvsv2sqjLY4h2QSd99zzs6FSoKlE5D2mfJ
+	 gIO+RQzdgKkNNpClzHd62wd6UoSBl2ViJ/h9xxX8DP0a/tP/Ab7LjaXiq4PqFXKLK/Ryi
+	 0eGkUdTz8aPrio5Zb1Za4VQFrZxtOH8oRJ92cibosIrOUKdfufvbkF13uDTSke8MgQFTb
+	 xy9etZvnhOXTBDyziFmR9DTKStVwQOFupQJbtBHI1GzcOsVuGCAdU1rkaod/mFWoOZmZ9
+	 Dv4LBigPIfnlzYt4P9qwjaHzCYIRhpv+g8YYg2j2JUVc8INgzOtIlorURs70dXZsx7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leap-io-kernel.com;
 	spf=pass smtp.mailfrom=leap-io-kernel.com;
-	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=MlXHedoC;
-	arc=none smtp.remote-ip=47.251.158.215
-Received: from mail-m158215.netease.com (mail-m158215.netease.com [47.251.158.215])
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=K2sU5apC;
+	arc=none smtp.remote-ip=160.236.53.48
+Received: from mail-m1602365348.xmail.ntesmail.com (mail-m1602365348.xmail.ntesmail.com [160.236.53.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F55606A31F;
-	Wed, 30 Dec 2026 08:34:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F55606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A99606A689;
+	Wed, 30 Dec 2026 08:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A99606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=MlXHedoC
+	dkim=pass (2048-bit key) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=K2sU5apC
 Received: from localhost.localdomain (unknown [222.130.22.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72b8e9264;
-	Wed, 30 Dec 2026 16:34:43 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72b8eb4e1;
+	Wed, 30 Dec 2026 16:34:45 +0800 (GMT+08:00)
 From: Dongdong Hao <doubled@leap-io-kernel.com>
 To: James.Bottomley@HansenPartnership.com,
 	mkp@kernel.org
@@ -47,10 +47,12 @@ Cc: dlemoal@kernel.org,
 	baikefan@leap-io-kernel.com,
 	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/5] scsi: leapraid: Minor fixes and cleanups
-Date: Wed, 30 Dec 2026 16:34:38 +0800
-Message-Id: <20261230083443.464248-1-doubled@leap-io-kernel.com>
+Subject: [PATCH 3/5] scsi: leapraid: Use LEAPRAID_SCSI_HOST_SHIFT
+Date: Wed, 30 Dec 2026 16:34:41 +0800
+Message-Id: <20261230083443.464248-4-doubled@leap-io-kernel.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261230083443.464248-1-doubled@leap-io-kernel.com>
+References: <20261230083443.464248-1-doubled@leap-io-kernel.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,40 +63,40 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c6165a8803aekunm37e18f50a6763
+X-HM-Tid: 0aa2c616642e03aekunm37e18f50a677e
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTEIaVkpKThoZSxodHh5OTlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTElCVkJIHR5OT0wdTx9PTlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
 	tISkpCTVVKS0tVSkJZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=MlXHedoCn766MvETCdW09jgyIPjwKVTeXR3yXp/goQ+uz/Qc5xSaQ4/fAL/LjUte0rOwk3NU1vIOwtz/tDr0CHMoAc2ErGiwLNcYPYcbHDM/HdT09kCGaPi7jIPed1JxndBD6vy9YuQm/kH2amHBE6iuMiFZn5Nn1T94hfc7UvBhBzlJg90B2nuUCsoh0kt9k7MY+Gw1i6x4ICRb/aw7Po2cf/7PTiZeMCcaHRcmFqpePfVttHoXhbwcXHSy6FWGYzppVOMe7mLbsjJ3oYEOOGy9YOAHT/7yggf22XarQPfVsbnHYrdGboftZ8xvBAhrjl5wg81chrooBc1BvDcy0Q==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
-	bh=2ZFaAvvKtencqfZj62URTFZFddlkw9Gddto3H71tMiw=;
+	b=K2sU5apCQWsjU3NAn60M0gl/lomLRlnJ8c6TbM12J8ZLqX5dyhtFciQpt0akc3YgZ8RsvbOPvzLPiZOrSc7xjTg+cfX4xbjtlQXC+6/+c0TqnyUJ71Y0gYS0/ArYFmQlO3tdPmUtjGmXTXQwpU4B3b18l5+hk9d0MdZvBPcMPxgD3zjPRWubZ/QirlAM731cSy9/ACvFaRY64kxGlHnElSMc/+6budOZIcHXeBnOB797tP0/z+97mZWkY+UIaQe101j1AQIXW3M2djMKw/zt5BYAGY2gNlkDdimJrrBbzVar5uvW+ieR9htJ739D9x17voS/NC4+GbaxeI1jQLsvXg==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=m7HMZbbsrQPWZRFHkF9Rk/Xtf5TDoHxeqCzh67PKCBQ=;
 	h=date:mime-version:subject:message-id:from;
 
-This series contains several minor fixes and cleanups for the
-LeapRAID driver.
+Replace the hardcoded shift value of 16 with the existing
+LEAPRAID_SCSI_HOST_SHIFT macro to keep the host status encoding
+consistent throughout the driver.
 
-The first two patches reject negative poll queue counts and fix
-MSI-X reply queue mapping for offline CPUs.
+Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
+---
+ drivers/scsi/leapraid/leapraid_func.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-The remaining patches replace a hardcoded shift value with an
-existing macro, correct structure member comments and reduce
-SCSI I/O log verbosity.
-
-Dongdong Hao (5):
-  scsi: leapraid: Reject negative poll queue counts
-  scsi: leapraid: Fix MSI-X CPU mapping
-  scsi: leapraid: Use LEAPRAID_SCSI_HOST_SHIFT
-  scsi: leapraid: Fix structure member comments
-  scsi: leapraid: Reduce SCSI I/O log verbosity
-
- drivers/scsi/leapraid/leapraid.h      | 18 ++++++++++--------
- drivers/scsi/leapraid/leapraid_func.c | 27 +++++++++++++--------------
- drivers/scsi/leapraid/leapraid_func.h |  9 ++++++++-
- drivers/scsi/leapraid/leapraid_os.c   | 24 ++++++++++++------------
- 4 files changed, 43 insertions(+), 35 deletions(-)
-
+diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
+index 6bc95b367929..aa943bb2836e 100644
+--- a/drivers/scsi/leapraid/leapraid_func.c
++++ b/drivers/scsi/leapraid/leapraid_func.c
+@@ -591,7 +591,8 @@ void leapraid_clean_active_scsi_cmds(struct leapraid_adapter *adapter)
+ 		    adapter->reset_desc.adapter_reset_results != 0 ||
+ 		    atomic_read(&adapter->overheat_desc.thermal_alert) ||
+ 		    adapter->access_ctrl.host_removing)
+-			scmd->result = DID_NO_CONNECT << 16;
++			scmd->result = DID_NO_CONNECT <<
++				LEAPRAID_SCSI_HOST_SHIFT;
+ 		else
+ 			scmd->result = DID_RESET << LEAPRAID_SCSI_HOST_SHIFT;
+ 		scsi_done(scmd);
 -- 
 2.25.1
 
