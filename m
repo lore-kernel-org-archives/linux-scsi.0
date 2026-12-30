@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798627398;
-	b=txxnJXvOfJWUdt/lyAgi/RIuv94WP5u/f6CyiSA9qHOeL5NSQJYgF/Sx+UwYa7lmr2iX
-	 6gva8v15vaSM4W0Fjoggjp6xSERqqvp3aOzFISauEqbJo5YCA1Q3Hx0/Tlsw7lnRYrvv7
-	 L5pnMeE+LuyM6vXeu6R6sEM0/PG36u3HKaslkZY7/qo/HxDWob9SOpJxyhNs91Hw/w8Gz
-	 d2ULJ7zIpNhW1djN83PdtJrbjltpo1b899btAP6s8h1jMJKUCZmy+dR3Y6Q9/o+Kbz3sT
-	 M5dt2VAwVndi8Op0HqvFDzkXkYrEFB+TlNaw+nf+HOB5FhaUgztisseEuXTJDGP1pMw==
+	b=l+YNSnc9rbUX8QeZBq7AH0eU/R+8RzpnifHYICKJ3QZ28TdWv50NZR/TsK9yg/JDJt0x
+	 gNzkzlQT0U3tj8Fe2nU0z+/jz5w0e4DS0IOrqUlsTr+XlHRejGnSjmyCd/EPw2qgyVffN
+	 Rw7adduF94DJcS4DhkHQft8mlkM9UCAdhnx9Fz3XoX8mau7P9JIwoxrW3CT34DAjRZofA
+	 ma45wEicTBrIU5Q7UEcCC6nKjzKOv+Ma7NQSiSfrzSj35CWPHFb3OVQtybzHFDIZSKYjB
+	 XJXbyfJm6rlWWdIaqYSrK5/pr2scr7CeEiiOVKt1fwHAQwRXgsk/zxXHiq0nK+DQMMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798627398;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=zjMQdUW4Uh3XZk68E3qhVt8wlEpHoXLP0m/HjDLXq7A=;
-	b=E2gCr40oO5eXXXoW1bHCjYRAWFmJCmBM4YPBuGqrmVoYVmaDbXoYW/DjUYiit6d0Ngmd
-	 dwHRxOxhI1wWYnH2tkt0pvtSc3zyA17YCd5vlUrfPXRjSqJrtiOPuWy3eZtpk/v3W8hVq
-	 AyI4rl4oGn5+NlehbrBW39sDiiqsso6a9VoR4mv5SFkX0Ta5v+9TH7fuyr+ZtD2B5f68w
-	 L9sHJTNF4JhdtZK+Lwo0XdfS63SsjjrO5LoXe+eWpiWkHMHgSDbCbF2TaNFtDIB+/CAIF
-	 xglP7EipGIJJNJE+mKCsLOJZe9uJG+C216vF8iQil03N4NQ1YTAE37Q8zijC7Nvw+FQ==
+	bh=pItdh4OlgKkZr+DNXtpwwdI7u35EjNbdw/mXL/ox+UM=;
+	b=5E5PVqTMuQRlw90vdbxY/UVH1nckbznTJ15tX4nBCfzF++lLL3b/mnuNH9KM0TzFqeNS
+	 QTXWqU25JgOBIa3l/ZPdASgDM+Z4fWR4ngVENse7cMXw9YL2QySTjJ3CaIsBzWHFsuSBx
+	 ZQ8Ur8U2PuTkOqr7VN/1/O6fXrcGiZ+QUqBZ3AV48Jpt/K2fY+CiUlMKkQPFH0Apy2VTo
+	 w8IVHjJHxfwViHH4W7RoBdIO8m+8jk0aTnphs2V1G1w4NjvCrzFXvXFccvtZ4FJafFQNA
+	 VoRH18CVQjZ6bw2dsZCW6gSAiE8Q0ToP6Z1u6VxUkzr2xETmv/0FYt6+i2jTAsm+NCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jDallYPV;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mMUPnHOW;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A0A606A697
-	for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 10:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A0A606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816DF606A6A0
+	for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 10:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816DF606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jDallYPV
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c598e30a5a8so1003903066b.2
-        for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 02:43:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mMUPnHOW
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59da68672dso1128252566b.3
+        for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 02:43:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627396; x=1799232196; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798627397; x=1799232197; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zjMQdUW4Uh3XZk68E3qhVt8wlEpHoXLP0m/HjDLXq7A=;
-        b=jDallYPVBRDl+FyylFALsw9+dt5rQ/FQdf13AXaF8xA6P2v5KI1r3CMD95OB7RFTsY
-         E4n8kVFbpB086B05DLL+TrVyU+OmHgywsR/yM7RnFxZHd6ljOcNHnOwOEls3W9t63uI8
-         Spv8iJo8ojxJKzix/De8Y+E97MeYXmVfaImnWiJnSIR+fbe/LaLIrRn9KrWPAJSvRmT1
-         Xbf/Rb5FPmufLSEUMuZK70SozZ2LwNJkOZBAC4H21YCS9jAmxEqQoUPxJpWC8TLUmnBK
-         2JB7/FMEINyXxNvVaJYefljmpQO7tSlkkAPw/KE9RFgmeEaBmQ/IVYXZlRH/eoQYMzdN
-         YoMA==
+        bh=pItdh4OlgKkZr+DNXtpwwdI7u35EjNbdw/mXL/ox+UM=;
+        b=mMUPnHOWxuG1dMb7l16BIXW/2DYVGBVa0VWj/ag3bNZrJKKh6GpA22Xz7ia3Jnnd2L
+         JgM2MId5W0gfYeT1AGFarbyZQaoyTt/Z2pMTeuuLtD4OW4gE8CwvIbae2JpwrMvEiZm/
+         bPWnAE/b5gCxeFvRjMGmC6pfy7UvNXkxDNK1xF2CEuVyxbA8zMVjUQZXITMypZbjAc59
+         HDsu+Dyv06QZAzALqiGU6uA1+AFb1lMS78piZX+cC9vGJI0RdsElGDb/QN45uWOEfuN7
+         QbTrAQ6cuVfoh+kS/MLzxvPZ63sKKtV2s8WRaJKTUzfb4itizYLuxJbDG9KzkqAR3mfA
+         BuhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627396; x=1799232196;
+        d=1e100.net; s=20260707; t=1798627397; x=1799232197;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zjMQdUW4Uh3XZk68E3qhVt8wlEpHoXLP0m/HjDLXq7A=;
-        b=esU4ZOgKVfbsE0Egbj1fZ2nfs+m59BpOL9gHEfC/SEvhJVDDN9W49rIobN4+yWqTVK
-         zC6PPtxdPE7KeaenrxCEEOfEgGARoQf/hAtKYm9IPD5ue/vOEg/LQmLFq+cg3hg1u1mA
-         zknoIMzbVDs7kJde+5lWVHI42t5eVmYLulEjwBA6SGewnxnPv3XTvT/F0OCT9RNMjN0G
-         opAinfWk918lDHhYFF+FvqyYCZ63Y1vLvpsKsPpUofOtj2kUIz3pFaoK3qhBGHclHMwW
-         gzBCXmK0RspGpbN1KpN5q/7mJqQOYjiJJ2phVxbTTf4koLsU786wxFjgR5aVFJiZz/Rq
-         OCVg==
-X-Forwarded-Encrypted: i=1; AL+hErF1nLc0KISDZaJzAtboIVJ5FTu+3QE9GXnSVqDiGY7tVrigixp3yHNXqsLrD7dZlLXdkPiyf+HNJJS2@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbplgF/4STAbAgK/z/ymy9ZNNzm8AJCeBRMrIoexueUJb2aLdh
-	rULHjMgmDM6TtXYVtIOJ3lvYa+bnVvV9lneb2XvGvkrDHqNPgsikfJoJO1YIaEQZS8I=
-X-Gm-Gg: AZFdTZf1aBJKbhj5/4TfbKVTf4ggQIeVRFu5EPlH9BdlaRFtSFiXf5Io9Fp6J6rx+mu
-	O6e991oMCE/d8inJ/NLZ/JbnyUYTTO8pICzbNbUPFnRU6PXYYtSFegBVPlC+ES2tsOmXTziIf56
-	I2POFHe1mXOAGmTCoDzxEdElLYOjwYNAU8TwIFaFblRIPg7ykrIfagwzO9xRqrglfqurOlI5Jm2
-	h25PhcC2VsAafAT4bF+9Seg9Kp7dYkhfKEKMDd6mp6+80cXULP7ZOYU22c4tnaymzkGPF3xi6b6
-	z04WCa4ptzqMu3ImHL95laCS4eiRdCKryX/6r1XhJaXD6I3638ygql9FRLApaP2c3eC50wofEGu
-	bCCmc3HxULyBQDhgy0tci3MEemEoBcl6c6lhlUpNh82bjV/DjjscwbGsCmey745V4liSwxTnj3L
-	ZcE8cXTsUR1X3Vzo3CwtnHjOh+2A0Igpp/XxyEOzMqzhV+qGdge9PJSEh/zfoUflmOG2C0MAj7b
-	26iozTmnnWzkWt3h5K8ROTukGHwbykS0wxPOQ7W73DPFc8yVsmKlwfPMSUa73X0u+dXtVLiXSDP
-	dYPbl2Xaoqm8RmXC1pjGTvR9yPwPS0Wd599VxDpW2qdQKIF7fXPkzWfGM39bF8x9VT0IM/vlzFx
-	Fn8nAGmUQZp0mUle8Reo7tqcA2si/eVWvZj1cFZms
-X-Received: by 2002:a17:907:940f:b0:c58:f229:4522 with SMTP id a640c23a62f3a-c59ea81d0e7mr1553972866b.35.1798627396431;
+        bh=pItdh4OlgKkZr+DNXtpwwdI7u35EjNbdw/mXL/ox+UM=;
+        b=H/9KAMnbmWfQaLkwKU2DEY5YSSqXBN7+UIreKo9eaw5JSoR+ex390Q0BR7ms99P4XC
+         NvDdyWGmiKiB7Lza6uM0JzN4Ni+ReQUd36EijExDgH5Zrs42QNNLeFNZghSasAMvRZcB
+         2ZKPQH8LH7diXgbfgNeN6Mu1GnomENnmNHefRxHACVni52cy5COqk0fyuIRn3fD2hfQm
+         oxupYW3LOdoSCkcHy+bKSE5uTHyAjzotf4rE1Z61/qdvOCEwnnoh5/5egsmHA75Kp6QX
+         QG/K1hilSl3kzZgaRCzCiJLD1AZ6y/UL4+qE/OPwGfxudiaj+FBMdaRz/EEZrAL7T1Rv
+         fGcw==
+X-Forwarded-Encrypted: i=1; AL+hErEwY3pe4M9/1N/ycs8uBaZSBHv2jSTbRaiwDpDVEUl38RpfQMyXIO9pov5gBDjB5NhGc/+UR0pzZ0UC@vger.kernel.org
+X-Gm-Message-State: AB4q+uFb+zDibZH7UWpmHd1TVp6scgYD//mvISRYxxo0Kn1DICJV2lZ0
+	tU0/rHMc+wx5MNRgYGOt+uJAvkqOr/PbtuKEv4Dty5mCf1MibSmZjiNPzTZvQhWY1PE=
+X-Gm-Gg: AZFdTZc+nRwp0Px/AoKG0qn+zIe+uhnVzLl+fARd+Nfd/oqKl/rS4qsGN3mb9MX+4IN
+	N6MKsplU9+ULLRdQEI0EhYmo4880ZPb8MjgCd0y7f0W7Pyio8U3lAoDaEMYAnEK9gZoLfJn7esl
+	cKjM6yWcQ6tOSoBXXUYspungLJMd9aJn/PmSv+VBRT+jggA6/xBrG92q5ovrMJQA0QFx2aZHwxZ
+	N4ldid5I041wap8I05GilsXrI38y/vD+51CQGQda38P5Wz+bk+uinbvw29ogar/0+DyzSK8D/E8
+	rj6i7nPmxOGjxS6Qt92Lq6Lps0TAB/UCL0RXLt6OXAlEX2bwsEc8jkBbLSKLzSWxo74q65bjZRh
+	aS2XeV0ZiyEJwlMrGFKAi8J/qXFVZzr7DlyI9aBFHQ+46YuUPwlYJwkJCARAU2ugWy/KDikt5ux
+	DBrBQv87gDCBZQfZKkydhE4w2PGX3ls9vjFKLKeo4ZD2UwSsz3/k5ysKQS7sJQVbU1ISDAbhvAj
+	lyh7wKaILfnwTY0Swq6SOkKeluEGmEOStRkPZTOJfT+gtDEZH4FQ8F41sjeSzCi046E6pRlPTaB
+	huQLRjavYZVc2LlaB8gc6hVoI/MjuIc0zMmVs9Ls0qvj1seg5EIAGfqVNgu3hIWYQlnMc0DSu3G
+	gfPkhYEkNiqnKvObcNpNcxRt9FA+OmIZfNu/ZW+w=
+X-Received: by 2002:a17:907:c613:10b0:c5a:965e:915a with SMTP id a640c23a62f3a-c5a965e92admr14458566b.40.1798627396899;
         Wed, 30 Dec 2026 02:43:16 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 30 Dec 2026 02:43:16 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:43:08 +0000
-Subject: [PATCH v2 03/15] scsi: ufs: core: mask MCQ IAG interrupt with
- quirk
+Date: Wed, 30 Dec 2026 10:43:09 +0000
+Subject: [PATCH v2 04/15] scsi: ufs: core: export MCQ IAG register helpers
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-blazer-ufs-v2-3-e7a333deffb9@linaro.org>
+Message-Id: <20261230-blazer-ufs-v2-4-e7a333deffb9@linaro.org>
 References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 In-Reply-To: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -114,58 +113,96 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-ufshcd_mcq_make_queues_operational() masks only MCQ_CQ_EVENT_STATUS when
-UFSHCD_QUIRK_MCQ_BROKEN_INTR is set, leaving MCQ_IAG_EVENT_STATUS
-enabled on the legacy UFSHCI interrupt line.
+ufshcd_mcq_read_mcqiacr() and ufshcd_mcq_write_mcqiacr() are kept
+private to ufshcd-core and ufshci.h does not define the UFSHCI 4.0
+CQxCFG register (offset 0x34) or its IAG assignment fields, forcing
+modular host drivers that wire per-queue interrupt aggregation groups
+to duplicate those definitions and MMIO helpers.
 
-Commit 98eff361647e ("scsi: ufs: core: Handle MCQ IAG events") added
-MCQ_IAG_EVENT_STATUS to UFSHCD_ENABLE_MCQ_INTRS without updating the
-UFSHCD_QUIRK_MCQ_BROKEN_INTR mask. Because ufshcd_config_mcq() calls
-ufshcd_mcq_make_queues_operational() after vops->config_esi(), hosts
-that route completions to dedicated per-queue wired IAG interrupts have
-IAGES re-enabled on the main interrupt line, causing duplicate handling
-on both lines.
+Define REG_CQCFG, CQCFG_IAG_MASK, and CQCFG_IAGVLD in ufshci.h, move
+the ufshcd_mcq_read_mcqiacr() and ufshcd_mcq_write_mcqiacr()
+declarations to ufshcd.h alongside the CQIS helpers, and export both
+functions.
 
-Mask MCQ_IAG_EVENT_STATUS alongside MCQ_CQ_EVENT_STATUS when
-UFSHCD_QUIRK_MCQ_BROKEN_INTR is set, and update the quirk comment.
-
-Fixes: 98eff361647e ("scsi: ufs: core: Handle MCQ IAG events")
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/ufs/core/ufs-mcq.c | 2 +-
- include/ufs/ufshcd.h       | 5 +++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ drivers/ufs/core/ufs-mcq.c     | 2 ++
+ drivers/ufs/core/ufshcd-priv.h | 2 --
+ include/ufs/ufshcd.h           | 2 ++
+ include/ufs/ufshci.h           | 6 ++++++
+ 4 files changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
-index 2b3de774474b..fe203a948bd2 100644
+index fe203a948bd2..7b9cf420a6b9 100644
 --- a/drivers/ufs/core/ufs-mcq.c
 +++ b/drivers/ufs/core/ufs-mcq.c
-@@ -384,7 +384,7 @@ void ufshcd_mcq_make_queues_operational(struct ufs_hba *hba)
- 	/* Enable required interrupts */
- 	intrs = UFSHCD_ENABLE_MCQ_INTRS;
- 	if (hba->quirks & UFSHCD_QUIRK_MCQ_BROKEN_INTR)
--		intrs &= ~MCQ_CQ_EVENT_STATUS;
-+		intrs &= ~(MCQ_CQ_EVENT_STATUS | MCQ_IAG_EVENT_STATUS);
- 	ufshcd_enable_intr(hba, intrs);
+@@ -277,11 +277,13 @@ u32 ufshcd_mcq_read_mcqiacr(struct ufs_hba *hba, int i)
+ {
+ 	return readl(mcq_opr_base(hba, OPR_CQIS, i) + REG_MCQIACR);
+ }
++EXPORT_SYMBOL_GPL(ufshcd_mcq_read_mcqiacr);
  
- 	for (i = 0; i < hba->nr_hw_queues; i++) {
+ void ufshcd_mcq_write_mcqiacr(struct ufs_hba *hba, u32 val, int i)
+ {
+ 	writel(val, mcq_opr_base(hba, OPR_CQIS, i) + REG_MCQIACR);
+ }
++EXPORT_SYMBOL_GPL(ufshcd_mcq_write_mcqiacr);
+ 
+ /*
+  * UFSHCI 4.0 MCQ specification doesn't provide a Task Tag or its equivalent in
+diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
+index 99f654b79035..f94084f7c118 100644
+--- a/drivers/ufs/core/ufshcd-priv.h
++++ b/drivers/ufs/core/ufshcd-priv.h
+@@ -78,8 +78,6 @@ void ufshcd_mcq_compl_all_cqes_lock(struct ufs_hba *hba,
+ bool ufshcd_cmd_inflight(struct scsi_cmnd *cmd);
+ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag);
+ int ufshcd_mcq_abort(struct scsi_cmnd *cmd);
+-u32 ufshcd_mcq_read_mcqiacr(struct ufs_hba *hba, int i);
+-void ufshcd_mcq_write_mcqiacr(struct ufs_hba *hba, u32 val, int i);
+ int ufshcd_try_to_abort_task(struct ufs_hba *hba, int tag);
+ void ufshcd_release_scsi_cmd(struct ufs_hba *hba, struct scsi_cmnd *cmd);
+ int ufshcd_pause_command_processing(struct ufs_hba *hba, u64 timeout_us);
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index fda437491eaa..c0f99c08e072 100644
+index c0f99c08e072..41431b4c690e 100644
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -764,8 +764,9 @@ enum ufshcd_quirks {
+@@ -1524,6 +1524,8 @@ void ufshcd_mcq_config_mac(struct ufs_hba *hba, u32 max_active_cmds);
+ unsigned int ufshcd_mcq_queue_cfg_addr(struct ufs_hba *hba);
+ u32 ufshcd_mcq_read_cqis(struct ufs_hba *hba, int i);
+ void ufshcd_mcq_write_cqis(struct ufs_hba *hba, u32 val, int i);
++u32 ufshcd_mcq_read_mcqiacr(struct ufs_hba *hba, int i);
++void ufshcd_mcq_write_mcqiacr(struct ufs_hba *hba, u32 val, int i);
+ unsigned long ufshcd_mcq_poll_cqe_lock(struct ufs_hba *hba,
+ 					 struct ufs_hw_queue *hwq);
+ void ufshcd_mcq_make_queues_operational(struct ufs_hba *hba);
+diff --git a/include/ufs/ufshci.h b/include/ufs/ufshci.h
+index c3537bb544ae..c3d6c3961e61 100644
+--- a/include/ufs/ufshci.h
++++ b/include/ufs/ufshci.h
+@@ -11,6 +11,7 @@
+ #ifndef _UFSHCI_H
+ #define _UFSHCI_H
  
- 	/*
- 	 * Some host raises interrupt (per queue) in addition to
--	 * CQES (traditional) when ESI is disabled.
--	 * Enable this quirk will disable CQES and use per queue interrupt.
-+	 * CQES/IAGES (traditional) when ESI is disabled.
-+	 * Enabling this quirk disables CQES and IAGES and uses per-queue
-+	 * interrupts.
- 	 */
- 	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= 1 << 20,
++#include <linux/bits.h>
+ #include <linux/types.h>
+ #include <ufs/ufs.h>
  
+@@ -98,8 +99,13 @@ enum {
+ 	REG_CQUBA		= 0x28,
+ 	REG_CQDAO		= 0x2C,
+ 	REG_CQISAO		= 0x30,
++	REG_CQCFG		= 0x34,
+ };
+ 
++/* CQxCFG - Completion Queue Configuration Register */
++#define CQCFG_IAG_MASK		GENMASK(4, 0)
++#define CQCFG_IAGVLD		BIT(8)
++
+ /* Operation and Runtime Registers - Submission Queues and Completion Queues */
+ enum {
+ 	REG_SQHP		= 0x0,
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
