@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798596843;
-	b=J/84Jua9ml/wJ61f1n9KVDCJYUGPrQ0SB0r/xQRn/bRxW+Y9yEAIDiwUwsB+k5LdIdVS
-	 ukYUGhXG13mxeWQQVGc8lO4aaYul/jZkTCK6c/bNErE7yXp1rk6zB7oy/X3lj0HM0eeTe
-	 pYhasz9kAma33d//20Jophlbh1pbletvkIHvVO92lySheg4NTGyfmb3hseRE9p49iAe9i
-	 r9ofnu4ed1treOrIsY1Pv4tzbIA40hbAZ9vwT1ice16NRbYyNGpcdYSZMiExei1yCqB9i
-	 1WQ5fRTF/OEdQh7kqWND+O/aKblWOiQUub8yM5p5IEdABBHvgftzm+rPG/v6c7KeZeQ==
+	t=1798596844;
+	b=fE7hSRQM97VtaQOuJKvfjOLxrWNQ9tz9rRXvzRgxujkNLEH6XqK+u46v/eVWZpplDkLO
+	 iIGyha6+CsYPgqw/LDJ8S6UHZ1jL69TWj1S/pXqBsCP9Tx0A7KPzJRiAxz36tFHJHumem
+	 fV88FmaC8r4YqsHYsr9bU7IKzlcWTWvx//2LfJP34+i+badoSa9EZO1mMgHvX2HIxBIjC
+	 UnK5rczRVT5XzxeZ7fWFdzaYdvvKBsSHETZjHXyncGBkDNBfBE0cYVdzrOfpMoiBrmQIC
+	 9p3v+XWWZISk//AwQrV44+ZRhLBsuI4EpSxj3HHNbYPduJC8i06uAxwXAtjciPuvZHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798596843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798596844;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dETswEi6vkAIDo+BMC5GbfpAq6jSUjq0Fzayo8iJQaY=;
-	b=1cdqRtimRPL8QxeBQjAwkt3/SQUqpJTdy4nJuys18x1qo0OGAyxQOMZWNzSRlPaU0yRe
-	 l7bbLyi30L6zd005Fm45SC7tNS112g5HAkqR5ECCr3TufC9+IYoNT5Ux8JG8t7qUnV22k
-	 Yk9tSRH4CRYgjzmoylMkg3DIwoCuzNr76uNdwivFnVcOO0X/Dzjjg3K0EMJc+vEUongRX
-	 NL0tAU2AE+9HuG01ZeielHe87Lrfhs0sjU4KNESq+9dMrUkX7Flsrfl2OUHmkty4gyCyO
-	 HpZS/H+uZ/rzrMYiPsI3ruwXLghSuCRu3MvyYGON9BGxeOCGpJ1nyvxW4WJ7KRXwowQ==
+	bh=Qvgzwm4Lp0Ddk8Ioop4SPju+cNmzfbQUPr7ShuvM85o=;
+	b=ms8xxGeMTykGyOsCxTw1Mxd8YKcmSkWU1e4Qwe9l+cxP1kyiAcCb1eW3kSQ4gM+xJo1C
+	 LtQH7M/Ovs3BFsrQeuJgkE7AvKz5hvuHM35C3xpOn40MG346Qd+wwhjxDtKU4reSHNLob
+	 8XU4iseUTo3qS3eQj1PZwlgKpTzv9YNqvWlkp924ecu0jQ8Cw/BRfqucJL73u1J1UkeVz
+	 smRYTFQ+jxvfVdfBxTK6IzhXGS237W7kjH3dd2xnrHn+6yoimoVGBrAobspkfjYn3gHZ8
+	 xHWA+IRIMPuItc1/Y+Hn88faBUgaJedH8T4wPvuYe3Of+4mHiaUdjCrnuMP1WrJrY1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jn3RkNMQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ow3rSngm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C504D606A685
-	for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 02:14:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DDF606A684
+	for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 02:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jn3RkNMQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25C9C1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ow3rSngm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00BF1F000DD;
 	Wed, 30 Dec 2026 02:14:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798596843;
-	bh=dETswEi6vkAIDo+BMC5GbfpAq6jSUjq0Fzayo8iJQaY=;
+	s=k20260515; t=1798596844;
+	bh=Qvgzwm4Lp0Ddk8Ioop4SPju+cNmzfbQUPr7ShuvM85o=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=jn3RkNMQmiEarMOWLwmx4myTlLMZRS8+Tk/rufFodYrQDilQFU2Z8qxGyxUC1D+aK
-	 lkU0nkd3F/l5mBG5XTEsDxIBYZa2vJoXeAgXiyGZs4Rnkyy0iC3Wpb6/2ztJWccc4G
-	 0csFxv0xRO63uC5qDGqYavnOHLdNbUVEoKJ1DqOaugHYYvzaL12KmLQmMYRWnWCgv+
-	 MnRxfG+4K0zMqHOd2wJBHRIbUG1QHHiFxVRpnkocj343dhmstLEvnaD8kp77mz/SmQ
-	 RD5ScPtLM5UaAjSibK4th6FWJGrsMXW+Zd1BPk8pfY+o5IhwsuTD+VbS/8ayTBI2cS
-	 Klb/+rVu6XFPw==
+	b=Ow3rSngmwlc1CMnmnQMw2mnIpFQLtixBaj6GtEaB1S4vDiDXA8gQel/zgNoT/Eiez
+	 /NhYDv6RppQ2OK2h1SWfEHPhowPV0nl6j4wPA9ZOFwA70slctIgSIS3iVR9OYpVcEG
+	 sHs1gknL3KHfskLud7B5roNRWomG0oIYKlX+Q3LvbQV4shmg/dPdwf4yg2SImwxnRk
+	 VLvTMvqhplnD43hCDtjtYDJ6dtl33KaGi4Fa/HIUUqBscwyLyRUl6R8xBpbQ2pdGCV
+	 sgn04cyj3VIAoeip7TG5IWa7nHgft2FbSlXORtTgW+AHAspIkCd1S4iqfhq9efY6dK
+	 5Q6UAV6HYgVkg==
 From: Damien Le Moal <dlemoal@kernel.org>
 To: "Martin K . Petersen" <martin.petersen@oracle.com>,
 	linux-scsi@vger.kernel.org
-Subject: [PATCH v3 3/5] scsi: sd: serialize sd_revalidate_disk()
-Date: Wed, 30 Dec 2026 11:13:57 +0900
-Message-ID: <20261230021359.617093-4-dlemoal@kernel.org>
+Subject: [PATCH v3 4/5] scsi: sd_zbc: always revalidate zones if depop support changes
+Date: Wed, 30 Dec 2026 11:13:58 +0900
+Message-ID: <20261230021359.617093-5-dlemoal@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261230021359.617093-1-dlemoal@kernel.org>
 References: <20261230021359.617093-1-dlemoal@kernel.org>
@@ -59,119 +59,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Most of the work done by sd_revalidate_disk() is done after calling
-queue_limits_start_update(), which serialize this work as the disk queue
-limits lock is being held. However, sd_read_cpr() and
-sd_zbc_revalidate_zones() are called outside of this lock, which leads to
-races for the configurations of these features with the other contexts
-that call sd_revalidate_disk() (e.g. sd_open(), cache_type_store(), and
-user initiated rescan with sd_rescan().
+Currently, blk_revalidate_disk_zones() is called only if a geometry
+change of an SMR disk is detected or if the remove and modify zones
+command is supported. Extend this to also include changes to the support
+for storage element management to catch drive configuration runtime
+changes, e.g. due to a firmware update.
 
-Solidify sd_revalidate_disk() and avoid any potential race updating the
-SCSI disk structure by introducing the revalidate_lock mutex to prevent
-the concurrent execution of sd_revalidate_disk(). To avoid reading a disk
-capacity without the revalidation lock held, the declaration of
-old_capacity is moved to where it is actually used, under the
-media_present condition.
+To do this, move the depop support flags from struct scsi_disk to struct
+zoned_disk_info so that changes to the feature support can be detected.
+Refactor sd_zbc_revalidate_zones() using the new helper
+sd_zbc_need_revalidate_zones() to test for the existing zone geometry
+changes, adding also storage element management support changes.
 
+With this change, the block layer also gets the chance to update its own
+view of the storage element management support to keep in sync with the
+device support.
+
+Fixes: 6f0c721cda6c ("scsi: sd_zbc: always revalidate zones for disks supporting head depopulation")
 Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
 ---
- drivers/scsi/sd.c | 15 +++++++++++----
- drivers/scsi/sd.h |  3 +++
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ drivers/scsi/sd.h     | 10 +++--
+ drivers/scsi/sd_zbc.c | 91 +++++++++++++++++++++++++++----------------
+ 2 files changed, 65 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index d4bb5a23ead3..92826d10bc79 100644
---- a/drivers/scsi/sd.c
-+++ b/drivers/scsi/sd.c
-@@ -840,6 +840,7 @@ static void scsi_disk_release(struct device *dev)
- 		ida_free(&sd_index_ida, sdkp->index);
- 	put_device(&sdkp->device->sdev_gendev);
- 	free_opal_dev(sdkp->opal_dev);
-+	mutex_destroy(&sdkp->revalidate_lock);
- 
- 	kfree(sdkp);
- }
-@@ -3847,12 +3848,13 @@ static void sd_revalidate_disk(struct gendisk *disk)
- {
- 	struct scsi_disk *sdkp = scsi_disk(disk);
- 	struct scsi_device *sdp = sdkp->device;
--	sector_t old_capacity = sdkp->capacity;
- 	struct queue_limits *lim = NULL;
- 	unsigned char *buffer = NULL;
- 	unsigned int dev_max;
- 	int err;
- 
-+	mutex_lock(&sdkp->revalidate_lock);
-+
- 	SCSI_LOG_HLQUEUE(3, sd_printk(KERN_INFO, sdkp,
- 				      "sd_revalidate_disk\n"));
- 
-@@ -3861,11 +3863,11 @@ static void sd_revalidate_disk(struct gendisk *disk)
- 	 * of the other niceties.
- 	 */
- 	if (!scsi_device_online(sdp))
--		return;
-+		goto out;
- 
- 	lim = kmalloc_obj(*lim);
- 	if (!lim)
--		return;
-+		goto out;
- 
- 	buffer = kmalloc(SD_BUF_SIZE, GFP_KERNEL);
- 	if (!buffer)
-@@ -3880,6 +3882,8 @@ static void sd_revalidate_disk(struct gendisk *disk)
- 	 * react badly if we do.
- 	 */
- 	if (sdkp->media_present) {
-+		sector_t old_capacity = sdkp->capacity;
-+
- 		sd_read_capacity(sdkp, lim, buffer);
- 		/*
- 		 * Some USB/UAS devices return generic values for mode pages
-@@ -3972,9 +3976,9 @@ static void sd_revalidate_disk(struct gendisk *disk)
- 		set_capacity_and_notify(disk, 0);
- 
-  out:
-+	mutex_unlock(&sdkp->revalidate_lock);
- 	kfree(buffer);
- 	kfree(lim);
--
- }
- 
- /**
-@@ -4582,6 +4586,8 @@ static int sd_probe(struct scsi_device *sdp)
- 	if (!sdkp)
- 		goto out;
- 
-+	mutex_init(&sdkp->revalidate_lock);
-+
- 	gd = blk_mq_alloc_disk_for_queue(sdp->request_queue,
- 					 &sd_bio_compl_lkclass);
- 	if (!gd)
-@@ -4725,6 +4731,7 @@ static int sd_probe(struct scsi_device *sdp)
-  out_put:
- 	put_disk(gd);
-  out_free:
-+	mutex_destroy(&sdkp->revalidate_lock);
- 	kfree(sdkp);
-  out:
- 	scsi_autopm_put_device(sdp);
 diff --git a/drivers/scsi/sd.h b/drivers/scsi/sd.h
-index 1b323a0e36b4..132a2a961fa1 100644
+index 132a2a961fa1..b6e776836403 100644
 --- a/drivers/scsi/sd.h
 +++ b/drivers/scsi/sd.h
-@@ -94,6 +94,9 @@ struct scsi_disk {
- 	struct device	disk_dev;
- 	struct gendisk	*disk;
- 	struct opal_dev *opal_dev;
+@@ -71,6 +71,10 @@ enum {
+  * struct zoned_disk_info - Specific properties of a ZBC SCSI device.
+  * @nr_zones: number of zones.
+  * @zone_blocks: number of logical blocks per zone.
++ * @depop_report_supported: true if device supports storage element report.
++ * @depop_modify_zones_supported: true if device supports remove storage element
++ *				  and modify zones command.
++ * @depop_restore_supported: true if device supports storage element restoration.
+  *
+  * This data structure holds the ZBC SCSI device properties that are retrieved
+  * twice: a first time before the gendisk capacity is known and a second time
+@@ -79,6 +83,9 @@ enum {
+ struct zoned_disk_info {
+ 	u32		nr_zones;
+ 	u32		zone_blocks;
++	bool		depop_report_supported;
++	bool		depop_modify_zones_supported;
++	bool		depop_restore_supported;
+ };
+ 
+ struct scsi_disk {
+@@ -162,9 +169,6 @@ struct scsi_disk {
+ 	unsigned	ignore_medium_access_errors : 1;
+ 	unsigned	rscs : 1; /* reduced stream control support */
+ 	unsigned	use_atomic_write_boundary : 1;
+-	unsigned	depop_report_supported : 1;
+-	unsigned	depop_modify_zones_supported : 1;
+-	unsigned	depop_restore_supported : 1;
+ };
+ #define to_scsi_disk(obj) container_of(obj, struct scsi_disk, disk_dev)
+ 
+diff --git a/drivers/scsi/sd_zbc.c b/drivers/scsi/sd_zbc.c
+index 42897cf4ffdb..3ee4bf8ab154 100644
+--- a/drivers/scsi/sd_zbc.c
++++ b/drivers/scsi/sd_zbc.c
+@@ -531,23 +531,22 @@ static int sd_zbc_check_capacity(struct scsi_disk *sdkp, unsigned char *buf,
+ static void sd_zbc_check_depop_supported(struct scsi_disk *sdkp,
+ 					 unsigned char *buf)
+ {
+-	/* Mandate support for reporting storage elements health. */
+-	sdkp->depop_report_supported =
++	sdkp->early_zone_info.depop_report_supported =
+ 		scsi_report_opcode(sdkp->device, buf, SD_BUF_SIZE,
+ 				   SERVICE_ACTION_IN_16,
+ 				   SAI_GET_PHYSICAL_ELEMENT_STATUS) == 1;
+-	if (!sdkp->depop_report_supported) {
+-		sdkp->depop_modify_zones_supported = false;
+-		sdkp->depop_restore_supported = false;
++	if (!sdkp->early_zone_info.depop_report_supported) {
++		sdkp->early_zone_info.depop_modify_zones_supported = false;
++		sdkp->early_zone_info.depop_restore_supported = false;
+ 		return;
+ 	}
+ 
+-	sdkp->depop_modify_zones_supported =
++	sdkp->early_zone_info.depop_modify_zones_supported =
+ 		scsi_report_opcode(sdkp->device, buf, SD_BUF_SIZE,
+ 				   SERVICE_ACTION_IN_16,
+ 				   SAI_REMOVE_ELEMENT_AND_MODIFY_ZONES) == 1;
+ 
+-	sdkp->depop_restore_supported =
++	sdkp->early_zone_info.depop_restore_supported =
+ 		scsi_report_opcode(sdkp->device, buf, SD_BUF_SIZE,
+ 				   SERVICE_ACTION_IN_16,
+ 				   SAI_RESTORE_ELEMENTS_AND_REBUILD) == 1;
+@@ -558,9 +557,9 @@ static void sd_zbc_print_zones(struct scsi_disk *sdkp)
+ 	if (sdkp->device->type != TYPE_ZBC || !sdkp->capacity)
+ 		return;
+ 
+-	if (sdkp->depop_modify_zones_supported)
++	if (sdkp->zone_info.depop_modify_zones_supported)
+ 		sd_printk(KERN_NOTICE, sdkp, "Depop modify zones supported\n");
+-	if (sdkp->depop_restore_supported)
++	if (sdkp->zone_info.depop_restore_supported)
+ 		sd_printk(KERN_NOTICE, sdkp, "Depop restoration supported\n");
+ 
+ 	if (sdkp->capacity & (sdkp->zone_info.zone_blocks - 1))
+@@ -791,7 +790,7 @@ static int sd_zbc_report_storage_elements(struct gendisk *disk,
+ 	struct sd_zbc_se_report rep;
+ 	int ret;
+ 
+-	if (!sdkp->depop_report_supported)
++	if (!sdkp->zone_info.depop_report_supported)
+ 		return -EOPNOTSUPP;
+ 
+ 	ret = sd_zbc_alloc_se_report(elements, *nr_elements, false, &rep);
+@@ -916,7 +915,7 @@ static int sd_zbc_remove_storage_element(struct gendisk *disk,
+ 	struct sd_zbc_se_report rep;
+ 	int ret;
+ 
+-	if (!sdkp->depop_modify_zones_supported)
++	if (!sdkp->zone_info.depop_modify_zones_supported)
+ 		return -EOPNOTSUPP;
+ 
+ 	/*
+@@ -1005,7 +1004,7 @@ static int sd_zbc_restore_storage_elements(struct gendisk *disk)
+ 	struct sd_zbc_se_report rep;
+ 	int ret;
+ 
+-	if (!sdkp->depop_restore_supported)
++	if (!sdkp->zone_info.depop_restore_supported)
+ 		return -EOPNOTSUPP;
+ 
+ 	/*
+@@ -1039,6 +1038,47 @@ const struct blk_se_ops sd_zbc_se_ops = {
+ 	.restore_elements	= sd_zbc_restore_storage_elements,
+ };
+ 
++static bool sd_zbc_need_revalidate_zones(struct scsi_disk *sdkp,
++					 bool *geometry_change)
++{
++	struct gendisk *disk = sdkp->disk;
 +
-+	struct mutex	revalidate_lock;
++	/*
++	 * If the zone size or number of zones has changed, revalidate.
++	 */
++	if (sdkp->zone_info.zone_blocks != sdkp->early_zone_info.zone_blocks ||
++	    sdkp->zone_info.nr_zones != sdkp->early_zone_info.nr_zones ||
++	    disk->nr_zones != sdkp->early_zone_info.nr_zones) {
++		*geometry_change = true;
++		return true;
++	}
 +
- #ifdef CONFIG_BLK_DEV_ZONED
- 	/* Updated during revalidation before the gendisk capacity is known. */
- 	struct zoned_disk_info	early_zone_info;
++	/*
++	 * If there was a change in the depop feature support, revalidate so
++	 * that the block layer can adjust the support exposure.
++	 */
++	if (sdkp->zone_info.depop_report_supported !=
++	    sdkp->early_zone_info.depop_report_supported ||
++	    sdkp->zone_info.depop_modify_zones_supported !=
++	    sdkp->early_zone_info.depop_modify_zones_supported ||
++	    sdkp->zone_info.depop_restore_supported !=
++	    sdkp->early_zone_info.depop_restore_supported)
++		return true;
++
++	/*
++	 * If remove and modify zones is supported, always revalidate the zones
++	 * to catch changes in the zone conditions.
++	 */
++	if (sdkp->early_zone_info.depop_modify_zones_supported)
++		return true;
++
++	/*
++	 * Nothing of interest change, so skip the rather slow call to
++	 * blk_revalidate_disk_zones().
++	 */
++	return false;
++}
++
+ /*
+  * Call blk_revalidate_disk_zones() if any of the zoned disk properties have
+  * changed that make it necessary to call that function. Called by
+@@ -1047,38 +1087,22 @@ const struct blk_se_ops sd_zbc_se_ops = {
+ int sd_zbc_revalidate_zones(struct scsi_disk *sdkp)
+ {
+ 	struct gendisk *disk = sdkp->disk;
+-	struct request_queue *q = disk->queue;
+-	u32 zone_blocks = sdkp->early_zone_info.zone_blocks;
+-	unsigned int nr_zones = sdkp->early_zone_info.nr_zones;
+ 	unsigned int flags;
+-	bool print_zones;
++	bool print_zones = false;
+ 	int ret;
+ 
+ 	/*
+ 	 * There is nothing to do for regular disks, including host-aware disks
+ 	 * that have partitions.
+ 	 */
+-	if (!blk_queue_is_zoned(q))
++	if (!blk_queue_is_zoned(disk->queue))
+ 		return 0;
+ 
+-	/*
+-	 * If the zone size and number of zones has not changed, and the disk
+-	 * does not support depopulating heads, skip the rather slow call to
+-	 * blk_revalidate_disk_zones().
+-	 */
+-	if (sdkp->zone_info.zone_blocks == zone_blocks &&
+-	    sdkp->zone_info.nr_zones == nr_zones &&
+-	    disk->nr_zones == nr_zones &&
+-	    !sdkp->depop_modify_zones_supported)
++	if (!sd_zbc_need_revalidate_zones(sdkp, &print_zones))
+ 		return 0;
+ 
+-	print_zones =
+-		sdkp->zone_info.zone_blocks != zone_blocks ||
+-		sdkp->zone_info.nr_zones != nr_zones ||
+-		disk->nr_zones != nr_zones;
+-
+-	sdkp->zone_info.zone_blocks = zone_blocks;
+-	sdkp->zone_info.nr_zones = nr_zones;
++	memcpy(&sdkp->zone_info, &sdkp->early_zone_info,
++	       sizeof(sdkp->zone_info));
+ 
+ 	flags = memalloc_noio_save();
+ 	ret = blk_revalidate_disk_zones(disk);
+@@ -1163,6 +1187,7 @@ int sd_zbc_read_zones(struct scsi_disk *sdkp, struct queue_limits *lim,
+ 	return 0;
+ 
+ err:
++	memset(&sdkp->early_zone_info, 0, sizeof(sdkp->early_zone_info));
+ 	sdkp->capacity = 0;
+ 
+ 	return ret;
 -- 
 2.98.0
 
