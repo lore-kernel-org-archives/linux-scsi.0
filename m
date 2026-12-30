@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619660;
-	b=xlb7Iy13veUv/66Ky5xY71ETdoe752JO+R/hM3d39FzW+6X89cePeDLpuP7Iwqyxv/xP
-	 sFAqDV72UqIjwCJ70wJh6s2kX2GGTodTJxzMq/oh9xyzvOcVrKf1jGRyjs+u+p1eGSibE
-	 fV8Id9ZwcSav26RGseF5QD3AvZ9eQwmPouc966g0xbpx+8pYk8t7OeZZddDGJarEsbbUo
-	 PFIi3MmvjaKmJLbR8ov3B3J7uy7/U4aITAFLp1UZ9hTOWGiJtSFA7nnDR+2zCEWqJUlwv
-	 N9rtN4h17xlWG6PfHjo4ZdnVaVnWBhXiemEpjoNLK+HFDY+7yLFG7C2MmVtzF7Ht43A==
+	t=1798619697;
+	b=KdS3rV87MDXq2ML/9DWhqYV621qYXN08lxSWFUOh244s20kbrHXeM/QIvXYy0W6lYpi/
+	 OpkDWA/FtY1BqDG30LeaLiaGmLPWablTqP/fKtXjPZa8+2tnE1PxFZGPt3m0W7FCYOcTL
+	 PVGTHXTF7eWLCNOeZrQ+DGwnKcSq6AXcaQhayWlauxJLibpf82E7bsNIreELTCrpeh0/N
+	 ItKX9wWn2G/IVzA95pjcN/H9kYhHw9Eja1h9/441vFHD8rFm8abLOTSkyqh/MZDEC1Pfm
+	 UQRwEjkbunxIponp3eJqFeIUhuzy/W07w9CFmyZv0K0eMWc69eSJkzfzezOJSFI2qhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619660;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:Message-Id:X-Coremail-Antispam:X-Originating-IP:Date:
-	 X-CM-SenderInfo;
-	bh=4ytoY2UVNRkffXeH9XgTZjKIzPyDbLL5HEe3d8suyd0=;
-	b=aWyxvlImG47wsrJ9bw9R9ffHNNeUk3vNEg7FQXoSNNvkvNOuonnlZr9QCKI1VLl39Y66
-	 FS1e+nsRbiG2euPyl3u0tYLlWlLUpfUDSmX1GoRUur+msuFKaUxrJ0ukFw/kiv7RrqBab
-	 GT02bDl8fJh4NXvhQgz4TPbYa7CF4A9NvQ+l/c1WVh0K+AbDP2M1HU6/w3UFUR6Y0QnoU
-	 r74DbMhOEnCkZOYuRjZVuXcBZGHSuhrS83GeMedwgKKXIdlLHu5I7o+GmGQFA7quLWyEA
-	 d7DnXA4wibqCSjTjNoZOlKAglvKzJX6xxtkanBTJ7A6XJC69XhEEK/6DFkWgP62FXwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619697;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=6b4hJNxkUDQk+5OPlpTYGqFCojZpOk6Ad4oxhoaPVYE=;
+	b=ejGxhgdfLM0hp7rQ/m7/4G4dcRIxE4uHT0EId04MzBp2b7p46UOH3QaLmzNzno2gS6QG
+	 CzKJnc1bhGQ40DitGgVXZ2oW5rAXhzLSOW9N//E8nX4lJNEgYFp1GTRM4vPhzVJdFQHPi
+	 EXtVQz+/uAlpCXGiemgcyjqMxPjiuVTR95fpFYBb5y5Be48qxMjbJEpewXL2eoXoi7V7R
+	 Ofa/6W593qqRLapAAo5RJ9S1Mls03Tj/Xqv9I2KVDpIfzCrxfle96hLpWFa00yEIU2R8U
+	 SzxAifL0PQfaJXN6OzXkPUuAXXCEJ8SaD5+TvvWe8gfawrZCzuwJC99kzIt8tQKMpfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jzrQST8e;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=pass header.from=leap-io-kernel.com;
+	spf=pass smtp.mailfrom=leap-io-kernel.com;
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=gcbi2w3Z;
+	arc=none smtp.remote-ip=103.126.93.186
+Received: from mail-m93186.xmail.ntesmail.com (mail-m93186.xmail.ntesmail.com [103.126.93.186])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD95606A335
-	for <linux-scsi@vger.kernel.org>; Wed, 30 Dec 2026 08:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD95606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4079606A682;
+	Wed, 30 Dec 2026 08:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4079606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jzrQST8e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Content-Type:MIME-Version:
-	Message-Id:Date; bh=4ytoY2UVNRkffXeH9XgTZjKIzPyDbLL5HEe3d8suyd0=;
-	b=jzrQST8eLwnM91ER15i5MqLmpx0e4pbIQdR2kIb308i2tAT2uJ1w1X+2Fai+4n
-	P1WtLjZZXGPYBtIys1v4pT6N/Ff65zysjH250CNrQBeDLtaPjzHHekHMvEDlPiyA
-	R7czFH12oHAnzk25bu3WaZ66bR/fw6PKNKNp7JVXbXqOA=
-From: Yao Zhang <zhangyaohao@163.com>
-To: linux-scsi@vger.kernel.org
-Cc: Saurav Kashyap <skashyap@marvell.com>, Javed Hasan <jhasan@marvell.com>,
- GR-QLogic-Storage-Upstream@marvell.com, Mike Christie <michaelc@cs.wisc.edu>
-Subject: [RFC PATCH v2] scsi: bnx2fc: clear ISSUE_RRQ before dropping the
- retire-queue reference
-In-Reply-To: <6B34BC68.4E712C.00008@m16.mail.163.com>
-References: <6B34BC68.4E712C.00008@m16.mail.163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=gcbi2w3Z
+Received: from localhost.localdomain (unknown [222.130.22.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72b8ead7b;
+	Wed, 30 Dec 2026 16:34:45 +0800 (GMT+08:00)
+From: Dongdong Hao <doubled@leap-io-kernel.com>
+To: James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: dlemoal@kernel.org,
+	hare@kernel.org,
+	doubled@leap-io-kernel.com,
+	yjzhang@leap-io-kernel.com,
+	kezijie@leap-io-kernel.com,
+	baikefan@leap-io-kernel.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/5] scsi: leapraid: Fix MSI-X CPU mapping
+Date: Wed, 30 Dec 2026 16:34:40 +0800
+Message-Id: <20261230083443.464248-3-doubled@leap-io-kernel.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261230083443.464248-1-doubled@leap-io-kernel.com>
+References: <20261230083443.464248-1-doubled@leap-io-kernel.com>
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -59,78 +62,50 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PSgvCgDHKhrzwTRrbEnCNw--.61610S2
-Message-Id:<6B34C1F5.59A1FA.08739@m16.mail.163.com>
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF1rCrW7Aw1rWrW5JrWkZwb_yoW5Gr1xpa
-	nYqFyYkr1kAr4Ykr4UtF15Z3WrZ3Z5ArZ8GFyrZayFkw1UAr15KF18KFyFqF1DArs5Zw4I
-	qFWFvwn5ZFWj9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jO5rxUUUUU=
-Date: Wed, 30 Dec 2026 16:33:57 +0800 (CST)
-X-CM-SenderInfo: x2kd0wx1drxtrr6rljoofrz/xtbC7RWVgGs0wfVP2wAA3S
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2c61660b203aekunm37e18f50a6778
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGB5IVh1PHh9DQk5CGRhPQ1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
+	tISkpCTVVKS0tVSkJZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=gcbi2w3ZxPkiuo/Br4q+i4XuzGdxFn9oZfVp+l1DTueBNi+cU9pfbIjWi0I9rtsmH/7vUVl41bIZSUK39gahZXHu4625oSbfdeEK3oJbAV3+ou5tBL8hOYUvvSluwKvSGTY91e/I4uc1y7fP/TMm7TEf21ODZKMxkNB2uaEZnFftcbgMAcOJDmx0blJgImRPDNKha6bHJeHraNC8PTXpiIN3HRtrEN19EitmVXwmvAD7YOUtOvJYH1tv3wQFp0dD9sebI00Spc+uQHdGZExIYptPGGDH5OjRKg5AEPEm9+Ld/Sx/yrnd235IYCXrkX6m+bDV4wLTsIC0B/oGa1kCCw==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=6b4hJNxkUDQk+5OPlpTYGqFCojZpOk6Ad4oxhoaPVYE=;
+	h=date:mime-version:subject:message-id:from;
 
-bnx2fc_flush_active_ios() walks the retire queue and, for every request
-whose timeout work was still armed, drops the timer's reference with
-kref_put(&io_req->refcount, bnx2fc_cmd_release). Only afterwards does it
-execute
+The current MSI-X reply queue mapping only considers online CPUs.
+CPUs that are offline during initialization are left unmapped and
+default to reply queue 0 when brought online.
 
-    clear_bit(BNX2FC_FLAG_ISSUE_RRQ, &io_req->req_flags);
+Iterate over the entire IRQ affinity mask to ensure that offline
+CPUs are also mapped to their corresponding reply queues.
 
-The timer hold can be the last reference. bnx2fc_cmd_release() then
-takes io_req off the retire queue and puts it back on its per-CPU free
-list (cmd_mgr->free_list[index]) under free_list_lock. The flush holds
-tgt->tgt_lock, but bnx2fc_cmd_alloc() takes from that free list under
-free_list_lock only, and it resets req_flags, so the request can be
-handed out again before the clear_bit() runs on it.
-
-The window needs the timeout work to be armed at flush time (an ABTS/RRQ
-sequence pending) and no other holder of the request, e.g. a session
-reset or target removal racing with the error-handler timeout.
-
-Found by inspection; I have no bnx2fc hardware and have not reproduced it.
-
-Clear the flag before the put. The flag is otherwise handled by the
-timeout work, which takes tgt_lock first and so cannot run between the
-two statements; the only change is the order relative to the put.
-
-Fixes: 853e2bd2103a ("[SCSI] bnx2fc: Broadcom FCoE offload driver")
-
-Signed-off-by: Yao Zhang <zhangyaohao@163.com>
-v2:
-- Fix function name typo in commit message: bnx2fc_alloc_cmd() -> bnx2fc_cmd_=
-alloc() (noted by Sashiko AI review).
-
+Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
+Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
 ---
- drivers/scsi/bnx2fc/bnx2fc_tgt.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/scsi/leapraid/leapraid_func.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/drivers/scsi/bnx2fc/bnx2fc_tgt.c b/drivers/scsi/bnx2fc/bnx2fc_tg=
-t.c
-index e6942cb6cae6..06c5328b2594 100644
---- a/drivers/scsi/bnx2fc/bnx2fc_tgt.c
-+++ b/drivers/scsi/bnx2fc/bnx2fc_tgt.c
-@@ -243,6 +243,13 @@ void bnx2fc_flush_active_ios(struct bnx2fc_rport *tgt)
-=20
- 		BNX2FC_IO_DBG(io_req, "retire_queue flush\n");
-=20
-+		/*
-+		 * The timer hold dropped below may be the last reference,
-+		 * and bnx2fc_cmd_release() then hands io_req back to the
-+		 * free list, so touch its flags before the put.
-+		 */
-+		clear_bit(BNX2FC_FLAG_ISSUE_RRQ, &io_req->req_flags);
-+
- 		if (cancel_delayed_work(&io_req->timeout_work)) {
- 			if (test_and_clear_bit(BNX2FC_FLAG_EH_ABORT,
- 						&io_req->req_flags)) {
-@@ -254,8 +261,6 @@ void bnx2fc_flush_active_ios(struct bnx2fc_rport *tgt)
- 			}
- 			kref_put(&io_req->refcount, bnx2fc_cmd_release);
+diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
+index 1c5ba04b79ad..6bc95b367929 100644
+--- a/drivers/scsi/leapraid/leapraid_func.c
++++ b/drivers/scsi/leapraid/leapraid_func.c
+@@ -7032,13 +7032,9 @@ static void leapraid_map_msix_to_cpu(struct leapraid_adapter *adapter)
+ 			goto out_apply_irq_affinity;
  		}
+ 
+-		for_each_cpu_and(cpu, affinity_mask, cpu_online_mask) {
+-			if (cpu >= adapter->notification_desc.msix_cpu_map_sz)
+-				continue;
 -
--		clear_bit(BNX2FC_FLAG_ISSUE_RRQ, &io_req->req_flags);
++		for_each_cpu(cpu, affinity_mask)
+ 			adapter->notification_desc.msix_cpu_map[cpu] =
+ 				int_rq->rq.msix_idx;
+-		}
  	}
-=20
- 	BNX2FC_TGT_DBG(tgt, "IOs flushed =3D %d\n", i);
---=20
-2.47.3
+ 	return;
+ out_apply_irq_affinity:
+-- 
+2.25.1
 
