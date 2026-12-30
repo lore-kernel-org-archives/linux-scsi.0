@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798634206;
-	b=t/mu8Mv+g77PTPvIlrd+l1DeyIsPTf+9HNx5Hk1zfc+2dXNk15Tjbj8XuQwHJvVUOfFz
-	 Lv6PpcxinaR6gVnOdOJyi12wRCRoEI50kbgB8Grmo8cebutkEXOh87sFj6zCtpAXIFVjx
-	 Ro/IhSj6NbGmVS7O5qoepaW0kP3Ro0q3TsnmDRxpurtM58gUW2cSpdy28v52Q2kOJf/X5
-	 FiTTG0HX0rt8zxH9z0cylsjgn/BmGNxsBzykXRjKPkkvH7NNLTBUgsXGg6lXO8cTv4kf0
-	 rjpT0KRbWuMjTdILIBFc6F6a0Pq1nhKpEl+cSr6DYJ51NPVzts6/8+CZw7ykUsFkipg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634206;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
-	b=jngacRANqRxY6y4LUz5b0rMliAzwXdBAqnRStdLJFDId1Ge0LK1X1PbMYAFUXjQ7WHYl
-	 DKwWLkUIEoBbdkcHw/yaDHajN1M1QXEv6qVcu+ohQo6hWf7viAdVGguvr64xxJZgaUDrk
-	 2mjT896EM6GUALKAzNPUIC/79KYGTzXf1TwuABG2MChtIdeyhLPoprIdhZQBi6lu+/85m
-	 01aV1TqQoxpS+KP3MR5lFtKXABmAnBVm95hAH+WTtOu6lPh66l2vOQULw02bDAkHRCSwi
-	 RQM1dGb/Dye2/bjbqCjrdq/Y2J7yx/r31LIGguIfLLGZkGDVXfZRq6uFshD3g+i8h+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI7baBnT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798635172;
+	b=zVkUzImxI20JpY40JRrqOHyZjBlN9pO7fpNIJOvHGxZSwr+kd2ff5gLEFzpvCp7GN8Mw
+	 TW/U3jGPCiVv011VhT6/iHDSBBaXeycdTi+aIL8LiBQyJ4WCp+qzi9m+yZN/bItFNuPlz
+	 gI0cjPg4+SBRLUALMkMGoDUcyRGLHAOa83Usq3U4YLtlOcQ++jjbzRkXZyiUmYCCGtbaJ
+	 bWyzs7aWYRDr8wMbBDE8wmZ1R+tUR5ZBjfD2Rz1MDlreldZhskBTH8hAW45LcU6bopRA6
+	 J9UEoWRIxojS4V6W8ly1C/kD/yQrBh59BNg2/uH5ySfvUQP0EUqYdtLszpjXTgVc0Dg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635172;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LMQsPhW18PmJPks47uS2aREaIRrOuQ7srx2c/RAy57M=;
+	b=P3OKGKUfjZAhhKbOJOPyoVr9exe9qmI6PXJX1N6sewr4wnNdw+QsH3v/c0/ruYVLzS/4
+	 Yvtet0OlQDHj5O3uV4etamBSb6BdcSgvScTZCLoJhwWXuLd4PPXqFObVQv5E0lVks3rmk
+	 pPpd7c1H+uAmqyzDKFwM0bqGC6nn0WrLuTPGuUp6IKhdsVHXy0yFzIZZYvCVmVfznK2sE
+	 Ry99cun3Ustq6jfzMAKcPFcRQyYA1VYSPkTd9lyVnN8EH4xofA6TTc0GCNoY+DGq1e7vm
+	 FK7YCY1cSR9Sicfnu7KwQhPWyIr5O15dIb3vOmIqNYytf58ztskci8kezOkNgrnMZaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvGcV12t;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B3B606A682;
-	Wed, 30 Dec 2026 12:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7965B606A31F;
+	Wed, 30 Dec 2026 12:52:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI7baBnT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798634206;
-	b=Nc+PpsMbp8tGwBbDcbvUcK4mTHuBhIcpYtAXlzqkFEpfNBlRkXCmWWXBUXY+vgBIEhJ1
-	 6xyF7jYvkCwfsAIkb6UthYyUM1txbOslxWIAYvHxYr0/oW3WrBqM0wJdUGirdxwKCA0/1
-	 hzNJapIVFW6kSrUSIRv0Eq9CAPdSTVTOoefS3s55Q7S7ZMKsixIy3zk4xCjx9fD4WI+dq
-	 s47DnIS88PWOBgJUpqTw4x01qGdsSv/WOfRCIp+QVkUgUeynRvg06cwCxLXKMWVDfOKel
-	 oCEmzkRJFEPoVarwpwwcjqIRX8tfI1+xpPL8SpkHPj/roVE4QPRHX3Bnj4uzoypbn4Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798634206;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
-	b=CU1kNGWUff4rWcoOp+8xG+qlp7hIFS4w8D8yj+sgN6zk8bTAHYhmy+uw53DLZQMIXEMb
-	 C//NDW6lQXYHOnceWQX8salZwnsBVzeMduAhhsZYtlNq6kkx3Edb6Ta4HLYU4Pmpmk6Kk
-	 qMvnIXzf20Hgxy/fedTvylyV7Y2DMSiL0fUA33mtW566m6AEpGjDYQk+OB1W5hlBkTGDJ
-	 5JTDaNV5vHc9zqOmEthSDUrq8V9JRd9cwR7S8Ublzzn8Bwpr0Aufs8O0RdkEryWV+nGkL
-	 PeqjVrl6pX1R+HzcuD+QgJZSTIsRH0TLak5FBlYfDYRevgQaFprRM+p3LEHNZHAxiPw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8E27A1F000DC;
-	Wed, 30 Dec 2026 12:36:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvGcV12t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5D71F000D9;
+	Wed, 30 Dec 2026 12:52:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798634206;
-	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SI7baBnTb2qVf3Ltbi6FQh9q02hqzz3GH0TOGSZX/QZ7m44xhM8Ok9wn4gVX7k5Aw
-	 r9HHnB07nERyAnqLb1vkty1AiN3Ay+1NIW++VJ6qd1O1ExQnzDkmBRWy9lFBT52x2q
-	 /ZlRpDm526SDmHlmw9uwy/DDE0A48dYws5/HfS2aOQMpXzBFfw5UYcfnQV7Vo5oJCv
-	 sJnl7xeaXf2oTRqPSaLwKIuZP0Uym7g8PYeKFcD88od20BxmnHKTXK2fP3r3K+c5WB
-	 4nuiJ2Hz6Xf3jkVbW0fyBMJDgC2Lu26ky4q1mTq55Z6oZPGkzxODkrLcMvGikqj45B
-	 GHroOoBS7a77g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A8F158B33;
-	Wed, 30 Dec 2026 12:36:45 +0000 (UTC)
-From: Sirius Crimson via B4 Relay <devnull+crimson1984.foxmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 20:36:38 +0800
-Subject: [PATCH 2/3] scsi: ufs: propagate HCE, ICE, and Hibern8 enable
- errors
+	s=k20260515; t=1798635172;
+	bh=LMQsPhW18PmJPks47uS2aREaIRrOuQ7srx2c/RAy57M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VvGcV12tCRvYfXHx3rmleR9p+TmvOwZxPIzsjjX8pfiCiPatIMjOKfNRgCUlGmjNm
+	 LzAz51A/JPYzZnoGW38Wj810vA24MLAcNHXbo6PGP5sc3WVSXZoTdzQuYWudgHd4yM
+	 fikyVkRLXXnFXUfBSMdAltXB+E0CSQnWFFxehNxoiH8ZPnFCcg5S85JhGs8nZvlDmW
+	 S9dLhII/Owtg9JCDyHnD1oZJMTO+6+B78Vibqs1e55YlgAa3SfkLvHAzMKbI89rnAa
+	 KbsKS8DVhgtnYoolagdB9M0k2ZnVfBtxiAZvWXme3P8B4b67UND/HuYZQVNQQUU/lD
+	 gizbWUwnLbK3g==
+Message-ID: <sashiko-outbox-292816@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] scsi: ufs: propagate OPP and clock scaling errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sirius Crimson" <crimson1984@foxmail.com>
+Cc: linux-scsi@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-3-dd133bd72a8e@foxmail.com>
+References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
+ <20261230-ufs-mcq-qcom-fixes-v1-3-dd133bd72a8e@foxmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -83,184 +60,230 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-ufs-mcq-qcom-fixes-v1-2-dd133bd72a8e@foxmail.com>
-References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
-In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
- Stanley Jhu <stanleyjhu@google.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, Sirius Crimson <crimson1984@foxmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798634198; l=5296;
- i=crimson1984@foxmail.com; s=20261230; h=from:subject:message-id;
- bh=UxXXWNJ0ok7fKl99zZo0KMz1ZuXC3QZqFggiVdB3qGU=;
- b=4krJWoJsCNcpteU4WQJBqWLmgtbUsWigLJOEbsZI62gOZzp+QQVJtdAK6Rd96r8luLPWfK3fV
- 0F7VcN23lwXCHFCX2UNEd1/4UWxaJ44wjHspgJskLRujkyEfmu7L+Fl
-X-Developer-Key: i=crimson1984@foxmail.com; a=ed25519;
- pk=Vh5nVWrfRy/LcI5rN1cHSVP6EOgYk0snlrCyp5JKRIo=
-X-Endpoint-Received: by B4 Relay for crimson1984@foxmail.com/20261230 with
- auth_id=2052
-X-Original-From: Sirius Crimson <crimson1984@foxmail.com>
-Reply-To: crimson1984@foxmail.com
-Content-Transfer-Encoding: 7bit
+Date: Wed, 30 Dec 2026 12:52:51 +0000
 
-From: Sirius Crimson <crimson1984@foxmail.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] scsi: ufs: ufshcd_scale_clks() forces EH while
+  pm_op_in_progress is set
+- [Medium] scsi: ufs: positive UIC/UPMCRS status propagated to sysfs
+  from Hibern8 exit
+- [Low] scsi: ufs: commit message omits Fixes trailers for repaired bugs
+- [Low] scsi: ufs: unlocked read of hba->ufshcd_state in
+  ufshcd_devfreq_scale()
+- [Low] scsi: ufs: unlocked read of devfreq->previous_freq in
+  ufshcd_scale_clks()
+--
 
-Host-controller enable and inline crypto engine (ICE) setup paths drop
-failures and leave the controller or ICE in an inconsistent state:
+commit a68e50292f4815513f960ec9f78b74e440a5d500
+Author: Sirius Crimson <crimson1984@foxmail.com>
 
-- ufshcd_hba_execute_hce() and ufshcd_hba_enable() discard errors from
-  ufshcd_vops_hce_enable_notify() on both PRE_CHANGE and POST_CHANGE.
-- ufs_qcom_ice_enable() drops qcom_ice_enable() return values, and
-  ufs_qcom_hce_enable_notify() and
-  ufs_qcom_fw_managed_hce_enable_notify() ignore the ICE enable and
-  Hibern8 check results.
-- ufs_qcom_check_hibern8() returns the raw positive TX_FSM_STATE value
-  instead of a negative errno when the link fails to reach Hibern8.
+> scsi: ufs: propagate OPP and clock scaling errors
+>
+> Clock-scaling error paths across ufshcd and ufs-qcom drop failures and
+> can leave the link stuck in Hibern8 with inconsistent timers:
+>
+> - ufs_qcom_opp_freq_to_clk_freq() returns 0 on lookup errors instead of
+>   a negative errno, preventing callers from aborting scaling.
+> - ufshcd_scale_clks() continues without forcing error recovery after a
+>   partial rate change or after a POST_CHANGE failure (such as a failed
+>   Hibern8 exit), and assumes hba->devfreq is non-NULL when rolling back
+>   OPP rates.
+> - ufshcd_devfreq_scale() ignores signed errors from
+>   freq_to_gear_speed() and attempts gear rollback even when the host is
+>   no longer operational.
+> - ufshcd_host_reset_and_restore() ignores ufshcd_scale_clks() failures,
+>   and ufs_qcom_clk_scale_notify() drops ufshcd_uic_hibern8_exit()
+>   errors.
+>
+> Propagate these errors end to end:
+>
+> - Return signed long errnos from ufs_qcom_opp_freq_to_clk_freq() and
+>   handle them in ufs_qcom_cfg_timers(), ufs_qcom_set_core_clk_ctrl(),
+>   and ufs_qcom_freq_to_gear_speed().
+> - Change ufs_hba_variant_ops->freq_to_gear_speed() and its sole in-tree
+>   implementation (ufs-qcom) together to return int for bisectability.
+> - Force error recovery in ufshcd_scale_clks() when the host is active
+>   and either rate change or POST_CHANGE fails, and guard hba->devfreq
+>   during OPP rollback.
+> - Check UFSHCD_STATE_OPERATIONAL before rolling back gear on failed
+>   scale-down in ufshcd_devfreq_scale().
+> - Propagate ufshcd_scale_clks() errors in
+>   ufshcd_host_reset_and_restore() and ufshcd_uic_hibern8_exit() errors
+>   in ufs_qcom_clk_scale_notify().
+>
+> Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with ICE enabled).
+>
+> Codex was used to assist with drafting the patch and commit message;
+> the changes were reviewed and verified by the author.
+>
+> Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
 
-Propagate these errors end to end and return -ETIMEDOUT from
-ufs_qcom_check_hibern8() when TX_FSM_STATE is not TX_FSM_HIBERN8.
+[Severity: Low]
+This fixes several pre-existing bugs across ufshcd and ufs-qcom.  Should
+the commit message include Fixes tags for the introducing commits?
 
-Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with ICE enabled).
+  Fixes: 930bd77ebe3d ("scsi: ufs: core: Add OPP support for scaling clocks=
+ and regulators")
+  Fixes: 8c5bcb3daeef ("scsi: ufs: qcom: Map devfreq OPP freq to UniPro Cor=
+e Clock freq")
+  Fixes: 129b44c27c8a ("scsi: ufs: core: Enable multi-level gear scaling")
+  Fixes: a0cea83332ae ("scsi: ufs: ufs-qcom: Enter and exit hibern8 during =
+clock scaling")
+  Fixes: a3cd5ec55f6c ("scsi: ufs: add load based scaling of UFS gear")
 
-Codex was used to assist with drafting the patch and commit message;
-the changes were reviewed and verified by the author.
+[ ... ]
 
-Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
----
- drivers/ufs/core/ufshcd.c   | 16 +++++++++-------
- drivers/ufs/host/ufs-qcom.c | 24 +++++++++++++++---------
- 2 files changed, 24 insertions(+), 16 deletions(-)
+> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+> index 105a8bddbb3de..3c25df0e81dba 100644
+> --- a/drivers/ufs/core/ufshcd.c
+> +++ b/drivers/ufs/core/ufshcd.c
+> @@ -1201,16 +1201,29 @@ int ufshcd_scale_clks(struct ufs_hba *hba, unsign=
+ed long freq, bool scale_up)
+>  		ret =3D ufshcd_opp_set_rate(hba, freq);
+>  	else
+>  		ret =3D ufshcd_set_clk_freq(hba, scale_up);
+> -	if (ret)
+> +	if (ret) {
+> +		/*
+> +		 * A partial rate change can leave the link in Hibern8 with
+> +		 * inconsistent timers. Block dispatch before unquiescing.
+> +		 */
+> +		if (ufshcd_is_hba_active(hba))
+> +			ufshcd_force_error_recovery(hba);
+>  		goto out;
+> +	}
+> =20
+>  	ret =3D ufshcd_vops_clk_scale_notify(hba, scale_up, freq, POST_CHANGE);
+>  	if (ret) {
+> -		if (hba->use_pm_opp)
+> +		if (hba->use_pm_opp && hba->devfreq)
+>  			ufshcd_opp_set_rate(hba,
+>  					    hba->devfreq->previous_freq);
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 08cbba9aac97a223b6e378de23994f689979be82..105a8bddbb3de56be38335f1e5f51a9df4659b15 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -5218,7 +5218,7 @@ EXPORT_SYMBOL_GPL(ufshcd_hba_stop);
-  */
- static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
- {
--	int retry;
-+	int retry, ret;
- 
- 	for (retry = 3; retry > 0; retry--) {
- 		if (ufshcd_is_hba_active(hba))
-@@ -5228,7 +5228,9 @@ static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
- 		/* UniPro link is disabled at this point */
- 		ufshcd_set_link_off(hba);
- 
--		ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
-+		ret = ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
-+		if (ret)
-+			return ret;
- 
- 		/* start controller initialization sequence */
- 		ufshcd_hba_start(hba);
-@@ -5259,9 +5261,7 @@ static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
- 	/* enable UIC related interrupts */
- 	ufshcd_enable_intr(hba, UFSHCD_UIC_MASK);
- 
--	ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
--
--	return 0;
-+	return ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
- }
- 
- int ufshcd_hba_enable(struct ufs_hba *hba)
-@@ -5270,7 +5270,9 @@ int ufshcd_hba_enable(struct ufs_hba *hba)
- 
- 	if (hba->quirks & UFSHCI_QUIRK_BROKEN_HCE) {
- 		ufshcd_set_link_off(hba);
--		ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
-+		ret = ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
-+		if (ret)
-+			return ret;
- 
- 		/* enable UIC related interrupts */
- 		ufshcd_enable_intr(hba, UFSHCD_UIC_MASK);
-@@ -5286,7 +5288,7 @@ int ufshcd_hba_enable(struct ufs_hba *hba)
- 			return ret;
- 		}
- 
--		ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
-+		ret = ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
- 	} else {
- 		ret = ufshcd_hba_execute_hce(hba);
- 	}
-diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-index 47fc785612adac7dfa72678654deb4e7dff0f2bd..82db9cc4f35b29f049607dbe7cdeb5a7c9f16e6b 100644
---- a/drivers/ufs/host/ufs-qcom.c
-+++ b/drivers/ufs/host/ufs-qcom.c
-@@ -157,10 +157,12 @@ static void ufs_qcom_config_ice_allocator(struct ufs_qcom_host *host)
- 	ufshcd_writel(hba, config, REG_UFS_MEM_ICE_NUM_CORE);
- }
- 
--static inline void ufs_qcom_ice_enable(struct ufs_qcom_host *host)
-+static inline int ufs_qcom_ice_enable(struct ufs_qcom_host *host)
- {
- 	if (host->hba->caps & UFSHCD_CAP_CRYPTO)
--		qcom_ice_enable(host->ice);
-+		return qcom_ice_enable(host->ice);
-+
-+	return 0;
- }
- 
- static const struct blk_crypto_ll_ops ufs_qcom_crypto_ops; /* forward decl */
-@@ -317,8 +319,9 @@ static const struct blk_crypto_ll_ops ufs_qcom_crypto_ops = {
- 
- #else
- 
--static inline void ufs_qcom_ice_enable(struct ufs_qcom_host *host)
-+static inline int ufs_qcom_ice_enable(struct ufs_qcom_host *host)
- {
-+	return 0;
- }
- 
- static int ufs_qcom_ice_init(struct ufs_qcom_host *host)
-@@ -445,9 +448,9 @@ static int ufs_qcom_check_hibern8(struct ufs_hba *hba)
- 		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
- 				__func__, err);
- 	} else if (tx_fsm_val != TX_FSM_HIBERN8) {
--		err = tx_fsm_val;
--		dev_err(hba->dev, "%s: invalid TX_FSM_STATE = %d\n",
--				__func__, err);
-+		err = -ETIMEDOUT;
-+		dev_err(hba->dev, "%s: invalid TX_FSM_STATE = %u\n",
-+			__func__, tx_fsm_val);
- 	}
- 
- 	return err;
-@@ -639,8 +642,12 @@ static int ufs_qcom_hce_enable_notify(struct ufs_hba *hba,
- 	case POST_CHANGE:
- 		/* check if UFS PHY moved from DISABLED to HIBERN8 */
- 		err = ufs_qcom_check_hibern8(hba);
-+		if (err)
-+			return err;
- 		ufs_qcom_enable_hw_clk_gating(hba);
--		ufs_qcom_ice_enable(host);
-+		err = ufs_qcom_ice_enable(host);
-+		if (err)
-+			return err;
- 		ufs_qcom_config_ice_allocator(host);
- 		break;
- 	default:
-@@ -662,8 +669,7 @@ static int ufs_qcom_fw_managed_hce_enable_notify(struct ufs_hba *hba,
- 		break;
- 	case POST_CHANGE:
- 		ufs_qcom_enable_hw_clk_gating(hba);
--		ufs_qcom_ice_enable(host);
--		break;
-+		return ufs_qcom_ice_enable(host);
- 	default:
- 		dev_err(hba->dev, "Invalid status %d\n", status);
- 		return -EINVAL;
+[Severity: Low]
+Can this read of hba->devfreq->previous_freq race with
+devfreq_set_target()?
 
--- 
-2.47.3
+Now that ufs_qcom_clk_scale_notify() propagates ufshcd_uic_hibern8_exit()
+failures on POST_CHANGE, this rollback path is reachable from
+ufshcd_retrain_tx_eq() -> ufshcd_scale_clks(hba, ULONG_MAX, true).  That
+caller holds scan_mutex and clk_scaling_lock, but does not suspend
+devfreq or hold hba->devfreq->lock.
 
+CPU0 (devfreq_set_target)          CPU1 (ufshcd_retrain_tx_eq)
+lock(&devfreq->lock)
+  ufshcd_devfreq_target()
+    ... drops clk_scaling_lock
+                                   ufshcd_pause_command_processing()
+                                   ufshcd_scale_clks(...)
+                                     POST_CHANGE fails
+  devfreq->previous_freq =3D new_freq
+                                     read hba->devfreq->previous_freq
+                                       <-- data race
 
+This causes a data race with devfreq_set_target() and can roll back the
+OPP to a stale or torn frequency on 32-bit hosts before error recovery
+runs.
+
+> -		else
+> +		else if (!hba->use_pm_opp)
+>  			ufshcd_set_clk_freq(hba, !scale_up);
+> +		/*
+> +		 * POST_CHANGE may fail in ufshcd_uic_hibern8_exit(), leaving
+> +		 * the link stuck in Hibern8 while operational.
+> +		 */
+> +		if (ufshcd_is_hba_active(hba))
+> +			ufshcd_force_error_recovery(hba);
+>  		goto out;
+>  	}
+
+[Severity: Medium]
+Can calling ufshcd_force_error_recovery() here (and on the rate-change
+failure path above) race with an in-progress power management operation?
+
+Both paths check only ufshcd_is_hba_active(hba) and not
+!hba->pm_op_in_progress.  In ufshcd_err_handler(), when
+hba->pm_op_in_progress is set, eh_work bypasses host_sem and
+ufshcd_err_handling_prepare() and runs ufshcd_link_recovery()
+immediately:
+
+CPU0                  CPU1                   kworker (eh_work)
+ufshcd_devfreq_scale()
+  lock(devfreq->lock)
+  ufshcd_scale_clks()
+                      __ufshcd_wl_suspend()
+                        pm_op_in_progress =3D true
+                        ufshcd_clk_scaling_suspend()
+                          blocks on devfreq->lock
+  POST_CHANGE fails
+  ufshcd_force_error_recovery()
+                                             ufshcd_err_handler()
+                                               if (pm_op_in_progress)
+                                                 ufshcd_link_recovery()
+                                                 <-- concurrent reset
+
+This runs a full host and device reset concurrently with the clock-scaling
+unwind and suspend/resume path, risking controller or UIC state
+corruption.
+
+[ ... ]
+
+> @@ -1530,7 +1545,7 @@ static int ufshcd_devfreq_scale(struct ufs_hba *hba=
+, unsigned long freq,
+> =20
+>  	ret =3D ufshcd_scale_clks(hba, freq, scale_up);
+>  	if (ret) {
+> -		if (!scale_up)
+> +		if (!scale_up && hba->ufshcd_state =3D=3D UFSHCD_STATE_OPERATIONAL)
+>  			ufshcd_scale_gear(hba, old_gear, true);
+>  		goto out_unprepare;
+>  	}
+
+[Severity: Low]
+Does this read of hba->ufshcd_state need to hold hba->host->host_lock?
+
+Interrupt and error-handling paths such as ufshcd_schedule_eh_work()
+update hba->ufshcd_state under host_lock, and other readers like
+ufshcd_gate_work() acquire host_lock before checking it.  Reading it
+unlocked here is a data race and leaves a window where the state changes
+before ufshcd_scale_gear() runs.
+
+[ ... ]
+
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 82db9cc4f35b2..8d02cbf76ab02 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+
+[ ... ]
+
+> @@ -1993,7 +1997,7 @@ static int ufs_qcom_clk_scale_notify(struct ufs_hba=
+ *hba, bool scale_up,
+>  		}
+> =20
+>  		ufs_qcom_icc_update_bw(host);
+> -		ufshcd_uic_hibern8_exit(hba);
+> +		return ufshcd_uic_hibern8_exit(hba);
+>  	}
+> =20
+>  	return 0;
+
+[Severity: Medium]
+Can ufshcd_uic_hibern8_exit() return a positive hardware status code here?
+
+ufshcd_uic_hibern8_exit() -> ufshcd_uic_pwr_ctrl() returns positive
+UPMCRS status codes (such as PWR_REMOTE through PWR_FATAL_ERROR) or
+positive UIC command result codes on failure.  ufshcd_scale_clks() is
+documented to return < 0 on failure, and sysfs store paths such as
+ufshcd_clkscale_enable_store() ("return err ? err : count;") and
+devfreq's set_freq_store() propagate that positive value directly back to
+kernfs_fop_write_iter().
+
+kernfs then treats the failure status as a successful write(2) returning
+a positive byte count.  Converting a positive return value to a negative
+errno such as -EIO would preserve the error contract.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-ufs-mcq-qc=
+om-fixes-v1-0-dd133bd72a8e@foxmail.com?part=3D3
