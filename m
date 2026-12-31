@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709531;
-	b=FVMbFxM0K92Cp2eOyN2Iq6qm5dJ62W9C5k1/xGe6DQ1RLTOX/VGJ6HHOfFGFrrT1Ao/G
-	 7CIJJmx5xvzK96rZ05n+PhxB1MXwtYgZzvBvFWcVg5QUsXboAJ8Ojoz9h8v481pta+3Nm
-	 xqIie7Hsh4XwZyLNjpiumM0fxVDgcWvfLX58X2QXzE1R7vfXj6KXA9/snqX/3aAkS5BHA
-	 ToMZKeB9PGtO3cIq5fRlMvn9D6lWZPyunIfAwpTxyOAStpr39CSA+kZcMwXW/NRhic/u9
-	 Jl3NZhvKJfXJ0UCTF014HB3zETfX402vVVbnIgi/A9oG/IRo2FtNKD7MLhWe8yVaGNQ==
+	t=1798712972;
+	b=zSrSTwmIs+BtqFa/GesKNkm9CPKFbEzS1NJVYN5SHexpCKaCEKON6XMlYOAPYqiRt7qU
+	 MJJ6o7WlACxNb0B6llYg1xFGpkzEYbNHW4g0YltCGMWWXO9MHW1rJTNribdlco1gewvV8
+	 dbNHw7sS1JByzbQjZ6ReLzOQPpu+Dy85o9I4qjlaxBWFYsPF38LfrTcBdIUjXPtD0qwGy
+	 M8FsWoIFRg29EpLe/h+SeIHcUqSls/5jzPmS2N8CTj86/xW756LVrHIL8UWeq9QqbdM44
+	 HvqAX/5RKMy3tXfSK4nkpyqR3lDnKl1z4waszZSGKRmcSdkAJNZpVrvPYnOI53BPWnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709531;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JeqErl/Hqs4W0XsfT5T4y+6DGdSEUAy8yfN9pDAdDvw=;
-	b=0yGrhPm73w7lNRKaX90Eh3xbekhNPSWuTDB/S48S6TdiPct4rspg2LlaaSQTbdFho/XS
-	 YFDpCsxCeAcnk4uFYQdzDE57WoYMTAIrsVv/n59lhY59bOJTI0tBLRgASMUTHcykXIpV5
-	 Z2ECzjMUFdQOcG4TwEhz2ly96e1TXL1cgd4bJFqxjg2e1h504vXJD4wH5XpV3J3ib39SG
-	 H67wLCf0xYKfkk9+Vnc/T21mmmm7pv05Qcrtl+0772PA3Kajnm4E6oXxxLT0TqmJBEKW3
-	 doQLK3bpUdn3FtGVYddPVgPilZzu6HXiS6bcTDoaM+UqtuWVvZzs8Blcqvcw3qWOVJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712972;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZQ6YIHVUPoruq3F9QzQTLsjYc+H5CN8yo9/QhDFk6+U=;
+	b=hbwDl0LXTuFIBJecvdVU8WcvmiCICHM34apbGoAlui/HBmhBInof9pPD5u+oZxhai3C/
+	 QioazJZk2Fgl3rz/USyG6i/CSZcQeUocyzhnI69hQAXJwOHRId0pM5EZBZ6z/bkQ4ax68
+	 wd6PJN0nWN39BgfgI4NZ+nqAZM6cenQX/GP7eFE0PrH0pb5O4uAeNV6DQZzj39fy2ZhaZ
+	 +dE2CLXjrvEFRmxzf6+AaUgLc7c+UruTdAjrMiwFwh4Gr5Pg+HMo64ex+fkQ1TJ5lbe3k
+	 UWuWTIFkAyB4DbKnj5JeRn6gBTTcyW4G3yW7hpFOYtaj4KS+VWWEVajAofe9gkLvU4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MGRimma7;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzgYVSpj;
+	arc=none smtp.remote-ip=91.218.175.45
+Received: from out-45.mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF967606A31F;
-	Thu, 31 Dec 2026 09:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF967606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2327606A683
+	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 10:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2327606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MGRimma7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Je
-	qErl/Hqs4W0XsfT5T4y+6DGdSEUAy8yfN9pDAdDvw=; b=MGRimma7DMgrWM141m
-	3yeVyZV7FTqCyAFVdvcII6tPysK7ukTsfEEWyFQo8pb/Dmq7Lqso20MJ3cOWp/Vq
-	owqZsJU3Vf9bqUR5IAuMu3ZRVOun8galvehAtDEZ7+NCFi8eCSPiunzIPb2LqVFF
-	EN96pPpkNe4gaHRbVk6THMqOw=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3X6f2IDZrb_7YOw--.62165S2;
-	Thu, 31 Dec 2026 17:31:36 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: loberman@redhat.com,
-	jmeneghi@redhat.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] scsi: st: validate EOM sense residual against transfer blocks
-Date: Thu, 31 Dec 2026 17:31:34 +0800
-Message-ID: <20261231093134.2932018-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzgYVSpj
+X-Envelope-To: linux-scsi@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cpL/MHH07I+XMQNfwZAeggoY5VC9KCYlg9SF0DKdFoI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798712968; v=1; x=1799317768;
+ b=vzgYVSpjPzTQUGyMj85CkdXsW38puEK3k2EUQXejHFvyuLQebg2f71ZK2wEPa9vJWzKzfosq
+ I+9R8/d/dCbZ7eFB4brWbkSEPHzro9vl/bk2pGiZ3/03MJcZ2AQ0oBfVx9+QTa6AmKvgA5Vz1M1
+ 5Bbsp+mKqqxIYbQlaWbUpCB8=
+X-Envelope-To: linux-scsi@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id bace0f597fb3f668;
+	Thu, 31 Dec 2026 10:29:28 +0000
+X-Mizu-Trace-ID: bace0f597fb3f668
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8aa487da-c926-4efd-adba-1f1156859dee@linux.dev>
+Date: Thu, 31 Dec 2026 10:29:23 +0000
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -63,102 +58,84 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgD3X6f2IDZrb_7YOw--.62165S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWFy3Zw1rWrW8AFy3Zr1UKFg_yoWrJw1rpr
-	ZrCw4Yyas5KFyktFnrGa17X343K3yqyFy2gF1rWw13AFs8Jr13ua40ga1jya4DKrZ3tryq
-	grnrWryruFnFkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jMg4hUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xmuQms2IPk3EAAA3N
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: multipath: default I/O policy to queue-depth
+To: Xose Vazquez Perez <xose.vazquez@gmail.com>
+Cc: Guixin Liu <kanie@linux.alibaba.com>, Daniel Wagner <wagi@monom.org>,
+ Hannes Reinecke <hare@suse.de>, Martin Wilck <mwilck@suse.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>,
+ Laurence Oberman <loberman@redhat.com>,
+ Christophe Varoqui <christophe.varoqui@opensvc.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, SCSI-ML <linux-scsi@vger.kernel.org>,
+ DM_DEVEL-ML <dm-devel@lists.linux.dev>
+References: <20261230194502.365389-1-xose.vazquez@gmail.com>
+Content-Language: en-US
+From: John Garry <john.garry@linux.dev>
+In-Reply-To: <20261230194502.365389-1-xose.vazquez@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
-set, cmdstatp->uremainder64 is cast to int and multiplied by
-STp->block_size without checking it against blks.
+On 12/30/26 19:45, Xose Vazquez Perez wrote:
+> In SCSI SAN environments, NUMA affinity can be missing or uninformative
+> (NUMA_NO_NODE or virtualized HBAs) and keeps I/O anchored to a single
+> selected path per NUMA node rather than distributing load across multiple
+> paths on the same node, while fabric congestion and controller asymmetry
+> are also invisible to it.
+> While multipath-tools defaults to service-time, an equivalent in-tree
+> selector is still pending:
+> https://lore.kernel.org/linux-nvme/20261026111019.3724465-1-kanie@linux.alibaba.com/T/,
+> making queue-depth the closest practical default.
+> 
 
-In variable-block mode (STp->block_size == 0), blks == transfer ==
-do_count. A buggy or malicious target returning uremainder64 > blks
-makes undone exceed do_count and enter the fixed-block EOT retry
-branch. That branch passes negative (transfer - undone) to
-move_buffer_data() (OOB memmove()) and divides by STp->block_size == 0.
-In fixed-block mode, large residuals can overflow int or byte counts.
+I don't have any strong objection to this change. As you would have 
+seen, NVMe defaults to NUMA also (which determined my choice).
 
-Check uremainder64 > blks inside the SENSE_EOM block and route
-out-of-range residuals straight to the ST_EOM_ERROR / -EIO lost-data
-path. Also restore count with count += do_count instead of subtracting
-do_count a second time in the ST_EOM_ERROR branch, matching the non-EOM
-error path. Subtracting twice underflows size_t count on single-chunk
-writes and overwrites -EIO with positive (total - count) on multi-chunk
-writes.
+You could add a kernel config option for the default, but I don't think 
+that it is necessary.
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real tape hardware.
+Reviewed-by: John Garry <john.garry@linux.dev>
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-v2 -> v3:
-- Restore count with count += do_count instead of subtracting do_count
-  a second time in the ST_EOM_ERROR branch, matching the non-EOM error
-  path (reported by Sashiko AI review).
+BTW, adding a "iopolicies" sysfs file would be useful, like NVMe, just 
+to keep in sync. I can do that unless someone beats me to it.
 
-v1 -> v2:
-- Move the uremainder64 > blks check inside the SENSE_EOM block and route
-  out-of-range residuals to the ST_EOM_ERROR / -EIO path instead of
-  skipping SENSE_EOM handling (reported by Sashiko AI review).
-
-v2: https://lore.kernel.org/r/20261231091004.2926086-1-junlin_0118@163.com
-v1: https://lore.kernel.org/r/20261230140348.2653192-1-junlin_0118@163.com
- drivers/scsi/st.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
-index e9d41e3cc2dd..441230b1c2ef 100644
---- a/drivers/scsi/st.c
-+++ b/drivers/scsi/st.c
-@@ -1827,16 +1827,19 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
- 			DEBC_printk(STp, "Error on write:\n");
- 			if (cmdstatp->have_sense && (cmdstatp->flags & SENSE_EOM)) {
- 				scode = cmdstatp->sense_hdr.sense_key;
--				if (cmdstatp->remainder_valid)
-+				if (cmdstatp->remainder_valid &&
-+				    cmdstatp->uremainder64 > blks)
-+					undone = -1;
-+				else if (cmdstatp->remainder_valid)
- 					undone = (int)cmdstatp->uremainder64;
- 				else if (STp->block_size == 0 &&
- 					 scode == VOLUME_OVERFLOW)
- 					undone = transfer;
- 				else
- 					undone = 0;
--				if (STp->block_size != 0)
-+				if (undone >= 0 && STp->block_size != 0)
- 					undone *= STp->block_size;
--				if (undone <= do_count) {
-+				if (undone >= 0 && undone <= do_count) {
- 					/* Only data from this write is not written */
- 					count += undone;
- 					b_point -= undone;
-@@ -1857,7 +1860,7 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
- 				} else {
- 					/* EOT within data buffered earlier (possible only
- 					   in fixed block mode without direct i/o) */
--					if (!retry_eot && !cmdstatp->deferred &&
-+					if (undone >= 0 && !retry_eot && !cmdstatp->deferred &&
- 					    (scode == NO_SENSE || scode == RECOVERED_ERROR)) {
- 						move_buffer_data(STp->buffer, transfer - undone);
- 						retry_eot = 1;
-@@ -1875,7 +1878,7 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
- 					else {
- 						/* Either error within data buffered by driver or
- 						   failed retry */
--						count -= do_count;
-+						count += do_count;
- 						blks = do_count = 0;
- 						STps->eof = ST_EOM_ERROR;
- 						STps->drv_block = (-1); /* Too cautious? */
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
+> Cc: John Garry <john.garry@linux.dev>
+> Cc: Guixin Liu <kanie@linux.alibaba.com>
+> Cc: Daniel Wagner <wagi@monom.org>
+> Cc: Hannes Reinecke <hare@suse.de>
+> Cc: Martin Wilck <mwilck@suse.com>
+> Cc: Benjamin Marzinski <bmarzins@redhat.com>
+> Cc: Laurence Oberman <loberman@redhat.com>
+> Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
+> Cc: James E.J. Bottomley <James.Bottomley@HansenPartnership.com>
+> Cc: Martin K. Petersen <mkp@kernel.org>
+> Cc: SCSI-ML <linux-scsi@vger.kernel.org>
+> Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
+> Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
+> ---
+>   drivers/scsi/scsi_multipath.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
+> index 58b0be88a952..dd84a8429ae0 100644
+> --- a/drivers/scsi/scsi_multipath.c
+> +++ b/drivers/scsi/scsi_multipath.c
+> @@ -61,7 +61,7 @@ static const struct kernel_param_ops multipath_param_ops = {
+>   module_param_cb(multipath, &multipath_param_ops, &scsi_multipath, 0444);
+>   MODULE_PARM_DESC(multipath, "turn on native multipath support, options: on, off, always");
+>   
+> -static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_NUMA;
+> +static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_QD;
+>   
+>   static int scsi_mpath_set_iopolicy_param(const char *val, const struct kernel_param *kp)
+>   {
+> @@ -76,7 +76,7 @@ static int scsi_mpath_get_iopolicy_param(char *buf, const struct kernel_param *k
+>   module_param_call(multipath_iopolicy, scsi_mpath_set_iopolicy_param,
+>   		scsi_mpath_get_iopolicy_param, &iopolicy, 0644);
+>   MODULE_PARM_DESC(multipath_iopolicy,
+> -	"Default multipath I/O policy; 'numa' (default), 'round-robin' or 'queue-depth'");
+> +	"Default multipath I/O policy; 'numa', 'round-robin' or 'queue-depth' (default)");
+>   
+>   static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
+>   {
 
