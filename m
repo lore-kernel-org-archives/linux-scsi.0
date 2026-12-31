@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708228;
-	b=fgVOtJm+ja80t5ZCs+D6KDP6AlWxaW+1FURPrUqvWe2nkzfNLnNVoHR93oAr6bxzF4Zb
-	 wJA+pcLbqzwYjpbUj+DSvZae16HEtKyQx8j6RjmxN4LahVMCKkQ7Mdf6vLYMcUXqXc7eM
-	 NisxFf6lrJ6Tt+obMl3UKvSPmAe1UKofjxUp8OjoRZkXt7kx2GKjkNTDmBzShR6Illw1J
-	 VVZyLga+fUt0EsE3TdsPGmlLargAUGIEUqSI9K06sZt3XfGysmTqUjr5UEeJjADom4aZI
-	 OJK0B+GTh3PHXFlMZyes5CLM8hNu0K8I+Ve0jNhZWv4ayL0fGeu32UbVokBBc2Ufi9w==
+	t=1798708881;
+	b=rGUWEiQtQW+ELD/PQ5pY6pL348Q+dknmwuDhgi4kT+nBIlU3YdM+Wx8POxT3tu+OM7DB
+	 Q2whEfxBOXmXyWgbX/nf1AmhjV9nD+EBM/yiHFx6+W34tQKkQQW037QFxlsF3F4+5qvsx
+	 ZHgnioO5l//z7g31X3QBMP6NHao2EtKiNsE2mdXkxu4F7Obz8dSmrtCvsE8lJFDJSWywU
+	 OVMTMtrjfgXO+SHun0Syl6gcawBudBsa7s7ZIoCL89smH3BaoKKdWXRKLK8UuKmrbiCOT
+	 vTd1Wam8H+lFkJitTu0X9QbGv/HR5N0rL3joPIenuZMFB1A/L/3nXbdfWHcnQ5X9s6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708228;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3kJ8GoPlxSGr8iU1WVPjhIuc4TFWkScH/Aflv3VtgtE=;
-	b=NdT1w/F12OCWYEBgMWzcBnxOV5DpTpj2l9vig31gLY/F8YxNUcMtRdNMePRCeaRZ3sso
-	 WKsokQBgxSHsvbbwTXwxtBAtomTp1Vn8t9EeORt27cD06Gy+KgQjz25j0RmjaVg7TcDi8
-	 68Km3F4/kCzAS9lyAZxUuvSKoxk5pvPKrOxPJcNKHaxA+3QwpEob0BXnxEBWh00srd2ts
-	 DaShlLZc476xyscpXPDlDJh3n4TBmZAiOxOEAaufSSTpHgWWil5YvLKIjQZMI3KngEOFy
-	 +7LPZKubxMQ8A/0IWV5v+0jrpLB0meICb8sOGqLkzQN45cObrEXXfDKa0sDrZqnl/7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708881;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8EkrF0i9nOaN5OpX72ryFoy47DVjH1SAyM0teKHaxX0=;
+	b=MYjsHSJp3Ph4zLoo/+VcYwphqgubKF68/iGZMIsTQzef56fwl0ICn5DceK7xYQm3ilZt
+	 zWnFceaCS+TDBPnxaXq17ufcH08UiBpVKoHBvW9oyt+h1UquBa4B67WwbwoV8IMQbRE8L
+	 h7KyMHQjugUBenzwBwVSvErRE70P9/u0jYdntghVjDKoMpYDGClvEKnT8AqHfoPMq0UrI
+	 qkC8A5O+hkfsdbvLgDjS3wphqP24SqShSPS5ECdqg8QZiI+giwPXy4111nttMAb2gfkkI
+	 5TZzvSgaA7LKvoHMH1Tt+kw0/nk72ez7t5GJGU3U+ecEgGqnFs9WrNint/osBImgv7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eySuAkEK;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8xcxSxM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE5E606A31F;
-	Thu, 31 Dec 2026 09:10:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECE5E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B937E606A31F
+	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 09:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eySuAkEK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3k
-	J8GoPlxSGr8iU1WVPjhIuc4TFWkScH/Aflv3VtgtE=; b=eySuAkEKMyf1q8zAsE
-	yhuMDhu1JcYtJGJ8QROI1ZWhMScr4Yp99UmgiVMIam3nfhev+i3IpIW498gmlZQe
-	D2MmuLSow7iG0j7nHHru0YLO0vAekxdohFAfICIPvakmVCgM6gPo67DrCvZ4D20y
-	HCt0k4NI1ryz5rK1JmPAAASlg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBnbpftGzZr4y6FRg--.24527S2;
-	Thu, 31 Dec 2026 17:10:05 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: loberman@redhat.com,
-	jmeneghi@redhat.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Junlin Li <junlin_0118@163.com>
-Subject: [PATCH v2] scsi: st: validate EOM sense residual against transfer blocks
-Date: Thu, 31 Dec 2026 17:10:04 +0800
-Message-ID: <20261231091004.2926086-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8xcxSxM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68D311F000DA;
+	Thu, 31 Dec 2026 09:21:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798708881;
+	bh=8EkrF0i9nOaN5OpX72ryFoy47DVjH1SAyM0teKHaxX0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=b8xcxSxMALqPe+XgVGZt9qQGKF8QicLYIt7XpFt2jmx8L4QbzrYgt3NkbP+D2tM1p
+	 M2mRvk/lc1xRfJJFFYpTjfWTteQkKFXmB2Q8XQB5ifS1yMF6NqaZBw+/3aU1qxj1BC
+	 7bksXDfuPQ1Rg6NRtjf+QlOgzM71CWgWw7/3SmU8jfIyLlbGjBPX0Zd4sCgKiNfYNn
+	 DBeIMFAT3A/0BApoKW32PTfNNmMkq8pXztxyGzZxjTqp/6MX6AA13WWB7z32GEJQ5V
+	 L2z4qRnK0HFZ0ilho1XBo1Eq1sJUVnxXHWf5KYru4Dl8cG5YnM2Djijsq/lW465FyS
+	 4px1ubMUBi4dw==
+Message-ID: <sashiko-outbox-293773@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] scsi: st: validate EOM sense residual against
+ transfer blocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Junlin Li" <junlin_0118@163.com>
+Cc: linux-scsi@vger.kernel.org
+In-Reply-To: <20261231091004.2926086-1-junlin_0118@163.com>
+References: <20261231091004.2926086-1-junlin_0118@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -64,85 +60,97 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnbpftGzZr4y6FRg--.24527S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWFy3Zw1rWrWUWrW3GrWrGrg_yoW5Aw13pr
-	ZxCayYya95KFyvvF17Ka17X3sxJrZ8try7WF48W345AFs8Jr13Wr9Ygay3ta4UKrZ3t3yq
-	grnrWry09F9F9aUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2D7DUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9w9q-Ws2G+8cZwAA39
+Date: Thu, 31 Dec 2026 09:21:21 +0000
 
-In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
-set, cmdstatp->uremainder64 is cast to int and multiplied by
-STp->block_size without checking it against blks.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: st: double count subtraction masks -EIO on ST_EOM_ERROR
+  in st_write()
+--
 
-In variable-block mode (STp->block_size == 0), blks == transfer ==
-do_count. A buggy or malicious target returning uremainder64 > blks
-makes undone exceed do_count and enter the fixed-block EOT retry
-branch. That branch passes negative (transfer - undone) to
-move_buffer_data() (OOB memmove()) and divides by STp->block_size == 0.
-In fixed-block mode, large residuals can overflow int or byte counts.
+commit 23a5afa98013195350596709508fd2a8309b74e8
+Author: Junlin Li <junlin_0118@163.com>
 
-Check uremainder64 > blks inside the SENSE_EOM block and route
-out-of-range residuals straight to the ST_EOM_ERROR / -EIO lost-data
-path. Keeping the check inside SENSE_EOM avoids skipping ST_EOM_ERROR
-latching and dropping deferred EOM errors on multi-chunk writes.
+scsi: st: validate EOM sense residual against transfer blocks
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real hardware.
+This commit checks cmdstatp->uremainder64 against blks in st_write() when
+SENSE_EOM is reported with a valid remainder, routing out-of-range residuals
+to the ST_EOM_ERROR / -EIO path via undone =3D -1.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-v1 -> v2:
-- Move the uremainder64 > blks check inside the SENSE_EOM block and route
-  out-of-range residuals to the ST_EOM_ERROR / -EIO path instead of
-  skipping SENSE_EOM handling, fixing the deferred EOM error loss flagged
-  by Sashiko AI review.
-- v1: https://lore.kernel.org/r/20261230140348.2653192-1-junlin_0118@163.com
+> diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
+> index e9d41e3cc2dd3..1d594cd7e39ce 100644
+> --- a/drivers/scsi/st.c
+> +++ b/drivers/scsi/st.c
+> @@ -1827,16 +1827,19 @@ st_write(struct file *filp, const char __user *bu=
+f, size_t count, loff_t * ppos)
+>  			DEBC_printk(STp, "Error on write:\n");
+>  			if (cmdstatp->have_sense && (cmdstatp->flags & SENSE_EOM)) {
+>  				scode =3D cmdstatp->sense_hdr.sense_key;
+> -				if (cmdstatp->remainder_valid)
+> +				if (cmdstatp->remainder_valid &&
+> +				    cmdstatp->uremainder64 > blks)
+> +					undone =3D -1;
+> +				else if (cmdstatp->remainder_valid)
+>  					undone =3D (int)cmdstatp->uremainder64;
+>  				else if (STp->block_size =3D=3D 0 &&
+>  					 scode =3D=3D VOLUME_OVERFLOW)
+>  					undone =3D transfer;
+>  				else
+>  					undone =3D 0;
+> -				if (STp->block_size !=3D 0)
+> +				if (undone >=3D 0 && STp->block_size !=3D 0)
+>  					undone *=3D STp->block_size;
+> -				if (undone <=3D do_count) {
+> +				if (undone >=3D 0 && undone <=3D do_count) {
+>  					/* Only data from this write is not written */
+>  					count +=3D undone;
+>  					b_point -=3D undone;
+> @@ -1857,7 +1860,7 @@ st_write(struct file *filp, const char __user *buf,=
+ size_t count, loff_t * ppos)
+>  				} else {
+>  					/* EOT within data buffered earlier (possible only
+>  					   in fixed block mode without direct i/o) */
+> -					if (!retry_eot && !cmdstatp->deferred &&
+> +					if (undone >=3D 0 && !retry_eot && !cmdstatp->deferred &&
+>  					    (scode =3D=3D NO_SENSE || scode =3D=3D RECOVERED_ERROR)) {
+>  						move_buffer_data(STp->buffer, transfer - undone);
+>  						retry_eot =3D 1;
 
- drivers/scsi/st.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+[Severity: Medium]
+Can routing out-of-range EOM residuals into the ST_EOM_ERROR else branch
+overwrite retval =3D -EIO with a positive byte count on multi-chunk writes?
 
-diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
-index e9d41e3cc2dd..1d594cd7e39c 100644
---- a/drivers/scsi/st.c
-+++ b/drivers/scsi/st.c
-@@ -1827,16 +1827,19 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
- 			DEBC_printk(STp, "Error on write:\n");
- 			if (cmdstatp->have_sense && (cmdstatp->flags & SENSE_EOM)) {
- 				scode = cmdstatp->sense_hdr.sense_key;
--				if (cmdstatp->remainder_valid)
-+				if (cmdstatp->remainder_valid &&
-+				    cmdstatp->uremainder64 > blks)
-+					undone = -1;
-+				else if (cmdstatp->remainder_valid)
- 					undone = (int)cmdstatp->uremainder64;
- 				else if (STp->block_size == 0 &&
- 					 scode == VOLUME_OVERFLOW)
- 					undone = transfer;
- 				else
- 					undone = 0;
--				if (STp->block_size != 0)
-+				if (undone >= 0 && STp->block_size != 0)
- 					undone *= STp->block_size;
--				if (undone <= do_count) {
-+				if (undone >= 0 && undone <= do_count) {
- 					/* Only data from this write is not written */
- 					count += undone;
- 					b_point -= undone;
-@@ -1857,7 +1860,7 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
- 				} else {
- 					/* EOT within data buffered earlier (possible only
- 					   in fixed block mode without direct i/o) */
--					if (!retry_eot && !cmdstatp->deferred &&
-+					if (undone >= 0 && !retry_eot && !cmdstatp->deferred &&
- 					    (scode == NO_SENSE || scode == RECOVERED_ERROR)) {
- 						move_buffer_data(STp->buffer, transfer - undone);
- 						retry_eot = 1;
+The write loop already executes count -=3D do_count before calling
+st_do_scsi(), and the ST_EOM_ERROR else branch subtracts do_count a
+second time before setting retval =3D -EIO:
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
+drivers/scsi/st.c:st_write() {
+    ...
+		count -=3D do_count;
+    ...
+					else {
+						count -=3D do_count;
+						...
+						retval =3D (-EIO);
+					}
+    ...
+		if (retval || retry_eot) {
+			if (count < total)
+				retval =3D total - count;
+			goto out;
+		}
+}
 
+On a multi-chunk fixed-block write where remaining count >=3D do_count (such
+as a 64 KiB write with a 32 KiB buffer failing on the first chunk), the
+second subtraction drops count to 0.  The exit check then sees count < total
+and replaces -EIO with total - count (65536), reporting full write success.
+
+On single-chunk writes where count < do_count, the second subtraction
+underflows size_t count and only preserves -EIO by wraparound.  Restoring
+count (such as count +=3D do_count, matching the non-EOM error path) instead
+of subtracting do_count again would avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231091004.2926=
+086-1-junlin_0118@163.com?part=3D1
