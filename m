@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682033;
-	b=rnu0NpjBlSePz6N4eh3KusCEHxh0t6DmxapPIFhoZmtfLvFM80ZrUP4LeMCImbna5IuI
-	 wQIuo4W8V/0Qidd7GNT6xUt9l9kDp5k65g2cHcZ+zCrdzzST2PhHyX9Y4dVKJtyrCRt45
-	 IXnPsvWALyVUlEywmF/6Qgz8cdpoFGsn35ZGt1IOZjMHIWgectKTDessQWGHofe+DefZw
-	 j1apTaM6lkGNlK7px/l+58obL5d3okOGjKW1iidM4fR3lkFxqw2dbgJZ8iuyenrn1KSOk
-	 X3auXPIikkV3/s3cXbDflX1aO34xNyPt3WD7UTdjdxch/VM+MTqRxg82GXW3WYl/f/Q==
+	t=1798682072;
+	b=GocDJnKpzLagrTq3BvgJ4ifMJeYxUwvfjzKFpRKfGNnEF07SMwwjXGwPzqqF/rVeoEVQ
+	 b9Xba1jScwYn+9E4Wyms7X6a2DvAQ9BsVWWbuOKW7s8YnyoE0nb2fLR5Eq4YlD5Wlz+Dp
+	 wIMu27tpMYyyzkHvp1g2htOo4SNXDinWPX0y4HRYaxYwSAaLkPwdYyQab0cMU86UZpzw5
+	 1RHCYiqEc+lobODIuPfrhXLAoWfm2j3DiInD/up11gjeOEEb2h1+SO2rB6+rI7qUWOvRS
+	 Zne7YG8Hh3k4aScuojqgitfoMXQRa/p+0LEHzqilhHLtRjAMRB8gclsIsYQh/oTepGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682072;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FRIggP1YvWWV3rj+5WU1Cj2nMoZrQOSbDSPE/2jMC40=;
-	b=L059/UkNOntDI9hZsahRVCrqqctqaVw2HiRNz7kSG1tegkLIDm8d4jIBE/4XZPZJySTt
-	 rzfQkYJKOaelV5nH7jbhHuScjiC28baS2gRT/MOFlG+uxTGVj9go2HHyf8kbVL6w6b//f
-	 USzY/uwANLn8QORJkXS4ouUMVs4JeFVpKI1bQSgd7QyXov6U1MOeyYVb+ZvmKAP2PVPMM
-	 gDwroA2etjEM2mMwwAOmYryovXefWF/08IOqB+SWNjUJWxgEj7bkYIE6VbyKEABIgeqLi
-	 4WQbvzZp99VYoyZp8ldDRlNsKRktEnZPDDC88TWgF0jRW0A3h+NMcXHTL1IoqLD2fIA==
+	bh=UV+Hmn+lBmVSR429fQHRytc8dEKnxob4wHetDgLGmRo=;
+	b=ohtKltJLmgzZAQjn7mwPMO2rOaRpaaUbxXa6FfugB+qbymQt312b/EsmpVsxGAA2bqxT
+	 anTKT/2AmPjKs48UM4ixQJ08V/wtivVLJY2OjO4SNG3ejDvqq/1UPVZsu5M+zQiyqJBuX
+	 b9S+zlz6b4Mwq0hZjNOMt3uGkYnQHVQukeqVZOegu4Ofd5xrql4h+ft337daMZiTcxNbo
+	 Gy6hIlIV+PkbFT79gSHvocmZcX/DtCjHQI0DSoAKpMwp3QnEIoxbIG0Vl3zNLqaFC7/Lm
+	 s4B+tbRkDomyTlWP9k6T1DkpoIPS3GjpuuVN2Tgi9el9ZYz764xsNZZd7nrqUnZKZJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=eBUcvgXj;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OZFqy+YY;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19718606A31F
-	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 01:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19718606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2F5606A31F
+	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 01:54:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2F5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=eBUcvgXj
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OZFqy+YY
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4k09342tYzzlfvpW;
-	Thu, 31 Dec 2026 01:53:52 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4k093q5qh6zlfvpW;
+	Thu, 31 Dec 2026 01:54:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:content-type:content-type:in-reply-to
 	:from:from:content-language:references:subject:subject
 	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1798682031; x=1801274032; bh=FRIggP1YvWWV3rj+5WU1Cj2n
-	MoZrQOSbDSPE/2jMC40=; b=eBUcvgXjPsUSAGf3XomVGqZikTxfm8KV8Nf86cqp
-	DHrtWW0l6PIDmclJXUDLi9ixcAUJ3lPDMBSNkwhByUrm9RG5QmzXmbpNgGre13qk
-	+eTtlKKFW/ZqUG8ZVIlAhw+mRuWt8/hYqBptBbKSSHKV0OtJgUOdApuc7emEMvIP
-	az1Dr0YAEaqn6oFaswLswtD6Z/Wxuv1NuW8QBTLace2l6JEThvEUwQK6yCJbNzto
-	gNwcxNQADEfOQiHo4dYrheVvRplfjGVwJ6A/bnE+NmM9u/mUTxWWHbGaCwckuqiv
-	FQKEFCQkDIiRLosfLa444Dlt20WAyzByZ41hwz2HvTuLmQ==
+	 s=mr01; t=1798682070; x=1801274071; bh=UV+Hmn+lBmVSR429fQHRytc8
+	dEKnxob4wHetDgLGmRo=; b=OZFqy+YYpFBdaq/rqKKm1WGBWMBZiDgLXxpW+b18
+	rkrotRalZA2vvJmfvJQiNHGFS2QTEwIY7S8ZsXQ5dMaTMZyRdCEjw7ye2ZkuygdV
+	rLmzbA+8agpCFLeHCabZMXAIwukOKt9ShoE6v2SnA18E6IbWJ2nEOuDR90d4v5J6
+	8+K7BaopKgmGygAmtN6ume7tmCwFqc0Mlr11CQEUmkAkWY6sgkPxgbKs1qyifSnv
+	nb8geeaz4yvlEpBf1Vh8pQTH6NJdx+fCv1et5cYm7PRlNqkIzsBlRsdOrlxK3Ope
+	fuRRm5K3F0AhoF4qYhCKiHjIa86rfQf2q0BxJdfybINPmw==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id KMGCN92U3Gzi; Thu, 31 Dec 2026 01:53:51 +0000 (UTC)
+ id INhI0LtqwWzp; Thu, 31 Dec 2026 01:54:30 +0000 (UTC)
 Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4k093345DjzlfvpM;
-	Thu, 31 Dec 2026 01:53:51 +0000 (UTC)
-Message-ID: <9c0b4292-890a-4bca-8903-de4151d7901e@acm.org>
-Date: Wed, 30 Dec 2026 17:53:48 -0800
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4k093p4qjyzlfvpM;
+	Thu, 31 Dec 2026 01:54:30 +0000 (UTC)
+Message-ID: <4f14d7ec-5e07-4e90-b6ed-b39defa1878c@acm.org>
+Date: Wed, 30 Dec 2026 17:54:27 -0800
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -71,16 +71,27 @@ List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] scsi: ufs: mcq: include submitted UPIU IID in
- REG_SQCTI
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: Re: [PATCH v2 4/4] scsi: ufs: core: enable clocks before IRQ in EH
+ prepare
+To: sashiko-reviews@lists.linux.dev, =?UTF-8?Q?Andr=C3=A9_Draszik?=
+ <andre.draszik@linaro.org>
 Cc: linux-scsi@vger.kernel.org
 References: <20261230-b4-ufs-core-fixes-v2-0-7be11f7743e8@linaro.org>
- <20261230-b4-ufs-core-fixes-v2-3-7be11f7743e8@linaro.org>
+ <20261230-b4-ufs-core-fixes-v2-4-7be11f7743e8@linaro.org>
+ <sashiko-outbox-292706@kernel.org>
 Content-Language: en-US
 From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261230-b4-ufs-core-fixes-v2-3-7be11f7743e8@linaro.org>
+In-Reply-To: <sashiko-outbox-292706@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+On 12/30/26 2:43 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] scsi: ufs: EH prepare skips IRQ on clock failure but still
+>    proceeds into EH
+Please fix this.
+
+Thanks,
+
+Bart.
