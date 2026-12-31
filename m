@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798707213;
-	b=d0yz1WcJ9tfCqI5HgRXo7g7lC+21W2GY7tZk857tTskK6hjGRXp90axKUTB1yrdgjBO+
-	 AalMNIbM7WneC2uI9L2+lH42U7WU89K4MgLPuHgZAe1w5QbcjyFapxACtx7qEuBIJfsDW
-	 NAPZsLHgt6oR0+vc056ingiA3ut2X4XvIAredLL0lh0ElnnGr7cEcdxXMbvkRFhubBi9u
-	 5zDV9jgsbpSNo34qPBMqnMEAqiPp9wIAJ5NCao0WRVJxnPlQwE09OCdUS3tZR1sioNVu/
-	 tOhzLwbUM5SYlzaeNMDXbYu7p4Z/qXziDrSHEDqhoW4QvSJT4Td+pv/kIUMtkUvg7gQ==
+	t=1798708228;
+	b=fgVOtJm+ja80t5ZCs+D6KDP6AlWxaW+1FURPrUqvWe2nkzfNLnNVoHR93oAr6bxzF4Zb
+	 wJA+pcLbqzwYjpbUj+DSvZae16HEtKyQx8j6RjmxN4LahVMCKkQ7Mdf6vLYMcUXqXc7eM
+	 NisxFf6lrJ6Tt+obMl3UKvSPmAe1UKofjxUp8OjoRZkXt7kx2GKjkNTDmBzShR6Illw1J
+	 VVZyLga+fUt0EsE3TdsPGmlLargAUGIEUqSI9K06sZt3XfGysmTqUjr5UEeJjADom4aZI
+	 OJK0B+GTh3PHXFlMZyes5CLM8hNu0K8I+Ve0jNhZWv4ayL0fGeu32UbVokBBc2Ufi9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707213;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XYa+mEZqLhASLh1C0rcDdc1fW4oN+NwAm0NqnL2Q5iQ=;
-	b=fKrai/KB0MKu/zIErS2QqrdT0O/VQ79Tba0xQdTQVlY0YZN1mSgB+sO9XdaZ69HaCpaT
-	 wc7Zoyu1ho+QlhVFyB6DtHulMaAtjEkpJVAHj3wQ15FcrowE/EbcY/SAFgsbWu8VI2h9z
-	 cLfdUk/Wg89HTH2gQozJPTk6Lx/vHmSl1wJpCD12W7GsKbiRkIKsvfW6mDQuEyJO8k1oe
-	 uPQa3y/W3t4rYCffDYCzILhJjFRRp6ehiTFjIURalVsFu1Uk4no4YffGDg2E4rrgA/QxK
-	 jtUD6PnBw5nqKnzcfAW/nMsiajyhqYKWAifWbZQ06KJ1LUQhuh30qwp03PHEfKKQdbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708228;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3kJ8GoPlxSGr8iU1WVPjhIuc4TFWkScH/Aflv3VtgtE=;
+	b=NdT1w/F12OCWYEBgMWzcBnxOV5DpTpj2l9vig31gLY/F8YxNUcMtRdNMePRCeaRZ3sso
+	 WKsokQBgxSHsvbbwTXwxtBAtomTp1Vn8t9EeORt27cD06Gy+KgQjz25j0RmjaVg7TcDi8
+	 68Km3F4/kCzAS9lyAZxUuvSKoxk5pvPKrOxPJcNKHaxA+3QwpEob0BXnxEBWh00srd2ts
+	 DaShlLZc476xyscpXPDlDJh3n4TBmZAiOxOEAaufSSTpHgWWil5YvLKIjQZMI3KngEOFy
+	 +7LPZKubxMQ8A/0IWV5v+0jrpLB0meICb8sOGqLkzQN45cObrEXXfDKa0sDrZqnl/7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDOn39bf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eySuAkEK;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E52606A31F
-	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 08:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE5E606A31F;
+	Thu, 31 Dec 2026 09:10:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECE5E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDOn39bf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279E01F000DA;
-	Thu, 31 Dec 2026 08:53:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798707213;
-	bh=XYa+mEZqLhASLh1C0rcDdc1fW4oN+NwAm0NqnL2Q5iQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cDOn39bfDpv+5JAug3QzMwd9FcjB9GO1C83qk3558YEtHjqLls9akIvYPv15Y/Taz
-	 nDZg4DFc+RRBEnCFsryUGeIo1d0kFJWOnz7k8HfMZUkdEHNyJ5RGiVTAIHH72TSHj7
-	 e/HPEnxL6Fz2p0QehNVqT9JZOQinpMrKxpxBSR+9k+l8XvuyAze12/WRlZLbJyVysI
-	 P4w4NxL2WVXcWioq/pLeItf4jS53/0i2lCs00XtAxKaYXs09lbhTD+0IemUifDyx42
-	 5SUKWZgh/t5rLG8nyqx9XaSU3YXwbqoIHsW1YgdkB8fdM9/yc/rMf5QpPfTtU0qWE0
-	 ZH70FB5Auw5wg==
-Message-ID: <sashiko-outbox-293760@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] scsi: mvumi: Drain event works before freeing HBA
- on detach
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cong Nguyen" <congnt264@gmail.com>
-Cc: linux-scsi@vger.kernel.org
-In-Reply-To: <20261231084138.633091-3-congnt264@gmail.com>
-References: <20261231084138.633091-1-congnt264@gmail.com>
- <20261231084138.633091-3-congnt264@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eySuAkEK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3k
+	J8GoPlxSGr8iU1WVPjhIuc4TFWkScH/Aflv3VtgtE=; b=eySuAkEKMyf1q8zAsE
+	yhuMDhu1JcYtJGJ8QROI1ZWhMScr4Yp99UmgiVMIam3nfhev+i3IpIW498gmlZQe
+	D2MmuLSow7iG0j7nHHru0YLO0vAekxdohFAfICIPvakmVCgM6gPo67DrCvZ4D20y
+	HCt0k4NI1ryz5rK1JmPAAASlg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBnbpftGzZr4y6FRg--.24527S2;
+	Thu, 31 Dec 2026 17:10:05 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: loberman@redhat.com,
+	jmeneghi@redhat.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Junlin Li <junlin_0118@163.com>
+Subject: [PATCH v2] scsi: st: validate EOM sense residual against transfer blocks
+Date: Thu, 31 Dec 2026 17:10:04 +0800
+Message-ID: <20261231091004.2926086-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -61,76 +64,85 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 08:53:32 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBnbpftGzZr4y6FRg--.24527S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWFy3Zw1rWrWUWrW3GrWrGrg_yoW5Aw13pr
+	ZxCayYya95KFyvvF17Ka17X3sxJrZ8try7WF48W345AFs8Jr13Wr9Ygay3ta4UKrZ3t3yq
+	grnrWry09F9F9aUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2D7DUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9w9q-Ws2G+8cZwAA39
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] scsi: mvumi: draining event_wq after free_irq() stalls and
-  frees live DMA
---
+In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
+set, cmdstatp->uremainder64 is cast to int and multiplied by
+STp->block_size without checking it against blks.
 
-commit 6f6b9a14d2631c2ed1f6f311cc8592865f6f6cf0
-Author: Cong Nguyen <congnt264@gmail.com>
+In variable-block mode (STp->block_size == 0), blks == transfer ==
+do_count. A buggy or malicious target returning uremainder64 > blks
+makes undone exceed do_count and enter the fixed-block EOT retry
+branch. That branch passes negative (transfer - undone) to
+move_buffer_data() (OOB memmove()) and divides by STp->block_size == 0.
+In fixed-block mode, large residuals can overflow int or byte counts.
 
-scsi: mvumi: Drain event works before freeing HBA on detach
+Check uremainder64 > blks inside the SENSE_EOM block and route
+out-of-range residuals straight to the ST_EOM_ERROR / -EIO lost-data
+path. Keeping the check inside SENSE_EOM avoids skipping ST_EOM_ERROR
+latching and dropping deferred EOM errors on multi-chunk writes.
 
-This patch allocates a per-HBA workqueue for event works and drains or
-destroys it after disabling interrupts and freeing the IRQ in
-mvumi_detach_one() and on the mvumi_probe_one() error path.
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64; not tested on real hardware.
 
-> diff --git a/drivers/scsi/mvumi.c b/drivers/scsi/mvumi.c
-> index 13edd3dfed32c..feadc1cc27b31 100644
-> --- a/drivers/scsi/mvumi.c
-> +++ b/drivers/scsi/mvumi.c
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+v1 -> v2:
+- Move the uremainder64 > blks check inside the SENSE_EOM block and route
+  out-of-range residuals to the ST_EOM_ERROR / -EIO path instead of
+  skipping SENSE_EOM handling, fixing the deferred EOM error loss flagged
+  by Sashiko AI review.
+- v1: https://lore.kernel.org/r/20261230140348.2653192-1-junlin_0118@163.com
 
-[ ... ]
+ drivers/scsi/st.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-> @@ -2518,8 +2524,11 @@ static int mvumi_probe_one(struct pci_dev *pdev, c=
-onst struct pci_device_id *id)
->  fail_io_attach:
->  	mhba->instancet->disable_intr(mhba);
->  	free_irq(mhba->pdev->irq, mhba);
-> +	flush_workqueue(mhba->event_wq);
->  fail_init_irq:
->  	mvumi_release_fw(mhba);
-> +fail_destroy_wq:
-> +	destroy_workqueue(mhba->event_wq);
->  fail_init_fw:
->  	scsi_host_put(host);
-> =20
-> @@ -2548,6 +2557,7 @@ static void mvumi_detach_one(struct pci_dev *pdev)
-> =20
->  	mhba->instancet->disable_intr(mhba);
->  	free_irq(mhba->pdev->irq, mhba);
-> +	destroy_workqueue(mhba->event_wq);
->  	mvumi_release_fw(mhba);
->  	scsi_host_put(host);
->  	pci_disable_device(pdev);
+diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
+index e9d41e3cc2dd..1d594cd7e39c 100644
+--- a/drivers/scsi/st.c
++++ b/drivers/scsi/st.c
+@@ -1827,16 +1827,19 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
+ 			DEBC_printk(STp, "Error on write:\n");
+ 			if (cmdstatp->have_sense && (cmdstatp->flags & SENSE_EOM)) {
+ 				scode = cmdstatp->sense_hdr.sense_key;
+-				if (cmdstatp->remainder_valid)
++				if (cmdstatp->remainder_valid &&
++				    cmdstatp->uremainder64 > blks)
++					undone = -1;
++				else if (cmdstatp->remainder_valid)
+ 					undone = (int)cmdstatp->uremainder64;
+ 				else if (STp->block_size == 0 &&
+ 					 scode == VOLUME_OVERFLOW)
+ 					undone = transfer;
+ 				else
+ 					undone = 0;
+-				if (STp->block_size != 0)
++				if (undone >= 0 && STp->block_size != 0)
+ 					undone *= STp->block_size;
+-				if (undone <= do_count) {
++				if (undone >= 0 && undone <= do_count) {
+ 					/* Only data from this write is not written */
+ 					count += undone;
+ 					b_point -= undone;
+@@ -1857,7 +1860,7 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
+ 				} else {
+ 					/* EOT within data buffered earlier (possible only
+ 					   in fixed block mode without direct i/o) */
+-					if (!retry_eot && !cmdstatp->deferred &&
++					if (undone >= 0 && !retry_eot && !cmdstatp->deferred &&
+ 					    (scode == NO_SENSE || scode == RECOVERED_ERROR)) {
+ 						move_buffer_data(STp->buffer, transfer - undone);
+ 						retry_eot = 1;
 
-[Severity: High]
-Can draining mhba->event_wq after disable_intr() and free_irq() stall
-teardown and free live DMA buffers?
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
 
-A queued or in-flight mvumi_scan_events() work calls mvumi_get_event() ->
-mvumi_issue_blocked_cmd(), which submits a firmware command via fire_cmd()
-and sleeps on mhba->int_cmd_wait_q for MVUMI_INTERNAL_CMD_WAIT_TIME * HZ
-(45 seconds).
-
-The only wakeup for mhba->int_cmd_wait_q is mvumi_complete_internal_cmd(),
-reached from mvumi_isr_handler() -> mvumi_handle_clob().  After
-disable_intr() and free_irq(), no completion can arrive, so both
-mvumi_detach_one() and fail_io_attach stall for 45 seconds per event batch.
-
-On timeout, mvumi_issue_blocked_cmd() releases only software tag state
-without quiescing firmware.  mvumi_delete_internal_cmd() then frees
-cmd->data_buf and cmd->frame via dma_free_coherent(), and mvumi_release_fw()
-frees the HBA rings while hardware may still DMA into those buffers.
-
-Marking the HBA as shutting down so mvumi_scan_events() exits without
-issuing commands, or draining mhba->event_wq before disabling interrupts
-while suppressing new event queueing, would avoid both the stall and the
-DMA use-after-free.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231084138.6330=
-91-1-congnt264@gmail.com?part=3D2
