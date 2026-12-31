@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717351;
-	b=kSM9oRvnUP6WB77G7S6RxVQIiBuRpppSJn26Hv4GOCnXjmO2OoJoQgxfa9bCoE/tCWco
-	 mf75CjuZUMBlL4kLIKiZ+snjlacSmPzBqFYsA9n9MdSr4Ezec/mTXY+d3dMIc8ltCn28v
-	 FY/YjlNVjNnoikyvONlFq44jgegII/i4l0w9GPs9GmAiB5ShbbNviH7suB8vJwao22epx
-	 O2E1Gqzpxzd6eJswQ2w8mPGPiMYGZaGhg8JC41CohPWMQHh5/BIp+ag75I7NuRlu81H0/
-	 CIThXrP01YkZozvOlAPLW74WV8oaJKGgtaxlAMxOksTUfN99dJ1rFif9zTl7HU5MXfg==
+	t=1798725384;
+	b=dnxJg06pwWvkBs0OjeHPAC7RQT8I0AizSSEfzkXoFBXXVWvsDElu/FSvj6RgTgMfeS2U
+	 KkeBRnsS0Ngp+VPLO/21hcybLVqJmIAl6z25nKPG6QtxFESG2qmZ9G8rjJTURKtwMrOW7
+	 E8U2t+egtEblShX2x8UFeAnjNOg6oyjV2Fdc9lRgOVadEI2+IqIkiGm4KmgmGMoiilfu2
+	 WG9Z4yESk+jGvYRMctj3OKW2wHfIPulnOqzcjyBCtKECBtw/A5CYZ3uqF2ifcydrcwitO
+	 5fBZxdyzy8MMLe70BotdK9X6F4h1VzAR+gEwK3abyaqjgDJzX5JTVmN0WtTiX1NxVnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717351;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=JgVapiFhlUwu1MuUK8RND/ZR6jg+wnBung/yMgqYNKE=;
-	b=qEU3WWU8yJa0BFe7Ec79rNWN0AZw4IGRTKkSUswThGVuXJFk0gjr/vE/jQ86ck5Eyqcy
-	 77YNUMxLpJElWJnSGE4p+qxADYRwk9WpsoWUFEsYPzAJdWdklq+JdZGSaLZGNzfcxUobS
-	 FGazRn/U8Qq6kbEXp9IfK1Z6//OWcVPZhBSefISpYSlXE3HIas6joCCv5cILNWzMzgyou
-	 h+EzDVCzEvhKfXhjhrTqPPlU4FSRCpZ1zePuJ9VtDOKAkDTjhUpJQDRF8LN13MdP+UMWH
-	 UxkXzb0SVm31vKldBbTQBDaAngCKPBV/mYl3AN7i73/r8wu781gDzwTdupGoYbfm+7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725384;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uwMEjG/JMmZ92vkL1nmjHTI7yf9fK2mxuHQyDDEy5As=;
+	b=UezFhmvPI47T7WwhEYdRO52igilgHJKLaHqGfs4BuZO7vfpSm4QJce0pNB88EQz8gLck
+	 7fPbYO5FIVWz9HWfXNz06ve0woToxbTOynTOWl01Q5AXmcNXJhmQEiAqKNH8oV0s8t7Lv
+	 N4m1XrpBG5zoTiljS6t6RRM7KXrr31Au5wA1ip+0TGMPDzQaM9pxhdZkF5o/Qo/bAJxxZ
+	 uDLMlruKkneZjouKNJ0Rgfx28NASxENuzrNgffvfEIOMH31ObW9c5oQAQOhvNyOqpOZdt
+	 B2GmcgM5ROtZ2JFu7Ia57huQhJ1u1APJMRR2MbcxD5WIeO5sCgTGwdztBF5oQYuEc0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leap-io-kernel.com;
-	spf=pass smtp.mailfrom=leap-io-kernel.com;
-	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b="LO+uCJ//";
-	arc=none smtp.remote-ip=160.236.53.40
-Received: from mail-m1602365340.xmail.ntesmail.com (mail-m1602365340.xmail.ntesmail.com [160.236.53.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g9SZZi/r";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DB4606A69B;
-	Thu, 31 Dec 2026 11:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DB4606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9151606A684
+	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 13:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9151606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=LO+uCJ//
-Received: from localhost.localdomain (unknown [222.130.22.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72df61436;
-	Thu, 31 Dec 2026 19:42:19 +0800 (GMT+08:00)
-From: Dongdong Hao <doubled@leap-io-kernel.com>
-To: James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
-Cc: dlemoal@kernel.org,
-	hare@kernel.org,
-	doubled@leap-io-kernel.com,
-	yjzhang@leap-io-kernel.com,
-	kezijie@leap-io-kernel.com,
-	baikefan@leap-io-kernel.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 5/5] scsi: leapraid: Reduce SCSI I/O log verbosity
-Date: Thu, 31 Dec 2026 19:42:11 +0800
-Message-Id: <20261231114211.602265-6-doubled@leap-io-kernel.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261231114211.602265-1-doubled@leap-io-kernel.com>
-References: <20261231114211.602265-1-doubled@leap-io-kernel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g9SZZi/r
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so56159655e9.0
+        for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 05:56:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798725382; x=1799330182; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uwMEjG/JMmZ92vkL1nmjHTI7yf9fK2mxuHQyDDEy5As=;
+        b=g9SZZi/rmNLyETxi8SewLiZmRuCHoInqdmupULDc4nycEtCHkAke9GnOxOx790lI6o
+         o2MQ4L7Djj+B/aDwQwD/q9LeqTolmq5EbYLx/DUi3GILpJWcu7ziBViY/Xz7KLu8Yl4F
+         1yl/KAu0KNUWmQMFtZ+w2FR2xCSrkMti9LNh86fSO6Vv6HATnbZBHM7faFZ4UGqdNMV0
+         KxrV7WgOR8BHvDQTmPQh63B6iloB0Sxj3ozByHRl3Iesm2yHnMLTSx1ktEYget/y5xp5
+         8ZR/UEjK1nrDRKtUzS4NrFPMWjUd9XpyCy842kBHpvYYl3XwIE4Ul5OheppDLlsfYM/P
+         gsHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798725382; x=1799330182;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uwMEjG/JMmZ92vkL1nmjHTI7yf9fK2mxuHQyDDEy5As=;
+        b=IuiK9mff9UL529rgy9rLyNHhBRbTuz7fF3bVkJuJvx+LNXB5iVem2CcyGFYwWa0M+y
+         vfCKzaxmbRdsvqDU9ikRwFWIYcifwrfeSWiOqo5+ovNzaSrTgZnvuc+Wwyksfslc0LPa
+         pcNuSZHT+bSbjBW1e0nkYaZiK9pej5maAiNrnnO4tpU7Mij0hRmGg31XyLJZjkWg1rYf
+         B0AQxQNk0GAYXhxG87ytvS5RSXz76HyszK6pgKh8m8OLmgWCmAzm6y17WdJEfbOGGx2q
+         SQ1y1xCNKXajVLcQr780KIaoSyxoozUCuZxaf0hJgfc7dorWD7BfW0pfOoCXnb7we2bn
+         DsiA==
+X-Forwarded-Encrypted: i=1; AL+hErF9isi/JzF10uEGalMvNMnuKAfHoIgb5/l9wZlL9J7LeXjocpjrmISo2J19ZRUm0uvMN/3gPMznGGD/@vger.kernel.org
+X-Gm-Message-State: AB4q+uELNQoR4FUwYZCafTPMAWbN7ITdvKLdokGtFgsNFa2QQ+QOWhpy
+	9JnE/8SzOd0YUTqh2OA7uJUIznZ1hF8ilU9G4hgqkFbfz2+qxmESthib
+X-Gm-Gg: AZFdTZcPTBAA4nLQKC/CC6B9qvPG6vX/YSTOEnaMXk2rfu1eruu7ma1uGHBIOJtCtVO
+	wUQxK1ibpflrKfOhE60eqITojOhInLUbpxPjakuSKzaHv/ASMlwkEhY6qGPoxSjc3WEJzjq79wm
+	rGzGRItLWnwdnnneuemrhx3wGxxds9opJDvJI/G+7Vp0kKH609k3T4zgsx8W9VWnNlarONIuihS
+	F3A1jmmMFAdyemtlN9xGGqj2o/QMWBDOlbkSEyUK9OJ0CfD6/ZzNGboEoyrRGb7u03mXAB5UXsp
+	P9B+vyXXnAjfOPk0g2O1VuQzrJu7T0ZHvX9vGGMBXEyPmP1S+l6lvz7wnpjKF9bqaSa5hh93J/F
+	lBsyi3aMvoAuMlhDUTCFa6x9o3mND2ioeKzp9eBjeQ4/p8M+xqwT0150mC2Y/YoISqJzAr2sjtB
+	ilkOD9ZqvX1vsRQu/8rzveIFUy/51LikzU2XFMunlrd808sXr61LkopYxljamGaSzGiUpiEdWV+
+	5hJ4ALd8BwJN8inUQzVN9C/3StI8lAJ4gIbIqNSFD7XMrIKHLT5fKKrX9L+bbg0N5gc7ixwZ6q1
+	/Psi3E2fnS3I2BPDmfOhn9a1c0+hgS7qaZ6SWFP6ORQVF5WM8U/jqu+Ci6AXGHiNMBWrJpWZI8C
+	Tjv7RFWhaXcyIhDs+WiR1+H9Isw==
+X-Received: by 2002:a05:600d:82e4:b0:4bd:a1a5:ec5e with SMTP id 5b1f17b1804b1-4bdcf8de21cmr473081655e9.29.1798725382009;
+        Thu, 31 Dec 2026 05:56:22 -0800 (PST)
+Received: from ?IPV6:2a02:810d:7e08:8800:e7d2:7dee:80d0:68c6? ([2a02:810d:7e08:8800:e7d2:7dee:80d0:68c6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm119345295e9.13.2026.12.31.05.56.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 05:56:21 -0800 (PST)
+Message-ID: <0961a74a-2011-4c10-810a-050ef7037c00@gmail.com>
+Date: Thu, 31 Dec 2026 14:56:20 +0100
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -62,74 +92,102 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2cbe8763403aekunmfec901ef188ab3
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGUsfVkNLQ0hMSE0fQh1PQ1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
-	tISkpCTVVKS0tVSkJZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=LO+uCJ//yD/hp2qjKnfhZdMkYocc/rkJwKaDsC9szSoktaWhnLxjXnMA2ByFCAlGD60g/WbA1p343FDdqOq6g79dcYHzp0DApVj9MczPeHqRdCF27V9kugSJxSWxtNKbaExnTJNwpRKqt10lTmxsYfhFhyc34I9+w9L+OVlYQwmkT+hXqZB2j9vFHD/3BQaWT8+ELwfsHK/4vbo536OIHxqjf99JnfoHkQ+EaN6Mx9Sub3hVtK4qE8AHv5e8jsWKsn+2vmWyRbfSEL4CHLr2YOl/hfs3NgW0w/3yd6QNTBdkjwl7p4zhjE/e84PsXGKzTTw4gTEGO4fP012lEP1FzA==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
-	bh=JgVapiFhlUwu1MuUK8RND/ZR6jg+wnBung/yMgqYNKE=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scsi: target: tcmu: defer ring free on configure
+ failure
+To: bin luo <luob87709@gmail.com>, "Martin K. Petersen" <mkp@kernel.org>,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261224040801.486-1-luob87709@gmail.com>
+ <440ea5b1-c68f-4361-9ea9-90623da8f703@gmail.com>
+ <CALa7h7HNj2skz745wWnxTZanDhPpQr3Nf1u2kkTQ6jcaZLyYGA@mail.gmail.com>
+Content-Language: en-US, de-DE
+From: =?UTF-8?B?Qm9kbyBTdHLDtsOfZXI=?= <bostroesser@gmail.com>
+In-Reply-To: <CALa7h7HNj2skz745wWnxTZanDhPpQr3Nf1u2kkTQ6jcaZLyYGA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Logging unsuccessful SCSI I/O completions at warning level
-can flood the kernel log during error recovery.
+Hi Bin,
 
-Use dev_dbg() for SCSI I/O completion details and sense data.
-Include the CDB in the debug message instead of printing it
-separately with scsi_print_command().
+please find my inline comments below.
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
----
- drivers/scsi/leapraid/leapraid_os.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Best regards,
+Bodo
 
-diff --git a/drivers/scsi/leapraid/leapraid_os.c b/drivers/scsi/leapraid/leapraid_os.c
-index c548c5806622..20af8dc21502 100644
---- a/drivers/scsi/leapraid/leapraid_os.c
-+++ b/drivers/scsi/leapraid/leapraid_os.c
-@@ -501,11 +501,11 @@ static void leapraid_scsiio_done_dispatch(
- 	if (!scmd->result)
- 		return;
- 
--	scsi_print_command(scmd);
--	dev_warn(&adapter->pdev->dev,
--		 "SCSI I/O: hdl=0x%x, status: 0x%x, 0x%x, 0x%x\n",
--		 le16_to_cpu(scsiio_rep->dev_hdl), adapter_status,
--		 scsi_status, scsi_state);
-+	dev_dbg(&adapter->pdev->dev,
-+		"SCSI I/O: CDB=%*ph, hdl=0x%x, status: 0x%x, 0x%x, 0x%x\n",
-+		scmd->cmd_len, scmd->cmnd,
-+		le16_to_cpu(scsiio_rep->dev_hdl), adapter_status,
-+		scsi_status, scsi_state);
- 
- 	if (scsi_state & LEAPRAID_SCSI_STATE_AUTOSENSE_VALID) {
- 		struct scsi_sense_hdr sshdr;
-@@ -514,14 +514,14 @@ static void leapraid_scsiio_done_dispatch(
- 			   le32_to_cpu(scsiio_rep->sense_count));
- 		if (scsi_normalize_sense(scmd->sense_buffer, sz,
- 					 &sshdr))
--			dev_warn(&adapter->pdev->dev,
--				 "Sense: key=0x%x asc=0x%x ascq=0x%x\n",
--				 sshdr.sense_key,
--				 scsi_sense_asc(&sshdr),
--				 scsi_sense_ascq(&sshdr));
-+			dev_dbg(&adapter->pdev->dev,
-+				"Sense: key=0x%x asc=0x%x ascq=0x%x\n",
-+				sshdr.sense_key,
-+				scsi_sense_asc(&sshdr),
-+				scsi_sense_ascq(&sshdr));
- 		else
--			dev_warn(&adapter->pdev->dev,
--				 "Sense: Invalid sense data\n");
-+			dev_dbg(&adapter->pdev->dev,
-+				"Sense: Invalid sense data\n");
- 	}
- }
- 
--- 
-2.25.1
+On 31/12/2026 05:42, bin luo wrote:
+> Hi Bodo,
+>
+> Thank you for the careful review and the suggestion.
+>
+> I checked tcmu-runner's device-add path in libtcmu.c to see whether
+> holding udev->cmdr_lock across uio_register_device() and
+> tcmu_send_dev_add_event() (while acquiring udev->cmdr_lock in
+> tcmu_open()) would be safe, and it turns out that it would deadlock
+> normal tcmu-runner device addition:
+True, I missed that. Sorry.
+>
+> - In kernel, tcmu_configure_device() -> tcmu_send_dev_add_event() ->
+>    tcmu_netlink_event_send() waits synchronously in
+>    tcmu_wait_genl_cmd_reply() for TCMU_CMD_ADDED_DEVICE_DONE.
+> - In tcmu-runner (libtcmu.c: handle_netlink()), TCMU_CMD_ADDED_DEVICE
+>    calls device_add() synchronously before calling
+>    send_netlink_reply(..., TCMU_CMD_ADDED_DEVICE_DONE, ...).
+> - Inside device_add(), device_open_shm() opens the UIO device
+>    (triggering tcmu_open()), mmaps the ring, and reads dev->map->version
+>    and dev->map->cmd_tail (faulting the ring pages) before returning to
+>    send the netlink reply.
+>
+> So if tcmu_configure_device() holds udev->cmdr_lock while waiting for
+> TCMU_CMD_ADDED_DEVICE_DONE, tcmu_open() from tcmu-runner will block on
+> udev->cmdr_lock until tcmu_nl_cmd_timeout expires.
+I don't see any tcmu_nl_cmd_timeout. What am I missing?
+AFAIK, the only way to solve this hang is via reset_netlink module 
+parameter.
+>
+> Regarding the reconfigure case after a configure failure: for normal
+> tcmu-runner handler failures (dev->handler->added() != 0),
+> device_add() jumps to err_closeshm and calls device_close_shm()
+> (munmap + close) before sending TCMU_CMD_ADDED_DEVICE_DONE, so no
+> stale VMA remains and a subsequent configure succeeds immediately.
+>
+> Only an uncooperative userspace process that intentionally keeps the
+> VMA mapped after UIO unregister can keep udev->kref > 1 and cause a
+> subsequent configure to return -EBUSY until that mapping is closed.
+> If you would prefer reconfigure to succeed even while a stale VMA is
+> still held open by such a process, we could decouple the ring memory
+> into a small refcounted object attached to vma->vm_private_data in v3
+> so each configure allocates a fresh ring independently of any old VMA.
+>
+> Would you prefer keeping the minimal v2 approach for -stable, or would
+> you like me to prepare a v3 with a separate refcounted ring object?
 
+Maybe I have yet another idea how to fix.
+Unfortunately my HW for testing isn't available at the moment. I hope to
+make it run again soon. So I'm sorry, but the following idea again is just
+theoretical:
+
+Assuming nicely behaving user space does not access the mapped cmd_ring
+after having rejected ADDED_DEVICE, on configure failure we could use
+unmap_mapping_range before we free mb memory.
+Then, we have to make sure, that further accesses from a bad behaving
+"old" userspace do not fault in the pages again. To do so, we need a way to
+distinguish page faults coming from a "new" userspace (during or after a
+further configure) from attempts coming from an "old", still running
+userspace.
+
+During tcmu_open current code saves the struct inode pointer in
+udev->inode. After unmap_mapping_range() on configure failure, we should
+set udev->inode to NULL.
+So udev->inode is either the latest pointer from a further open after new
+configure. or NULL.
+In tcmu_vma_fault I think we can retrieve the inode related to the faulting
+processes open via vmf->vma->f_file->f_inode.
+After uio_unregister_device and new uio_register_device I hope we'll have
+different inode pointers for the "old" and the "new" userspace, making 
+it easy
+in tcmu_vma_fault to reject accesses from "old" user space.
+
+Does that make sense?
+
+> Best regards,
+> Bin Luo
