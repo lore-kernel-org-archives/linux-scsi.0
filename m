@@ -1,88 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798725384;
-	b=dnxJg06pwWvkBs0OjeHPAC7RQT8I0AizSSEfzkXoFBXXVWvsDElu/FSvj6RgTgMfeS2U
-	 KkeBRnsS0Ngp+VPLO/21hcybLVqJmIAl6z25nKPG6QtxFESG2qmZ9G8rjJTURKtwMrOW7
-	 E8U2t+egtEblShX2x8UFeAnjNOg6oyjV2Fdc9lRgOVadEI2+IqIkiGm4KmgmGMoiilfu2
-	 WG9Z4yESk+jGvYRMctj3OKW2wHfIPulnOqzcjyBCtKECBtw/A5CYZ3uqF2ifcydrcwitO
-	 5fBZxdyzy8MMLe70BotdK9X6F4h1VzAR+gEwK3abyaqjgDJzX5JTVmN0WtTiX1NxVnQ==
+	t=1798729383;
+	b=HTm9nhkwm70ldfDsI5mMVa+0suXD0vpaBzYwIYEaTjPTcyJkFQBR0c2GjNLN3G243Cg3
+	 Ceva9a2mjumAu9YydLiM5ggvCjSQKtjtso47AJC4qTyrDTBMMZizE6pHDVD+CFHTCnKWD
+	 BNmnGdOsaqmfLxJ+nk+0gbUbkUfiqGDoG+uBH12GvfKINPeT8TNVgqE/nfk95GxNt8bKW
+	 N3rzBKu1TdHPAREGslxyX28jQFmruz3ddEHR7i1yBC8veJp0MIq3IDrxM/3vEQeHPUm6a
+	 U2KJe0IA/4K+nOhASW0BJ5eFGSr8NCRuDSWtRs9/8WQIQUtuGtgq1BQozcxu/2BYMFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798725384;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uwMEjG/JMmZ92vkL1nmjHTI7yf9fK2mxuHQyDDEy5As=;
-	b=UezFhmvPI47T7WwhEYdRO52igilgHJKLaHqGfs4BuZO7vfpSm4QJce0pNB88EQz8gLck
-	 7fPbYO5FIVWz9HWfXNz06ve0woToxbTOynTOWl01Q5AXmcNXJhmQEiAqKNH8oV0s8t7Lv
-	 N4m1XrpBG5zoTiljS6t6RRM7KXrr31Au5wA1ip+0TGMPDzQaM9pxhdZkF5o/Qo/bAJxxZ
-	 uDLMlruKkneZjouKNJ0Rgfx28NASxENuzrNgffvfEIOMH31ObW9c5oQAQOhvNyOqpOZdt
-	 B2GmcgM5ROtZ2JFu7Ia57huQhJ1u1APJMRR2MbcxD5WIeO5sCgTGwdztBF5oQYuEc0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798729383;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=dbuAM5i2DSFICYgMpXHcrtP/njZRmD2zWtShPaGD8oA=;
+	b=aasipWL4GvXnSNguPYrT5o7q/fVwf2cuf3DWM9AOMfRbYQqJ7N8ByLPWEY4im88PByTC
+	 ZITTwcpyS5Pu95aEtAwLTYjQEhLRd68uJOwUc10ep0ckcOUCu2trCHffU+7V+DdVNmkxd
+	 GP9xPJcpq24K2jxL3O1t+m0hUxjQtBOpxsIGZcQ8jQf5tsT9cdh29RZyECIlLQuVVn8xp
+	 V9SDsts4hhbQ8vSVsHqZAtyP1fMizifzPBEwaBK/Lais72PH+w5WKSLipeEWLaWGG269x
+	 N/EhpLJFdmnXnvVcjkMqLNXQwexoOmc5KwPZGI80zRCDGfzlmLIx52B+xxJmwHSrgHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g9SZZi/r";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Iz4UJ94C;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bwWLzuyd;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9151606A684
-	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 13:56:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9151606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F106F606A683
+	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 15:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F106F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g9SZZi/r
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so56159655e9.0
-        for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 05:56:23 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Iz4UJ94C;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bwWLzuyd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798729382;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dbuAM5i2DSFICYgMpXHcrtP/njZRmD2zWtShPaGD8oA=;
+	b=Iz4UJ94C5NcI3MtdWHFIE2YzzkW5UW/LtV4+MK32u70HF+q0sdTUefEAZuDn23psWn9njv
+	1Ov+68JLQksWrZdUWhiiX8cm3qXIOs2yAw3lAeuKcaIj089hgSdvq5d9/xEYTST+ypPzyr
+	SE/+iMqatr0wjBVpCYmG7yEnTHw8A7c=
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-582-3JP5Qv8mM8SaaX-P0mKIrw-1; Thu, 31 Dec 2026 15:02:59 +0000
+X-MC-Unique: 3JP5Qv8mM8SaaX-P0mKIrw-1
+X-Mimecast-MFC-AGG-ID: 3JP5Qv8mM8SaaX-P0mKIrw_1798729379
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-949b0d322fbso1175876285a.3
+        for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 07:02:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798725382; x=1799330182; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uwMEjG/JMmZ92vkL1nmjHTI7yf9fK2mxuHQyDDEy5As=;
-        b=g9SZZi/rmNLyETxi8SewLiZmRuCHoInqdmupULDc4nycEtCHkAke9GnOxOx790lI6o
-         o2MQ4L7Djj+B/aDwQwD/q9LeqTolmq5EbYLx/DUi3GILpJWcu7ziBViY/Xz7KLu8Yl4F
-         1yl/KAu0KNUWmQMFtZ+w2FR2xCSrkMti9LNh86fSO6Vv6HATnbZBHM7faFZ4UGqdNMV0
-         KxrV7WgOR8BHvDQTmPQh63B6iloB0Sxj3ozByHRl3Iesm2yHnMLTSx1ktEYget/y5xp5
-         8ZR/UEjK1nrDRKtUzS4NrFPMWjUd9XpyCy842kBHpvYYl3XwIE4Ul5OheppDLlsfYM/P
-         gsHA==
+        d=redhat.com; s=google; t=1798729379; x=1799334179; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=dbuAM5i2DSFICYgMpXHcrtP/njZRmD2zWtShPaGD8oA=;
+        b=bwWLzuydOVLWMMGRYuB5/z0+oaCBkjSfzLZubRqM/vlIeHCEBtxBpWiv1IFMxmauND
+         TSg434aF69MTZOMP0vLrncIkSMoC5bLOZ45CTm/CA4RrkRUlRXumZHo+bBPJAKKHF/5L
+         ehZWk5ZuoTetQutxgERTY87R8Xl73RLYXUZiGFcX3ERTTwOIsOKXGCDd+MknepjVaLEm
+         EV3igCbBMBMkdbKalXH1GK62dmqaNdmF9BDTo/G/GRmsI/j/DV2pRiS/UcbSmgolICDb
+         zLf0DUOnXlv4MFE3NESWm2lKx+Cp3pMTP92pikUcHKWN9REO9Y62Yc78fQkNv7SxBQF0
+         MOHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798725382; x=1799330182;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uwMEjG/JMmZ92vkL1nmjHTI7yf9fK2mxuHQyDDEy5As=;
-        b=IuiK9mff9UL529rgy9rLyNHhBRbTuz7fF3bVkJuJvx+LNXB5iVem2CcyGFYwWa0M+y
-         vfCKzaxmbRdsvqDU9ikRwFWIYcifwrfeSWiOqo5+ovNzaSrTgZnvuc+Wwyksfslc0LPa
-         pcNuSZHT+bSbjBW1e0nkYaZiK9pej5maAiNrnnO4tpU7Mij0hRmGg31XyLJZjkWg1rYf
-         B0AQxQNk0GAYXhxG87ytvS5RSXz76HyszK6pgKh8m8OLmgWCmAzm6y17WdJEfbOGGx2q
-         SQ1y1xCNKXajVLcQr780KIaoSyxoozUCuZxaf0hJgfc7dorWD7BfW0pfOoCXnb7we2bn
-         DsiA==
-X-Forwarded-Encrypted: i=1; AL+hErF9isi/JzF10uEGalMvNMnuKAfHoIgb5/l9wZlL9J7LeXjocpjrmISo2J19ZRUm0uvMN/3gPMznGGD/@vger.kernel.org
-X-Gm-Message-State: AB4q+uELNQoR4FUwYZCafTPMAWbN7ITdvKLdokGtFgsNFa2QQ+QOWhpy
-	9JnE/8SzOd0YUTqh2OA7uJUIznZ1hF8ilU9G4hgqkFbfz2+qxmESthib
-X-Gm-Gg: AZFdTZcPTBAA4nLQKC/CC6B9qvPG6vX/YSTOEnaMXk2rfu1eruu7ma1uGHBIOJtCtVO
-	wUQxK1ibpflrKfOhE60eqITojOhInLUbpxPjakuSKzaHv/ASMlwkEhY6qGPoxSjc3WEJzjq79wm
-	rGzGRItLWnwdnnneuemrhx3wGxxds9opJDvJI/G+7Vp0kKH609k3T4zgsx8W9VWnNlarONIuihS
-	F3A1jmmMFAdyemtlN9xGGqj2o/QMWBDOlbkSEyUK9OJ0CfD6/ZzNGboEoyrRGb7u03mXAB5UXsp
-	P9B+vyXXnAjfOPk0g2O1VuQzrJu7T0ZHvX9vGGMBXEyPmP1S+l6lvz7wnpjKF9bqaSa5hh93J/F
-	lBsyi3aMvoAuMlhDUTCFa6x9o3mND2ioeKzp9eBjeQ4/p8M+xqwT0150mC2Y/YoISqJzAr2sjtB
-	ilkOD9ZqvX1vsRQu/8rzveIFUy/51LikzU2XFMunlrd808sXr61LkopYxljamGaSzGiUpiEdWV+
-	5hJ4ALd8BwJN8inUQzVN9C/3StI8lAJ4gIbIqNSFD7XMrIKHLT5fKKrX9L+bbg0N5gc7ixwZ6q1
-	/Psi3E2fnS3I2BPDmfOhn9a1c0+hgS7qaZ6SWFP6ORQVF5WM8U/jqu+Ci6AXGHiNMBWrJpWZI8C
-	Tjv7RFWhaXcyIhDs+WiR1+H9Isw==
-X-Received: by 2002:a05:600d:82e4:b0:4bd:a1a5:ec5e with SMTP id 5b1f17b1804b1-4bdcf8de21cmr473081655e9.29.1798725382009;
-        Thu, 31 Dec 2026 05:56:22 -0800 (PST)
-Received: from ?IPV6:2a02:810d:7e08:8800:e7d2:7dee:80d0:68c6? ([2a02:810d:7e08:8800:e7d2:7dee:80d0:68c6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm119345295e9.13.2026.12.31.05.56.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 05:56:21 -0800 (PST)
-Message-ID: <0961a74a-2011-4c10-810a-050ef7037c00@gmail.com>
-Date: Thu, 31 Dec 2026 14:56:20 +0100
+        d=1e100.net; s=20260707; t=1798729379; x=1799334179;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dbuAM5i2DSFICYgMpXHcrtP/njZRmD2zWtShPaGD8oA=;
+        b=oc5coFMpP5O233TmtgrBHUKf5o/G780Rc4Ob9beiBUdTvIhcN2aeP0CQ4+Zk8PpWLW
+         R7hmIpnHAlhSo963fQG74cJZD6urQGB98FmenayN2Oq7RautE1pzOyFL3mm3SDlJOmFc
+         1rVk5LnDWw7caooyUiNX6PL2rkcnlNip3A3vBJo6UF6hmF6IngUDmtWAR1eIcElolkLy
+         CQjXbmUQyjkd9y1miJwx+rkzFCQnk81+Kjvud+8KTaftK5kfBehUymz7ZgOckirqpGvy
+         3YIQto0nbxnpcofR4mj1p3hBz91/Q/L7109/JmRM0LqfYGXexwem8nWNxFVkBpH3O/MP
+         Ln9Q==
+X-Gm-Message-State: AB4q+uH89AMKG4vlX43kGJTt65o4qHcKnP6cMeY9dFg6+fjRfQCHeRBU
+	hwzAF+28wyqfALp1RZpNibgQ4vSXeznBVSqo/FTTYZmiWjn8ExSsG2LDmBtUeLchGDeJ/e2nY6K
+	2HBABVJQa7wzddxRv3HAvSASWptksr6/xuuNTQq1AqEmUfMFiW+mSjBCClhZP7lI=
+X-Gm-Gg: AZFdTZfT4nAy0WSv05RuR2QV5xcItPigO6EUf1opdiyKXE/LruGv4gNACuHM50Ql+2h
+	0A44k88T/wYDjqRNMkuuEpIgfgMNkXwfd1jgu1zQzTvhC6DVWcGVIJzw8FoTH9nVJbvTrVZ9RK2
+	2Ygk/LHo6zgBcXEQX4+cXJh1J5eq9QNApxb6mAKhpTNr53xVz6I7fNNzJrXhDPo8GiJSb4Fv8Ln
+	di3PlWeyw18ivAf7PmVe7mQthiivkPUwMVWb2KQYCJNRc6Sns8aR8dtZmdSLrJnJzOZDHAbqqNo
+	LN5Y9bwLnj2vlSMOjwJ7LweRV+LyRWAkGLEzuuVYytIC0ci+Q4B9stUWPaUOgB8PnrZIjht//k9
+	IkHVoHkGQclDYZFIbTziTOAdSmO4pIIJFnUgWQnCRF54CTOgPo1v/hA7KejiXOqhmYLSVcQNmsa
+	3KWYxTt19INiMC1irU4siV+rnlcLmHNfMI98qNh7CP5RB/nzBCVKwIyMfz8PTk0AHGKdMBquhmQ
+	HK+RQQ6y8y5mlkpXoImMt89/dhCoq6KNs63NKhO/ryGpHLlNLvmR9h2ORk=
+X-Received: by 2002:a05:620a:1988:b0:96d:5a08:ae58 with SMTP id af79cd13be357-96d5a08afcbmr538260585a.4.1798729378577;
+        Thu, 31 Dec 2026 07:02:58 -0800 (PST)
+X-Received: by 2002:a05:620a:1988:b0:96d:5a08:ae58 with SMTP id af79cd13be357-96d5a08afcbmr538253185a.4.1798729378021;
+        Thu, 31 Dec 2026 07:02:58 -0800 (PST)
+Received: from loberman-thinkpadp1gen5.rmtusma.csb ([47.14.99.77])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cfb0sm2825865085a.13.2026.12.31.07.02.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 07:02:56 -0800 (PST)
+Message-ID: <f11c6c863a15207a80efd60a5685ec46ea4aafbe.camel@redhat.com>
+Subject: Re: [PATCH v3] scsi: st: validate EOM sense residual against
+ transfer blocks
+From: Laurence Oberman <loberman@redhat.com>
+To: Junlin Li <junlin_0118@163.com>, jmeneghi@redhat.com, 
+	James.Bottomley@HansenPartnership.com, mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Date: Thu, 31 Dec 2026 10:02:55 -0500
+In-Reply-To: <20261231093134.2932018-1-junlin_0118@163.com>
+References: <20261231093134.2932018-1-junlin_0118@163.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -92,102 +122,145 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: target: tcmu: defer ring free on configure
- failure
-To: bin luo <luob87709@gmail.com>, "Martin K. Petersen" <mkp@kernel.org>,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224040801.486-1-luob87709@gmail.com>
- <440ea5b1-c68f-4361-9ea9-90623da8f703@gmail.com>
- <CALa7h7HNj2skz745wWnxTZanDhPpQr3Nf1u2kkTQ6jcaZLyYGA@mail.gmail.com>
-Content-Language: en-US, de-DE
-From: =?UTF-8?B?Qm9kbyBTdHLDtsOfZXI=?= <bostroesser@gmail.com>
-In-Reply-To: <CALa7h7HNj2skz745wWnxTZanDhPpQr3Nf1u2kkTQ6jcaZLyYGA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Bin,
+On Thu, 2026-12-31 at 17:31 +0800, Junlin Li wrote:
+> In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
+> set, cmdstatp->uremainder64 is cast to int and multiplied by
+> STp->block_size without checking it against blks.
+>=20
+> In variable-block mode (STp->block_size =3D=3D 0), blks =3D=3D transfer =
+=3D=3D
+> do_count. A buggy or malicious target returning uremainder64 > blks
+> makes undone exceed do_count and enter the fixed-block EOT retry
+> branch. That branch passes negative (transfer - undone) to
+> move_buffer_data() (OOB memmove()) and divides by STp->block_size =3D=3D
+> 0.
+> In fixed-block mode, large residuals can overflow int or byte counts.
+>=20
+> Check uremainder64 > blks inside the SENSE_EOM block and route
+> out-of-range residuals straight to the ST_EOM_ERROR / -EIO lost-data
+> path. Also restore count with count +=3D do_count instead of
+> subtracting
+> do_count a second time in the ST_EOM_ERROR branch, matching the non-
+> EOM
+> error path. Subtracting twice underflows size_t count on single-chunk
+> writes and overwrites -EIO with positive (total - count) on multi-
+> chunk
+> writes.
+>=20
+> Found by LLM-assisted static analysis.
+> Compile-tested with W=3D1 on x86_64; not tested on real tape hardware.
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Junlin Li <junlin_0118@163.com>
+> ---
+> v2 -> v3:
+> - Restore count with count +=3D do_count instead of subtracting
+> do_count
+> =C2=A0 a second time in the ST_EOM_ERROR branch, matching the non-EOM
+> error
+> =C2=A0 path (reported by Sashiko AI review).
+>=20
+> v1 -> v2:
+> - Move the uremainder64 > blks check inside the SENSE_EOM block and
+> route
+> =C2=A0 out-of-range residuals to the ST_EOM_ERROR / -EIO path instead of
+> =C2=A0 skipping SENSE_EOM handling (reported by Sashiko AI review).
+>=20
+> v2:
+> https://lore.kernel.org/r/20261231091004.2926086-1-junlin_0118@163.com
+> v1:
+> https://lore.kernel.org/r/20261230140348.2653192-1-junlin_0118@163.com
+> =C2=A0drivers/scsi/st.c | 13 ++++++++-----
+> =C2=A01 file changed, 8 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
+> index e9d41e3cc2dd..441230b1c2ef 100644
+> --- a/drivers/scsi/st.c
+> +++ b/drivers/scsi/st.c
+> @@ -1827,16 +1827,19 @@ st_write(struct file *filp, const char __user
+> *buf, size_t count, loff_t * ppos)
+> =C2=A0			DEBC_printk(STp, "Error on write:\n");
+> =C2=A0			if (cmdstatp->have_sense && (cmdstatp->flags
+> & SENSE_EOM)) {
+> =C2=A0				scode =3D cmdstatp-
+> >sense_hdr.sense_key;
+> -				if (cmdstatp->remainder_valid)
+> +				if (cmdstatp->remainder_valid &&
+> +				=C2=A0=C2=A0=C2=A0 cmdstatp->uremainder64 > blks)
+> +					undone =3D -1;
+> +				else if (cmdstatp->remainder_valid)
+> =C2=A0					undone =3D (int)cmdstatp-
+> >uremainder64;
+> =C2=A0				else if (STp->block_size =3D=3D 0 &&
+> =C2=A0					 scode =3D=3D VOLUME_OVERFLOW)
+> =C2=A0					undone =3D transfer;
+> =C2=A0				else
+> =C2=A0					undone =3D 0;
+> -				if (STp->block_size !=3D 0)
+> +				if (undone >=3D 0 && STp->block_size
+> !=3D 0)
+> =C2=A0					undone *=3D STp->block_size;
+> -				if (undone <=3D do_count) {
+> +				if (undone >=3D 0 && undone <=3D
+> do_count) {
+> =C2=A0					/* Only data from this write
+> is not written */
+> =C2=A0					count +=3D undone;
+> =C2=A0					b_point -=3D undone;
+> @@ -1857,7 +1860,7 @@ st_write(struct file *filp, const char __user
+> *buf, size_t count, loff_t * ppos)
+> =C2=A0				} else {
+> =C2=A0					/* EOT within data buffered
+> earlier (possible only
+> =C2=A0					=C2=A0=C2=A0 in fixed block mode
+> without direct i/o) */
+> -					if (!retry_eot && !cmdstatp-
+> >deferred &&
+> +					if (undone >=3D 0 &&
+> !retry_eot && !cmdstatp->deferred &&
+> =C2=A0					=C2=A0=C2=A0=C2=A0 (scode =3D=3D NO_SENSE ||
+> scode =3D=3D RECOVERED_ERROR)) {
+> =C2=A0						move_buffer_data(STp
+> ->buffer, transfer - undone);
+> =C2=A0						retry_eot =3D 1;
+> @@ -1875,7 +1878,7 @@ st_write(struct file *filp, const char __user
+> *buf, size_t count, loff_t * ppos)
+> =C2=A0					else {
+> =C2=A0						/* Either error
+> within data buffered by driver or
+> =C2=A0						=C2=A0=C2=A0 failed retry */
+> -						count -=3D do_count;
+> +						count +=3D do_count;
+> =C2=A0						blks =3D do_count =3D 0;
+> =C2=A0						STps->eof =3D
+> ST_EOM_ERROR;
+> =C2=A0						STps->drv_block =3D (-
+> 1); /* Too cautious? */
+>=20
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
-please find my inline comments below.
 
-Best regards,
-Bodo
+Hi Junlin,
 
-On 31/12/2026 05:42, bin luo wrote:
-> Hi Bodo,
->
-> Thank you for the careful review and the suggestion.
->
-> I checked tcmu-runner's device-add path in libtcmu.c to see whether
-> holding udev->cmdr_lock across uio_register_device() and
-> tcmu_send_dev_add_event() (while acquiring udev->cmdr_lock in
-> tcmu_open()) would be safe, and it turns out that it would deadlock
-> normal tcmu-runner device addition:
-True, I missed that. Sorry.
->
-> - In kernel, tcmu_configure_device() -> tcmu_send_dev_add_event() ->
->    tcmu_netlink_event_send() waits synchronously in
->    tcmu_wait_genl_cmd_reply() for TCMU_CMD_ADDED_DEVICE_DONE.
-> - In tcmu-runner (libtcmu.c: handle_netlink()), TCMU_CMD_ADDED_DEVICE
->    calls device_add() synchronously before calling
->    send_netlink_reply(..., TCMU_CMD_ADDED_DEVICE_DONE, ...).
-> - Inside device_add(), device_open_shm() opens the UIO device
->    (triggering tcmu_open()), mmaps the ring, and reads dev->map->version
->    and dev->map->cmd_tail (faulting the ring pages) before returning to
->    send the netlink reply.
->
-> So if tcmu_configure_device() holds udev->cmdr_lock while waiting for
-> TCMU_CMD_ADDED_DEVICE_DONE, tcmu_open() from tcmu-runner will block on
-> udev->cmdr_lock until tcmu_nl_cmd_timeout expires.
-I don't see any tcmu_nl_cmd_timeout. What am I missing?
-AFAIK, the only way to solve this hang is via reset_netlink module 
-parameter.
->
-> Regarding the reconfigure case after a configure failure: for normal
-> tcmu-runner handler failures (dev->handler->added() != 0),
-> device_add() jumps to err_closeshm and calls device_close_shm()
-> (munmap + close) before sending TCMU_CMD_ADDED_DEVICE_DONE, so no
-> stale VMA remains and a subsequent configure succeeds immediately.
->
-> Only an uncooperative userspace process that intentionally keeps the
-> VMA mapped after UIO unregister can keep udev->kref > 1 and cause a
-> subsequent configure to return -EBUSY until that mapping is closed.
-> If you would prefer reconfigure to succeed even while a stale VMA is
-> still held open by such a process, we could decouple the ring memory
-> into a small refcounted object attached to vma->vm_private_data in v3
-> so each configure allocates a fresh ring independently of any old VMA.
->
-> Would you prefer keeping the minimal v2 approach for -stable, or would
-> you like me to prepare a v3 with a separate refcounted ring object?
+Thanks for the patch. Unlike the earlier EOM cleanup, this fixes a real
+problem.
 
-Maybe I have yet another idea how to fix.
-Unfortunately my HW for testing isn't available at the moment. I hope to
-make it run again soon. So I'm sorry, but the following idea again is just
-theoretical:
+Initial testing of v3 looks good. Using scsi_debug on 7.4 in fixed
+block mode, with a volume overflow inside previously buffered data, I
+can reproduce the count problem. Without the patch, a 48K write returns
+16384 although none of that write reached the tape. With v3 it returns
+-EIO as it should.
 
-Assuming nicely behaving user space does not access the mapped cmd_ring
-after having rejected ADDED_DEVICE, on configure failure we could use
-unmap_mapping_range before we free mb memory.
-Then, we have to make sure, that further accesses from a bad behaving
-"old" userspace do not fault in the pages again. To do so, we need a way to
-distinguish page faults coming from a "new" userspace (during or after a
-further configure) from attempts coming from an "old", still running
-userspace.
+The check of the residual against blks looks correct from review, but I
+have not exercised it in testing.
 
-During tcmu_open current code saves the struct inode pointer in
-udev->inode. After unmap_mapping_range() on configure failure, we should
-set udev->inode to NULL.
-So udev->inode is either the latest pointer from a further open after new
-configure. or NULL.
-In tcmu_vma_fault I think we can retrieve the inode related to the faulting
-processes open via vmf->vma->f_file->f_inode.
-After uio_unregister_device and new uio_register_device I hope we'll have
-different inode pointers for the "old" and the "new" userspace, making 
-it easy
-in tcmu_vma_fault to reject accesses from "old" user space.
+I want to finish regression testing on a real LTO-5 drive, including
+writing to the real end of tape, before I Ack this. No need for a new
+version in the meantime.
 
-Does that make sense?
+I had AI assistance (Claude) with the review and the test script.
 
-> Best regards,
-> Bin Luo
+Regards,
+Laurence
