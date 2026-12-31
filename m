@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.81.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712972;
-	b=zSrSTwmIs+BtqFa/GesKNkm9CPKFbEzS1NJVYN5SHexpCKaCEKON6XMlYOAPYqiRt7qU
-	 MJJ6o7WlACxNb0B6llYg1xFGpkzEYbNHW4g0YltCGMWWXO9MHW1rJTNribdlco1gewvV8
-	 dbNHw7sS1JByzbQjZ6ReLzOQPpu+Dy85o9I4qjlaxBWFYsPF38LfrTcBdIUjXPtD0qwGy
-	 M8FsWoIFRg29EpLe/h+SeIHcUqSls/5jzPmS2N8CTj86/xW756LVrHIL8UWeq9QqbdM44
-	 HvqAX/5RKMy3tXfSK4nkpyqR3lDnKl1z4waszZSGKRmcSdkAJNZpVrvPYnOI53BPWnw==
+	t=1798717346;
+	b=fiU0YVOwBunUnc8aO0EHcQ/4CnKLyWiFYAbdOobLYN5ud3aD4cRPxd9flA6crPda46RY
+	 xsCo+PkVlSBM152Xcf6t2wUreRw3RKLI7VQuHnfQY2ybHLh5Mh4f/4qjV+79H3UiJ8rgx
+	 iq4OhkxO2ddYci9Nu69A7SGxPU6GHGHSoUF+bu+XwLF+sb4pXOLbD+Nmmq8jm4sJaSKp8
+	 BgjSD49gDfIAYExPiMlYuxUQzTI0qYt8VBcaOoj6QsIzTP4oa+P6SbnKUdBFoA81RXAfW
+	 7IGBgJgrSyGBMm1FpZevuqaq8V8FqNOzG/VscLdf6lxQCKwW/0cypEy4FLFPtp3YduA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712972;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZQ6YIHVUPoruq3F9QzQTLsjYc+H5CN8yo9/QhDFk6+U=;
-	b=hbwDl0LXTuFIBJecvdVU8WcvmiCICHM34apbGoAlui/HBmhBInof9pPD5u+oZxhai3C/
-	 QioazJZk2Fgl3rz/USyG6i/CSZcQeUocyzhnI69hQAXJwOHRId0pM5EZBZ6z/bkQ4ax68
-	 wd6PJN0nWN39BgfgI4NZ+nqAZM6cenQX/GP7eFE0PrH0pb5O4uAeNV6DQZzj39fy2ZhaZ
-	 +dE2CLXjrvEFRmxzf6+AaUgLc7c+UruTdAjrMiwFwh4Gr5Pg+HMo64ex+fkQ1TJ5lbe3k
-	 UWuWTIFkAyB4DbKnj5JeRn6gBTTcyW4G3yW7hpFOYtaj4KS+VWWEVajAofe9gkLvU4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717346;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=rBRqJKL/M1iXOPdcNjIyA36C98V6jMLeSuHR/kxoq/w=;
+	b=yAoOAWwgk3oCtoqmjZ+Q+b2hYlNGdG9T70zugw0QfCXYz21hhta4GUmeq4kESarRnrHO
+	 9TiVgB+NvvIDO8aiBFewBsACdNAFj8HzWleJBS71qnqXhnY+zbox0PhjHh5J2yfZyMWBH
+	 9Fjl2fbd4r7eyX1KVZgmeM/NENYBWH7t3JKdy4nyVJVYVbUDpj+rrDNN5J1IUZSEm7S7z
+	 1Aj6Y4CCB1sdj4DbKD/EXkUAkneDGJZ8EfzijraFjwUq4QyAqN3dA6akWPMnJRl55Jrgo
+	 i1ZjM+AyGif5QsFr9VrO6ge278BgpJKmqAbV2JPkP8VqItTGyMv0ehUVydKKgxSV/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzgYVSpj;
-	arc=none smtp.remote-ip=91.218.175.45
-Received: from out-45.mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=leap-io-kernel.com;
+	spf=pass smtp.mailfrom=leap-io-kernel.com;
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=lTTo8GB6;
+	arc=none smtp.remote-ip=156.224.81.11
+Received: from mail-m8111.xmail.ntesmail.com (mail-m8111.xmail.ntesmail.com [156.224.81.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2327606A683
-	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 10:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2327606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E55606A31F;
+	Thu, 31 Dec 2026 11:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E55606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzgYVSpj
-X-Envelope-To: linux-scsi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cpL/MHH07I+XMQNfwZAeggoY5VC9KCYlg9SF0DKdFoI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798712968; v=1; x=1799317768;
- b=vzgYVSpjPzTQUGyMj85CkdXsW38puEK3k2EUQXejHFvyuLQebg2f71ZK2wEPa9vJWzKzfosq
- I+9R8/d/dCbZ7eFB4brWbkSEPHzro9vl/bk2pGiZ3/03MJcZ2AQ0oBfVx9+QTa6AmKvgA5Vz1M1
- 5Bbsp+mKqqxIYbQlaWbUpCB8=
-X-Envelope-To: linux-scsi@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id bace0f597fb3f668;
-	Thu, 31 Dec 2026 10:29:28 +0000
-X-Mizu-Trace-ID: bace0f597fb3f668
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8aa487da-c926-4efd-adba-1f1156859dee@linux.dev>
-Date: Thu, 31 Dec 2026 10:29:23 +0000
+	dkim=pass (2048-bit key) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=lTTo8GB6
+Received: from localhost.localdomain (unknown [222.130.22.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72df5ed17;
+	Thu, 31 Dec 2026 19:42:11 +0800 (GMT+08:00)
+From: Dongdong Hao <doubled@leap-io-kernel.com>
+To: James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: dlemoal@kernel.org,
+	hare@kernel.org,
+	doubled@leap-io-kernel.com,
+	yjzhang@leap-io-kernel.com,
+	kezijie@leap-io-kernel.com,
+	baikefan@leap-io-kernel.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/5] scsi: leapraid: Minor fixes and cleanups
+Date: Thu, 31 Dec 2026 19:42:06 +0800
+Message-Id: <20261231114211.602265-1-doubled@leap-io-kernel.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -58,84 +60,50 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] scsi: multipath: default I/O policy to queue-depth
-To: Xose Vazquez Perez <xose.vazquez@gmail.com>
-Cc: Guixin Liu <kanie@linux.alibaba.com>, Daniel Wagner <wagi@monom.org>,
- Hannes Reinecke <hare@suse.de>, Martin Wilck <mwilck@suse.com>,
- Benjamin Marzinski <bmarzins@redhat.com>,
- Laurence Oberman <loberman@redhat.com>,
- Christophe Varoqui <christophe.varoqui@opensvc.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, SCSI-ML <linux-scsi@vger.kernel.org>,
- DM_DEVEL-ML <dm-devel@lists.linux.dev>
-References: <20261230194502.365389-1-xose.vazquez@gmail.com>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <20261230194502.365389-1-xose.vazquez@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2cbe8583d03aekunmfec901ef188a78
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0NJVhgZGUxPTRkYQkxDS1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
+	tISkpCTVVKS0tVSkJZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=lTTo8GB6gn1EqLqzrI3aE5ALvyA5d506WV2RNN/MABGne2REkXWeWqpb2ZyeCoeqjB3JR1yi+JOyLFUgoIrN6mSxtY2tXD8/OxrPmnXwUyjg7l82mrMdFU6JVnJvgcq8Znc37c1Grv56atROCDXhg7NYwlpIlsrbjuJoJFnq5JY1PhRRFHEmMgaPgvuNyLNC7SXCy56I5riNJnVYVpe1e+AxDApdRVxRM48N47vhDHQ30EzoS5Uz8QQPtpQMkaAFdnXt+W+sX1aQ7E+Jt14kUM4FZrOk9vPW4EHqfy7ul+V3/G541lloaFuv579qrXUR/Zif7Piv+C2fpzywuFMvew==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=rBRqJKL/M1iXOPdcNjIyA36C98V6jMLeSuHR/kxoq/w=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/30/26 19:45, Xose Vazquez Perez wrote:
-> In SCSI SAN environments, NUMA affinity can be missing or uninformative
-> (NUMA_NO_NODE or virtualized HBAs) and keeps I/O anchored to a single
-> selected path per NUMA node rather than distributing load across multiple
-> paths on the same node, while fabric congestion and controller asymmetry
-> are also invisible to it.
-> While multipath-tools defaults to service-time, an equivalent in-tree
-> selector is still pending:
-> https://lore.kernel.org/linux-nvme/20261026111019.3724465-1-kanie@linux.alibaba.com/T/,
-> making queue-depth the closest practical default.
-> 
+This series contains several minor fixes and cleanups for the
+LeapRAID driver.
 
-I don't have any strong objection to this change. As you would have 
-seen, NVMe defaults to NUMA also (which determined my choice).
+The first two patches reject negative poll queue counts and fix
+MSI-X reply queue mapping for offline CPUs.
 
-You could add a kernel config option for the default, but I don't think 
-that it is necessary.
+The remaining patches use SCSI result byte helpers, correct
+structure member comments and reduce SCSI I/O log verbosity.
 
-Reviewed-by: John Garry <john.garry@linux.dev>
+Changes in v2:
+- Use set_host_byte() and set_status_byte() throughout the driver
+  instead of manually encoding SCSI command results (Damien Le Moal).
+- Remove the LLM disclosure from the commit message of patch 4
+  (Damien Le Moal).
+- Collect Reviewed-by tags from Damien Le Moal for patches 1, 2,
+  4 and 5.
 
-BTW, adding a "iopolicies" sysfs file would be useful, like NVMe, just 
-to keep in sync. I can do that unless someone beats me to it.
+v1: https://lore.kernel.org/r/20261230083443.464248-1-doubled@leap-io-kernel.com/
 
-> Cc: John Garry <john.garry@linux.dev>
-> Cc: Guixin Liu <kanie@linux.alibaba.com>
-> Cc: Daniel Wagner <wagi@monom.org>
-> Cc: Hannes Reinecke <hare@suse.de>
-> Cc: Martin Wilck <mwilck@suse.com>
-> Cc: Benjamin Marzinski <bmarzins@redhat.com>
-> Cc: Laurence Oberman <loberman@redhat.com>
-> Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
-> Cc: James E.J. Bottomley <James.Bottomley@HansenPartnership.com>
-> Cc: Martin K. Petersen <mkp@kernel.org>
-> Cc: SCSI-ML <linux-scsi@vger.kernel.org>
-> Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
-> Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
-> ---
->   drivers/scsi/scsi_multipath.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
-> index 58b0be88a952..dd84a8429ae0 100644
-> --- a/drivers/scsi/scsi_multipath.c
-> +++ b/drivers/scsi/scsi_multipath.c
-> @@ -61,7 +61,7 @@ static const struct kernel_param_ops multipath_param_ops = {
->   module_param_cb(multipath, &multipath_param_ops, &scsi_multipath, 0444);
->   MODULE_PARM_DESC(multipath, "turn on native multipath support, options: on, off, always");
->   
-> -static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_NUMA;
-> +static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_QD;
->   
->   static int scsi_mpath_set_iopolicy_param(const char *val, const struct kernel_param *kp)
->   {
-> @@ -76,7 +76,7 @@ static int scsi_mpath_get_iopolicy_param(char *buf, const struct kernel_param *k
->   module_param_call(multipath_iopolicy, scsi_mpath_set_iopolicy_param,
->   		scsi_mpath_get_iopolicy_param, &iopolicy, 0644);
->   MODULE_PARM_DESC(multipath_iopolicy,
-> -	"Default multipath I/O policy; 'numa' (default), 'round-robin' or 'queue-depth'");
-> +	"Default multipath I/O policy; 'numa', 'round-robin' or 'queue-depth' (default)");
->   
->   static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
->   {
+Dongdong Hao (5):
+  scsi: leapraid: Reject negative poll queue counts
+  scsi: leapraid: Fix MSI-X CPU mapping
+  scsi: leapraid: Use SCSI result byte helpers
+  scsi: leapraid: Fix structure member comments
+  scsi: leapraid: Reduce SCSI I/O log verbosity
+
+ drivers/scsi/leapraid/leapraid.h      |  18 +++--
+ drivers/scsi/leapraid/leapraid_func.c |  29 ++++---
+ drivers/scsi/leapraid/leapraid_func.h |  11 ++-
+ drivers/scsi/leapraid/leapraid_os.c   | 105 ++++++++++++++------------
+ 4 files changed, 89 insertions(+), 74 deletions(-)
+
+-- 
+2.25.1
 
