@@ -1,89 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798759371;
-	b=UiQOm5hpaSqp1pOQXSFBuhuAbsz0SL3G1YDRuof8ZsD0+ZWeFaM58YZyprTy1fllvZ3t
-	 AzZ4fgNNVcOk9F4mTNIA9oS5+MpFErjsP9Mb+SijBMkWj2a1unuG/+mILQ1qNqtkh+4Bw
-	 /Gxcz/za8QSB9/Tp8C5HHzGdPG8ee9pZ1MJcSJuLMxSpcbDQlC7ZsSYu29ourY0+Y/o2l
-	 rxqBZrLEnTGNO57RzMI9NUSfZM6qvypwmIAvQhpr7JHnDEsRHAtZnjq8KqO/FzGjTcqwy
-	 vAfTg9yemNQ3MrzSm1N1pVy6+t5MkM31Xg5fYM+oHH/vwvzTTXSeqz0PZu6KFTWr3gw==
+	t=1798767748;
+	b=mAMOb84g8BufcDir3jkSQB8JMB4k30gNpC31Fbc8KpLn5N8fAeYbRWv9f3SyVT0oPAK+
+	 tn2dM7GXwuwyDxmJeysMkKUQCijQimMvwn/lZK08DG7q/skx/mbCmvPZefK3egWqKwy5Q
+	 ga4RH2XrwusonxvhnYzqaDOYM9tmbw1CdhlvJ+DvqOINKZLfW6+cQam5N648dRHUGbbyb
+	 O4tZkXIGBW/jgxhDySqGC1aJwr8aunuenn/63RndNjB2g0GgenCEktgckYEvdzjs1cY8H
+	 ryIwL7DxRs164speZdEyyQNpZIHVTmXnoeqx4A08vpSQYaMckflolIlvK1nC8QxlyMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798759371;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=5qgWwLxMEUOfFHN/zhjmJLJ56XW7gf8ZIavOJtk8apM=;
-	b=YU/ofNkc1EEQ5eH1A6XS+2+yBbeSUZyZN1NnRmEe2L9SfdCkvCGlVxBSwD8i7qLLKhfp
-	 m7e9lJkDjQEMkR7603zFLHHGWv921wzJWyzixZoGmM6xWi0b+oooO0M9miABQqV05DOZ6
-	 mTdJgmKP+4x6z5FvaFcUfVTsPCREoZFoIeldn1kga0pkD58uQkxr2XEi5sP8dZtIlsfz4
-	 2kXtG3ZZZMbAj/ovKmYAkgNHaMUcx2zzWmW6vyiPsQHc1P5VPFKvYrqwgnnOSirTs4CfS
-	 B/8OQIsex0iCCKfBvOLlGCqW/XS0XGbsLxkL5HT1Xn3kQb5cdVYczEld7AOGsSwD50w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798767748;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=jlyeGa9A261sivnn29LKiXy9nYIJZPExiyVmHihXXDc=;
+	b=k5d3S/EQ7enviDJvuGq3txS35utsw4+BExtZsJw4oAOQ7pv0h2yJaML8IP8fvjXZJ2SA
+	 bsFarcCqEsFTo4g8F6bDu6PR2jcTK0xv1dkZBe/Q3QEi3DRrOrf0JaTy740xMyJb5q34M
+	 oI5KMkJps2kb1mcjDLV/eVPWk/yni/niTesHicBWJrgC4cLPzLHD5f68la+jv3gVVeSB/
+	 jdNhohUPGUvjCs6lzcP9jogP/2SklcBuhqDBmRQ3+hjZHUGM5cV6wEt8rUChq0WUCnbQr
+	 DtifyrsSh7BRCjo4vPwfVeypLwwxUHB26/tDeP4jrD/dtDSCGcS2vM73fF1ROhhJ1AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=a+y6Lfc8;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gq3AOvn9;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NXL1J7eL;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4CA606A31F
-	for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 23:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B4CA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2905C606A31F
+	for <linux-scsi@vger.kernel.org>; Fri,  1 Jan 2027 01:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2905C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=a+y6Lfc8
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 20E981400064;
-	Thu, 31 Dec 2026 18:22:50 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Thu, 31 Dec 2026 18:22:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798759370; x=1798845770; bh=5qgWwLxMEUOfFHN/zhjmJLJ56XW7gf8ZIav
-	OJtk8apM=; b=a+y6Lfc8UoRNteCljJ066BhxNQgVx8SG8LRboiTZ5hloexHm6Us
-	H0vfBur+li6YMELaPCKmTGmF9XvmqdbD8ugLCLsS0PhZvL1nC22WIaqkYT9nBO8N
-	UwuL6pwuRErv9hchg0Z/nAa4cbg6EyBmBSuaDQ7N1nqwH8rrEOPxvTSEjeMoi9JQ
-	CjVzF8aMKHXCzNh16NHfKHP4wVY1mfnNa/jVoYRvKDqeqoqRKLXbjZ6jdUeBBeQc
-	GaGH/+Hsbl3wbDJNiBFFR2nf5f/oJdBaoekYl5Kd1jZYDkkHBqwjOwbbCF9+9yBL
-	UWIki1cBGYVvsaygMXYm6B+7kJsEsjZb4TQ==
-X-ME-Sender: <xms:yeM2a6nEx21NSCLsEkv716qSTR7M7a_0iFCY9zodcDKWd1OdH8VAJg>
-    <xme:yeM2a0GWWBELHVQIZJJTEx_XU3Hit6tHphG8k_La78d_-oZPO4_68YN-26Bt488mJ
-    k22hQ1fys_Kl57ZglXfJCd2_2LNLdthkf8EJ-yS7vUElforhbO85oed>
-X-ME-Received: <xmr:yeM2a6475sb1lkb7_boVF2KNtAUENzCW0h6iKigfFku9Kw8QeMtEst8bFh6Q>
-X-ME-Proxy-Cause: dmFkZTF4pBsyKXPC2sxwnBU830FbTN6wt5m92ZoB74Z8eSZ3nd/oF6jVcZP2TML2lwslve
-    qjFW4CerfE9KPUFumpwEe7mHbICm1z0dH/+O586XM+0XPSJd7opa2AHvPYryrM5PDfTAHP
-    NBMaWLIRr8VmoB8+wck/tQ5NyTrPxmQN5awANOgBlq0eUu6wkOqi8AcSY+z6Hl865Zi4y1
-    WFZ43gYZqt6D3Y8lkOeGUn/GhXBqKZuDNLnNx0rJJvYp5AOSvpfoPJfkGSuFp+xmRD3Y/m
-    zun5ZYhHmQ6ByHOCut2b/fSwUJwo0ULCv49Cw00CIvU3AjU+vr+XwDEm/YXO9XGiXRVJDm
-    G8KtDFKt2RFdm7wUn60VjxU2SnraMDqV9trzm5ze/+VWWQiwwmzMeSxFd0beZwbXapF1IV
-    sEUbqHFQUYGyQCtZeHQseuS7IP0PgaoYOLT0mPA/QN4PFT0zg1COxiM/JrgwkICPZwqLOx
-    i3PEO2KLcL5r2D6LBd8P3VdYBX8nWZAeHOf8YzcmX+dBAMjWBcmSBL2ojtWclyXgZ1fmtJ
-    O4AoB9FjWquopL2ZEt3sNHnaqDK0KhTOl4gP5V1SJuYIQEpfSalhDfn5rOVWJWxXDeDARR
-    PojHyxpZmPzGWTf5JFt5oMjJ6CFeG5hdrcRswPVsewlnoiGs9K23KnohWRGw
-X-ME-Proxy: <xmx:yeM2a0krvQCpQnt1DkVK4OR6DC5fCi986pXFcYwRPLj5KzKTlj2Lvw>
-    <xmx:yeM2a3rYb8IRtfJpqJQ_q-Xgihx2Ws59Gu0da5f3o6cBsg614W5QOQ>
-    <xmx:yeM2a7sn4vQUTMCHnFS28H5BRfUl2c_lRfVIa3yGfy98oSXtIVqWKg>
-    <xmx:yeM2a0FIO7IW5IkqFeyTk2oNU047K2MDl1-pwnC402PEHiUqmCOK7w>
-    <xmx:yuM2a-a2_LNNffbNsOs_-kIdDPUoLHj30J17t7OXPL8KYN_mhePaYHPU>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 31 Dec 2026 18:22:46 -0500 (EST)
-Date: Fri, 1 Jan 2027 10:22:44 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Matthew Whitehead <tedheadster@gmail.com>
-cc: linux-scsi@vger.kernel.org, James.Bottomley@hansenpartnership.com, 
-    mkp@kernel.org, loberman@redhat.com, 
-    Michael Schmitz <schmitzmic@gmail.com>, Ondrej Zary <linux@zary.sk>
-Subject: Re: [PATCH] scsi: g_NCR5380: Use appropriate iounmap() or ioport_unmap()
- calls when releasing resources.
-In-Reply-To: <20261231214326.12237-1-tedheadster@gmail.com>
-Message-ID: <cc8cb409-28ee-f513-34e8-f4a87b07e024@linux-m68k.org>
-References: <20261231214326.12237-1-tedheadster@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gq3AOvn9;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NXL1J7eL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798767747;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jlyeGa9A261sivnn29LKiXy9nYIJZPExiyVmHihXXDc=;
+	b=Gq3AOvn9gPGux7MlPpn6rRHmL+gQm26SWW3SzAwr5HIjuaCMUIhNqcmXahiSMz4xOQM1Zz
+	ZD0wn6bB328eumYxC32iKMBRUfxu2DT/ljpFdDQZ/pP6aiUpDS//hw7L+atbXqiD/bSOXQ
+	vGXmxed+J3c7mzKjd6z5Fw4yQ6rKtwU=
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-595-8cXNPjhmM0uYkjwLDPIX7A-1; Fri, 1 Jan 2027 01:42:25 +0000
+X-MC-Unique: 8cXNPjhmM0uYkjwLDPIX7A-1
+X-Mimecast-MFC-AGG-ID: 8cXNPjhmM0uYkjwLDPIX7A_1798767745
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-926510958b2so135091646d6.0
+        for <linux-scsi@vger.kernel.org>; Thu, 31 Dec 2026 17:42:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1798767745; x=1799372545; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=jlyeGa9A261sivnn29LKiXy9nYIJZPExiyVmHihXXDc=;
+        b=NXL1J7eLbtOOqmsy4dnSxKkJIbDvGIrYKi0cB7nkMoBiUuekcZ9uDzv1ZWtX+JfXLg
+         RlZo0sebsl5LJWe6UYAwigTWuswtEuZoHT2SFjne560e+iy9nJmo4LM1CsJaMUGmC1EE
+         gZkhPtuKzvi06p8pZAIhkm3lKde1IUC51hRbhzimmFPsFxNp4tboXxj2vt6ixTXgJIRz
+         6v7/gTGCkMVlI584T17I7v7sIG6FFL+0tl77merxZqmEtnIQUOJUzY4a5WnqTPutsxvt
+         JL5GuTPtBCise/UedZmu3OhvF/7EUPFSPbUAyQ4hXgQ/TMUa97emYnLjWMAeC963B+UC
+         4GuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798767745; x=1799372545;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jlyeGa9A261sivnn29LKiXy9nYIJZPExiyVmHihXXDc=;
+        b=ySg+/qze8V81m14wWMSp4OaG8Ft10RDV+TbdqaVEduWBGznv+xrns/Ftk9xcGDZJGj
+         +xqSF6ikQ3E5a6NGM0Zg/AUsZMqJmUaI6j1RTD5a6HWqs2T5+oApcn8uuXNPsrwY2SRJ
+         7iSJuVAbcaPFMCMdGCacAymhFq7TdL7cQQlCe9lN1W+fNvKBIm2IdgVPck8zvIigXip7
+         WIJDyoV4Cm1asjhBvlsOt8XLmGJRwaqNqTHosSCMJVKhf5nNPlPl7fh/T+1mAMVmPZWi
+         HmP26amor5+Fhb/TtV567qXwQNp0cS/DN4fBlCMztqaulcOAgf8snxmfx3vo0HMwIEsf
+         Tuvw==
+X-Gm-Message-State: AB4q+uFMxtisLZpHBs/1oBEGZwqNFjuSX+5P8M6WA2AY60FwIOJ/DEal
+	OcZCLA9zVgw8zr147qRhPMZ7mK2telk+4Wn2cLLNEvfViUyrL1BzSgGaVVyHBeQoWy4DWjEPDk5
+	7KH3WruGeYaskCqNPuucLJHc+1nbdLiZ663jnB9JM4u9u58AhXM/NuMCQkU9HBPc=
+X-Gm-Gg: AZFdTZeGdDO2kdWftuJQPIIABQ+U/ELDxcymxf76ZhIuMRXWDIb/JfzOxziFV2yqQAs
+	3zdMQ+xs5e4bUy5AflM5SHC7A+OwwfMr312wly9+se3NoW5Bdvh1KPlgbN/N0iWqWaQq/6y+ujw
+	BT4SoZAcZiYNNnlGACeL2EZfc9pRdplhFI+gQVlctrxhiZcC0fJSWpNEGCclbNQBcb+78RuwqKJ
+	hDPOx1W1o8WrMvVP93k6NVaKBzFmt5xPQ6Bc/ddhZXpquOGvzcRE2qMtWaOBBJFHQgZMovNuFlY
+	27eG5S2oNSTOlclqSoSXyL5PSSLFxLxHT9A4d3z9R+pNnMCo51U2+7Qc3zk/CvaqiJ0cNzKK6FK
+	osmgjpliAAp/EGrUO3xiDIPpFWQ4/DPgnJlxdVV1oJn4aEcIrOdM9BA31Ok78NC7UEa46vkodet
+	4PQQuq+VRtjxBoMauFArSlhpjRgvJbfTRm35KzOExOJ0dFjtWL99ESWKqClL3GR4YLOpm83Tqva
+	WniRWvw3ma4BFRHfajDr3CvyOCdTsz2jycNaXsBNpkrnKpWm3qKG6zO2sg=
+X-Received: by 2002:a05:6214:224d:b0:923:e168:5e46 with SMTP id 6a1803df08f44-9249fd368ffmr581741716d6.12.1798767744712;
+        Thu, 31 Dec 2026 17:42:24 -0800 (PST)
+X-Received: by 2002:a05:6214:224d:b0:923:e168:5e46 with SMTP id 6a1803df08f44-9249fd368ffmr581741426d6.12.1798767744204;
+        Thu, 31 Dec 2026 17:42:24 -0800 (PST)
+Received: from loberman-thinkpadp1gen5.rmtusma.csb ([47.14.99.77])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc58a6sm317921926d6.5.2026.12.31.17.42.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 17:42:23 -0800 (PST)
+Message-ID: <7c4cda611c0935f1e007745fa644f2defae785ee.camel@redhat.com>
+Subject: Re: [PATCH v3] scsi: st: validate EOM sense residual against
+ transfer blocks
+From: Laurence Oberman <loberman@redhat.com>
+To: Junlin Li <junlin_0118@163.com>, jmeneghi@redhat.com, 
+	James.Bottomley@HansenPartnership.com, mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Date: Thu, 31 Dec 2026 20:42:21 -0500
+In-Reply-To: <f11c6c863a15207a80efd60a5685ec46ea4aafbe.camel@redhat.com>
+References: <20261231093134.2932018-1-junlin_0118@163.com>
+	 <f11c6c863a15207a80efd60a5685ec46ea4aafbe.camel@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -93,35 +123,190 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 
+On Thu, 2026-12-31 at 10:02 -0500, Laurence Oberman wrote:
+> On Thu, 2026-12-31 at 17:31 +0800, Junlin Li wrote:
+> > In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
+> > set, cmdstatp->uremainder64 is cast to int and multiplied by
+> > STp->block_size without checking it against blks.
+> >=20
+> > In variable-block mode (STp->block_size =3D=3D 0), blks =3D=3D transfer=
+ =3D=3D
+> > do_count. A buggy or malicious target returning uremainder64 > blks
+> > makes undone exceed do_count and enter the fixed-block EOT retry
+> > branch. That branch passes negative (transfer - undone) to
+> > move_buffer_data() (OOB memmove()) and divides by STp->block_size
+> > =3D=3D
+> > 0.
+> > In fixed-block mode, large residuals can overflow int or byte
+> > counts.
+> >=20
+> > Check uremainder64 > blks inside the SENSE_EOM block and route
+> > out-of-range residuals straight to the ST_EOM_ERROR / -EIO lost-
+> > data
+> > path. Also restore count with count +=3D do_count instead of
+> > subtracting
+> > do_count a second time in the ST_EOM_ERROR branch, matching the
+> > non-
+> > EOM
+> > error path. Subtracting twice underflows size_t count on single-
+> > chunk
+> > writes and overwrites -EIO with positive (total - count) on multi-
+> > chunk
+> > writes.
+> >=20
+> > Found by LLM-assisted static analysis.
+> > Compile-tested with W=3D1 on x86_64; not tested on real tape
+> > hardware.
+> >=20
+> > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Junlin Li <junlin_0118@163.com>
+> > ---
+> > v2 -> v3:
+> > - Restore count with count +=3D do_count instead of subtracting
+> > do_count
+> > =C2=A0 a second time in the ST_EOM_ERROR branch, matching the non-EOM
+> > error
+> > =C2=A0 path (reported by Sashiko AI review).
+> >=20
+> > v1 -> v2:
+> > - Move the uremainder64 > blks check inside the SENSE_EOM block and
+> > route
+> > =C2=A0 out-of-range residuals to the ST_EOM_ERROR / -EIO path instead o=
+f
+> > =C2=A0 skipping SENSE_EOM handling (reported by Sashiko AI review).
+> >=20
+> > v2:
+> > https://lore.kernel.org/r/20261231091004.2926086-1-junlin_0118@163.com
+> > v1:
+> > https://lore.kernel.org/r/20261230140348.2653192-1-junlin_0118@163.com
+> > =C2=A0drivers/scsi/st.c | 13 ++++++++-----
+> > =C2=A01 file changed, 8 insertions(+), 5 deletions(-)
+> >=20
+> > diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
+> > index e9d41e3cc2dd..441230b1c2ef 100644
+> > --- a/drivers/scsi/st.c
+> > +++ b/drivers/scsi/st.c
+> > @@ -1827,16 +1827,19 @@ st_write(struct file *filp, const char
+> > __user
+> > *buf, size_t count, loff_t * ppos)
+> > =C2=A0			DEBC_printk(STp, "Error on write:\n");
+> > =C2=A0			if (cmdstatp->have_sense && (cmdstatp-
+> > >flags
+> > & SENSE_EOM)) {
+> > =C2=A0				scode =3D cmdstatp-
+> > > sense_hdr.sense_key;
+> > -				if (cmdstatp->remainder_valid)
+> > +				if (cmdstatp->remainder_valid &&
+> > +				=C2=A0=C2=A0=C2=A0 cmdstatp->uremainder64 > blks)
+> > +					undone =3D -1;
+> > +				else if (cmdstatp-
+> > >remainder_valid)
+> > =C2=A0					undone =3D (int)cmdstatp-
+> > > uremainder64;
+> > =C2=A0				else if (STp->block_size =3D=3D 0 &&
+> > =C2=A0					 scode =3D=3D VOLUME_OVERFLOW)
+> > =C2=A0					undone =3D transfer;
+> > =C2=A0				else
+> > =C2=A0					undone =3D 0;
+> > -				if (STp->block_size !=3D 0)
+> > +				if (undone >=3D 0 && STp->block_size
+> > !=3D 0)
+> > =C2=A0					undone *=3D STp->block_size;
+> > -				if (undone <=3D do_count) {
+> > +				if (undone >=3D 0 && undone <=3D
+> > do_count) {
+> > =C2=A0					/* Only data from this
+> > write
+> > is not written */
+> > =C2=A0					count +=3D undone;
+> > =C2=A0					b_point -=3D undone;
+> > @@ -1857,7 +1860,7 @@ st_write(struct file *filp, const char __user
+> > *buf, size_t count, loff_t * ppos)
+> > =C2=A0				} else {
+> > =C2=A0					/* EOT within data
+> > buffered
+> > earlier (possible only
+> > =C2=A0					=C2=A0=C2=A0 in fixed block mode
+> > without direct i/o) */
+> > -					if (!retry_eot &&
+> > !cmdstatp-
+> > > deferred &&
+> > +					if (undone >=3D 0 &&
+> > !retry_eot && !cmdstatp->deferred &&
+> > =C2=A0					=C2=A0=C2=A0=C2=A0 (scode =3D=3D NO_SENSE ||
+> > scode =3D=3D RECOVERED_ERROR)) {
+> > =C2=A0						move_buffer_data(S
+> > Tp
+> > ->buffer, transfer - undone);
+> > =C2=A0						retry_eot =3D 1;
+> > @@ -1875,7 +1878,7 @@ st_write(struct file *filp, const char __user
+> > *buf, size_t count, loff_t * ppos)
+> > =C2=A0					else {
+> > =C2=A0						/* Either error
+> > within data buffered by driver or
+> > =C2=A0						=C2=A0=C2=A0 failed retry */
+> > -						count -=3D do_count;
+> > +						count +=3D do_count;
+> > =C2=A0						blks =3D do_count =3D
+> > 0;
+> > =C2=A0						STps->eof =3D
+> > ST_EOM_ERROR;
+> > =C2=A0						STps->drv_block =3D
+> > (-
+> > 1); /* Too cautious? */
+> >=20
+> > base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+>=20
+>=20
+> Hi Junlin,
+>=20
+> Thanks for the patch. Unlike the earlier EOM cleanup, this fixes a
+> real
+> problem.
+>=20
+> Initial testing of v3 looks good. Using scsi_debug on 7.4 in fixed
+> block mode, with a volume overflow inside previously buffered data, I
+> can reproduce the count problem. Without the patch, a 48K write
+> returns
+> 16384 although none of that write reached the tape. With v3 it
+> returns
+> -EIO as it should.
+>=20
+> The check of the residual against blks looks correct from review, but
+> I
+> have not exercised it in testing.
+>=20
+> I want to finish regression testing on a real LTO-5 drive, including
+> writing to the real end of tape, before I Ack this. No need for a new
+> version in the meantime.
+>=20
+> I had AI assistance (Claude) with the review and the test script.
+>=20
+> Regards,
+> Laurence
+>=20
+>=20
+Hi Junlin,
 
-On Thu, 31 Dec 2026, Matthew Whitehead wrote:
+I have finished testing v3 on 7.4 and it looks good.
 
-> The g_NCR5380 module has two choices when allocating an iomem resource:
-> ioremap() and ioport_map(). The iomem resource has to be deallocated
-> using the matching functions: iounmap() and ioport_unmap(), respectively.
-> 
-> Presently it always calls iounmap() when it should call ioport_unmap()
-> in some instances.
-> 
-> A 'modprobe -r g_NCR5380' tested on an NCR 53C400A results in the message
-> "WARNING: arch/x86/mm/ioremap.c:460 at iounmap+0xb0/0x100, CPU#3: modprobe/1097"
-> 
-> Amend the code to match the function pairs ioremap()/iounmap and
-> ioport_map()/ioport_unmap().
-> 
-> Signed-off-by: Matthew Whitehead <tedheadster@gmail.com>
-> 
+- scsi_debug, fixed block mode, volume overflow inside previously
+  buffered data: without the patch a 48K write returns 16384 although
+  none of it reached the tape. With v3 it returns -EIO.
+- Our tape test suite on scsi_debug, with and without direct I/O: same
+  results with and without the patch.
+- The same suite on an HP LTO-5 drive with v3: no failures.
+- Writing to the real end of tape on the LTO-5 (1.5 TB, variable block
+  mode): early warning is reported as -ENOSPC, and all the data st
+  accepted reads back correctly.
 
-Thanks for fixing this bug. 
+The check for a residual larger than the transfer is reviewed only, as
+I have no target that returns one.
 
-Acked-by: Finn Thain <fthain@linux-m68k.org>
+Tested-by: Laurence Oberman <loberman@redhat.com>
+Acked-by: Laurence Oberman <loberman@redhat.com>
 
-I think the bug that caused the warning comes from commit b61bacbc2bf5. So 
-this needs a suitable tag.
-
-Fixes: b61bacbc2bf5 ("scsi: g_NCR5380: Merge g_NCR5380 and g_NCR5380_mmio drivers")
-
-The missing ioport_unmap() dates back further, when that call was a no-op. 
-In anycase, there are no stable branches that far back.
+Regards,
+Laurence
