@@ -1,50 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816337;
-	b=YhNAPicNfXkw9iG59VFA+lDCffA4TevyDD25EIFabQgzZ0H/4R5bfP9wdryDrpqL0yLT
-	 B0UlLPCNe6s8mTKvxjQFwnYndB4VQWjoX0K4+7X0GAcz8oY7Ljopg+9OwI/e1ptvh7vBl
-	 R44qWE2tyXD1dB5PYNVfAV09DXgvsMXnEc0zduf0DRkGeH2zFXeFkOibRH0Wg9KYmAeM8
-	 IN8OXx2pcuDhc80btAAOyp8zCiB+wZEkmlWG0umf6wInEEHOqaXYwp5ZxN5TjVUhBZzAj
-	 AY6EQgXLzAcjvk9R7NtrWvxNbqEJSP+NE/Mk6zpKkyEywot4Aw9rrGVR5rh/eMETkqA==
+	t=1798880471;
+	b=0MDrkoCdZXWg3p14XGGvcNResoUKIJJjZTRT9KFuzI0Ize6A3DXKyEPL83QF1reVJysn
+	 gldfEDLDXJ9iP5v40dZjwZj3zToCoUswr24543uFYD60m7d8vZw8AWAm70VCsi1Gb8x/J
+	 VHRyqe7OUHMqOj5Vn5LLahEtY0E6rD/jmy/oiyx7iQyVHHVHPOklDcKwzp3354IfySkIQ
+	 4/Gb+VcMBNa445LgIegKqQYyV2juOCTfnTmuVR52CaM7lT70oWBE92Hx3m73tNyVMdAlH
+	 n/yKtcZHoQYYvLUOUAYxSQx8OH2RLQXHtLYDV090UyW74laxhiKv/8A5bR4BEgUIPww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816337;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=2bF9DaOegAkYYErHMB21osEHYXPFuKn/CyqPfo2Wknw=;
-	b=CPwV8zrKqFYLB7mSiIbnuK8ICXHZkvjPHhDiqPaGcBaHif8p0tmDpkqdkvEE/kvu+aCD
-	 Hla5eZKPZQS+Q80jFJjdCu4WXDeHo1Mrmq2KiYAlur2v0dHLko5CY9Zxfr44TkYXL2Pem
-	 XdjXXxqo3JJepFowCcB7+v+4thfbItspv+CLk0Ns6O+i9ZV4K3ucpYl5fwNqcvRNBDWTo
-	 HIhNB0n3Rn9lr7Hjuisrx3JZxmCDzn0/3iA47m2LAB8vDobudOYdOa5DzqBubh+sHJ1tZ
-	 qr9r7NrM4M1g1eEj6hFUyYEYMZVnUcgCblQgk8xu5eilcwcLBiapHJoS2NLrLy+Z8sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880471;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GkjrMQUdgkjkCSU1gm3CVy+hi1B0a1234LlpxhXLtmY=;
+	b=BiErO+dLjBo3+6UccRI0TMjhwkcLwMa4whrEr29ty26WPjvudlEiAg7vPTNNJdCwaSq/
+	 kvNHwigzqXB9uWFXni7i+N7312nLr9kyIv6wiyoFYWlQEf8UiJYKHYIZ/l79/wfEWl3jG
+	 Qk3fzSGUfAhWebIhWzOOp4Pp5kQwApQGZh/prOW69QFiX0tz4FRgvxveuuydBf3xk9oyZ
+	 VBFY2FV8WRZc/2Tz6pXkHfWDq1f7nlu70pvtaw+aBAybRHw8RnrAgNHPifs8mTbJECE4B
+	 CRb9N6R+ptWk5fcFBeXBNS8ppmUEpWqZlgEK0noki7ZgujLPX9KgTOCSYlFld6IEkCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csu.edu.cn;
-	spf=pass smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14F21606A31F;
-	Fri,  1 Jan 2027 15:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F21606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.64.42.9] ) by ajax-webmail-app2
- (Coremail) ; Fri, 1 Jan 2027 23:12:12 +0800 (GMT+08:00)
-Date: Fri, 1 Jan 2027 23:12:12 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: =?UTF-8?Q?[BUG]_target:_rd:_KASAN_slab-u?=
- =?UTF-8?Q?se-after-free_in_rd=5Fallocate=5Fs?=
- =?UTF-8?Q?gl=5Ftable()_on_concurrent_pi=5Fpr?=
- =?UTF-8?Q?ot=5Ftype_writes______=E7=94=A8=E9=87=8F_1.2M_tok?=
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2027 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LkjNlC8T;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C4B606A31F;
+	Sat,  2 Jan 2027 09:01:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C4B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LkjNlC8T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gk
+	jrMQUdgkjkCSU1gm3CVy+hi1B0a1234LlpxhXLtmY=; b=LkjNlC8TuRHQ57pAEN
+	Cf+dP3xycGTiDNDn8DgDnvjChtqu7sjzYvkke04nDi+SvitFBwdtM4FfgrNEIc6I
+	sy/Z9IZ1NXmHsCm3X609SVW+7ctOGaX5/v2WEz874PvkkYcv8RnTw5hgpyJNJi8M
+	gnfzQdM50zR14Sd35y7nACZBg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3l8vCvDhrTdyPUA--.32813S2;
+	Sat, 02 Jan 2027 17:00:51 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: target: core: keep dev_reservation_lock in REGISTER AND MOVE
+Date: Sat,  2 Jan 2027 17:00:49 +0800
+Message-ID: <20270102090049.3264550-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -54,76 +61,105 @@ List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <7d13cebe.14146.1a2d1cef943.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygD3r9NMwjdrRcW6AA--.24730W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAggSAms10xwMTgADsK
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3l8vCvDhrTdyPUA--.32813S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3XF47Zr48Jw13XFy3twb_yoWrArWfpF
+	WrWa42kas7GFW7urW5uF4kAry09a48GF43Cr4xXryIvrn8G34ayr12g3y3tFn8JF4kuFWj
+	qFWqvryY93WDAFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uv9aQUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gNImGs4vMO+rQAA3C
 
-SGksCgpJIGFtIHJlcG9ydGluZyBhIEtBU0FOIHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gdGhlIFND
-U0kgdGFyZ2V0IFJBTSBkaXNrCmJhY2tlbmQgKHJkX21jcCkgcmVwcm9kdWNlZCBvbiBMaW51eCA3
-LjMuMS4KClR3byB0aHJlYWRzIGNvbmN1cnJlbnRseSB3cml0aW5nIHRoZSBjb25maWdmcyBhdHRy
-aWJ1dGUgcGlfcHJvdF90eXBlIG9mCnRoZSBzYW1lIHJkX21jcCBkZXZpY2UgY2FuIGV4ZWN1dGUg
-cmRfaW5pdF9wcm90KCkgYW5kIHJkX2ZyZWVfcHJvdCgpIGF0CnRoZSBzYW1lIHRpbWUuIHBpX3By
-b3RfdHlwZV9zdG9yZSgpIHJlYWRzIGFuZCB1cGRhdGVzIGRhLT5waV9wcm90X3R5cGUKYW5kIGNh
-bGxzIHRoZSB0cmFuc3BvcnQgaW5pdF9wcm90KCkvZnJlZV9wcm90KCkgY2FsbGJhY2tzIHdpdGhv
-dXQgYW55CmxvY2tpbmcuIHJkX2J1aWxkX3Byb3Rfc3BhY2UoKSBpbnN0YWxscyBhIG5ldyBzZ19w
-cm90X2FycmF5IGFuZCBjYWxscwpyZF9hbGxvY2F0ZV9zZ2xfdGFibGUoKTsgcmRfcmVsZWFzZV9w
-cm90X3NwYWNlKCkgZnJlZXMgdGhlIHNnIHRhYmxlcy4KV2hlbiBhICIxIiB3cml0ZSByYWNlcyB3
-aXRoIGEgIjAiIHdyaXRlLCBvbmUgdGhyZWFkIGZyZWVzIHRoZSBzZyB0YWJsZQp3aGlsZSB0aGUg
-b3RoZXIgdGhyZWFkIGlzIHN0aWxsIGJ1aWxkaW5nL3VzaW5nIGl0LCByZXN1bHRpbmcgaW4gdGhl
-CnNsYWItdXNlLWFmdGVyLWZyZWUgaW4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlKCkuCgpBbmFseXNp
-czoKSW4gZHJpdmVycy90YXJnZXQvdGFyZ2V0X2NvcmVfY29uZmlnZnMuYzoKCiAgICBzdGF0aWMg
-c3NpemVfdCBwaV9wcm90X3R5cGVfc3RvcmUoc3RydWN0IGNvbmZpZ19pdGVtICppdGVtLCAuLi4p
-CiAgICB7CiAgICAgICAgc3RydWN0IHNlX2Rldl9hdHRyaWIgKmRhID0gdG9fYXR0cmliKGl0ZW0p
-OwogICAgICAgIGludCBvbGRfcHJvdCA9IGRhLT5waV9wcm90X3R5cGUsIHJldDsKICAgICAgICAu
-Li4KICAgICAgICBkYS0+cGlfcHJvdF90eXBlID0gZmxhZzsKCiAgICAgICAgaWYgKGZsYWcgJiYg
-IW9sZF9wcm90KSB7CiAgICAgICAgICAgIHJldCA9IGRldi0+dHJhbnNwb3J0LT5pbml0X3Byb3Qo
-ZGV2KTsKICAgICAgICAgICAgLi4uCiAgICAgICAgfSBlbHNlIGlmICghZmxhZyAmJiBvbGRfcHJv
-dCkgewogICAgICAgICAgICBkZXYtPnRyYW5zcG9ydC0+ZnJlZV9wcm90KGRldik7CiAgICAgICAg
-fQogICAgICAgIC4uLgogICAgfQoKVGhlcmUgaXMgbm8gbG9jayBjb3ZlcmluZyB0aGUgcmVhZCBv
-ZiBvbGRfcHJvdCwgdGhlIGFzc2lnbm1lbnQgdG8KZGEtPnBpX3Byb3RfdHlwZSwgb3IgdGhlIGlu
-aXRfcHJvdCgpL2ZyZWVfcHJvdCgpIGNhbGxzLiBGb3IgcmRfbWNwOgoKICAgIHJkX2luaXRfcHJv
-dCgpICAtPiByZF9idWlsZF9wcm90X3NwYWNlKCkgLT4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlKCkK
-ICAgICAgICAgICAgICAgICAgICAoc2V0cyByZF9kZXYtPnNnX3Byb3RfYXJyYXkgYW5kIHNnX3By
-b3RfY291bnQgYXQKICAgICAgICAgICAgICAgICAgICAgZHJpdmVycy90YXJnZXQvdGFyZ2V0X2Nv
-cmVfcmQuYzoyNTUpCiAgICByZF9mcmVlX3Byb3QoKSAgLT4gcmRfcmVsZWFzZV9wcm90X3NwYWNl
-KCkgLT4gcmRfcmVsZWFzZV9zZ2xfdGFibGUoKQogICAgICAgICAgICAgICAgICAgIChmcmVlcyBz
-ZyB0YWJsZXMgYW5kIGNsZWFycyBzZ19wcm90X2FycmF5L2NvdW50IGF0CiAgICAgICAgICAgICAg
-ICAgICAgIGRyaXZlcnMvdGFyZ2V0L3RhcmdldF9jb3JlX3JkLmM6MjI4KQoKVGhlIHJlcG9ydCBi
-ZWxvdyBzaG93cyB0aGUgYWxsb2NhdGlvbiBhbmQgdGhlIGZyZWUgYm90aCBjb21pbmcgZnJvbQpw
-aV9wcm90X3R5cGVfc3RvcmUoKSwgZnJvbSB0d28gZGlmZmVyZW50IHRhc2tzLgoKUmVwcm9kdWN0
-aW9uICgzLzMgZGV0ZXJtaW5pc3RpYyBvbiB0cmlnZ2VyLCAwLzEgb24gY29udHJvbCk6CjEuIE1v
-dW50IGNvbmZpZ2ZzIGFuZCBjcmVhdGUKICAgL3N5cy9rZXJuZWwvY29uZmlnL3RhcmdldC9jb3Jl
-L3JkX21jcF8wL3N5el9yZF9yZXByby4KMi4gV3JpdGUgInJkX3BhZ2VzPTEwMjQiIHRvIGNvbnRy
-b2wgYW5kICIxIiB0byBlbmFibGUuCjMuIFNwYXduIHR3byB0aHJlYWRzOiBvbmUgcmVwZWF0ZWRs
-eSB3cml0ZXMgIjEiIGFuZCB0aGUgb3RoZXIgcmVwZWF0ZWRseQogICB3cml0ZXMgIjAiIHRvIGF0
-dHJpYi9waV9wcm90X3R5cGUgZm9yIDIwIHNlY29uZHMuCkFzIGEgY29udHJvbCwgcnVuIGEgc2lu
-Z2xlIHRocmVhZCB0aGF0IGFsdGVybmF0aW5nbHkgd3JpdGVzICIxIiBhbmQgIjAiCmZvciA1MDAw
-IGl0ZXJhdGlvbnM7IGl0IGNvbXBsZXRlcyBjbGVhbmx5IHdpdGhvdXQgYW55IEtBU0FOIHJlcG9y
-dC4KClN1Z2dlc3RlZCBmaXg6ClNlcmlhbGl6ZSBwaV9wcm90X3R5cGVfc3RvcmUoKSB3aXRoIGEg
-bG9jayAoZS5nLiwgYSBwZXItZGV2aWNlIG11dGV4KQpjb3ZlcmluZyB0aGUgb2xkX3Byb3QgcmVh
-ZCwgdGhlIGRhLT5waV9wcm90X3R5cGUgdXBkYXRlLCBhbmQgdGhlCmluaXRfcHJvdCgpL2ZyZWVf
-cHJvdCgpIGNhbGxzIHNvIGNvbmN1cnJlbnQgY29uZmlnZnMgd3JpdGVzIGNhbm5vdCBmcmVlCmFu
-ZCByZWFsbG9jYXRlIHRoZSBwcm90ZWN0aW9uIHNnIHRhYmxlcyBjb25jdXJyZW50bHkuCgpUaGlz
-IGNhbiBiZSByZXByb2R1Y2VkIG9uOgpIRUFEIGNvbW1pdDogNzlhOTA3NjA5ZDUzZDVjZDY0NWI0
-MmMxMTU1MGQyOTVkNDNhYmY5OQpnaXQgdHJlZTogc3RhYmxlL2xpbnV4ICh0YWcgdjcuMy4xKQpr
-ZXJuZWwgdmVyc2lvbjogNy4zLjEtY2Z1enotZGVidWdsaXN0ICM0IFBSRUVNUFQobGF6eSkgKFFF
-TVUgeDg2XzY0LCBLQVNBTikKcmVwb3J0OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvUFBWVEp5
-VVIKY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9YSlRORXdQRQprZXJu
-ZWwgY29uZmlnOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvYTVZTFVEdFIKQyByZXByb2R1Y2Vy
-OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvTDluYmFRVVoKClsgICAxNi4wMzE3MThdIEJVRzog
-S0FTQU46IHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlLmNvbnN0
-cHJvcC4wKzB4MzhjLzB4NDIwClsgICAxNi4wMzIzOTFdIFJlYWQgb2Ygc2l6ZSA4IGF0IGFkZHIg
-ZmZmZjg4ODAwYjEwNzBhMCBieSB0YXNrIHJlcHJvLzI2OQpbICAgMTYuMDMyNDUzXSBDUFU6IDAg
-VUlEOiAwIFBJRDogMjY5IENvbW06IHJlcHJvIE5vdCB0YWludGVkIDcuMy4xLWNmdXp6LWRlYnVn
-bGlzdCAjNCBQUkVFTVBUKGxhenkpClsgICAxNi4wMzQ1MjddIEFsbG9jYXRlZCBieSB0YXNrIDI2
-OToKWyAgIDE2LjAzNDc3NV0gIHJkX2FsbG9jYXRlX3NnbF90YWJsZS5jb25zdHByb3AuMCsweDll
-LzB4NDIwClsgICAxNi4wMzQ4MjhdICByZF9pbml0X3Byb3QrMHgxZTEvMHgyNDAKWyAgIDE2LjAz
-NDg3M10gIHBpX3Byb3RfdHlwZV9zdG9yZSsweDNmYS8weDY5MApbICAgMTYuMDM1MTc0XSBGcmVl
-ZCBieSB0YXNrIDI3MDoKWyAgIDE2LjAzNTQ1N10gIHJkX3JlbGVhc2Vfc2dsX3RhYmxlLmlzcmEu
-MCsweDExOC8weDE5MApbICAgMTYuMDM1NTE2XSAgcmRfZnJlZV9wcm90KzB4YWIvMHgxNDAKWyAg
-IDE2LjAzNTU1OV0gIHBpX3Byb3RfdHlwZV9zdG9yZSsweDQ5Yi8weDY5MAoKQmVzdCByZWdhcmRz
-LApMaW5nY2hlbiBLb25nCg==
+core_scsi3_emulate_pro_register_and_move() drops
+dev->dev_reservation_lock around core_scsi3_alloc_registration() and
+re-acquires it afterwards. During that window, a concurrent RELEASE,
+CLEAR, PREEMPT, or REGISTER can clear or replace
+dev->dev_pr_res_holder, remove the newly added dest_pr_reg, or race on
+dev->t10_pr.pr_generation++ inside __core_scsi3_add_registration().
+
+Without holding dev->dev_reservation_lock continuously, the code can
+dereference a NULL dest_pr_reg, pass a NULL holder to
+__core_scsi3_complete_pro_release(), or overwrite a newly established
+reservation holder.
+
+Keep dev->dev_reservation_lock held across
+__core_scsi3_alloc_registration() and __core_scsi3_add_registration().
+With all_tg_pt set to 0 and a non-NULL dest_se_deve, allocation only
+uses GFP_ATOMIC and takes no locks. __core_scsi3_add_registration()
+with register_move set to 1 expects dev->dev_reservation_lock held and
+acquires registration_lock in the standard order. Take the caller
+pr_res_holders reference before publishing dest_pr_reg, removing the
+second lookup, and snapshot pr_res_generation before unlocking.
+
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64; not tested on real hardware.
+
+Fixes: 80bfdfa92481 ("target/pr: Use atomic bitop for se_dev_entry->deve_flags reservation check")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/target/target_core_pr.c | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index ca1a2802aa22..e19f29f36929 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -3162,7 +3162,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	unsigned char *buf;
+ 	unsigned char initiator_str[TRANSPORT_IQN_LEN];
+ 	char *iport_ptr = NULL, i_buf[PR_REG_ISID_ID_LEN] = { };
+-	u32 tid_len, tmp_tid_len;
++	u32 tid_len, tmp_tid_len, pr_res_generation;
+ 	int new_reg = 0, type, scope, matching_iname;
+ 	sense_reason_t ret;
+ 	unsigned short rtpi;
+@@ -3459,16 +3459,21 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	if (!dest_pr_reg) {
+ 		struct se_lun *dest_lun = dest_se_deve->se_lun;
+ 
+-		spin_unlock(&dev->dev_reservation_lock);
+-		if (core_scsi3_alloc_registration(cmd->se_dev, dest_node_acl,
+-					dest_lun, dest_se_deve, dest_se_deve->mapped_lun,
+-					iport_ptr, sa_res_key, 0, aptpl, 2, 1)) {
++		dest_pr_reg =
++			__core_scsi3_alloc_registration(cmd->se_dev,
++							dest_node_acl,
++							dest_lun, dest_se_deve,
++							dest_se_deve->mapped_lun,
++							iport_ptr, sa_res_key,
++							0, aptpl);
++		if (!dest_pr_reg) {
++			spin_unlock(&dev->dev_reservation_lock);
+ 			ret = TCM_INSUFFICIENT_REGISTRATION_RESOURCES;
+ 			goto out;
+ 		}
+-		spin_lock(&dev->dev_reservation_lock);
+-		dest_pr_reg = __core_scsi3_locate_pr_reg(dev, dest_node_acl,
+-						iport_ptr);
++		atomic_inc_mb(&dest_pr_reg->pr_res_holders);
++		__core_scsi3_add_registration(cmd->se_dev, dest_node_acl,
++					      dest_pr_reg, 2, 1);
+ 		new_reg = 1;
+ 	} else {
+ 		/*
+@@ -3498,13 +3503,13 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	 */
+ 	if (!new_reg)
+ 		dest_pr_reg->pr_res_generation = pr_tmpl->pr_generation++;
++	pr_res_generation = dest_pr_reg->pr_res_generation;
+ 	spin_unlock(&dev->dev_reservation_lock);
+ 
+ 	pr_debug("SPC-3 PR [%s] Service Action: REGISTER_AND_MOVE"
+ 		" created new reservation holder TYPE: %s on object RTPI:"
+ 		" %hu  PRGeneration: 0x%08x\n", dest_tf_ops->fabric_name,
+-		core_scsi3_pr_dump_type(type), rtpi,
+-		dest_pr_reg->pr_res_generation);
++		core_scsi3_pr_dump_type(type), rtpi, pr_res_generation);
+ 	pr_debug("SPC-3 PR Successfully moved reservation from"
+ 		" %s Fabric Node: %s%s -> %s Fabric Node: %s %s\n",
+ 		tf_ops->fabric_name, pr_reg_nacl->initiatorname,
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
+
