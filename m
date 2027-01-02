@@ -1,57 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880471;
-	b=0MDrkoCdZXWg3p14XGGvcNResoUKIJJjZTRT9KFuzI0Ize6A3DXKyEPL83QF1reVJysn
-	 gldfEDLDXJ9iP5v40dZjwZj3zToCoUswr24543uFYD60m7d8vZw8AWAm70VCsi1Gb8x/J
-	 VHRyqe7OUHMqOj5Vn5LLahEtY0E6rD/jmy/oiyx7iQyVHHVHPOklDcKwzp3354IfySkIQ
-	 4/Gb+VcMBNa445LgIegKqQYyV2juOCTfnTmuVR52CaM7lT70oWBE92Hx3m73tNyVMdAlH
-	 n/yKtcZHoQYYvLUOUAYxSQx8OH2RLQXHtLYDV090UyW74laxhiKv/8A5bR4BEgUIPww==
+	t=1798899581;
+	b=dQo/1gC877M1f9pid95U2+Vw0E+j1/VEPYSfpB3NJyHxLhCCNNY5h5LL8FjMPl4bNuvD
+	 TV2GE+KUsdbgGwZMm+4VDKj+v0WBwSf06awDH0yCesC1W/qgt/G5Nm59F02FYOdj6jmBo
+	 rN5bPKBAc3iZnS3F8ohsvUNl5GgmUkG92uF6KVggvrcjJvlpXgUWr2rpNjWiFD3W29xOh
+	 YPTwy6pbkyeRoYMQxHaS/vjf4he/+2TwdzYQtl3u+1fNBEiffHKz8bdya0jdi6zWNFG8X
+	 F8FKWm3PzqaiV0WACU/erqHdq4nIQDBuEkO5mtfP7U0tnfS+yY5xDjw42T+NlltWBKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880471;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GkjrMQUdgkjkCSU1gm3CVy+hi1B0a1234LlpxhXLtmY=;
-	b=BiErO+dLjBo3+6UccRI0TMjhwkcLwMa4whrEr29ty26WPjvudlEiAg7vPTNNJdCwaSq/
-	 kvNHwigzqXB9uWFXni7i+N7312nLr9kyIv6wiyoFYWlQEf8UiJYKHYIZ/l79/wfEWl3jG
-	 Qk3fzSGUfAhWebIhWzOOp4Pp5kQwApQGZh/prOW69QFiX0tz4FRgvxveuuydBf3xk9oyZ
-	 VBFY2FV8WRZc/2Tz6pXkHfWDq1f7nlu70pvtaw+aBAybRHw8RnrAgNHPifs8mTbJECE4B
-	 CRb9N6R+ptWk5fcFBeXBNS8ppmUEpWqZlgEK0noki7ZgujLPX9KgTOCSYlFld6IEkCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899581;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9GQ7hyQN3pnwIYYjKfDXg7VZQHddiTcrfYRovvLmKHQ=;
+	b=Jx3do9kFrZ7EbNFTFhAG6XMOXalsz9tQ6pcOXZDuiByq0xeIg2gfL08xbRPwhoyTMcAm
+	 NEy1fuOjQymHJpq6I7vPWvcgg0qhH0a6IYlncB8LIUktsk03odYL60cj4xPzZo67g/fCH
+	 JAFLxD2miTbpyZZrfDWSrA+pyyq6VF9GAFqrMqtY2IJfUuZ1w+jKHqquY4sIsFjePTfGf
+	 7ISUjJSBZ5M1zfkGAli1WmMYzJjB1CMd4NR0v84agCjUxfT/xmtpMDOLj7TEPUJQ53KmK
+	 OfgcvqcNGJoM7JUylNnSJiDmYW55QXbqqGjj30FXQfJI84KxEmbmhHnS+f6S8SEreSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LkjNlC8T;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ftL9rPR1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="iTnz8/Dx";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C4B606A31F;
-	Sat,  2 Jan 2027 09:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C4B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8D9606A687
+	for <linux-scsi@vger.kernel.org>; Sat,  2 Jan 2027 14:19:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF8D9606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LkjNlC8T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gk
-	jrMQUdgkjkCSU1gm3CVy+hi1B0a1234LlpxhXLtmY=; b=LkjNlC8TuRHQ57pAEN
-	Cf+dP3xycGTiDNDn8DgDnvjChtqu7sjzYvkke04nDi+SvitFBwdtM4FfgrNEIc6I
-	sy/Z9IZ1NXmHsCm3X609SVW+7ctOGaX5/v2WEz874PvkkYcv8RnTw5hgpyJNJi8M
-	gnfzQdM50zR14Sd35y7nACZBg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3l8vCvDhrTdyPUA--.32813S2;
-	Sat, 02 Jan 2027 17:00:51 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] scsi: target: core: keep dev_reservation_lock in REGISTER AND MOVE
-Date: Sat,  2 Jan 2027 17:00:49 +0800
-Message-ID: <20270102090049.3264550-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ftL9rPR1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iTnz8/Dx
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 702BbwpS3450072
+	for <linux-scsi@vger.kernel.org>; Sat, 2 Jan 2027 14:19:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:date:from:in-reply-to:message-id:references:subject:to; s=
+	qcppdkim1; bh=9GQ7hyQN3pnwIYYjKfDXg7VZQHddiTcrfYRovvLmKHQ=; b=ft
+	L9rPR16JcdLLxZmECpeLCI6hKrYgwfiblWS1jNC26Ifi6Ulz7Oab9XbNdccgadWe
+	yHQBMmCHQraCzgCW7C6l5VGHSQqPjMh+QbyV152g9RGz1cUr/9MZMQbdLb2Hn8MN
+	QEBQOt/Xg+4S2WnVrvsLrmJnT93cQ1pp+411mm74Tcc9Vlwi8G8eTkVGZ+eo7NLS
+	RwZPD6SFAMDaGDucM5f3zo2DKtZixb3M8BJSOQf8AP9m5Xv/ESOLbOI8FiyIowMi
+	poScZZlmkd2R8AXgyhbj7iAeyPHihJsrvcxs/l6kjgWQssgnU3EpIta5FApJSMHt
+	MsyQdowdNMEvmZ6+JgPw==
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxrtygve8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-scsi@vger.kernel.org>; Sat, 02 Jan 2027 14:19:33 +0000 (GMT)
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b92f6a59c0so82077457b3.1
+        for <linux-scsi@vger.kernel.org>; Sat, 02 Jan 2027 06:19:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798899573; x=1799504373; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=9GQ7hyQN3pnwIYYjKfDXg7VZQHddiTcrfYRovvLmKHQ=;
+        b=iTnz8/DxSfuwuSddN5Dmzu8A/bspJI1ZrNNDJdZoomoY3XJqpufDMMax71W8rdVmIF
+         Dzg+wOZTPT8GGyVHHmzwxM7lAog4lUqd5asktQeFwBReOFD8XQZVjsSEa+l/h09IDswX
+         LaMwog9hNjjPyNm/5/36cTbjemRoypewKh+EzJO7tRsqvZEr/i1Igonqr91vlG16XHC/
+         H22xTqomwYWzOm4g8VyEqeHzMpYz42Qdr+r7gFWXQ+52pIGxtLIqUbPlcDVRasX5s9c+
+         vjPp2SZU7a8ZzdH+DHLi6v5wqXAJS2OKjzbJE4BjdOhj8WEr7+sQpNH1svyjR4tbKKrm
+         9cVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798899573; x=1799504373;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9GQ7hyQN3pnwIYYjKfDXg7VZQHddiTcrfYRovvLmKHQ=;
+        b=hRTPHvYSAOd6qeL5X/s7rdtBGQC0BG0WuUlKMxb4tgPB+55tR0UJKlg3DXT2kx/b12
+         yYrk15rOAeR8ruDPR7e8zBtssu7ddzRLBf0CUGWrEkv+foA/M2tm/emB9t7RiaIi7o0x
+         AbWDUwt1LWIAws0F23zZbBOyjuvUCNQvEJbl5B1EKKWy87TNi8qmaVYWQLDgLJG3vOWh
+         cQccT/GkcS0EqIhcXEDw4QSkrFSZUrvXd/3/o52QYeB3by1/cyo0+KgCAO6NJ9pMnsbz
+         SeXT7xCmD0DcCTWfEVCe3IUFpnsfldIHJrGNaAZoJ6UWODDklaf9Si5La+qImINpBNer
+         l6dg==
+X-Forwarded-Encrypted: i=1; AL+hErFxliyzqozduKD4qoM/ky6NT4OaDqh0ccl1K8p3z9OBPqU5W/PgernGgSUxAneG5qHuL5Ngldtl04s0@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAsHBvFlyBgyUTE/zKSi0SjigAaDOuig5nnxJnh27HDyLn31jq
+	dg85WyjdeE8h12AvmExVmVY8wqNPkQnJM7Xxgz70/cLnpl9Ay+O1ccmWk7r/v017Fwr5l3hX9KV
+	WQGpNNIFV7CC0fphddbJzNUoV09NjFDhwj+R3H//HXGiwjaO1JnCCJjMyYVvQjvBd
+X-Gm-Gg: AZFdTZce7IqHAtwDTXGya2Zx9B9T/8clI64V6wjUOhAmb/6vsqDzFceKwzFvzN5Fx3d
+	Z+oqhhAh5SwbThsg0TwshovMNcnGTzQvfLNk+TGnadcNWigKVG+5COoKEk0DDOlV6wNuvRmzpqb
+	C1nRLT5DPcN/Z1XvheGecygaHgznTTgfSJdkKIgdk8jJOmh157cIZRfmt8N+ucunULiWnUv0+1o
+	l0uYuBD1rhaN7fnq9bGAb+GYkSbJmaFgSammzeUNq6AXrNKINW2rVTA8pxzrZLINNnTJop2VeeK
+	99KQdaVluwf41xvAi0iHKvzO5zTc2Tq8EAY64Nc04JbjoqojRpXp0HH3Ckn0njcsLtDzSAlfEnn
+	CaA9jZDDQ3wUmrafcUjB+OcKY2kspX1yvXhxi61e86cvGEI8nDdaBw2/wUgUcPbZbcevk430NLs
+	Cbp81pVWHfw01mvPRMF/CtGELgVPKLvHbUq+eL0dvKhfLCGQqPpZqIdQU38w==
+X-Received: by 2002:a05:690c:e64c:20b0:8b4:deb1:4b06 with SMTP id 00721157ae682-8b91913c242mr61540027b3.6.1798899573016;
+        Sat, 02 Jan 2027 06:19:33 -0800 (PST)
+X-Received: by 2002:a05:690c:e64c:20b0:8b4:deb1:4b06 with SMTP id 00721157ae682-8b91913c242mr61539887b3.6.1798899572166;
+        Sat, 02 Jan 2027 06:19:32 -0800 (PST)
+Received: from [100.117.202.52] (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ecff74sm188521497b3.25.2027.01.02.06.19.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:19:31 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bart Van Assche <bvanassche@acm.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        "Martin K. Petersen" <martin.petersen@oracle.com>,
+        linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH V1 0/2] scsi: ufs: ufs-qcom: Fix OCP issue during powerdown
+In-Reply-To: <20260531235011.1052706-1-nitin.rawat@oss.qualcomm.com>
+References: <20260531235011.1052706-1-nitin.rawat@oss.qualcomm.com>
+Date: Sat, 02 Jan 2027 09:19:25 -0500
+Message-ID: <179889956532.123160.2820444978738548847@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDA1NiBTYWx0ZWRfX5NykQdvfPpMY
+ vYziVhgGDvslxLwX63KjZ0Ru+vxLJ5H8p7nnArAECOp+9ouIzX9RaDRvUp20Pd83YYgfU/yjXoU
+ PErMaRLq5/lQKQyjDQVn/XGWFHn5TR7xbfL78D7sQU6spvqmXxRkxUjVtTW0LNKbqGk3SP2OfNa
+ rRWZL03fhI3I0jhsKIUDlkoD6dwJShCwvfn6VS4Mt9egPy545qSAj+elmwD6Ivyv1gvSsTraSNm
+ An7y45CzVcdWGEGAn22fBrfAWrhSuXDHn6pVRHnxEHWC0pdOPSAJzZ5hmWaHGdWpmdsO5BEbsbV
+ KC5jCbcQvuaLbwZOid21GREQHaj3JSOmCQZq0ZGPQKH1NZSCbrzKhpK6NBMynBvraeUo+js2Hlg
+ 793J79OwkWqdtouhDNHWfAiQRXk+Fyy/3fvnjcZpOqDLMYlNREYM4WUS/y3teqZQeQF0HIlB3Hs
+ YHhBKVzlh9U3a3NMKnw==
+X-Proofpoint-GUID: 0MYq7LnQDdyoxxRcRWxXLaNwB4O8lXss
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDA1NiBTYWx0ZWRfX43L1zLrKvdJl
+ j0NOVdeApmN5j3sa5tbc7w/yn7IEN3/uRsvZFTN42fPb8Lklrzn5AGd4vWqe+4SyjegyaLj636V
+ nLO80GFNUwcHRHpLMOMx8hEvhgjMONg=
+X-Proofpoint-ORIG-GUID: 0MYq7LnQDdyoxxRcRWxXLaNwB4O8lXss
+X-Authority-Analysis: v=2.4 cv=K9W3jCWI c=1 sm=1 tr=0 ts=6b390775 cx=c_pps
+ a=0mLRTIufkjop4KoA/9S1MA==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=6jbKIeu7AAAA:8 a=EUspDBNiAAAA:8 a=7QyMp65xPiEFDMZDzagA:9
+ a=WgItmB6HBUc_1uVUp3mg:22 a=-0VUF4iAjVmhXKmeMUOz:22 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-02_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 malwarescore=0 clxscore=1011 phishscore=0
+ bulkscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701020056
 X-Mailing-List: linux-scsi@vger.kernel.org
 List-Id: <linux-scsi.vger.kernel.org>
 List-Post: <mailto:linux-scsi@vger.kernel.org>
@@ -60,106 +147,19 @@ List-Subscribe: <mailto:linux-scsi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-scsi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-scsi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3l8vCvDhrTdyPUA--.32813S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3XF47Zr48Jw13XFy3twb_yoWrArWfpF
-	WrWa42kas7GFW7urW5uF4kAry09a48GF43Cr4xXryIvrn8G34ayr12g3y3tFn8JF4kuFWj
-	qFWqvryY93WDAFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uv9aQUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gNImGs4vMO+rQAA3C
 
-core_scsi3_emulate_pro_register_and_move() drops
-dev->dev_reservation_lock around core_scsi3_alloc_registration() and
-re-acquires it afterwards. During that window, a concurrent RELEASE,
-CLEAR, PREEMPT, or REGISTER can clear or replace
-dev->dev_pr_res_holder, remove the newly added dest_pr_reg, or race on
-dev->t10_pr.pr_generation++ inside __core_scsi3_add_registration().
+On Mon, Jun 01, 2026 at 05:20:09AM +0530, Nitin Rawat wrote:
 
-Without holding dev->dev_reservation_lock continuously, the code can
-dereference a NULL dest_pr_reg, pass a NULL holder to
-__core_scsi3_complete_pro_release(), or overwrite a newly established
-reservation holder.
+[...]
 
-Keep dev->dev_reservation_lock held across
-__core_scsi3_alloc_registration() and __core_scsi3_add_registration().
-With all_tg_pt set to 0 and a non-NULL dest_se_deve, allocation only
-uses GFP_ATOMIC and takes no locks. __core_scsi3_add_registration()
-with register_move set to 1 expects dev->dev_reservation_lock held and
-acquires registration_lock in the standard order. Take the caller
-pr_res_holders reference before publishing dest_pr_reg, removing the
-second lookup, and snapshot pr_res_generation before unlocking.
+> The 10ms delay fix is insufficient for Micron UFS parts.
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real hardware.
+Without these two patches the Lemans EVK, which has a Micron part, hangs
+on reboot and power-off [1], with them it reboots [2] and powers off [3]
+every time.
 
-Fixes: 80bfdfa92481 ("target/pr: Use atomic bitop for se_dev_entry->deve_flags reservation check")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/target/target_core_pr.c | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index ca1a2802aa22..e19f29f36929 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -3162,7 +3162,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
- 	unsigned char *buf;
- 	unsigned char initiator_str[TRANSPORT_IQN_LEN];
- 	char *iport_ptr = NULL, i_buf[PR_REG_ISID_ID_LEN] = { };
--	u32 tid_len, tmp_tid_len;
-+	u32 tid_len, tmp_tid_len, pr_res_generation;
- 	int new_reg = 0, type, scope, matching_iname;
- 	sense_reason_t ret;
- 	unsigned short rtpi;
-@@ -3459,16 +3459,21 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
- 	if (!dest_pr_reg) {
- 		struct se_lun *dest_lun = dest_se_deve->se_lun;
- 
--		spin_unlock(&dev->dev_reservation_lock);
--		if (core_scsi3_alloc_registration(cmd->se_dev, dest_node_acl,
--					dest_lun, dest_se_deve, dest_se_deve->mapped_lun,
--					iport_ptr, sa_res_key, 0, aptpl, 2, 1)) {
-+		dest_pr_reg =
-+			__core_scsi3_alloc_registration(cmd->se_dev,
-+							dest_node_acl,
-+							dest_lun, dest_se_deve,
-+							dest_se_deve->mapped_lun,
-+							iport_ptr, sa_res_key,
-+							0, aptpl);
-+		if (!dest_pr_reg) {
-+			spin_unlock(&dev->dev_reservation_lock);
- 			ret = TCM_INSUFFICIENT_REGISTRATION_RESOURCES;
- 			goto out;
- 		}
--		spin_lock(&dev->dev_reservation_lock);
--		dest_pr_reg = __core_scsi3_locate_pr_reg(dev, dest_node_acl,
--						iport_ptr);
-+		atomic_inc_mb(&dest_pr_reg->pr_res_holders);
-+		__core_scsi3_add_registration(cmd->se_dev, dest_node_acl,
-+					      dest_pr_reg, 2, 1);
- 		new_reg = 1;
- 	} else {
- 		/*
-@@ -3498,13 +3503,13 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
- 	 */
- 	if (!new_reg)
- 		dest_pr_reg->pr_res_generation = pr_tmpl->pr_generation++;
-+	pr_res_generation = dest_pr_reg->pr_res_generation;
- 	spin_unlock(&dev->dev_reservation_lock);
- 
- 	pr_debug("SPC-3 PR [%s] Service Action: REGISTER_AND_MOVE"
- 		" created new reservation holder TYPE: %s on object RTPI:"
- 		" %hu  PRGeneration: 0x%08x\n", dest_tf_ops->fabric_name,
--		core_scsi3_pr_dump_type(type), rtpi,
--		dest_pr_reg->pr_res_generation);
-+		core_scsi3_pr_dump_type(type), rtpi, pr_res_generation);
- 	pr_debug("SPC-3 PR Successfully moved reservation from"
- 		" %s Fabric Node: %s%s -> %s Fabric Node: %s %s\n",
- 		tf_ops->fabric_name, pr_reg_nacl->initiatorname,
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
-
+[1] https://lava.infra.foundries.io/scheduler/job/742745#L1662
+[2] https://lava.infra.foundries.io/scheduler/job/742745#L6458
+[3] https://lava.infra.foundries.io/scheduler/job/742745#L15381
